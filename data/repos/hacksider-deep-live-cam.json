@@ -1,0 +1,342 @@
+{
+  "slug": "hacksider-deep-live-cam",
+  "repo": {
+    "fullName": "hacksider/Deep-Live-Cam",
+    "owner": "hacksider",
+    "name": "Deep-Live-Cam",
+    "url": "https://github.com/hacksider/Deep-Live-Cam",
+    "homepage": "https://deeplivecam.net/",
+    "description": "real time face swap and one-click video deepfake with only a single image",
+    "language": "Python",
+    "license": "AGPL-3.0",
+    "stars": 99307,
+    "topics": [
+      "ai",
+      "ai-deep-fake",
+      "ai-face",
+      "ai-webcam",
+      "artificial-intelligence",
+      "deep-fake",
+      "deepfake",
+      "deepfake-webcam",
+      "faceswap",
+      "fake-webcam",
+      "gan",
+      "real-time-deepfake",
+      "realtime",
+      "realtime-deepfake",
+      "realtime-face-changer",
+      "video-deepfake",
+      "webcam",
+      "webcamera"
+    ],
+    "defaultBranch": "main",
+    "commit": "d021758deb8b3f4454b111c03caee6b6b2aa0740",
+    "pushedAt": "2026-12-04T12:29:41Z",
+    "analyzedAt": "2026-12-05T18:30:00Z"
+  },
+  "summary": {
+    "headline": "Десктопний застосунок і CLI для заміни обличчя в реальному часі з вебкамери, на фото та відео за одним зображенням",
+    "overview": "Deep-Live-Cam — це локальний Python-інструмент для one-shot заміни обличчя на базі InsightFace (buffalo_l та inswapper_128_fp16) і ONNX Runtime. Він підтримує як інтерактивний режим роботи з вебкамерою через десктопний інтерфейс PySide6, так і пакетну обробку фото й відео через GUI або CLI. У репозиторії реалізовано плагінні підсилювачі деталізації обличчя (GFPGAN, GPEN-BFR 256/512) з CUDA IO Binding, графові оптимізації ONNX під Apple Silicon CoreML, маску рота для збереження міміки, багатоосібне зіставлення облич через K-Means кластеризацію, автозавантаження моделей із Hugging Face та вбудований NSFW-фільтр.",
+    "category": "Комп'ютерний зір і обробка відео",
+    "audience": [
+      "Стримери та відеокреатори, яким потрібна заміна обличчя наживо з вебкамери або в роликах",
+      "Інженери комп'ютерного зору, які досліджують локальні ONNX-пайплайни для face swap і реставрації облич",
+      "Користувачі з GPU (NVIDIA CUDA, AMD ROCm, DirectML, OpenVINO) або Apple Silicon (CoreML), яким потрібен локальний запуск без хмарних API"
+    ],
+    "tags": [
+      "face-swap",
+      "deepfake",
+      "real-time",
+      "webcam",
+      "insightface",
+      "onnxruntime",
+      "gfpgan",
+      "gpen",
+      "pyside6",
+      "coreml",
+      "cuda",
+      "python"
+    ]
+  },
+  "features": [
+    {
+      "name": "Заміна обличчя в реальному часі з блендингом і маскою рота",
+      "summary": "Виконує one-shot підміну обличчя за єдиним вихідним фото з налаштуванням прозорості, різкості, кольорокорекції, Poisson-злиття та збереженням реального рота.",
+      "howItWorks": "Модуль `face_swapper.py` завантажує модель `inswapper_128_fp16.onnx` через InsightFace і підміняє обличчя в кадрі, після чого може застосовувати перенесення кольору в просторі LAB (`apply_color_transfer`), безтремтійне Poisson-злиття (`_apply_poisson_blend` із кешованою еліптичною маскою та `cv2.seamlessClone`), часову інтерполяцію кадрів (`enable_interpolation`) і асинхронний потік для живого відео (`AsyncLiveSwapper`). Для природної артикуляції `face_masking.py` будує маску нижньої частини рота (`create_lower_mouth_mask`) за 106-точковими орієнтирами обличчя (точки 52–71) із регульованим розміром маски.",
+      "files": [
+        "modules/processors/frame/face_swapper.py",
+        "modules/processors/frame/face_masking.py",
+        "modules/globals.py"
+      ],
+      "highlights": [
+        "Кольорокорекція в LAB і Poisson-блендинг зменшують помітні межі на стику шкіри",
+        "Маска рота за 106-точковими лендмарками зберігає реальну міміку під час розмови",
+        "Асинхронний режим і часова інтерполяція згладжують картинку на вебкамері"
+      ]
+    },
+    {
+      "name": "Детекція та багатоосібне зіставлення через K-Means кластеризацію",
+      "summary": "Знаходить одне або кілька облич у кадрі та дозволяє прив'язувати різні вихідні фото до конкретних людей у відео чи на фото.",
+      "howItWorks": "Модуль `face_analyser.py` потокобезпечно ініціалізує пайплайн InsightFace `buffalo_l` (модулі `detection`, `recognition`, `landmark_2d_106`) із вибором роздільності детектора `--det-size` (160, 320 або 640). Підтримуються три режими: заміна одного обличчя, масова заміна всіх облич (`--many-faces`) і точне зіставлення пар джерело→ціль (`--map-faces`), де `cluster_analysis.py` групує нормалізовані ембедінги облич методом K-Means (`find_cluster_centroids` та `find_closest_centroid`).",
+      "files": [
+        "modules/face_analyser.py",
+        "modules/cluster_analysis.py",
+        "modules/core.py"
+      ],
+      "highlights": [
+        "Вибір `det_size` (160/320/640) балансує швидкість FPS і точність пошуку дрібних облич",
+        "Режим `--map-faces` коректно розводить кількох акторів за ембедінгами облич"
+      ]
+    },
+    {
+      "name": "ONNX-підсилювачі обличчя (GFPGAN і GPEN-BFR) із CUDA IO Binding",
+      "summary": "Плагінна система постобробки підвищує чіткість і деталізацію заміненого обличчя без зайвих копіювань між CPU і GPU.",
+      "howItWorks": "Реєстр `modules/processors/frame/core.py` динамічно підключає дозволені процесори кадрів (`face_swapper`, `face_enhancer`, `face_enhancer_gpen256`, `face_enhancer_gpen512`) за прапорцем `--frame-processor`. Спільна база `_onnx_enhancer.py` запускає ONNX-моделі `gfpgan-1024.onnx`, `GPEN-BFR-256.onnx` або `GPEN-BFR-512.onnx` через ONNX Runtime, підтримує `session.run_with_iobinding` для CUDA, обмежує одночасне споживання VRAM семафором (до 8 потоків) і вбудовує покращений фрагмент назад у кадр.",
+      "files": [
+        "modules/processors/frame/core.py",
+        "modules/processors/frame/_onnx_enhancer.py",
+        "modules/processors/frame/face_enhancer.py",
+        "modules/processors/frame/face_enhancer_gpen256.py",
+        "modules/processors/frame/face_enhancer_gpen512.py"
+      ],
+      "highlights": [
+        "Три готові моделі реставрації: GFPGAN 1024, GPEN-BFR 256 (швидший) і GPEN-BFR 512",
+        "CUDA IO Binding і семафор пам'яті зменшують затримку та ризик переповнення VRAM"
+      ]
+    },
+    {
+      "name": "Графові оптимізації ONNX для Apple Silicon CoreML і кросплатформне прискорення",
+      "summary": "Автоматично обирає найкращий апаратний бекенд і переписує ONNX-графи для швидкого виконання на macOS Apple Silicon.",
+      "howItWorks": "На старті `run.py` додає корінь проєкту до `PATH` (для локального FFmpeg), реєструє DLL-каталоги NVIDIA CUDA/cuDNN та OpenVINO у Windows і попередньо завантажує `lib*.so*` NVIDIA у Linux перед імпортом ONNX Runtime. `modules/core.py` автовизначає провайдери у пріоритеті `cuda > rocm > coreml > openvino > dml > cpu`. Для CoreML модуль `onnx_optimize.py` виконує 4 кешовані на диску оптимізації ONNX-графа (`_coreml_<shape>.onnx`): згортання констант `Shape`/`Gather`, заміну `Pad(reflect)` на `Slice+Concat`, `Split` на `Slice` і розширення скалярного `Gather`, а також розносить детекцію (`CPUAndGPU`) і swap (ANE) для паралельної роботи.",
+      "files": [
+        "run.py",
+        "modules/core.py",
+        "modules/onnx_optimize.py",
+        "modules/platform_info.py",
+        "modules/gpu_processing.py"
+      ],
+      "highlights": [
+        "Згортання `Shape`/`Gather` у RetinaFace прискорює детекцію на Apple Silicon M3 Max з ~21 мс до ~4 мс",
+        "Підтримка CUDA, ROCm, CoreML, OpenVINO, DirectML і CPU з єдиного CLI/GUI",
+        "Опціональні обгортки OpenCV CUDA вмикаються змінною `OPENCV_CUDA_PROCESSING=1`"
+      ]
+    },
+    {
+      "name": "Живе захоплення вебкамери та десктопний інтерфейс PySide6 із 12 мовами",
+      "summary": "Надає графічний інтерфейс для вибору джерела/цілі, налаштування фільтрів на льоту та роботи з вебкамерою на Windows, Linux і macOS.",
+      "howItWorks": "`VideoCapturer` у `modules/video_capture.py` абстрагує захоплення вебкамери під різні ОС: у Windows використовує DirectShow + `pygrabber` із примусовим MJPG на етапі відкриття (обходячи обмеження 5 FPS у YUYV), у Linux — V4L2 (`/dev/videoN`), а на macOS — стандартний OpenCV-бекенд із вибором роздільності від 640×480 до 1080p. Інтерфейс у `modules/ui.py` побудований на PySide6 (Qt6), має живий попередній перегляд, дзеркалення, повзунки прозорості/різкості/маски рота, діалог мапінгу облич і локалізацію через `modules/gettext.py` (англійська + 11 JSON-перекладів у `locales/`).",
+      "files": [
+        "modules/ui.py",
+        "modules/ui_tooltip.py",
+        "modules/video_capture.py",
+        "modules/gettext.py",
+        "locales/de.json",
+        "locales/zh.json"
+      ],
+      "highlights": [
+        "Примусовий MJPG у Windows DirectShow усуває падіння частоти кадрів вебкамери до 5 FPS",
+        "12 мов інтерфейсу з перемиканням через `-l`/`--lang`"
+      ]
+    },
+    {
+      "name": "Бездисковий FFmpeg-пайплайн для відео, CLI-режим і автозавантаження моделей",
+      "summary": "Дозволяє запускати обробку фото й відео в headless-режимі, потоково кодувати відео в пам'яті та докачувати ONNX-моделі з перевіркою TLS.",
+      "howItWorks": "Коли передано прапорці `-s`, `-t` і `-o`, `modules/core.py` обходить GUI і запускає пряму обробку файлів (`.png`, `.jpg`, `.jpeg`, `.bmp`, `.webp`, `.mp4`, `.mkv`). Для відео `modules/processors/frame/core.py` та `modules/utilities.py` підтримують як розпакування кадрів на диск із відновленням аудіодоріжки, так і потокову обробку в пам'яті через FFmpeg-пайпи (`process_video_in_memory`) з вибором кодека (`libx264`, `libx265`, `libvpx-vp9`) і якості. `modules/model_downloader.py` автоматично завантажує моделі з Hugging Face (`hacksider/deep-live-cam`) з підтримкою докачування через HTTP `Range` (`.part`), блокуваннями на рівні потоків і суворою TLS-перевіркою через `certifi`.",
+      "files": [
+        "modules/core.py",
+        "modules/utilities.py",
+        "modules/capturer.py",
+        "modules/model_downloader.py",
+        "benchmark_pipeline.py"
+      ],
+      "highlights": [
+        "Режим `process_video_in_memory` зменшує навантаження на диск при обробці відео",
+        "Докачування моделей з Hugging Face через HTTP `Range` і обов'язкову перевірку сертифікатів `certifi`"
+      ]
+    },
+    {
+      "name": "Вбудований NSFW-фільтр контенту на базі OpenNSFW2",
+      "summary": "Автоматично перевіряє цільові зображення, відео та живі кадри на небажаний контент, якщо активовано захисний режим.",
+      "howItWorks": "Модуль `modules/predicter.py` підключає `opennsfw2` на базі Keras 3 (автоматично обираючи доступний бекенд `torch`, `tensorflow` або `jax`) і порівнює ймовірність із порогом `MAX_PROBABILITY = 0.85`. При увімкненому `--nsfw-filter` перевіряються цільові зображення, відео (кожний 100-й кадр) та кадри живого потоку, блокуючи обробку в разі перевищення порогу.",
+      "files": [
+        "modules/predicter.py",
+        "modules/core.py"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Застосунок організовано як модульний Python-пайплайн із єдиною точкою входу `run.py`, глобальним конфігураційним станом у `modules/globals.py` і диспетчером `modules/core.py`. Навколо ядра побудовано чотири основні підсистеми: захоплення та вивід медіа (вебкамера й FFmpeg), аналіз і кластеризація облич (InsightFace `buffalo_l` + K-Means), ланцюжок плагінних процесорів кадрів (face swap + ONNX enhancers із CoreML/CUDA оптимізаціями) і десктопний клієнт PySide6. Кожен процесор кадрів реалізує уніфікований контракт (`pre_check`, `pre_start`, `process_frame`, `process_image`, `process_video`), що дозволяє комбінувати їх у довільній послідовності.",
+    "entryPoints": [
+      {
+        "path": "run.py",
+        "role": "Головна точка входу: налаштовує `PATH` і бібліотеки CUDA/OpenVINO перед імпортом ONNX Runtime та запускає `modules.core.run()`"
+      },
+      {
+        "path": "modules/core.py",
+        "role": "Парсинг CLI-аргументів, автовибір ONNX Execution Provider, перевірка NSFW, запуск GUI або headless-обробки фото/відео"
+      },
+      {
+        "path": "benchmark_pipeline.py",
+        "role": "Окремий скрипт бенчмаркінгу для профілювання продуктивності етапів пайплайну"
+      },
+      {
+        "path": "run-cuda.bat",
+        "role": "Скрипт запуску для Windows із прискоренням NVIDIA CUDA"
+      },
+      {
+        "path": "run-directml.bat",
+        "role": "Скрипт запуску для Windows із прискоренням DirectML"
+      }
+    ],
+    "components": [
+      {
+        "name": "Ініціалізація, CLI та апаратне середовище",
+        "role": "Завантажує нативні GPU-бібліотеки, розбирає прапорці командного рядка, зберігає стан у `globals` і підбирає ONNX-провайдер.",
+        "files": [
+          "run.py",
+          "modules/core.py",
+          "modules/globals.py",
+          "modules/platform_info.py",
+          "modules/gpu_processing.py"
+        ]
+      },
+      {
+        "name": "Аналіз облич і кластеризація",
+        "role": "Детектує обличчя, 106-точкові орієнтири й ембедінги через InsightFace `buffalo_l` та виконує K-Means мапінг для кількох осіб.",
+        "files": [
+          "modules/face_analyser.py",
+          "modules/cluster_analysis.py",
+          "modules/onnx_optimize.py"
+        ]
+      },
+      {
+        "name": "Плагінні процесори кадрів",
+        "role": "Оркеструє послідовну або паралельну обробку кадрів: заміна обличчя, маскування рота, блендинг і реставрація через GFPGAN/GPEN.",
+        "files": [
+          "modules/processors/frame/core.py",
+          "modules/processors/frame/face_swapper.py",
+          "modules/processors/frame/face_masking.py",
+          "modules/processors/frame/_onnx_enhancer.py",
+          "modules/processors/frame/face_enhancer.py",
+          "modules/processors/frame/face_enhancer_gpen256.py",
+          "modules/processors/frame/face_enhancer_gpen512.py"
+        ]
+      },
+      {
+        "name": "Вебкамера, відео-I/O та завантаження моделей",
+        "role": "Забезпечує кросплатформне захоплення камери, читання/кодування відео через FFmpeg, безпечне завантаження моделей із Hugging Face і NSFW-перевірку.",
+        "files": [
+          "modules/video_capture.py",
+          "modules/capturer.py",
+          "modules/utilities.py",
+          "modules/model_downloader.py",
+          "modules/predicter.py"
+        ]
+      },
+      {
+        "name": "Десктопний GUI та локалізація",
+        "role": "Надає PySide6-інтерфейс із прев'ю в реальному часі, підказками, налаштуваннями блендингу та багатомовною підтримкою.",
+        "files": [
+          "modules/ui.py",
+          "modules/ui_tooltip.py",
+          "modules/gettext.py"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. `run.py` готує системні шляхи для FFmpeg і нативних GPU-бібліотек, після чого `modules/core.py` зчитує CLI-параметри та визначає оптимальний ONNX Execution Provider.",
+      "2. `modules/model_downloader.py` перевіряє наявність локальних ONNX-моделей (`buffalo_l`, `inswapper_128_fp16`, GFPGAN/GPEN) і за потреби докачує їх із Hugging Face із TLS-перевіркою.",
+      "3. У GUI-режимі (`modules/ui.py`) користувач обирає вихідне фото та цільовий файл або вебкамеру (`modules/video_capture.py`); у CLI-режимі медіа передається напряму з аргументів `-s`/`-t`/`-o`.",
+      "4. Якщо увімкнено `--nsfw-filter`, `modules/predicter.py` оцінює контент через `opennsfw2` і зупиняє обробку при перевищенні порогу 0.85.",
+      "5. `modules/face_analyser.py` (за потреби з CoreML-оптимізованим графом із `modules/onnx_optimize.py`) знаходить обличчя, 106 орієнтирів та ембедінги; у режимі `--map-faces` `cluster_analysis.py` зіставляє обличчя за центроїдами K-Means.",
+      "6. Реєстр `modules/processors/frame/core.py` проганяє кожен кадр через обрані процесори: спочатку `face_swapper.py` (заміна, LAB-кольорокорекція, Poisson-блендинг, маска рота з `face_masking.py`), а потім опціонально `face_enhancer*` (`_onnx_enhancer.py`).",
+      "7. Результат відображається в реальному часі у вікні попереднього перегляду або записується у фінальне зображення/відео через FFmpeg-пайп із відновленням оригінального аудіо (`modules/utilities.py`)."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "run.py",
+      "role": "Точка входу, що налаштовує PATH для FFmpeg і нативні бібліотеки CUDA/OpenVINO перед ініціалізацією ONNX Runtime"
+    },
+    {
+      "path": "modules/core.py",
+      "role": "Оркестратор CLI/GUI, автовибір ONNX-провайдера, контроль пам'яті та запуск пайплайну обробки зображень і відео"
+    },
+    {
+      "path": "modules/globals.py",
+      "role": "Глобальний стан усіх параметрів запуску, вибраних процесорів, провайдерів, мапінгу облич і налаштувань блендингу"
+    },
+    {
+      "path": "modules/face_analyser.py",
+      "role": "Потокобезпечна обгортка над InsightFace `buffalo_l` із кешуванням, вибором `det_size` та CoreML-оптимізацією"
+    },
+    {
+      "path": "modules/processors/frame/face_swapper.py",
+      "role": "Ядро заміни обличчя на `inswapper_128_fp16.onnx` із LAB-кольорокорекцією, Poisson-блендингом, інтерполяцією та `AsyncLiveSwapper`"
+    },
+    {
+      "path": "modules/processors/frame/face_masking.py",
+      "role": "Побудова маски нижньої частини рота за 106-точковими орієнтирами обличчя для збереження реальної міміки"
+    },
+    {
+      "path": "modules/processors/frame/_onnx_enhancer.py",
+      "role": "Спільний ONNX-рушій реставрації обличчя (GFPGAN, GPEN-BFR 256/512) із підтримкою CUDA IO Binding та VRAM-семафора"
+    },
+    {
+      "path": "modules/processors/frame/core.py",
+      "role": "Реєстр дозволених процесорів кадрів, багатопотокова обробка та потоковий FFmpeg-пайплайн `process_video_in_memory`"
+    },
+    {
+      "path": "modules/onnx_optimize.py",
+      "role": "Чотири графові оптимізації ONNX-моделей із дисковим кешем для прискорення CoreML на Apple Silicon"
+    },
+    {
+      "path": "modules/video_capture.py",
+      "role": "Кросплатформне захоплення вебкамери (DirectShow+MJPG у Windows, V4L2 у Linux, OpenCV у macOS)"
+    },
+    {
+      "path": "modules/ui.py",
+      "role": "Головний десктопний інтерфейс PySide6 (Qt6) із живим прев'ю, налаштуваннями фільтрів і діалогом мапінгу облич"
+    },
+    {
+      "path": "modules/model_downloader.py",
+      "role": "Завантаження ONNX-моделей із Hugging Face із докачуванням HTTP Range і перевіркою TLS через `certifi`"
+    },
+    {
+      "path": "modules/predicter.py",
+      "role": "NSFW-класифікатор на базі `opennsfw2` і Keras 3 для перевірки зображень, відео та живих кадрів"
+    },
+    {
+      "path": "requirements.txt",
+      "role": "Перелік Python-залежностей проєкту (ONNX Runtime, InsightFace, OpenCV, PySide6, OpenNSFW2 та ін.)"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python",
+      "ONNX Runtime",
+      "InsightFace",
+      "OpenCV",
+      "PySide6 (Qt6)",
+      "FFmpeg",
+      "OpenNSFW2"
+    ],
+    "runtimes": [
+      "Python 3.11–3.14"
+    ],
+    "packageManagers": [
+      "pip"
+    ],
+    "services": [
+      "Hugging Face (завантаження ONNX-моделей)"
+    ],
+    "envVars": [
+      {
+        "name": "OPENCV_CUDA_PROCESSING",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

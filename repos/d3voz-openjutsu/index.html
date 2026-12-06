@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>D3voz/openjutsu — опис функцій і архітектури</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">Генерація та редагування відео на ШІ</p>
+      <h1>D3voz/openjutsu</h1>
+      <p class="lead">Локальний Next.js вебінтерфейс поверх ComfyUI для заміни персонажів, об&#39;єктів і переосвітлення відео на відкритих моделях MiniMax H3, SAM 3.1, Qwen3-VL і FLUX.3 Klein</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: One-click character swap for videos: an open-source, local Higgsfield Genjutsu alternative built on ComfyUI and MiniMax H3, with FLUX.3 Klein relighting.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 2 805</span>
+        <span class="badge">Гілка: main @ 7fe118b</span>
+        <span class="badge">Проаналізовано: 5 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/D3voz/openjutsu" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (7)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (17)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Openjutsu — це відкрита локальна альтернатива Higgsfield Genjutsu, реалізована як вебзастосунок на Next.js 16 і React 19 поверх воркфлоу ComfyUI через `@comfyorg/sdk` та `comfy-api-proxy`. Користувач завантажує відео та фото персонажа (або об&#39;єкта), а сервер динамічно обрізає й налаштовує JSON-графи ComfyUI під обраний режим: просту чи багатоосібну заміну персонажів (включно з монтажними роликами), заміну/видалення/додавання об&#39;єктів і фону з ручним малюванням масок, пайплайн From picture із FLUX.3 Klein relighting та SolarRenderer, а також постобробку облич і кольору. Перед кожним запуском виконується перевірка встановлених нод і моделей ComfyUI, а прогрес кліпів і проміжні прев&#39;ю транслюються в реальному часі через Server-Sent Events.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Відеомейкери та VFX-ентузіасти, яким потрібна локальна заміна персонажів, одягу, фону чи освітлення у відео без хмарних підписок</li>
+            <li>Користувачі ComfyUI з локальною відеокартою NVIDIA (від 16 ГБ VRAM), які хочуть керувати складними графами MiniMax H3 через простий вебінтерфейс</li>
+            <li>Розробники AI-інструментів, що вивчають патерни програмного прунінгу API-воркфлоу ComfyUI, потокового завантаження великих файлів і SSE-прогресу</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#character-swap</span><span class="tag">#video-editing</span><span class="tag">#comfyui</span><span class="tag">#minimax-h3</span><span class="tag">#sam3</span><span class="tag">#flux</span><span class="tag">#relighting</span><span class="tag">#qwen3-vl</span><span class="tag">#nextjs</span><span class="tag">#typescript</span><span class="tag">#sse</span><span class="tag">#open-weights</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Проста та багатоосібна заміна персонажів із монтажним режимом</h3>
+              </div>
+              <p>Замінює головного персонажа або до 4 різних людей у відео за фотографіями, зберігаючи рухи камери, склейки й оригінальний звук.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> У простому режимі `lib/simple.ts` адаптує `workflows/simple.api.json`: SAM 3.1 трекає ціль (за замовчуванням `person`), формує маску з налаштовуваним відступом (`tight`/`normal`/`loose`) і сірий манекен-референс руху для MiniMax H3; за потреби вирізаються вузли Hat fix або No lip-sync, підтримується попередня перевірка маски (`workflows/mask.api.json`) та вибір фрагмента відео (`Whole`, `Start`, `Middle`, `End`). У розширеному режимі `lib/advanced.ts` працює з 1–4 фотографіями (`workflows/advanced.api.json` або двопрохідним `workflows/advanced_maxq.api.json`), де Qwen3-VL маркує SAM-треки за ролями. Для монтажних роликів без жорстких склейок `lib/montage.ts` додає попередній перегляд `Find people` (`workflows/people.api.json`) зі збереженням треків у `.npz` і рендер у `workflows/montage.api.json`.</div>
+              <ul class="clean-list">
+                <li>Підтримка 5 пресетів роздільності (480p–1080p) і кастомного розміру 256–2048 px із центр-кропом</li>
+                <li>Налаштування розміру референсу руху (512, 768 або 1376 px), прапорці Hat fix та No lip-sync</li>
+                <li>Окремий крок `Find people` дозволяє вручну перевірити й призначити фото кожній появі людини в монтажі</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/simple.ts" target="_blank" rel="noreferrer">lib/simple.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/advanced.ts" target="_blank" rel="noreferrer">lib/advanced.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/montage.ts" target="_blank" rel="noreferrer">lib/montage.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/simple.api.json" target="_blank" rel="noreferrer">workflows/simple.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/advanced.api.json" target="_blank" rel="noreferrer">workflows/advanced.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/advanced_maxq.api.json" target="_blank" rel="noreferrer">workflows/advanced_maxq.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/montage.api.json" target="_blank" rel="noreferrer">workflows/montage.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/people.api.json" target="_blank" rel="noreferrer">workflows/people.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/mask.api.json" target="_blank" rel="noreferrer">workflows/mask.api.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Редагування об&#39;єктів і фону з інтерактивним редактором масок та ключових кадрів</h3>
+              </div>
+              <p>Дозволяє змінювати, видаляти або додавати об&#39;єкти й замінювати фон у відео з точним контролем області редагування.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `lib/object.ts` трансформує граф `workflows/object.api.json` під чотири сценарії (`change`, `remove`, `background`, `add`): у `change` SAM трекає обличчя чи речі через кому з опціональним домальовуванням зони пензлем (`parsePaint`, до 64 RLE-ключових кадрів); у `background` інвертується маска людини, а фон замінюється на розмитий сірий рух камери; у `remove` прибирається відео-референс, щоб не з&#39;являвся сірий силует; у `add` використовується ручне розміщення прямокутниками з інтерполяцією між кадрами (`parsePlacement`, `placementAt`). Візуальне малювання масок і рамок у браузері реалізоване на HTML5 Canvas у `components/object-placement.tsx`.</div>
+              <ul class="clean-list">
+                <li>Чотири режими: Change, Remove, Background і Add із підтримкою референсного зображення</li>
+                <li>Canvas-інструмент у браузері для пензля/гумки масок і анімованих keyframe-прямокутників</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/object.ts" target="_blank" rel="noreferrer">lib/object.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/components/object-placement.tsx" target="_blank" rel="noreferrer">components/object-placement.tsx</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/object.api.json" target="_blank" rel="noreferrer">workflows/object.api.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Пайплайн From picture із FLUX.3 Klein relighting та SolarRenderer</h3>
+              </div>
+              <p>Поєднує кадр відео та фото персонажа в єдиний референсний кадр із новим освітленням, описує дію через VLM і генерує відео без контекст-циклу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Компонент `components/from-picture.tsx` і маршрут `app/api/picture/route.ts` оркеструють три етапи через `lib/picture.ts` і чотири графи в `workflows/picture/`. Спершу FLUX.3 Klein ставить персонажа в позу кадру відео (`from_picture_prepare_flux3.api.json`) з опціональним переосвітленням (`applyRelight` / `applyFrameRelight`) за одним із 17 вбудованих світлових пресетів (`LIGHT_LOOKS`: Cold beam, Golden halo, Venetian blinds, Firelight тощо) або власним описом, використовуючи промпт-апсемплер Qwen. Далі VLM переглядає фрагмент відео та складає редагований опис дії (`from_picture_describe_flux3.api.json`). На фінальному етапі рендер запускається з Metric3D normal-map guidance через 4-кроковий SolarRenderer (rank 384 або 64, `from_picture_solar_flux3.api.json`) або нативний MiniMax H3 (`from_picture_motion_flux3.api.json`) тривалістю до 15 секунд.</div>
+              <ul class="clean-list">
+                <li>17 готових світлових схем із прикладами у `public/relight/` плюс режим переосвітлення самої людини з відео</li>
+                <li>Вибір між швидким 4-кроковим SolarRenderer (rank 384/64) та стандартним H3-рендерером</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/picture.ts" target="_blank" rel="noreferrer">lib/picture.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/picture/route.ts" target="_blank" rel="noreferrer">app/api/picture/route.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/components/from-picture.tsx" target="_blank" rel="noreferrer">components/from-picture.tsx</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/picture/from_picture_prepare_flux3.api.json" target="_blank" rel="noreferrer">workflows/picture/from_picture_prepare_flux3.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/picture/from_picture_describe_flux3.api.json" target="_blank" rel="noreferrer">workflows/picture/from_picture_describe_flux3.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/picture/from_picture_motion_flux3.api.json" target="_blank" rel="noreferrer">workflows/picture/from_picture_motion_flux3.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/picture/from_picture_solar_flux3.api.json" target="_blank" rel="noreferrer">workflows/picture/from_picture_solar_flux3.api.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Постобробка готових відео: реставрація облич і кольорокорекція</h3>
+              </div>
+              <p>Домальовує дрібні обличчя у високій деталізації та пом&#39;якшує надмірну контрастність відео після MiniMax H3.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Режим **Fix faces** (`lib/face.ts`, `workflows/face.api.json`) відстежує обличчя потрібної людини через InsightFace і YOLO, вирізає його у 512×512, ділить на незалежні фрагменти з перекриттям (`H3FaceChunks`, за замовчуванням 6.5 с), перемальовує маску обличчя в режимі `photo` (максимальна схожість) або `mouth` (збереження міміки й рухів рота) і вклеює назад зі збереженням аудіо. Режим **Fix colours** (`lib/color.ts`, `workflows/color.api.json`) не запускає дифузію H3, а застосовує Image Detail Contrast (за замовчуванням -0.20) і DCTL Tone Mapper від Orion4D із вбудованим пресетом `H3 soft` або пресетами ComfyUI через `/api/presets`.</div>
+              <ul class="clean-list">
+                <li>Незалежні фрагменти у Fix faces запобігають дрейфу кольору, а крупні плани автоматично пропускаються</li>
+                <li>Гнучкий тонмапінг із 5 режимами (`Filmic Soft`, `Filmic Strong`, `ACES Approx`, `Reinhard`, `Cineon-ish`) і завантаженням пресетів Orion4D</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/face.ts" target="_blank" rel="noreferrer">lib/face.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/color.ts" target="_blank" rel="noreferrer">lib/color.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/presets/route.ts" target="_blank" rel="noreferrer">app/api/presets/route.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/face.api.json" target="_blank" rel="noreferrer">workflows/face.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/color.api.json" target="_blank" rel="noreferrer">workflows/color.api.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Гнучке керування моделями, LoRA-ланцюжками, Spectrum і перевіркою середовища</h3>
+              </div>
+              <p>Підміняє компоненти моделей, складає до 4 LoRA, вмикає прискорення Spectrum і перед запуском діагностує відсутні ноди чи файли в ComfyUI.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `lib/model.ts` динамічно налаштовує в графі базову дифузійну модель, Qwen3-VL 32B text encoder, відео/аудіо VAE, візуальний описувач (вибір на стартовому екрані `components/welcome.tsx`: Qwen3-VL 8B INT8, Qwen3-VL 4B FP8, Gemma 4 E2B INT8 тощо), будує послідовний ланцюжок до 4 LoRA, ізолює кеш кліпів FNV-хешем при зміні компонентів і може вбудовувати прискорення `SpectrumApplyMiniMaxH3` (коли вимкнені speed-LoRA). Перед кожним відправленням `lib/setup.ts` і `/api/setup` опитують `/object_info/&lt;Node&gt;` лише для активних нод обрізаного графа та перевіряють маршрут `/websocket_reconnect_fix`, повертаючи точний список відсутніх кастомних паків із посиланнями та файлів моделей із цільовими теками.</div>
+              <ul class="clean-list">
+                <li>Точковий запит `/object_info/&lt;type&gt;` замість повного каталогу уникає 20-секундних затримок на великих інсталяціях ComfyUI</li>
+                <li>Автоматичне виявлення speed-LoRA (DMAD, Turbo, LightX2V) із захистом від конфлікту зі Spectrum</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/model.ts" target="_blank" rel="noreferrer">lib/model.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/setup.ts" target="_blank" rel="noreferrer">lib/setup.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/setup/route.ts" target="_blank" rel="noreferrer">app/api/setup/route.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/models/route.ts" target="_blank" rel="noreferrer">app/api/models/route.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/components/welcome.tsx" target="_blank" rel="noreferrer">components/welcome.tsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Живий прогрес через SSE, розбір циклів кліпів і патч проксі</h3>
+              </div>
+              <p>Транслює в браузер поточну стадію генерації, номер кліпу, прогрес кроків і проміжні прев&#39;ю кадрів під час тривалої роботи.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Маршрут `app/api/jobs/[id]/events/route.ts` читає низькорівневий потік подій `ComfyLow.getJobEvents` (щоб не втрачати скидання прогресу між вузлами) і ретранслює його клієнту як `text/event-stream`. Модуль `lib/progress.ts` (`nodeDescriber`) розпізнає розгорнуті префікси вузлів циклу `MiniMaxH3ChainLoopStart`/`LoopEnd` (наприклад, `70.0.0.Recurse.0.0.64`) і перетворює їх на зрозумілі назви нод та номер кліпу. Оскільки стандартний `comfy-api-proxy 0.1.6` затримує проміжні файли до завершення задачі й тротлить зміну вузлів, репозиторій містить скрипт `patch_proxy.py` (автоматично викликається зі `start_openjutsu.bat`).</div>
+              <ul class="clean-list">
+                <li>Автоматичне додавання вузла `H3SoundtrackOrSilence` у `lib/comfy.ts` захищає воркфлоу від падіння на відео без аудіодоріжки</li>
+                <li>Облік посилань на завантажені асети (`hold`/`releaseWhenDone`) очищає тимчасові файли з проксі після завершення задачі</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/jobs/%5Bid%5D/events/route.ts" target="_blank" rel="noreferrer">app/api/jobs/[id]/events/route.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/progress.ts" target="_blank" rel="noreferrer">lib/progress.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/comfy.ts" target="_blank" rel="noreferrer">lib/comfy.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/patch_proxy.py" target="_blank" rel="noreferrer">patch_proxy.py</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/start_openjutsu.bat" target="_blank" rel="noreferrer">start_openjutsu.bat</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">7</span>
+                <h3 class="feature-name">Потокове завантаження файлів до 512 МБ і багаторівневий захист доступу</h3>
+              </div>
+              <p>Приймає великі відео на диск без буферизації в RAM, перевіряє сигнатури файлів і блокує небезпечний мережевий запуск без пароля.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `lib/http.ts` реалізує власний потоковий парсер `readFormData`, який пише `multipart/form-data` (до 512 МБ, до 16 файлів) одразу у тимчасові файли на диск (`StoredFile`), перевіряючи перші байти на сигнатури відео (`VIDEO_SIGNATURE`: MP4/MOV/MKV/WebM/AVI) і зображень (`IMAGE_SIGNATURE`: PNG/JPEG/WebP), санітизуючи імена під Windows-обмеження. Авторизація через HTTP Basic Auth (`OPENJUTSU_PASSWORD` від 12 символів, порівняння SHA-256 через `timingSafeEqual`) працює з експоненційним backoff після 5 невдалих спроб (та спільним лімітом 20 спроб), перевіркою same-origin (`Origin`/`Sec-Fetch-Site`), захистом від DNS rebinding у `proxy.ts` і fail-closed перевіркою сокетів у `instrumentation.ts` (відмова стартувати поза loopback без пароля).</div>
+              <ul class="clean-list">
+                <li>API-маршрути самі викликають `apiAccess()`, щоб middleware у `proxy.ts` не клонував тіло 512 МБ завантажень</li>
+                <li>У `lib/comfy.ts` запити `FormData` виконуються з `redirect: &#39;error&#39;`, аби `undici` не буферизував великий потік у пам&#39;яті</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/http.ts" target="_blank" rel="noreferrer">lib/http.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/proxy.ts" target="_blank" rel="noreferrer">proxy.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/instrumentation.ts" target="_blank" rel="noreferrer">instrumentation.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/jobs/route.ts" target="_blank" rel="noreferrer">app/api/jobs/route.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/jobs/%5Bid%5D/route.ts" target="_blank" rel="noreferrer">app/api/jobs/[id]/route.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/jobs/%5Bid%5D/outputs/%5BoutputId%5D/route.ts" target="_blank" rel="noreferrer">app/api/jobs/[id]/outputs/[outputId]/route.ts</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Openjutsu побудовано як тонкий повностековий Next.js 16 (App Router) застосунок із чітким розділенням на клієнтський інтерфейс (`components/`), серверні API-маршрути (`app/api/`), чисті модулі трансформації ComfyUI-графів (`lib/`) та еталонні API-експорти воркфлоу (`workflows/*.api.json`). Застосунок взаємодіє з локальним або хмарним ComfyUI двома каналами: для основних задач використовує `@comfyorg/sdk` через `comfy-api-proxy` (`COMFY_BASE_URL`), а для опитування списків моделей, пресетів, перевірки нод і багатоетапного режиму `From picture` напряму звертається до REST API ComfyUI (`COMFYUI_URL`). Кожен граф зберігається у максимально повному вигляді та детерміновано обрізається під налаштування запиту перед відправленням.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/page.tsx" target="_blank" rel="noreferrer">app/page.tsx</a></td><td>Коренева сторінка Next.js, що рендерить головний клієнтський інтерфейс `Openjutsu`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/instrumentation.ts" target="_blank" rel="noreferrer">instrumentation.ts</a></td><td>Стартовий хук Node.js у Next.js: перевіряє довжину `OPENJUTSU_PASSWORD` і блокує запуск без пароля на не-loopback адресах</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/proxy.ts" target="_blank" rel="noreferrer">proxy.ts</a></td><td>Next.js proxy-обробник на маршруті `/` для перевірки доступу без перехоплення великих API-завантажень</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/jobs/route.ts" target="_blank" rel="noreferrer">app/api/jobs/route.ts</a></td><td>Головний API-ендпоінт прийому multipart-завантажень, валідації параметрів і запуску задач у ComfyUI</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/picture/route.ts" target="_blank" rel="noreferrer">app/api/picture/route.ts</a></td><td>Окремий API-оркестратор триетапного режиму From picture (підготовка FLUX.3 Klein, VLM-опис, рендер відео)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/start_openjutsu.bat" target="_blank" rel="noreferrer">start_openjutsu.bat</a></td><td>Windows-лаунчер, що розгортає `.venv-proxy`, патчить `comfy-api-proxy`, збирає Next.js і запускає проксі з застосунком</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Клієнтський інтерфейс і редактори</strong>
+              <p style="margin-top:6px">Екран вибору візуального описувача, головна студія режимів, інтерфейс From picture з вибором освітлення та Canvas-редактор масок/прямокутників.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/page.tsx" target="_blank" rel="noreferrer">app/page.tsx</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/layout.tsx" target="_blank" rel="noreferrer">app/layout.tsx</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/components/openjutsu.tsx" target="_blank" rel="noreferrer">components/openjutsu.tsx</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/components/welcome.tsx" target="_blank" rel="noreferrer">components/welcome.tsx</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/components/from-picture.tsx" target="_blank" rel="noreferrer">components/from-picture.tsx</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/components/object-placement.tsx" target="_blank" rel="noreferrer">components/object-placement.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>API-шар, безпека та потоковий I/O</strong>
+              <p style="margin-top:6px">Авторизація з rate-limiting, same-origin контроль, потоковий парсинг multipart-файлів на диск, SSE-потік прогресу, проксування результатів і діагностика ComfyUI.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/http.ts" target="_blank" rel="noreferrer">lib/http.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/proxy.ts" target="_blank" rel="noreferrer">proxy.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/instrumentation.ts" target="_blank" rel="noreferrer">instrumentation.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/jobs/route.ts" target="_blank" rel="noreferrer">app/api/jobs/route.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/jobs/%5Bid%5D/route.ts" target="_blank" rel="noreferrer">app/api/jobs/[id]/route.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/jobs/%5Bid%5D/events/route.ts" target="_blank" rel="noreferrer">app/api/jobs/[id]/events/route.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/jobs/%5Bid%5D/outputs/%5BoutputId%5D/route.ts" target="_blank" rel="noreferrer">app/api/jobs/[id]/outputs/[outputId]/route.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/setup/route.ts" target="_blank" rel="noreferrer">app/api/setup/route.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/models/route.ts" target="_blank" rel="noreferrer">app/api/models/route.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/presets/route.ts" target="_blank" rel="noreferrer">app/api/presets/route.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Движок прунінгу воркфлоу та клієнт ComfyUI</strong>
+              <p style="margin-top:6px">Завантажує еталонні API-графи, автоматично підставляє тишу для відео без аудіо, обрізає невикористані гілки під кожен режим, налаштовує моделі/LoRA/Spectrum і керує життєвим циклом асетів.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/comfy.ts" target="_blank" rel="noreferrer">lib/comfy.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/simple.ts" target="_blank" rel="noreferrer">lib/simple.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/advanced.ts" target="_blank" rel="noreferrer">lib/advanced.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/montage.ts" target="_blank" rel="noreferrer">lib/montage.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/object.ts" target="_blank" rel="noreferrer">lib/object.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/face.ts" target="_blank" rel="noreferrer">lib/face.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/color.ts" target="_blank" rel="noreferrer">lib/color.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/model.ts" target="_blank" rel="noreferrer">lib/model.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/setup.ts" target="_blank" rel="noreferrer">lib/setup.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/progress.ts" target="_blank" rel="noreferrer">lib/progress.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Пайплайн From picture і FLUX.3 Relighting</strong>
+              <p style="margin-top:6px">Управляє підготовкою кадру в FLUX.3 Klein із 17 світловими схемами, описом руху через VLM та рендером у SolarRenderer чи MiniMax H3.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/picture.ts" target="_blank" rel="noreferrer">lib/picture.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/picture/route.ts" target="_blank" rel="noreferrer">app/api/picture/route.ts</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/picture/from_picture_prepare_flux3.api.json" target="_blank" rel="noreferrer">workflows/picture/from_picture_prepare_flux3.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/picture/from_picture_describe_flux3.api.json" target="_blank" rel="noreferrer">workflows/picture/from_picture_describe_flux3.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/picture/from_picture_motion_flux3.api.json" target="_blank" rel="noreferrer">workflows/picture/from_picture_motion_flux3.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/picture/from_picture_solar_flux3.api.json" target="_blank" rel="noreferrer">workflows/picture/from_picture_solar_flux3.api.json</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Еталонні ComfyUI-воркфлоу та утиліти проксі</strong>
+              <p style="margin-top:6px">Готові API-експорти графів для всіх режимів генерації/постобробки та патчер `comfy-api-proxy` для живої доставки подій.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/simple.api.json" target="_blank" rel="noreferrer">workflows/simple.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/advanced.api.json" target="_blank" rel="noreferrer">workflows/advanced.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/advanced_maxq.api.json" target="_blank" rel="noreferrer">workflows/advanced_maxq.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/montage.api.json" target="_blank" rel="noreferrer">workflows/montage.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/object.api.json" target="_blank" rel="noreferrer">workflows/object.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/mask.api.json" target="_blank" rel="noreferrer">workflows/mask.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/people.api.json" target="_blank" rel="noreferrer">workflows/people.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/face.api.json" target="_blank" rel="noreferrer">workflows/face.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/workflows/color.api.json" target="_blank" rel="noreferrer">workflows/color.api.json</a><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/patch_proxy.py" target="_blank" rel="noreferrer">patch_proxy.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. На старті сервера `instrumentation.ts` перевіряє мережеві сокети й вимоги до `OPENJUTSU_PASSWORD`, а при відкритті інтерфейсу `components/welcome.tsx` підвантажує список встановлених моделей ComfyUI через `/api/models`.</li>
+            <li>2. Перед відправленням задачі клієнт звертається до `POST /api/setup`: `lib/setup.ts` будує обрізаний граф для вибраного режиму й перевіряє наявність потрібних нод, моделей і `/websocket_reconnect_fix` у ComfyUI.</li>
+            <li>3. Користувач відправляє відео, фото та налаштування на `POST /api/jobs` (або `/api/picture`): `lib/http.ts` перевіряє доступ і потоково зберігає файли на диск із валідацією бінарних сигнатур.</li>
+            <li>4. `lib/comfy.ts` завантажує відповідний `workflows/*.api.json`, за потреби додає `H3SoundtrackOrSilence`, застосовує профільний прунер (`lib/simple.ts`, `advanced.ts`, `montage.ts`, `object.ts`, `face.ts`, `color.ts`) і `lib/model.ts` (моделі, LoRA-ланцюжок, Spectrum).</li>
+            <li>5. Асети завантажуються у `comfy-api-proxy` через `@comfyorg/sdk` (із підрахунком посилань для автоочищення), а граф ставиться в чергу ComfyUI.</li>
+            <li>6. Клієнт підключається до `GET /api/jobs/[id]/events` (SSE): сервер транслює прогрес із `ComfyLow.getJobEvents`, розшифровуючи номери кліпів і назви вузлів через `lib/progress.ts` та передаючи проміжні прев&#39;ю зображень.</li>
+            <li>7. Після завершення генерації результат (MP4 або JSON зі списком треків) віддається через `/api/jobs/[id]/outputs/[outputId]`, а фонова функція `releaseWhenDone` видаляє тимчасові вхідні асети з проксі.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/components/openjutsu.tsx" target="_blank" rel="noreferrer">components/openjutsu.tsx</a></td><td>Головний клієнтський компонент студії з перемиканням усіх режимів, налаштуваннями моделей, прогресом і переглядом результатів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/comfy.ts" target="_blank" rel="noreferrer">lib/comfy.ts</a></td><td>Інтеграція з `@comfyorg/sdk` та ComfyUI REST API: завантаження графів, ін&#39;єкція тиші, подача задач і очищення асетів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/http.ts" target="_blank" rel="noreferrer">lib/http.ts</a></td><td>Потоковий парсер `multipart/form-data` на диск, перевірка сигнатур відео/зображень, Basic Auth із backoff та same-origin захист</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/simple.ts" target="_blank" rel="noreferrer">lib/simple.ts</a></td><td>Прунінг графів простого swap та перевірки маски, розрахунок роздільності/кропу, керування відрізком відео, Hat fix і No lip-sync</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/advanced.ts" target="_blank" rel="noreferrer">lib/advanced.ts</a></td><td>Прунінг багатоосібної заміни (1–4 персонажі) за назвами вузлів і видалення невикористаних гілок фотографій</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/montage.ts" target="_blank" rel="noreferrer">lib/montage.ts</a></td><td>Логіка монтажного режиму та попереднього аналізу `Find people` із фільтрацією коротких/дрібних появ і передачею `.npz`-треків</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/object.ts" target="_blank" rel="noreferrer">lib/object.ts</a></td><td>Трансформація воркфлоу редагування об&#39;єктів (`change`, `remove`, `background`, `add`), валідація RLE-масок і інтерполяція keyframe-рамок</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/picture.ts" target="_blank" rel="noreferrer">lib/picture.ts</a></td><td>Конфігурація пайплайну From picture, 17 пресетів освітлення FLUX.3 Klein (`LIGHT_LOOKS`), промпт-апсемплер і перемикач SolarRenderer/H3</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/model.ts" target="_blank" rel="noreferrer">lib/model.ts</a></td><td>Динамічна підміна моделей, побудова ланцюжка до 4 LoRA, ізоляція кешу кліпів і вбудовування прискорення Spectrum</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/setup.ts" target="_blank" rel="noreferrer">lib/setup.ts</a></td><td>Передзапускова діагностика активного графа проти ComfyUI `/object_info/&lt;type&gt;` із мапінгом відсутніх нод на паки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/lib/progress.ts" target="_blank" rel="noreferrer">lib/progress.ts</a></td><td>Декодування ідентифікаторів розгорнутих вузлів циклу кліпів (`MiniMaxH3ChainLoopStart`/`LoopEnd`) у назви стадій і номери кліпів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/jobs/route.ts" target="_blank" rel="noreferrer">app/api/jobs/route.ts</a></td><td>Серверний обробник завантаження й валідації запитів для всіх основних режимів генерації та постобробки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/jobs/%5Bid%5D/events/route.ts" target="_blank" rel="noreferrer">app/api/jobs/[id]/events/route.ts</a></td><td>SSE-стрим живого прогресу, статусу черги та проміжних прев&#39;ю зображень із `ComfyLow`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/app/api/picture/route.ts" target="_blank" rel="noreferrer">app/api/picture/route.ts</a></td><td>API-оркестратор етапів підготовки кадру, VLM-опису та відеорендеру в режимі From picture</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/instrumentation.ts" target="_blank" rel="noreferrer">instrumentation.ts</a></td><td>Fail-closed перевірка під час старту Next.js на обов&#39;язкову наявність пароля поза `localhost`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/patch_proxy.py" target="_blank" rel="noreferrer">patch_proxy.py</a></td><td>Патч для `comfy-api-proxy 0.1.6`, що виправляє втрату змін вузлів і затримку проміжних прев&#39;ю</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Залежності та скрипти проєкту (Next.js 16, React 19, TypeScript 7, `@comfyorg/sdk`, вбудовані тести `node --test`)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Next.js 16</span> <span class="badge badge-accent" style="margin:2px">React 19</span> <span class="badge badge-accent" style="margin:2px">Node.js</span> <span class="badge badge-accent" style="margin:2px">@comfyorg/sdk</span> <span class="badge badge-accent" style="margin:2px">ComfyUI</span> <span class="badge badge-accent" style="margin:2px">MiniMax H3</span> <span class="badge badge-accent" style="margin:2px">SAM 3.1</span> <span class="badge badge-accent" style="margin:2px">Qwen3-VL</span> <span class="badge badge-accent" style="margin:2px">FLUX.3 Klein</span> <span class="badge badge-accent" style="margin:2px">SolarRenderer</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js &gt;=22.6.0</code> <code>Python (для comfy-api-proxy та ComfyUI)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm</code> <code>pip</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">ComfyUI (локально на 127.0.0.1:8188 або Comfy Developer Platform)</span> <span class="badge badge-sky" style="margin:2px">comfy-api-proxy (локальний проксі API v2 на 127.0.0.1:8189)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>COMFY_BASE_URL</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>COMFY_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>COMFYUI_URL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OPENJUTSU_PASSWORD</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: D3voz/openjutsu (main @ 7fe118b)</span>
+      <span>Останній коміт: 30 жовт. 2026 р. · Зібрано: 5 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

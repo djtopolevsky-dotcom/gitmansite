@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>kajisho5/ffmpeg-skill — опис функцій і архітектури</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">AI-інструменти та автоматизація відеомонтажу</p>
+      <h1>kajisho5/ffmpeg-skill</h1>
+      <p class="lead">Локальний відео- та аудіоредактор для агентів програмування з 41 інструментом FFmpeg, самогенерованим контрактом SPEC та MCP-сервером</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Local video editor for coding agents: 41 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 14 466</span>
+        <span class="badge">Гілка: main @ 213d61c</span>
+        <span class="badge">Проаналізовано: 5 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/kajisho5/ffmpeg-skill" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://www.npmjs.com/package/ffmpeg-skill" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (8)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>ffmpeg-skill надає агентам програмування (Claude Code, Cursor, Codex, Gemini CLI та будь-яким MCP-клієнтам) структурований локальний відео- й аудіоредактор на базі стандартної бібліотеки Python і локального FFmpeg 6.1+ без хмарних сервісів, API-ключів чи сторонніх Python-залежностей. Замість генерації довільних shell-рядків агент викликає типізовані скрипти за дисципліною «probe → lossless edit → check → verify → look», де кожна дія повертає структурований JSON і ніколи не перезаписує вихідні файли. Унікальною рисою проєкту є патерн SPEC (Self-Producing Execution Contract): схеми аргументів у машиночитаному контракті та stdio MCP-сервері автоматично зчитуються під час виконання безпосередньо з argparse-парсерів кожного інструмента.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники, які використовують Claude Code, Cursor, Codex або MCP-клієнти для локального монтажу медіа</li>
+            <li>Автори мультиагентних пайплайнів відеовиробництва, яким потрібен детермінований шар виконання з контрактом</li>
+            <li>Креатори та відеомонтажери, яким потрібна пакетна підготовка роликів під соцмережі, подкасти й EBU R128</li>
+            <li>Інженери медіасистем, які цінують верифікацію результатів, безпечний запуск FFmpeg без shell і відсутність хмарних залежностей</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#ffmpeg</span><span class="tag">#mcp-server</span><span class="tag">#agent-skills</span><span class="tag">#video-editing</span><span class="tag">#audio-processing</span><span class="tag">#captions</span><span class="tag">#loudness</span><span class="tag">#python</span><span class="tag">#local-first</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Самогенерований контракт SPEC і діагностика можливостей (contract / doctor)</h3>
+              </div>
+              <p>Машиночитаний опис усіх 41 інструмента (плюс аліас crop), чиї input_schema будуються в рантаймі з живих argparse-парсерів без ручного дублювання.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> scripts/_contract.py перехоплює parse_args() кожного публічного скрипту в scripts/, витягує прапорці, типи, вибори, позиційні аргументи й взаємовиключні групи, та об&#39;єднує їх із метаданими TOOL_META (роль, вихідна схема, потрібні компоненти FFmpeg, політика верифікації, стабільність stable/beta). Команда doctor інспектує ffmpeg -encoders/-decoders/-filters/-bsfs і позначає незчитані можливості як unknown замість хибного missing, а tests/test_contract.py блокує будь-який дрейф у CI.</div>
+              <ul class="clean-list">
+                <li>Версія контракту 2.0 відокремлена від версії пакета 4.40.8; підтримується вибірка окремих інструментів через --tool NAME</li>
+                <li>12 базових інструментів мають гарантію стабільності stable у гілці 4.x, ще 29 — beta із прозорою політикою deprecation</li>
+                <li>Режим --plan FILE зберігає dry-run із відбитками вхідних файлів, а render.py відмовляється запускати план, якщо входи змінилися</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_contract.py" target="_blank" rel="noreferrer">scripts/_contract.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/docs/contract.md" target="_blank" rel="noreferrer">docs/contract.md</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/tests/test_contract.py" target="_blank" rel="noreferrer">tests/test_contract.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">MCP-сервер поверх stdio, похідний від контракту</h3>
+              </div>
+              <p>Нульовий за залежностями JSON-RPC 2.0 MCP-сервер, який не тримає власної таблиці інструментів і будує tools/list безпосередньо з контракту.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> mcp/server.py під час запуску зчитує ToolSpecs із _contract.build(detect=False) під потокобезпечним блокуванням. За замовчуванням tools/list оголошує лише 12 ключових інструментів (~75.4 kB), щоб економити контекст LLM, тоді як FFMPEG_SKILL_MCP_TOOLS обирає підмножину, а FFMPEG_SKILL_MCP_FULL=1 відкриває всі 41 (при цьому tools/call приймає будь-який інструмент за назвою). Сервер підтримує progressToken із notifications/progress, анотації readOnlyHint/destructiveHint, безпечне екранування значень на &#39;-&#39; і 5 готових MCP-промптів (reel, podcast, multicam, delivery_check, hdr).</div>
+              <ul class="clean-list">
+                <li>FFMPEG_SKILL_ROOTS обмежує читання й запис дозволеними каталогами (помилка path_outside_roots)</li>
+                <li>Інструменти з readOnlyHint (probe, check, cropdetect) примусово блокують --plan через FFMPEG_SKILL_READ_ONLY=1</li>
+                <li>Зовнішня стеля таймауту (4× per-call + 60 с) гарантує завершення завислих дочірніх процесів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/mcp/server.py" target="_blank" rel="noreferrer">mcp/server.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/server.json" target="_blank" rel="noreferrer">server.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_contract.py" target="_blank" rel="noreferrer">scripts/_contract.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/runner.py" target="_blank" rel="noreferrer">scripts/_common/runner.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Монтаж без зайвого перекодування, Smart Cut і розумне видалення пауз</h3>
+              </div>
+              <p>Повний набір монтажних інструментів: lossless-нарізка, покадровий Smart Cut для H.264, склейка з J/L-cut, видалення тиші й слів-паразитів, рефреймінг і B-roll.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> cut.py за замовчуванням виконує stream copy зі збереженням edit-list, а в режимі --smart (scripts/_smartcut.py) перекодовує лише часткові GOP на межах розрізу з підбором параметрів під оригінал і перевіряє пакети та framemd5 перед заміною. silence.py ріже паузи з налаштовуваними полями (--speech-aware зберігає вдихи всередині речень, --filler прибирає слова-паразити за таймінгами слів). join.py підтримує stream copy, xfade та J/L-cut (--audio-lead/--audio-lag), fit.py виконує рефреймінг і динамічний --crop-path, а broll.py вставляє перебивки без зміни довжини A-roll.</div>
+              <ul class="clean-list">
+                <li>Снепінг точок різу до музичного біту через --snap beats на основі scenes.py --beats</li>
+                <li>Таймкоди приймаються у секундах, mm:ss, hh:mm:ss.fff або SMPTE hh:mm:ss:ff@fps</li>
+                <li>Додаткові інструменти для сферичного 360° відео (sphere), вирівнювання горизонту (straighten), стабілізації (stabilize), speedramp, redact, grid, reverse, freeze і loop</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/cut.py" target="_blank" rel="noreferrer">scripts/cut.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_smartcut.py" target="_blank" rel="noreferrer">scripts/_smartcut.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/join.py" target="_blank" rel="noreferrer">scripts/join.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/silence.py" target="_blank" rel="noreferrer">scripts/silence.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/fit.py" target="_blank" rel="noreferrer">scripts/fit.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/crop.py" target="_blank" rel="noreferrer">scripts/crop.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/cropdetect.py" target="_blank" rel="noreferrer">scripts/cropdetect.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/broll.py" target="_blank" rel="noreferrer">scripts/broll.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Субтитри, анімоване караоке, локальний ASR, графіка та колір</h3>
+              </div>
+              <p>Впаювання або муксинг субтитрів з урахуванням безпечних зон платформ, локальна транскрибація без хмари, бренд-кіти, моушн-графіка та HDR→SDR.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> caption.py працює з SRT, ASS і розміченим текстом, переносить рядки за фразами (scripts/_common/text.py), автоматично підбирає шрифт під писемність (включно з CJK та bidi), зменшує кегль (--fit-size) замість розриву речень і рендерить пословне караоке через libass (scripts/_ass_overlay.py) із підтримкою кольорових емодзі. Опційна транскрибація (_common/asr.py) маршрутизує локальні рушії parakeet-mlx, parakeet.cpp, whisper.cpp, faster-whisper або openai-whisper. overlay.py, graphics.py та color.py забезпечують PiP, хромакей, нижні титри, альфа-канали (--keep-alpha), 3D LUT і тонмапінг Dolby Vision/HDR10/HLG у BT.709.</div>
+              <ul class="clean-list">
+                <li>Сувора інваріантність тексту: субтитри впаюються дослівно, ніколи не переписуються для підгонки</li>
+                <li>Режим --mode mux додає кілька мовних доріжок (mov_text, srt, webvtt) без перекодування відео й звуку</li>
+                <li>Підтримка --brand brand.json уніфікує шрифти, кольори, логотип і відступи між caption, overlay та graphics</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/caption.py" target="_blank" rel="noreferrer">scripts/caption.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_ass_overlay.py" target="_blank" rel="noreferrer">scripts/_ass_overlay.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/asr.py" target="_blank" rel="noreferrer">scripts/_common/asr.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/text.py" target="_blank" rel="noreferrer">scripts/_common/text.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/fonts.py" target="_blank" rel="noreferrer">scripts/_common/fonts.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/emoji.py" target="_blank" rel="noreferrer">scripts/_common/emoji.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/overlay.py" target="_blank" rel="noreferrer">scripts/overlay.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/graphics.py" target="_blank" rel="noreferrer">scripts/graphics.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/color.py" target="_blank" rel="noreferrer">scripts/color.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Аудіо як першокласний вхід, типізована динаміка, EBU R128 та мультикам</h3>
+              </div>
+              <p>Повноцінна робота з WAV, FLAC, MP3, M4A, OGG, Opus і MKA: очищення голосу, сайдчейн-дакінг, огинаюча гучності, параметричний EQ, двопрохідний loudnorm і синхронізація камер.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> audio.py реалізує типізований ланцюг обробки голосу (--voice light|medium|strong), FFT-шумодав, компресор/лімітер (включно з true-peak 4×)/гейт, розміщення музичної й ефектної підкладок із дакінгом, посемпльну огинаючу --gain-point та параметричний EQ (_common/eq.py) без прийняття сирих фільтр-рядків. loudness.py виконує двопрохідний EBU R128 із повторним вимірюванням і перекодуванням при перевищенні true-peak та генерацією кількох версій (--versions). sync.py обчислює зсув із точністю 1 мс на чистому Python (FFT + крос-кореляція) з корекцією дрейфу годинника, а multicam.py зводить кілька камер і перемикає плани за списком або гучністю.</div>
+              <ul class="clean-list">
+                <li>Синхронізація камер не потребує numpy/scipy — декодування в 8 кГц PCM і FFT реалізовані на стандартній бібліотеці Python</li>
+                <li>Автоматична перевірка кліпінгу після EQ (eq_peak) і повторна перевірка LUFS/dBTP після lossy-кодування</li>
+                <li>Підтримка іменованих багатомовних аудіодоріжок (--track FILE --track-name --track-lang)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/audio.py" target="_blank" rel="noreferrer">scripts/audio.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/loudness.py" target="_blank" rel="noreferrer">scripts/loudness.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/sync.py" target="_blank" rel="noreferrer">scripts/sync.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/multicam.py" target="_blank" rel="noreferrer">scripts/multicam.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/eq.py" target="_blank" rel="noreferrer">scripts/_common/eq.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Декларативний рендер проєктів, платформні шаблони та пакетна обробка</h3>
+              </div>
+              <p>Опис усього монтажу в одному project.json, 10 готових шаблонів під платформи з безпечними зонами, експорт таймлайнів у NLE і паралельна пакетна обробка тек.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> render.py виконує стадії clips → join → silence → fit → captions → graphics → overlays → audio → loudness → export → chapters → check із кешуванням етапів (--cache DIR), об&#39;єднаним однопрохідним рендером (fused path) для простих шаблонів і диференційним порівнянням проєктів (--compare-project). Усі специфікації платформ (YouTube, Shorts, Reels, TikTok, X, LinkedIn, Facebook, broadcast, podcast) живуть в єдиній таблиці scripts/_platforms.py, а export.py додатково підтримує ProRes, DNxHR, альфа-майстри та key-fill. batch.py застосовує рецепти або проєкти до теки з контент-хеш кешем, --jobs auto та режимом --watch.</div>
+              <ul class="clean-list">
+                <li>--template all рендерить одразу 7 відеоплатформ з одного монтажу і формує зведену таблицю _pack.md</li>
+                <li>--export-timeline вивантажує монтаж у .xml (Premiere/Resolve XMEML), .fcpxml (Final Cut), .edl або .otio</li>
+                <li>Суворий allowlist скриптів ALLOWED_STEP_SCRIPTS у batch.py захищає від довільного виконання шляхів із чужого batch.json</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/render.py" target="_blank" rel="noreferrer">scripts/render.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/batch.py" target="_blank" rel="noreferrer">scripts/batch.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_platforms.py" target="_blank" rel="noreferrer">scripts/_platforms.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/export.py" target="_blank" rel="noreferrer">scripts/export.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/templates/tiktok.json" target="_blank" rel="noreferrer">templates/tiktok.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/templates/reels.json" target="_blank" rel="noreferrer">templates/reels.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/templates/youtube.json" target="_blank" rel="noreferrer">templates/youtube.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/templates/podcast.json" target="_blank" rel="noreferrer">templates/podcast.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/templates/audiogram.json" target="_blank" rel="noreferrer">templates/audiogram.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">7</span>
+                <h3 class="feature-name">Верифікація якості, контакт-аркуші, HTML-звіти та інтерактивна сторінка рев&#39;ю</h3>
+              </div>
+              <p>Контур не-довіри до генерації: автоматична перевірка відповідності платформі, детекція дефектів, SSIM/PSNR-порівняння, контакт-аркуші для візуальної інспекції та локальний HTML-екран рев&#39;ю.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> probe.py вимірює VFR, HDR/Dolby Vision, Log-профілі та всі потоки. check.py видає таблицю PASS/WARN/FAIL із командами виправлення, виявляє чорні/завислі кадри, тишу, короткі аудіо-дропаути, поодинокі спалахи й плоский перший кадр (--content), контролює broadcast-рівні (--levels bt709|ebu-r103) та порівнює рендер із еталоном через SSIM/PSNR (--compare). look.py генерує PNG контакт-аркуші із затемненням UI-зон соцмереж (--safe) і broadcast-сітками (--guides), report.py збирає однофайловий HTML-звіт, verify.py проганяє весь ланцюг на реальних файлах пристроїв, а scripts/_review.py створює локальну інтерактивну сторінку рев&#39;ю (EN/JA/KO/ZH), де користувач клікає номер кліпу чи субтитру й копіює точну інструкцію назад агенту.</div>
+              <ul class="clean-list">
+                <li>Справжня перевірка цілісності файлу через output_identity ({size, mtime_ns}) і check.py --expect-identity</li>
+                <li>Розділення жорстких форматних помилок і рекомендаційних лімітів завантаження (basis: guidance)</li>
+                <li>Нейтралізація керівних і bidi-символів у повідомленнях помилок (scripts/_common/emit.py) проти prompt injection через імена файлів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/probe.py" target="_blank" rel="noreferrer">scripts/probe.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/check.py" target="_blank" rel="noreferrer">scripts/check.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/look.py" target="_blank" rel="noreferrer">scripts/look.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/report.py" target="_blank" rel="noreferrer">scripts/report.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/verify.py" target="_blank" rel="noreferrer">scripts/verify.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_review.py" target="_blank" rel="noreferrer">scripts/_review.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_review.html" target="_blank" rel="noreferrer">scripts/_review.html</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">8</span>
+                <h3 class="feature-name">Крос-агентний інсталятор і мультиплатформні маніфести плагінів</h3>
+              </div>
+              <p>Єдина точка входу npx ffmpeg-skill для встановлення навички в Claude Code, Cursor, Codex, проєктні директорії та налаштування FFmpeg, плюс готові маніфести для екосистем агентів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> bin/install.js копіює лише allowlist файлів із package.json (2.5 MB замість 17 MB git-репозиторію), перевіряє версії Python 3.10+ і FFmpeg 6.1+, шукає бінарники лише в абсолютних шляхах PATH (захист від підміни в поточному каталозі Windows) і надає підкоманди setup, doctor, contract, mcp та review. Репозиторій також містить готові маніфести плагінів і розширень для Claude Code, Cursor, Codex і Gemini CLI.</div>
+              <ul class="clean-list">
+                <li>npx ffmpeg-skill setup автоматично знаходить встановлені агенти, ставить FFmpeg через brew/winget/apt (якщо не передано --no-ffmpeg) і запускає doctor</li>
+                <li>Фіксує попередження про депрекацію Python 3.10 (видалення у 5.0.0) синхронно між інсталятором і _contract.py</li>
+                <li>Спроєктований як «руки» у ширшій екосистемі відео-навичок із односпрямованою залежністю через контракт</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/bin/install.js" target="_blank" rel="noreferrer">bin/install.js</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/package.json" target="_blank" rel="noreferrer">package.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/.cursor-plugin/plugin.json" target="_blank" rel="noreferrer">.cursor-plugin/plugin.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/.codex-plugin/plugin.json" target="_blank" rel="noreferrer">.codex-plugin/plugin.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/gemini-extension.json" target="_blank" rel="noreferrer">gemini-extension.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/emit.py" target="_blank" rel="noreferrer">scripts/_common/emit.py</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Архітектура побудована навколо чотирьох ізольованих шарів без жодної сторонньої Python-залежності. На верхньому рівні живе двоярусна інструкція для агентів (SKILL.md + ліниво завантажувані довідники в references/) та Node.js-інсталятор bin/install.js. Нижче — 41 незалежний CLI-скрипт у scripts/*.py, кожен із яких реалізує одну типізовану операцію через спільне ядро scripts/_common/ (запуск процесів без shell, блокування й атомарне розміщення виводів, зондування медіа, прийняття рішень, структурована емісія JSON і локальний ASR). Меташар представлений модулями scripts/_contract.py (SPEC-генератор схем із argparse і doctor) та scripts/_platforms.py (єдина таблиця платформних специфікацій і безпечних зон). Транспорт mcp/server.py є тонкою stdio JSON-RPC обгорткою без власних схем, яка транслює контракт у MCP-інструменти та запускає скрипти як ізольовані процеси.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a></td><td>Компактний вхідний посібник для агентів програмування: порядок дій, маршрутизація запитів у скрипти, формат звіту та однорядкові застереження</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/bin/install.js" target="_blank" rel="noreferrer">bin/install.js</a></td><td>CLI-обгортка пакета npm (npx ffmpeg-skill): встановлення/оновлення навички в агенти та делегування команд setup, doctor, contract, mcp і review</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/mcp/server.py" target="_blank" rel="noreferrer">mcp/server.py</a></td><td>Stdio JSON-RPC 2.0 MCP-сервер, що динамічно формує tools/list із контракту, запускає скрипти через tools/call, стримить прогрес і надає 5 workflow-промптів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_contract.py" target="_blank" rel="noreferrer">scripts/_contract.py</a></td><td>Генератор машиночитаного контракту (contract --json) із живих argparse-парсерів і діагностичний інспектор можливостей FFmpeg (doctor)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/render.py" target="_blank" rel="noreferrer">scripts/render.py</a></td><td>Декларативний оркестратор повного монтажу з project.json або платформних шаблонів із кешем етапів, однопрохідним рендером і експортом NLE-таймлайнів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_review.py" target="_blank" rel="noreferrer">scripts/_review.py</a></td><td>Генератор автономної локальної HTML-сторінки рев&#39;ю з прев&#39;ю-кадрами, таймлайном, безпечними зонами та конструктором правок для агента</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Інсталятор і маніфести агентів</strong>
+              <p style="margin-top:6px">Дистрибуція навички через npm і платформні реєстри (Claude Code, Cursor, Codex, Gemini CLI, MCP Registry) з перевіркою середовища.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/bin/install.js" target="_blank" rel="noreferrer">bin/install.js</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/package.json" target="_blank" rel="noreferrer">package.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/server.json" target="_blank" rel="noreferrer">server.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/.cursor-plugin/plugin.json" target="_blank" rel="noreferrer">.cursor-plugin/plugin.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/.codex-plugin/plugin.json" target="_blank" rel="noreferrer">.codex-plugin/plugin.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/gemini-extension.json" target="_blank" rel="noreferrer">gemini-extension.json</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Контракт SPEC і єдина таблиця платформ</strong>
+              <p style="margin-top:6px">Одинарне джерело істини для схем CLI/MCP, можливостей FFmpeg, версіонування стабільності та специфікацій соцмереж із безпечними зонами UI.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_contract.py" target="_blank" rel="noreferrer">scripts/_contract.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_platforms.py" target="_blank" rel="noreferrer">scripts/_platforms.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/docs/contract.md" target="_blank" rel="noreferrer">docs/contract.md</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/references/architecture.md" target="_blank" rel="noreferrer">references/architecture.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Спільне ядро виконання та безпеки (_common)</strong>
+              <p style="margin-top:6px">Безпечний запуск FFmpeg/FFprobe без shell, таймаути й обробка сигналів, захист вихідних файлів, зондування, формування JSON-документів, типографіка, шрифти, емодзі, EQ та локальний ASR.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/runner.py" target="_blank" rel="noreferrer">scripts/_common/runner.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/emit.py" target="_blank" rel="noreferrer">scripts/_common/emit.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/probe.py" target="_blank" rel="noreferrer">scripts/_common/probe.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/decision.py" target="_blank" rel="noreferrer">scripts/_common/decision.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/asr.py" target="_blank" rel="noreferrer">scripts/_common/asr.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/color.py" target="_blank" rel="noreferrer">scripts/_common/color.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/eq.py" target="_blank" rel="noreferrer">scripts/_common/eq.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/text.py" target="_blank" rel="noreferrer">scripts/_common/text.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/fonts.py" target="_blank" rel="noreferrer">scripts/_common/fonts.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/emoji.py" target="_blank" rel="noreferrer">scripts/_common/emoji.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/placement.py" target="_blank" rel="noreferrer">scripts/_common/placement.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/timeline.py" target="_blank" rel="noreferrer">scripts/_common/timeline.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Інструменти аналізу, монтажу, аудіо й картинки</strong>
+              <p style="margin-top:6px">41 спеціалізований скрипт для інспекції, lossless/smart-нарізки, видалення пауз, рефреймінгу, субтитрів, оверлеїв, кольору, аудіо-міксу, гучності та синхронізації.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/probe.py" target="_blank" rel="noreferrer">scripts/probe.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/scenes.py" target="_blank" rel="noreferrer">scripts/scenes.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/cut.py" target="_blank" rel="noreferrer">scripts/cut.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_smartcut.py" target="_blank" rel="noreferrer">scripts/_smartcut.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/join.py" target="_blank" rel="noreferrer">scripts/join.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/silence.py" target="_blank" rel="noreferrer">scripts/silence.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/fit.py" target="_blank" rel="noreferrer">scripts/fit.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/broll.py" target="_blank" rel="noreferrer">scripts/broll.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/caption.py" target="_blank" rel="noreferrer">scripts/caption.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_ass_overlay.py" target="_blank" rel="noreferrer">scripts/_ass_overlay.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/overlay.py" target="_blank" rel="noreferrer">scripts/overlay.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/graphics.py" target="_blank" rel="noreferrer">scripts/graphics.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/color.py" target="_blank" rel="noreferrer">scripts/color.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/audio.py" target="_blank" rel="noreferrer">scripts/audio.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/sync.py" target="_blank" rel="noreferrer">scripts/sync.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/loudness.py" target="_blank" rel="noreferrer">scripts/loudness.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Оркестрація, доставка та шаблони</strong>
+              <p style="margin-top:6px">Багатоетапний рендер проєктів, експорт пресетів (соцмережі, ProRes/DNxHR, альфа-майстри), пакетна обробка тек, мультикам і 10 JSON-шаблонів доставки.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/render.py" target="_blank" rel="noreferrer">scripts/render.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/export.py" target="_blank" rel="noreferrer">scripts/export.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/batch.py" target="_blank" rel="noreferrer">scripts/batch.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/multicam.py" target="_blank" rel="noreferrer">scripts/multicam.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/templates/tiktok.json" target="_blank" rel="noreferrer">templates/tiktok.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/templates/reels.json" target="_blank" rel="noreferrer">templates/reels.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/templates/youtube.json" target="_blank" rel="noreferrer">templates/youtube.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/templates/podcast.json" target="_blank" rel="noreferrer">templates/podcast.json</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/templates/audiogram.json" target="_blank" rel="noreferrer">templates/audiogram.json</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Транспорт MCP, верифікація, рев&#39;ю та тестування</strong>
+              <p style="margin-top:6px">Stdio MCP-адаптер, автоматичні перевірки відповідності й контенту, візуальні контакт-аркуші, інтерактивна HTML-сторінка рев&#39;ю, контрактні тести та фазинг парсерів.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/mcp/server.py" target="_blank" rel="noreferrer">mcp/server.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/check.py" target="_blank" rel="noreferrer">scripts/check.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/look.py" target="_blank" rel="noreferrer">scripts/look.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/report.py" target="_blank" rel="noreferrer">scripts/report.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/verify.py" target="_blank" rel="noreferrer">scripts/verify.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_review.py" target="_blank" rel="noreferrer">scripts/_review.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_review.html" target="_blank" rel="noreferrer">scripts/_review.html</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/tests/test_contract.py" target="_blank" rel="noreferrer">tests/test_contract.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/fuzz/json_input_fuzzer.py" target="_blank" rel="noreferrer">fuzz/json_input_fuzzer.py</a><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/fuzz/timeline_xml_fuzzer.py" target="_blank" rel="noreferrer">fuzz/timeline_xml_fuzzer.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Агент зчитує SKILL.md (або MCP-клієнт отримує динамічний tools/list від mcp/server.py, побудований із scripts/_contract.py) і обирає типізований інструмент або шаблон render.py.</li>
+            <li>Для складних доставок чи незнайомого матеріалу викликається probe.py (або вбудований probe у writing-інструменті), який вимірює реальні fps/VFR, розміри, колірний простір, HDR і аудіодоріжки.</li>
+            <li>За потреби формується план через --dry-run --json або --plan FILE (з відбитками входів), щоб перевірити команди FFmpeg і набір потрібних компонентів до запису файлів.</li>
+            <li>scripts/_common/runner.py перевіряє FFMPEG_SKILL_ROOTS, забороняє перезапис вхідного файлу, запускає FFmpeg напряму списком аргументів без shell під контролем таймауту й сигналів та атомарно розміщує новий артефакт.</li>
+            <li>Інструмент повторно зондує записаний файл, додає output_identity та діагностику через scripts/_common/emit.py і повертає компактний або повний JSON-документ результату.</li>
+            <li>Для доставок і змін зображення агент запускає check.py --platform (форматні й контентні перевірки) та look.py (контакт-аркуш PNG для візуальної інспекції), а за запитом користувача формує локальну HTML-сторінку рев&#39;ю через scripts/_review.py або експортує таймлайн у Premiere/Resolve/Final Cut.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a></td><td>Основна інструкція для AI-агентів: робочий цикл, таблиця запитів, межі відповідальності та формат звітування</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_contract.py" target="_blank" rel="noreferrer">scripts/_contract.py</a></td><td>Реалізація патерну SPEC: інтроспекція argparse-парсерів, побудова contract --json і команда doctor</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/mcp/server.py" target="_blank" rel="noreferrer">mcp/server.py</a></td><td>Контрактно-похідний stdio MCP-сервер із прогресом, обмеженням списку інструментів і вбудованими workflow-промптами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/runner.py" target="_blank" rel="noreferrer">scripts/_common/runner.py</a></td><td>Безпечний запуск FFmpeg/FFprobe, обмеження FFMPEG_SKILL_ROOTS, таймаути, захист від перезапису входів і режим fused-стадій</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_common/emit.py" target="_blank" rel="noreferrer">scripts/_common/emit.py</a></td><td>Уніфіковане формування JSON-результатів і помилок (emit/die) із нейтралізацією небезпечних керуючих та bidi-символів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_platforms.py" target="_blank" rel="noreferrer">scripts/_platforms.py</a></td><td>Єдина таблиця параметрів платформ: кадри, бітрейт/кодеки, гучність LUFS/TP, дефолти субтитрів і безпечні зони UI</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/render.py" target="_blank" rel="noreferrer">scripts/render.py</a></td><td>Декларативний рушій проєктів project.json: послідовність стадій, кешування, платформні шаблони, fused-рендер і експорт у NLE</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/caption.py" target="_blank" rel="noreferrer">scripts/caption.py</a></td><td>Пайплайн субтитрів: фразовий перенос, автопідбір шрифтів і кегля, караоке через libass, муксинг і міст до локального ASR</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/check.py" target="_blank" rel="noreferrer">scripts/check.py</a></td><td>Переддоставкова перевірка PASS/WARN/FAIL: відповідність платформі, контент-дефекти, legal levels і SSIM/PSNR-порівняння</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/scripts/_review.py" target="_blank" rel="noreferrer">scripts/_review.py</a></td><td>Конструктор автономної HTML-сторінки рев&#39;ю проєкту з покадровими прев&#39;ю та генератором інструкцій для повторної ітерації</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/bin/install.js" target="_blank" rel="noreferrer">bin/install.js</a></td><td>Кросплатформний npm-інсталятор і диспетчер підкоманд setup, doctor, contract, mcp і review</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kajisho5/ffmpeg-skill/blob/213d61c1f1528e1c801f97fc6bcce846929ac9b3/docs/contract.md" target="_blank" rel="noreferrer">docs/contract.md</a></td><td>Повна специфікація контракту версії 2.0, політика стабільності stable/beta і правила депрекації</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python (stdlib)</span> <span class="badge badge-accent" style="margin:2px">Node.js</span> <span class="badge badge-accent" style="margin:2px">FFmpeg / FFprobe</span> <span class="badge badge-accent" style="margin:2px">MCP (JSON-RPC 2.0 stdio)</span> <span class="badge badge-accent" style="margin:2px">HTML / CSS / JS (Review UI)</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python 3.10+ (3.11+ рекомендовано)</code> <code>FFmpeg 6.1+ (перевірено 6.1, 7.1, 8, 9)</code> <code>Node.js &gt;=16</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Локальний FFmpeg / FFprobe</span> <span class="badge badge-sky" style="margin:2px">Опційні локальні рушії ASR (parakeet-mlx, parakeet.cpp, whisper.cpp, faster-whisper, openai-whisper)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>FFMPEG_SKILL_ROOTS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>FFMPEG_SKILL_MCP_FULL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>FFMPEG_SKILL_MCP_TOOLS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>FFMPEG_SKILL_TIMEOUT</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>FFMPEG_SKILL_ASR_ENGINE</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>FFMPEG_SKILL_ASR_MODEL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>FFMPEG_SKILL_HW</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>FFMPEG_SKILL_EMOJI_ASSETS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>FFMPEG_SKILL_USAGE_LOG</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>FFMPEG_SKILL_NO_OVERWRITE</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: kajisho5/ffmpeg-skill (main @ 213d61c)</span>
+      <span>Останній коміт: 5 груд. 2026 р. · Зібрано: 5 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

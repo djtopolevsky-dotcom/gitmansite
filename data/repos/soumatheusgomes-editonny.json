@@ -1,0 +1,409 @@
+{
+  "slug": "soumatheusgomes-editonny",
+  "repo": {
+    "fullName": "soumatheusgomes/editonny",
+    "owner": "soumatheusgomes",
+    "name": "editonny",
+    "url": "https://github.com/soumatheusgomes/editonny",
+    "homepage": "https://instagram.com/matheusgomes",
+    "description": "Local video editing through conversation. Created by Matheus Gomes.",
+    "language": "Python",
+    "license": "MIT",
+    "stars": 855,
+    "topics": [],
+    "defaultBranch": "main",
+    "commit": "49714f2fba6eafb76b903376e1fe9f50b685506a",
+    "pushedAt": "2026-10-21T03:51:22Z",
+    "analyzedAt": "2026-12-05T20:42:34Z"
+  },
+  "summary": {
+    "headline": "Локальний відеомонтаж через діалог для Claude Code і Codex: нарізка пауз, субтитри, рефреймінг, 145 моушн-сцен і вебгід-конструктор запитів",
+    "overview": "editonny — це безкоштовна агентна навичка з відкритим кодом (MIT) для Claude Code (`/editonny`) та Codex (`$editonny`), яка дозволяє монтувати відео звичайною мовою повністю локально на комп'ютері користувача без зовнішнього LLM API-ключа для транскрибації чи рендеру. Навичка інспектує вихідні матеріали, пропонує параметри монтажу на підтвердження, видаляє паузи, вдихи й обмовки за waveform, додає кінетичні субтитри з OCR-перевіркою, рефреймить кадр під популярні співвідношення сторін і перетворює фрагменти мовлення на моушн-сцени з каталогу зі 145 сцен і 79 вбудованих кліпів (на базі HyperFrames і Three.js). Репозиторій також містить монорепозиторій npm (`@editonny/web` на Next.js та `@editonny/design-system`) — локалізований вебгід (EN / PT-BR / ES) для складання промптів і перегляду каталогу без завантаження відео користувача.",
+    "category": "AI-інструменти та автоматизація відеомонтажу",
+    "audience": [
+      "Контент-кріейтори та відеографи, які хочуть монтувати розмовні ролики й вертикальні відео через Claude Code або Codex",
+      "Користувачі, яким потрібні локальна транскрибація, чистка пауз/помилок і рендеринг без передачі вихідних відео у хмару",
+      "Команди маркетингу й освіти, які додають у мовлення анімовані списки, діаграми, порівняння та 2D/3D моушн-сцени",
+      "Розробники агентних навичок, яких цікавить поєднання Python/FFmpeg-рушія, браузерного прев'ю та вебгіда на Next.js"
+    ],
+    "tags": [
+      "video-editing",
+      "agent-skills",
+      "claude-code",
+      "codex",
+      "ffmpeg",
+      "captions",
+      "motion-graphics",
+      "nextjs",
+      "python"
+    ]
+  },
+  "features": [
+    {
+      "name": "Діалоговий локальний відеомонтаж із підтвердженням плану",
+      "summary": "Повний цикл монтажу за текстовим запитом у Claude Code (`/editonny`) або Codex (`$editonny`) з обов'язковим погодженням параметрів і семпл-рев'ю.",
+      "howItWorks": "Згідно з README.md та структурою skills/editonny/, навичка спочатку інспектує обрану теку з футажем, пропонує параметри редагування і чекає підтвердження користувача навіть при детальному промпті. За замовчуванням зберігаються оригінальна картинка, геометрія та FPS без автоматичних колірних фільтрів. Робота ізолюється в `Downloads/editonny/date-title/` (`exports/` і `project/`), оригінали не змінюються, перед фінальним рендером перевіряється 8–15-секундний репрезентативний семпл, а разом із MP4 та субтитрами публікується маніфест верифікації.",
+      "files": [
+        "skills/editonny/SKILL.md",
+        "skills/editonny/engine/WORKFLOW.md",
+        "skills/editonny/scripts/editonny.py",
+        "editonny.py",
+        "README.md"
+      ],
+      "highlights": [
+        "Оригінальні відеофайли ніколи не перезаписуються; вузькі правки залишаються в межах запитаної ділянки",
+        "Непідтримувані шляхи кольору або таймінгу явно блокуються замість мовчазного спотворення експорту",
+        "Зовнішні генератори є опційними і вимагають явного дозволу користувача перед витратами чи передачею медіа"
+      ]
+    },
+    {
+      "name": "Очищення пауз, помилок, аудіо та кінетичні субтитри з OCR-перевіркою",
+      "summary": "Автоматичне видалення зайвих пауз, чутних вдихів, обмовок і повторів за waveform із 4 стилями субтитрів та локальною перевіркою написів.",
+      "howItWorks": "Рушій у `skills/editonny/engine/` (ізольований через `uv` на Python `>=3.10,<3.14` + FFmpeg/ffprobe) містить модулі локальної транскрибації та пословного вирівнювання (`transcribe.py`, `align_words.py`), детекції вдихів і монтажу за хвильовою формою (`breaths.py`, `tighten_cut.py`, `waveform_cut.py`, `assemble_cut.py`, `render_cut.py`), очищення звуку й мікшування музики/SFX (`denoise.py`, `mix_music.py`, `sound_plan.py`), а також субтитрів у 4 стилях (`Impact`, `Clean`, `Handwritten`, `Marker`) із пословним підсвічуванням (`captions.py`, `export_subtitles.py`). Для перевірки читабельності субтитрів використовується локальний OCR — Apple Vision (`ocr_vision.swift`) на macOS або Tesseract на Linux.",
+      "files": [
+        "skills/editonny/engine/pyproject.toml",
+        "skills/editonny/engine/helpers/intake.py",
+        "skills/editonny/engine/helpers/transcribe.py",
+        "skills/editonny/engine/helpers/align_words.py",
+        "skills/editonny/engine/helpers/breaths.py",
+        "skills/editonny/engine/helpers/tighten_cut.py",
+        "skills/editonny/engine/helpers/waveform_cut.py",
+        "skills/editonny/engine/helpers/captions.py",
+        "skills/editonny/engine/helpers/export_subtitles.py",
+        "skills/editonny/engine/helpers/assets_ocr/ocr_vision.swift",
+        "skills/editonny/engine/helpers/denoise.py",
+        "skills/editonny/engine/helpers/mix_music.py"
+      ],
+      "highlights": [
+        "Стандартна чистка зберігає цілі слова, природний ритм, навмисні паузи та зміст промови мовою оригіналу",
+        "Модулі `audit_cut.py`, `verify_cut.py` та `quality_gate.py` формалізують перевірку змонтованого відео",
+        "Постачається колекція ліцензованих і синтетичних звукових ефектів у `skills/editonny/engine/assets/sfx/` та шрифтів у `assets/fonts/`"
+      ]
+    },
+    {
+      "name": "Розумний рефреймінг, ONNX-трекінг облич і 145 моушн-сцен",
+      "summary": "Кадрування у 9:16, 16:9, 1:1 і 4:5 з утриманням спікера по центру та перетворення тез промови на 2D/3D моушн-сцени.",
+      "howItWorks": "Для утримання суб'єкта в кадрі під час рефреймінгу та відокремлення людини в репозиторій вбудовані ONNX-моделі `face_detection_yunet_2023mar.onnx` та `selfie_multiclass_256x256.onnx` разом із хелперами `track_faces.py`, `face_layout.py` і `person_cutout.py`. Блок моушн-графіки включає каталог `skills/editonny/visuals/catalog.json` зі 145 сцен і 79 оригінальних кліпів, бібліотеку 3D-об'єктів, шаблони графіків/чеклістів/лічильників (`helpers/visuals/templates/`), а також шаблон проєкту `project-template/` із `hyperframes.json`, HTML-композиціями 2D-сцен і Three.js 3D-сценами (`three-scene.js`).",
+      "files": [
+        "skills/editonny/engine/assets/models/face_detection_yunet_2023mar.onnx",
+        "skills/editonny/engine/assets/models/selfie_multiclass_256x256.onnx",
+        "skills/editonny/engine/helpers/track_faces.py",
+        "skills/editonny/engine/helpers/face_layout.py",
+        "skills/editonny/engine/helpers/person_cutout.py",
+        "skills/editonny/visuals/catalog.json",
+        "skills/editonny/visuals/apply.py",
+        "skills/editonny/engine/helpers/visuals/engine.py",
+        "skills/editonny/engine/helpers/visuals/registry.py",
+        "skills/editonny/engine/project-template/hyperframes.json",
+        "skills/editonny/engine/project-template/compositions/scenes/3d/three-scene.js",
+        "skills/editonny/engine/project-template/build.py"
+      ],
+      "highlights": [
+        "У проєкт копіюються лише ті відеокліпи з 79 вбудованих, які реально використані в конкретному монтажі",
+        "Сцени охоплюють анімовані списки кроків, порівняння «до/після», акценти на числах, діаграми та запитання-відповіді",
+        "Рендер моушн-композицій інтегрується з HyperFrames та Three.js і перевіряється скриптами `test:scenes` і `test:three`"
+      ]
+    },
+    {
+      "name": "Локальний сервер прев'ю та інтерактивного рев'ю нарізки",
+      "summary": "Вбудований локальний веб-інтерфейс для перегляду таймлайну, відміток, обрізок і стилів перед фінальним експортом.",
+      "howItWorks": "У складі рушія є Python-сервер `skills/editonny/engine/helpers/preview_server.py` і модульний клієнтський застосунок у `skills/editonny/engine/preview/` (`index.html`, `app.js`, модулі `review/` і `style/`). Скрипти `npm run test` і `npm run test:preview` перевіряють API прев'ю (`tests/preview-api.test.mjs`) та поведінку в браузері (`tests/preview-browser.test.mjs`).",
+      "files": [
+        "skills/editonny/engine/helpers/preview_server.py",
+        "skills/editonny/engine/preview/index.html",
+        "skills/editonny/engine/preview/app.js",
+        "skills/editonny/engine/helpers/compose_final.py",
+        "skills/editonny/engine/helpers/quality_gate.py",
+        "skills/editonny/engine/helpers/verify_cut.py",
+        "skills/editonny/engine/helpers/audit_cut.py"
+      ],
+      "highlights": [
+        "Розділяє інтерфейс перегляду на режим перевірки нарізки (`review/`) та налаштування стилю (`style/`)",
+        "Підтримує перевірку фінального рендеру і контракту проєкту (`project.json`) через набір інтеграційних тестів"
+      ]
+    },
+    {
+      "name": "Вебгід на Next.js із конструктором запитів і локалізацією",
+      "summary": "Публічний та локальний вебсайт-гід (`web/`) для складання запитів на монтаж, перегляду 145 сцен і 54 прикладів трьома мовами без завантаження відео.",
+      "howItWorks": "Робочий простір `@editonny/web` (Next.js) підтримує англійську (`en-US`), бразильську португальську (`pt-BR`) та іспанську (`es`), зберігаючи мову й чернетку брифу локально в браузері користувача. Основні сторінки — головна, конструктор запитів (`/create`), каталог сцен (`/catalog`), приклади (`/examples`) і гайд встановлення (`/install`). Запускається локально через `python3 editonny.py guide` (порт `4173`) або `npm run dev` (порт `3000`) і деплоїться на Vercel із root directory `web` та змінною `NEXT_PUBLIC_SITE_URL`.",
+      "files": [
+        "web/package.json",
+        "web/next.config.ts",
+        "web/src/app/[locale]/page.tsx",
+        "web/src/app/[locale]/create/page.tsx",
+        "web/src/app/[locale]/catalog/page.tsx",
+        "web/src/app/[locale]/examples/page.tsx",
+        "web/src/app/[locale]/install/page.tsx",
+        "web/playwright.config.ts"
+      ],
+      "highlights": [
+        "Ніколи не приймає й не завантажує відеофайли — лише формує готовий запит, який користувач копіює в Claude Code або Codex",
+        "Включає E2E-тести на Playwright (`web/e2e/*.spec.ts`), які проганяються в CI на Chromium"
+      ]
+    },
+    {
+      "name": "Дизайн-система @editonny/design-system і генерація банерів README",
+      "summary": "Окрема бібліотека React-компонентів, CSS-токенів і відео-контролів із вітриною `/design-system` та автоматизованою генерацією SVG-арту.",
+      "howItWorks": "Контракт `DESIGN.md` та npm-воркспейс `design-system/` надають токени (`tokens/`), компоненти інтерфейсу й редактора (`Timeline`, `Waveform`, `KineticCaption`, `Transport`, `MarkItem`), шаблони прев'ю (`templates/preview/PreviewApp.tsx`) та вітрину `/design-system` у світлій і темній темах. Реєстр іконок перевіряється через `npm run check:icons`, а SVG-банери у `docs/assets/readme/` (EN / PT-BR / ES) генеруються з текстів гіда й токенів скриптом `scripts/readme-art/build.mjs` і перевіряються тестами на актуальність.",
+      "files": [
+        "DESIGN.md",
+        "design-system/package.json",
+        "design-system/README.md",
+        "design-system/tokens/colors.css",
+        "design-system/templates/preview/PreviewApp.tsx",
+        "web/src/app/design-system/page.tsx",
+        "scripts/readme-art/build.mjs"
+      ],
+      "highlights": [
+        "`npm test` падає, якщо SVG-банери в README застаріли або інсталяційний запит у README розходиться з текстом вебгіда",
+        "Власний пакет локальних ESLint-правил (`eslint-rules/index.cjs`) перевіряється окремою командою `npm run lint:rules`"
+      ]
+    },
+    {
+      "name": "Однозапитове встановлення, пакування плагінів і багаторівнева CI-верифікація",
+      "summary": "Спільна інсталяція у `~/.local/share/editonny` з лінками для Claude Code і Codex, збірка ZIP-архіву з SHA-256 та три джоби GitHub Actions.",
+      "howItWorks": "Користувач може встановити або оновити навичку одним промптом в агенті або командою `python3 install.py --target both`, що створює спільну інсталяцію в `~/.local/share/editonny`, зберігає налаштування та робить резервну копію при оновленні, а `editonny.py doctor` і `media status` перевіряють середовище. `scripts/package.py` збирає плагінний ZIP із SHA-256 (включно з 79 кліпами, але без `web/`). CI-файл `.github/workflows/verify.yml` проганяє три джоби: `checks` (Node 22.13 та 24, `npm run check`, `npm run build`), `browser` (Playwright Chromium E2E) і `engine` (Python 3.11, `uv==0.13.0`, `ffmpeg`, `tesseract-ocr`, `test:engine`, `smoke_engine.py` та `EDITONNY_NATIVE_CONFORMANCE=1`).",
+      "files": [
+        "install.py",
+        "editonny.py",
+        ".claude-plugin/plugin.json",
+        ".claude-plugin/marketplace.json",
+        ".codex-plugin/plugin.json",
+        ".agents/plugins/marketplace.json",
+        "scripts/package.py",
+        "scripts/smoke_engine.py",
+        "scripts/smoke_three.mjs",
+        "scripts/project_graph.py",
+        "eslint-rules/index.cjs",
+        ".github/workflows/verify.yml"
+      ],
+      "highlights": [
+        "Примітка щодо глибини аналізу: через розмір архіву (~486 МБ із 3D-асетами й медіа) кеш завантажився в режимі `api-fallback` (README.md, package.json, verify.yml і повне дерево 2561 шляху)",
+        "Підтримує окремий контур графу проєкту (`scripts/project_graph.py`, команди `npm run graph:*`)"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Репозиторій поєднує портативну агентну навичку з локальним Python/FFmpeg-рушієм і веб-монорепозиторій npm (`web/` + `design-system/`). Ядро виконання зосереджене в `skills/editonny/`: декларативна інструкція `SKILL.md`, CLI-лаунчер `scripts/editonny.py`, ізольований через `uv` рушій `engine/` (хелпери нарізки, транскрибації, OCR, ONNX-трекінгу облич, браузерний прев'ю-сервер і шаблон проєкту `project-template/` на HyperFrames + Three.js) та бібліотека `visuals/` зі 145 моушн-сценами й 79 відеокліпами. Надбудовою для користувачів є Next.js-гід `@editonny/web` і бібліотека компонентів `@editonny/design-system`, які ділять спільні токени `DESIGN.md` та каталог сцен, але розгортаються окремо на Vercel і не включаються у дистрибутивний ZIP-пакет плагіна.",
+    "entryPoints": [
+      {
+        "path": "skills/editonny/SKILL.md",
+        "role": "Основна точка входу для Claude Code (`/editonny`) і Codex (`$editonny`): інструкції встановлення, діалогу, планування монтажу й верифікації"
+      },
+      {
+        "path": "install.py",
+        "role": "Інсталятор репозиторію (`python3 install.py --target both|claude|codex`): створює спільну інсталяцію в `~/.local/share/editonny` і симлінки в агентів"
+      },
+      {
+        "path": "editonny.py",
+        "role": "Кореневий Python-лаунчер (`python3 editonny.py doctor|guide`): діагностика середовища та локальний запуск вебгіда на порту 4173"
+      },
+      {
+        "path": "skills/editonny/scripts/editonny.py",
+        "role": "Портативний CLI встановленої навички (`doctor`, `media status` та команди керування локальним рушієм)"
+      },
+      {
+        "path": "web/src/app/[locale]/page.tsx",
+        "role": "Головна сторінка локалізованого вебгіда `@editonny/web` (Next.js App Router, локалі `en-US`, `pt-BR`, `es`)"
+      },
+      {
+        "path": "scripts/package.py",
+        "role": "Скрипт пакування дистрибутивного ZIP-архіву плагіна з SHA-256 контрольними сумами у `dist/`"
+      }
+    ],
+    "components": [
+      {
+        "name": "Портативна навичка та маніфести плагінів",
+        "role": "Точки підключення до Claude Code і Codex, версіонування навички, інструкції встановлення та інтеграцій.",
+        "files": [
+          "skills/editonny/SKILL.md",
+          "skills/editonny/VERSION",
+          "skills/editonny/scripts/editonny.py",
+          "skills/editonny/references/setup.md",
+          "skills/editonny/references/integrations.md",
+          ".claude-plugin/plugin.json",
+          ".claude-plugin/marketplace.json",
+          ".codex-plugin/plugin.json",
+          ".agents/plugins/marketplace.json"
+        ]
+      },
+      {
+        "name": "Локальний рушій обробки медіа (Python + uv + FFmpeg)",
+        "role": "Транскрибація, пословне вирівнювання, waveform-нарізка пауз і вдихів, субтитри з OCR, очищення звуку, ONNX-трекінг облич і аудит якості.",
+        "files": [
+          "skills/editonny/engine/WORKFLOW.md",
+          "skills/editonny/engine/pyproject.toml",
+          "skills/editonny/engine/helpers/intake.py",
+          "skills/editonny/engine/helpers/transcribe.py",
+          "skills/editonny/engine/helpers/align_words.py",
+          "skills/editonny/engine/helpers/breaths.py",
+          "skills/editonny/engine/helpers/tighten_cut.py",
+          "skills/editonny/engine/helpers/waveform_cut.py",
+          "skills/editonny/engine/helpers/assemble_cut.py",
+          "skills/editonny/engine/helpers/render_cut.py",
+          "skills/editonny/engine/helpers/captions.py",
+          "skills/editonny/engine/helpers/assets_ocr/ocr_vision.swift",
+          "skills/editonny/engine/helpers/track_faces.py",
+          "skills/editonny/engine/helpers/person_cutout.py",
+          "skills/editonny/engine/helpers/compose_final.py",
+          "skills/editonny/engine/helpers/quality_gate.py"
+        ]
+      },
+      {
+        "name": "Каталог моушн-сцен, 2D/3D композиції та прев'ю",
+        "role": "145 моушн-сцен, 79 вбудованих відео, бібліотека 3D-об'єктів, шаблон HyperFrames/Three.js і локальний сервер прев'ю.",
+        "files": [
+          "skills/editonny/visuals/catalog.json",
+          "skills/editonny/visuals/apply.py",
+          "skills/editonny/engine/helpers/visuals/engine.py",
+          "skills/editonny/engine/helpers/visuals/registry.py",
+          "skills/editonny/engine/project-template/hyperframes.json",
+          "skills/editonny/engine/project-template/project.json",
+          "skills/editonny/engine/project-template/build.py",
+          "skills/editonny/engine/project-template/compositions/scenes/3d/three-scene.js",
+          "skills/editonny/engine/helpers/preview_server.py",
+          "skills/editonny/engine/preview/index.html",
+          "skills/editonny/engine/preview/app.js"
+        ]
+      },
+      {
+        "name": "Вебгід @editonny/web (Next.js)",
+        "role": "Локалізований конструктор промптів, браузер каталогу 145 сцен і 54 прикладів, сторінка встановлення та E2E-тести Playwright.",
+        "files": [
+          "web/package.json",
+          "web/next.config.ts",
+          "web/src/app/[locale]/page.tsx",
+          "web/src/app/[locale]/create/page.tsx",
+          "web/src/app/[locale]/catalog/page.tsx",
+          "web/src/app/[locale]/examples/page.tsx",
+          "web/src/app/[locale]/install/page.tsx",
+          "web/playwright.config.ts"
+        ]
+      },
+      {
+        "name": "Дизайн-система @editonny/design-system",
+        "role": "Токени дизайну, бібліотека React-компонентів, шаблони прев'ю, вітрина `/design-system` та генерація SVG-арту для README.",
+        "files": [
+          "DESIGN.md",
+          "design-system/package.json",
+          "design-system/README.md",
+          "design-system/tokens/colors.css",
+          "design-system/templates/preview/PreviewApp.tsx",
+          "web/src/app/design-system/page.tsx",
+          "scripts/readme-art/build.mjs"
+        ]
+      },
+      {
+        "name": "Інфраструктура збірки, пакування та верифікації",
+        "role": "Монорепо-скрипти, власні ESLint-правила, граф проєкту, smoke-тести рушія та 3D-рендеру і GitHub Actions CI.",
+        "files": [
+          "package.json",
+          "install.py",
+          "editonny.py",
+          "eslint-rules/index.cjs",
+          "scripts/package.py",
+          "scripts/smoke_engine.py",
+          "scripts/smoke_three.mjs",
+          "scripts/project_graph.py",
+          ".github/workflows/verify.yml"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Користувач формує запит у вебгіді (`web/`, обравши ціль, сцену й шлях до теки з футажем) або пише промпт напряму в Claude Code (`/editonny`) чи Codex (`$editonny`).",
+      "Навичка перевіряє локальну готовність (`editonny.py doctor`, `media status`), інспектує вихідні файли та пропонує повний набір параметрів монтажу, очікуючи підтвердження користувача.",
+      "Після погодження в `Downloads/editonny/date-title/project/` створюється проєкт `project.json`: локально виконуються транскрибація, пословне вирівнювання, очищення пауз/вдихів/помилок за waveform і підбір дублів.",
+      "За потреби підключаються рефреймінг із ONNX-трекінгом облич (`9:16`/`16:9`/`1:1`/`4:5`), кінетичні субтитри з локальною OCR-перевіркою (Apple Vision або Tesseract), аудіообробка й моушн-сцени з каталогу (HyperFrames + Three.js).",
+      "Користувач або агент перевіряє репрезентативний 8–15-секундний семпл (зокрема через локальний `preview_server.py`) і запускає перевірки якості (`audit_cut.py`, `verify_cut.py`, `quality_gate.py`).",
+      "Фінальний підтриманий рендер публікує в `Downloads/editonny/date-title/exports/` унікально названий MP4, файли субтитрів і відповідний маніфест верифікації, не змінюючи вихідний матеріал."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Основна документація проєкту: однозапитове встановлення, робочий процес, архітектура шарів, каталог 145 сцен і команди розробки/перевірки"
+    },
+    {
+      "path": "package.json",
+      "role": "Конфігурація npm-монорепозиторію (`design-system`, `web`) і 22 скрипти перевірки, тестів рушія/браузера/3D, лінтингу та README-арту"
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "role": "CI-конвеєр GitHub Actions із трьома джобами: `checks` (Node 22/24), `browser` (Playwright Chromium) та `engine` (Python 3.11 + uv + FFmpeg + Tesseract)"
+    },
+    {
+      "path": "skills/editonny/SKILL.md",
+      "role": "Інструкція агентної навички для Claude Code і Codex із повним регламентом монтажу та налаштування"
+    },
+    {
+      "path": "install.py",
+      "role": "Інсталятор для реєстрації спільної інсталяції в `~/.local/share/editonny` і підключення до Codex / Claude Code"
+    },
+    {
+      "path": "editonny.py",
+      "role": "Кореневий CLI-лаунчер для запуску діагностики та локального вебгіда"
+    },
+    {
+      "path": "skills/editonny/engine/WORKFLOW.md",
+      "role": "Документація етапів локального рушія обробки, нарізки, субтитрів і рендеру"
+    },
+    {
+      "path": "skills/editonny/engine/pyproject.toml",
+      "role": "Опис ізольованого Python-середовища рушія (Python `>=3.10,<3.14`, кероване через `uv` із lock-файлом)"
+    },
+    {
+      "path": "skills/editonny/visuals/catalog.json",
+      "role": "Реєстр каталогу 145 моушн-сцен і пов'язаних медіа-ресурсів"
+    },
+    {
+      "path": "skills/editonny/engine/project-template/hyperframes.json",
+      "role": "Конфігурація рендерингу моушн-композицій HyperFrames у шаблоні проєкту"
+    },
+    {
+      "path": "DESIGN.md",
+      "role": "Візуальний контракт і єдине джерело істини для токенів дизайн-системи та вебгіда"
+    },
+    {
+      "path": "scripts/package.py",
+      "role": "Пакувальник дистрибутивного ZIP-архіву плагіна з SHA-256 і 79 вбудованими відеокліпами"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python 3 (uv-керований рушій)",
+      "FFmpeg / FFprobe",
+      "Next.js + React + TypeScript",
+      "HyperFrames + Three.js",
+      "ONNX (YuNet, Selfie Multiclass)",
+      "Apple Vision OCR (Swift) / Tesseract OCR",
+      "Playwright + Vitest + ESLint"
+    ],
+    "runtimes": [
+      "Python 3.9+ (лаунчер); Python >=3.10,<3.14 через uv (рушій)",
+      "Node.js ^22.13.0 || >=24.0.0",
+      "FFmpeg та ffprobe"
+    ],
+    "packageManagers": [
+      "npm (workspaces)",
+      "uv"
+    ],
+    "services": [
+      "Локальний FFmpeg / ffprobe",
+      "Локальний OCR (Apple Vision на macOS або Tesseract)",
+      "HyperFrames + Chromium (рендеринг моушн-сцен і Playwright-тести)",
+      "Vercel (деплой публічного вебгіда web/)"
+    ],
+    "envVars": [
+      {
+        "name": "NEXT_PUBLIC_SITE_URL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "EDITONNY_NATIVE_CONFORMANCE",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

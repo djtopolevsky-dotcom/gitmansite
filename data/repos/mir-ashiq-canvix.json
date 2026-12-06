@@ -1,0 +1,455 @@
+{
+  "slug": "mir-ashiq-canvix",
+  "repo": {
+    "fullName": "mir-ashiq/canvix",
+    "owner": "mir-ashiq",
+    "name": "canvix",
+    "url": "https://github.com/mir-ashiq/canvix",
+    "homepage": "https://canvix.app",
+    "description": "Canvix — Free & open-source graphic design tool. A community-built Canva alternative with a drag-and-drop editor, templates, shapes, text, images & one-click export. Works on desktop, tablet & mobile.",
+    "language": "TypeScript",
+    "license": "MIT",
+    "stars": 902,
+    "topics": [
+      "canva-alternative",
+      "canvas",
+      "design",
+      "design-tool",
+      "drag-and-drop",
+      "editor",
+      "graphic-design",
+      "konva",
+      "nextjs",
+      "open-source",
+      "react",
+      "self-hosted",
+      "templates",
+      "typescript"
+    ],
+    "defaultBranch": "main",
+    "commit": "087ff1c911faaa73f0efb3d5a5c81535d2124ee1",
+    "pushedAt": "2026-12-04T10:00:02Z",
+    "analyzedAt": "2026-12-05T19:00:00Z"
+  },
+  "summary": {
+    "headline": "Відкритий графічний редактор і self-hosted альтернатива Canva на Next.js 16 + Konva з ШІ-дизайн-агентом, MCP-сервером, локальним експортом і спільною роботою",
+    "overview": "Canvix (v0.31) — це повнофункціональний браузерний редактор графіки, презентацій, постерів, логотипів і коротких відео на базі Next.js 16, React 19, Konva, Zustand і PostgreSQL (через rust-free Prisma Client). Він поєднує оптимізоване полотно зі структурним спільним доступом, 366 безкоштовних шаблонів, реальну мультикористувацьку колаборацію через SSE + Postgres із детермінованим офлайн-злиттям (HLC LWW), автономний DesignAgent із візуальною самоперевіркою, Magic Layers для розбиття плоских зображень на шари, stateless MCP-сервер (`POST /api/mcp`) із BYO-MCP ключами та пісочницю для сторонніх плагінів. Усі експорти — векторний PDF із сабсетингом TTF, нативний PowerPoint PPTX, відео через WebCodecs/MediaRecorder, анімований GIF та SVG — виконуються повністю локально в браузері без водяних знаків.",
+    "category": "Графічний дизайн і веб-редактори",
+    "audience": [
+      "Дизайнери, маркетологи й команди, яким потрібна безкоштовна self-hosted альтернатива Canva без підписок і водяних знаків",
+      "Розробники ШІ-агентів, які підключають Claude Desktop, Cursor або власні клієнти до графічного редактора через MCP чи REST API",
+      "Інженери фронтенду й full-stack систем, які вивчають високопродуктивний Konva-редактор, офлайн-злиття HLC та браузерні експортери PDF/PPTX/WebCodecs"
+    ],
+    "tags": [
+      "canva-alternative",
+      "graphic-design",
+      "konva",
+      "nextjs",
+      "react",
+      "mcp",
+      "ai-agent",
+      "collaboration",
+      "pdf-export",
+      "pptx-export",
+      "webcodecs",
+      "self-hosted"
+    ]
+  },
+  "features": [
+    {
+      "name": "Високопродуктивний Konva-редактор, 366 шаблонів і мобільний режим",
+      "summary": "Drag-and-drop редактор із таблицями, фреймами, вигнутим текстом, діаграмами, анімаціями, звуком, відео та підтримкою десктопу й тач-пристроїв.",
+      "howItWorks": "Стан документа у `src/store/editor-store.ts` (Zustand) використовує структурний шеринг та O(1) undo/redo, завдяки чому редагування перерендерює лише змінений мемоізований вузол `ElementNode` (`src/components/editor/canvas/element-node.tsx`). Полотно `CanvasStage.tsx` розділяє Konva-шари на графіку й інтерактивний хром (трансформери, напрямні прив'язки, виділення), кешує зображення в LRU (до 300 записів) і рендерить таблиці, кліп-фрейми, вигнутий текст (`TextPath`), діаграми (`chart-node.tsx`), стікери, embed-картки, аудіо й відео. Бібліотека `src/lib/templates/` містить 366 шаблонів із лінивим рендерингом мініатюр через `IntersectionObserver`, а для смартфонів/планшетів передбачено жести (`use-touch.ts`) та `MobilePropsSheet.tsx`.",
+      "files": [
+        "src/components/editor/Editor.tsx",
+        "src/components/editor/canvas/CanvasStage.tsx",
+        "src/components/editor/canvas/element-node.tsx",
+        "src/store/editor-store.ts",
+        "src/lib/templates/index.ts",
+        "src/components/editor/MobilePropsSheet.tsx"
+      ],
+      "highlights": [
+        "Розділені Konva-шари й структурний шеринг усувають лаги навіть на великих багатосторінкових документах",
+        "Вбудовані бренд-кіти, кастомні шрифти сайту (`CANVIX_CUSTOM_FONTS`), видалення фону в браузері (`@imgly/background-removal`) і фільтри зображень"
+      ]
+    },
+    {
+      "name": "Спільна робота в реальному часі та детерміноване офлайн-злиття (HLC LWW)",
+      "summary": "Мультиплеєр із кольоровими курсорами, коментарями на полотні та автоматичним безконфліктним злиттям офлайн-правок без WebSocket-сервера.",
+      "howItWorks": "Колаборація працює поверх PostgreSQL append-only журналу подій, серверних подій SSE (`src/app/api/collab/[designId]/stream/route.ts`) і пакетних POST-операцій (`events/route.ts`, `presence/route.ts`), що дозволяє розгортання на serverless/edge-платформах. Для офлайн-стійкості `src/lib/collab/offline-store.ts` буферизує правки в IndexedDB, а чиста функція `mergeElements` у `src/lib/collab/merge.ts` (спільна для клієнта й сервера) об'єднує елементи як LWW-регістри з мітками гібридного логічного годинника (`src/lib/collab/hlc.ts`) і delete-tombstones. Коментарі з прив'язкою до координат або елементів реалізовані через `CommentsPanel.tsx` і `CommentPins.tsx`.",
+      "files": [
+        "src/lib/collab/merge.ts",
+        "src/lib/collab/hlc.ts",
+        "src/lib/collab/offline-store.ts",
+        "src/app/api/collab/[designId]/stream/route.ts",
+        "src/app/api/collab/[designId]/events/route.ts",
+        "src/app/api/collab/[designId]/presence/route.ts",
+        "src/components/editor/canvas/CollabOverlay.tsx",
+        "src/components/editor/CommentsPanel.tsx"
+      ],
+      "highlights": [
+        "Схожі на CRDT гарантії збіжності контенту без міграції формату документа на зовнішні бібліотеки",
+        "Підтримка як відкритих посилань (для анонімних дизайнів), так і захищеного режиму «лише перегляд» для приватних проєктів"
+      ]
+    },
+    {
+      "name": "Автономний DesignAgent, Magic Layers і власні ключі ШІ (BYOK)",
+      "summary": "Створює й самовиправляє макети з візуальною перевіркою рендеру, розкладає плоскі картинки на редаговані шари та дозволяє кожному користувачу підключати власні AI-провайдери.",
+      "howItWorks": "`src/lib/design-agent/pipeline.ts` реалізує детермінований Reflexion-конвеєр: модель планує `DesignSpec` (`src/lib/design-spec/parse.ts`), рушій `src/lib/design-engine/compile.ts` компілює його в нативні елементи й запускає детерміновані перевірки, після чого рендерер візуалізує сторінки, а vision-модель критикує реальні пікселі з обмеженим циклом виправлень (`maxRevisions: 3`) і захистом від зациклення. Модуль **Magic Layers** (`src/app/api/ai/magic-layers/route.ts`, `src/lib/magic-layers/reconstruct.ts`) декомпозує завантажене зображення на окремі текстові блоки, фігури й обрізані фото з оцінкою впевненості. Підсистема `src/lib/ai/byok.ts` і `provider.ts` підтримує OpenAI-сумісні шлюзи (NVIDIA NIM, OpenRouter, vLLM, Ollama), слоти text/vision/image/video та індивідуальні ключі користувача (`UserAIProvider`).",
+      "files": [
+        "src/lib/design-agent/pipeline.ts",
+        "src/lib/design-engine/compile.ts",
+        "src/lib/design-spec/parse.ts",
+        "src/app/api/ai/design-agent/route.ts",
+        "src/app/api/ai/magic-layers/route.ts",
+        "src/lib/magic-layers/reconstruct.ts",
+        "src/lib/ai/provider.ts",
+        "src/lib/ai/byok.ts"
+      ],
+      "highlights": [
+        "Перевірки компілятора завжди мають вищий пріоритет за візуальну критику; у разі неможливості виправлення агент чесно повідомляє результат",
+        "Усі AI-функції (переклад включно з таблицями, Magic Write, генерація нотаток, тем, зображень і відео) опціональні та працюють із серверними або BYOK-ключами"
+      ]
+    },
+    {
+      "name": "Агентний MCP-сервер (Streamable HTTP) та скоупований REST API v1",
+      "summary": "Дозволяє зовнішнім AI-асистентам і скриптам створювати, редагувати й експортувати дизайни в реальному часі з жорстким захистом від SSRF.",
+      "howItWorks": "Ендпоінт `POST /api/mcp` (`src/app/api/mcp/route.ts`, `src/lib/mcp/server.ts`, `src/lib/mcp/tools.ts`) реалізує stateless MCP JSON-RPC 2.0 (`2025-03-26`, `2025-06-18`) із набором із 20+ інструментів (шаблони, CRUD дизайнів, додавання елементів/таблиць/ембедів, анімація, коментарі, експорт SVG/PNG/JSON і `generate_design`). Підтримуються два контури автентифікації: операторський `CANVIX_MCP_TOKEN` та персональні BYO-MCP API-ключі (`cvx_...` зі скоупом `mcp`, що обмежуються дизайнами власника й використовують його BYOK AI-провайдери). Завантаження зовнішніх зображень проходять через `src/lib/mcp/ssrf-guard.ts` із DNS-pinning проти DNS rebinding, а зміни агентів записуються в спільний collab-лог і миттєво оновлюють відкритий у браузері редактор.",
+      "files": [
+        "src/app/api/mcp/route.ts",
+        "src/lib/mcp/server.ts",
+        "src/lib/mcp/tools.ts",
+        "src/lib/mcp/ssrf-guard.ts",
+        "src/app/api/v1/designs/route.ts",
+        "src/app/api/v1/designs/[id]/route.ts",
+        "src/lib/auth/api-key.ts"
+      ],
+      "highlights": [
+        "Персональні ключі API (`ApiKey`, збережені як SHA-256 хеш) працюють як для `/api/v1`, так і для BYO-MCP",
+        "У панелі Dashboard (`McpCard.tsx`) відображається статус MCP та готова конфігурація для Claude Desktop і Cursor"
+      ]
+    },
+    {
+      "name": "Локальні браузерні експортери без залежностей: векторний PDF, PPTX, відео, GIF і SVG",
+      "summary": "Генерує професійні файли прямо на пристрої користувача без серверного рендерингу й водяних знаків.",
+      "howItWorks": "Репозиторій містить власні реалізації експортерів у `src/lib/`: `pdf-export.ts` (`pdf-writer.ts`, `vector-page.ts`, `ttf.ts`) формує PDF 1.4 із виділюваним векторним текстом і сабсетингом TrueType-шрифтів; `pptx-export.ts` (`slide-mapper.ts`, `zip-writer.ts`) пакує нативні OOXML-слайди PowerPoint із фігурами, нотатками доповідача, переходами, вбудованими SFX, анімаціями й шрифтами; `video-export.ts` і `webm-muxer.ts` кодують анімації та відеокліпи з покадровим позиціонуванням і beat-sync (`beat-detect.ts`) через WebCodecs `VideoEncoder` або `MediaRecorder` (MP4/WebM з аудіо); `gif-export.ts` (`gif/gif-encoder.ts`) має власний LZW-кодер GIF, а `svg-export.ts` експортує чистий векторний SVG.",
+      "files": [
+        "src/lib/pdf-export.ts",
+        "src/lib/pdf/pdf-writer.ts",
+        "src/lib/pdf/vector-page.ts",
+        "src/lib/pptx-export.ts",
+        "src/lib/pptx/slide-mapper.ts",
+        "src/lib/video-export.ts",
+        "src/lib/webm-muxer.ts",
+        "src/lib/gif-export.ts",
+        "src/lib/svg-export.ts"
+      ],
+      "highlights": [
+        "Нативний PPTX-експорт зберігає редаговані фігури, нотатки доповідача, переходи й анімації появи",
+        "WebCodecs-пайплайн із детермінованими мітками часу усуває пропуски кадрів під час експорту відео в браузері"
+      ]
+    },
+    {
+      "name": "Пісочниця плагінів на базі iframe і permission-checked RPC брокера",
+      "summary": "Дозволяє підключати сторонні панелі й кастомні елементи полотна без прямого доступу до DOM чи даних редактора.",
+      "howItWorks": "Система плагінів вимкнена за замовчуванням і активується прапорцем `CANVIX_PLUGINS=1`. Сторонні плагіни монтуються в ізольовані `iframe` із суворим CSP (`src/lib/security/plugin-csp.ts`) і спілкуються з хостом виключно через `src/lib/plugins/broker.ts`: одноразовий handshake-токен, перевірка ідентичності `ev.source`, default-deny модель дозволів (`permissions.ts`), ліміт 200 викликів/хв, обмеження розміру повідомлень і санітизація SVG (`sanitize-svg.ts`). Плагіни можуть створювати власні вузли `PluginNode.tsx` на полотні (у репозиторії є референсний плагін `public/plugins/wordcloud/`).",
+      "files": [
+        "src/lib/plugins/broker.ts",
+        "src/lib/plugins/permissions.ts",
+        "src/lib/plugins/sanitize-svg.ts",
+        "src/lib/security/plugin-csp.ts",
+        "src/components/editor/apps/PluginRuntime.tsx",
+        "src/components/editor/canvas/PluginNode.tsx",
+        "src/app/api/plugins/route.ts",
+        "public/plugins/wordcloud/manifest.json"
+      ],
+      "highlights": [
+        "Таймаут контракту рендеру 10 с гарантує, що завислий плагін ніколи не заблокує редактор",
+        "Підписка на події виділення й документа (`selection`, `document`) із підтвердженням доставки"
+      ]
+    },
+    {
+      "name": "Акаунти без зовнішніх сервісів, адмін-консоль і мультиплатформний self-hosting",
+      "summary": "Працює на Docker, VPS, Cloudflare Workers, Netlify та Windows-інсталяторі з власною автентифікацією, стоковими медіа та панеллю адміністратора.",
+      "howItWorks": "Автентифікація (`src/lib/auth/passwords.ts`, `session.ts`, `csrf.ts`) реалізована без зовнішніх провайдерів: `scrypt` із `node:crypto`, SHA-256 сесії в Postgres, same-origin CSRF-захист і безпечна міграція анонімних дизайнів через cookie `canvix_anon`. Адмін-консоль (`src/app/admin/`) дає змогу керувати користувачами, AI-провайдерами, стоковими інтеграціями (Pexels, Pixabay, Freesound), логами та метриками в реальному часі. Rust-free Prisma Client (`prisma/schema.prisma`, `src/lib/db.ts`, `src/lib/db-url.ts` з автоналаштуванням Supabase/pgbouncer) підтримує запуск у Node/Bun/Docker (`Dockerfile`, `docker-compose.yml`), Cloudflare Workers (`wrangler.jsonc`), Netlify (`netlify.toml`) і як standalone-застосунок для Windows (`packaging/windows/`).",
+      "files": [
+        "prisma/schema.prisma",
+        "src/lib/db.ts",
+        "src/lib/db-url.ts",
+        "src/lib/auth/session.ts",
+        "src/lib/auth/csrf.ts",
+        "src/app/admin/page.tsx",
+        "src/app/api/health/route.ts",
+        "Dockerfile",
+        "docker-compose.yml",
+        "wrangler.jsonc"
+      ],
+      "highlights": [
+        "`/api/health` діагностує env, з'єднання з Postgres, міграції та seed за один запит",
+        "Окремий нативний Windows-лаунчер і WiX MSI інсталятор у `packaging/windows/`"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Canvix побудований як повностековий моноліт на Next.js 16 (App Router) із чітким розділенням між клієнтським Konva-редактором (`src/components/editor/`, `src/store/editor-store.ts`), бібліотекою чистих рушіїв (`src/lib/`: експортери, колаборація, дизайн-рушій, плагінний брокер, MCP) та серверним шаром API (`src/app/api/`) поверх PostgreSQL. Використання rust-free Prisma Client (`@prisma/adapter-pg` + `pg-cloudflare`) та SSE-колаборації замість WebSocket робить одну й ту саму кодову базу придатною для Docker, VPS, Cloudflare Workers, Netlify та локального десктоп-пакування під Windows.",
+    "entryPoints": [
+      {
+        "path": "src/app/page.tsx",
+        "role": "Головна сторінка застосунку (лендінг і дашборд дизайнів/шаблонів)"
+      },
+      {
+        "path": "src/app/design/[id]/page.tsx",
+        "role": "Точка входу графічного редактора для конкретного дизайну"
+      },
+      {
+        "path": "src/app/admin/page.tsx",
+        "role": "Панель адміністратора інстансу (огляд, користувачі, AI-конфігурація, логи, налаштування)"
+      },
+      {
+        "path": "src/app/api/mcp/route.ts",
+        "role": "Stateless Streamable HTTP MCP-ендпоінт для AI-агентів"
+      },
+      {
+        "path": "src/app/api/v1/designs/route.ts",
+        "role": "Публічний скоупований REST API v1 для інтеграцій за персональними API-ключами"
+      },
+      {
+        "path": "src/instrumentation.ts",
+        "role": "Стартова ініціалізація серверного рантайму Next.js"
+      }
+    ],
+    "components": [
+      {
+        "name": "Графічний редактор Konva та бібліотека шаблонів",
+        "role": "Рендерить інтерактивне полотно зі структурним шерингом, керує шарами, інструментами, мобільним UI, 366 шаблонами й медіапанелями.",
+        "files": [
+          "src/components/editor/Editor.tsx",
+          "src/components/editor/canvas/CanvasStage.tsx",
+          "src/components/editor/canvas/element-node.tsx",
+          "src/store/editor-store.ts",
+          "src/lib/templates/index.ts",
+          "src/components/editor/MobilePropsSheet.tsx"
+        ]
+      },
+      {
+        "name": "Спільна робота, присутність і офлайн-злиття",
+        "role": "Забезпечує SSE-синхронізацію операцій, курсори й аватари, коментування та HLC LWW-злиття з IndexedDB-чергою.",
+        "files": [
+          "src/lib/collab/merge.ts",
+          "src/lib/collab/hlc.ts",
+          "src/lib/collab/offline-store.ts",
+          "src/app/api/collab/[designId]/stream/route.ts",
+          "src/app/api/collab/[designId]/events/route.ts",
+          "src/app/api/collab/[designId]/presence/route.ts",
+          "src/components/editor/canvas/CollabOverlay.tsx",
+          "src/components/editor/CommentsPanel.tsx"
+        ]
+      },
+      {
+        "name": "ШІ-підсистема: DesignAgent, Magic Layers і BYOK",
+        "role": "Компілює `DesignSpec` у макети з візуальною самоперевіркою, розкладає зображення на шари та маршрутизує виклики через операторські або користувацькі AI-провайдери.",
+        "files": [
+          "src/lib/design-agent/pipeline.ts",
+          "src/lib/design-engine/compile.ts",
+          "src/lib/design-spec/parse.ts",
+          "src/app/api/ai/design-agent/route.ts",
+          "src/app/api/ai/magic-layers/route.ts",
+          "src/lib/magic-layers/reconstruct.ts",
+          "src/lib/ai/provider.ts",
+          "src/lib/ai/byok.ts"
+        ]
+      },
+      {
+        "name": "MCP-сервер і REST API v1",
+        "role": "Надає AI-клієнтам і зовнішнім скриптам інструменти для створення й модифікації дизайнів із захистом від SSRF і скоупами ключів.",
+        "files": [
+          "src/app/api/mcp/route.ts",
+          "src/lib/mcp/server.ts",
+          "src/lib/mcp/tools.ts",
+          "src/lib/mcp/ssrf-guard.ts",
+          "src/app/api/v1/designs/route.ts",
+          "src/app/api/v1/designs/[id]/route.ts",
+          "src/lib/auth/api-key.ts"
+        ]
+      },
+      {
+        "name": "Локальні браузерні експортери",
+        "role": "Виконує клієнтський експорт у векторний PDF 1.4, нативний OOXML PPTX, відео (WebCodecs/MediaRecorder), анімований GIF та SVG.",
+        "files": [
+          "src/lib/pdf-export.ts",
+          "src/lib/pdf/pdf-writer.ts",
+          "src/lib/pdf/vector-page.ts",
+          "src/lib/pptx-export.ts",
+          "src/lib/pptx/slide-mapper.ts",
+          "src/lib/video-export.ts",
+          "src/lib/webm-muxer.ts",
+          "src/lib/gif-export.ts",
+          "src/lib/svg-export.ts"
+        ]
+      },
+      {
+        "name": "Пісочниця плагінів, база даних, безпека й адмін-консоль",
+        "role": "Ізолює сторонні плагіни через RPC-брокер і CSP, реалізує scrypt-акаунти, CSRF-захист, схему Postgres/Prisma та адмін-панель.",
+        "files": [
+          "src/lib/plugins/broker.ts",
+          "src/lib/plugins/permissions.ts",
+          "src/lib/security/plugin-csp.ts",
+          "prisma/schema.prisma",
+          "src/lib/db.ts",
+          "src/lib/db-url.ts",
+          "src/lib/auth/session.ts",
+          "src/lib/auth/csrf.ts",
+          "src/app/admin/page.tsx"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач відкриває дашборд (`src/app/page.tsx`) або переходить за посиланням у редактор (`src/app/design/[id]/page.tsx`), завантажуючи документ із PostgreSQL через rust-free Prisma Client (`src/lib/db.ts`).",
+      "2. Локальні редагування оновлюють `src/store/editor-store.ts` зі структурним шерингом і HLC-мітками, миттєво перемальовуючи лише змінений Konva-вузол на `CanvasStage.tsx`.",
+      "3. Паралельно пакетні операції надсилаються на `/api/collab/[designId]/events` (або чергуються в IndexedDB при відсутності мережі), а інші учасники й підключені клієнти отримують оновлення через SSE `/api/collab/[designId]/stream` із детермінованим злиттям у `src/lib/collab/merge.ts`.",
+      "4. Зовнішні ШІ-агенти викликають `POST /api/mcp` або внутрішній `POST /api/ai/design-agent` (де `pipeline.ts` генерує `DesignSpec`, компілює його й перевіряє пікселі через vision-модель); їхні правки потрапляють у той самий журнал подій і живим потоком відображаються у браузері.",
+      "5. Сторонні плагіни в ізольованих `iframe` звертаються до документа лише через `src/lib/plugins/broker.ts`, який перевіряє дозволи, ліміти та санітизує SVG.",
+      "6. Під час експорту вибраний браузерний конвеєр (`pdf-export.ts`, `pptx-export.ts`, `video-export.ts`, `gif-export.ts` або `svg-export.ts`) збирає ресурси документа й локально формує готовий файл для завантаження."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "package.json",
+      "role": "Маніфест Next.js 16 / React 19 / Konva / Prisma / OpenNext проєкту зі скриптами збірки, міграцій і тестування"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "role": "Схема PostgreSQL для rust-free Prisma Client (акаунти, сесії, API-ключі, BYOK AI-провайдери, дизайни, колаборація, плагіни, версії)"
+    },
+    {
+      "path": "src/store/editor-store.ts",
+      "role": "Центральне сховище стану редактора на Zustand зі структурним шерингом і O(1) undo/redo"
+    },
+    {
+      "path": "src/components/editor/canvas/CanvasStage.tsx",
+      "role": "Головне інтерактивне Konva-полотно з розділеними шарами графіки й елементів керування"
+    },
+    {
+      "path": "src/lib/collab/merge.ts",
+      "role": "Чистий алгоритм детермінованого HLC LWW-злиття елементів і tombstones для спільної та офлайн-роботи"
+    },
+    {
+      "path": "src/lib/design-agent/pipeline.ts",
+      "role": "Автономний цикл DesignAgent із компіляцією `DesignSpec`, візуальною критикою пікселів і захистом від зациклення"
+    },
+    {
+      "path": "src/lib/mcp/server.ts",
+      "role": "Stateless Streamable HTTP MCP-сервер із підтримкою операторського токена та персональних BYO-MCP ключів"
+    },
+    {
+      "path": "src/lib/mcp/ssrf-guard.ts",
+      "role": "Захист завантажень зовнішніх медіа від SSRF і DNS rebinding із пінінгом перевіреної IP-адреси"
+    },
+    {
+      "path": "src/lib/plugins/broker.ts",
+      "role": "Хостовий RPC-брокер пісочниці плагінів із перевіркою `ev.source`, дозволів, лімітів і розміру повідомлень"
+    },
+    {
+      "path": "src/lib/pdf-export.ts",
+      "role": "Оркестратор клієнтського векторного PDF 1.4 експорту з вбудовуванням TTF-шрифтів"
+    },
+    {
+      "path": "src/lib/pptx-export.ts",
+      "role": "Оркестратор клієнтського експорту в нативний PowerPoint `.pptx` без сторонніх ZIP/OOXML-бібліотек"
+    },
+    {
+      "path": "src/lib/video-export.ts",
+      "role": "Локальний конвеєр експорту анімацій і відео через WebCodecs VideoEncoder / WebM muxer або MediaRecorder"
+    },
+    {
+      "path": "src/lib/ai/provider.ts",
+      "role": "Серверний клієнт мультипровайдерного ШІ з підтримкою слотів, логування, rate-limit і OpenAI-сумісних шлюзів"
+    },
+    {
+      "path": "src/lib/db-url.ts",
+      "role": "Автоматичне налаштування рядків підключення PostgreSQL (TLS, Supabase transaction pooler / pgbouncer)"
+    },
+    {
+      "path": "Dockerfile",
+      "role": "Контейнерна збірка для самостійного розгортання Canvix"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "Next.js 16",
+      "React 19",
+      "Konva (react-konva)",
+      "Zustand",
+      "Tailwind CSS 4",
+      "Radix UI",
+      "Prisma (rust-free WASM/TS client)",
+      "PostgreSQL",
+      "WebCodecs",
+      "MCP (Streamable HTTP)",
+      "Vitest",
+      "Playwright"
+    ],
+    "runtimes": [
+      "Node.js 22.23+",
+      "Bun",
+      "Cloudflare Workers (OpenNext)"
+    ],
+    "packageManagers": [
+      "bun",
+      "npm"
+    ],
+    "services": [
+      "PostgreSQL (Supabase, Neon, RDS або локальний Docker)",
+      "Опціональні OpenAI-сумісні AI-провайдери (BYOK або серверні слоти)",
+      "Опціональні стокові API (Pexels, Pixabay, Freesound)"
+    ],
+    "envVars": [
+      {
+        "name": "DATABASE_URL",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "ZAI_BASE_URL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "ZAI_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "CANVIX_MCP_TOKEN",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "CANVIX_PLUGINS",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "CANVIX_CUSTOM_FONTS",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "PEXELS_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "PIXABAY_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "FREESOUND_API_KEY",
+        "secret": true,
+        "optional": true
+      }
+    ]
+  }
+}

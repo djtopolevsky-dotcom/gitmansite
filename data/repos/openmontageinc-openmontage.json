@@ -1,0 +1,465 @@
+{
+  "slug": "openmontageinc-openmontage",
+  "repo": {
+    "fullName": "OpenMontageInc/OpenMontage",
+    "owner": "OpenMontageInc",
+    "name": "OpenMontage",
+    "url": "https://github.com/OpenMontageInc/OpenMontage",
+    "homepage": "https://www.openmontage.video/",
+    "description": "World's first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge files. Turn your AI coding assistant into a full video production studio.",
+    "language": "Python",
+    "license": "AGPL-3.0",
+    "stars": 85708,
+    "topics": [
+      "agent",
+      "agentic-ai",
+      "ai",
+      "claude",
+      "copilot",
+      "cursor",
+      "elevenlabs",
+      "ffmpeg",
+      "flux",
+      "image-generation",
+      "open-source",
+      "openai",
+      "python",
+      "remotion",
+      "stable-diffusion",
+      "text-to-speech",
+      "text-to-video",
+      "video-generation",
+      "video-production"
+    ],
+    "defaultBranch": "main",
+    "commit": "ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745",
+    "pushedAt": "2026-12-01T18:05:51Z",
+    "analyzedAt": "2026-12-05T21:05:10Z"
+  },
+  "summary": {
+    "headline": "Агентна система повного циклу відеовиробництва з 12 YAML-пайплайнами, 180+ інструментами, живим сторібордом Backlot, подвійним рендером Remotion/HyperFrames і рушієм Ink Theater",
+    "overview": "OpenMontage — відкрита система агентного відеовиробництва (AGPL-3.0), яка перетворює AI-асистента програмування (Claude Code, Cursor, Copilot, Windsurf, Codex) на повноцінну відеостудію без окремого Python-оркестратора та без викликів загальних LLM API у рантаймі: сам кодинг-асистент виступає площиною керування. Агент читає YAML-маніфести 12 виробничих пайплайнів (`pipeline_defs/`), слідує покроковим режисерським інструкціям (`skills/pipelines/`) і 93 зовнішнім технічним навичкам (`.agents/skills/`), викликає автоматично виявлені Python-інструменти (`tools/`), фіксує стан у JSON-чекпоїнтах і проходить гейти затвердження на локальній живій дошці Backlot (FastAPI + SSE). Система працює як із хмарними провайдерами (fal.ai, Kling, Veo, Sora, ElevenLabs, HeyGen, Suno, Atlas Cloud), так і повністю без API-ключів — через локальний Piper TTS, CLIP-пошук реальних архівних кадрів (Archive.org, NASA, Wikimedia), локальні GPU-моделі, Remotion, HyperFrames і детермінований рушій мальованої анімації Ink Theater.",
+    "category": "Агентні студії та автоматизація відеовиробництва",
+    "audience": [
+      "Розробники й контент-команди, які створюють експлейнери, трейлери, документальні монтажі та продуктові ролики через Claude Code, Cursor чи Codex",
+      "Креатори, яким потрібен прозорий контроль бюджету, затвердження сценарію та візуального сторіборду (Backlot) до фінального рендеру",
+      "Інженери мультимедійних AI-систем, яких цікавить агентна оркестрація без окремого LLM-рантайму, автореєстр інструментів і мультипровайдерна маршрутизація",
+      "Автори безкоштовних/локальних пайплайнів, які поєднують Piper TTS, відкриті відеоархіви, Remotion, HyperFrames, Blender і Ink Theater"
+    ],
+    "tags": [
+      "agentic-video",
+      "video-production",
+      "remotion",
+      "hyperframes",
+      "ffmpeg",
+      "python",
+      "fastapi",
+      "gsap",
+      "open-source"
+    ]
+  },
+  "features": [
+    {
+      "name": "Агентна оркестрація, 12 YAML-пайплайнів і тришарова система навичок",
+      "summary": "Жодного Python-оркестратора: агент керує всіма 9 етапами виробництва за валідованими YAML-маніфестами, JSON-чекпоїнтами та 700+ файлами знань.",
+      "howItWorks": "Кожен запит проходить через `pipeline_defs/*.yaml` (`animated-explainer`, `animation`, `avatar-spokesperson`, `character-animation`, `cinematic`, `clip-factory`, `documentary-montage`, `hybrid`, `localization-dub`, `podcast-repurpose`, `screen-demo`, `talking-head`), які валідуються `lib/pipeline_loader.py` проти `schemas/pipelines/pipeline_manifest.schema.json`. Агент іде по стадіях `research → proposal → idea → script → scene_plan → assets → edit → compose → publish`, читає режисерський скіл у `skills/pipelines/` і технічні правила Layer 3 у `.agents/skills/` (93 директорії: FLUX, Manim, GSAP, Three.js, Remotion, HyperFrames, FFmpeg, ComfyUI тощо), а `lib/checkpoint.py` записує артефакти й append-only `decision_log`.",
+      "files": [
+        "AGENT_GUIDE.md",
+        "docs/ARCHITECTURE.md",
+        "lib/pipeline_loader.py",
+        "lib/checkpoint.py",
+        "pipeline_defs/animated-explainer.yaml",
+        "pipeline_defs/cinematic.yaml",
+        "pipeline_defs/documentary-montage.yaml",
+        "pipeline_defs/character-animation.yaml",
+        "schemas/pipelines/pipeline_manifest.schema.json",
+        "skills/INDEX.md"
+      ],
+      "highlights": [
+        "Правило «Rule Zero» забороняє імпровізовані ad-hoc скрипти: кожен проєкт проходить preflight, чекпоїнти, самоперевірку та затвердження користувача",
+        "Append-only аудит `decision_log` відстежує зміну голосів, моделей і рантаймів за парою `(category, subject)` із позначкою `revised`",
+        "Візуальні плейбуки стилів (`styles/*.yaml`, `styles/playbook_loader.py`) задають узгоджену естетику для різних жанрів"
+      ]
+    },
+    {
+      "name": "Backlot — живий локальний сторіборд із гейтами затвердження та реплеєм",
+      "summary": "Read-only FastAPI + SSE вебдошка на 127.0.0.1, яка в реальному часі візуалізує етапи, сценарій, контакт-аркуш дублів, витрати й історію рішень із файлів проєкту.",
+      "howItWorks": "`backlot/server.py` запускає локальний FastAPI-сервер із `TrustedHostMiddleware` (захист від DNS rebinding), а `watchfiles` відстежує зміни в `projects/` і сповіщає підписників через `ChangeHub` (SSE) без жодного запису в теки проєктів. Стан дошки (`backlot/state.py`) детерміновано будується з `project.json`, `checkpoint_<stage>.json`, `artifacts/script.json`, `scene_plan × asset_manifest` та `events.jsonl`. Дошка підтримує групування епізодів у серії (`series`), зупинку на гейтах затвердження та повний покадровий `REPLAY RUN` за таймстемпами.",
+      "files": [
+        "backlot/README.md",
+        "backlot/__main__.py",
+        "backlot/server.py",
+        "backlot/state.py",
+        "lib/events.py",
+        "scripts/backlot_simulate_run.py"
+      ],
+      "highlights": [
+        "Жодної додаткової звітності від агента — дошка автоматично підтягує все, що пайплайн уже пише на диск",
+        "Візуальний контакт-аркуш показує дублі, промпти, вартість кожного асету та оцінки якості до запуску фінального рендеру",
+        "Команда `python scripts/backlot_simulate_run.py` дозволяє переглянути живу симуляцію повного виробництва за ~1 хвилину"
+      ]
+    },
+    {
+      "name": "Автореєстр 180+ інструментів, 7-вимірний вибір провайдерів і бюджетний контроль",
+      "summary": "Єдиний контракт `BaseTool` із автовиявленням через `pkgutil`, динамічним рейтингом провайдерів та циклом бюджету `estimate → reserve → reconcile`.",
+      "howItWorks": "`tools/tool_registry.py` автоматично сканує пакет `tools/` (10 категорій: 33 відеопровайдери, 29 генераторів зображень і 3D, 18 TTS, 6 музичних генераторів, 17 відкритих відеоархівів, аватари, аналіз, покращення) і формує живі `support_envelope()` та `provider_menu()`. Селектори (`tts_selector`, `image_selector`, `video_selector`) разом із `tools/provider_routing.py` оцінюють доступних провайдерів за 7 вимірами (відповідність задачі, якість, контроль, надійність, вартість, затримка, неперервність) і підтримують fallback-ланцюжки. `tools/cost_tracker.py` резервує бюджет до платного виклику, вимагає підтвердження для нових платних інструментів і звіряє фактичні витрати в `cost_log.json`.",
+      "files": [
+        "tools/base_tool.py",
+        "tools/tool_registry.py",
+        "tools/provider_routing.py",
+        "tools/provider_pricing.py",
+        "tools/cost_tracker.py",
+        "tools/video/video_selector.py",
+        "tools/graphics/image_selector.py",
+        "tools/audio/tts_selector.py",
+        "docs/PROVIDERS.md"
+      ],
+      "highlights": [
+        "Двопровайдерний принцип: кожна ключова можливість має і хмарні API, і безкоштовні локальні/відкриті альтернативи",
+        "Повна робота без жодного API-ключа: Piper TTS + Archive.org/NASA/Wikimedia + Remotion/HyperFrames + FFmpeg",
+        "Опційна локальна GPU-генерація відео (`make install-gpu`: Wan 2.2/2.1, Hunyuan 1.5, LTX-2, CogVideo) і підтримка ComfyUI"
+      ]
+    },
+    {
+      "name": "Подвійний рушій композиції (Remotion + HyperFrames) та режими Templated і Atelier",
+      "summary": "Вибір між React-композитором Remotion та HTML/CSS/GSAP рушієм HyperFrames і окремий режим ручної авторської режисури Atelier без шаблонної одноманітності.",
+      "howItWorks": "`tools/video/video_compose.py` маршрутизує рендер у `remotion-composer/` (Remotion 4.0 + React 18 + d3-geo/world-atlas + пословні субтитри) або у `tools/video/hyperframes_compose.py` (HTML/GSAP, кінетична типографіка, SVG-риги, website-to-video), причому `AGENT_GUIDE.md` вимагає явно презентувати обидва доступні рантайми користувачу перед фіксацією `render_runtime`. Ортогонально обирається режим авторства: швидкий `Templated` на стандартних сценах або `Atelier` (`skills/meta/taste-direction.md`, `skills/meta/bespoke-composition.md`), де заборонені стокові компоненти й створюється унікальна візуальна мова з перевіркою унікальності.",
+      "files": [
+        "tools/video/video_compose.py",
+        "tools/video/hyperframes_compose.py",
+        "remotion-composer/package.json",
+        "remotion-composer/SCENE_TYPES.md",
+        "lib/hyperframes_style_bridge.py",
+        "skills/core/hyperframes.md",
+        "skills/meta/taste-direction.md",
+        "skills/meta/bespoke-composition.md",
+        ".agents/skills/hyperframes/SKILL.md",
+        ".agents/skills/remotion/SKILL.md"
+      ],
+      "highlights": [
+        "Підтримка 3D-світів і математичних анімацій через Blender, Three.js (`threejs_world`) та Manim (`manim-composer`)",
+        "Синхронізація візуальних стилів між Python-шаром і HyperFrames через `lib/hyperframes_style_bridge.py`",
+        "Перед показом відео виконується багатокритеріальна самоперевірка: ffprobe, семплінг кадрів, рівні звуку, delivery promise і субтитри"
+      ]
+    },
+    {
+      "name": "Ink Theater та Ink Puppet — детермінована мальована анімація й CMU mocap",
+      "summary": "Власний seek-safe JS/SVG/GSAP рушій «рухомого чорнила» без дифузійних моделей: процедурні механізми, 2D FABRIK IK і ретаргетинг реального motion capture.",
+      "howItWorks": "`ink-theater/ink-theater.js` реалізує п'ять детермінованих модулів для HyperFrames: чорнильні стрічки змінної ширини (`inkRibbon`), seek-safe тремтіння контуру (`boil` через `feTurbulence` на таймлайні GSAP замість SMIL), аналітичні затухаючі пружини (`springEase`), 2D FABRIK зворотну кінематику для рук маскота та параметричні деталі механізмів (`crank`, `gauge`, `hopper`, `lever`). `ink-theater/ink-puppet.js` і `mocap/bvh2clip.mjs` переносять 3D BVH motion-capture кліпи з вільної бібліотеки CMU (12 готових рухів + розширення однією командою `mocap/add-motion.mjs`) на векторну фігуру з анімацією домальовування й коміксними бульбашками.",
+      "files": [
+        "ink-theater/README.md",
+        "ink-theater/ink-theater.js",
+        "ink-theater/ink-puppet.js",
+        "ink-theater/mocap/bvh2clip.mjs",
+        "ink-theater/mocap/add-motion.mjs",
+        "ink-theater/mocap/catalog.json",
+        "tools/character/character_animation.py"
+      ],
+      "highlights": [
+        "Кожен кадр є чистою функцією часу (замкнена формула пружин, seeded PRNG, відсутність `Math.random` і `repeat:-1`)",
+        "Усуває поширену пастку шрифтів Google Fonts subsetting, постачаючи повний `patrickhand.ttf` для коректного рукописного тексту",
+        "Безкоштовна векторна альтернатива генеративним відеомоделям для пояснювальних сцен і персонажної акторської гри"
+      ]
+    },
+    {
+      "name": "Старт із референсного відео та CLIP-пошук реального документального футажу",
+      "summary": "Аналіз будь-якого YouTube/Short/Reel/TikTok чи локального кліпу для побудови диференційованого плану та монтаж справжніх відеоархівів через CLIP-корпус.",
+      "howItWorks": "Коли користувач вставляє посилання або файл-референс, `skills/meta/video-reference-analyst.md` запускає локальний аналіз (`video_analyzer`, транскрипт, детекцію сцен, семплінг ключових кадрів) і пропонує 2–3 диференційовані концепти з кошторисом і чесним переліком доступних інструментів. Для документальних монтажів (`documentary-montage.yaml`) модулі `lib/corpus.py`, `lib/clip_embedder.py` і `lib/scoring.py` збирають корпус реального рухомого відео з Archive.org, NASA, Wikimedia Commons, Pexels, Pixabay та Unsplash і підбирають кадри через CLIP-пошук замість слайдшоу зі статичних картинок.",
+      "files": [
+        "skills/meta/video-reference-analyst.md",
+        "lib/corpus.py",
+        "lib/clip_embedder.py",
+        "lib/scoring.py",
+        "lib/delivery_promise.py",
+        "pipeline_defs/documentary-montage.yaml",
+        "pipeline_defs/podcast-repurpose.yaml",
+        "pipeline_defs/localization-dub.yaml",
+        "pipeline_defs/screen-demo.yaml"
+      ],
+      "highlights": [
+        "Чітко розрізняє референс-натхнення (`video-reference-analyst.md`) і монтаж власних сирців користувача (`source_media_review`)",
+        "Модуль `lib/slideshow_risk.py` контролює ризик деградації відео в статичне слайдшоу",
+        "Окремі спеціалізовані пайплайни для нарізки подкастів, дубляжу й локалізації, скрин-демо та масової фабрики кліпів"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "OpenMontage реалізує шарувату «agent-first» архітектуру: жоден Python-модуль не приймає творчих чи оркестраційних рішень і не викликає LLM API. Верхній шар — сам AI-асистент програмування (Claude Code, Cursor, Copilot, Windsurf, Codex), керований контрактом `AGENT_GUIDE.md`, 12 YAML-маніфестами (`pipeline_defs/`), режисерськими скілами (`skills/`) та 93 технічними скілами (`.agents/skills/`). Середній шар — `lib/` (завантаження маніфестів, JSON-чекпоїнти з валідацією за 35 схемами в `schemas/`, CLIP-корпус, конфігурація Pydantic, аудит подій) та `tools/` (181+ `BaseTool` модулів, автовиявлення `ToolRegistry`, маршрутизатор провайдерів і `CostTracker`). Нижній шар рендерингу й спостереження складається з `remotion-composer/` (Remotion 4/React), HyperFrames + `ink-theater/` (HTML/SVG/GSAP + CMU mocap), FFmpeg та локальної дошки спостереження `backlot/` (FastAPI + watchfiles + SSE).",
+    "entryPoints": [
+      {
+        "path": "AGENT_GUIDE.md",
+        "role": "Головний операційний контракт для AI-асистентів: онбординг, референс-відео, Rule Zero, правила комунікації рішень і вибору Remotion/HyperFrames та Templated/Atelier"
+      },
+      {
+        "path": "tools/tool_registry.py",
+        "role": "Синглтон-реєстр інструментів (`registry.discover()`, `support_envelope()`, `provider_menu()`), що автоматично підхоплює всі підкласи `BaseTool`"
+      },
+      {
+        "path": "backlot/__main__.py",
+        "role": "CLI-вхід живого сторіборду (`python -m backlot open|serve`), що піднімає FastAPI-сервер на 127.0.0.1 і відкриває бібліотеку або дошку проєкту"
+      },
+      {
+        "path": "Makefile",
+        "role": "Головний скрипт розгортання (`make setup`, `make install`, `make install-gpu`) для Python venv, Remotion, Piper TTS і `.env`"
+      },
+      {
+        "path": "pipeline_defs/animated-explainer.yaml",
+        "role": "Еталонний YAML-маніфест виробничого пайплайну з етапами препродакшну, генерації, композитингу, бюджетними дефолтами та списком скілів"
+      },
+      {
+        "path": "ink-theater/ink-theater.js",
+        "role": "Браузерний/HyperFrames рушій детермінованої чорнильної анімації (strokes, boil, пружини, FABRIK IK, механізми)"
+      }
+    ],
+    "components": [
+      {
+        "name": "Шар агентних інструкцій, маніфестів і стилів",
+        "role": "Контракти оркестрації, 12+ YAML-маніфестів пайплайнів, 35 JSON-схем, режисерські скіли, 93 зовнішні технічні скіли та візуальні плейбуки.",
+        "files": [
+          "AGENT_GUIDE.md",
+          "PROJECT_CONTEXT.md",
+          "skills/INDEX.md",
+          "skills/meta/onboarding.md",
+          "skills/meta/video-reference-analyst.md",
+          "pipeline_defs/animated-explainer.yaml",
+          "pipeline_defs/cinematic.yaml",
+          "pipeline_defs/documentary-montage.yaml",
+          "schemas/pipelines/pipeline_manifest.schema.json",
+          "styles/playbook_loader.py",
+          "styles/clean-professional.yaml",
+          "styles/anime-ghibli.yaml"
+        ]
+      },
+      {
+        "name": "Ядро інфраструктури та CLIP-корпусу (lib/)",
+        "role": "Завантаження маніфестів, персистенція чекпоїнтів, Pydantic-конфіг, CLIP-індексація реального футажу, перевірка delivery promise і стрім подій.",
+        "files": [
+          "lib/pipeline_loader.py",
+          "lib/checkpoint.py",
+          "lib/config_model.py",
+          "lib/corpus.py",
+          "lib/clip_embedder.py",
+          "lib/scoring.py",
+          "lib/delivery_promise.py",
+          "lib/events.py",
+          "lib/media_profiles.py",
+          "lib/hyperframes_style_bridge.py"
+        ]
+      },
+      {
+        "name": "Автореєстр інструментів, селектори й бюджет (tools/)",
+        "role": "Контракт BaseTool, автовиявлення 180+ інструментів, маршрутизація провайдерів, селектори TTS/зображень/відео та трекер витрат.",
+        "files": [
+          "tools/base_tool.py",
+          "tools/tool_registry.py",
+          "tools/provider_routing.py",
+          "tools/provider_pricing.py",
+          "tools/cost_tracker.py",
+          "tools/video/video_selector.py",
+          "tools/graphics/image_selector.py",
+          "tools/audio/tts_selector.py",
+          "tools/character/character_animation.py"
+        ]
+      },
+      {
+        "name": "Подвійний рендеринг (Remotion + HyperFrames)",
+        "role": "Композиція React/Remotion, HTML/CSS/GSAP HyperFrames, режим авторського Atelier і вихідне кодування через FFmpeg.",
+        "files": [
+          "tools/video/video_compose.py",
+          "tools/video/hyperframes_compose.py",
+          "remotion-composer/package.json",
+          "remotion-composer/SCENE_TYPES.md",
+          "skills/core/hyperframes.md",
+          "skills/meta/taste-direction.md",
+          "skills/meta/bespoke-composition.md",
+          ".agents/skills/hyperframes/SKILL.md",
+          ".agents/skills/remotion/SKILL.md",
+          ".agents/skills/manim-composer/SKILL.md"
+        ]
+      },
+      {
+        "name": "Ink Theater та Ink Puppet (векторна анімація + mocap)",
+        "role": "Детермінований рушій мальованої анімації, 2D FABRIK IK, конвертація 3D BVH у 2D-кліпи та бібліотека CMU motion-capture.",
+        "files": [
+          "ink-theater/README.md",
+          "ink-theater/ink-theater.js",
+          "ink-theater/ink-puppet.js",
+          "ink-theater/mocap/bvh2clip.mjs",
+          "ink-theater/mocap/add-motion.mjs",
+          "ink-theater/mocap/catalog.json"
+        ]
+      },
+      {
+        "name": "Backlot — живий сторіборд (FastAPI + SSE)",
+        "role": "Локальний read-only вебсервер спостереження за `projects/` із гейтами затвердження, фільмстріпом, серіями та реплеєм прогону.",
+        "files": [
+          "backlot/README.md",
+          "backlot/__main__.py",
+          "backlot/server.py",
+          "backlot/state.py",
+          "scripts/backlot_simulate_run.py"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Користувач задає ідею, тему або референсне відео в AI-асистенті (Claude Code, Cursor, Copilot, Windsurf, Codex); агент за `AGENT_GUIDE.md` обирає пайплайн із `pipeline_defs/*.yaml`.",
+      "На етапі preflight агент викликає `registry.discover()`, отримує реальну карту доступних провайдерів (`support_envelope()` / `provider_menu()`) і за наявності референсу проводить його локальний аналіз.",
+      "Агент пропонує 2–3 концепти, оцінку вартості (`CostTracker`), обидва доступні рантайми композиції (Remotion vs HyperFrames) і режим авторства (Templated vs Atelier), фіксуючи рішення в append-only `decision_log` після затвердження користувача.",
+      "На кожному етапі (`research` → `script` → `scene_plan` → `assets` → `edit`) агент читає відповідний режисерський скіл і Layer 3 скіл, запускає типізовані `BaseTool` (генерація, TTS, CLIP-пошук реальних архівів, 3D/Ink Theater) і записує JSON-чекпоїнти в `projects/<id>/`.",
+      "Паралельно локальний сервер Backlot (`watchfiles` + SSE) без втручання агента оновлює сторіборд, контакт-аркуш дублів і лічильник витрат, зупиняючись на креативних і асетних гейтах затвердження.",
+      "На стадії `compose` викликається `video_compose` (Remotion, HyperFrames або FFmpeg), виконується багатокритеріальна самоперевірка (`ffprobe`, семплінг кадрів, аудіорівні, субтитри, `final_review`), після чого рендериться і пакується фінальне відео."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Огляд проєкту, приклади готових відео з кошторисами, швидкий старт без API-ключів, опис Backlot і матриця провайдерів"
+    },
+    {
+      "path": "AGENT_GUIDE.md",
+      "role": "Повний контракт роботи AI-агента: онбординг, референс-відео, Rule Zero, протокол комунікації рішень і правила Atelier"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "role": "Архітектурна карта системи: agent-first оркестрація, BaseTool-контракт, інвентар інструментів і структура пайплайнів"
+    },
+    {
+      "path": "tools/tool_registry.py",
+      "role": "Автовиявлення всіх `BaseTool`-інструментів, завантаження `.env` і генерація `support_envelope` та `provider_menu`"
+    },
+    {
+      "path": "tools/provider_routing.py",
+      "role": "Спільна логіка маршрутизації моделей, операцій і явних обмежень провайдерів для селекторів"
+    },
+    {
+      "path": "tools/cost_tracker.py",
+      "role": "Управління бюджетом проєкту (`estimate → reserve → reconcile`), ліміти витрат і персистенція в `cost_log.json`"
+    },
+    {
+      "path": "lib/checkpoint.py",
+      "role": "Персистенція стану стадій, канонічні артефакти пайплайну та валідація проти JSON-схем"
+    },
+    {
+      "path": "lib/pipeline_loader.py",
+      "role": "Кешоване завантаження та JSON Schema-валідація YAML-маніфестів із `pipeline_defs/`"
+    },
+    {
+      "path": "backlot/server.py",
+      "role": "Локальний FastAPI + SSE сервер живого сторіборду Backlot із `watchfiles` і захистом `TrustedHostMiddleware`"
+    },
+    {
+      "path": "remotion-composer/package.json",
+      "role": "Node/React-композитор на базі Remotion 4.0 із підтримкою субтитрів, переходів і карт d3-geo/world-atlas"
+    },
+    {
+      "path": "ink-theater/ink-theater.js",
+      "role": "Детермінований рушій мальованої SVG/GSAP-анімації для режиму Atelier у HyperFrames"
+    },
+    {
+      "path": "requirements.txt",
+      "role": "Ядро Python-залежностей: Pydantic v2, JSON Schema, FastAPI/Uvicorn/watchfiles, Google GenAI, OpenAI, Pillow, NumPy"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python 3 (Pydantic v2, FastAPI, watchfiles, JSON Schema)",
+      "Node.js + React 18 + TypeScript (Remotion 4)",
+      "HyperFrames (HTML/CSS/GSAP)",
+      "FFmpeg / FFprobe",
+      "Ink Theater / Ink Puppet (SVG + GSAP + CMU BVH mocap)",
+      "Piper TTS + CLIP + Blender / Three.js / Manim"
+    ],
+    "runtimes": [
+      "Python 3.10+ (рекомендовано 3.11)",
+      "Node.js 22.23.4+ / 24.22.1+ / 26.12.1+",
+      "FFmpeg"
+    ],
+    "packageManagers": [
+      "pip",
+      "npm",
+      "Make"
+    ],
+    "services": [
+      "Локальні безкоштовні інструменти: Piper TTS, FFmpeg, Remotion, HyperFrames, Archive.org / NASA / Wikimedia Commons",
+      "Опційні хмарні шлюзи та генератори відео/зображень/аудіо: fal.ai, Atlas Cloud, Kling, Google Veo/Imagen/TTS, ElevenLabs, OpenAI, xAI, HeyGen, Runway, Suno, Replicate, MiniMax, Ark, Higgsfield",
+      "Опційні локальні GPU-моделі відео (Wan 2.2/2.1, Hunyuan 1.5, LTX-2, CogVideo) та ComfyUI"
+    ],
+    "envVars": [
+      {
+        "name": "FAL_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "ATLASCLOUD_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "ELEVENLABS_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "OPENAI_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "GOOGLE_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "KLING_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "HEYGEN_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "RUNWAY_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "SUNO_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "PEXELS_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "PIXABAY_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "UNSPLASH_ACCESS_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "VIDEO_GEN_LOCAL_ENABLED",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "VIDEO_GEN_LOCAL_MODEL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "COMFYUI_SERVER_URL",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

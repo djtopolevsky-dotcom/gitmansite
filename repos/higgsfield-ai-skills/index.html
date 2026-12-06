@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>higgsfield-ai/skills — опис функцій і архітектури</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">Агентні навички та генеративне виробництво медіа</p>
+      <h1>higgsfield-ai/skills</h1>
+      <p class="lead">Офіційна бібліотека з 9 самодостатніх агентних навичок і локальних Python/FFmpeg-інструментів для генерації медіа, брендбуків, faceless-відео, сайтів та ігор через Higgsfield CLI</p>
+      
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 2 142</span>
+        <span class="badge">Гілка: main @ 2700040</span>
+        <span class="badge">Проаналізовано: 5 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/higgsfield-ai/skills" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (8)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>higgsfield-ai/skills (v0.14.0) — це модульний пакет навичок для AI-агентів програмування (Claude Code, Cursor, Codex та інших клієнтів формату Agent Skills), який перетворює єдиний інтерфейс Higgsfield CLI на 9 спеціалізованих виробничих пайплайнів: генерацію зображень, відео, 3D і звуку на 30+ моделях (разом із Marketing Studio та Virality Predictor), навчання персональних Soul-ідентичностей, предметну фотозйомку, картки маркетплейсів, повні візуальні бренд-системи, faceless-відео, обкладинки YouTube та деплой повностекових сайтів, додатків і браузерних ігор на Cloudflare Workers. Крім компактних інструкцій SKILL.md і довідників у references/, репозиторій містить нетривіальні локальні скрипти на Python, Bash, FFmpeg і Blender CLI для детермінованої збірки PPTX/PDF брендбуків, синхронізації сцен із озвучкою, безшовних PBR-текстур і перенесення 3D-ригів.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники й маркетологи, які автоматизують створення зображень, рекламних відео, обкладинок і брендбуків через Claude Code, Cursor або Codex</li>
+            <li>E-commerce та DTC-команди, яким потрібні предметні фотосесії, картки товарів і A+ модулі для маркетплейсів</li>
+            <li>Автори faceless-каналів і навчальних роликів, які поєднують AI-генерацію сцен із детермінованим локальним монтажем у FFmpeg</li>
+            <li>Творці вебпродуктів і браузерних ігор, які розгортають React 19 + TanStack Start застосунки та 3D-асети через Higgsfield CLI</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#agent-skills</span><span class="tag">#higgsfield</span><span class="tag">#ai-video</span><span class="tag">#ai-image</span><span class="tag">#brandkit</span><span class="tag">#faceless-video</span><span class="tag">#cloudflare-workers</span><span class="tag">#ffmpeg</span><span class="tag">#python</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Мультимодальна генерація, Marketing Studio та Virality Predictor (higgsfield-generate)</h3>
+              </div>
+              <p>Універсальний маршрутизатор до 30+ моделей зображень, відео, 3D й аудіо, 9 режимів рекламного відео Marketing Studio та аналізу віральності роликів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> higgsfield-generate/SKILL.md описує дерева вибору моделей за наміром користувача (GPT Image 2.6 для графіки та нативних GIF/SVG, Seedance 2.5 для відео 4–30 с, Nano Banana 2 для ілюстрованих персонажів, Seed Audio 1.0 для звуку, Multi-Image to 3D для GLB) і скеровує виклики через однокрокову команду `higgsfield generate create ... --wait` з автозавантаженням локальних файлів. Окремі гілки обслуговують публічні воркфлоу (`draw_to_video`, `reframe`), 9 режимів Marketing Studio (UGC, unboxing, product showcase, TV spot, virtual try-on) і відеоаналітику `brain_activity` (Virality Predictor).</div>
+              <ul class="clean-list">
+                <li>Використовує живий каталог `higgsfield model list` і `higgsfield workflow list` як джерело істини замість захардкоджених списків</li>
+                <li>Передає `--output_format gif|svg` до першої відправки в GPT Image 2.6 для нативних анімованих GIF та векторних SVG</li>
+                <li>Маршрутизує запити на оцінку хука й утримання аудиторії на відео-вхідну модель аналізу `brain_activity`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-generate/SKILL.md" target="_blank" rel="noreferrer">higgsfield-generate/SKILL.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-generate/references/model-catalog.md" target="_blank" rel="noreferrer">higgsfield-generate/references/model-catalog.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-generate/references/workflows.md" target="_blank" rel="noreferrer">higgsfield-generate/references/workflows.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-generate/references/marketing-modes.md" target="_blank" rel="noreferrer">higgsfield-generate/references/marketing-modes.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-generate/references/marketing-avatars.md" target="_blank" rel="noreferrer">higgsfield-generate/references/marketing-avatars.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-generate/references/marketing-products.md" target="_blank" rel="noreferrer">higgsfield-generate/references/marketing-products.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-generate/references/media-inputs.md" target="_blank" rel="noreferrer">higgsfield-generate/references/media-inputs.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Навчання персональних Soul-ідентичностей (higgsfield-soul-id)</h3>
+              </div>
+              <p>Одноразове тренування лицевої ідентичності Soul Character із 5–20 фотографій для повторного використання у фото- та відеогенерації.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> higgsfield-soul-id/SKILL.md приймає ім&#39;я та набір фотографій із різних ракурсів (локальні файли або upload ID), обирає варіант `--soul-2` або `--soul-cinematic`, запускає `higgsfield soul-id create` і очікує завершення через `higgsfield soul-id wait`. Отриманий `reference_id` ланцюжком передається в `higgsfield-generate` (`--soul-id` для `text2image_soul_v2`, `soul_cinematic` або кастомного аватара в Marketing Studio).</div>
+              <ul class="clean-list">
+                <li>Перевіряє тарифний план через `higgsfield account status` до запуску платного навчання (потрібен Basic+)</li>
+                <li>Підтримує кураторські стилі через `higgsfield preset list soul-v2` і `--style_id`</li>
+                <li>Комунікує з іншими навичками виключно через явне повернене значення `reference_id` без прихованого стану</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-soul-id/SKILL.md" target="_blank" rel="noreferrer">higgsfield-soul-id/SKILL.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-soul-id/references/photo-guide.md" target="_blank" rel="noreferrer">higgsfield-soul-id/references/photo-guide.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Предметні фотосесії та картки маркетплейсів (product-photoshoot і marketplace-cards)</h3>
+              </div>
+              <p>Два самодостатні комерційні пайплайни з бекенд-підсиленням промптів: 10 режимів бренд-фотографії на GPT Image 2 та 4 набори карток товарів із A+ модулями.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> higgsfield-product-photoshoot/SKILL.md визначає один із 10 режимів (`product_shot`, `lifestyle_scene`, `closeup_product_with_person`, `moodboard_pin`, `hero_banner`, `social_carousel`, `ad_creative_pack`, `virtual_model_tryout`, `conceptual_product`, `restyle`) за наміром користувача та передає стислий бриф у `higgsfield product-photoshoot create`, де бекенд сам формує фінальний промпт для `gpt_image_2`. Аналогічно `higgsfield-marketplace-cards` запускає `higgsfield marketplace-cards create` для бандлів `main`, `product-images`, `aplus`, `full-set` або вибіркових `--asset` (13 типів: інфографіка, деталі, what&#39;s in box, A+ банери) на базі `nano_banana_2`.</div>
+              <ul class="clean-list">
+                <li>Забороняє агенту вручну писати фінальні промпти — словник комерційної зйомки та вимоги маркетплейсів інкапсульовані в бекенд-енхансері</li>
+                <li>Підтримує перевикористання готового головного зображення товару через `--main-job` для генерації додаткових карток і A+ секцій</li>
+                <li>Компактне пре-інтерв&#39;ю (до 1–4 закритих запитань) пропускає параметри, вже відомі з контексту чи фото</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-product-photoshoot/SKILL.md" target="_blank" rel="noreferrer">higgsfield-product-photoshoot/SKILL.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-marketplace-cards/SKILL.md" target="_blank" rel="noreferrer">higgsfield-marketplace-cards/SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Візуальні бренд-системи та локальна збірка PPTX/PDF брендбуків (higgsfield-brandkit)</h3>
+              </div>
+              <p>Повний цикл створення чи розширення айдентики: палітри, векторні SVG-логотипи, типографіка, мокапи, пакування, мерч і канонічний редагований брендбук.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Навичка поєднує хмарну генерацію (Recraft V4.1 vector для трьох лого-кандидатів, Seedream для фотореалістичних мокапів, GPT Image 2 для точних графічних деталей) із локальними Python-скриптами без зовнішніх Python-залежностей. `brandkit.py` веде журнал затверджень `state.json` із графом залежностей (зміна палітри інвалідує логотип і похідні, а зміна шрифтів — ні), рендерить HTML-борди рев&#39;ю та експортує SVG/PNG зі збереженням канонічної геометрії, а `build_brandbook.py` і `render_brandbook_pdf.py` напряму редагують OOXML-шаблон PPTX і збирають верифікований PDF.</div>
+              <ul class="clean-list">
+                <li>Механізм Brand Lock фіксує офіційні логотипи, HEX-кольори, шрифти та заборонені прийоми, не перемальовуючи існуючі активи клієнта</li>
+                <li>Скрипти захищені від SSRF і небезпечних завантажень (`assert_public_host`, обмеження розміру SVG/архівів, заборона довільних редиректів)</li>
+                <li>Підтримує імпорт бренд-метаданих сайту через `higgsfield marketing-studio brand-kits fetch --url`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-brandkit/SKILL.md" target="_blank" rel="noreferrer">higgsfield-brandkit/SKILL.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-brandkit/scripts/brandkit.py" target="_blank" rel="noreferrer">higgsfield-brandkit/scripts/brandkit.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-brandkit/scripts/build_brandbook.py" target="_blank" rel="noreferrer">higgsfield-brandkit/scripts/build_brandbook.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-brandkit/scripts/render_brandbook_pdf.py" target="_blank" rel="noreferrer">higgsfield-brandkit/scripts/render_brandbook_pdf.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-brandkit/references/brand-lock.md" target="_blank" rel="noreferrer">higgsfield-brandkit/references/brand-lock.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-brandkit/references/brandbook.md" target="_blank" rel="noreferrer">higgsfield-brandkit/references/brandbook.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-brandkit/references/prerequisites.md" target="_blank" rel="noreferrer">higgsfield-brandkit/references/prerequisites.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Виробництво faceless-відео та детермінована FFmpeg-збірка (higgsfield-faceless-video)</h3>
+              </div>
+              <p>Пайплайн для озвучених експлейнерів, документалок, ілюстрованих історій і дитячих пісенних відео з локальною збіркою, субтитрами й юніт-тестами.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> higgsfield-faceless-video (та сумісний вхід `higgsfield-video-explainer`) обирає режим виробництва (motion, channel-motion, picture-story, song, talking-characters, presenter, partial edit), підтягує живі стилі й голоси з CMS (`higgsfield preset list video-explainer`, `higgsfield voices list`), вимірює дублі озвучки й будує точний таймлайн сцен через `SequenceMatcher` за пословними таймінгами (`build_scene_timeline.py`). Скрипт `assemble_blocks.sh` збирає пари відео/аудіо фіксованої довжини без спотворення темпу (`atempo` заборонено), із двостороннім 100 мс RMS-гейтом тривалості мовлення, контролем рівнів (`voice 1.0`, `sfx &lt;= 0.20`, `music 0.10`), sidecar-файлом `.assembly.json` і впаюванням субтитрів (`audio_to_captions.py`, `burn_captions.sh`).</div>
+              <ul class="clean-list">
+                <li>Вимірює кінець реального мовлення через 100 мс RMS-енергію замість ненадійного `silencedetect`, відсікаючи тишу в кінці TTS-файлів</li>
+                <li>Підтримує часткове перемонтування готових роликів (`assemble_partial_edit.sh`) і композитинг ведучого (`presenter_composite.sh`)</li>
+                <li>Синтаксис усіх Bash-хелперів та модульні тести Python (`test_captions`, `test_channel`, `test_song`, `test_timeline`) автоматично проганяються в CI</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/SKILL.md" target="_blank" rel="noreferrer">higgsfield-faceless-video/SKILL.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-video-explainer/SKILL.md" target="_blank" rel="noreferrer">higgsfield-video-explainer/SKILL.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/references/production.md" target="_blank" rel="noreferrer">higgsfield-faceless-video/references/production.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/references/captions.md" target="_blank" rel="noreferrer">higgsfield-faceless-video/references/captions.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/build_scene_timeline.py" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/build_scene_timeline.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/audio_to_captions.py" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/audio_to_captions.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/measure_narration_takes.py" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/measure_narration_takes.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/assemble_blocks.sh" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/assemble_blocks.sh</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/assemble_final.sh" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/assemble_final.sh</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/burn_captions.sh" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/burn_captions.sh</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/presenter_composite.sh" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/presenter_composite.sh</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/tests/test_timeline.py" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/tests/test_timeline.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/tests/test_captions.py" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/tests/test_captions.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Повностекові сайти, AI-додатки, браузерні ігри та 3D/PBR-скрипти (higgsfield-websites)</h3>
+              </div>
+              <p>Створення, локальна розробка й деплой React 19 + TanStack Start SSR-продуктів на Cloudflare Workers у трьох режимах (`website`, `app`, `game`) із локальною фабрикою текстур і 3D-ригінгу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Навичка керує повним циклом через `higgsfield website create/repo-access/deploy/publish` + локальний `git` і `bun`. Режим `--type website` створює незалежний брендований сайт (за замовчуванням анімований scroll-scrub фільм із `references/scroll-scrub.md`), `--type app` підключає Sign in with Higgsfield, D1, fnf SDK та дизайн-систему Quanta, а `--type game` будує мультиплеєрні або одиночні ігри на 6-функційному контракті `logic.js` із кімнатами реального часу. Вбудована папка `scripts/` містить фабрику безшовних PBR-текстур (`pipeline.py` на NumPy/Pillow із періодичним розкладом Мойзана й cyclic min-cut по шву) і Blender-пайплайн (`rig_transfer.py`, `fbx2glb.py`, `glb_merge_anims.py`, `proc_rig_dragon.py`) для перенесення скелета й анімацій на згенеровані 3D-меші.</div>
+              <ul class="clean-list">
+                <li>Чітке розмежування продуктів: будь-який продукт із AI-генерацією завжди будується як `--type app` на кредитах користувача Higgsfield</li>
+                <li>`rig_transfer.py` уникає збоїв автоматичного skinning на фотограметричних AI-мешах, використовуючи Data Transfer ваг вершин від донорського ригу</li>
+                <li>`pipeline.py` автоматично обчислює wrap-around PBR-карти (`basecolor`, `normal`, `roughness`, `height`) із гострим min-cut швом</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/SKILL.md" target="_blank" rel="noreferrer">higgsfield-websites/SKILL.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/references/website-flow.md" target="_blank" rel="noreferrer">higgsfield-websites/references/website-flow.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/references/app-flow.md" target="_blank" rel="noreferrer">higgsfield-websites/references/app-flow.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/references/game-flow.md" target="_blank" rel="noreferrer">higgsfield-websites/references/game-flow.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/references/scroll-scrub.md" target="_blank" rel="noreferrer">higgsfield-websites/references/scroll-scrub.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/scripts/pipeline.py" target="_blank" rel="noreferrer">higgsfield-websites/scripts/pipeline.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/scripts/fbx2glb.py" target="_blank" rel="noreferrer">higgsfield-websites/scripts/fbx2glb.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/scripts/glb_merge_anims.py" target="_blank" rel="noreferrer">higgsfield-websites/scripts/glb_merge_anims.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/scripts/rig_transfer.py" target="_blank" rel="noreferrer">higgsfield-websites/scripts/rig_transfer.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/scripts/proc_rig_dragon.py" target="_blank" rel="noreferrer">higgsfield-websites/scripts/proc_rig_dragon.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">7</span>
+                <h3 class="feature-name">Обкладинки YouTube і вертикальних відео (higgsfield-youtube-thumbnail)</h3>
+              </div>
+              <p>Створення клікабельних обкладинок 16:9, 9:16 і 4:5 із правдивим інформаційним розривом, збереженням до 3 облич і точковими правками.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Навичка проводить короткий інтейк (тема, до 3 осіб, опційний логотип, формат, ліміт до 16 генерацій), внутрішньо генерує щонайменше 5 концептів за фреймворками з `references/thumbnail-frameworks.md`, аналізує референс-обкладинку лише візуально без копіювання ідентичності, формує промпт із явним маніфестом порядку `IMAGE REFERENCES`, рендерить основні кадри в Nano Banana Pro (4K) і вносить локальні правки через Seedream 5.0 Pro.</div>
+              <ul class="clean-list">
+                <li>Забороняє клікбейт із вигаданими фактами, продуктами чи статистикою, яких немає у відео</li>
+                <li>Підтримує контрольовані серії емоцій і чіткий порядок передачі фото облич та логотипів у `--image`</li>
+                <li>За замовчуванням віддає чисту картинку без впеченого тексту, пропонуючи детермінований текстовий оверлей або впікання за явним запитом</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-youtube-thumbnail/SKILL.md" target="_blank" rel="noreferrer">higgsfield-youtube-thumbnail/SKILL.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-youtube-thumbnail/references/thumbnail-frameworks.md" target="_blank" rel="noreferrer">higgsfield-youtube-thumbnail/references/thumbnail-frameworks.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-youtube-thumbnail/references/text-overlay-bake.md" target="_blank" rel="noreferrer">higgsfield-youtube-thumbnail/references/text-overlay-bake.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">8</span>
+                <h3 class="feature-name">Крос-агентне встановлення, автоперевірка оновлень та CI-валідація навичок</h3>
+              </div>
+              <p>Чотири способи дистрибуції (npx skills, gh skill, Claude Code Marketplace, Bash-скрипт setup) і суворий CI-контроль самодостатності кожного скілу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Скрипт `./setup` автовизначає агента (`~/.claude/skills`, `~/.cursor/plugins`, `~/.agents/skills`), встановлює `higgsfield` CLI, перевіряє авторизацію і створює ідемпотентні симлінки на всі 9 папок. `scripts/update-check.sh` підтримує тиху перевірку оновлень `VERSION` із відкладенням (snooze 24h/48h/7d). GitHub Actions workflow `.github/workflows/validate-skills.yml` на кожному PR перевіряє YAML-фронтметер (наявність `Use when`, `NOT for`, ліміт 1024 символи), синхронізацію `VERSION` між усіма 9 `SKILL.md` і 4 плагін-маніфестами, відсутність осиротілих довідників і заборону `../` посилань.</div>
+              <ul class="clean-list">
+                <li>Правило 300 рядків у `CLAUDE.md` тримає кожен `SKILL.md` легким для контексту LLM, виносячи довідники в `references/`</li>
+                <li>Повна ізоляція папок без `../` дозволяє ставити будь-який скіл окремо через `gh skill install higgsfield-ai/skills &lt;skill-name&gt;`</li>
+                <li>Включає каталог сценаріїв оцінки якості (`evals/scenarios.md`) та рецепти наскрізних пайплайнів (`COOKBOOK.md`)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/setup" target="_blank" rel="noreferrer">setup</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/scripts/update-check.sh" target="_blank" rel="noreferrer">scripts/update-check.sh</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/VERSION" target="_blank" rel="noreferrer">VERSION</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/INSTALL.md" target="_blank" rel="noreferrer">INSTALL.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/INSTALL_FOR_AGENTS.md" target="_blank" rel="noreferrer">INSTALL_FOR_AGENTS.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/.claude-plugin/marketplace.json" target="_blank" rel="noreferrer">.claude-plugin/marketplace.json</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/.codex-plugin/plugin.json" target="_blank" rel="noreferrer">.codex-plugin/plugin.json</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/.cursor-plugin/plugin.json" target="_blank" rel="noreferrer">.cursor-plugin/plugin.json</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/.github/workflows/validate-skills.yml" target="_blank" rel="noreferrer">.github/workflows/validate-skills.yml</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Репозиторій організовано як федерацію з 9 незалежних директорій `higgsfield-*/`, об&#39;єднаних спільним файлом версії `VERSION`, плагін-маніфестами для Claude Code, Cursor і Codex та єдиною точкою взаємодії з хмарою — бінарником `higgsfield` CLI (прямі `curl`-запити до API заборонені). Кожна навичка двоярусна: компактний `SKILL.md` тримає дерева рішень, правила UX та межі `Use when` / `NOT for`, а детальні довідники ліниво підвантажуються з `references/`. У трьох навичках (`higgsfield-brandkit`, `higgsfield-faceless-video`, `higgsfield-websites`) хмарні генерації доповнені локальним детермінованим шаром скриптів на Python, Bash, FFmpeg і Blender CLI, що відповідає за локальний стан, монтаж, брендбуки та 3D/PBR-постобробку.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/setup" target="_blank" rel="noreferrer">setup</a></td><td>Ідемпотентний Bash-інсталятор: визначає хост-агента, встановлює Higgsfield CLI, перевіряє авторизацію та лінкує всі 9 навичок</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/.claude-plugin/marketplace.json" target="_blank" rel="noreferrer">.claude-plugin/marketplace.json</a></td><td>Маніфест Claude Code Marketplace, що реєструє плагін higgsfield та повний список із 9 навичок</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-generate/SKILL.md" target="_blank" rel="noreferrer">higgsfield-generate/SKILL.md</a></td><td>Центральна навичка мультимодальної генерації (30+ моделей, workflows, Marketing Studio, Virality Predictor)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-brandkit/SKILL.md" target="_blank" rel="noreferrer">higgsfield-brandkit/SKILL.md</a></td><td>Точка входу системи візуальної айдентики, що координує Recraft/Seedream/GPT Image і локальний state/brandbook пайплайн</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/SKILL.md" target="_blank" rel="noreferrer">higgsfield-faceless-video/SKILL.md</a></td><td>Точка входу виробництва озвучених faceless-відео із живими CMS-пресетами та локальною збіркою у FFmpeg</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/SKILL.md" target="_blank" rel="noreferrer">higgsfield-websites/SKILL.md</a></td><td>Точка входу створення й деплою сайтів, Quanta AI-додатків і мультиплеєрних браузерних ігор на Cloudflare Workers</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Дистрибуція, маніфести та контроль якості</strong>
+              <p style="margin-top:6px">Крос-агентні маніфести плагінів, Bash-інсталятор, перевірка оновлень, CI-валідація структури та сценарії оцінки (evals).</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/README.md" target="_blank" rel="noreferrer">README.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/CLAUDE.md" target="_blank" rel="noreferrer">CLAUDE.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/VERSION" target="_blank" rel="noreferrer">VERSION</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/setup" target="_blank" rel="noreferrer">setup</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/scripts/update-check.sh" target="_blank" rel="noreferrer">scripts/update-check.sh</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/.claude-plugin/marketplace.json" target="_blank" rel="noreferrer">.claude-plugin/marketplace.json</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/.codex-plugin/plugin.json" target="_blank" rel="noreferrer">.codex-plugin/plugin.json</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/.cursor-plugin/plugin.json" target="_blank" rel="noreferrer">.cursor-plugin/plugin.json</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/.github/workflows/validate-skills.yml" target="_blank" rel="noreferrer">.github/workflows/validate-skills.yml</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/evals/README.md" target="_blank" rel="noreferrer">evals/README.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/evals/scenarios.md" target="_blank" rel="noreferrer">evals/scenarios.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Ядро генерації, ідентичності та маркетингу</strong>
+              <p style="margin-top:6px">Універсальна генерація медіа, Marketing Studio, аналіз віральності, тренування Soul Character і створення обкладинок YouTube.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-generate/SKILL.md" target="_blank" rel="noreferrer">higgsfield-generate/SKILL.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-generate/references/model-catalog.md" target="_blank" rel="noreferrer">higgsfield-generate/references/model-catalog.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-generate/references/workflows.md" target="_blank" rel="noreferrer">higgsfield-generate/references/workflows.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-generate/references/marketing-modes.md" target="_blank" rel="noreferrer">higgsfield-generate/references/marketing-modes.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-soul-id/SKILL.md" target="_blank" rel="noreferrer">higgsfield-soul-id/SKILL.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-youtube-thumbnail/SKILL.md" target="_blank" rel="noreferrer">higgsfield-youtube-thumbnail/SKILL.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-youtube-thumbnail/references/thumbnail-frameworks.md" target="_blank" rel="noreferrer">higgsfield-youtube-thumbnail/references/thumbnail-frameworks.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Комерційна предметна зйомка та картки маркетплейсів</strong>
+              <p style="margin-top:6px">Самодостатні навички з бекенд-підсиленням промптів для 10 режимів бренд-фотосесій і повних наборів лістингів/A+ контенту.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-product-photoshoot/SKILL.md" target="_blank" rel="noreferrer">higgsfield-product-photoshoot/SKILL.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-marketplace-cards/SKILL.md" target="_blank" rel="noreferrer">higgsfield-marketplace-cards/SKILL.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Детермінована система Brandkit (Python stdlib + OOXML)</strong>
+              <p style="margin-top:6px">Локальний журнал затверджень із залежностями, рендер HTML-бордів рев&#39;ю, експорт SVG/PNG логотипів і пряма побудова PPTX/PDF брендбуків.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-brandkit/SKILL.md" target="_blank" rel="noreferrer">higgsfield-brandkit/SKILL.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-brandkit/scripts/brandkit.py" target="_blank" rel="noreferrer">higgsfield-brandkit/scripts/brandkit.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-brandkit/scripts/build_brandbook.py" target="_blank" rel="noreferrer">higgsfield-brandkit/scripts/build_brandbook.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-brandkit/scripts/render_brandbook_pdf.py" target="_blank" rel="noreferrer">higgsfield-brandkit/scripts/render_brandbook_pdf.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-brandkit/references/brand-lock.md" target="_blank" rel="noreferrer">higgsfield-brandkit/references/brand-lock.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-brandkit/references/brandbook.md" target="_blank" rel="noreferrer">higgsfield-brandkit/references/brandbook.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Локальний пайплайн збірки faceless-відео (Python + Bash/FFmpeg)</strong>
+              <p style="margin-top:6px">Вирівнювання сцен за таймінгами озвучки, RMS-валідація дублів, покадрово-точна склейка блоків, композитинг ведучого, субтитри та тести.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/SKILL.md" target="_blank" rel="noreferrer">higgsfield-faceless-video/SKILL.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-video-explainer/SKILL.md" target="_blank" rel="noreferrer">higgsfield-video-explainer/SKILL.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/build_scene_timeline.py" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/build_scene_timeline.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/audio_to_captions.py" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/audio_to_captions.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/measure_narration_takes.py" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/measure_narration_takes.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/assemble_blocks.sh" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/assemble_blocks.sh</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/assemble_final.sh" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/assemble_final.sh</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/burn_captions.sh" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/burn_captions.sh</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/presenter_composite.sh" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/presenter_composite.sh</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/tests/test_timeline.py" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/tests/test_timeline.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/tests/test_captions.py" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/tests/test_captions.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Веббілдер на Cloudflare Workers та 3D/PBR-інструменти ігор</strong>
+              <p style="margin-top:6px">Три флоу вебпродуктів (website/app/game) на React 19 + TanStack Start, безшовні PBR-текстури (NumPy/Pillow) і Blender-скрипти перенесення ригів/GLB.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/SKILL.md" target="_blank" rel="noreferrer">higgsfield-websites/SKILL.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/references/website-flow.md" target="_blank" rel="noreferrer">higgsfield-websites/references/website-flow.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/references/app-flow.md" target="_blank" rel="noreferrer">higgsfield-websites/references/app-flow.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/references/game-flow.md" target="_blank" rel="noreferrer">higgsfield-websites/references/game-flow.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/references/scroll-scrub.md" target="_blank" rel="noreferrer">higgsfield-websites/references/scroll-scrub.md</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/scripts/pipeline.py" target="_blank" rel="noreferrer">higgsfield-websites/scripts/pipeline.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/scripts/fbx2glb.py" target="_blank" rel="noreferrer">higgsfield-websites/scripts/fbx2glb.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/scripts/glb_merge_anims.py" target="_blank" rel="noreferrer">higgsfield-websites/scripts/glb_merge_anims.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/scripts/rig_transfer.py" target="_blank" rel="noreferrer">higgsfield-websites/scripts/rig_transfer.py</a><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/scripts/proc_rig_dragon.py" target="_blank" rel="noreferrer">higgsfield-websites/scripts/proc_rig_dragon.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Користувач формулює запит в AI-агенті (Claude Code, Cursor, Codex); агент за YAML-тригерами `Use when` / `NOT for` обирає одну з 9 навичок і підвантажує її `SKILL.md`.</li>
+            <li>На кроці Bootstrap агент перевіряє наявність `higgsfield` CLI і статус авторизації (`higgsfield account status`), а за потреби запитує живий каталог моделей, воркфлоу, голосів або пресетів із сервера.</li>
+            <li>Агент дочитує лише потрібні модулі з локальної теки `references/` навички та, якщо задача передбачає ланцюжок (наприклад, `higgsfield-soul-id` → `higgsfield-generate`), передає повернений `reference_id` або `job_id` на наступний етап.</li>
+            <li>Через `higgsfield` CLI локальні медіафайли автоматично завантажуються на платформу, відправляються джоби генерації чи аналізу з `--wait --json`, і клієнт отримує готові URL артефактів або звіт Virality Predictor.</li>
+            <li>Для складних пайплайнів підключаються локальні детерміновані скрипти: `brandkit.py`/`build_brandbook.py` оновлюють `state.json` і будують PPTX/PDF брендбук, `build_scene_timeline.py`/`assemble_blocks.sh` монтують faceless-відео в FFmpeg, а `pipeline.py`/`rig_transfer.py` готують PBR-текстури й анімовані GLB для ігор.</li>
+            <li>Результат повертається користувачу у вигляді чистих URL медіа, локальних файлів (SVG/PNG/PPTX/PDF/MP4) або розгорнутого Cloudflare Worker URL (`&lt;subdomain&gt;.&lt;host&gt;`) із опційною публікацією в маркетплейс Higgsfield.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/CLAUDE.md" target="_blank" rel="noreferrer">CLAUDE.md</a></td><td>Архітектурна конституція репозиторію: конвенції Higgsfield CLI, правило 300 рядків, самодостатність навичок, синхронізація версій і правила ланцюжків</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд усіх 9 навичок, таблиці режимів Product Photoshoot і Marketing Studio, швидка маршрутизація намірів та інструкції встановлення</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/setup" target="_blank" rel="noreferrer">setup</a></td><td>Універсальний ідемпотентний Bash-скрипт встановлення CLI, перевірки логіну та симлінкування навичок у Claude Code, Cursor або Codex</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/.github/workflows/validate-skills.yml" target="_blank" rel="noreferrer">.github/workflows/validate-skills.yml</a></td><td>CI-конвеєр перевірки frontmatter, синхронності VERSION, відсутності осиротілих references/ і `../`, а також тестів відео-скриптів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-generate/SKILL.md" target="_blank" rel="noreferrer">higgsfield-generate/SKILL.md</a></td><td>Головна навичка маршрутизації 30+ моделей зображень/відео/3D/аудіо, воркфлоу, Marketing Studio і Virality Predictor</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-brandkit/SKILL.md" target="_blank" rel="noreferrer">higgsfield-brandkit/SKILL.md</a></td><td>Протокол створення й розширення візуальних бренд-систем із Brand Lock, покроковими затвердженнями та локальним експортом</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-brandkit/scripts/brandkit.py" target="_blank" rel="noreferrer">higgsfield-brandkit/scripts/brandkit.py</a></td><td>Локальний Python-рушій (stdlib) для журналу затверджень `state.json`, HTML-бордів перегляду та експорту SVG/PNG логотипів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-brandkit/scripts/build_brandbook.py" target="_blank" rel="noreferrer">higgsfield-brandkit/scripts/build_brandbook.py</a></td><td>Прямий OOXML-білдер канонічного PPTX-брендбуку з перевіркою обов&#39;язкових фігур і подальшою генерацією PDF</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/build_scene_timeline.py" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/build_scene_timeline.py</a></td><td>Детермінований генератор таймлайну сцен (manifest v2), що вирівнює фрази сценарію з пословними таймінгами через SequenceMatcher</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-faceless-video/scripts/assemble_blocks.sh" target="_blank" rel="noreferrer">higgsfield-faceless-video/scripts/assemble_blocks.sh</a></td><td>FFmpeg-збирач відеоблоків фіксованої довжини з двостороннім RMS-гейтом тривалості мовлення, контролем рівнів і sidecar-метриками</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/SKILL.md" target="_blank" rel="noreferrer">higgsfield-websites/SKILL.md</a></td><td>Оркестратор створення й деплою React 19 + TanStack Start сайтів, Quanta AI-додатків і мультиплеєрних ігор на Cloudflare Workers</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/higgsfield-ai/skills/blob/27000402070db19d958789d05b3b52b6f4718d7c/higgsfield-websites/scripts/pipeline.py" target="_blank" rel="noreferrer">higgsfield-websites/scripts/pipeline.py</a></td><td>Фабрика безшовних PBR-текстур (періодичний розклад Мойзана, cyclic min-cut шва та карти basecolor/normal/roughness/height)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Agent Skills (Markdown + YAML)</span> <span class="badge badge-accent" style="margin:2px">Python 3</span> <span class="badge badge-accent" style="margin:2px">Bash / Shell</span> <span class="badge badge-accent" style="margin:2px">FFmpeg / FFprobe</span> <span class="badge badge-accent" style="margin:2px">Higgsfield CLI</span> <span class="badge badge-accent" style="margin:2px">Blender Python (bpy) + NumPy/Pillow</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python 3.12 (перевірено в CI)</code> <code>Bash</code> <code>Higgsfield CLI</code> <code>Bun + Git (для higgsfield-websites)</code> <code>Blender CLI (опційно для 3D-ригінгу)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npx skills</code> <code>gh skill</code> <code>Claude Code Plugin Marketplace</code> <code>pip (PyYAML/NumPy/Pillow для локальних хелперів)</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Higgsfield AI CLI / API (30+ моделей генерації, Marketing Studio, Virality Predictor, Soul ID)</span> <span class="badge badge-sky" style="margin:2px">Cloudflare Workers / D1 / R2 / KV / Containers (деплой через higgsfield website)</span> <span class="badge badge-sky" style="margin:2px">Опційний Meshy API (3D-асети для ігор)</span> <span class="badge badge-sky" style="margin:2px">Опційні локальні інструменти брендбуку (ImageMagick, librsvg, LibreOffice, Poppler, Playwright Chromium)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>MESHY_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>BRANDKIT_WORKDIR</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>BRANDKIT_STATE</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>SKILLS_STATE</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: higgsfield-ai/skills (main @ 2700040)</span>
+      <span>Останній коміт: 5 лист. 2026 р. · Зібрано: 5 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

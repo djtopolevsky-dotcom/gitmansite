@@ -1,0 +1,421 @@
+{
+  "slug": "anthropics-skills",
+  "repo": {
+    "fullName": "anthropics/skills",
+    "owner": "anthropics",
+    "name": "skills",
+    "url": "https://github.com/anthropics/skills",
+    "homepage": null,
+    "description": "Public repository for Agent Skills",
+    "language": "Python",
+    "license": null,
+    "stars": 204740,
+    "topics": [
+      "agent-skills"
+    ],
+    "defaultBranch": "main",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "pushedAt": "2026-12-04T17:29:03Z",
+    "analyzedAt": "2026-12-05T22:07:31Z"
+  },
+  "summary": {
+    "headline": "Офіційний публічний репозиторій Agent Skills від Anthropic — 19 готових скілів для Claude Code, Claude.ai та Claude API, маркетплейс плагінів і фреймворк створення та оцінки власних скілів",
+    "overview": "anthropics/skills — це еталонна колекція модульних агентних скілів від Anthropic, оформлена як маркетплейс плагінів Claude Code (.claude-plugin/marketplace.json) із 5 плагінами та 19 самодостатніми скілами (кожен у власній теці з SKILL.md, скриптами, схемами й ресурсами, більшість під Apache 2.0). Репозиторій охоплює продакшн-скіли для роботи з офісними документами (docx, pptx, xlsx, pdf із XSD-валідаторами OOXML та перерахунком формул у LibreOffice), вичерпний багатомовний довідник Claude API & Managed Agents (claude-api), мета-скіл skill-creator з автоматичним циклом eval/benchmark та оптимізації описів, технічні скіли (mcp-builder, webapp-testing, web-artifacts-builder), креативний дизайн (frontend-design, canvas-design, algorithmic-art, slack-gif-creator, theme-factory) та корпоративні/навчальні робочі процеси (doc-coauthoring, internal-comms, brand-guidelines, academy-guide, discernment-nudge).",
+    "category": "Агентні навички та стандарти AI-агентів",
+    "audience": [
+      "Розробники Claude Code, Claude API та AI-агентів, які встановлюють готові скіли або створюють власні за стандартом Agent Skills",
+      "Інженери документообігу та автоматизації, яким потрібна надійна генерація, редагування й валідація DOCX, PPTX, XLSX та PDF",
+      "Автори MCP-серверів, веб-артефактів і Playwright-тестів, що автоматизують розробку за допомогою агентів",
+      "Команди дизайну, продукту й комунікацій, які стандартизують брендинг, презентації, документацію та внутрішні звіти"
+    ],
+    "tags": [
+      "agent-skills",
+      "claude-code",
+      "claude-api",
+      "mcp",
+      "docx",
+      "pptx",
+      "xlsx",
+      "pdf",
+      "evals",
+      "playwright"
+    ]
+  },
+  "features": [
+    {
+      "name": "Офіційний маркетплейс плагінів Claude Code і стандарт Agent Skills",
+      "summary": "Структурований каталог із 5 плагінів (19 скілів), базовий шаблон нового скіла та трирівнева модель прогресивного завантаження контексту.",
+      "howItWorks": "Файл .claude-plugin/marketplace.json реєструє репозиторій як маркетплейс anthropic-agent-skills для команд /plugin marketplace add anthropics/skills та /plugin install <plugin>@anthropic-agent-skills, групуючи 19 скілів у 5 плагінів: document-skills (4 скіли), example-skills (12 скілів), claude-api, academy-guide та discernment-nudge. Кожен скіл побудовано за принципом progressive disclosure (метадані YAML frontmatter ~100 слів → тіло SKILL.md <500 рядків → довідники, скрипти й асети за потреби), а template/SKILL.md і spec/agent-skills-spec.md задають відправну точку для власних скілів.",
+      "files": [
+        ".claude-plugin/marketplace.json",
+        "README.md",
+        "spec/agent-skills-spec.md",
+        "template/SKILL.md"
+      ],
+      "highlights": [
+        "Сумісність із Claude Code, Claude.ai (платні плани) та Skills API без зміни структури папок",
+        "Чіткий поділ інструкцій, виконуваних скриптів і довідників мінімізує витрати контекстного вікна"
+      ]
+    },
+    {
+      "name": "Продакшн-пакет обробки документів (DOCX, PPTX, XLSX, PDF)",
+      "summary": "Еталонні скіли, які лежать в основі документних можливостей Claude, зі скриптами OOXML-валідації, редагування та рендерингу.",
+      "howItWorks": "Чотири документні скіли поєднують перевірені інструкції з реальними скриптами. skills/docx використовує docx-js для створення та пряме редагування word/document.xml із merge_runs.py, comment.py, accept_changes.py і валідатором рецензування (redlining). skills/pptx будує структуровані презентації через pptxgenjs + apply_theme.js, розбирає слайди (slide_text.py, thumbnail.py) і клонує/очищує слайди (add_slide.py, clean.py). skills/xlsx працює з openpyxl/pandas і обов'язково перераховує формули через LibreOffice у scripts/recalc.py з JSON-звітом помилок. Усі три OOXML-скіли містять повний набір ISO/IEC 29500 XSD-схем і scripts/office/validate.py + soffice.py. skills/pdf охоплює pypdf, pdfplumber та 8 скриптів для витягування полів і заповнення форм із перевіркою bounding boxes.",
+      "files": [
+        "skills/docx/SKILL.md",
+        "skills/docx/scripts/office/validate.py",
+        "skills/docx/scripts/comment.py",
+        "skills/docx/scripts/merge_runs.py",
+        "skills/pptx/SKILL.md",
+        "skills/pptx/scripts/apply_theme.js",
+        "skills/pptx/scripts/add_slide.py",
+        "skills/xlsx/SKILL.md",
+        "skills/xlsx/scripts/recalc.py",
+        "skills/pdf/SKILL.md",
+        "skills/pdf/FORMS.md",
+        "skills/pdf/scripts/fill_fillable_fields.py"
+      ],
+      "highlights": [
+        "Повна перевірка згенерованих DOCX/PPTX/XLSX за XSD-схемами ISO-IEC 29500 та візуальна інспекція через LibreOffice + pdftoppm",
+        "Перевірка redlining у docx (validate.py --author --original) виявляє випадкові правки без тегів <w:ins>/<w:del>"
+      ]
+    },
+    {
+      "name": "Мета-скіл skill-creator: розробка, eval-бенчмаркінг і оптимізація тригерів",
+      "summary": "Повний цикл створення та ітеративного вдосконалення скілів із кількісними тестами, сліпим порівнянням і підбором description.",
+      "howItWorks": "skills/skill-creator веде користувача від збору наміру й чернетки SKILL.md до тестування й пакування. Скрипти run_eval.py, aggregate_benchmark.py та три спеціалізовані агентні промпти (agents/grader.md, comparator.md, analyzer.md) оцінюють якість виконання, eval-viewer/generate_review.py генерує інтерактивний веб-переглядач результатів, а run_loop.py + improve_description.py виконують ітеративну оптимізацію YAML-опису скіла зі стратифікованим train/test-розбиттям для підвищення точності спрацювання. Валідацію структури й пакування забезпечують quick_validate.py та package_skill.py.",
+      "files": [
+        "skills/skill-creator/SKILL.md",
+        "skills/skill-creator/scripts/run_eval.py",
+        "skills/skill-creator/scripts/run_loop.py",
+        "skills/skill-creator/scripts/improve_description.py",
+        "skills/skill-creator/scripts/aggregate_benchmark.py",
+        "skills/skill-creator/scripts/package_skill.py",
+        "skills/skill-creator/scripts/quick_validate.py",
+        "skills/skill-creator/eval-viewer/generate_review.py",
+        "skills/skill-creator/agents/grader.md"
+      ],
+      "highlights": [
+        "Захист від перенавчання описів скілів завдяки стратифікованому holdout-розбиттю позитивних і негативних запитів у run_loop.py",
+        "Візуальний HTML-звіт і переглядач eval-результатів дають змогу поєднувати ручну якісну оцінку з метриками"
+      ]
+    },
+    {
+      "name": "Багатомовний довідник Claude API, SDK і Managed Agents (claude-api)",
+      "summary": "Найбільший скіл репозиторію (117 файлів) для побудови, міграції, оптимізації вартості/затримок та оцінки застосунків на Claude.",
+      "howItWorks": "skills/claude-api автоматично визначає мову проєкту (Python, TypeScript/JS, Java/Kotlin/Scala, Go, Ruby, C#, PHP або cURL) і підвантажує відповідні SDK-довідники (streaming, tool use, batches, Files API, OpenTelemetry, Managed Agents). Підтримує спеціалізовані підкоманди /claude-api: migrate (міграція моделей), upgrade (оновлення SDK), api-version, prompt-audit, harness-audit, cost-optimize, latency-optimize (із зондом shared/latency-optimization/latency_probe.py), build-eval, hillclimb та preserved-thinking-migration. Окремий розділ shared/managed-agents-quickstarts/ містить 12 готових архітектурних шаблонів керованих агентів.",
+      "files": [
+        "skills/claude-api/SKILL.md",
+        "skills/claude-api/python/claude-api/README.md",
+        "skills/claude-api/typescript/claude-api/README.md",
+        "skills/claude-api/shared/models.md",
+        "skills/claude-api/shared/model-migration.md",
+        "skills/claude-api/shared/cost-optimization.md",
+        "skills/claude-api/shared/latency-optimization/latency_probe.py",
+        "skills/claude-api/shared/evals/build-eval.md",
+        "skills/claude-api/shared/managed-agents-overview.md"
+      ],
+      "highlights": [
+        "Явні попередження про API Drift (adaptive thinking замість budget_tokens, нові версії web_search/web_fetch, стабільні Files/Skills API)",
+        "Вбудована перевірка на сторонні LLM-провайдери, щоб не перезаписувати OpenAI/Gemini-код викликами Anthropic SDK без згоди"
+      ]
+    },
+    {
+      "name": "Інженерні скіли: MCP-сервери, Playwright-тестування та React-артефакти",
+      "summary": "Готові інструкції та допоміжні скрипти для створення MCP-інтеграцій, тестування локальних веб-додатків і збірки багатих HTML-артефактів.",
+      "howItWorks": "skills/mcp-builder надає довідники з розробки MCP-серверів на Python (FastMCP) і TypeScript (MCP SDK) та автоматизований eval-харнес scripts/evaluation.py + connections.py для тестування інструментів MCP-сервера через Claude на XML-наборах питань. skills/webapp-testing використовує Playwright разом зі скриптом scripts/with_server.py, який запускає один або кілька локальних серверів, чекає готовності портів, проганяє тести й коректно завершує процеси. skills/web-artifacts-builder за допомогою init-artifact.sh і bundle-artifact.sh розгортає проєкт Vite + React + TypeScript + Tailwind + попередньо упакований набір shadcn/ui та збирає його в один автономний HTML-артефакт.",
+      "files": [
+        "skills/mcp-builder/SKILL.md",
+        "skills/mcp-builder/reference/mcp_best_practices.md",
+        "skills/mcp-builder/scripts/evaluation.py",
+        "skills/mcp-builder/scripts/connections.py",
+        "skills/webapp-testing/SKILL.md",
+        "skills/webapp-testing/scripts/with_server.py",
+        "skills/web-artifacts-builder/SKILL.md",
+        "skills/web-artifacts-builder/scripts/init-artifact.sh",
+        "skills/web-artifacts-builder/scripts/bundle-artifact.sh"
+      ],
+      "highlights": [
+        "MCP Evaluation Harness перевіряє якість неймінгу, параметрів і описів інструментів на реальних багатоходових задачах",
+        "with_server.py підтримує одночасний старт фронтенд- і бекенд-серверів перед запуском Playwright-скриптів"
+      ]
+    },
+    {
+      "name": "Креативний і візуальний дизайн: UI, постери, генеративне мистецтво, теми та Slack GIF",
+      "summary": "П'ять дизайнерських скілів із вбудованими шрифтами, p5.js-шаблонами, 10 візуальними темами та Python-білдером GIF для Slack.",
+      "howItWorks": "skills/frontend-design формує правила створення виразних веб-інтерфейсів без типової «AI-шаблонності». skills/canvas-design містить бібліотеку з понад 30 ліцензійно чистих OFL-шрифтів у canvas-fonts/ для генерації постерів і графіки у PNG/PDF. skills/algorithmic-art поєднує філософію генеративного мистецтва з шаблонами p5.js (templates/viewer.html, generator_template.js) і детермінованим seed. skills/theme-factory надає 10 готових тем оформлення (Arctic Frost, Midnight Galaxy, Modern Minimalist тощо) у themes/*.md, а skills/slack-gif-creator постачає Python-модулі core/gif_builder.py, frame_composer.py, easing.py та validators.py (Pillow + imageio + NumPy) для оптимізації GIF під ліміти Slack.",
+      "files": [
+        "skills/frontend-design/SKILL.md",
+        "skills/canvas-design/SKILL.md",
+        "skills/algorithmic-art/SKILL.md",
+        "skills/algorithmic-art/templates/viewer.html",
+        "skills/algorithmic-art/templates/generator_template.js",
+        "skills/theme-factory/SKILL.md",
+        "skills/slack-gif-creator/SKILL.md",
+        "skills/slack-gif-creator/core/gif_builder.py",
+        "skills/slack-gif-creator/core/validators.py"
+      ],
+      "highlights": [
+        "Понад 30 вбудованих TTF-шрифтів із супровідними OFL-ліцензіями прямо в теці skills/canvas-design/canvas-fonts/",
+        "GIFBuilder автоматично масштабує кадри та оптимізує глобальну палітру кольорів під вимоги Slack"
+      ]
+    },
+    {
+      "name": "Корпоративні робочі процеси, співавторство та навчальні помічники",
+      "summary": "Скіли для структурованого написання специфікацій, внутрішніх комунікацій, брендингу, навчання Claude та критичної перевірки відповідей.",
+      "howItWorks": "skills/doc-coauthoring проводить користувача через триетапне співавторство технічних специфікацій, пропозицій і RFC (збір контексту → ітеративне структурування → тестування очима читача). skills/internal-comms містить шаблони й приклади для 3P-оновлень, корпоративних дайджестів, FAQ і загальних оголошень. skills/brand-guidelines описує офіційну колірну палітру й типографіку Anthropic для брендованих артефактів. skills/academy-guide рекомендує релевантні курси й туторіали Claude Academy на запитання щодо використання Claude, а skills/discernment-nudge додає наприкінці змістовних відповідей 2–3 стислі уточнювальні запитання для перевірки фактів, логіки та відсутнього контексту.",
+      "files": [
+        "skills/doc-coauthoring/SKILL.md",
+        "skills/internal-comms/SKILL.md",
+        "skills/brand-guidelines/SKILL.md",
+        "skills/academy-guide/SKILL.md",
+        "skills/discernment-nudge/SKILL.md"
+      ],
+      "highlights": [
+        "discernment-nudge знижує ризик сліпої довіри до чернеток, планів і оцінок, підсвічуючи ключові припущення",
+        "doc-coauthoring структурує співпрацю людини й агента так, щоб документ був перевірений на зрозумілість до публікації"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Репозиторій побудовано як плагінний маркетплейс Agent Skills без центрального монолітного рантайму: кожен із 19 скілів є ізольованою папкою у skills/<name>/ із обов'язковим файлом SKILL.md (YAML frontmatter + Markdown-інструкції) та опційними підкаталогами scripts/, reference(s)/, templates/, agents/, assets/ або schemas/. Верхній рівень об'єднує маніфест маркетплейсу .claude-plugin/marketplace.json, посилання на відкриту специфікацію spec/agent-skills-spec.md і мінімальний стартовий шаблон template/SKILL.md. Скрипти всередині скілів написані переважно на Python 3, Node.js і Bash та виконуються агентом локально за потреби.",
+    "entryPoints": [
+      {
+        "path": ".claude-plugin/marketplace.json",
+        "role": "Маніфест маркетплейсу Claude Code, який реєструє 5 плагінів (document-skills, example-skills, claude-api, academy-guide, discernment-nudge) та їхні шляхи до скілів"
+      },
+      {
+        "path": "README.md",
+        "role": "Головна документація репозиторію з командами встановлення в Claude Code, інструкціями для Claude.ai/API та оглядом структури скіла"
+      },
+      {
+        "path": "template/SKILL.md",
+        "role": "Мінімальний шаблон створення нового скіла з обов'язковими полями YAML frontmatter (name, description)"
+      },
+      {
+        "path": "skills/skill-creator/SKILL.md",
+        "role": "Точка входу мета-скіла для створення, оцінювання, бенчмаркінгу та пакування нових агентних скілів"
+      },
+      {
+        "path": "skills/claude-api/SKILL.md",
+        "role": "Точка входу комплексного скіла розробки на Claude API/SDK із маршрутизацією за 8 мовами програмування та 10 підкомандами"
+      },
+      {
+        "path": "skills/docx/SKILL.md",
+        "role": "Точка входу документного скіла Word (docx-js + пряме XML-редагування + XSD-валідація та redlining)"
+      },
+      {
+        "path": "skills/pptx/SKILL.md",
+        "role": "Точка входу презентаційного скіла PowerPoint (pptxgenjs + apply_theme.js + робота з шаблонами й валідація)"
+      },
+      {
+        "path": "skills/xlsx/SKILL.md",
+        "role": "Точка входу табличного скіла Excel (openpyxl/pandas + обов'язковий перерахунок формул через LibreOffice у recalc.py)"
+      }
+    ],
+    "components": [
+      {
+        "name": "Інфраструктура маркетплейсу та специфікація",
+        "role": "Визначає каталог плагінів для Claude Code, шаблон нового скіла, стандарт Agent Skills та ліцензійні повідомлення",
+        "files": [
+          ".claude-plugin/marketplace.json",
+          "README.md",
+          "THIRD_PARTY_NOTICES.md",
+          "spec/agent-skills-spec.md",
+          "template/SKILL.md"
+        ]
+      },
+      {
+        "name": "Пакет документних скілів (document-skills)",
+        "role": "Повна підтримка створення, редагування, заповнення форм, перерахунку формул і XSD-валідації файлів DOCX, PPTX, XLSX і PDF",
+        "files": [
+          "skills/docx/SKILL.md",
+          "skills/docx/scripts/office/validate.py",
+          "skills/docx/scripts/office/soffice.py",
+          "skills/pptx/SKILL.md",
+          "skills/pptx/scripts/apply_theme.js",
+          "skills/xlsx/SKILL.md",
+          "skills/xlsx/scripts/recalc.py",
+          "skills/pdf/SKILL.md",
+          "skills/pdf/FORMS.md",
+          "skills/pdf/REFERENCE.md"
+        ]
+      },
+      {
+        "name": "Скіл розробки на Claude API та Managed Agents",
+        "role": "Мовно-специфічна документація 7 офіційних SDK і cURL, міграція моделей, оптимізація вартості/латентності, evals і 12 quickstart-шаблонів агентів",
+        "files": [
+          "skills/claude-api/SKILL.md",
+          "skills/claude-api/python/claude-api/README.md",
+          "skills/claude-api/typescript/claude-api/README.md",
+          "skills/claude-api/shared/models.md",
+          "skills/claude-api/shared/cost-optimization.md",
+          "skills/claude-api/shared/latency-optimization/latency_probe.py",
+          "skills/claude-api/shared/managed-agents-overview.md"
+        ]
+      },
+      {
+        "name": "Конвеєр створення й оцінки скілів (skill-creator)",
+        "role": "Автоматизує написання скілів, прогін eval-тестів, сліпе порівняння, оптимізацію description і пакування артефакту скіла",
+        "files": [
+          "skills/skill-creator/SKILL.md",
+          "skills/skill-creator/scripts/run_eval.py",
+          "skills/skill-creator/scripts/run_loop.py",
+          "skills/skill-creator/scripts/improve_description.py",
+          "skills/skill-creator/scripts/aggregate_benchmark.py",
+          "skills/skill-creator/scripts/package_skill.py",
+          "skills/skill-creator/eval-viewer/generate_review.py",
+          "skills/skill-creator/agents/grader.md",
+          "skills/skill-creator/agents/comparator.md",
+          "skills/skill-creator/agents/analyzer.md"
+        ]
+      },
+      {
+        "name": "Технічні та dev-скіли (MCP, Playwright, Web Artifacts)",
+        "role": "Прискорює створення й тестування MCP-серверів, E2E-перевірку локальних веб-додатків і збірку React/shadcn HTML-артефактів",
+        "files": [
+          "skills/mcp-builder/SKILL.md",
+          "skills/mcp-builder/scripts/evaluation.py",
+          "skills/webapp-testing/SKILL.md",
+          "skills/webapp-testing/scripts/with_server.py",
+          "skills/web-artifacts-builder/SKILL.md",
+          "skills/web-artifacts-builder/scripts/init-artifact.sh",
+          "skills/web-artifacts-builder/scripts/bundle-artifact.sh"
+        ]
+      },
+      {
+        "name": "Креативні, брендові та комунікаційні скіли",
+        "role": "Покриває дизайн інтерфейсів, постери, генеративну графіку p5.js, Slack GIF, 10 тем оформлення, співавторство документів, внутрішні комунікації та навчальний супровід",
+        "files": [
+          "skills/frontend-design/SKILL.md",
+          "skills/canvas-design/SKILL.md",
+          "skills/algorithmic-art/SKILL.md",
+          "skills/slack-gif-creator/SKILL.md",
+          "skills/theme-factory/SKILL.md",
+          "skills/brand-guidelines/SKILL.md",
+          "skills/doc-coauthoring/SKILL.md",
+          "skills/internal-comms/SKILL.md",
+          "skills/academy-guide/SKILL.md",
+          "skills/discernment-nudge/SKILL.md"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач підключає репозиторій у Claude Code через /plugin marketplace add anthropics/skills та встановлює потрібний плагін із .claude-plugin/marketplace.json (або використовує скіли в Claude.ai / Skills API).",
+      "2. У контекст агента постійно завантажуються лише легкі метадані (name + description із YAML frontmatter кожного встановленого SKILL.md).",
+      "3. Коли запит користувача збігається з умовами тригера, агент динамічно підвантажує повний текст відповідного SKILL.md.",
+      "4. За вказівками SKILL.md агент вибірково читає потрібні довідники (наприклад, потрібну мову SDK у claude-api або FORMS.md у pdf) і викликає допоміжні скрипти (validate.py, recalc.py, with_server.py, run_loop.py, init-artifact.sh).",
+      "5. Результат (документ, презентація, таблиця, PDF, код SDK, MCP-сервер, веб-артефакт або новий скіл) проходить автоматичну технічну та візуальну перевірку (XSD-валідація, перерахунок формул, скріншоти сторінок або eval-звіт) перед видачею користувачу."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "role": "Головний реєстр плагінів маркетплейсу anthropic-agent-skills, що об'єднує всі 19 скілів у 5 інстальованих груп"
+    },
+    {
+      "path": "README.md",
+      "role": "Огляд концепції Agent Skills, інструкції підключення маркетплейсу в Claude Code та швидкий старт створення власних скілів"
+    },
+    {
+      "path": "template/SKILL.md",
+      "role": "Базовий шаблон нового скіла з мінімальним YAML frontmatter"
+    },
+    {
+      "path": "skills/skill-creator/SKILL.md",
+      "role": "Посібник зі створення, ітеративного тестування, бенчмаркінгу й оптимізації тригерів агентних скілів"
+    },
+    {
+      "path": "skills/skill-creator/scripts/run_loop.py",
+      "role": "Автоматичний цикл eval + покращення опису скіла зі стратифікованим train/test-розбиттям"
+    },
+    {
+      "path": "skills/skill-creator/eval-viewer/generate_review.py",
+      "role": "Генератор інтерактивного HTML-інтерфейсу для перегляду результатів eval-прогонів і збору фідбеку"
+    },
+    {
+      "path": "skills/claude-api/SKILL.md",
+      "role": "Центральний маршрутизатор скіла Claude API із таблицею API Drift, підкомандами та визначенням мови SDK"
+    },
+    {
+      "path": "skills/docx/SKILL.md",
+      "role": "Інструкції створення й редагування .docx, роботи з коментарями, відстеженням змін і візуальною перевіркою"
+    },
+    {
+      "path": "skills/docx/scripts/office/validate.py",
+      "role": "OOXML-валідатор документів за схемами ISO/IEC 29500 із підтримкою --auto-repair і перевірки redlining"
+    },
+    {
+      "path": "skills/pptx/SKILL.md",
+      "role": "Посібник створення структурованих презентацій на pptxgenjs та редагування шаблонів .pptx/.potx"
+    },
+    {
+      "path": "skills/xlsx/scripts/recalc.py",
+      "role": "Скрипт перерахунку формул Excel через LibreOffice із детальним JSON-діагностуванням помилок формул"
+    },
+    {
+      "path": "skills/pdf/scripts/fill_fillable_fields.py",
+      "role": "Утиліта програмного заповнення інтерактивних полів PDF-форм"
+    },
+    {
+      "path": "skills/mcp-builder/scripts/evaluation.py",
+      "role": "Харнес оцінювання MCP-серверів за допомогою Claude та XML-наборів контрольних запитань"
+    },
+    {
+      "path": "skills/webapp-testing/scripts/with_server.py",
+      "role": "Менеджер життєвого циклу одного чи кількох локальних dev-серверів для автоматичних Playwright-тестів"
+    },
+    {
+      "path": "skills/web-artifacts-builder/scripts/init-artifact.sh",
+      "role": "Скрипт ініціалізації React + Vite + Tailwind + shadcn/ui проєкту для збірки складних HTML-артефактів"
+    },
+    {
+      "path": "skills/slack-gif-creator/core/gif_builder.py",
+      "role": "Python-білдер анімованих GIF із оптимізацією палітри й розміру під обмеження Slack"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Agent Skills (Markdown + YAML)",
+      "Python 3",
+      "Node.js / TypeScript",
+      "Bash / Shell",
+      "OOXML / XSD (ISO/IEC 29500)",
+      "LibreOffice / Poppler / Pandoc",
+      "Playwright",
+      "React + Vite + Tailwind + shadcn/ui",
+      "p5.js"
+    ],
+    "runtimes": [
+      "Python 3",
+      "Node.js 18+"
+    ],
+    "packageManagers": [
+      "pip",
+      "npm",
+      "pnpm"
+    ],
+    "services": [
+      "Claude Code Plugin Marketplace",
+      "Anthropic Claude API / Managed Agents",
+      "Claude.ai Skills"
+    ],
+    "envVars": [
+      {
+        "name": "ANTHROPIC_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "ANTHROPIC_AUTH_TOKEN",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "ANTHROPIC_BASE_URL",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

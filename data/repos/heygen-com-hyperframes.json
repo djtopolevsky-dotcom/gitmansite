@@ -1,0 +1,381 @@
+{
+  "slug": "heygen-com-hyperframes",
+  "repo": {
+    "fullName": "heygen-com/hyperframes",
+    "owner": "heygen-com",
+    "name": "hyperframes",
+    "url": "https://github.com/heygen-com/hyperframes",
+    "homepage": "https://hyperframes.studio",
+    "description": "Open-source AI-відеоредактор і фреймворк від HeyGen для створення, редагування та рендерингу детермінованих MP4-відео з HTML, CSS, JavaScript та медіа через CLI, агентів (Claude Code, Codex, Cursor) або Studio.",
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "stars": 96123,
+    "topics": [
+      "agent-skills",
+      "ai",
+      "ai-agents",
+      "ai-video",
+      "ai-video-editor",
+      "animation",
+      "claude-code",
+      "ffmpeg",
+      "gsap",
+      "html",
+      "html-to-video",
+      "mcp",
+      "motion-graphics",
+      "puppeteer",
+      "remotion-alternative",
+      "rendering",
+      "typescript",
+      "video-editing",
+      "video-editor",
+      "video-generation"
+    ],
+    "defaultBranch": "main",
+    "commit": "acd8514bad3d9e76ee16bb3def678d3ddcd6427b",
+    "pushedAt": "2026-12-05T15:39:23Z",
+    "analyzedAt": "2026-12-05T16:18:00.000Z"
+  },
+  "summary": {
+    "headline": "Open-source фреймворк та AI-відеоредактор від HeyGen (альтернатива Remotion на Apache 2.0), що перетворює звичайні HTML/CSS/JS-композиції на детерміновані MP4-відео через Chrome BeginFrame + FFmpeg, із ~450 готовими блоками, 9 Agent Skills і хмарним рендером на AWS Lambda та GCP Cloud Run.",
+    "overview": "HyperFrames будує відеопродакшен навколо нативного HTML: замість React-компонентів або пропрієтарних таймлайнів кожен ролик описується як `index.html` із `data-*`-атрибутами таймінгу й доріжок і підключає будь-який рушій анімацій (GSAP, CSS, Lottie, Three.js, Anime.js, WAAPI) через адаптери протоколу `window.__hf`. Монорепозиторій на Bun + TypeScript об'єднує ядро компіляції та протоколу (`@hyperframes/core`, `@hyperframes/parsers`), статичний лінтер (`@hyperframes/lint`), рушій покадрового захоплення в headless Chrome (`@hyperframes/engine`), 6-етапний оркестратор рендеру (`@hyperframes/producer`), WebGL-переходи (`@hyperframes/shader-transitions`), вбудовуваний вебкомпонент `<hyperframes-player>`, CLI `hyperframes`, розподілені рендерери для AWS Lambda й GCP Cloud Run та набір агентних навичок для Claude Code, Codex, Cursor і Gemini CLI.",
+    "category": "AI-відеофреймворк (HTML-to-Video)",
+    "audience": [
+      "Розробники та команди, які генерують відео програмно (продуктові демо, changelog-відео, візуалізації даних, персоналізований контент) без прив'язки до React",
+      "Користувачі AI-агентів (Claude Code, Codex, Cursor, Gemini CLI), які створюють і перезбирають відео прямо в кодовій базі",
+      "Креатори та маркетологи, що монтують власні відео, додають кінетичні субтитри чи перетворюють Figma-макети й сайти на ролики",
+      "DevOps- та платформні інженери, які розгортають масштабований відеорендеринг на AWS Lambda, Google Cloud Run або в Docker"
+    ],
+    "tags": [
+      "TypeScript",
+      "HTML-to-Video",
+      "GSAP",
+      "Puppeteer",
+      "FFmpeg",
+      "WebGL",
+      "AI Agents",
+      "AWS Lambda",
+      "Cloud Run",
+      "Bun"
+    ]
+  },
+  "features": [
+    {
+      "name": "HTML-нативний контракт композицій, еластичний таймінг і адаптери анімацій",
+      "summary": "Описує відео як звичайний HTML-документ із `data-composition-id`, `data-start`, `data-duration`, `data-track-index` без обов'язкового кроку збірки чи React.",
+      "howItWorks": "`@hyperframes/core` (`compositionContract.ts`, `compiler/timingCompiler.ts`, `compiler/timingResolver.ts`) і `@hyperframes/parsers` парсять HTML та GSAP-таймлайни через AST (`acorn`), обчислюють тривалості, підтримують word-anchored еластичний таймінг, швидкісні рампи (`speedRamp.js`) і типізовані змінні композиції (`String`, `Number`, `Color`, `Boolean`, `Enum`, `Font`, `Image`). Через інтерфейс `FrameAdapter` (`adapters/gsap.ts`) будь-яка бібліотека анімацій підключається до єдиного seek-протоколу `window.__hf`.",
+      "files": [
+        "packages/core/src/index.ts",
+        "packages/core/src/compositionContract.ts",
+        "packages/core/src/compiler/timingCompiler.ts",
+        "packages/core/src/compiler/timingResolver.ts",
+        "packages/core/src/adapters/gsap.ts",
+        "packages/parsers/src/index.ts"
+      ],
+      "highlights": [
+        "Один `index.html` одразу відтворюється у браузері без бандлера",
+        "Адаптивна синхронізація таймінгу за таймкодами слів диктора"
+      ]
+    },
+    {
+      "name": "Детермінований 6-етапний рендеринг через Chrome BeginFrame та FFmpeg",
+      "summary": "Гарантує побітово відтворюваний вивід (однакові кадри за однакового входу) із паралельним захопленням, адаптивним motion blur та ін'єкцією відеокадрів.",
+      "howItWorks": "`executeRenderJob` у `@hyperframes/producer` (`renderOrchestrator.ts`) виконує 6 ізольованих етапів: `compile` (локалізація віддалених медіа/шрифтів у `htmlCompiler.ts`) → `probe` (визначення тривалості у браузері) → `extract videos` (попереднє вилучення відеокадрів для точної синхронізації) → `audio` (зведення аудіодоріжок) → `capture` (детерміноване захоплення через CDP BeginFrame або fallback-скриншоти в `@hyperframes/engine/src/services/frameCapture.ts` з адаптивним `motionBlur.ts` і пулом браузерів `browserManager.ts`) → `encode` + `assemble` через FFmpeg.",
+      "files": [
+        "packages/producer/src/index.ts",
+        "packages/producer/src/services/renderOrchestrator.ts",
+        "packages/producer/src/services/htmlCompiler.ts",
+        "packages/engine/src/index.ts",
+        "packages/engine/src/services/frameCapture.ts",
+        "packages/engine/src/services/browserManager.ts",
+        "packages/engine/src/services/motionBlur.ts"
+      ],
+      "highlights": [
+        "Підтримка 4K-суперсемплінгу через DPR, HDR-виводу та детермінованого Docker-рендеру (`--docker`)",
+        "Паралельна нарізка кадрів між кількома воркерами (`--workers`) з автоматичним прибиранням ресурсів"
+      ]
+    },
+    {
+      "name": "Багатоформатний експорт, параметризовані змінні та пакетний рендер",
+      "summary": "Рендерить MP4, прозорі ProRes MOV і WebM, анімовані GIF, RGBA PNG-послідовності та HLS VOD-потоки, включно з масовою генерацією за JSON-даними.",
+      "howItWorks": "Команда `hyperframes render` (`packages/cli/src/commands/render.ts`) будує план рендеру, запускає пре-рендерний лінт, застосовує значення змінних із `--variables` або `--variables-file`, а `batchRender.ts` (`--batch rows.json --output \"renders/{name}.mp4\"`) генерує окреме відео для кожного рядка даних на базі одного шаблону. Підтримується також релокація кешу кадрів (`--frames-cache-dir`) і перевизначення GPU/CPU-режиму.",
+      "files": [
+        "packages/cli/src/cli.ts",
+        "packages/cli/src/commands/render.ts",
+        "packages/cli/src/commands/batchRender.ts",
+        "packages/cli/src/commands/capture.ts"
+      ],
+      "highlights": [
+        "7 цільових форматів виводу: MP4, MOV (ProRes з альфою), WebM (з альфою), GIF, PNG-sequence, HLS VOD та HDR",
+        "Неінтерактивний JSON-вивід CLI, стійкий до закриття EPIPE у пайпах AI-агентів"
+      ]
+    },
+    {
+      "name": "Каталог ~450 блоків і компонентів, WebGL-переходи, VFX та корекція кольору",
+      "summary": "Постачає бібліотеку готових редагованих вихідників (титри, кінетичні субтитри, графіки, мапи, 3D, курсори) плюс WebGL-шейдери, VFX-ланцюги й `.cube` LUT.",
+      "howItWorks": "`hyperframes add <name>` (`packages/cli/src/commands/add.ts`) встановлює блоки та компоненти з каталогу прямо у проєкт як редагований код. `@hyperframes/shader-transitions` (`packages/shader-transitions/src/index.ts`) запускає WebGL-переходи та page-side композитинг на стиках кліпів, а `@hyperframes/core` описує декларативні ланцюги `data-vfx-chain` (`vfx.ts`) і систему корекції кольору (`colorGrading.ts`: колірні колеса, криві, HSL, `.cube` 3D LUT та HDR-to-SDR tone mapping).",
+      "files": [
+        "packages/cli/src/commands/add.ts",
+        "packages/shader-transitions/src/index.ts",
+        "packages/core/src/colorGrading.ts",
+        "packages/core/src/vfx.ts"
+      ],
+      "highlights": [
+        "Понад 450 готових блоків і компонентів замість написання візуальних примітивів з нуля",
+        "Підтримка `.cube` LUT-файлів і декларативних колірних груп прямо в HTML"
+      ]
+    },
+    {
+      "name": "Прев'ю у браузері, `<hyperframes-player>`, слайдшоу та програмний SDK",
+      "summary": "Забезпечує миттєвий живий перегляд із редагуванням таймлайну, вбудовуваний вебкомпонент плеєра, режим інтерактивних презентацій та SDK для вбудовування редактора.",
+      "howItWorks": "`hyperframes preview` (`packages/cli/src/commands/preview.ts`) піднімає локальний Hono-сервер з автопроксіюванням важких кодеків (HEVC, ProRes, AV1), підтримкою фонового режиму (`--background`/`--status`/`--stop`) та інспекцією вибору для агентів (`--selection --json`). `@hyperframes/player` надає автономний web component `<hyperframes-player>` і підмодуль `./slideshow` (`packages/core/src/slideshow/index.ts`), а `@hyperframes/sdk` (`session.ts`, `index.ts`) реалізує модель документа, історію Undo/Redo, JSON Patch та адаптери збереження (memory, headless, fs, iframe).",
+      "files": [
+        "packages/cli/src/commands/preview.ts",
+        "packages/player/package.json",
+        "packages/core/src/slideshow/index.ts",
+        "packages/sdk/src/index.ts",
+        "packages/sdk/src/session.ts"
+      ],
+      "highlights": [
+        "Спільний `@hyperframes/sdk` для Studio UI та сторонніх вбудованих відеоредакторів",
+        "Режим `/slideshow` створює інтерактивні презентації з нотатками доповідача та переходами"
+      ]
+    },
+    {
+      "name": "Статичний лінтер композицій (`@hyperframes/lint`)",
+      "summary": "Перевіряє HTML-композиції до запуску дорогого рендеру на помилки таймінгу, биті медіапосилання, небезпечні атрибути та перевищення лімітів розміру.",
+      "howItWorks": "`@hyperframes/lint` (`hyperframeLinter.ts`, `project.ts`) без браузера аналізує HTML-розмітку, атрибути аудіо (`rules/audioAttributes.js`), URL-посилання медіа (`lintMediaUrls`) та структуру проєкту з урахуванням `.gitignore`/ignore-правил. Команда `hyperframes check` (`packages/cli/src/commands/check.ts`) і пре-рендерний хук у `render.ts` блокують рендер при критичних помилках (`shouldBlockRender`) і видають структуровані діагностичні підказки для агента.",
+      "files": [
+        "packages/lint/src/index.ts",
+        "packages/lint/src/hyperframeLinter.ts",
+        "packages/cli/src/commands/check.ts"
+      ],
+      "highlights": [
+        "Ловить типові помилки генерації HTML ще до запуску Chrome та FFmpeg",
+        "Повертає структурований JSON-звіт для автоматичного самовиправлення агентом"
+      ]
+    },
+    {
+      "name": "Розподілений хмарний рендеринг: AWS Lambda та Google Cloud Run",
+      "summary": "Масштабує рендеринг довгих відео, розбиваючи таймлайн на незалежні чанки кадрів, які паралельно рендеряться у хмарі й збираються в один MP4.",
+      "howItWorks": "`renderSpan` (`packages/producer/src/services/distributed/renderSpan.ts`) дозволяє рендерити довільний діапазон кадрів без дублювання оркестратора. `@hyperframes/aws-lambda` (`handler.ts`, `index.ts`, CDK construct у `./cdk`) використовує Step Functions + Lambda + S3 (планування → чанки → збірка) з клієнтським SDK (`renderToLambda`, `deploySite`, `computeRenderCost`). Симетричний `@hyperframes/gcp-cloud-run` (`server.ts`, `index.ts`) працює через Cloud Run + Google Workflows + GCS і постачає готовий Terraform-модуль, а CLI підключає їх командами `cloud.ts` та `cloudrun.ts`.",
+      "files": [
+        "packages/producer/src/services/distributed/renderSpan.ts",
+        "packages/aws-lambda/src/index.ts",
+        "packages/aws-lambda/src/handler.ts",
+        "packages/gcp-cloud-run/src/index.ts",
+        "packages/gcp-cloud-run/src/server.ts",
+        "packages/cli/src/commands/cloud.ts",
+        "packages/cli/src/commands/cloudrun.ts"
+      ],
+      "highlights": [
+        "Офіційні інфраструктурні модулі з коробки: AWS CDK для Lambda та Terraform для GCP Cloud Run",
+        "Вбудований підрахунок вартості рендеру (`computeRenderCost`) і контент-адресоване кешування в S3/GCS"
+      ]
+    },
+    {
+      "name": "9 Agent Skills, `frame.md` та інтеграції з AI-кодинг агентами",
+      "summary": "Навчає Claude Code, Codex, Cursor, Gemini CLI й інші агенти повного циклу виробництва відео — від планування й ремейку роликів до імпорту з Figma та міграції з Remotion.",
+      "howItWorks": "Директорія `skills/` містить 6 базових навичок (`/hyperframes`, `/hyperframes-cli`, `/hyperframes-registry`, `/media-use`, `/reverse-any-video`, `/style-sampling`) і 3 додаткові (`/figma`, `/slideshow`, `/remotion-to-hyperframes`), які встановлюються через `npx skills add heygen-com/hyperframes`, `npx hyperframes skills update` або плагіни для Claude Code/Codex/Cursor. Окремо підтримується `frame.md` — адаптація бренд-системи `DESIGN.md` під відеокадр.",
+      "files": [
+        "skills/hyperframes/SKILL.md",
+        "skills/hyperframes-cli/SKILL.md",
+        "skills/hyperframes-registry/SKILL.md",
+        "skills/reverse-any-video/SKILL.md",
+        "skills/figma/SKILL.md",
+        "skills/slideshow/SKILL.md",
+        "skills/remotion-to-hyperframes/SKILL.md"
+      ],
+      "highlights": [
+        "`/reverse-any-video` відтворює довільне відео як редагований HyperFrames-проєкт із покадровою перевіркою",
+        "`/remotion-to-hyperframes` і `/figma` переносять існуючі проєкти та дизайн-макети у HTML-композиції"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "HyperFrames побудований як Bun + TypeScript монорепозиторій (`packages/*`) із чітким розділенням відповідальності між шарами: чисті браузерно-безпечні парсери й лінтер (`@hyperframes/parsers`, `@hyperframes/lint`), ядро контракту композицій і таймінгу (`@hyperframes/core`), низькорівневий рушій захоплення кадрів Chrome/FFmpeg (`@hyperframes/engine`), 6-етапний оркестратор (`@hyperframes/producer`), вбудовувані плеєр і SDK (`@hyperframes/player`, `@hyperframes/sdk`), хмарні адаптери (`@hyperframes/aws-lambda`, `@hyperframes/gcp-cloud-run`) та CLI-оболонка `@hyperframes/cli`, яка об'єднує всі сценарії локальної розробки й роботи AI-агентів.",
+    "entryPoints": [
+      {
+        "path": "packages/cli/src/cli.ts",
+        "role": "Головний CLI-бінарник `hyperframes` (на базі `citty`): команди `init`, `preview`, `render`, `check`, `add`, `cloud`, `cloudrun`, `capture`, `skills`."
+      },
+      {
+        "path": "packages/core/src/index.ts",
+        "role": "Ядро `@hyperframes/core`: контракт композицій, компілятор таймінгу, адаптери анімації, змінні, корекція кольору, VFX та runtime-скрипти."
+      },
+      {
+        "path": "packages/producer/src/index.ts",
+        "role": "Програмний API рендерингу (`executeRenderJob`, `renderSpan`, локалізація асетів, file server)."
+      },
+      {
+        "path": "packages/engine/src/index.ts",
+        "role": "Низькорівневий рушій захоплення сторінки у відео через Puppeteer CDP BeginFrame, пул браузерів і обгортки FFmpeg."
+      },
+      {
+        "path": "packages/sdk/src/index.ts",
+        "role": "Програмний SDK для редагування композицій (`openComposition`, історія, патчі, адаптери збереження й прев'ю)."
+      },
+      {
+        "path": "packages/aws-lambda/src/index.ts",
+        "role": "Хендлер і клієнтський SDK для розподіленого рендеру на AWS Lambda + Step Functions."
+      },
+      {
+        "path": "packages/gcp-cloud-run/src/index.ts",
+        "role": "HTTP-сервер і клієнтський SDK для розподіленого рендеру на Google Cloud Run + Workflows."
+      }
+    ],
+    "components": [
+      {
+        "name": "Ядро композицій, парсери та лінтер",
+        "role": "Парсинг HTML/GSAP (Acorn), компіляція таймінгу й змінних, правила корекції кольору, VFX-ланцюгів і пре-рендерна валідація.",
+        "files": [
+          "packages/core/src/index.ts",
+          "packages/core/src/compositionContract.ts",
+          "packages/core/src/compiler/timingCompiler.ts",
+          "packages/parsers/src/index.ts",
+          "packages/lint/src/hyperframeLinter.ts"
+        ]
+      },
+      {
+        "name": "Рушій захоплення та оркестратор рендеру",
+        "role": "6-етапний конвеєр від локалізації HTML і вилучення відеокадрів до CDP BeginFrame захоплення, motion blur, кодування та зведення звуку.",
+        "files": [
+          "packages/engine/src/services/frameCapture.ts",
+          "packages/engine/src/services/browserManager.ts",
+          "packages/engine/src/services/motionBlur.ts",
+          "packages/producer/src/services/renderOrchestrator.ts",
+          "packages/producer/src/services/htmlCompiler.ts",
+          "packages/producer/src/services/distributed/renderSpan.ts"
+        ]
+      },
+      {
+        "name": "CLI, прев'ю та каталог блоків",
+        "role": "Командний рядок для людей і AI-агентів, локальний preview-сервер на Hono, інсталяція ~450 блоків каталогу й пакетний рендер.",
+        "files": [
+          "packages/cli/src/cli.ts",
+          "packages/cli/src/commands/render.ts",
+          "packages/cli/src/commands/preview.ts",
+          "packages/cli/src/commands/add.ts",
+          "packages/cli/src/commands/batchRender.ts"
+        ]
+      },
+      {
+        "name": "Плеєр, SDK та WebGL-переходи",
+        "role": "Вебкомпонент `<hyperframes-player>`, режим слайдшоу, SDK-модель документа та page-side WebGL-переходи на стиках сцен.",
+        "files": [
+          "packages/player/package.json",
+          "packages/sdk/src/index.ts",
+          "packages/sdk/src/session.ts",
+          "packages/shader-transitions/src/index.ts"
+        ]
+      },
+      {
+        "name": "Хмарні рендерери та екосистема Agent Skills",
+        "role": "Розподілений рендер на AWS Lambda та GCP Cloud Run і 9 спеціалізованих навичок для AI-кодинг агентів.",
+        "files": [
+          "packages/aws-lambda/src/handler.ts",
+          "packages/gcp-cloud-run/src/server.ts",
+          "skills/hyperframes/SKILL.md",
+          "skills/reverse-any-video/SKILL.md",
+          "skills/figma/SKILL.md"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач або AI-агент створює/редагує HTML-композицію (`index.html` + медіа + CSS/GSAP/Lottie/Three.js), за потреби додаючи блоки каталогу (`hyperframes add`).",
+      "2. `@hyperframes/lint` (`hyperframes check` або пре-рендерний крок) перевіряє розмітку, таймінг і посилання на медіа без запуску браузера.",
+      "3. У `@hyperframes/producer` (`renderOrchestrator.ts`) етап `compile` локалізує віддалені медіа й шрифти та розгортає змінні композиції, а `probe` визначає фактичну тривалість у браузері.",
+      "4. Етапи `extract videos` та `audio` попередньо вилучають відеокадри (для покадрової ін'єкції) та зводять аудіодоріжки через FFmpeg.",
+      "5. Етап `capture` у `@hyperframes/engine` (`frameCapture.ts`) крокує по таймлайну через `window.__hf`, детерміновано знімає кожен кадр у headless Chrome (BeginFrame + motion blur + WebGL-переходи) локально в кілька воркерів або розподілено через AWS Lambda / GCP Cloud Run.",
+      "6. Етапи `encode` та `assemble` кодують відеопотік через FFmpeg і зводять його з аудіо у фінальний MP4, ProRes MOV, WebM, GIF, PNG-послідовність або HLS VOD."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "package.json",
+      "role": "Кореневий Bun workspace монорепозиторію, скрипти збірки всіх пакетів, лінтингу, генерації каталогу й тестування."
+    },
+    {
+      "path": "packages/cli/src/cli.ts",
+      "role": "Точка входу CLI `hyperframes` із захистом від EPIPE, швидким `--version` та реєстрацією всіх підкоманд."
+    },
+    {
+      "path": "packages/cli/src/commands/render.ts",
+      "role": "Реалізація `hyperframes render`: формати виводу, 4K/HDR, змінні, Docker-рендер і багатоворкерний запуск."
+    },
+    {
+      "path": "packages/core/src/index.ts",
+      "role": "Публічний API `@hyperframes/core`: контракт композиції, компілятори таймінгу, адаптери анімації, колір і VFX."
+    },
+    {
+      "path": "packages/engine/src/services/frameCapture.ts",
+      "role": "Сервіс детермінованого захоплення кадрів із Puppeteer через CDP BeginFrame і протокол `window.__hf`."
+    },
+    {
+      "path": "packages/producer/src/services/renderOrchestrator.ts",
+      "role": "Головний 6-етапний оркестратор рендеру (`compile` → `probe` → `extract` → `audio` → `capture` → `encode`/`assemble`)."
+    },
+    {
+      "path": "packages/lint/src/hyperframeLinter.ts",
+      "role": "Статичний лінтер HTML-композицій для виявлення помилок до запуску браузера."
+    },
+    {
+      "path": "packages/shader-transitions/src/index.ts",
+      "role": "Бібліотека WebGL-переходів і page-side композитингу між сценами."
+    },
+    {
+      "path": "packages/sdk/src/index.ts",
+      "role": "SDK для програмного редагування HyperFrames-документів, Undo/Redo та інтеграції прев'ю."
+    },
+    {
+      "path": "packages/aws-lambda/src/index.ts",
+      "role": "Адаптер і SDK розподіленого рендерингу на AWS Lambda + Step Functions + S3."
+    },
+    {
+      "path": "packages/gcp-cloud-run/src/index.ts",
+      "role": "Адаптер і SDK розподіленого рендерингу на Google Cloud Run + Workflows + GCS."
+    },
+    {
+      "path": "skills/hyperframes/SKILL.md",
+      "role": "Головна агентна навичка з контрактом рендерингу та робочим циклом для Claude Code, Codex і Cursor."
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "Node.js",
+      "Bun",
+      "HTML / CSS / JS",
+      "GSAP",
+      "Puppeteer (Chrome BeginFrame)",
+      "FFmpeg",
+      "WebGL",
+      "Hono",
+      "AWS Lambda / GCP Cloud Run"
+    ],
+    "runtimes": [
+      "Node.js >=22.19",
+      "Bun 1.4.4",
+      "Headless Chrome / Chromium",
+      "FFmpeg"
+    ],
+    "packageManagers": [
+      "bun",
+      "npm"
+    ],
+    "services": [
+      "Local Hono Preview Server (`hyperframes preview`)",
+      "AWS Lambda + Step Functions + S3 (опціонально)",
+      "Google Cloud Run + Workflows + GCS (опціонально)",
+      "Docker (детермінований рендер, опціонально)"
+    ],
+    "envVars": [
+      {
+        "name": "GEMINI_API_KEY",
+        "secret": true,
+        "optional": true
+      }
+    ]
+  }
+}

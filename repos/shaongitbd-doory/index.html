@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>shaongitbd/doory — опис функцій і архітектури</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">Графічний дизайн і веб-редактори</p>
+      <h1>shaongitbd/doory</h1>
+      <p class="lead">Self-hosted відкрита альтернатива Canva на React 19 + Fabric.js і Django + PostgreSQL із реальним співавторством через Yjs CRDT, анімацією/відеоекспортом, бренд-кітами та вбудованим HTTP MCP-сервером</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Open source canva alternative</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: Attribution Assurance License</span>
+        <span class="badge">★ 3 110</span>
+        <span class="badge">Гілка: main @ db58b07</span>
+        <span class="badge">Проаналізовано: 6 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/shaongitbd/doory" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://doory.art" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (16)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Doory — це повнофункціональний браузерний редактор графічного дизайну для self-hosting (постери, соцмережі, презентації, запрошення, резюме, візитівки, YouTube-прев&#39;ю), який працює без платних тарифів, реклами й обов&#39;язкової реєстрації (гості редагують локально в браузері, а вхід у систему переносить проєкти на сервер). Фронтенд (React 19, TypeScript, Vite, Fabric.js 7, Yjs, Zustand, ONNX Runtime Web, mp4-muxer/webm-muxer/gifenc/jsPDF) забезпечує редагування шарів, викривлений текст, ~27 500 елементів, 27 анімацій входу/виходу, 16 переходів, аудіодоріжки й озвучення, режим презентації та клієнтське видалення фону. Бекенд на Django 6 + DRF + Channels + pycrdt + PostgreSQL (із опційними Redis, S3 і OIDC/Google SSO) додає реальне співавторство через WebSockets, ізольований серверний експорт у Chromium (PNG/JPG/WebP/AVIF, SVG, print PDF із вильотами, буклети, MP4/WebM/GIF), пакетне заповнення шаблонів (`fill`/`bulk-fill`), еталонний CPU AI-сервер видалення фону та stateless HTTP MCP-сервер на `/mcp` із персональними токенами доступу.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Дизайнери, маркетологи та контент-команди, яким потрібна безкоштовна self-hosted альтернатива Canva без підписок і реклами</li>
+            <li>Компанії та організації, що потребують бренд-кітів, спільного редагування в реальному часі, OIDC SSO та контролю над зберіганням даних (локально або S3)</li>
+            <li>Розробники й AI-інженери, які автоматизують генерацію банерів, презентацій і друкованих макетів через REST API (`bulk-fill`) або HTTP MCP-сервер (Claude, Cursor)</li>
+            <li>Ентузіасти self-hosting, які розгортають повноцінну дизайн-студію однією командою через Docker Compose або systemd + nginx</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#canva-alternative</span><span class="tag">#graphic-design</span><span class="tag">#fabricjs</span><span class="tag">#yjs</span><span class="tag">#django</span><span class="tag">#react</span><span class="tag">#mcp-server</span><span class="tag">#self-hosted</span><span class="tag">#collaborative-editing</span><span class="tag">#video-export</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Повноцінний браузерний дизайн-редактор на Fabric.js 7 із підтримкою гостьового режиму</h3>
+              </div>
+              <p>Багатосторінкове полотно, шари, ~27 500 векторних елементів, викривлений текст, бренд-кіти, фотофільтри та режим високої контрастності.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Фронтенд у frontend/src/editor/ (771 файл на React 19, TypeScript, Fabric.js 7, Zustand і TanStack Query) об&#39;єднує ліву панель інструментів, контекстну верхню панель, менеджер шарів, групи, розумні напрямні, лінійки, кілька сторінок різного розміру в одному дизайні та миттєвий ресайз формату. Гості починають редагувати без акаунта (дані зберігаються в браузері), а після реєстрації локальні дизайни переносяться на сервер в один крок. Бекенд-додатки elements, fonts і brand синхронізують пакети ~27 500 іконок/ілюстрацій, каталог відкритих шрифтів і корпоративні бренд-кіти (кольори, шрифти, логотипи).</div>
+              <ul class="clean-list">
+                <li>10 стартових редагованих шаблонів із відкритими шрифтами та CC0-фото, плюс керування власними шаблонами в адмінці Django (django-unfold)</li>
+                <li>Вбудована генерація QR-кодів, клієнтське видалення фону (ONNX Runtime Web), 2×–4× апскейл та пошук стокових фото/відео/звуків (Unsplash, Pexels, Pixabay, Freesound)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/README.md" target="_blank" rel="noreferrer">README.md</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/frontend/package.json" target="_blank" rel="noreferrer">frontend/package.json</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/frontend/src/editor/EditorApp.tsx" target="_blank" rel="noreferrer">frontend/src/editor/EditorApp.tsx</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/frontend/src/editor/EditorProvider.tsx" target="_blank" rel="noreferrer">frontend/src/editor/EditorProvider.tsx</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/frontend/src/editor/commands.ts" target="_blank" rel="noreferrer">frontend/src/editor/commands.ts</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/elements/packsync.py" target="_blank" rel="noreferrer">backend/apps/elements/packsync.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/fonts/sync.py" target="_blank" rel="noreferrer">backend/apps/fonts/sync.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/brand/models.py" target="_blank" rel="noreferrer">backend/apps/brand/models.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Анімація, аудіодоріжки, режим презентації та клієнтський/серверний експорт</h3>
+              </div>
+              <p>27 анімацій входу/виходу, 12 акцентних ефектів, 16 переходів сторінок, 112 CC0-аудіоасетів та експорт у 8 форматів включно з print PDF і відео.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> У браузері анімації, 24 музичні лупи, 88 звукових ефектів і запис дикторського голосу експортуються клієнтськи через jsPDF, gifenc, mp4-muxer і webm-muxer, а також відтворюються у режимі презентації (нотатки спікера, таймер, автовідтворення, друге вікно доповідача). Для автоматизації та MCP бекенд backend/apps/exports/chromium_worker.py запускає короткоживучий ізольований процес Playwright Chromium (із блокуванням сторонніх мережевих запитів і DNS), який відкриває сторінку рендеру редактора render.html та генерує піксельно ідентичні PNG/JPG/WebP/AVIF, SVG, PDF, друковані PDF із вильотами/мітками обрізки/буклетним спуском (imposition.py), MP4, WebM і GIF.</div>
+              <ul class="clean-list">
+                <li>Жорстка мережева ізоляція воркера експорту (--host-resolver-rules, без WebRTC, без редиректів на /media/ і /static/) захищає сервер від SSRF</li>
+                <li>Підтримка оптимізаторів зображень (вбудованих, TinyPNG, Kraken, кастомних HTTP) прямо в конвеєрі експорту</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/exports/chromium_worker.py" target="_blank" rel="noreferrer">backend/apps/exports/chromium_worker.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/exports/renderer.py" target="_blank" rel="noreferrer">backend/apps/exports/renderer.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/exports/imposition.py" target="_blank" rel="noreferrer">backend/apps/exports/imposition.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/assets/freesound.py" target="_blank" rel="noreferrer">backend/apps/assets/freesound.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/assets/stock.py" target="_blank" rel="noreferrer">backend/apps/assets/stock.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Спільне редагування в реальному часі на базі Yjs + pycrdt і Django Channels</h3>
+              </div>
+              <p>Безконфліктна синхронізація дизайнів, закріплені коментарі, історія версій та гнучкі посилання спільного доступу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Окремий ASGI-сервіс realtime (uvicorn + backend/doory/asgi.py) приймає WebSocket-з&#39;єднання через RealtimeOriginValidator та AuthMiddlewareStack, забезпечуючи синхронізацію стану дизайну між браузером (Yjs + y-protocols) і сервером (pycrdt у backend/apps/collab/crdt.py, room.py, consumers.py). Підтримуються посилання перегляду/коментування/редагування з опційним паролем, захист від перебору паролів і токен-бакет ліміти, а підключення Redis (channels-redis) дозволяє масштабувати сервіс на кілька воркерів і миттєво відображати зміни з MCP чи REST API у відкритих редакторах.</div>
+              <ul class="clean-list">
+                <li>Крос-інтероперабельні тести між Node.js Yjs-клієнтом (yjs_client.mjs) і Python pycrdt-бекендом плюс fuzz-тестування відтворення змін</li>
+                <li>Обмеження пам&#39;яті контейнера realtime (mem_limit: 2g) і сувора перевірка Origin проти cross-site WebSocket hijacking</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/doory/asgi.py" target="_blank" rel="noreferrer">backend/doory/asgi.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/collab/consumers.py" target="_blank" rel="noreferrer">backend/apps/collab/consumers.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/collab/crdt.py" target="_blank" rel="noreferrer">backend/apps/collab/crdt.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/collab/room.py" target="_blank" rel="noreferrer">backend/apps/collab/room.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/designs/models.py" target="_blank" rel="noreferrer">backend/apps/designs/models.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Вбудований HTTP MCP-сервер (`/mcp`) і пакетне заповнення шаблонів (`bulk-fill`)</h3>
+              </div>
+              <p>Повне керування дизайнами, векторною графікою, бекапами `.doory` та експортом із Claude, Cursor і будь-яких HTTP MCP-клієнтів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Окремий stateless ASGI-процес backend/doory/mcp_asgi.py на базі офіційного пакету mcp (Streamable HTTP) піднімає сервер на `/mcp`, захищений персональними токенами доступу з гранулярними скоупами (apps/apitokens/scopes.py: читання, редагування, кошик, завантаження, коментарі, бренд-кіти, посилання спільного доступу) і перевіркою DNS rebinding. Асистенти можуть створювати й редагувати сторінки, малювати кастомні багатокроківні SVG-вектори (`add_vector`), шукати елементи/шрифти/стоки, експортувати файли та буклети (`export_design`), переносити архіви `.doory` (`export_project_backup`/`import_project_backup`) і масово заповнювати шаблони за ключами полів (`fill_design`, `bulk_fill` або REST `/api/v1/designs/{id}/bulk-fill/`).</div>
+              <ul class="clean-list">
+                <li>Кожна правка через MCP автоматично зберігає попередню версію дизайну, а зміна пароля користувача миттєво відкликає всі API-токени</li>
+                <li>Підтримка ресурсів `doory://designs/{id}` і живого відображення змін у відкритих вікнах редактора</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/docs/self-hosting/mcp.md" target="_blank" rel="noreferrer">docs/self-hosting/mcp.md</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/doory/mcp_asgi.py" target="_blank" rel="noreferrer">backend/doory/mcp_asgi.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/mcp/server.py" target="_blank" rel="noreferrer">backend/apps/mcp/server.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/mcp/auth.py" target="_blank" rel="noreferrer">backend/apps/mcp/auth.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/mcp/tools/designs.py" target="_blank" rel="noreferrer">backend/apps/mcp/tools/designs.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/mcp/tools/export.py" target="_blank" rel="noreferrer">backend/apps/mcp/tools/export.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/mcp/tools/project_backups.py" target="_blank" rel="noreferrer">backend/apps/mcp/tools/project_backups.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/apitokens/models.py" target="_blank" rel="noreferrer">backend/apps/apitokens/models.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/apitokens/scopes.py" target="_blank" rel="noreferrer">backend/apps/apitokens/scopes.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/designs/edits.py" target="_blank" rel="noreferrer">backend/apps/designs/edits.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/designs/project_archive.py" target="_blank" rel="noreferrer">backend/apps/designs/project_archive.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Контракт AI-провайдерів і еталонний self-hosted AI-сервер видалення фону</h3>
+              </div>
+              <p>Уніфікований OpenAPI-контракт для серверних AI-задач із шифруванням секретів (Fernet/HKDF), квотами та відкритим ONNX-сервером.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Додаток backend/apps/ai/ керує каталогом серверних AI-провайдерів (зашифровані ключі у backend/apps/ai/secrets.py, квоти, кеш результатів, логування викликів AICall, тротлінг). Для повністю локальної роботи без зовнішніх хмар у deploy/ai-server/app.py постачається еталонний FastAPI-сервер на CPU (ONNX Runtime), що реалізує OpenAPI-контракт backend/apps/ai/contract/openapi.yaml і підтримує 4 відкриті моделі видалення фону (isnet-general-use, u2net, u2netp, birefnet-general-lite) під Apache-2.0 / MIT.</div>
+              <ul class="clean-list">
+                <li>Прозоре позначення моделей, що надсилають дані назовні (`sends_offsite`), і попередження користувача перед викликом через MCP</li>
+                <li>Безпечний захист зображень до 12 000 px / 80 Мп і обмеження одночасних AI-запитів на користувача</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/ai/services.py" target="_blank" rel="noreferrer">backend/apps/ai/services.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/ai/secrets.py" target="_blank" rel="noreferrer">backend/apps/ai/secrets.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/ai/contract/openapi.yaml" target="_blank" rel="noreferrer">backend/apps/ai/contract/openapi.yaml</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/deploy/ai-server/app.py" target="_blank" rel="noreferrer">deploy/ai-server/app.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Готовий self-hosting стек: Docker Compose, systemd, OIDC/Google SSO та S3</h3>
+              </div>
+              <p>Продумане розгортання з ізольованими сервісами (API, Realtime, MCP, Nginx, PostgreSQL, опційний Redis) і корпоративною автентифікацією.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> docker-compose.yml піднімає PostgreSQL 16, Django API (gunicorn), WebSocket-сервіс realtime (uvicorn), профільний MCP-сервер (`COMPOSE_PROFILES=mcp`), опційний Redis (`--profile redis`) і nginx-фронтенд, який роздає SPA й проксує `/api/`, WebSockets і `/mcp`. Для розгортання без Docker надаються systemd-юніти (`deploy/doory-*.service`) і `deploy/nginx.conf`, а також підтримка Railway. Підсистема backend/apps/accounts/ підтримує локальну реєстрацію з верифікацією email, блокування після невдалих входів, Google Sign-In та довільний OpenID Connect (OIDC) із перевіркою JWT (RSA/EC/EdDSA), а django-storages + boto3 дозволяють винести медіа в будь-яке S3-сумісне сховище.</div>
+              <ul class="clean-list">
+                <li>Окремі Docker build-аргументи дозволяють гнучко вмикати чи вимикати Chromium, FFmpeg і оптимізатори зображень</li>
+                <li>Attribution Assurance License дозволяє безкоштовне комерційне використання й хостинг за умови збереження ліцензії, NOTICE та видимої згадки автора</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/.env.example" target="_blank" rel="noreferrer">.env.example</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/Makefile" target="_blank" rel="noreferrer">Makefile</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/deploy/nginx.conf" target="_blank" rel="noreferrer">deploy/nginx.conf</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/accounts/oidc.py" target="_blank" rel="noreferrer">backend/apps/accounts/oidc.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/accounts/google.py" target="_blank" rel="noreferrer">backend/apps/accounts/google.py</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Doory побудовано як двокомпонентну full-stack платформу (`frontend/` + `backend/`), розгорнуту за єдиним nginx-проксі. SPA-фронтенд на React 19 + Fabric.js 7 відповідає за інтерактивний дизайн-редактор, локальний гостьовий режим, клієнтську генерацію експортів і синхронізацію через Yjs, тоді як Django-бекенд розділений на 15 доменних додатків (`accounts`, `designs`, `assets`, `elements`, `fonts`, `brand`, `gallery`, `sharing`, `exports`, `collab`, `presets`, `apitokens`, `ai`, `mcp`, `core`) і запускається у трьох спеціалізованих процесах: REST API (gunicorn), WebSocket CRDT-сервер (uvicorn `doory.asgi`) та stateless HTTP MCP-сервер (uvicorn `doory.mcp_asgi`). Спільним сховищем слугують PostgreSQL, локальні томи або S3 і опційний Redis.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/frontend/src/main.tsx" target="_blank" rel="noreferrer">frontend/src/main.tsx</a></td><td>Точка входу SPA-фронтенду Doory (React 19 + Vite)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/frontend/src/App.tsx" target="_blank" rel="noreferrer">frontend/src/App.tsx</a></td><td>Кореневий компонент вебзастосунку з провайдерами, маршрутизатором і обробкою офлайн-стану</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/frontend/src/editor/EditorApp.tsx" target="_blank" rel="noreferrer">frontend/src/editor/EditorApp.tsx</a></td><td>Головна точка входу інтерактивного графічного редактора на Fabric.js 7</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/manage.py" target="_blank" rel="noreferrer">backend/manage.py</a></td><td>CLI-точка входу Django для міграцій, створення суперкористувача та команд синхронізації стартового контенту (шрифтів, елементів, аудіо, шаблонів)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/doory/urls.py" target="_blank" rel="noreferrer">backend/doory/urls.py</a></td><td>Головний маршрутизатор REST API (`/api/v1/*`), адмінки Django та sitemap</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/doory/asgi.py" target="_blank" rel="noreferrer">backend/doory/asgi.py</a></td><td>ASGI-точка входу для WebSocket-сервісу реального співавторства (Django Channels + Yjs/pycrdt)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/doory/mcp_asgi.py" target="_blank" rel="noreferrer">backend/doory/mcp_asgi.py</a></td><td>Окрема stateless ASGI-точка входу для HTTP MCP-сервера на `/mcp`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/deploy/ai-server/app.py" target="_blank" rel="noreferrer">deploy/ai-server/app.py</a></td><td>Точка входу еталонного FastAPI AI-сервера видалення фону на ONNX Runtime</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Фронтенд-редактор і клієнтські рушії (frontend/)</strong>
+              <p style="margin-top:6px">Реалізує полотно Fabric.js 7, шари, анімації, аудіо, режим презентації, клієнтський експорт (PDF/MP4/WebM/GIF), ONNX-видалення фону та Yjs-клієнт</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/frontend/package.json" target="_blank" rel="noreferrer">frontend/package.json</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/frontend/src/main.tsx" target="_blank" rel="noreferrer">frontend/src/main.tsx</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/frontend/src/App.tsx" target="_blank" rel="noreferrer">frontend/src/App.tsx</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/frontend/src/app/router.tsx" target="_blank" rel="noreferrer">frontend/src/app/router.tsx</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/frontend/src/editor/EditorApp.tsx" target="_blank" rel="noreferrer">frontend/src/editor/EditorApp.tsx</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/frontend/src/editor/EditorProvider.tsx" target="_blank" rel="noreferrer">frontend/src/editor/EditorProvider.tsx</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/frontend/src/editor/commands.ts" target="_blank" rel="noreferrer">frontend/src/editor/commands.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Ядро REST API, дизайни, асети та каталоги (backend/apps/)</strong>
+              <p style="margin-top:6px">Керує проєктами, папками, версіями, архівами `.doory`, бренд-кітами, стоковими медіа, 27.5k елементів, шрифтами та автентифікацією (Google/OIDC)</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/doory/urls.py" target="_blank" rel="noreferrer">backend/doory/urls.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/designs/models.py" target="_blank" rel="noreferrer">backend/apps/designs/models.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/designs/edits.py" target="_blank" rel="noreferrer">backend/apps/designs/edits.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/designs/project_archive.py" target="_blank" rel="noreferrer">backend/apps/designs/project_archive.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/assets/stock.py" target="_blank" rel="noreferrer">backend/apps/assets/stock.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/assets/freesound.py" target="_blank" rel="noreferrer">backend/apps/assets/freesound.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/elements/packsync.py" target="_blank" rel="noreferrer">backend/apps/elements/packsync.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/fonts/sync.py" target="_blank" rel="noreferrer">backend/apps/fonts/sync.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/brand/models.py" target="_blank" rel="noreferrer">backend/apps/brand/models.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/accounts/oidc.py" target="_blank" rel="noreferrer">backend/apps/accounts/oidc.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/accounts/google.py" target="_blank" rel="noreferrer">backend/apps/accounts/google.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Реальне співавторство (backend/apps/collab)</strong>
+              <p style="margin-top:6px">Синхронізує Yjs CRDT-документи через pycrdt і WebSockets із перевіркою прав доступу, лімітами та опційним Redis-шаром</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/doory/asgi.py" target="_blank" rel="noreferrer">backend/doory/asgi.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/collab/consumers.py" target="_blank" rel="noreferrer">backend/apps/collab/consumers.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/collab/crdt.py" target="_blank" rel="noreferrer">backend/apps/collab/crdt.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/collab/room.py" target="_blank" rel="noreferrer">backend/apps/collab/room.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Ізольований серверний експорт (backend/apps/exports)</strong>
+              <p style="margin-top:6px">Рендерить сторінки дизайну в ізольованому Playwright Chromium у PNG/JPG/WebP/AVIF, SVG, print PDF, буклети, MP4/WebM та GIF</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/exports/chromium_worker.py" target="_blank" rel="noreferrer">backend/apps/exports/chromium_worker.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/exports/renderer.py" target="_blank" rel="noreferrer">backend/apps/exports/renderer.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/exports/imposition.py" target="_blank" rel="noreferrer">backend/apps/exports/imposition.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>MCP-сервер і персональні API-токени (apps/mcp + apps/apitokens)</strong>
+              <p style="margin-top:6px">Надає AI-асистентам Streamable HTTP MCP-інтерфейс на `/mcp` із гранулярними скоупами токенів, ресурсами та інструментами редагування й експорту</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/doory/mcp_asgi.py" target="_blank" rel="noreferrer">backend/doory/mcp_asgi.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/mcp/server.py" target="_blank" rel="noreferrer">backend/apps/mcp/server.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/mcp/auth.py" target="_blank" rel="noreferrer">backend/apps/mcp/auth.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/mcp/tools/designs.py" target="_blank" rel="noreferrer">backend/apps/mcp/tools/designs.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/mcp/tools/export.py" target="_blank" rel="noreferrer">backend/apps/mcp/tools/export.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/mcp/tools/project_backups.py" target="_blank" rel="noreferrer">backend/apps/mcp/tools/project_backups.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/apitokens/models.py" target="_blank" rel="noreferrer">backend/apps/apitokens/models.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/apitokens/scopes.py" target="_blank" rel="noreferrer">backend/apps/apitokens/scopes.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>AI-підсистема та інфраструктура розгортання (apps/ai + deploy/)</strong>
+              <p style="margin-top:6px">Оркеструє серверних AI-провайдерів із шифруванням секретів і квотами, постачає еталонний ONNX AI-сервер, Docker Compose та nginx-конфігурацію</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/ai/services.py" target="_blank" rel="noreferrer">backend/apps/ai/services.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/ai/secrets.py" target="_blank" rel="noreferrer">backend/apps/ai/secrets.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/ai/contract/openapi.yaml" target="_blank" rel="noreferrer">backend/apps/ai/contract/openapi.yaml</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/deploy/ai-server/app.py" target="_blank" rel="noreferrer">deploy/ai-server/app.py</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/deploy/nginx.conf" target="_blank" rel="noreferrer">deploy/nginx.conf</a><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач відкриває Doory у браузері (через nginx на порті 8080) і працює або в локальному гостьовому режимі, або під обліковим записом (email/пароль, Google Sign-In чи OIDC SSO).</li>
+            <li>2. Редактор на Fabric.js 7 (`frontend/src/editor/`) завантажує дані дизайну, шрифти, бренд-кіт та елементи через Django REST API (`/api/v1/*`) і відображає багатосторінкове полотно.</li>
+            <li>3. Під час спільної роботи зміни на полотні кодуються у Yjs-оновлення та передаються WebSocket-з&#39;єднанням на ASGI-сервіс `realtime` (`backend/doory/asgi.py`), де `pycrdt` зводить CRDT-стан, персистить його в PostgreSQL і розсилає іншим учасникам (між воркерами — через Redis).</li>
+            <li>4. Зовнішні AI-асистенти (Claude, Cursor) звертаються по HTTP до `/mcp` (`backend/doory/mcp_asgi.py`) із Bearer-токеном з `apps/apitokens`; операції проходять через `apps/designs/edits.py` зі створенням версії й миттєво з&#39;являються у відкритих редакторах.</li>
+            <li>5. Експорт у браузері формує файли локально (PNG/JPG/SVG/PDF/MP4/WebM/GIF), а серверний експорт (для MCP, print PDF чи пакетного `bulk-fill`) запускає ізольований процес `chromium_worker.py`, який рендерить дизайн на `render.html` і повертає оптимізований результат.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд можливостей Doory, швидкий запуск через Docker Compose, опис MCP/bulk-fill та умов Attribution Assurance License</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a></td><td>Повна оркестрація сервісів Doory (PostgreSQL 16, Django API, uvicorn realtime, профільний MCP-сервер, опційний Redis і nginx)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/.env.example" target="_blank" rel="noreferrer">.env.example</a></td><td>Шаблон змінних середовища для self-hosting: секрети, PostgreSQL, синхронізація контенту, OIDC, S3 та стокові API</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/frontend/package.json" target="_blank" rel="noreferrer">frontend/package.json</a></td><td>Залежності та скрипти фронтенду (React 19, Fabric.js 7, Yjs, Zustand, ONNX Runtime Web, mp4-muxer, Playwright E2E)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/frontend/src/editor/EditorApp.tsx" target="_blank" rel="noreferrer">frontend/src/editor/EditorApp.tsx</a></td><td>Головний компонент графічного редактора, панелей, тулбару, полотна та взаємодії з Yjs</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/requirements.txt" target="_blank" rel="noreferrer">backend/requirements.txt</a></td><td>Python-залежності бекенду: Django 6, DRF, Channels, pycrdt, mcp, Playwright, cryptography, pypdf, fonttools</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/doory/urls.py" target="_blank" rel="noreferrer">backend/doory/urls.py</a></td><td>Реєстр усіх 14 груп REST API маршрутів `/api/v1/*` і Django admin</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/doory/asgi.py" target="_blank" rel="noreferrer">backend/doory/asgi.py</a></td><td>ASGI-конфігурація протоколів HTTP і WebSocket для сервісу реального співавторства</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/doory/mcp_asgi.py" target="_blank" rel="noreferrer">backend/doory/mcp_asgi.py</a></td><td>ASGI-точка входу окремого stateless MCP-сервера на `/mcp`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/mcp/server.py" target="_blank" rel="noreferrer">backend/apps/mcp/server.py</a></td><td>Конструктор MCPServer із реєстрацією 11 модулів інструментів, ресурсів, промптів, токен-авторизації та захисту від DNS rebinding</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/collab/consumers.py" target="_blank" rel="noreferrer">backend/apps/collab/consumers.py</a></td><td>WebSocket-споживач реального співавторства з перевіркою Origin, лімітами спроб пароля й маршрутизацією CRDT-фреймів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/exports/chromium_worker.py" target="_blank" rel="noreferrer">backend/apps/exports/chromium_worker.py</a></td><td>Ізольований Playwright Chromium воркер для серверного рендерингу PDF, зображень, SVG і відео з жорсткою мережевою політикою</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/designs/edits.py" target="_blank" rel="noreferrer">backend/apps/designs/edits.py</a></td><td>Серверний рушій атомарних правок дизайну та заповнення полів шаблонів, спільний для REST API і MCP</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/backend/apps/ai/services.py" target="_blank" rel="noreferrer">backend/apps/ai/services.py</a></td><td>Сервіс виконання серверних AI-задач із перевіркою прав, квот, кешем результатів і журналюванням викликів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/deploy/ai-server/app.py" target="_blank" rel="noreferrer">deploy/ai-server/app.py</a></td><td>Еталонний self-hosted FastAPI AI-сервер видалення фону на ONNX Runtime із 4 відкритими моделями</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/shaongitbd/doory/blob/db58b070afadb4c8cbfc649b51eebf7ced6f8e50/docs/self-hosting/mcp.md" target="_blank" rel="noreferrer">docs/self-hosting/mcp.md</a></td><td>Документація активації, підключення клієнтів, скоупів токенів і можливостей MCP-сервера Doory</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">React 19</span> <span class="badge badge-accent" style="margin:2px">Vite 8</span> <span class="badge badge-accent" style="margin:2px">Fabric.js 7</span> <span class="badge badge-accent" style="margin:2px">Yjs + pycrdt (CRDT)</span> <span class="badge badge-accent" style="margin:2px">Zustand + TanStack Query</span> <span class="badge badge-accent" style="margin:2px">Python 3 / Django 6 + DRF</span> <span class="badge badge-accent" style="margin:2px">Django Channels + Uvicorn</span> <span class="badge badge-accent" style="margin:2px">Playwright Chromium + FFmpeg</span> <span class="badge badge-accent" style="margin:2px">ONNX Runtime (Web &amp; CPU FastAPI)</span> <span class="badge badge-accent" style="margin:2px">MCP (Streamable HTTP)</span> <span class="badge badge-accent" style="margin:2px">Docker Compose + Nginx</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js</code> <code>Python 3</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm</code> <code>pip</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">PostgreSQL 16 (основна БД)</span> <span class="badge badge-sky" style="margin:2px">Redis (опційно: багатопроцесний realtime та миттєві оновлення з MCP)</span> <span class="badge badge-sky" style="margin:2px">S3-сумісне сховище (опційно для медіа)</span> <span class="badge badge-sky" style="margin:2px">OIDC / Google Sign-In (опційна автентифікація)</span> <span class="badge badge-sky" style="margin:2px">Unsplash / Pexels / Pixabay / Freesound API (опційний пошук стоків)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>DJANGO_SECRET_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>POSTGRES_PASSWORD</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>SITE_URL</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>REDIS_URL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>MCP_ENABLED</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>USE_S3</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>AWS_ACCESS_KEY_ID</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>AWS_SECRET_ACCESS_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OIDC_CLIENT_SECRET</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>UNSPLASH_ACCESS_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PEXELS_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>FREESOUND_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: shaongitbd/doory (main @ db58b07)</span>
+      <span>Останній коміт: 6 груд. 2026 р. · Зібрано: 6 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

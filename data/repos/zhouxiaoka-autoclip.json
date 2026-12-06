@@ -1,0 +1,426 @@
+{
+  "slug": "zhouxiaoka-autoclip",
+  "repo": {
+    "fullName": "zhouxiaoka/autoclip",
+    "owner": "zhouxiaoka",
+    "name": "autoclip",
+    "url": "https://github.com/zhouxiaoka/autoclip",
+    "homepage": "https://autoclip.tv/en/",
+    "description": "Локальний open-source AI-інструмент для автоматичної нарізки довгих відео, подкастів, інтерв'ю та ігрових стрімів у готові кліпи з розумним кадруванням, субтитрами, обкладинками, шаблонами та MCP-сервером.",
+    "language": "Python",
+    "license": "MIT",
+    "stars": 0,
+    "topics": [
+      "ai-video-clipping",
+      "ffmpeg",
+      "fastapi",
+      "tauri",
+      "react",
+      "mcp",
+      "whisper",
+      "obs",
+      "short-form-video"
+    ],
+    "defaultBranch": "main",
+    "commit": null,
+    "pushedAt": "2026-12-05T09:51:34.924Z",
+    "analyzedAt": "2026-12-05T14:35:00.000Z"
+  },
+  "summary": {
+    "headline": "Open-source альтернатива OpusClip для локальної AI-нарізки відео, подкастів і стрімів із розумним кадруванням 9:16, 3D-шаблонами, OBS-автозахопленням та MCP-сервером для агентів.",
+    "overview": "AutoClip перетворює довгі відеофайли, посилання з YouTube/Bilibili або записи прямих ефірів на готові до публікації вертикальні та горизонтальні кліпи для TikTok, YouTube Shorts, Reels, Bilibili, Douyin і Xiaohongshu. Проєкт побудовано за принципом local-first: нарізка, трекінг облич, сегментація спікера, рендеринг субтитрів і композитинг виконуються на машині користувача через FFmpeg та локальні ONNX-моделі. Доступні три режими запуску: настільна програма на Tauri 2 (macOS/Windows), CLI та MCP-сервер (включно з режимом 0 API-ключів для зовнішніх AI-агентів) і self-hosted веб-стек у Docker із Celery та Redis.",
+    "category": "AI-відеостудія",
+    "audience": [
+      "Автори подкастів, інтерв'ю та освітнього відеоконтенту",
+      "Стрімери (OBS, Twitch, YouTube, Kick, Discord), яким потрібна швидка нарізка хайлайтів",
+      "SMM-команди та відеомонтажери, що адаптують довгі відео під TikTok, Shorts і Reels",
+      "Розробники та користувачі AI-агентів (Claude Code, Cursor, Codex), які автоматизують відеопродакшен через CLI або MCP"
+    ],
+    "tags": [
+      "Python",
+      "FastAPI",
+      "React",
+      "Tauri",
+      "FFmpeg",
+      "MCP",
+      "Whisper",
+      "ONNX",
+      "OBS",
+      "Відеомонтаж"
+    ]
+  },
+  "features": [
+    {
+      "name": "One-pass AI-пошук хайлайтів, 6-кроковий пайплайн і геймплей-нарізка",
+      "summary": "Автоматично знаходить найкращі фрагменти в інтерв'ю, подкастах та ігрових записах, формує заголовки, оцінки релевантності й тематичні добірки.",
+      "howItWorks": "Швидкий one-pass модуль `clip_finder.py` стискає транскрипт у формат `id|time|text` (~40% економії токенів), ділить довгі відео на 60-хвилинні вікна з перекриттям (або 20-хвилинні для локальних Ollama/LM Studio) і паралельно відбирає кліпи з дедуплікацією та вирівнюванням меж (`refine_timeline`). За потреби виконується fallback на класичний 6-кроковий пайплайн (`step1_outline` → `step6_video`). Для ігрових записів із мінімумом діалогів `game_highlights.py` та `intelligence.py` виконують обмежений візуальний аналіз кадрів і відбір екшн-сцен від 8 секунд.",
+      "files": [
+        "backend/pipeline/clip_finder.py",
+        "backend/pipeline/step1_outline.py",
+        "backend/pipeline/step2_timeline.py",
+        "backend/pipeline/step3_scoring.py",
+        "backend/pipeline/step4_title.py",
+        "backend/pipeline/step5_clustering.py",
+        "backend/pipeline/step6_video.py",
+        "backend/services/studio/intelligence.py",
+        "backend/services/studio/game_highlights.py"
+      ],
+      "highlights": [
+        "Адаптивні вікна контексту: 60 хв для хмарних LLM та 20 хв для локальних моделей",
+        "Підтримка як субтитрового, так і візуального (кадрового) аналізу для геймплею"
+      ]
+    },
+    {
+      "name": "Розумне кадрування 9:16 (ONNX YuNet) і 3D-типографіка за спікером (PP-HumanSeg)",
+      "summary": "Перетворює горизонтальне відео на вертикальний формат із відстеженням активного мовця та дозволяє виводити великі титри позаду голови й плечей спікера.",
+      "howItWorks": "`framing.py` розбиває сцену на плани за зміною кадрів і напливами, шукає обличчя через вбудовану ONNX-модель OpenCV YuNet, визначає активного спікера за рухом губ або транскриптом і перемикається між режимом `crop` (крупний план на мовця з плавним панорамуванням) та `fit` (повний кадр на розмитому фоні для слайдів або кількох людей). Для 3-шарової глибини `subject_matte.py` запускає локальну ONNX-модель PP-HumanSeg через `cv2.dnn`, згладжує маску в часі (EMA) і передає альфа-маску в FFmpeg (`alphamerge`).",
+      "files": [
+        "backend/services/studio/framing.py",
+        "backend/services/studio/subject_matte.py",
+        "backend/services/studio/render.py"
+      ],
+      "highlights": [
+        "Працює повністю локально на CPU без PyTorch (opencv-python-headless встановлюється за потреби)",
+        "Маскування вбудованих субтитрів вихідного відео перед накладанням нових"
+      ]
+    },
+    {
+      "name": "AI Style Cloner і система офлайн-безпечних HTML/ASS-шаблонів",
+      "summary": "Дозволяє клонувати візуальний стиль будь-якого референсного кліпу у багаторазовий `.zip`-шаблон і застосовувати до 36 шаблонів оформлення з живими бренд-змінними.",
+      "howItWorks": "`cloner.py` приймає локальне відео, URL (до 60 с через yt-dlp) або текстовий опис, витягує до 6 ключових кадрів через FFmpeg, виводить структуровану Pydantic-схему `StyleBlueprint` (палітра, шрифт, анімація субтитрів, глибина, заголовок) і генерує детермінований пакет шаблону на базі `ac-motion-kit` та `ac-template-sdk.js`. `registry.py` жорстко валідує всі шаблони на відсутність мережевих викликів і `Date.now`/`performance.now`, вимагаючи контракту `window.setData`, `window.renderFrame`, `window.occupiedRects` для покадрового рендерингу.",
+      "files": [
+        "backend/services/studio/templates/cloner.py",
+        "backend/services/studio/templates/registry.py",
+        "backend/services/studio/packaging_html.py",
+        "backend/services/studio/packaging_render.py"
+      ],
+      "highlights": [
+        "Миттєва зміна кольорів, масштабу шрифтів і 3D-глибини без повторних LLM-викликів",
+        "Ізольована валідація користувацьких шаблонів із експортом та імпортом `.zip`-пакетів"
+      ]
+    },
+    {
+      "name": "Локальна та хмарна транскрибація мовлення (Whisper, SenseVoice, Cloud ASR)",
+      "summary": "Генерує субтитри з таймкодами для відео без готових доріжок, поєднуючи швидкі локальні рушії та хмарні провайдери.",
+      "howItWorks": "`whisper_runtime.py` за потреби встановлює `faster-whisper` (CTranslate2, лише готові wheel-пакети без PyTorch) в ізольовану користувацьку директорію `<data_dir>/whisper-runtime`, щоб не порушувати підпис настільної програми. Додатково підтримуються локальний `sensevoice_runtime.py` та хмарний `cloud_transcription.py` (зокрема Alibaba Bailian ASR), а при рендерингу `render.py` може перекладати субтитри в цільову мову.",
+      "files": [
+        "backend/services/whisper_runtime.py",
+        "backend/services/sensevoice_runtime.py",
+        "backend/services/cloud_transcription.py",
+        "backend/services/studio/render.py"
+      ],
+      "highlights": [
+        "On-demand встановлення Whisper-рантайму у `<data_dir>` без роздування базового інсталятора",
+        "Повністю офлайн-сценарій у зв'язці з Ollama або LM Studio"
+      ]
+    },
+    {
+      "name": "Живі реплеї з 6 джерел та автозахоплення OBS WebSocket",
+      "summary": "Імпортує записи стрімів із OBS Studio, Twitch, YouTube, Kick, Discord і локальних папок та автоматично ставить нарізку в чергу після завершення ефіру.",
+      "howItWorks": "`obs/listener.py` реалізує read-only клієнт OBS WebSocket 5.x (порт `4455`, SHA-256 challenge-response автентифікація з паролем у системному keychain), відстежує події запису та передає завершені файли воркеру `obs/worker.py` із lossless-обрізанням (`-c copy`). `replay_channels.py` забезпечує OAuth-підключення каналів Twitch (Helix API) та YouTube (Data API v3) і зберігає стан вибраних архівів у SQLite.",
+      "files": [
+        "backend/services/obs/listener.py",
+        "backend/services/obs/worker.py",
+        "backend/services/replay_channels.py",
+        "backend/api/v1/obs.py",
+        "backend/api/v1/replay_channels.py"
+      ],
+      "highlights": [
+        "Зберігання паролів OBS і токенів каналів у системному сховищі ключів (keychain)",
+        "Автоматичне відновлення незавершених завдань OBS після перезапуску програми"
+      ]
+    },
+    {
+      "name": "CLI, MCP-сервер і режим 0 API-ключів для AI-агентів",
+      "summary": "Надає повноцінний командний рядок `autoclip` і stdio MCP-сервер `autoclip-mcp` для Claude Code, Cursor, Codex та OpenCode, включно з розділеним пайплайном без окремого LLM-ключа.",
+      "howItWorks": "`cli.py` та `mcp_server.py` (сумісний із `mcp` SDK 1.x/2.x) експортують інструменти нарізки, перевірки середовища, сканування OBS-записів і публікації. У режимі zero-key (`zero_key_pipeline.py`) зовнішній агент викликає `prepare_media` (завантаження + локальна транскрибація, 0 LLM-викликів), самостійно обирає таймкоди й заголовки за власною підпискою та передає JSON-план у `render_from_plan` для локального рендерингу відео, обкладинок і ZIP-пакетів.",
+      "files": [
+        "backend/cli.py",
+        "backend/mcp_server.py",
+        "backend/services/zero_key_pipeline.py",
+        "backend/core/llm_manager.py",
+        "backend/core/llm_providers.py"
+      ],
+      "highlights": [
+        "Встановлення однією командою: `uvx autoclip-mcp` або `pip install autoclip-mcp`",
+        "Гаряче перезавантаження конфігурації провайдерів (`settings.json`) у `LLMManager` без перезапуску сервера"
+      ]
+    },
+    {
+      "name": "Єдиний шлюз публікації, генерація обкладинок і нативний експорт у NLE",
+      "summary": "Публікує готові кліпи на зовнішні платформи, створює обкладинки та експортує таймлайни у професійні відеоредактори.",
+      "howItWorks": "`publish_gateway.py` об'єднує 4 канали публікації — прямі шлюзи Bilibili (`bilibili_publisher.py`) і Bluesky ATProto (`bluesky_publisher.py`), а також агрегатори Zernio (`zernio_publisher.py`) і Upload-Post (`upload_post_publisher.py`) для TikTok, YouTube, Instagram, X, LinkedIn і Threads, плюс локальний запуск для Douyin/Xiaohongshu/WeChat/Kuaishou. `nle_export.py` будує проміжне представлення `NleTimelineIR` (лише стандартна бібліотека Python) і генерує проєкти у 5 форматах: Premiere XML, FCPXML, EDL, Jianying і CapCut.",
+      "files": [
+        "backend/services/publish_gateway.py",
+        "backend/services/bilibili_publisher.py",
+        "backend/services/bluesky_publisher.py",
+        "backend/services/upload_post_publisher.py",
+        "backend/services/zernio_publisher.py",
+        "backend/services/studio/nle_export.py",
+        "backend/services/cover.py",
+        "backend/api/v1/publish.py"
+      ],
+      "highlights": [
+        "Експорт у 5 NLE-форматів із 100% збереженням склейок, субтитрів і кадрування",
+        "Формування готових ZIP-пакетів публікації (відео + обкладинка + опис + теги)"
+      ]
+    },
+    {
+      "name": "Настільна оболонка Tauri 2 + React SPA і self-hosted Docker-стек",
+      "summary": "Поєднує зручну кросплатформну настільну програму з автозапуском локального Python-бекенду та веб-версію для розгортання через Docker Compose.",
+      "howItWorks": "`src-tauri/src/lib.rs` та `backend_manager.rs` запускають локальний `backend/desktop_main.py` на динамічному порту, підтримують системний трей, автооновлення, захист від випадкового закриття під час рендеру (`quit_guard.rs`), заборону сну (`power.rs`) і 20 мов інтерфейсу (включно з українською та RTL-арабською). В обох режимах `app_factory.py` підключає `LocalOriginGuard` і маскування секретів у логах; у Docker-режимі (`docker-compose.yml`) бекенд працює разом із Redis, Celery Worker, Celery Beat і Flower.",
+      "files": [
+        "src-tauri/src/lib.rs",
+        "src-tauri/src/backend_manager.rs",
+        "src-tauri/src/tray.rs",
+        "backend/app_factory.py",
+        "backend/desktop_main.py",
+        "frontend/src/App.tsx",
+        "docker-compose.yml"
+      ],
+      "highlights": [
+        "У настільному режимі Studio-завдання виконуються у внутрішньому `ThreadPoolExecutor` без Celery і Redis",
+        "Вбудований захист `LocalOriginGuard` блокує несанкціонований доступ сторонніх сайтів до локального API"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "AutoClip побудований навколо єдиного FastAPI-ядра (`backend/app_factory.py`), яке запускається у двох режимах: `desktop` (всередині Tauri 2 із SQLite, локальним `ThreadPoolExecutor` у `studio/jobs.py`, OBS-слухачем і реплей-каналами) та `web` (у Docker із Redis та Celery-воркерами). Поверх цього ж сервісного шару працюють CLI (`backend/cli.py`), MCP-сервер (`backend/mcp_server.py`) і React/TypeScript-інтерфейс (`frontend/`).",
+    "entryPoints": [
+      {
+        "path": "backend/main.py",
+        "role": "Точка входу FastAPI-сервера для веб-режиму та Docker (`create_app(mode=\"web\")`, порт 8000)."
+      },
+      {
+        "path": "backend/desktop_main.py",
+        "role": "Локальний сервер настільної програми з динамічним портом, SQLite у директорії даних і без Celery."
+      },
+      {
+        "path": "backend/cli.py",
+        "role": "CLI-інтерфейс `autoclip` для нарізки, zero-key конвеєра (`ingest`/`render`), публікації та діагностики."
+      },
+      {
+        "path": "backend/mcp_server.py",
+        "role": "Stdio MCP-сервер `autoclip-mcp` для інтеграції з AI-агентами (Claude Code, Cursor, Codex, OpenCode)."
+      },
+      {
+        "path": "src-tauri/src/main.rs",
+        "role": "Нативна точка входу настільної програми Tauri 2 (викликає `autoclip_desktop_lib::run()` із `lib.rs`)."
+      },
+      {
+        "path": "frontend/src/main.tsx",
+        "role": "Точка входу React SPA (Vite, Ant Design, Tailwind CSS, Zustand, i18next)."
+      }
+    ],
+    "components": [
+      {
+        "name": "FastAPI-ядро та маршрутизація API v1",
+        "role": "Конфігурація застосунку, CORS/LocalOriginGuard, відновлення перерваних завдань, маршрути проєктів, студії, OBS, публікації та налаштувань.",
+        "files": [
+          "backend/app_factory.py",
+          "backend/api/v1/__init__.py",
+          "backend/api/v1/studio.py",
+          "backend/core/local_origin_guard.py",
+          "backend/core/database.py"
+        ]
+      },
+      {
+        "name": "Studio-рушій рендерингу, кадрування та шаблонів",
+        "role": "Черга рендеру, візуальний і текстовий аналіз сцен, ONNX-трекінг облич, 3D-маскування спікера, HTML/ASS-шаблони, AI Style Cloner та NLE-експорт.",
+        "files": [
+          "backend/services/studio/jobs.py",
+          "backend/services/studio/framing.py",
+          "backend/services/studio/subject_matte.py",
+          "backend/services/studio/render.py",
+          "backend/services/studio/templates/cloner.py",
+          "backend/services/studio/templates/registry.py",
+          "backend/services/studio/nle_export.py"
+        ]
+      },
+      {
+        "name": "AI-конвеєр, мультипровайдерний LLM і ASR",
+        "role": "Управління підключеннями до хмарних і локальних LLM (DashScope, OpenAI, Gemini, DeepSeek, Ollama, LM Studio), пошук хайлайтів і розпізнавання мовлення.",
+        "files": [
+          "backend/core/llm_manager.py",
+          "backend/core/llm_providers.py",
+          "backend/pipeline/clip_finder.py",
+          "backend/services/whisper_runtime.py",
+          "backend/services/zero_key_pipeline.py"
+        ]
+      },
+      {
+        "name": "Live Replays, OBS і публікація",
+        "role": "Моніторинг OBS WebSocket, синхронізація записів Twitch/YouTube та єдиний шлюз публікації на Bilibili, Bluesky, Zernio й Upload-Post.",
+        "files": [
+          "backend/services/obs/listener.py",
+          "backend/services/replay_channels.py",
+          "backend/services/publish_gateway.py",
+          "backend/services/cover.py"
+        ]
+      },
+      {
+        "name": "Фронтенд (React) і настільна оболонка (Tauri 2)",
+        "role": "Візуальний інтерфейс студії, редактор чернеток і публікацій, керування життєвим циклом Python-бекенду, системний трей і глибокі посилання.",
+        "files": [
+          "frontend/src/App.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/SettingsPage.tsx",
+          "frontend/src/publish/PlatformConnectors.tsx",
+          "src-tauri/src/lib.rs",
+          "src-tauri/src/backend_manager.rs"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач додає локальний файл, URL (YouTube/Bilibili через yt-dlp) або реплей стріму (OBS/Twitch/YouTube) через UI, CLI або MCP-сервер.",
+      "2. Якщо готових субтитрів немає, система запускає локальний faster-whisper / SenseVoice або хмарний ASR для отримання таймкодованого `.srt`.",
+      "3. AI-аналізатор (`clip_finder.py`, класичний пайплайн, `game_highlights.py` або зовнішній агент у zero-key режимі) визначає найкращі сцени, заголовки, хуки та рекомендації платформ.",
+      "4. Studio-воркер (`studio/jobs.py`) будує чернетки (`Draft`), застосовує кадрування 9:16 (`framing.py` з YuNet ONNX) та за потреби 3D-маску спікера (`subject_matte.py` з PP-HumanSeg ONNX).",
+      "5. Рендерер (`render.py`, `packaging_render.py`, `packaging_html.py`) зводить відео, субтитри та HTML/ASS-шаблон через FFmpeg, формує обкладинку (`cover.py`) і зберігає готовий кліп.",
+      "6. Результат доступний для перегляду в інтерфейсі, експорту у ZIP-пакет або NLE-проєкт (`nle_export.py`), а також прямої публікації через `publish_gateway.py`."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "pyproject.toml",
+      "role": "Конфігурація Python-пакета `autoclip-mcp`, зафіксовані залежності та CLI/MCP entry points."
+    },
+    {
+      "path": "backend/app_factory.py",
+      "role": "Фабрика FastAPI-застосунку для режимів `web` і `desktop`, middleware безпеки та lifecycle-хуки."
+    },
+    {
+      "path": "backend/services/studio/jobs.py",
+      "role": "Оркестратор фонових завдань аналізу й локального рендерингу з дедуплікацією та відновленням."
+    },
+    {
+      "path": "backend/services/studio/framing.py",
+      "role": "Сцено-орієнтований трекінг облич (YuNet ONNX) і перемикання `crop`/`fit` для портретного відео."
+    },
+    {
+      "path": "backend/services/studio/subject_matte.py",
+      "role": "Локальна ONNX-сегментація людини (PP-HumanSeg) для 3-шарового композитингу титрів за спікером."
+    },
+    {
+      "path": "backend/services/studio/templates/cloner.py",
+      "role": "AI Style Cloner: витяг візуальної ДНК із референсного відео в локальний шаблон і `.zip`."
+    },
+    {
+      "path": "backend/services/zero_key_pipeline.py",
+      "role": "Двокроковий zero-LLM пайплайн (`prepare_media` → `render_from_plan`) для зовнішніх AI-агентів."
+    },
+    {
+      "path": "backend/mcp_server.py",
+      "role": "MCP-сервер для підключення AutoClip до Claude Code, Cursor, Codex та інших клієнтів."
+    },
+    {
+      "path": "backend/services/publish_gateway.py",
+      "role": "Уніфікований шлюз публікації у Bilibili, Bluesky, Zernio, Upload-Post та локальні платформи."
+    },
+    {
+      "path": "src-tauri/src/lib.rs",
+      "role": "Настільна оболонка Tauri 2: плагіни, системний трей, автооновлення та керування бекендом."
+    },
+    {
+      "path": "docker-compose.yml",
+      "role": "Стек розгортання для веб-версії: FastAPI, Redis, Celery Worker, Celery Beat і Flower."
+    },
+    {
+      "path": "env.example",
+      "role": "Шаблон змінних середовища для LLM-провайдерів, БД, Redis, CORS і публікації."
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python",
+      "TypeScript",
+      "Rust",
+      "FastAPI",
+      "React",
+      "Tauri 2",
+      "FFmpeg",
+      "ONNX / OpenCV",
+      "MCP"
+    ],
+    "runtimes": [
+      "Python >=3.11",
+      "Node.js (Vite / React 18)",
+      "Rust (Edition 2021, Tauri 2)",
+      "FFmpeg"
+    ],
+    "packageManagers": [
+      "pip",
+      "npm",
+      "Cargo"
+    ],
+    "services": [
+      "SQLite",
+      "Redis",
+      "Celery",
+      "OBS WebSocket 5.x (опціонально)",
+      "Ollama / LM Studio (опціонально)"
+    ],
+    "envVars": [
+      {
+        "name": "LLM_PROVIDER",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "API_DASHSCOPE_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "API_OPENAI_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "API_GEMINI_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "AUTOCLIP_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "DATABASE_URL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "REDIS_URL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "UPLOAD_POST_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "AUTOCLIP_ALLOWED_ORIGINS",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "VITE_PUBLIC_POSTHOG_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "VITE_PUBLIC_POSTHOG_HOST",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "VITE_PUBLIC_SENTRY_DSN",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

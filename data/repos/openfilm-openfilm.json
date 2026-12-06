@@ -1,0 +1,410 @@
+{
+  "slug": "openfilm-openfilm",
+  "repo": {
+    "fullName": "openfilm/openfilm",
+    "owner": "openfilm",
+    "name": "openfilm",
+    "url": "https://github.com/openfilm/openfilm",
+    "homepage": "https://openfilm.dev",
+    "description": "The open source AI video agent: turns any coding agent into a video agent, with editors to change anything it makes.",
+    "language": "TypeScript",
+    "license": "MIT",
+    "stars": 10380,
+    "topics": [
+      "ai-video",
+      "claude-code",
+      "codex",
+      "coding-agents",
+      "html",
+      "motion-graphics",
+      "video-agent",
+      "video-editor"
+    ],
+    "defaultBranch": "main",
+    "commit": null,
+    "pushedAt": "2026-12-05T15:23:46Z",
+    "analyzedAt": "2026-12-05T18:45:00Z"
+  },
+  "summary": {
+    "headline": "Відкритий AI-відеоагент і десктопна студія, що перетворює будь-якого кодинг-агента на відеоредактор поверх детермінованого HTML/CSS-формату фільмів",
+    "overview": "OpenFilm — це pnpm-монорепозиторій (`openfilm`, `@openfilm/desktop`, `@openfilm/shared` і набір плагінів `plugins/`), який об'єднує агентний відеопродакшн і повноцінні візуальні редактори над спільними файлами проєкту. Фільм описується як `film.html` (доріжки `<section>` із кліпами `<iframe>`, `<video>`, `<img>`, `<audio>`), а кожен шот-сторінка реалізує чисту функцію часу `window.film.frame(t)` з підтримкою будь-яких браузерних технологій (CSS, SVG, Canvas, WebGL, WebGPU, Three.js, GSAP, Lottie). Ручні правки користувача зберігаються окремо в атрибуті `overrides`, тож агент може переписувати код сцен без втрати правок. Проєкт включає CLI + MCP-сервер, трьохоригінний сервер Studio, десктопний Electron-застосунок із ACP-підключенням до Claude Code, Codex та інших агентів, професійну кольорокорекцію ACES 2 / OCIO CTF, локальні ML-моделі вирізання фону й Whisper ASR, а також експорт у MP4/WebM/ProRes і NLE-таймлайни (Premiere Pro, DaVinci Resolve, Final Cut Pro, Jianying).",
+    "category": "ШІ-відеопродакшн і відеоредактори",
+    "audience": [
+      "Розробники й креатори, які створюють відео, моушн-графіку та демо-ролики за допомогою Claude Code, Codex чи інших кодинг-агентів",
+      "Монтажери, яким потрібна спільна робота з ШІ-агентом у реальному часі з можливістю ручного редагування таймлайну, кольору та експорту у Premiere Pro / DaVinci Resolve / FCP",
+      "Автори плагінів і скілів, що розширюють OpenFilm власними редакторами, MCP-конекторами чи сервісами генерації медіа"
+    ],
+    "tags": [
+      "ai-video",
+      "video-agent",
+      "video-editor",
+      "html-video",
+      "electron",
+      "playwright",
+      "mcp",
+      "acp",
+      "color-grading",
+      "aces",
+      "nle-export",
+      "typescript"
+    ]
+  },
+  "features": [
+    {
+      "name": "Декларативний HTML/CSS-формат `film.html` із неруйнівними `overrides`",
+      "summary": "Описує відеопроєкт як звичайну HTML-сторінку з доріжками кліпів, де кожен шот малюється чистою функцією часу `frame(t)`, а ручні правки не перезаписуються агентом.",
+      "howItWorks": "Специфікація `plugins/film/SPEC.md` визначає структуру `film.html`: `<meta name=\"viewport\">` задає сцену, `<section>` — доріжки (із флагами `hidden`, `muted`, `locked`), а елементи `<iframe>`, `<video>`, `<img>`, `<audio>` — кліпи з медіафрагментами `#t=in,out`, `at`, `speed`, `reverse`, `volume`, CSS-анімаціями та 3D-властивостями (`--fx-z`, `--fx-rx`, `--fx-ry`). Кожна вебсцена реалізує `window.film = { frame(t) {} }`, де однаковий `t` гарантує ідентичний кадр. Ручні зміни користувача (текст, стилі, фейди, гучність, позиція) записуються в атрибут `overrides` (`plugins/film/lib/overrides.mjs`), тому агент може оновлювати HTML сцени, не знищуючи редакторські правки.",
+      "files": [
+        "plugins/film/SPEC.md",
+        "plugins/film/lib/film-doc.mjs",
+        "plugins/film/lib/overrides.mjs",
+        "plugins/film/lib/host.mjs"
+      ],
+      "highlights": [
+        "Один рушій Chromium 156 із єдиними прапорцями (`packages/openfilm/src/engine.mjs`) для Electron-прев'ю та Playwright-рендеру гарантує збіг прев'ю й експорту",
+        "Підтримка Three.js, WebGL, WebGPU, Canvas 2D, SVG, GSAP, Lottie, PixiJS, p5.js та HTML-in-Canvas без прив'язки до фреймворку"
+      ]
+    },
+    {
+      "name": "Десктопний застосунок із ACP-оркестрацією кодинг-агентів і вбудованим агентом",
+      "summary": "Поєднує чат з агентом і візуальний редактор Studio в одному Electron-вікні з вкладками проєктів та підтримкою сторонніх кодинг-агентів.",
+      "howItWorks": "Electron-процес (`apps/desktop/src/main.mjs`) запускає сервер Studio у виділеному utility-процесі (`apps/desktop/src/studio.mjs`) та рендерить об'єднану оболонку `apps/desktop/shell/main.tsx` із панеллю чату (`apps/desktop/chat/src/App.tsx`) поруч зі Studio. Модуль `apps/desktop/src/agents.mjs` підключає локально встановлені агенти користувача (Claude Code, Codex, Cursor, Copilot, OpenCode, Qwen Code, Google Antigravity, Kiro тощо) через Agent Client Protocol (ACP, JSON-RPC через stdin/stdout) за допомогою `@agentclientprotocol/sdk` та адаптерів, а також надає вбудованого агента (`apps/desktop/src/openfilm-agent.mjs`, `pi-agent.mjs`). Користувач може вказувати на кліп, фрагмент таймлайну чи ділянку кадру, передаючи точні контекстні посилання агенту.",
+      "files": [
+        "apps/desktop/src/boot.mjs",
+        "apps/desktop/src/main.mjs",
+        "apps/desktop/src/agents.mjs",
+        "apps/desktop/src/openfilm-agent.mjs",
+        "apps/desktop/src/pi-agent.mjs",
+        "apps/desktop/chat/src/App.tsx",
+        "apps/desktop/shell/main.tsx"
+      ],
+      "highlights": [
+        "Запускає локальні підписки Claude Code і Codex без перехоплення токенів авторизації",
+        "Синхронні відкати ходів агента (turn undo) та ізольована історія версій проєкту"
+      ]
+    },
+    {
+      "name": "Модульна система редакторів (Cut, Canvas) і відкритий стандарт Agent Plugin",
+      "summary": "Усі робочі простори, конектори до зовнішніх сервісів та скіли реалізовані як відкриті плагіни за специфікацією Agent Plugin 1.0.",
+      "howItWorks": "Як описано в `plugins/README.md` і схемі `packages/openfilm/openfilm.schema.json`, кожен плагін містить `plugin.json` із розширенням `extensions[\"dev.openfilm\"]`, опціональні `skills/<name>/SKILL.md` і `mcp.json`. Вбудовані редактори — **Cut** (`plugins/cut/`, повний таймлайн із монтажем, субтитрами, кейфреймами, дизайнером обкладинок і регулюванням гучності) та **Canvas** (`plugins/canvas/`, дошка планування на `@xyflow/react` із камерами, стилями й генерацією асетів) — працюють поруч із конекторами до MCP-сервісів (Adobe, Canva, Dropbox, Frame.io, Notion, Vimeo) та сервісами генерації медіа (OpenAI, Google, ElevenLabs, fal.ai, Cartesia, Groq, Doubao, DashScope, Pexels, Pixabay тощо).",
+      "files": [
+        "plugins/README.md",
+        "packages/openfilm/openfilm.schema.json",
+        "packages/openfilm/src/plugins.mjs",
+        "plugins/cut/src/index.tsx",
+        "plugins/cut/src/components/Timeline.tsx",
+        "plugins/canvas/src/index.tsx",
+        "plugins/canvas/src/components/CanvasView.tsx"
+      ],
+      "highlights": [
+        "Сумісність із Claude Code (`.claude-plugin/plugin.json`), Codex (`.codex-plugin/plugin.json`) та `.agents/plugins/marketplace.json`",
+        "Команда `openfilm publish` перевіряє плагіни й скіли за тією самою схемою, що й модерація Community"
+      ]
+    },
+    {
+      "name": "CLI `openfilm` та динамічний MCP-сервер із підтвердженням платних дій",
+      "summary": "Надає кодинг-агентам інструменти для перегляду кадрів, монтажу, рендеру й роботи з медіа як через командний рядок, так і через Model Context Protocol.",
+      "howItWorks": "Точка входу `packages/openfilm/bin/openfilm.mjs` реалізує базові команди (`open`, `skills`, `skill`, `publish`, `update`, `doctor`, `actions`, `mcp`) і делегує всі інші слова у плагінні дії (`packages/openfilm/src/actions.mjs`). Команда `openfilm mcp` (`packages/openfilm/src/mcp-server.mjs`) піднімає JSON-RPC MCP-сервер поверх stdin/stdout (а Studio додатково експонує `/api/mcp` через HTTP), динамічно перечитуючи активні плагіни на кожен `tools/list`. Дії з побічними ефектами `spend` або `send` автоматично отримують прапорець `_confirmed: true` і вимагають підтвердження людини.",
+      "files": [
+        "packages/openfilm/bin/openfilm.mjs",
+        "packages/openfilm/src/mcp-server.mjs",
+        "packages/openfilm/src/actions.mjs",
+        "packages/openfilm/src/skills.mjs",
+        "skills/openfilm/SKILL.md"
+      ],
+      "highlights": [
+        "Запуск `openfilm` без аргументів видає системний промпт і список встановлених скілів для будь-якого термінального агента",
+        "Підтримка версій MCP `2025-06-18`, `2025-03-26` і `2024-11-05` з анотаціями `readOnlyHint`/`openWorldHint`"
+      ]
+    },
+    {
+      "name": "Професійний пайплайн кольорокорекції (ACES 2, OCIO CTF/CLF, 3D LUT)",
+      "summary": "Забезпечує точний колоргрейдинг відео й вебсцен із підтримкою камерних log-профілів, HDR-матеріалів, колірних кіл і кривих.",
+      "howItWorks": "Підсистема `packages/openfilm/src/color/` реалізує ланцюжки колірних перетворень (`chain.mjs`, `ops.mjs`) із парсингом і записом OpenColorIO `.ctf`, ASC `.clf` та `.cube` LUT (`ctf.mjs`), референсною реалізацією ACES 2 (`aces2.mjs`), B-сплайновими кривими (`bspline.mjs`) і вбудованими вхідними профілями (`transforms/in-sony-slog3.ctf`, `in-arri-logc3/4.ctf`, `in-apple-log.ctf`, `in-canon-clog3.ctf`, `in-dji-dlog.ctf`, `in-hlg.ctf`, `in-pq.ctf` тощо). У `film.html` грейдинг прив'язується через CSS-властивість `--of-lut` і однаково відтворюється у прев'ю та під час експорту.",
+      "files": [
+        "packages/openfilm/src/color/index.mjs",
+        "packages/openfilm/src/color/aces2.mjs",
+        "packages/openfilm/src/color/ctf.mjs",
+        "packages/openfilm/src/color/adjust.mjs"
+      ],
+      "highlights": [
+        "Єдина бібліотека `openfilm/color` працює однаково у браузерному прев'ю, Web Worker і Node.js-рендерері",
+        "Коректне перетворення HDR (HLG/PQ) у BT.709 SDR та підтримка 1D/3D LUT із тетраедричною інтерполяцією"
+      ]
+    },
+    {
+      "name": "Локальні ML-функції: вирізання фону, б'юті-ретуш і транскрипція Whisper на WASM",
+      "summary": "Виконує сегментацію об'єктів/портретів, ретуш обличчя та пословну транскрипцію субтитрів локально без відправки даних у хмару.",
+      "howItWorks": "Відеокліпи підтримують локальні ефекти через CSS-змінні `--of-cutout*` (швидкий портрет, детальний портрет, предметна сегментація, хромакей, уточнення країв) і `--of-beauty-*` (19 параметрів ретуші та пластики обличчя), які виконуються локально на моделях MediaPipe (`face.task`, `person.tflite`), ONNX Runtime (`portrait.onnx`, MODNet/BiRefNet/ViTMatte) у `plugins/film/lib/vision-matting.mjs` та `vision-face.mjs`. Для субтитрів і пошуку по мовленню `packages/openfilm/src/local-asr.mjs` запускає Whisper (Small / Large v3 Turbo) через `transformers.js` і WebAssembly `onnxruntime-web` із посимвольним таймінгом для CJK-мов.",
+      "files": [
+        "packages/openfilm/src/local-asr.mjs",
+        "packages/openfilm/src/local-cutout.mjs",
+        "packages/openfilm/src/vision-models.mjs",
+        "plugins/film/lib/vision-matting.mjs",
+        "plugins/film/lib/vision-face.mjs"
+      ],
+      "highlights": [
+        "Повністю офлайнова транскрипція Whisper із вирівнюванням кожного слова та захистом від дрейфу спрощеної/традиційної китайської",
+        "Автоматичне перепідключення переміщених файлів медіабібліотеки без дублювання вихідників"
+      ]
+    },
+    {
+      "name": "Паралельний рендер із апаратним кодуванням та експорт у NLE-редактори",
+      "summary": "Рендерить фільм у MP4/WebM/ProRes 4444 із контролем гучності й відновленням чанків або вивантажує редагований таймлайн у професійні монтажні програми.",
+      "howItWorks": "`plugins/film/lib/render.mjs` запускає пул паралельних інстансів Playwright Chromium (`host.mjs`), підтримує розмиття руху (shutter averaging), відновлення перерваного рендеру по чанках (`render-resume.mjs`), нормалізацію гучності (LUFS / true peak) і апаратні кодери (H.264, ProRes 4444 з альфа-каналом) через FFmpeg із тегуванням BT.709. Для передачі монтажу у зовнішні редактори `plugins/film/server/nle.mjs`, `fcpxml.mjs` і `jianying.mjs` генерують xmeml v4 (Premiere Pro, DaVinci Resolve), FCPXML (Final Cut Pro) та проєкти Jianying (CapCut), зберігаючи кейфрейми гучності, фейди, розділені аудіо-стеми й оригінальні вихідники на окремій доріжці під рендереними VFX-кліпами.",
+      "files": [
+        "plugins/film/lib/render.mjs",
+        "plugins/film/server/nle.mjs",
+        "plugins/film/server/fcpxml.mjs",
+        "plugins/film/server/jianying.mjs"
+      ],
+      "highlights": [
+        "Експорт у Premiere Pro / DaVinci Resolve додає оригінальне відео на вимкнену доріжку під VFX-рендером для подальшого перемонтажу",
+        "Трьохоригінна ізоляція сервера Studio (`packages/openfilm/studio/server/server.mjs`) захищає редактор від доступу зі сторонніх вебсцен і DNS rebinding"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Репозиторій організовано як pnpm-монорепозиторій із трьома ключовими шарами: ядро та вебстудія (`packages/openfilm`), нативний десктопний клієнт (`apps/desktop`) і екосистема відкритих плагінів (`plugins/`), зв'язані спільними контрактами з `packages/shared`. Сервер Studio (`packages/openfilm/studio/server/server.mjs`) працює в одному процесі на трьох окремих локальних origin-портах: сам редактор і API (`127.0.0.1:<port>` із launch-ключем), ізольований read-only хостинг файлів фільму (`localhost:<port+1>`) та пісочниця для сторінок сторонніх плагінів (`localhost:<port+2>`). Прев'ю в Electron і експорт через Playwright використовують ідентичну мажорну версію Chromium 156 і спільні прапорці рендерингу (`engine.mjs`), що гарантує попіксельну узгодженість між редактором і фінальним відео.",
+    "entryPoints": [
+      {
+        "path": "packages/openfilm/bin/openfilm.mjs",
+        "role": "Головний CLI-інтерфейс `openfilm` (`open`, `mcp`, `actions`, `skills`, `publish`, `doctor`, `update` та плагінні команди)"
+      },
+      {
+        "path": "packages/openfilm/studio/server/server.mjs",
+        "role": "Локальний трьохоригінний HTTP/WebSocket-сервер Studio для редакторів, історії версій, медіабібліотеки та HTTP MCP"
+      },
+      {
+        "path": "packages/openfilm/studio/ui/src/App.tsx",
+        "role": "Кореневий React-застосунок вебстудії (бібліотека проєктів, перемикання робочих просторів, Community, налаштування)"
+      },
+      {
+        "path": "apps/desktop/src/boot.mjs",
+        "role": "Стартова точка Electron-застосунку `@openfilm/desktop` (зазначена в `main` маніфесту)"
+      },
+      {
+        "path": "apps/desktop/src/main.mjs",
+        "role": "Головний процес Electron: керування вікном із вкладками, utility-процесом Studio, ACP-агентами, FFmpeg і оновленнями"
+      },
+      {
+        "path": "skills/openfilm/SKILL.md",
+        "role": "Головний Agent Skill репозиторію для встановлення в Claude Code, Codex та інші кодинг-агенти через `npx skills add openfilm/openfilm`"
+      }
+    ],
+    "components": [
+      {
+        "name": "Ядро платформи, CLI, MCP та локальний ML",
+        "role": "Визначає спільний браузерний рушій рендерингу, реєстр плагінів/скілів, виконання дій через CLI та MCP, локальну транскрипцію Whisper і сегментацію.",
+        "files": [
+          "packages/openfilm/bin/openfilm.mjs",
+          "packages/openfilm/src/engine.mjs",
+          "packages/openfilm/src/mcp-server.mjs",
+          "packages/openfilm/src/actions.mjs",
+          "packages/openfilm/src/plugins.mjs",
+          "packages/openfilm/src/skills.mjs",
+          "packages/openfilm/src/local-asr.mjs",
+          "packages/openfilm/src/local-cutout.mjs"
+        ]
+      },
+      {
+        "name": "Сервер і вебстудія OpenFilm Studio",
+        "role": "Забезпечує трьохоригінну безпеку, керування проєктами, файлову історію версій із відкатом ходів агента, індексацію медіабібліотеки, проксі-файли та React-оболонку Studio.",
+        "files": [
+          "packages/openfilm/studio/server/server.mjs",
+          "packages/openfilm/studio/server/pages.mjs",
+          "packages/openfilm/studio/server/plugin-pages.mjs",
+          "packages/openfilm/studio/server/history.mjs",
+          "packages/openfilm/studio/server/asset-library.mjs",
+          "packages/openfilm/studio/ui/src/App.tsx"
+        ]
+      },
+      {
+        "name": "Десктопний застосунок і ACP-чат агентів",
+        "role": "Об'єднує Studio та чат кодинг-агентів в одному вікні Electron, керує підключенням Claude Code / Codex / інших ACP-агентів і вбудованим агентом.",
+        "files": [
+          "apps/desktop/src/boot.mjs",
+          "apps/desktop/src/main.mjs",
+          "apps/desktop/src/agents.mjs",
+          "apps/desktop/src/openfilm-agent.mjs",
+          "apps/desktop/src/pi-agent.mjs",
+          "apps/desktop/chat/src/App.tsx",
+          "apps/desktop/shell/main.tsx"
+        ]
+      },
+      {
+        "name": "Протокол `film.html`, рендеринг, Vision і NLE-експорт",
+        "role": "Реалізує парсер і хостинг сцен `window.film.frame(t)`, систему `overrides`, локальний cutout/beauty, паралельний Playwright+FFmpeg рендер і експорт у FCPXML/xmeml/Jianying.",
+        "files": [
+          "plugins/film/SPEC.md",
+          "plugins/film/lib/host.mjs",
+          "plugins/film/lib/overrides.mjs",
+          "plugins/film/lib/render.mjs",
+          "plugins/film/lib/vision-matting.mjs",
+          "plugins/film/lib/vision-face.mjs",
+          "plugins/film/server/nle.mjs",
+          "plugins/film/server/fcpxml.mjs",
+          "plugins/film/server/jianying.mjs"
+        ]
+      },
+      {
+        "name": "Модуль кольорокорекції `openfilm/color`",
+        "role": "Виконує ACES 2, парсинг і компіляцію OCIO CTF/CLF та `.cube` LUT, криві й колірні налаштування для прев'ю та експорту.",
+        "files": [
+          "packages/openfilm/src/color/index.mjs",
+          "packages/openfilm/src/color/aces2.mjs",
+          "packages/openfilm/src/color/ctf.mjs",
+          "packages/openfilm/src/color/adjust.mjs"
+        ]
+      },
+      {
+        "name": "Вбудовані редактори та екосистема плагінів",
+        "role": "Таймлайн-редактор Cut, планувальна дошка Canvas, специфікація Agent Plugin 1.0 та маніфести інтеграції для Claude Code і Codex.",
+        "files": [
+          "plugins/README.md",
+          "plugins/cut/src/index.tsx",
+          "plugins/cut/src/components/Timeline.tsx",
+          "plugins/canvas/src/index.tsx",
+          "plugins/canvas/src/components/CanvasView.tsx",
+          ".agents/plugins/marketplace.json",
+          ".claude-plugin/plugin.json",
+          ".codex-plugin/plugin.json"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач відкриває проєкт у десктопному застосунку (`apps/desktop/src/main.mjs`) або запускає `openfilm open` із термінала чи зовнішнього кодинг-агента.",
+      "2. Сервер Studio (`packages/openfilm/studio/server/server.mjs`) піднімає три ізольовані локальні origin-порти для інтерфейсу редактора, файлів фільму (`pages.mjs`) і плагінів (`plugin-pages.mjs`), а також індексує медіа й історію версій.",
+      "3. Агент (через ACP у десктопному чаті або через CLI / `openfilm mcp`) отримує системний промпт, скіли та динамічний набір інструментів плагінів, після чого створює чи редагує `film.html`, HTML-сцени `window.film.frame(t)` і медіаасети.",
+      "4. Будь-які ручні зміни користувача у редакторах Cut, Canvas чи Color зберігаються в тих самих файлах проєкту (а локальні правки всередині сцен — у `overrides`), миттєво синхронізуючись із агентом через файловий вотчер і WebSocket.",
+      "5. Для перегляду кадрів або фінального рендеру `plugins/film/lib/host.mjs` і `render.mjs` відкривають сцени у headless Chromium із тими ж прапорцями (`engine.mjs`), застосовують кольорові ланцюжки `openfilm/color` та локальні ML-маски (`vision-matting.mjs`).",
+      "6. Кадри усереднюються по затвору, кодуються через FFmpeg (апаратні H.264/ProRes або програмні libx264/VP9) із міксуванням аудіо та контролем LUFS, або формуються в NLE-пакети (`nle.mjs`, `fcpxml.mjs`, `jianying.mjs`) для зовнішніх редакторів."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "package.json",
+      "role": "Кореневий маніфест pnpm-монорепозиторію зі скриптами розробки, збірки, тестів і перевірки пакування"
+    },
+    {
+      "path": "packages/openfilm/package.json",
+      "role": "Маніфест основного npm-пакета `openfilm` (експорти ядра, сервера, колор-модуля, залежності Playwright, MediaPipe, ONNX Runtime Web)"
+    },
+    {
+      "path": "packages/openfilm/bin/openfilm.mjs",
+      "role": "CLI-точка входу `openfilm` із маршрутизацією вбудованих команд, MCP-сервера та плагінних дій"
+    },
+    {
+      "path": "packages/openfilm/src/mcp-server.mjs",
+      "role": "MCP JSON-RPC сервер поверх stdio, що перетворює дії активних плагінів на інструменти агента з підтвердженням платних викликів"
+    },
+    {
+      "path": "packages/openfilm/src/engine.mjs",
+      "role": "Єдина конфігурація Chromium 156 (GPU-растеризація, HTML-in-Canvas, Skia Graphite) для збігу прев'ю та рендеру"
+    },
+    {
+      "path": "packages/openfilm/studio/server/server.mjs",
+      "role": "Головний трьохоригінний сервер OpenFilm Studio для API редактора, історії версій, бібліотеки, проксі та плагінів"
+    },
+    {
+      "path": "packages/openfilm/src/color/index.mjs",
+      "role": "Точка входу рушія кольорокорекції (ACES 2, CTF/CLF/CUBE LUT, B-сплайнові криві та колірні колеса)"
+    },
+    {
+      "path": "packages/openfilm/src/local-asr.mjs",
+      "role": "Локальна транскрипція мовлення Whisper через `transformers.js` і WebAssembly `onnxruntime-web`"
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "role": "Маніфест Electron-застосунку `@openfilm/desktop` із залежностями ACP SDK, pi-coding-agent і electron-builder"
+    },
+    {
+      "path": "apps/desktop/src/main.mjs",
+      "role": "Головний процес Electron із вкладками проєктів, utility-процесом Studio, інтеграцією агентів і автооновленнями"
+    },
+    {
+      "path": "apps/desktop/src/agents.mjs",
+      "role": "ACP-клієнт для запуску й обслуговування Claude Code, Codex, Cursor та інших локальних кодинг-агентів"
+    },
+    {
+      "path": "plugins/film/SPEC.md",
+      "role": "Повна специфікація протоколу OpenFilm 0.1 (`film.html`, `window.film.frame(t)`, `overrides`, `--of-lut`, `--of-cutout`, `--of-beauty-*`)"
+    },
+    {
+      "path": "plugins/film/lib/render.mjs",
+      "role": "Паралельний конвеєр рендерингу відео через Playwright Chromium та FFmpeg із чанковим відновленням і апаратними кодерами"
+    },
+    {
+      "path": "plugins/film/server/nle.mjs",
+      "role": "Генератор таймлайнів xmeml v4 для імпорту в Adobe Premiere Pro та DaVinci Resolve"
+    },
+    {
+      "path": "plugins/README.md",
+      "role": "Документація відкритої системи плагінів і скілів OpenFilm на базі Agent Plugin 1.0"
+    },
+    {
+      "path": "plugins/cut/src/components/Timeline.tsx",
+      "role": "Інтерактивний таймлайн вбудованого редактора Cut"
+    },
+    {
+      "path": "plugins/canvas/src/components/CanvasView.tsx",
+      "role": "Візуальна дошка планування та генерації сцен вбудованого редактора Canvas"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "Node.js",
+      "React 19",
+      "Vite",
+      "Tailwind CSS 4",
+      "Electron",
+      "Playwright",
+      "FFmpeg",
+      "ONNX Runtime Web",
+      "MediaPipe",
+      "MCP (Model Context Protocol)",
+      "ACP (Agent Client Protocol)",
+      "OpenColorIO CTF / ACES 2"
+    ],
+    "runtimes": [
+      "Node.js >=22.18",
+      "Electron (Chromium 156)"
+    ],
+    "packageManagers": [
+      "pnpm"
+    ],
+    "services": [
+      "Агентні рантайми через ACP (Claude Code, Codex, Cursor, OpenCode та ін.)",
+      "Плагінні сервіси генерації медіа (OpenAI, Google, ElevenLabs, fal.ai, Cartesia, Groq, Doubao, DashScope, Pexels, Pixabay)",
+      "Зовнішні MCP-конектори (Adobe, Canva, Dropbox, Frame.io, Notion, Vimeo)"
+    ],
+    "envVars": [
+      {
+        "name": "OPENFILM_AGENT",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "OPENFILM_NO_BROWSER",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "OPENFILM_SKILLS",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "CLAUDE_CODE_EXECUTABLE",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "CODEX_PATH",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>anthropics/skills — опис функцій і архітектури</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">Агентні навички та стандарти AI-агентів</p>
+      <h1>anthropics/skills</h1>
+      <p class="lead">Офіційний публічний репозиторій Agent Skills від Anthropic — 19 готових скілів для Claude Code, Claude.ai та Claude API, маркетплейс плагінів і фреймворк створення та оцінки власних скілів</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Public repository for Agent Skills</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        
+        <span class="badge">★ 204 740</span>
+        <span class="badge">Гілка: main @ c82f95b</span>
+        <span class="badge">Проаналізовано: 6 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/anthropics/skills" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (7)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (16)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>anthropics/skills — це еталонна колекція модульних агентних скілів від Anthropic, оформлена як маркетплейс плагінів Claude Code (.claude-plugin/marketplace.json) із 5 плагінами та 19 самодостатніми скілами (кожен у власній теці з SKILL.md, скриптами, схемами й ресурсами, більшість під Apache 2.0). Репозиторій охоплює продакшн-скіли для роботи з офісними документами (docx, pptx, xlsx, pdf із XSD-валідаторами OOXML та перерахунком формул у LibreOffice), вичерпний багатомовний довідник Claude API &amp; Managed Agents (claude-api), мета-скіл skill-creator з автоматичним циклом eval/benchmark та оптимізації описів, технічні скіли (mcp-builder, webapp-testing, web-artifacts-builder), креативний дизайн (frontend-design, canvas-design, algorithmic-art, slack-gif-creator, theme-factory) та корпоративні/навчальні робочі процеси (doc-coauthoring, internal-comms, brand-guidelines, academy-guide, discernment-nudge).</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники Claude Code, Claude API та AI-агентів, які встановлюють готові скіли або створюють власні за стандартом Agent Skills</li>
+            <li>Інженери документообігу та автоматизації, яким потрібна надійна генерація, редагування й валідація DOCX, PPTX, XLSX та PDF</li>
+            <li>Автори MCP-серверів, веб-артефактів і Playwright-тестів, що автоматизують розробку за допомогою агентів</li>
+            <li>Команди дизайну, продукту й комунікацій, які стандартизують брендинг, презентації, документацію та внутрішні звіти</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#agent-skills</span><span class="tag">#claude-code</span><span class="tag">#claude-api</span><span class="tag">#mcp</span><span class="tag">#docx</span><span class="tag">#pptx</span><span class="tag">#xlsx</span><span class="tag">#pdf</span><span class="tag">#evals</span><span class="tag">#playwright</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Офіційний маркетплейс плагінів Claude Code і стандарт Agent Skills</h3>
+              </div>
+              <p>Структурований каталог із 5 плагінів (19 скілів), базовий шаблон нового скіла та трирівнева модель прогресивного завантаження контексту.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Файл .claude-plugin/marketplace.json реєструє репозиторій як маркетплейс anthropic-agent-skills для команд /plugin marketplace add anthropics/skills та /plugin install &lt;plugin&gt;@anthropic-agent-skills, групуючи 19 скілів у 5 плагінів: document-skills (4 скіли), example-skills (12 скілів), claude-api, academy-guide та discernment-nudge. Кожен скіл побудовано за принципом progressive disclosure (метадані YAML frontmatter ~100 слів → тіло SKILL.md &lt;500 рядків → довідники, скрипти й асети за потреби), а template/SKILL.md і spec/agent-skills-spec.md задають відправну точку для власних скілів.</div>
+              <ul class="clean-list">
+                <li>Сумісність із Claude Code, Claude.ai (платні плани) та Skills API без зміни структури папок</li>
+                <li>Чіткий поділ інструкцій, виконуваних скриптів і довідників мінімізує витрати контекстного вікна</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/.claude-plugin/marketplace.json" target="_blank" rel="noreferrer">.claude-plugin/marketplace.json</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/README.md" target="_blank" rel="noreferrer">README.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/spec/agent-skills-spec.md" target="_blank" rel="noreferrer">spec/agent-skills-spec.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/template/SKILL.md" target="_blank" rel="noreferrer">template/SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Продакшн-пакет обробки документів (DOCX, PPTX, XLSX, PDF)</h3>
+              </div>
+              <p>Еталонні скіли, які лежать в основі документних можливостей Claude, зі скриптами OOXML-валідації, редагування та рендерингу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Чотири документні скіли поєднують перевірені інструкції з реальними скриптами. skills/docx використовує docx-js для створення та пряме редагування word/document.xml із merge_runs.py, comment.py, accept_changes.py і валідатором рецензування (redlining). skills/pptx будує структуровані презентації через pptxgenjs + apply_theme.js, розбирає слайди (slide_text.py, thumbnail.py) і клонує/очищує слайди (add_slide.py, clean.py). skills/xlsx працює з openpyxl/pandas і обов&#39;язково перераховує формули через LibreOffice у scripts/recalc.py з JSON-звітом помилок. Усі три OOXML-скіли містять повний набір ISO/IEC 29500 XSD-схем і scripts/office/validate.py + soffice.py. skills/pdf охоплює pypdf, pdfplumber та 8 скриптів для витягування полів і заповнення форм із перевіркою bounding boxes.</div>
+              <ul class="clean-list">
+                <li>Повна перевірка згенерованих DOCX/PPTX/XLSX за XSD-схемами ISO-IEC 29500 та візуальна інспекція через LibreOffice + pdftoppm</li>
+                <li>Перевірка redlining у docx (validate.py --author --original) виявляє випадкові правки без тегів &lt;w:ins&gt;/&lt;w:del&gt;</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/docx/SKILL.md" target="_blank" rel="noreferrer">skills/docx/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/docx/scripts/office/validate.py" target="_blank" rel="noreferrer">skills/docx/scripts/office/validate.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/docx/scripts/comment.py" target="_blank" rel="noreferrer">skills/docx/scripts/comment.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/docx/scripts/merge_runs.py" target="_blank" rel="noreferrer">skills/docx/scripts/merge_runs.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pptx/SKILL.md" target="_blank" rel="noreferrer">skills/pptx/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pptx/scripts/apply_theme.js" target="_blank" rel="noreferrer">skills/pptx/scripts/apply_theme.js</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pptx/scripts/add_slide.py" target="_blank" rel="noreferrer">skills/pptx/scripts/add_slide.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/SKILL.md" target="_blank" rel="noreferrer">skills/xlsx/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/scripts/recalc.py" target="_blank" rel="noreferrer">skills/xlsx/scripts/recalc.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf/SKILL.md" target="_blank" rel="noreferrer">skills/pdf/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf/FORMS.md" target="_blank" rel="noreferrer">skills/pdf/FORMS.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf/scripts/fill_fillable_fields.py" target="_blank" rel="noreferrer">skills/pdf/scripts/fill_fillable_fields.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Мета-скіл skill-creator: розробка, eval-бенчмаркінг і оптимізація тригерів</h3>
+              </div>
+              <p>Повний цикл створення та ітеративного вдосконалення скілів із кількісними тестами, сліпим порівнянням і підбором description.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> skills/skill-creator веде користувача від збору наміру й чернетки SKILL.md до тестування й пакування. Скрипти run_eval.py, aggregate_benchmark.py та три спеціалізовані агентні промпти (agents/grader.md, comparator.md, analyzer.md) оцінюють якість виконання, eval-viewer/generate_review.py генерує інтерактивний веб-переглядач результатів, а run_loop.py + improve_description.py виконують ітеративну оптимізацію YAML-опису скіла зі стратифікованим train/test-розбиттям для підвищення точності спрацювання. Валідацію структури й пакування забезпечують quick_validate.py та package_skill.py.</div>
+              <ul class="clean-list">
+                <li>Захист від перенавчання описів скілів завдяки стратифікованому holdout-розбиттю позитивних і негативних запитів у run_loop.py</li>
+                <li>Візуальний HTML-звіт і переглядач eval-результатів дають змогу поєднувати ручну якісну оцінку з метриками</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md" target="_blank" rel="noreferrer">skills/skill-creator/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/scripts/run_eval.py" target="_blank" rel="noreferrer">skills/skill-creator/scripts/run_eval.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/scripts/run_loop.py" target="_blank" rel="noreferrer">skills/skill-creator/scripts/run_loop.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/scripts/improve_description.py" target="_blank" rel="noreferrer">skills/skill-creator/scripts/improve_description.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/scripts/aggregate_benchmark.py" target="_blank" rel="noreferrer">skills/skill-creator/scripts/aggregate_benchmark.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/scripts/package_skill.py" target="_blank" rel="noreferrer">skills/skill-creator/scripts/package_skill.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/scripts/quick_validate.py" target="_blank" rel="noreferrer">skills/skill-creator/scripts/quick_validate.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/eval-viewer/generate_review.py" target="_blank" rel="noreferrer">skills/skill-creator/eval-viewer/generate_review.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/agents/grader.md" target="_blank" rel="noreferrer">skills/skill-creator/agents/grader.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Багатомовний довідник Claude API, SDK і Managed Agents (claude-api)</h3>
+              </div>
+              <p>Найбільший скіл репозиторію (117 файлів) для побудови, міграції, оптимізації вартості/затримок та оцінки застосунків на Claude.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> skills/claude-api автоматично визначає мову проєкту (Python, TypeScript/JS, Java/Kotlin/Scala, Go, Ruby, C#, PHP або cURL) і підвантажує відповідні SDK-довідники (streaming, tool use, batches, Files API, OpenTelemetry, Managed Agents). Підтримує спеціалізовані підкоманди /claude-api: migrate (міграція моделей), upgrade (оновлення SDK), api-version, prompt-audit, harness-audit, cost-optimize, latency-optimize (із зондом shared/latency-optimization/latency_probe.py), build-eval, hillclimb та preserved-thinking-migration. Окремий розділ shared/managed-agents-quickstarts/ містить 12 готових архітектурних шаблонів керованих агентів.</div>
+              <ul class="clean-list">
+                <li>Явні попередження про API Drift (adaptive thinking замість budget_tokens, нові версії web_search/web_fetch, стабільні Files/Skills API)</li>
+                <li>Вбудована перевірка на сторонні LLM-провайдери, щоб не перезаписувати OpenAI/Gemini-код викликами Anthropic SDK без згоди</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/SKILL.md" target="_blank" rel="noreferrer">skills/claude-api/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/python/claude-api/README.md" target="_blank" rel="noreferrer">skills/claude-api/python/claude-api/README.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/typescript/claude-api/README.md" target="_blank" rel="noreferrer">skills/claude-api/typescript/claude-api/README.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared/models.md" target="_blank" rel="noreferrer">skills/claude-api/shared/models.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared/model-migration.md" target="_blank" rel="noreferrer">skills/claude-api/shared/model-migration.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared/cost-optimization.md" target="_blank" rel="noreferrer">skills/claude-api/shared/cost-optimization.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared/latency-optimization/latency_probe.py" target="_blank" rel="noreferrer">skills/claude-api/shared/latency-optimization/latency_probe.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared/evals/build-eval.md" target="_blank" rel="noreferrer">skills/claude-api/shared/evals/build-eval.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared/managed-agents-overview.md" target="_blank" rel="noreferrer">skills/claude-api/shared/managed-agents-overview.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Інженерні скіли: MCP-сервери, Playwright-тестування та React-артефакти</h3>
+              </div>
+              <p>Готові інструкції та допоміжні скрипти для створення MCP-інтеграцій, тестування локальних веб-додатків і збірки багатих HTML-артефактів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> skills/mcp-builder надає довідники з розробки MCP-серверів на Python (FastMCP) і TypeScript (MCP SDK) та автоматизований eval-харнес scripts/evaluation.py + connections.py для тестування інструментів MCP-сервера через Claude на XML-наборах питань. skills/webapp-testing використовує Playwright разом зі скриптом scripts/with_server.py, який запускає один або кілька локальних серверів, чекає готовності портів, проганяє тести й коректно завершує процеси. skills/web-artifacts-builder за допомогою init-artifact.sh і bundle-artifact.sh розгортає проєкт Vite + React + TypeScript + Tailwind + попередньо упакований набір shadcn/ui та збирає його в один автономний HTML-артефакт.</div>
+              <ul class="clean-list">
+                <li>MCP Evaluation Harness перевіряє якість неймінгу, параметрів і описів інструментів на реальних багатоходових задачах</li>
+                <li>with_server.py підтримує одночасний старт фронтенд- і бекенд-серверів перед запуском Playwright-скриптів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/mcp-builder/SKILL.md" target="_blank" rel="noreferrer">skills/mcp-builder/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/mcp-builder/reference/mcp_best_practices.md" target="_blank" rel="noreferrer">skills/mcp-builder/reference/mcp_best_practices.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/mcp-builder/scripts/evaluation.py" target="_blank" rel="noreferrer">skills/mcp-builder/scripts/evaluation.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/mcp-builder/scripts/connections.py" target="_blank" rel="noreferrer">skills/mcp-builder/scripts/connections.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/SKILL.md" target="_blank" rel="noreferrer">skills/webapp-testing/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/scripts/with_server.py" target="_blank" rel="noreferrer">skills/webapp-testing/scripts/with_server.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/web-artifacts-builder/SKILL.md" target="_blank" rel="noreferrer">skills/web-artifacts-builder/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/web-artifacts-builder/scripts/init-artifact.sh" target="_blank" rel="noreferrer">skills/web-artifacts-builder/scripts/init-artifact.sh</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/web-artifacts-builder/scripts/bundle-artifact.sh" target="_blank" rel="noreferrer">skills/web-artifacts-builder/scripts/bundle-artifact.sh</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Креативний і візуальний дизайн: UI, постери, генеративне мистецтво, теми та Slack GIF</h3>
+              </div>
+              <p>П&#39;ять дизайнерських скілів із вбудованими шрифтами, p5.js-шаблонами, 10 візуальними темами та Python-білдером GIF для Slack.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> skills/frontend-design формує правила створення виразних веб-інтерфейсів без типової «AI-шаблонності». skills/canvas-design містить бібліотеку з понад 30 ліцензійно чистих OFL-шрифтів у canvas-fonts/ для генерації постерів і графіки у PNG/PDF. skills/algorithmic-art поєднує філософію генеративного мистецтва з шаблонами p5.js (templates/viewer.html, generator_template.js) і детермінованим seed. skills/theme-factory надає 10 готових тем оформлення (Arctic Frost, Midnight Galaxy, Modern Minimalist тощо) у themes/*.md, а skills/slack-gif-creator постачає Python-модулі core/gif_builder.py, frame_composer.py, easing.py та validators.py (Pillow + imageio + NumPy) для оптимізації GIF під ліміти Slack.</div>
+              <ul class="clean-list">
+                <li>Понад 30 вбудованих TTF-шрифтів із супровідними OFL-ліцензіями прямо в теці skills/canvas-design/canvas-fonts/</li>
+                <li>GIFBuilder автоматично масштабує кадри та оптимізує глобальну палітру кольорів під вимоги Slack</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md" target="_blank" rel="noreferrer">skills/frontend-design/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/SKILL.md" target="_blank" rel="noreferrer">skills/canvas-design/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/algorithmic-art/SKILL.md" target="_blank" rel="noreferrer">skills/algorithmic-art/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/algorithmic-art/templates/viewer.html" target="_blank" rel="noreferrer">skills/algorithmic-art/templates/viewer.html</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/algorithmic-art/templates/generator_template.js" target="_blank" rel="noreferrer">skills/algorithmic-art/templates/generator_template.js</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory/SKILL.md" target="_blank" rel="noreferrer">skills/theme-factory/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator/SKILL.md" target="_blank" rel="noreferrer">skills/slack-gif-creator/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator/core/gif_builder.py" target="_blank" rel="noreferrer">skills/slack-gif-creator/core/gif_builder.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator/core/validators.py" target="_blank" rel="noreferrer">skills/slack-gif-creator/core/validators.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">7</span>
+                <h3 class="feature-name">Корпоративні робочі процеси, співавторство та навчальні помічники</h3>
+              </div>
+              <p>Скіли для структурованого написання специфікацій, внутрішніх комунікацій, брендингу, навчання Claude та критичної перевірки відповідей.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> skills/doc-coauthoring проводить користувача через триетапне співавторство технічних специфікацій, пропозицій і RFC (збір контексту → ітеративне структурування → тестування очима читача). skills/internal-comms містить шаблони й приклади для 3P-оновлень, корпоративних дайджестів, FAQ і загальних оголошень. skills/brand-guidelines описує офіційну колірну палітру й типографіку Anthropic для брендованих артефактів. skills/academy-guide рекомендує релевантні курси й туторіали Claude Academy на запитання щодо використання Claude, а skills/discernment-nudge додає наприкінці змістовних відповідей 2–3 стислі уточнювальні запитання для перевірки фактів, логіки та відсутнього контексту.</div>
+              <ul class="clean-list">
+                <li>discernment-nudge знижує ризик сліпої довіри до чернеток, планів і оцінок, підсвічуючи ключові припущення</li>
+                <li>doc-coauthoring структурує співпрацю людини й агента так, щоб документ був перевірений на зрозумілість до публікації</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/doc-coauthoring/SKILL.md" target="_blank" rel="noreferrer">skills/doc-coauthoring/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/internal-comms/SKILL.md" target="_blank" rel="noreferrer">skills/internal-comms/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/brand-guidelines/SKILL.md" target="_blank" rel="noreferrer">skills/brand-guidelines/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/academy-guide/SKILL.md" target="_blank" rel="noreferrer">skills/academy-guide/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/discernment-nudge/SKILL.md" target="_blank" rel="noreferrer">skills/discernment-nudge/SKILL.md</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Репозиторій побудовано як плагінний маркетплейс Agent Skills без центрального монолітного рантайму: кожен із 19 скілів є ізольованою папкою у skills/&lt;name&gt;/ із обов&#39;язковим файлом SKILL.md (YAML frontmatter + Markdown-інструкції) та опційними підкаталогами scripts/, reference(s)/, templates/, agents/, assets/ або schemas/. Верхній рівень об&#39;єднує маніфест маркетплейсу .claude-plugin/marketplace.json, посилання на відкриту специфікацію spec/agent-skills-spec.md і мінімальний стартовий шаблон template/SKILL.md. Скрипти всередині скілів написані переважно на Python 3, Node.js і Bash та виконуються агентом локально за потреби.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/.claude-plugin/marketplace.json" target="_blank" rel="noreferrer">.claude-plugin/marketplace.json</a></td><td>Маніфест маркетплейсу Claude Code, який реєструє 5 плагінів (document-skills, example-skills, claude-api, academy-guide, discernment-nudge) та їхні шляхи до скілів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Головна документація репозиторію з командами встановлення в Claude Code, інструкціями для Claude.ai/API та оглядом структури скіла</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/template/SKILL.md" target="_blank" rel="noreferrer">template/SKILL.md</a></td><td>Мінімальний шаблон створення нового скіла з обов&#39;язковими полями YAML frontmatter (name, description)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md" target="_blank" rel="noreferrer">skills/skill-creator/SKILL.md</a></td><td>Точка входу мета-скіла для створення, оцінювання, бенчмаркінгу та пакування нових агентних скілів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/SKILL.md" target="_blank" rel="noreferrer">skills/claude-api/SKILL.md</a></td><td>Точка входу комплексного скіла розробки на Claude API/SDK із маршрутизацією за 8 мовами програмування та 10 підкомандами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/docx/SKILL.md" target="_blank" rel="noreferrer">skills/docx/SKILL.md</a></td><td>Точка входу документного скіла Word (docx-js + пряме XML-редагування + XSD-валідація та redlining)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pptx/SKILL.md" target="_blank" rel="noreferrer">skills/pptx/SKILL.md</a></td><td>Точка входу презентаційного скіла PowerPoint (pptxgenjs + apply_theme.js + робота з шаблонами й валідація)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/SKILL.md" target="_blank" rel="noreferrer">skills/xlsx/SKILL.md</a></td><td>Точка входу табличного скіла Excel (openpyxl/pandas + обов&#39;язковий перерахунок формул через LibreOffice у recalc.py)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Інфраструктура маркетплейсу та специфікація</strong>
+              <p style="margin-top:6px">Визначає каталог плагінів для Claude Code, шаблон нового скіла, стандарт Agent Skills та ліцензійні повідомлення</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/.claude-plugin/marketplace.json" target="_blank" rel="noreferrer">.claude-plugin/marketplace.json</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/README.md" target="_blank" rel="noreferrer">README.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/THIRD_PARTY_NOTICES.md" target="_blank" rel="noreferrer">THIRD_PARTY_NOTICES.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/spec/agent-skills-spec.md" target="_blank" rel="noreferrer">spec/agent-skills-spec.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/template/SKILL.md" target="_blank" rel="noreferrer">template/SKILL.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Пакет документних скілів (document-skills)</strong>
+              <p style="margin-top:6px">Повна підтримка створення, редагування, заповнення форм, перерахунку формул і XSD-валідації файлів DOCX, PPTX, XLSX і PDF</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/docx/SKILL.md" target="_blank" rel="noreferrer">skills/docx/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/docx/scripts/office/validate.py" target="_blank" rel="noreferrer">skills/docx/scripts/office/validate.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/docx/scripts/office/soffice.py" target="_blank" rel="noreferrer">skills/docx/scripts/office/soffice.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pptx/SKILL.md" target="_blank" rel="noreferrer">skills/pptx/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pptx/scripts/apply_theme.js" target="_blank" rel="noreferrer">skills/pptx/scripts/apply_theme.js</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/SKILL.md" target="_blank" rel="noreferrer">skills/xlsx/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/scripts/recalc.py" target="_blank" rel="noreferrer">skills/xlsx/scripts/recalc.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf/SKILL.md" target="_blank" rel="noreferrer">skills/pdf/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf/FORMS.md" target="_blank" rel="noreferrer">skills/pdf/FORMS.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf/REFERENCE.md" target="_blank" rel="noreferrer">skills/pdf/REFERENCE.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Скіл розробки на Claude API та Managed Agents</strong>
+              <p style="margin-top:6px">Мовно-специфічна документація 7 офіційних SDK і cURL, міграція моделей, оптимізація вартості/латентності, evals і 12 quickstart-шаблонів агентів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/SKILL.md" target="_blank" rel="noreferrer">skills/claude-api/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/python/claude-api/README.md" target="_blank" rel="noreferrer">skills/claude-api/python/claude-api/README.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/typescript/claude-api/README.md" target="_blank" rel="noreferrer">skills/claude-api/typescript/claude-api/README.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared/models.md" target="_blank" rel="noreferrer">skills/claude-api/shared/models.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared/cost-optimization.md" target="_blank" rel="noreferrer">skills/claude-api/shared/cost-optimization.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared/latency-optimization/latency_probe.py" target="_blank" rel="noreferrer">skills/claude-api/shared/latency-optimization/latency_probe.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared/managed-agents-overview.md" target="_blank" rel="noreferrer">skills/claude-api/shared/managed-agents-overview.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Конвеєр створення й оцінки скілів (skill-creator)</strong>
+              <p style="margin-top:6px">Автоматизує написання скілів, прогін eval-тестів, сліпе порівняння, оптимізацію description і пакування артефакту скіла</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md" target="_blank" rel="noreferrer">skills/skill-creator/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/scripts/run_eval.py" target="_blank" rel="noreferrer">skills/skill-creator/scripts/run_eval.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/scripts/run_loop.py" target="_blank" rel="noreferrer">skills/skill-creator/scripts/run_loop.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/scripts/improve_description.py" target="_blank" rel="noreferrer">skills/skill-creator/scripts/improve_description.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/scripts/aggregate_benchmark.py" target="_blank" rel="noreferrer">skills/skill-creator/scripts/aggregate_benchmark.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/scripts/package_skill.py" target="_blank" rel="noreferrer">skills/skill-creator/scripts/package_skill.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/eval-viewer/generate_review.py" target="_blank" rel="noreferrer">skills/skill-creator/eval-viewer/generate_review.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/agents/grader.md" target="_blank" rel="noreferrer">skills/skill-creator/agents/grader.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/agents/comparator.md" target="_blank" rel="noreferrer">skills/skill-creator/agents/comparator.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/agents/analyzer.md" target="_blank" rel="noreferrer">skills/skill-creator/agents/analyzer.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Технічні та dev-скіли (MCP, Playwright, Web Artifacts)</strong>
+              <p style="margin-top:6px">Прискорює створення й тестування MCP-серверів, E2E-перевірку локальних веб-додатків і збірку React/shadcn HTML-артефактів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/mcp-builder/SKILL.md" target="_blank" rel="noreferrer">skills/mcp-builder/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/mcp-builder/scripts/evaluation.py" target="_blank" rel="noreferrer">skills/mcp-builder/scripts/evaluation.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/SKILL.md" target="_blank" rel="noreferrer">skills/webapp-testing/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/scripts/with_server.py" target="_blank" rel="noreferrer">skills/webapp-testing/scripts/with_server.py</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/web-artifacts-builder/SKILL.md" target="_blank" rel="noreferrer">skills/web-artifacts-builder/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/web-artifacts-builder/scripts/init-artifact.sh" target="_blank" rel="noreferrer">skills/web-artifacts-builder/scripts/init-artifact.sh</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/web-artifacts-builder/scripts/bundle-artifact.sh" target="_blank" rel="noreferrer">skills/web-artifacts-builder/scripts/bundle-artifact.sh</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Креативні, брендові та комунікаційні скіли</strong>
+              <p style="margin-top:6px">Покриває дизайн інтерфейсів, постери, генеративну графіку p5.js, Slack GIF, 10 тем оформлення, співавторство документів, внутрішні комунікації та навчальний супровід</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md" target="_blank" rel="noreferrer">skills/frontend-design/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/canvas-design/SKILL.md" target="_blank" rel="noreferrer">skills/canvas-design/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/algorithmic-art/SKILL.md" target="_blank" rel="noreferrer">skills/algorithmic-art/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator/SKILL.md" target="_blank" rel="noreferrer">skills/slack-gif-creator/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/theme-factory/SKILL.md" target="_blank" rel="noreferrer">skills/theme-factory/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/brand-guidelines/SKILL.md" target="_blank" rel="noreferrer">skills/brand-guidelines/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/doc-coauthoring/SKILL.md" target="_blank" rel="noreferrer">skills/doc-coauthoring/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/internal-comms/SKILL.md" target="_blank" rel="noreferrer">skills/internal-comms/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/academy-guide/SKILL.md" target="_blank" rel="noreferrer">skills/academy-guide/SKILL.md</a><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/discernment-nudge/SKILL.md" target="_blank" rel="noreferrer">skills/discernment-nudge/SKILL.md</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач підключає репозиторій у Claude Code через /plugin marketplace add anthropics/skills та встановлює потрібний плагін із .claude-plugin/marketplace.json (або використовує скіли в Claude.ai / Skills API).</li>
+            <li>2. У контекст агента постійно завантажуються лише легкі метадані (name + description із YAML frontmatter кожного встановленого SKILL.md).</li>
+            <li>3. Коли запит користувача збігається з умовами тригера, агент динамічно підвантажує повний текст відповідного SKILL.md.</li>
+            <li>4. За вказівками SKILL.md агент вибірково читає потрібні довідники (наприклад, потрібну мову SDK у claude-api або FORMS.md у pdf) і викликає допоміжні скрипти (validate.py, recalc.py, with_server.py, run_loop.py, init-artifact.sh).</li>
+            <li>5. Результат (документ, презентація, таблиця, PDF, код SDK, MCP-сервер, веб-артефакт або новий скіл) проходить автоматичну технічну та візуальну перевірку (XSD-валідація, перерахунок формул, скріншоти сторінок або eval-звіт) перед видачею користувачу.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/.claude-plugin/marketplace.json" target="_blank" rel="noreferrer">.claude-plugin/marketplace.json</a></td><td>Головний реєстр плагінів маркетплейсу anthropic-agent-skills, що об&#39;єднує всі 19 скілів у 5 інстальованих груп</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд концепції Agent Skills, інструкції підключення маркетплейсу в Claude Code та швидкий старт створення власних скілів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/template/SKILL.md" target="_blank" rel="noreferrer">template/SKILL.md</a></td><td>Базовий шаблон нового скіла з мінімальним YAML frontmatter</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md" target="_blank" rel="noreferrer">skills/skill-creator/SKILL.md</a></td><td>Посібник зі створення, ітеративного тестування, бенчмаркінгу й оптимізації тригерів агентних скілів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/scripts/run_loop.py" target="_blank" rel="noreferrer">skills/skill-creator/scripts/run_loop.py</a></td><td>Автоматичний цикл eval + покращення опису скіла зі стратифікованим train/test-розбиттям</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/eval-viewer/generate_review.py" target="_blank" rel="noreferrer">skills/skill-creator/eval-viewer/generate_review.py</a></td><td>Генератор інтерактивного HTML-інтерфейсу для перегляду результатів eval-прогонів і збору фідбеку</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/SKILL.md" target="_blank" rel="noreferrer">skills/claude-api/SKILL.md</a></td><td>Центральний маршрутизатор скіла Claude API із таблицею API Drift, підкомандами та визначенням мови SDK</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/docx/SKILL.md" target="_blank" rel="noreferrer">skills/docx/SKILL.md</a></td><td>Інструкції створення й редагування .docx, роботи з коментарями, відстеженням змін і візуальною перевіркою</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/docx/scripts/office/validate.py" target="_blank" rel="noreferrer">skills/docx/scripts/office/validate.py</a></td><td>OOXML-валідатор документів за схемами ISO/IEC 29500 із підтримкою --auto-repair і перевірки redlining</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pptx/SKILL.md" target="_blank" rel="noreferrer">skills/pptx/SKILL.md</a></td><td>Посібник створення структурованих презентацій на pptxgenjs та редагування шаблонів .pptx/.potx</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/scripts/recalc.py" target="_blank" rel="noreferrer">skills/xlsx/scripts/recalc.py</a></td><td>Скрипт перерахунку формул Excel через LibreOffice із детальним JSON-діагностуванням помилок формул</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf/scripts/fill_fillable_fields.py" target="_blank" rel="noreferrer">skills/pdf/scripts/fill_fillable_fields.py</a></td><td>Утиліта програмного заповнення інтерактивних полів PDF-форм</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/mcp-builder/scripts/evaluation.py" target="_blank" rel="noreferrer">skills/mcp-builder/scripts/evaluation.py</a></td><td>Харнес оцінювання MCP-серверів за допомогою Claude та XML-наборів контрольних запитань</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/scripts/with_server.py" target="_blank" rel="noreferrer">skills/webapp-testing/scripts/with_server.py</a></td><td>Менеджер життєвого циклу одного чи кількох локальних dev-серверів для автоматичних Playwright-тестів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/web-artifacts-builder/scripts/init-artifact.sh" target="_blank" rel="noreferrer">skills/web-artifacts-builder/scripts/init-artifact.sh</a></td><td>Скрипт ініціалізації React + Vite + Tailwind + shadcn/ui проєкту для збірки складних HTML-артефактів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/slack-gif-creator/core/gif_builder.py" target="_blank" rel="noreferrer">skills/slack-gif-creator/core/gif_builder.py</a></td><td>Python-білдер анімованих GIF із оптимізацією палітри й розміру під обмеження Slack</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Agent Skills (Markdown + YAML)</span> <span class="badge badge-accent" style="margin:2px">Python 3</span> <span class="badge badge-accent" style="margin:2px">Node.js / TypeScript</span> <span class="badge badge-accent" style="margin:2px">Bash / Shell</span> <span class="badge badge-accent" style="margin:2px">OOXML / XSD (ISO/IEC 29500)</span> <span class="badge badge-accent" style="margin:2px">LibreOffice / Poppler / Pandoc</span> <span class="badge badge-accent" style="margin:2px">Playwright</span> <span class="badge badge-accent" style="margin:2px">React + Vite + Tailwind + shadcn/ui</span> <span class="badge badge-accent" style="margin:2px">p5.js</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python 3</code> <code>Node.js 18+</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pip</code> <code>npm</code> <code>pnpm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Claude Code Plugin Marketplace</span> <span class="badge badge-sky" style="margin:2px">Anthropic Claude API / Managed Agents</span> <span class="badge badge-sky" style="margin:2px">Claude.ai Skills</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>ANTHROPIC_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>ANTHROPIC_AUTH_TOKEN</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>ANTHROPIC_BASE_URL</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: anthropics/skills (main @ c82f95b)</span>
+      <span>Останній коміт: 4 груд. 2026 р. · Зібрано: 6 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

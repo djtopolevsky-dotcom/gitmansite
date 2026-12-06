@@ -1,0 +1,489 @@
+{
+  "slug": "getopenscreen-openscreen",
+  "repo": {
+    "fullName": "getopenscreen/openscreen",
+    "owner": "getopenscreen",
+    "name": "openscreen",
+    "url": "https://github.com/getopenscreen/openscreen",
+    "homepage": "https://getopenscreen.com/",
+    "description": "Record your screen, ship a demo. Free and open-source, GPU-accelerated, no watermarks, no subscriptions. Windows, macOS, Linux. Actively maintained.",
+    "language": "TypeScript",
+    "license": "MIT",
+    "stars": 8866,
+    "topics": [
+      "cross-platform",
+      "electron",
+      "ffmpeg",
+      "open-source",
+      "product-demo",
+      "rust",
+      "screen-capture",
+      "screen-recorder",
+      "screen-recording",
+      "screen-studio",
+      "screencast",
+      "speech-to-text",
+      "typescript",
+      "video-editing",
+      "video-editor",
+      "wayland",
+      "wgpu",
+      "whisper"
+    ],
+    "defaultBranch": "main",
+    "commit": "7949d409335c207508ea3abea48cd03183f4a9b3",
+    "pushedAt": "2026-12-05T19:05:22Z",
+    "analyzedAt": "2026-12-05T19:37:01Z"
+  },
+  "summary": {
+    "headline": "Кросплатформна студія запису екрана та GPU-відеомонтажу з Rust-композитором, нативними хелперами, локальним Whisper, AI-асистентом і MCP-сервером",
+    "overview": "OpenScreen — безкоштовний десктопний застосунок із відкритим кодом (MIT) для Windows, macOS і Linux, який перетворює сирий запис екрана, системного звуку, мікрофона й вебкамери на відполіровані продуктові демо без водяних знаків і підписок. У його основі лежить трипроцесна архітектура Electron + React 18: нативні хелпери захоплення (Swift/ScreenCaptureKit на macOS, C++/WGC на Windows, Rust+C/PipeWire або X11 на Linux), спільний GPU-композитор на Rust (Direct3D 11, Metal, Vulkan/wgpu через napi-rs), який обслуговує і живий прев'ю, і експорт MP4/GIF за єдиною сценою, а також єдиний документ-джерело істини AxcutDocument v9. Проєкт доповнено локальною транскрибацією Whisper із монтажем через текст, BYOK AI-асистентом на LangChain, кастомними WGSL-шейдерами від агентів, headless CLI та вбудованим MCP-сервером (HTTP + stdio) зі скілом openscreen-demo.",
+    "category": "Запис екрана та відеомонтаж",
+    "audience": [
+      "Розробники й продуктові команди, які знімають демо-ролики для PR, документації, лендингів і соцмереж",
+      "Користувачі агентів програмування (Claude Code, Codex, Cursor), які хочуть автоматизувати запис і монтаж демо через MCP",
+      "Автори навчальних відео та скринкастів, яким потрібні автозум за курсором, локальні субтитри та мультиплатформність",
+      "Інженери медіа- та GPU-пайплайнів, яких цікавить архітектура нативного Rust-композитора поверх D3D11, Metal і wgpu"
+    ],
+    "tags": [
+      "screen-recorder",
+      "video-editor",
+      "electron",
+      "rust",
+      "wgpu",
+      "ffmpeg",
+      "whisper",
+      "mcp-server",
+      "cross-platform"
+    ]
+  },
+  "features": [
+    {
+      "name": "Кросплатформний GPU-композитор на Rust (Direct3D 11, Metal, Vulkan/wgpu)",
+      "summary": "Єдиний GPU-резидентний пайплайн demux → decode → composite → encode → mux для живого прев'ю та фінального експорту MP4/GIF без проміжного CPU readback.",
+      "howItWorks": "Бібліотека crates/compositor/ об'єднує платформові бекенди під одним API (D3D11 + D3D11VA + HLSL + AMF на Windows, Metal + VideoToolbox + MSL на macOS, wgpu/Vulkan + WGSL на Linux) з автоматичним CPU-фолбеком і підключається до Electron через napi-rs аддон crates/compositor-view-napi/ (compositor_view.node). Рендерер застосовує dual-Kawase розмиття фону, SDF заокруглення й тіні, 3D-нахил сцени, motion blur за вектором швидкості, анімований курсор зі спрайтів або 3D-призми, та нативну растеризацію тексту (DirectWrite, CoreText, cosmic-text).",
+      "files": [
+        "crates/compositor/src/lib.rs",
+        "crates/compositor/src/compositor_windows.rs",
+        "crates/compositor/src/compositor_macos.rs",
+        "crates/compositor/src/compositor_linux.rs",
+        "crates/compositor/src/pipeline_windows.rs",
+        "crates/compositor/src/pipeline_macos.rs",
+        "crates/compositor/src/pipeline_linux.rs",
+        "crates/compositor/src/shaders.hlsl",
+        "crates/compositor/src/shaders.metal",
+        "crates/compositor/src/vk_shaders/layer.wgsl",
+        "crates/compositor-view-napi/src/lib.rs"
+      ],
+      "highlights": [
+        "Ідентичний контракт сцени та обхід таймлайну між прев'ю і експортом гарантує попіксельну відповідність результату",
+        "Підтримка аппаратного декодування/кодування через прямі bindgen-прив'язки до FFmpeg 8.x (libav*)",
+        "Вбудований аудіомікшер (crates/compositor/src/audio.rs) із atempo/WSOLA-розтягуванням швидкості та AAC/GIF-експортом"
+      ]
+    },
+    {
+      "name": "Нативні хелпери захоплення екрана, звуку та курсора для 3 ОС",
+      "summary": "Ізольовані дочірні процеси для macOS, Windows і Linux, які записують чисте відео без запеченого курсора, системне аудіо, мікрофон і телеметрію кліків.",
+      "howItWorks": "Кожна платформа має вузький JSON-контракт із власним нативним бінарником: на macOS — Swift-пакет ScreenCaptureKit (з виключенням HUD, сповіщень і іконок робочого столу, фрагментованим MP4 щосекунди та окремим курсор-хелпером), на Windows — C++/WinRT WGC-хелпер (WASAPI loopback/мікрофон, Media Foundation + DirectShow для віртуальних вебкамер, захоплення спливаючих меню на Win11 24H2+, опційний zero-copy DXGI-NV12), на Linux — Rust+C хелпер PipeWire/XDG ScreenCast portal із dlopen libpipewire, SPA_META_Cursor, evdev-кліками на Wayland або прямим X11 (XFixes + XInput2).",
+      "files": [
+        "electron/native/README.md",
+        "electron/native/screencapturekit/Package.swift",
+        "electron/native/screencapturekit/Sources/OpenScreenScreenCaptureKitHelper/ScreenCaptureRecorder.swift",
+        "electron/native/screencapturekit/Sources/OpenScreenMacOSCursorHelper/main.swift",
+        "electron/native/wgc-capture/CMakeLists.txt",
+        "electron/native/wgc-capture/src/main.cpp",
+        "electron/native/wgc-capture/src/mf_encoder.cpp",
+        "electron/native/wgc-capture/src/desktop_icon_cover.cpp",
+        "electron/native/pipewire-capture/Cargo.toml",
+        "electron/native/pipewire-capture/src/main.rs",
+        "electron/native/pipewire-capture/src/portal.rs",
+        "electron/native/pipewire-capture/src/x11.rs"
+      ],
+      "highlights": [
+        "Фрагментований MP4 (1 с інтервали) на macOS і Windows зберігає запис придатним до відтворення навіть при аварійному завершенні хелпера",
+        "Телеметрія руху, форми та кліків курсора зберігається у sidecar-файлі .cursor.json для післязаписного згладжування й автозуму",
+        "На Linux збережено автоматичний fallback через браузерний MediaStream, якщо нативний хелпер недоступний"
+      ]
+    },
+    {
+      "name": "Єдиний документ AxcutDocument v9 і реактивна студія монтажу",
+      "summary": "Уся логіка редактора проєктується з одного Zod-документа .openscreen без паралельних копій стану для прев'ю чи таймлайну.",
+      "howItWorks": "Схема src/lib/ai-edition/schema/index.ts (axcutSchemaVersion = 9) описує кліпи, прив'язані до кліпів модифікатори (зуми, швидкості, обрізки, layoutRegions, анотації, shaderEffectRanges) і транскрипти. Стор Zustand (projectStore.ts) у рендерері синхронізується з диском через electron/ai-edition/document-service.ts. Інтерфейс на React 18, Radix UI, Tailwind, TipTap та i18next підтримує 18 мов, кастомні хоткеї, 8 позицій вебкамери та окремі Electron-вікна (editor, hud-overlay, source-selector, countdown-overlay, camera-preview, NotesWindow).",
+      "files": [
+        "src/lib/ai-edition/schema/index.ts",
+        "src/lib/ai-edition/document/operations.ts",
+        "src/lib/ai-edition/store/projectStore.ts",
+        "electron/ai-edition/document-service.ts",
+        "src/App.tsx",
+        "src/components/ai-edition/AiEditionShell.tsx",
+        "src/components/ai-edition/PreviewCanvas.tsx",
+        "src/components/ai-edition/NativeCompositorOverlay.tsx"
+      ],
+      "highlights": [
+        "Модифікатори редагуються над таймлайном, але зберігаються з прив'язкою до clipId у часі джерела — перестановка кліпів не ламає зуми й обрізки",
+        "Міграції схем v5 → v9 зберегли сумісність зі старими проєктами .openscreen",
+        "Підтримка мультикліпового монтажу, хвильової форми аудіо, магнітного вирівнювання та текстових/стрілкових/графічних анотацій"
+      ]
+    },
+    {
+      "name": "Кастомні WGSL-шейдери від агентів, сегментація фону вебкамери й 3D-ефекти",
+      "summary": "Розширюваний конвеєр візуальних ефектів: AI-агенти можуть писати чисті WGSL-шейдери як регіони таймлайну, а ONNX Runtime виділяє силует ведучого з вебкамери.",
+      "howItWorks": "Модуль crates/compositor/src/shader_fx.rs приймає WGSL-код ефекту з типізованими параметрами (number, toggle, color, point) та анімованими ключовими кадрами, валідує його й транслює через naga у фоновому потоці в HLSL (FXC), MSL (Metal) або WGSL (wgpu) без блокування рендерингу. Окремий модуль segmentation.rs динамічно підвантажує ONNX Runtime (CPU EP) для генерації маски фону вебкамери, а cursor.rs і gif_export.rs забезпечують згладжування курсора, підстрибування при кліку й експорт у GIF.",
+      "files": [
+        "crates/compositor/src/shader_fx.rs",
+        "docs/shader-effects.md",
+        "crates/compositor/src/segmentation.rs",
+        "crates/compositor/src/cursor.rs",
+        "crates/compositor/src/audio.rs",
+        "crates/compositor/src/gif_export.rs",
+        "electron/mcp/effects-contract.ts"
+      ],
+      "highlights": [
+        "У проєкті .openscreen зберігається лише вихідний WGSL-код і значення параметрів — скомпільований байткод ніколи не потрапляє у файл проєкту",
+        "Контракт шейдерів передає точні координати екрана, вебкамери та курсора після зуму й 3D-нахилу",
+        "Накладні витрати важкого кастомного ефекту виміряні на рівні +0.04 мс/кадр у 1080p (+0.12 мс у 4K)"
+      ]
+    },
+    {
+      "name": "Локальна транскрибація Whisper, CTC-вирівнювання та монтаж через текст",
+      "summary": "Повністю офлайнова генерація субтитрів без відправки аудіо в хмару, з точними таймінгами слів, видаленням фраз із відео та перекладом субтитрів.",
+      "howItWorks": "electron/stt/whisperServer.ts керує локальним процесом whisper-stt-server (whisper.cpp з квантованою мультимовною моделлю ggml-small-q8_0.bin та Silero VAD ggml-silero-v6.2.0.bin). modelManager.ts завантажує моделі атомарно з перевіркою SHA-256 за фіксованим комітом Hugging Face. Таймінги слів із DTW уточнюються мовними CTC-вирівнювачами (ctcAlign.ts) і прив'язкою до меж мовлення (snapWordBoundaries.ts). У CaptionsPane.tsx видалення речення в тексті автоматично вирізає відповідний фрагмент із відео, а caption-translate.ts перекладає субтитри.",
+      "files": [
+        "electron/stt/index.ts",
+        "electron/stt/whisperServer.ts",
+        "electron/stt/modelManager.ts",
+        "electron/stt/ctcAlign.ts",
+        "electron/stt/snapWordBoundaries.ts",
+        "electron/ai-edition/caption-translate.ts",
+        "src/components/ai-edition/CaptionsPane.tsx"
+      ],
+      "highlights": [
+        "Однопотокова черга інференсу та виділення половини логічних ядер (фізичних ядер CPU) не перевантажують UI й запис",
+        "Кешування моделей із SHA-256 і записом через .partial унеможливлює пошкодження завантажень",
+        "Редаговані субтитри напряму інтегровані в AxcutDocument і рендеряться композитором"
+      ]
+    },
+    {
+      "name": "Вбудований BYOK AI-асистент монтажу з чекпоїнтами та стисненням контексту",
+      "summary": "Чат-асистент у редакторі на базі LangChain, який виконує обрізки, зуми, прискорення, анотації й кадрування через типізовані інструменти без редагування сирого JSON.",
+      "howItWorks": "electron/ai-edition/chat-service.ts і deep-agent/service.ts ведуть сесії чату по проєктах із локальною персистенцією та автоматичним стисненням історії (chat-compaction.ts). Перед кожним повідомленням користувача фіксується чекпоїнт документа з можливістю відкату (↩). provider-registry.ts підтримує ключі користувача для Claude, OpenAI, Gemini, Mistral, OpenRouter, MiniMax та довільних OpenAI-сумісних ендпоїнтів; за замовчуванням жоден LLM не активований.",
+      "files": [
+        "electron/ai-edition/chat-service.ts",
+        "electron/ai-edition/deep-agent/service.ts",
+        "electron/ai-edition/agent-tools.ts",
+        "electron/ai-edition/provider-registry.ts",
+        "electron/ai-edition/chat-compaction.ts"
+      ],
+      "highlights": [
+        "Стрімінг токенів, статусів виклику інструментів (toolStart/toolEnd) і підрахунок використання бюджету токенів у UI",
+        "Повна відмова від несанкціонованих OAuth-проксі: лише офіційні API-ключі користувача (BYOK)",
+        "Спільний набір схем інструментів (TOOL_ARG_SCHEMAS) і виконавець runDocumentTool перевикористовуються MCP-сервером"
+      ]
+    },
+    {
+      "name": "Двотранспортний MCP-сервер (HTTP + stdio) та агентні навички openscreen-demo",
+      "summary": "Зовнішні AI-агенти (Claude Code, Codex, Cursor) можуть записувати екран, редагувати проєкт, експортувати відео й інспектувати кадри через MCP.",
+      "howItWorks": "electron/mcp/openscreen-mcp-server.ts піднімає локальний Streamable HTTP MCP-сервер (127.0.0.1, bearer-токен, перевірка Host/Origin проти DNS rebinding), а electron/mcp/stdio-server.ts обслуговує команду openscreen mcp поверх stdio, прозоро маршрутизуючи виклики в запущений застосунок через app-channel.ts. Оптимістична перевірка ревізій і інструменти createCheckpoint/restoreCheckpoint захищають відкритий проєкт від конфліктів, а media-tools.ts + contact-sheet.ts дозволяють агенту записувати, експортувати та переглядати кадри. У plugin/skills/ постачається набір скілів на чолі з openscreen-demo.",
+      "files": [
+        "electron/mcp/openscreen-mcp-server.ts",
+        "electron/mcp/stdio-server.ts",
+        "electron/mcp/app-channel.ts",
+        "electron/mcp/media-tools.ts",
+        "electron/mcp/contact-sheet.ts",
+        "plugin/skills/openscreen-demo/SKILL.md",
+        "plugin/skills/openscreen-capture/SKILL.md",
+        "plugin/skills/openscreen-effects/SKILL.md"
+      ],
+      "highlights": [
+        "Жодного дублювання логіки: MCP-сервер викликає ті самі runDocumentTool і валідатори, що й вбудований чат-асистент",
+        "Запис на диску у невідкритий проєкт заблокований, доки агент явно не створить checkpoint",
+        "Скіл openscreen-demo описує повний цикл: розкадровка → запис → монтаж → покадрова перевірка → прикріплення відео до PR"
+      ]
+    },
+    {
+      "name": "Headless CLI для скриптів/CI та багатоканальна дистрибуція",
+      "summary": "Повноцінний консольний режим без видимих вікон із NDJSON-виводом, ізоляцією профілю Chromium і збірками під усі основні екосистеми ОС.",
+      "howItWorks": "electron/main.ts розбирає аргументи CLI до ініціалізації GUI і передає керування в electron/cli/cliMain.ts. Команди record, export, sources, info, pack і mcp піднімають приховане вікно рендерера (CliExportRunner, CliRecordRunner) з ізольованим sessionData, тому CLI вільно працює паралельно із запущеним GUI. Пакування охоплює підписаний і нотаризований macOS DMG/Homebrew Cask, Microsoft Store APPX + x64/ARM64 інсталятори Windows, а також Linux .deb, .rpm, .pacman, .AppImage, Flatpak і Nix flake з модулями NixOS/Home Manager.",
+      "files": [
+        "electron/cli/cliMain.ts",
+        "electron/cli/args.ts",
+        "electron/cli/runnerHost.ts",
+        "src/cli/CliExportRunner.tsx",
+        "src/cli/CliRecordRunner.tsx",
+        "electron-builder.json5",
+        "flake.nix",
+        "build/flatpak/com.getopenscreen.OpenScreen.yml"
+      ],
+      "highlights": [
+        "Флаг --json видає потокові NDJSON-події прогресу (відсоток, кадр, фаза, ETA) для інтеграції в CI й агентні скрипти",
+        "Автоматичне перевикористання тієї самої IPC-поверхні та Rust-композитора, що й у графічному редакторі",
+        "Окремі скрипти верифікації та бенчмарків для кожної платформи, включно з E2E на Playwright і workbench для оцінки AI-агента"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "OpenScreen побудовано як модульний Electron-застосунок із чіткими межами привілеїв між чотирма шарами. У головному процесі (electron/) зосереджено життєвий цикл вікон, IPC-оркестрацію, персистенцію .openscreen, AI-агента, локальний Whisper STT, CLI-раннер і MCP-сервери. Інтерфейс рендерера (src/) є єдиним Vite/React 18 SPA з contextIsolation, що перемикає режими вікон через query-параметр windowType і тримає в пам'яті один AxcutDocument у Zustand-сторі. Важка графіка та кодування винесені у кросплатформний Rust-композитор (crates/compositor/ + crates/compositor-view-napi/), який працює безпосередньо на GPU (D3D11/Metal/wgpu) поверх FFmpeg libav*. Захоплення екрана, аудіо й курсора ізольовано у платформових нативних хелперах (electron/native/) із вузьким JSON/stdio-протоколом.",
+    "entryPoints": [
+      {
+        "path": "electron/main.ts",
+        "role": "Головний процес Electron: визначення режиму CLI vs GUI, блокування єдиного інстансу, логування, треєве меню, хоткеї, автооновлення та запуск IPC/STT/MCP"
+      },
+      {
+        "path": "src/App.tsx",
+        "role": "Кореневий роутер React SPA: ліниво завантажує редактор (AiEditionShell), HUD запису, селектор джерел, зворотний відлік, нотатки або приховані CLI-раннери за windowType"
+      },
+      {
+        "path": "crates/compositor-view-napi/src/lib.rs",
+        "role": "Нативний міст napi-rs (compositor_view.node): експортує в Electron-процес live-прев'ю, експорт MP4/GIF, пробу GPU-бекенду та ONNX-сегментацію кадрів"
+      },
+      {
+        "path": "electron/cli/cliMain.ts",
+        "role": "Точка входу headless CLI (openscreen record|export|sources|info|pack|mcp) із потоковим прогресом NDJSON та ізольованим sessionData"
+      },
+      {
+        "path": "electron/mcp/stdio-server.ts",
+        "role": "Точка входу stdio MCP-сервера (openscreen mcp), що делегує виклики живому застосунку через app-channel або працює напряму з файлами проєктів"
+      },
+      {
+        "path": "plugin/skills/openscreen-demo/SKILL.md",
+        "role": "Агентна інструкція для Claude Code, Codex і Cursor щодо повного створення демо-відео через MCP-інструменти OpenScreen"
+      }
+    ],
+    "components": [
+      {
+        "name": "Головний процес Electron, IPC та мости",
+        "role": "Керування вікнами, типізований IPC, життєвий цикл запису, робота з файлами проєктів, курсорними sidecar-треками та сервісами нативного мосту.",
+        "files": [
+          "electron/main.ts",
+          "electron/ipc/handlers.ts",
+          "electron/ipc/nativeBridge.ts",
+          "electron/native-bridge/services/compositorViewService.ts",
+          "electron/native-bridge/services/aiEditionService.ts",
+          "electron/native-bridge/services/projectService.ts",
+          "electron/native-bridge/services/cursorService.ts"
+        ]
+      },
+      {
+        "name": "Нативні хелпери захоплення (macOS, Windows, Linux)",
+        "role": "Ізольовані привілейовані бінарники для апаратного захоплення екрана/вікон, аудіо, вебкамери та точної телеметрії курсора.",
+        "files": [
+          "electron/native/README.md",
+          "electron/native/screencapturekit/Package.swift",
+          "electron/native/screencapturekit/Sources/OpenScreenScreenCaptureKitHelper/ScreenCaptureRecorder.swift",
+          "electron/native/wgc-capture/CMakeLists.txt",
+          "electron/native/wgc-capture/src/main.cpp",
+          "electron/native/wgc-capture/src/mf_encoder.cpp",
+          "electron/native/pipewire-capture/Cargo.toml",
+          "electron/native/pipewire-capture/src/main.rs",
+          "electron/native/pipewire-capture/src/capture.rs"
+        ]
+      },
+      {
+        "name": "Нативний GPU-композитор і napi-аддон (Rust)",
+        "role": "Декодування, багаторівневе GPU-компонування (D3D11/Metal/wgpu), агентні WGSL-шейдери, ONNX-сегментація, мікшування аудіо та кодування MP4/GIF.",
+        "files": [
+          "crates/Cargo.toml",
+          "crates/compositor/src/lib.rs",
+          "crates/compositor/src/live.rs",
+          "crates/compositor/src/compositor_windows.rs",
+          "crates/compositor/src/compositor_macos.rs",
+          "crates/compositor/src/compositor_linux.rs",
+          "crates/compositor/src/shader_fx.rs",
+          "crates/compositor/src/segmentation.rs",
+          "crates/compositor/src/audio.rs",
+          "crates/compositor/src/gif_export.rs",
+          "crates/compositor-view-napi/src/lib.rs"
+        ]
+      },
+      {
+        "name": "Рендерер React і єдина модель AxcutDocument",
+        "role": "Студія редагування, канвас прев'ю, таймлайн, панель субтитрів, Zod-схема v9 та Zustand-стор як єдине джерело істини.",
+        "files": [
+          "src/App.tsx",
+          "src/components/ai-edition/AiEditionShell.tsx",
+          "src/components/ai-edition/PreviewCanvas.tsx",
+          "src/components/ai-edition/NativeCompositorOverlay.tsx",
+          "src/components/ai-edition/CaptionsPane.tsx",
+          "src/lib/ai-edition/schema/index.ts",
+          "src/lib/ai-edition/document/operations.ts",
+          "src/lib/ai-edition/store/projectStore.ts"
+        ]
+      },
+      {
+        "name": "Локальний Whisper STT та AI-асистент монтажу",
+        "role": "Локальна транскрибація whisper.cpp + Silero VAD + CTC-вирівнювання, переклад субтитрів і BYOK LangChain-агент із чекпоїнтами та стисненням контексту.",
+        "files": [
+          "electron/stt/index.ts",
+          "electron/stt/whisperServer.ts",
+          "electron/stt/modelManager.ts",
+          "electron/stt/ctcAlign.ts",
+          "electron/ai-edition/chat-service.ts",
+          "electron/ai-edition/deep-agent/service.ts",
+          "electron/ai-edition/agent-tools.ts",
+          "electron/ai-edition/provider-registry.ts",
+          "electron/ai-edition/document-service.ts"
+        ]
+      },
+      {
+        "name": "MCP-сервери, headless CLI, скіли та пакування",
+        "role": "Локальний HTTP і stdio MCP-доступ, headless-команди CLI, агентні скіли openscreen-* і збірка дистрибутивів під macOS/Windows/Linux.",
+        "files": [
+          "electron/mcp/openscreen-mcp-server.ts",
+          "electron/mcp/stdio-server.ts",
+          "electron/mcp/app-channel.ts",
+          "electron/mcp/media-tools.ts",
+          "electron/cli/cliMain.ts",
+          "electron/cli/args.ts",
+          "plugin/skills/openscreen-demo/SKILL.md",
+          "electron-builder.json5",
+          "flake.nix"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Користувач (через HUD/GUI) або AI-агент (через CLI чи MCP startRecording) обирає джерело; головний процес Electron запускає платформовий нативний хелпер (ScreenCaptureKit, WGC або PipeWire/X11) із JSON-конфігурацією.",
+      "Нативний хелпер записує екран (фрагментований MP4), аудіо й вебкамеру, паралельно передаючи події статусу та координати/форми/кліки курсора, які зберігаються в sidecar-файлі .cursor.json.",
+      "Після зупинки запису створюється або оновлюється проєкт .openscreen за Zod-схемою AxcutDocument v9, що завантажується в Zustand-стор useProjectStore рендерера.",
+      "За запитом запускається локальний whisper-stt-server (whisper.cpp + Silero VAD + CTC-вирівнювання), який додає пословний транскрипт у документ, дозволяючи редагувати відео видаленням речень.",
+      "Правки користувача на таймлайні, команди вбудованого BYOK AI-чату або зовнішні MCP-виклики (через runDocumentTool із перевіркою ревізій і чекпоїнтами) мутують той самий AxcutDocument, включно із зумами, анотаціями й WGSL-шейдерами.",
+      "compositorViewService передає SceneDescription у Rust-аддон compositor_view.node: для прев'ю LiveView віддає RGBA8-кадри на <canvas>, а при експорті той самий GPU-композитор (D3D11/Metal/wgpu) виконує повний цикл декодування, композитингу, аудіоміксу та кодування MP4/GIF."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "electron/main.ts",
+      "role": "Головний процес Electron: маршрутизація CLI/GUI, життєвий цикл вікон, логування, автооновлення та підключення всіх сервісів"
+    },
+    {
+      "path": "src/App.tsx",
+      "role": "Вхідна точка React-рендерера, що диспетчеризує вікна редактора, HUD запису, вибору джерел, дозволів і CLI-раннерів"
+    },
+    {
+      "path": "src/lib/ai-edition/schema/index.ts",
+      "role": "Zod-схема AxcutDocument v9 — єдине джерело істини для кліпів, модифікаторів, транскриптів, лейаутів і шейдер-ефектів"
+    },
+    {
+      "path": "crates/compositor/src/lib.rs",
+      "role": "Корінь Rust-бібліотеки нативного GPU-композитора з умовним реекспортом бекендів Windows (D3D11), macOS (Metal) і Linux (wgpu)"
+    },
+    {
+      "path": "crates/compositor-view-napi/src/lib.rs",
+      "role": "Napi-rs біндинги для Electron: offscreen live-прев'ю, експорт MP4/GIF, перевірка апаратного бекенду та ONNX-сегментація"
+    },
+    {
+      "path": "crates/compositor/src/shader_fx.rs",
+      "role": "Валідація, компіляція через naga та виконання кастомних WGSL-ефектів, написаних AI-агентами або користувачем"
+    },
+    {
+      "path": "electron/native/README.md",
+      "role": "Технічна специфікація нативних хелперів захоплення для macOS (ScreenCaptureKit), Windows (WGC) і Linux (PipeWire)"
+    },
+    {
+      "path": "electron/stt/whisperServer.ts",
+      "role": "Менеджер локального процесу whisper-stt-server із DTW-таймінгами, CTC-вирівнюванням і однопотоковою чергою інференсу"
+    },
+    {
+      "path": "electron/ai-edition/chat-service.ts",
+      "role": "Сервіс вбудованого AI-асистента монтажу: сесії чату, покрокові чекпоїнти документа, персистенція та стиснення контексту"
+    },
+    {
+      "path": "electron/mcp/openscreen-mcp-server.ts",
+      "role": "Основна реалізація MCP-сервера OpenScreen поверх локального HTTP і спільного виконавця інструментів із чекпоїнтами"
+    },
+    {
+      "path": "electron/cli/cliMain.ts",
+      "role": "Headless CLI-інтерфейс для запису, експорту, інспекції джерел/проєктів і запуску stdio MCP-сервера"
+    },
+    {
+      "path": "technical-documentation/architecture/native-compositor.md",
+      "role": "Детальний опис модулів і пошарового GPU-конвеєра композитингу, спільного для прев'ю та експорту"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Electron",
+      "React 18 + Vite",
+      "TypeScript",
+      "Rust (napi-rs, wgpu, windows-rs)",
+      "Swift (ScreenCaptureKit)",
+      "C++ / WinRT (WGC, Media Foundation)",
+      "FFmpeg (libav*)",
+      "LangChain + MCP SDK"
+    ],
+    "runtimes": [
+      "Node.js 22.22.1",
+      "Electron 41.2.1",
+      "Rust (edition 2021)",
+      "Swift (macOS 13+)",
+      "CMake / MSVC (Windows)"
+    ],
+    "packageManagers": [
+      "npm",
+      "Cargo",
+      "SwiftPM",
+      "Nix (flake)"
+    ],
+    "services": [
+      "Локальний whisper-stt-server (whisper.cpp + Silero VAD)",
+      "Опційний локальний ONNX Runtime (сегментація фону вебкамери)",
+      "Опційні BYOK LLM API (Claude, OpenAI, Gemini, Mistral, OpenRouter, MiniMax, OpenAI-сумісні)"
+    ],
+    "envVars": [
+      {
+        "name": "ANTHROPIC_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "OPENAI_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "GEMINI_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "MISTRAL_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "OPENROUTER_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "MINIMAX_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "OPENSCREEN_EXE",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "OPENSCREEN_DISABLE_CONTENT_PROTECTION",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "OPENSCREEN_WGC_ENABLE_DXGI_INPUT",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "OPENSCREEN_WGC_PREFER_SOFTWARE_ENCODER",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "APPLE_APP_SPECIFIC_PASSWORD",
+        "secret": true,
+        "optional": true
+      }
+    ]
+  }
+}

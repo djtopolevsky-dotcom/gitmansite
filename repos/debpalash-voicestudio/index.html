@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>debpalash/VoiceStudio — опис функцій і архітектури</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">Синтез мовлення, клонування голосу й аудіо-ШІ</p>
+      <h1>debpalash/VoiceStudio</h1>
+      <p class="lead">Відкрита локальна альтернатива ElevenLabs для клонування й дизайну голосу, відеодубляжу, диктування, транскрипції та аудіокниг у 646 мовах</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription &amp; audiobook creation in 646 languages.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: AGPL-3.0</span>
+        <span class="badge">★ 123 423</span>
+        <span class="badge">Гілка: main @ 8fc944d</span>
+        <span class="badge">Проаналізовано: 5 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/debpalash/VoiceStudio" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://voicestudio.sh" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (7)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (16)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>VoiceStudio — це кросплатформна local-first аудіостудія на базі FastAPI-бекенду (`backend/`), десктопної оболонки Electron + React 19 (`electron/`), нативних мобільних застосунків iOS/Android (`mobile/`) і CLI (`cli/`). За замовчуванням синтез і клонування голосу працюють на OmniVoice (k2-fsa/OmniVoice) із підтримкою понад 20 додаткових локальних TTS-рушіїв (CosyVoice 3, IndexTTS 2.5, KittenTTS, MLX-Audio, VoxCPM2, MOSS-TTS, dots.tts, Confucius4-TTS, Supertonic-3, AudioCPP, нативні GGUF із Vulkan) та 10 ASR-бекендів (WhisperX, Faster-Whisper, MLX Whisper, Parakeet TDT, Moonshine, FunASR, sherpa-onnx). Бекенд надає drop-in сумісні API з ElevenLabs (`/elevenlabs`) та OpenAI (`/v1/audio/*`), MCP-сервер (stdio/SSE), ізольований шлюз телефонії Twilio, систему відеодубляжу з розділенням вокалу (Demucs) і синхронізацією тривалості, генератор аудіокниг M4B із кешуванням сегментів та невидимі водяні знаки синтетичного аудіо.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Креатори, подкастери й студії локалізації, яким потрібні приватне клонування голосу, відеодубляж і створення аудіокниг без хмарних підписок</li>
+            <li>Розробники AI-агентів і голосових пайплайнів, які замінюють платні API ElevenLabs або OpenAI локальним сумісним сервером чи MCP</li>
+            <li>Користувачі macOS (Apple Silicon MLX/MPS), Windows (CUDA/ROCm/Vulkan), Linux, Docker і смартфонів iOS/Android, яким потрібен повністю автономний офлайн-стек</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#text-to-speech</span><span class="tag">#voice-cloning</span><span class="tag">#video-dubbing</span><span class="tag">#elevenlabs-alternative</span><span class="tag">#whisperx</span><span class="tag">#omnivoice</span><span class="tag">#audiobook</span><span class="tag">#electron</span><span class="tag">#fastapi</span><span class="tag">#mcp</span><span class="tag">#local-first</span><span class="tag">#python</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Мультирушійне клонування й дизайн голосу у 646 мовах</h3>
+              </div>
+              <p>Поєднує zero-shot клонування голосу з еталонного запису, створення голосу за текстовим описом та керування десятками локальних TTS-рушіїв.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `backend/services/tts_backend.py` і `model_manager.py` уніфікують запуск понад 20 рушіїв синтезу — від вбудованого OmniVoice (646 мов) до ізольованих сайдкаров (`sidecar_install.py`) та нативних GGUF-бекендів (`omnivoice_gguf/backend.py`, `cosyvoice_gguf/server.py`) із Vulkan-прискоренням, MLX-Audio на Apple Silicon, легкого ONNX KittenTTS, IndexTTS 2.5, VoxCPM2, MOSS-TTS, dots.tts, Supertonic-3 та RVC-конвертації голосу. Маршрути `generation.py`, `profiles.py` і `tts_stream.py` підтримують профілі голосів зі словниками вимови (PLS), перевіркою ліцензій моделей, початковим невидимим водяним знаком (`watermark.py`) та жорстким керуванням пам&#39;яттю GPU.</div>
+              <ul class="clean-list">
+                <li>Автовибір апаратного прискорення (CUDA, Apple Silicon MPS/MLX, Vulkan GGUF, експериментальний Windows ROCm, Intel XPU, CPU)</li>
+                <li>Вбудована перевірка ліцензій ваг моделей (наприклад, CC-BY-NC для OmniVoice) перед комерційним використанням</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/tts_backend.py" target="_blank" rel="noreferrer">backend/services/tts_backend.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/model_manager.py" target="_blank" rel="noreferrer">backend/services/model_manager.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/generation.py" target="_blank" rel="noreferrer">backend/api/routers/generation.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/profiles.py" target="_blank" rel="noreferrer">backend/api/routers/profiles.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/tts_stream.py" target="_blank" rel="noreferrer">backend/api/routers/tts_stream.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/engines/omnivoice_gguf/backend.py" target="_blank" rel="noreferrer">backend/engines/omnivoice_gguf/backend.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/engines/cosyvoice_gguf/server.py" target="_blank" rel="noreferrer">backend/engines/cosyvoice_gguf/server.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/watermark.py" target="_blank" rel="noreferrer">backend/services/watermark.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Повний пайплайн відеодубляжу з перекладом, діаризацією та збереженням фону</h3>
+              </div>
+              <p>Автоматично витягує звук із відео, відокремлює вокал від фонової музики, розпізнає спікерів, перекладає й озвучує ролі з попаданням у таймінги.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Чотири маршрути (`dub_core.py`, `dub_translate.py`, `dub_generate.py`, `dub_export.py`) спираються на сервіс `backend/services/dub_pipeline.py` і супутні модулі: відокремлення фонового аудіо через Demucs, пословне вирівнювання через WhisperX (±10–30 мс), локальна діаризація спікерів (`pyannote-audio`), переклад, клонування голосів спікерів, планування тривалості й темпу мовлення, SSE-стримінг прогресу, кешування за хешем файлу з відновленням після зупинки та примусовим скасуванням дочірніх процесів FFmpeg/Demucs.</div>
+              <ul class="clean-list">
+                <li>Точне вирівнювання таймкодів WhisperX + wav2vec2 покращує синхронізацію дубляжу з оригінальною відеодоріжкою</li>
+                <li>Збереження чекпоінтів і кеш за хешем файлу дають змогу переробляти окремі репліки без повторного прогону всього відео</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/dub_pipeline.py" target="_blank" rel="noreferrer">backend/services/dub_pipeline.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/dub_core.py" target="_blank" rel="noreferrer">backend/api/routers/dub_core.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/dub_translate.py" target="_blank" rel="noreferrer">backend/api/routers/dub_translate.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/dub_generate.py" target="_blank" rel="noreferrer">backend/api/routers/dub_generate.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/dub_export.py" target="_blank" rel="noreferrer">backend/api/routers/dub_export.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Drop-in сумісні API з ElevenLabs (`/elevenlabs`) та OpenAI (`/v1/audio/*`)</h3>
+              </div>
+              <p>Дає змогу перевести існуючі SDK, агенти (LiveKit, Pipecat, n8n) та автоматизації на локальний VoiceStudio заміною одного базового URL.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `backend/api/routers/openai_compat.py` реалізує `/v1/audio/speech` (mp3/opus/aac/flac/wav/pcm), `/v1/audio/transcriptions`, `/v1/audio/translations`, `/v1/models` і `/v1/audio/voices` із типовим форматом помилок OpenAI (HTTP 400). Поверх нього `backend/api/routers/elevenlabs_compat.py` транслює маршрути ElevenLabs (`/v1/text-to-speech/{voice_id}`, `/stream`, `/with-timestamps`, WebSocket `/stream-input`, `/v1/speech-to-text`, `/v1/speech-to-speech`, `/v1/sound-generation`, `/v1/audio-isolation`, `/v1/text-to-dialogue`, `/v1/dubbing`, `/v1/voices`) із підтримкою заголовка `xi-api-key` або Bearer-токена для віддалених клієнтів.</div>
+              <ul class="clean-list">
+                <li>Локальні (loopback) запити не вимагають ключів, а для віддаленого доступу працює автентифікація `xi-api-key` / Bearer</li>
+                <li>Через спільний адаптерний шар працюють ті самі словники вимови, GPU-пул, перевірка ліцензій і водяний знак</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/elevenlabs_compat.py" target="_blank" rel="noreferrer">backend/api/routers/elevenlabs_compat.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/openai_compat.py" target="_blank" rel="noreferrer">backend/api/routers/openai_compat.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Аудіокниги M4B із розділами, багатоголоссям і детермінованим кешем</h3>
+              </div>
+              <p>Перетворює Markdown-скрипти та книги на аудіокниги з розділами, перемиканням дикторів, паузами та відновленням перерваного рендеру.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `backend/services/audiobook.py` парсить заголовки `# H1` у глави, теги `[voice:NAME]` у зміни диктора та `[pause ...]` у паузи, а `segment_seed` обчислює детермінований RNG-seed на основі тексту фрагмента (не позиції), завдяки чому редагування одного абзацу не збиває відтворюваність і контент-адресний кеш сегментів (`longform_render.py`). Фінальний збірник формує FFMETADATA1-глави та пакує їх в аудіокнигу M4B через FFmpeg.</div>
+              <ul class="clean-list">
+                <li>Контент-адресне кешування сегментів дозволяє перерендерювати лише змінені репліки великих книг</li>
+                <li>Підтримка імпорту довгих текстів/EPUB та асинхронних фонових задач</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/audiobook.py" target="_blank" rel="noreferrer">backend/services/audiobook.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/longform_render.py" target="_blank" rel="noreferrer">backend/services/longform_render.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/audiobook.py" target="_blank" rel="noreferrer">backend/api/routers/audiobook.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Диктування наживо, локальна транскрипція та ізольована телефонія Twilio</h3>
+              </div>
+              <p>Надає плаваючий віджет диктування, 10 локальних ASR-рушіїв і виділений безпечний шлюз для голосових телефонних агентів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Для живого диктування `backend/services/sherpa_dictation.py` та `backend/api/routers/dictation.py` працюють на швидкому `sherpa-onnx` із постобробкою тексту, тоді як `asr_backend.py` та `whisper_cpp/backend.py` підтримують WhisperX, Faster-Whisper, MLX Whisper, Parakeet TDT (MLX/NeMo), Moonshine та FunASR. Для телефонних дзвінків `backend/services/telephony/gateway.py` і `telephony_twilio.py` піднімають окремий мінімальний ASGI-слухач (за замовчуванням `127.0.0.1:3950`), що ділить завантажену TTS-модель у пам&#39;яті, але відкриває тунелю лише вебхуки й медіа-стріми з підписом провайдера — основний API залишається ізольованим.</div>
+              <ul class="clean-list">
+                <li>Окремий loopback-шлюз телефонії запобігає випадковому відкриттю всього локального API через ngrok/cloudflared</li>
+                <li>На Windows ROCm транскрипція ізолюється в дочірній процес (`backend/core/windows_rocm/runtime.py`) для безпечного fallback на CPU</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/sherpa_dictation.py" target="_blank" rel="noreferrer">backend/services/sherpa_dictation.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/dictation.py" target="_blank" rel="noreferrer">backend/api/routers/dictation.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/asr_backend.py" target="_blank" rel="noreferrer">backend/services/asr_backend.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/engines/whisper_cpp/backend.py" target="_blank" rel="noreferrer">backend/engines/whisper_cpp/backend.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/telephony/gateway.py" target="_blank" rel="noreferrer">backend/services/telephony/gateway.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/telephony_twilio.py" target="_blank" rel="noreferrer">backend/api/routers/telephony_twilio.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">MCP-сервер для AI-агентів, CLI та папка спостереження (watch folders)</h3>
+              </div>
+              <p>Інтегрує синтез, клонування й транскрипцію в Claude Desktop чи віддалені агенти, підтримує керування з термінала та пакетну автоматизацію.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `backend/mcp_server.py` працює у режимах `stdio` та `--sse`, експортуючи інструменти (`generate_speech`, `clone_voice`, `transcribe`, `list_voices`, `list_languages`, `list_personalities`, `check_health`) і ресурси (`voice://{profile_id}`, `history://recent`). Режим `OMNIVOICE_MCP_OUTPUT_MODE` (`resources`/`files`/`both`) дозволяє уникати потрапляння важкого base64-аудіо в контекст агента, а `OMNIVOICE_MCP_BASE_PATH` задає сувору файлову пісочницю. Окремий пакет `cli/voicestudio_cli/` надає CLI-інтерфейс, а `electron/src/main/watch-folders.ts` автоматично обробляє нові файли у вибраних теках.</div>
+              <ul class="clean-list">
+                <li>Автоматичне визначення формату аудіо за magic bytes (WAV/MP3/FLAC/OGG/M4A) та очищення `data:` URI від LLM-агентів</li>
+                <li>Файлові аргументи MCP заблоковані за замовчуванням до явного налаштування `OMNIVOICE_MCP_BASE_PATH`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/mcp_server.py" target="_blank" rel="noreferrer">backend/mcp_server.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/cli/voicestudio_cli/__main__.py" target="_blank" rel="noreferrer">cli/voicestudio_cli/__main__.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/cli/voicestudio_cli/application.py" target="_blank" rel="noreferrer">cli/voicestudio_cli/application.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/electron/src/main/watch-folders.ts" target="_blank" rel="noreferrer">electron/src/main/watch-folders.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">7</span>
+                <h3 class="feature-name">Десктоп Electron, нативні iOS/Android застосунки й суворий local-first дизайн</h3>
+              </div>
+              <p>Єдина екосистема для macOS, Windows, Linux, Docker, iOS (SwiftUI) та Android (Compose) без обов&#39;язкових акаунтів і прихованої телеметрії.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Десктопний клієнт (`electron/src/main/index.ts`, `backend.ts`, `updater.ts`) на Electron + React 19 + TanStack Router/Query запускає й контролює Python-бекенд через ізольований супервізор процесів (`backend/core/contained_subprocess.py`), перехоплюючи зависання stdio/сокетів на Windows і керуючи оновленнями. Нативні мобільні клієнти (`mobile/ios/`, `mobile/android/`) реалізують єдиний контракт `mobile/contract/SPEC.md` із генерованими дизайн-токенами та OpenAPI-схемою: моделі працюють прямо на телефоні офлайн, а спарювання з ПК (LAN/Tailscale) додає важкі GPU-рушії. Опціональна синхронізація (`backend/services/cloud_sync/engine.py`) вимкнена за замовчуванням.</div>
+              <ul class="clean-list">
+                <li>Повний паритет iOS і Android за єдиним контрактом із тестами проти дрейфу OpenAPI, тем і локалізацій</li>
+                <li>Постачається як DMG/Homebrew, Windows EXE/PowerShell, Linux DEB/AppImage/AUR/Snap, Nix flake та Docker (CUDA/ROCm)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/electron/src/main/index.ts" target="_blank" rel="noreferrer">electron/src/main/index.ts</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/electron/src/main/backend.ts" target="_blank" rel="noreferrer">electron/src/main/backend.ts</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/electron/src/main/updater.ts" target="_blank" rel="noreferrer">electron/src/main/updater.ts</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/core/contained_subprocess.py" target="_blank" rel="noreferrer">backend/core/contained_subprocess.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/mobile/contract/SPEC.md" target="_blank" rel="noreferrer">mobile/contract/SPEC.md</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/cloud_sync/engine.py" target="_blank" rel="noreferrer">backend/services/cloud_sync/engine.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/deploy/Dockerfile" target="_blank" rel="noreferrer">deploy/Dockerfile</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/flake.nix" target="_blank" rel="noreferrer">flake.nix</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>VoiceStudio побудовано як багатоплатформний монорепозиторій навколо центрального локального FastAPI-сервера (`backend/main.py`) із SQLite/Alembic сховищем та ізольованим керуванням дочірніми процесами (`contained_subprocess.py`). Бекенд підтримує плагінну екосистему рушіїв (`backend/engines/` + `sidecar_install.py`), розділяючи важкі залежності (CosyVoice, IndexTTS, MOSS-TTS, OmniVoice GGUF, Whisper.cpp, Windows ROCm ASR) в окремі віртуальні середовища або нативні бінарники. Поверх локального HTTP/WebSocket/SSE API працюють чотири клієнти: десктопна та веб-оболонка Electron (`electron/`), нативні мобільні застосунки (`mobile/ios`, `mobile/android`) з on-device інференсом, CLI (`cli/voicestudio_cli`) та MCP-сервер (`backend/mcp_server.py`) разом із drop-in шлюзами OpenAI та ElevenLabs.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/main.py" target="_blank" rel="noreferrer">backend/main.py</a></td><td>Головна точка входу FastAPI-бекенду: захисні патчі Windows/MKL/stdio, супервізор `--supervise`, маршрутизація API та життєвий цикл моделей</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/electron/src/main/index.ts" target="_blank" rel="noreferrer">electron/src/main/index.ts</a></td><td>Головний процес Electron: вікна, трей, запуск і нагляд за Python-бекендом, watch folders, нативне захоплення звуку та автооновлення</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/mcp_server.py" target="_blank" rel="noreferrer">backend/mcp_server.py</a></td><td>Автономний MCP-сервер (stdio / SSE) для інтеграції синтезу, клонування й транскрипції з AI-агентами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/cli/voicestudio_cli/__main__.py" target="_blank" rel="noreferrer">cli/voicestudio_cli/__main__.py</a></td><td>Точка входу пакетного CLI-інструмента `voicestudio`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/deploy/Dockerfile" target="_blank" rel="noreferrer">deploy/Dockerfile</a></td><td>Контейнерна збірка VoiceStudio для розгортання на серверах із CUDA/ROCm або CPU</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Ядро FastAPI, сумісні API та життєвий цикл процесів</strong>
+              <p style="margin-top:6px">Ініціалізує сервер із захистом від крешів/EPIPE, реалізує основні маршрути, drop-in API ElevenLabs і OpenAI, ізоляцію підпроцесів та Windows ROCm.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/main.py" target="_blank" rel="noreferrer">backend/main.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/elevenlabs_compat.py" target="_blank" rel="noreferrer">backend/api/routers/elevenlabs_compat.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/openai_compat.py" target="_blank" rel="noreferrer">backend/api/routers/openai_compat.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/generation.py" target="_blank" rel="noreferrer">backend/api/routers/generation.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/profiles.py" target="_blank" rel="noreferrer">backend/api/routers/profiles.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/tts_stream.py" target="_blank" rel="noreferrer">backend/api/routers/tts_stream.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/core/contained_subprocess.py" target="_blank" rel="noreferrer">backend/core/contained_subprocess.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/core/windows_rocm/runtime.py" target="_blank" rel="noreferrer">backend/core/windows_rocm/runtime.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Рушії синтезу, розпізнавання та керування моделями</strong>
+              <p style="margin-top:6px">Оркеструє 20+ TTS-рушіїв і 10 ASR-рушіїв, GPU-пул, ізольовані сайдкари, нативні GGUF/Vulkan-процеси й невидимі водяні знаки.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/model_manager.py" target="_blank" rel="noreferrer">backend/services/model_manager.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/tts_backend.py" target="_blank" rel="noreferrer">backend/services/tts_backend.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/asr_backend.py" target="_blank" rel="noreferrer">backend/services/asr_backend.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/sidecar_install.py" target="_blank" rel="noreferrer">backend/services/sidecar_install.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/watermark.py" target="_blank" rel="noreferrer">backend/services/watermark.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/engines/omnivoice_gguf/backend.py" target="_blank" rel="noreferrer">backend/engines/omnivoice_gguf/backend.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/engines/cosyvoice_gguf/server.py" target="_blank" rel="noreferrer">backend/engines/cosyvoice_gguf/server.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/engines/whisper_cpp/backend.py" target="_blank" rel="noreferrer">backend/engines/whisper_cpp/backend.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Відеодубляж, аудіокниги, диктування й телефонія</strong>
+              <p style="margin-top:6px">Виконує дубляж відео (Demucs + WhisperX + діаризація + переклад + синхронізація), рендер M4B-аудіокниг із кешем, живе диктування sherpa-onnx та ізольований шлюз Twilio.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/dub_pipeline.py" target="_blank" rel="noreferrer">backend/services/dub_pipeline.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/dub_core.py" target="_blank" rel="noreferrer">backend/api/routers/dub_core.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/dub_translate.py" target="_blank" rel="noreferrer">backend/api/routers/dub_translate.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/dub_generate.py" target="_blank" rel="noreferrer">backend/api/routers/dub_generate.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/dub_export.py" target="_blank" rel="noreferrer">backend/api/routers/dub_export.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/audiobook.py" target="_blank" rel="noreferrer">backend/services/audiobook.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/longform_render.py" target="_blank" rel="noreferrer">backend/services/longform_render.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/audiobook.py" target="_blank" rel="noreferrer">backend/api/routers/audiobook.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/sherpa_dictation.py" target="_blank" rel="noreferrer">backend/services/sherpa_dictation.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/dictation.py" target="_blank" rel="noreferrer">backend/api/routers/dictation.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/telephony/gateway.py" target="_blank" rel="noreferrer">backend/services/telephony/gateway.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/telephony_twilio.py" target="_blank" rel="noreferrer">backend/api/routers/telephony_twilio.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Десктоп Electron, MCP, CLI та мобільний контракт</strong>
+              <p style="margin-top:6px">Надає єдиний десктопний/веб-інтерфейс, watch folders, MCP-інструменти, CLI, опціональну хмарну синхронізацію й спільну специфікацію iOS/Android.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/electron/package.json" target="_blank" rel="noreferrer">electron/package.json</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/electron/src/main/index.ts" target="_blank" rel="noreferrer">electron/src/main/index.ts</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/electron/src/main/backend.ts" target="_blank" rel="noreferrer">electron/src/main/backend.ts</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/electron/src/main/watch-folders.ts" target="_blank" rel="noreferrer">electron/src/main/watch-folders.ts</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/electron/src/main/updater.ts" target="_blank" rel="noreferrer">electron/src/main/updater.ts</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/mcp_server.py" target="_blank" rel="noreferrer">backend/mcp_server.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/cli/voicestudio_cli/__main__.py" target="_blank" rel="noreferrer">cli/voicestudio_cli/__main__.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/cli/voicestudio_cli/application.py" target="_blank" rel="noreferrer">cli/voicestudio_cli/application.py</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/mobile/contract/SPEC.md" target="_blank" rel="noreferrer">mobile/contract/SPEC.md</a><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/cloud_sync/engine.py" target="_blank" rel="noreferrer">backend/services/cloud_sync/engine.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач запускає десктопний застосунок (`electron/src/main/index.ts`), Docker-контейнер або CLI: `BackendSupervisor` піднімає FastAPI-бекенд (`backend/main.py`) на локальному loopback-порті.</li>
+            <li>2. На старті бекенд активує обробники діагностики, ізольовані дескриптори підпроцесів (`contained_subprocess.py`), перевіряє наявність GPU (CUDA/MPS/ROCm/Vulkan/XPU) та застосовує міграції Alembic.</li>
+            <li>3. Запит на генерацію, дубляж, диктування чи аудіокнигу надходить із Electron UI, мобільного клієнта, CLI, MCP (`backend/mcp_server.py`) або через сумісний API (`/elevenlabs`, `/v1/audio/*`).</li>
+            <li>4. `model_manager.py` та `tts_backend.py`/`asr_backend.py` маршрутизують задачу на обраний рушій (внутрішній PyTorch/MLX, нативний GGUF-процес або ізольований venv-сайдкаp), контролюючи квоту VRAM і ліцензійні обмеження.</li>
+            <li>5. Для відеодубляжу `dub_pipeline.py` розділяє доріжки через Demucs, вирівнює таймкоди через WhisperX, перекладає, синтезує клоновані репліки та зводить фінальне відео через FFmpeg із SSE-оновленням прогресу.</li>
+            <li>6. Для аудіокниг `audiobook.py` і `longform_render.py` рендерять фрагменти з детермінованими seed-ключами, кешують кожен сегмент і збирають M4B із розділами.</li>
+            <li>7. Готове аудіо (за потреби з невидимим водяним знаком `watermark.py`) зберігається локально у сховищі користувача або повертається клієнту потоково без жодних обов&#39;язкових звернень у хмару.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/pyproject.toml" target="_blank" rel="noreferrer">pyproject.toml</a></td><td>Головний Python-маніфест (`omnivoice` / VoiceStudio) із залежностями PyTorch, WhisperX, MLX, Demucs, Pedalboard, Alembic і платформами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Кореневий маніфест і єдине джерело версії для десктопного та мобільного релізів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/main.py" target="_blank" rel="noreferrer">backend/main.py</a></td><td>Точка входу FastAPI-бекенду з кросплатформним захистом від блокувань stdio, MKL-крешів і зависань сокетів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/model_manager.py" target="_blank" rel="noreferrer">backend/services/model_manager.py</a></td><td>Менеджер завантаження, життєвого циклу, пам&#39;яті GPU-пулу та перемикання локальних моделей</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/tts_backend.py" target="_blank" rel="noreferrer">backend/services/tts_backend.py</a></td><td>Уніфікований адаптерний шар для понад 20 локальних TTS-рушіїв</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/dub_pipeline.py" target="_blank" rel="noreferrer">backend/services/dub_pipeline.py</a></td><td>Ядро конвеєра відеодубляжу з кешуванням, трекінгом дочірніх процесів і SSE-подіями</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/audiobook.py" target="_blank" rel="noreferrer">backend/services/audiobook.py</a></td><td>Парсер скриптів аудіокниг (`# H1`, `[voice:...]`, `[pause ...]`), детерміновані seed-и та збірка глав M4B</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/elevenlabs_compat.py" target="_blank" rel="noreferrer">backend/api/routers/elevenlabs_compat.py</a></td><td>Drop-in ElevenLabs-сумісний API під `/elevenlabs` (TTS, WebSocket stream-input, STT, STS, SFX, dubbing)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/api/routers/openai_compat.py" target="_blank" rel="noreferrer">backend/api/routers/openai_compat.py</a></td><td>Drop-in OpenAI-сумісний аудіо-API (`/v1/audio/speech`, `transcriptions`, `translations`, `models`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/mcp_server.py" target="_blank" rel="noreferrer">backend/mcp_server.py</a></td><td>MCP-сервер (stdio / SSE) для голосових інструментів AI-агентів із файловою пісочницею</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/backend/services/telephony/gateway.py" target="_blank" rel="noreferrer">backend/services/telephony/gateway.py</a></td><td>Окремий мінімальний loopback ASGI-шлюз для вебхуків і медіа-стрімів телефонії Twilio</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/electron/package.json" target="_blank" rel="noreferrer">electron/package.json</a></td><td>Маніфест десктопного/веб-застосунку на Electron 44, React 19, Vite 8, TanStack Router/Query і WaveSurfer</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/electron/src/main/index.ts" target="_blank" rel="noreferrer">electron/src/main/index.ts</a></td><td>Головний процес Electron, що запускає бекенд, watch folders, системний трей і автооновлення</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/mobile/contract/SPEC.md" target="_blank" rel="noreferrer">mobile/contract/SPEC.md</a></td><td>Спільний контракт нативних iOS (SwiftUI) та Android (Compose) застосунків із on-device інференсом</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/cli/voicestudio_cli/application.py" target="_blank" rel="noreferrer">cli/voicestudio_cli/application.py</a></td><td>Реалізація CLI-застосунку VoiceStudio</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/debpalash/VoiceStudio/blob/8fc944d81baafd2ebe909a1b7717f24d2e24df0f/deploy/Dockerfile" target="_blank" rel="noreferrer">deploy/Dockerfile</a></td><td>Docker-образ для самостійного розгортання бекенду й веб-інтерфейсу</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">FastAPI</span> <span class="badge badge-accent" style="margin:2px">PyTorch</span> <span class="badge badge-accent" style="margin:2px">MLX (Apple Silicon)</span> <span class="badge badge-accent" style="margin:2px">WhisperX / Faster-Whisper</span> <span class="badge badge-accent" style="margin:2px">sherpa-onnx</span> <span class="badge badge-accent" style="margin:2px">Demucs</span> <span class="badge badge-accent" style="margin:2px">FFmpeg</span> <span class="badge badge-accent" style="margin:2px">Electron</span> <span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">React 19</span> <span class="badge badge-accent" style="margin:2px">Vite 8</span> <span class="badge badge-accent" style="margin:2px">Tailwind CSS 4</span> <span class="badge badge-accent" style="margin:2px">SwiftUI (iOS)</span> <span class="badge badge-accent" style="margin:2px">Kotlin / Jetpack Compose (Android)</span> <span class="badge badge-accent" style="margin:2px">MCP (Model Context Protocol)</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python &gt;=3.11</code> <code>Node.js 22</code> <code>Bun</code> <code>Electron 44</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>uv</code> <code>bun</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">SQLite (локальна БД з міграціями Alembic)</span> <span class="badge badge-sky" style="margin:2px">Hugging Face Hub (завантаження локальних ваг моделей)</span> <span class="badge badge-sky" style="margin:2px">Опціонально: Twilio (ізольований шлюз телефонії), Tailscale (з&#39;єднання з мобільним клієнтом)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>OMNIVOICE_MCP_OUTPUT_MODE</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OMNIVOICE_MCP_BASE_PATH</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OMNIVOICE_TORCH_INDEX</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OMNIVOICE_TWILIO_HOST</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OMNIVOICE_TWILIO_PORT</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: debpalash/VoiceStudio (main @ 8fc944d)</span>
+      <span>Останній коміт: 5 груд. 2026 р. · Зібрано: 5 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

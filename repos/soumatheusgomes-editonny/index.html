@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>soumatheusgomes/editonny — опис функцій і архітектури</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">AI-інструменти та автоматизація відеомонтажу</p>
+      <h1>soumatheusgomes/editonny</h1>
+      <p class="lead">Локальний відеомонтаж через діалог для Claude Code і Codex: нарізка пауз, субтитри, рефреймінг, 145 моушн-сцен і вебгід-конструктор запитів</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Local video editing through conversation. Created by Matheus Gomes.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 855</span>
+        <span class="badge">Гілка: main @ 49714f2</span>
+        <span class="badge">Проаналізовано: 5 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/soumatheusgomes/editonny" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://instagram.com/matheusgomes" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (7)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>editonny — це безкоштовна агентна навичка з відкритим кодом (MIT) для Claude Code (`/editonny`) та Codex (`$editonny`), яка дозволяє монтувати відео звичайною мовою повністю локально на комп&#39;ютері користувача без зовнішнього LLM API-ключа для транскрибації чи рендеру. Навичка інспектує вихідні матеріали, пропонує параметри монтажу на підтвердження, видаляє паузи, вдихи й обмовки за waveform, додає кінетичні субтитри з OCR-перевіркою, рефреймить кадр під популярні співвідношення сторін і перетворює фрагменти мовлення на моушн-сцени з каталогу зі 145 сцен і 79 вбудованих кліпів (на базі HyperFrames і Three.js). Репозиторій також містить монорепозиторій npm (`@editonny/web` на Next.js та `@editonny/design-system`) — локалізований вебгід (EN / PT-BR / ES) для складання промптів і перегляду каталогу без завантаження відео користувача.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Контент-кріейтори та відеографи, які хочуть монтувати розмовні ролики й вертикальні відео через Claude Code або Codex</li>
+            <li>Користувачі, яким потрібні локальна транскрибація, чистка пауз/помилок і рендеринг без передачі вихідних відео у хмару</li>
+            <li>Команди маркетингу й освіти, які додають у мовлення анімовані списки, діаграми, порівняння та 2D/3D моушн-сцени</li>
+            <li>Розробники агентних навичок, яких цікавить поєднання Python/FFmpeg-рушія, браузерного прев&#39;ю та вебгіда на Next.js</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#video-editing</span><span class="tag">#agent-skills</span><span class="tag">#claude-code</span><span class="tag">#codex</span><span class="tag">#ffmpeg</span><span class="tag">#captions</span><span class="tag">#motion-graphics</span><span class="tag">#nextjs</span><span class="tag">#python</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Діалоговий локальний відеомонтаж із підтвердженням плану</h3>
+              </div>
+              <p>Повний цикл монтажу за текстовим запитом у Claude Code (`/editonny`) або Codex (`$editonny`) з обов&#39;язковим погодженням параметрів і семпл-рев&#39;ю.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Згідно з README.md та структурою skills/editonny/, навичка спочатку інспектує обрану теку з футажем, пропонує параметри редагування і чекає підтвердження користувача навіть при детальному промпті. За замовчуванням зберігаються оригінальна картинка, геометрія та FPS без автоматичних колірних фільтрів. Робота ізолюється в `Downloads/editonny/date-title/` (`exports/` і `project/`), оригінали не змінюються, перед фінальним рендером перевіряється 8–15-секундний репрезентативний семпл, а разом із MP4 та субтитрами публікується маніфест верифікації.</div>
+              <ul class="clean-list">
+                <li>Оригінальні відеофайли ніколи не перезаписуються; вузькі правки залишаються в межах запитаної ділянки</li>
+                <li>Непідтримувані шляхи кольору або таймінгу явно блокуються замість мовчазного спотворення експорту</li>
+                <li>Зовнішні генератори є опційними і вимагають явного дозволу користувача перед витратами чи передачею медіа</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/SKILL.md" target="_blank" rel="noreferrer">skills/editonny/SKILL.md</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/WORKFLOW.md" target="_blank" rel="noreferrer">skills/editonny/engine/WORKFLOW.md</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/scripts/editonny.py" target="_blank" rel="noreferrer">skills/editonny/scripts/editonny.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/editonny.py" target="_blank" rel="noreferrer">editonny.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/README.md" target="_blank" rel="noreferrer">README.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Очищення пауз, помилок, аудіо та кінетичні субтитри з OCR-перевіркою</h3>
+              </div>
+              <p>Автоматичне видалення зайвих пауз, чутних вдихів, обмовок і повторів за waveform із 4 стилями субтитрів та локальною перевіркою написів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Рушій у `skills/editonny/engine/` (ізольований через `uv` на Python `&gt;=3.10,&lt;3.14` + FFmpeg/ffprobe) містить модулі локальної транскрибації та пословного вирівнювання (`transcribe.py`, `align_words.py`), детекції вдихів і монтажу за хвильовою формою (`breaths.py`, `tighten_cut.py`, `waveform_cut.py`, `assemble_cut.py`, `render_cut.py`), очищення звуку й мікшування музики/SFX (`denoise.py`, `mix_music.py`, `sound_plan.py`), а також субтитрів у 4 стилях (`Impact`, `Clean`, `Handwritten`, `Marker`) із пословним підсвічуванням (`captions.py`, `export_subtitles.py`). Для перевірки читабельності субтитрів використовується локальний OCR — Apple Vision (`ocr_vision.swift`) на macOS або Tesseract на Linux.</div>
+              <ul class="clean-list">
+                <li>Стандартна чистка зберігає цілі слова, природний ритм, навмисні паузи та зміст промови мовою оригіналу</li>
+                <li>Модулі `audit_cut.py`, `verify_cut.py` та `quality_gate.py` формалізують перевірку змонтованого відео</li>
+                <li>Постачається колекція ліцензованих і синтетичних звукових ефектів у `skills/editonny/engine/assets/sfx/` та шрифтів у `assets/fonts/`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/pyproject.toml" target="_blank" rel="noreferrer">skills/editonny/engine/pyproject.toml</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/intake.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/intake.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/transcribe.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/transcribe.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/align_words.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/align_words.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/breaths.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/breaths.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/tighten_cut.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/tighten_cut.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/waveform_cut.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/waveform_cut.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/captions.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/captions.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/export_subtitles.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/export_subtitles.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/assets_ocr/ocr_vision.swift" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/assets_ocr/ocr_vision.swift</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/denoise.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/denoise.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/mix_music.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/mix_music.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Розумний рефреймінг, ONNX-трекінг облич і 145 моушн-сцен</h3>
+              </div>
+              <p>Кадрування у 9:16, 16:9, 1:1 і 4:5 з утриманням спікера по центру та перетворення тез промови на 2D/3D моушн-сцени.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Для утримання суб&#39;єкта в кадрі під час рефреймінгу та відокремлення людини в репозиторій вбудовані ONNX-моделі `face_detection_yunet_2023mar.onnx` та `selfie_multiclass_256x256.onnx` разом із хелперами `track_faces.py`, `face_layout.py` і `person_cutout.py`. Блок моушн-графіки включає каталог `skills/editonny/visuals/catalog.json` зі 145 сцен і 79 оригінальних кліпів, бібліотеку 3D-об&#39;єктів, шаблони графіків/чеклістів/лічильників (`helpers/visuals/templates/`), а також шаблон проєкту `project-template/` із `hyperframes.json`, HTML-композиціями 2D-сцен і Three.js 3D-сценами (`three-scene.js`).</div>
+              <ul class="clean-list">
+                <li>У проєкт копіюються лише ті відеокліпи з 79 вбудованих, які реально використані в конкретному монтажі</li>
+                <li>Сцени охоплюють анімовані списки кроків, порівняння «до/після», акценти на числах, діаграми та запитання-відповіді</li>
+                <li>Рендер моушн-композицій інтегрується з HyperFrames та Three.js і перевіряється скриптами `test:scenes` і `test:three`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/assets/models/face_detection_yunet_2023mar.onnx" target="_blank" rel="noreferrer">skills/editonny/engine/assets/models/face_detection_yunet_2023mar.onnx</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/assets/models/selfie_multiclass_256x256.onnx" target="_blank" rel="noreferrer">skills/editonny/engine/assets/models/selfie_multiclass_256x256.onnx</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/track_faces.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/track_faces.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/face_layout.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/face_layout.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/person_cutout.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/person_cutout.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/visuals/catalog.json" target="_blank" rel="noreferrer">skills/editonny/visuals/catalog.json</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/visuals/apply.py" target="_blank" rel="noreferrer">skills/editonny/visuals/apply.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/visuals/engine.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/visuals/engine.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/visuals/registry.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/visuals/registry.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/project-template/hyperframes.json" target="_blank" rel="noreferrer">skills/editonny/engine/project-template/hyperframes.json</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/project-template/compositions/scenes/3d/three-scene.js" target="_blank" rel="noreferrer">skills/editonny/engine/project-template/compositions/scenes/3d/three-scene.js</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/project-template/build.py" target="_blank" rel="noreferrer">skills/editonny/engine/project-template/build.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Локальний сервер прев&#39;ю та інтерактивного рев&#39;ю нарізки</h3>
+              </div>
+              <p>Вбудований локальний веб-інтерфейс для перегляду таймлайну, відміток, обрізок і стилів перед фінальним експортом.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> У складі рушія є Python-сервер `skills/editonny/engine/helpers/preview_server.py` і модульний клієнтський застосунок у `skills/editonny/engine/preview/` (`index.html`, `app.js`, модулі `review/` і `style/`). Скрипти `npm run test` і `npm run test:preview` перевіряють API прев&#39;ю (`tests/preview-api.test.mjs`) та поведінку в браузері (`tests/preview-browser.test.mjs`).</div>
+              <ul class="clean-list">
+                <li>Розділяє інтерфейс перегляду на режим перевірки нарізки (`review/`) та налаштування стилю (`style/`)</li>
+                <li>Підтримує перевірку фінального рендеру і контракту проєкту (`project.json`) через набір інтеграційних тестів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/preview_server.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/preview_server.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/preview/index.html" target="_blank" rel="noreferrer">skills/editonny/engine/preview/index.html</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/preview/app.js" target="_blank" rel="noreferrer">skills/editonny/engine/preview/app.js</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/compose_final.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/compose_final.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/quality_gate.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/quality_gate.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/verify_cut.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/verify_cut.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/audit_cut.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/audit_cut.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Вебгід на Next.js із конструктором запитів і локалізацією</h3>
+              </div>
+              <p>Публічний та локальний вебсайт-гід (`web/`) для складання запитів на монтаж, перегляду 145 сцен і 54 прикладів трьома мовами без завантаження відео.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Робочий простір `@editonny/web` (Next.js) підтримує англійську (`en-US`), бразильську португальську (`pt-BR`) та іспанську (`es`), зберігаючи мову й чернетку брифу локально в браузері користувача. Основні сторінки — головна, конструктор запитів (`/create`), каталог сцен (`/catalog`), приклади (`/examples`) і гайд встановлення (`/install`). Запускається локально через `python3 editonny.py guide` (порт `4173`) або `npm run dev` (порт `3000`) і деплоїться на Vercel із root directory `web` та змінною `NEXT_PUBLIC_SITE_URL`.</div>
+              <ul class="clean-list">
+                <li>Ніколи не приймає й не завантажує відеофайли — лише формує готовий запит, який користувач копіює в Claude Code або Codex</li>
+                <li>Включає E2E-тести на Playwright (`web/e2e/*.spec.ts`), які проганяються в CI на Chromium</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/package.json" target="_blank" rel="noreferrer">web/package.json</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/next.config.ts" target="_blank" rel="noreferrer">web/next.config.ts</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/src/app/%5Blocale%5D/page.tsx" target="_blank" rel="noreferrer">web/src/app/[locale]/page.tsx</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/src/app/%5Blocale%5D/create/page.tsx" target="_blank" rel="noreferrer">web/src/app/[locale]/create/page.tsx</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/src/app/%5Blocale%5D/catalog/page.tsx" target="_blank" rel="noreferrer">web/src/app/[locale]/catalog/page.tsx</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/src/app/%5Blocale%5D/examples/page.tsx" target="_blank" rel="noreferrer">web/src/app/[locale]/examples/page.tsx</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/src/app/%5Blocale%5D/install/page.tsx" target="_blank" rel="noreferrer">web/src/app/[locale]/install/page.tsx</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/playwright.config.ts" target="_blank" rel="noreferrer">web/playwright.config.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Дизайн-система @editonny/design-system і генерація банерів README</h3>
+              </div>
+              <p>Окрема бібліотека React-компонентів, CSS-токенів і відео-контролів із вітриною `/design-system` та автоматизованою генерацією SVG-арту.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Контракт `DESIGN.md` та npm-воркспейс `design-system/` надають токени (`tokens/`), компоненти інтерфейсу й редактора (`Timeline`, `Waveform`, `KineticCaption`, `Transport`, `MarkItem`), шаблони прев&#39;ю (`templates/preview/PreviewApp.tsx`) та вітрину `/design-system` у світлій і темній темах. Реєстр іконок перевіряється через `npm run check:icons`, а SVG-банери у `docs/assets/readme/` (EN / PT-BR / ES) генеруються з текстів гіда й токенів скриптом `scripts/readme-art/build.mjs` і перевіряються тестами на актуальність.</div>
+              <ul class="clean-list">
+                <li>`npm test` падає, якщо SVG-банери в README застаріли або інсталяційний запит у README розходиться з текстом вебгіда</li>
+                <li>Власний пакет локальних ESLint-правил (`eslint-rules/index.cjs`) перевіряється окремою командою `npm run lint:rules`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/DESIGN.md" target="_blank" rel="noreferrer">DESIGN.md</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/design-system/package.json" target="_blank" rel="noreferrer">design-system/package.json</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/design-system/README.md" target="_blank" rel="noreferrer">design-system/README.md</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/design-system/tokens/colors.css" target="_blank" rel="noreferrer">design-system/tokens/colors.css</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/design-system/templates/preview/PreviewApp.tsx" target="_blank" rel="noreferrer">design-system/templates/preview/PreviewApp.tsx</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/src/app/design-system/page.tsx" target="_blank" rel="noreferrer">web/src/app/design-system/page.tsx</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/scripts/readme-art/build.mjs" target="_blank" rel="noreferrer">scripts/readme-art/build.mjs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">7</span>
+                <h3 class="feature-name">Однозапитове встановлення, пакування плагінів і багаторівнева CI-верифікація</h3>
+              </div>
+              <p>Спільна інсталяція у `~/.local/share/editonny` з лінками для Claude Code і Codex, збірка ZIP-архіву з SHA-256 та три джоби GitHub Actions.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Користувач може встановити або оновити навичку одним промптом в агенті або командою `python3 install.py --target both`, що створює спільну інсталяцію в `~/.local/share/editonny`, зберігає налаштування та робить резервну копію при оновленні, а `editonny.py doctor` і `media status` перевіряють середовище. `scripts/package.py` збирає плагінний ZIP із SHA-256 (включно з 79 кліпами, але без `web/`). CI-файл `.github/workflows/verify.yml` проганяє три джоби: `checks` (Node 22.13 та 24, `npm run check`, `npm run build`), `browser` (Playwright Chromium E2E) і `engine` (Python 3.11, `uv==0.13.0`, `ffmpeg`, `tesseract-ocr`, `test:engine`, `smoke_engine.py` та `EDITONNY_NATIVE_CONFORMANCE=1`).</div>
+              <ul class="clean-list">
+                <li>Примітка щодо глибини аналізу: через розмір архіву (~486 МБ із 3D-асетами й медіа) кеш завантажився в режимі `api-fallback` (README.md, package.json, verify.yml і повне дерево 2561 шляху)</li>
+                <li>Підтримує окремий контур графу проєкту (`scripts/project_graph.py`, команди `npm run graph:*`)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/install.py" target="_blank" rel="noreferrer">install.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/editonny.py" target="_blank" rel="noreferrer">editonny.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/.claude-plugin/marketplace.json" target="_blank" rel="noreferrer">.claude-plugin/marketplace.json</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/.codex-plugin/plugin.json" target="_blank" rel="noreferrer">.codex-plugin/plugin.json</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/.agents/plugins/marketplace.json" target="_blank" rel="noreferrer">.agents/plugins/marketplace.json</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/scripts/package.py" target="_blank" rel="noreferrer">scripts/package.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/scripts/smoke_engine.py" target="_blank" rel="noreferrer">scripts/smoke_engine.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/scripts/smoke_three.mjs" target="_blank" rel="noreferrer">scripts/smoke_three.mjs</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/scripts/project_graph.py" target="_blank" rel="noreferrer">scripts/project_graph.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/eslint-rules/index.cjs" target="_blank" rel="noreferrer">eslint-rules/index.cjs</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/.github/workflows/verify.yml" target="_blank" rel="noreferrer">.github/workflows/verify.yml</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Репозиторій поєднує портативну агентну навичку з локальним Python/FFmpeg-рушієм і веб-монорепозиторій npm (`web/` + `design-system/`). Ядро виконання зосереджене в `skills/editonny/`: декларативна інструкція `SKILL.md`, CLI-лаунчер `scripts/editonny.py`, ізольований через `uv` рушій `engine/` (хелпери нарізки, транскрибації, OCR, ONNX-трекінгу облич, браузерний прев&#39;ю-сервер і шаблон проєкту `project-template/` на HyperFrames + Three.js) та бібліотека `visuals/` зі 145 моушн-сценами й 79 відеокліпами. Надбудовою для користувачів є Next.js-гід `@editonny/web` і бібліотека компонентів `@editonny/design-system`, які ділять спільні токени `DESIGN.md` та каталог сцен, але розгортаються окремо на Vercel і не включаються у дистрибутивний ZIP-пакет плагіна.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/SKILL.md" target="_blank" rel="noreferrer">skills/editonny/SKILL.md</a></td><td>Основна точка входу для Claude Code (`/editonny`) і Codex (`$editonny`): інструкції встановлення, діалогу, планування монтажу й верифікації</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/install.py" target="_blank" rel="noreferrer">install.py</a></td><td>Інсталятор репозиторію (`python3 install.py --target both|claude|codex`): створює спільну інсталяцію в `~/.local/share/editonny` і симлінки в агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/editonny.py" target="_blank" rel="noreferrer">editonny.py</a></td><td>Кореневий Python-лаунчер (`python3 editonny.py doctor|guide`): діагностика середовища та локальний запуск вебгіда на порту 4173</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/scripts/editonny.py" target="_blank" rel="noreferrer">skills/editonny/scripts/editonny.py</a></td><td>Портативний CLI встановленої навички (`doctor`, `media status` та команди керування локальним рушієм)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/src/app/%5Blocale%5D/page.tsx" target="_blank" rel="noreferrer">web/src/app/[locale]/page.tsx</a></td><td>Головна сторінка локалізованого вебгіда `@editonny/web` (Next.js App Router, локалі `en-US`, `pt-BR`, `es`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/scripts/package.py" target="_blank" rel="noreferrer">scripts/package.py</a></td><td>Скрипт пакування дистрибутивного ZIP-архіву плагіна з SHA-256 контрольними сумами у `dist/`</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Портативна навичка та маніфести плагінів</strong>
+              <p style="margin-top:6px">Точки підключення до Claude Code і Codex, версіонування навички, інструкції встановлення та інтеграцій.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/SKILL.md" target="_blank" rel="noreferrer">skills/editonny/SKILL.md</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/VERSION" target="_blank" rel="noreferrer">skills/editonny/VERSION</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/scripts/editonny.py" target="_blank" rel="noreferrer">skills/editonny/scripts/editonny.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/references/setup.md" target="_blank" rel="noreferrer">skills/editonny/references/setup.md</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/references/integrations.md" target="_blank" rel="noreferrer">skills/editonny/references/integrations.md</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/.claude-plugin/marketplace.json" target="_blank" rel="noreferrer">.claude-plugin/marketplace.json</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/.codex-plugin/plugin.json" target="_blank" rel="noreferrer">.codex-plugin/plugin.json</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/.agents/plugins/marketplace.json" target="_blank" rel="noreferrer">.agents/plugins/marketplace.json</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Локальний рушій обробки медіа (Python + uv + FFmpeg)</strong>
+              <p style="margin-top:6px">Транскрибація, пословне вирівнювання, waveform-нарізка пауз і вдихів, субтитри з OCR, очищення звуку, ONNX-трекінг облич і аудит якості.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/WORKFLOW.md" target="_blank" rel="noreferrer">skills/editonny/engine/WORKFLOW.md</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/pyproject.toml" target="_blank" rel="noreferrer">skills/editonny/engine/pyproject.toml</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/intake.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/intake.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/transcribe.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/transcribe.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/align_words.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/align_words.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/breaths.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/breaths.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/tighten_cut.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/tighten_cut.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/waveform_cut.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/waveform_cut.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/assemble_cut.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/assemble_cut.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/render_cut.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/render_cut.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/captions.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/captions.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/assets_ocr/ocr_vision.swift" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/assets_ocr/ocr_vision.swift</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/track_faces.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/track_faces.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/person_cutout.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/person_cutout.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/compose_final.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/compose_final.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/quality_gate.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/quality_gate.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Каталог моушн-сцен, 2D/3D композиції та прев&#39;ю</strong>
+              <p style="margin-top:6px">145 моушн-сцен, 79 вбудованих відео, бібліотека 3D-об&#39;єктів, шаблон HyperFrames/Three.js і локальний сервер прев&#39;ю.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/visuals/catalog.json" target="_blank" rel="noreferrer">skills/editonny/visuals/catalog.json</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/visuals/apply.py" target="_blank" rel="noreferrer">skills/editonny/visuals/apply.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/visuals/engine.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/visuals/engine.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/visuals/registry.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/visuals/registry.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/project-template/hyperframes.json" target="_blank" rel="noreferrer">skills/editonny/engine/project-template/hyperframes.json</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/project-template/project.json" target="_blank" rel="noreferrer">skills/editonny/engine/project-template/project.json</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/project-template/build.py" target="_blank" rel="noreferrer">skills/editonny/engine/project-template/build.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/project-template/compositions/scenes/3d/three-scene.js" target="_blank" rel="noreferrer">skills/editonny/engine/project-template/compositions/scenes/3d/three-scene.js</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/helpers/preview_server.py" target="_blank" rel="noreferrer">skills/editonny/engine/helpers/preview_server.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/preview/index.html" target="_blank" rel="noreferrer">skills/editonny/engine/preview/index.html</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/preview/app.js" target="_blank" rel="noreferrer">skills/editonny/engine/preview/app.js</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Вебгід @editonny/web (Next.js)</strong>
+              <p style="margin-top:6px">Локалізований конструктор промптів, браузер каталогу 145 сцен і 54 прикладів, сторінка встановлення та E2E-тести Playwright.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/package.json" target="_blank" rel="noreferrer">web/package.json</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/next.config.ts" target="_blank" rel="noreferrer">web/next.config.ts</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/src/app/%5Blocale%5D/page.tsx" target="_blank" rel="noreferrer">web/src/app/[locale]/page.tsx</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/src/app/%5Blocale%5D/create/page.tsx" target="_blank" rel="noreferrer">web/src/app/[locale]/create/page.tsx</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/src/app/%5Blocale%5D/catalog/page.tsx" target="_blank" rel="noreferrer">web/src/app/[locale]/catalog/page.tsx</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/src/app/%5Blocale%5D/examples/page.tsx" target="_blank" rel="noreferrer">web/src/app/[locale]/examples/page.tsx</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/src/app/%5Blocale%5D/install/page.tsx" target="_blank" rel="noreferrer">web/src/app/[locale]/install/page.tsx</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/playwright.config.ts" target="_blank" rel="noreferrer">web/playwright.config.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Дизайн-система @editonny/design-system</strong>
+              <p style="margin-top:6px">Токени дизайну, бібліотека React-компонентів, шаблони прев&#39;ю, вітрина `/design-system` та генерація SVG-арту для README.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/DESIGN.md" target="_blank" rel="noreferrer">DESIGN.md</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/design-system/package.json" target="_blank" rel="noreferrer">design-system/package.json</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/design-system/README.md" target="_blank" rel="noreferrer">design-system/README.md</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/design-system/tokens/colors.css" target="_blank" rel="noreferrer">design-system/tokens/colors.css</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/design-system/templates/preview/PreviewApp.tsx" target="_blank" rel="noreferrer">design-system/templates/preview/PreviewApp.tsx</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/web/src/app/design-system/page.tsx" target="_blank" rel="noreferrer">web/src/app/design-system/page.tsx</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/scripts/readme-art/build.mjs" target="_blank" rel="noreferrer">scripts/readme-art/build.mjs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Інфраструктура збірки, пакування та верифікації</strong>
+              <p style="margin-top:6px">Монорепо-скрипти, власні ESLint-правила, граф проєкту, smoke-тести рушія та 3D-рендеру і GitHub Actions CI.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/package.json" target="_blank" rel="noreferrer">package.json</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/install.py" target="_blank" rel="noreferrer">install.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/editonny.py" target="_blank" rel="noreferrer">editonny.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/eslint-rules/index.cjs" target="_blank" rel="noreferrer">eslint-rules/index.cjs</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/scripts/package.py" target="_blank" rel="noreferrer">scripts/package.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/scripts/smoke_engine.py" target="_blank" rel="noreferrer">scripts/smoke_engine.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/scripts/smoke_three.mjs" target="_blank" rel="noreferrer">scripts/smoke_three.mjs</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/scripts/project_graph.py" target="_blank" rel="noreferrer">scripts/project_graph.py</a><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/.github/workflows/verify.yml" target="_blank" rel="noreferrer">.github/workflows/verify.yml</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Користувач формує запит у вебгіді (`web/`, обравши ціль, сцену й шлях до теки з футажем) або пише промпт напряму в Claude Code (`/editonny`) чи Codex (`$editonny`).</li>
+            <li>Навичка перевіряє локальну готовність (`editonny.py doctor`, `media status`), інспектує вихідні файли та пропонує повний набір параметрів монтажу, очікуючи підтвердження користувача.</li>
+            <li>Після погодження в `Downloads/editonny/date-title/project/` створюється проєкт `project.json`: локально виконуються транскрибація, пословне вирівнювання, очищення пауз/вдихів/помилок за waveform і підбір дублів.</li>
+            <li>За потреби підключаються рефреймінг із ONNX-трекінгом облич (`9:16`/`16:9`/`1:1`/`4:5`), кінетичні субтитри з локальною OCR-перевіркою (Apple Vision або Tesseract), аудіообробка й моушн-сцени з каталогу (HyperFrames + Three.js).</li>
+            <li>Користувач або агент перевіряє репрезентативний 8–15-секундний семпл (зокрема через локальний `preview_server.py`) і запускає перевірки якості (`audit_cut.py`, `verify_cut.py`, `quality_gate.py`).</li>
+            <li>Фінальний підтриманий рендер публікує в `Downloads/editonny/date-title/exports/` унікально названий MP4, файли субтитрів і відповідний маніфест верифікації, не змінюючи вихідний матеріал.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Основна документація проєкту: однозапитове встановлення, робочий процес, архітектура шарів, каталог 145 сцен і команди розробки/перевірки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Конфігурація npm-монорепозиторію (`design-system`, `web`) і 22 скрипти перевірки, тестів рушія/браузера/3D, лінтингу та README-арту</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/.github/workflows/verify.yml" target="_blank" rel="noreferrer">.github/workflows/verify.yml</a></td><td>CI-конвеєр GitHub Actions із трьома джобами: `checks` (Node 22/24), `browser` (Playwright Chromium) та `engine` (Python 3.11 + uv + FFmpeg + Tesseract)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/SKILL.md" target="_blank" rel="noreferrer">skills/editonny/SKILL.md</a></td><td>Інструкція агентної навички для Claude Code і Codex із повним регламентом монтажу та налаштування</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/install.py" target="_blank" rel="noreferrer">install.py</a></td><td>Інсталятор для реєстрації спільної інсталяції в `~/.local/share/editonny` і підключення до Codex / Claude Code</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/editonny.py" target="_blank" rel="noreferrer">editonny.py</a></td><td>Кореневий CLI-лаунчер для запуску діагностики та локального вебгіда</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/WORKFLOW.md" target="_blank" rel="noreferrer">skills/editonny/engine/WORKFLOW.md</a></td><td>Документація етапів локального рушія обробки, нарізки, субтитрів і рендеру</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/pyproject.toml" target="_blank" rel="noreferrer">skills/editonny/engine/pyproject.toml</a></td><td>Опис ізольованого Python-середовища рушія (Python `&gt;=3.10,&lt;3.14`, кероване через `uv` із lock-файлом)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/visuals/catalog.json" target="_blank" rel="noreferrer">skills/editonny/visuals/catalog.json</a></td><td>Реєстр каталогу 145 моушн-сцен і пов&#39;язаних медіа-ресурсів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/skills/editonny/engine/project-template/hyperframes.json" target="_blank" rel="noreferrer">skills/editonny/engine/project-template/hyperframes.json</a></td><td>Конфігурація рендерингу моушн-композицій HyperFrames у шаблоні проєкту</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/DESIGN.md" target="_blank" rel="noreferrer">DESIGN.md</a></td><td>Візуальний контракт і єдине джерело істини для токенів дизайн-системи та вебгіда</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/soumatheusgomes/editonny/blob/49714f2fba6eafb76b903376e1fe9f50b685506a/scripts/package.py" target="_blank" rel="noreferrer">scripts/package.py</a></td><td>Пакувальник дистрибутивного ZIP-архіву плагіна з SHA-256 і 79 вбудованими відеокліпами</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python 3 (uv-керований рушій)</span> <span class="badge badge-accent" style="margin:2px">FFmpeg / FFprobe</span> <span class="badge badge-accent" style="margin:2px">Next.js + React + TypeScript</span> <span class="badge badge-accent" style="margin:2px">HyperFrames + Three.js</span> <span class="badge badge-accent" style="margin:2px">ONNX (YuNet, Selfie Multiclass)</span> <span class="badge badge-accent" style="margin:2px">Apple Vision OCR (Swift) / Tesseract OCR</span> <span class="badge badge-accent" style="margin:2px">Playwright + Vitest + ESLint</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python 3.9+ (лаунчер); Python &gt;=3.10,&lt;3.14 через uv (рушій)</code> <code>Node.js ^22.13.0 || &gt;=24.0.0</code> <code>FFmpeg та ffprobe</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm (workspaces)</code> <code>uv</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Локальний FFmpeg / ffprobe</span> <span class="badge badge-sky" style="margin:2px">Локальний OCR (Apple Vision на macOS або Tesseract)</span> <span class="badge badge-sky" style="margin:2px">HyperFrames + Chromium (рендеринг моушн-сцен і Playwright-тести)</span> <span class="badge badge-sky" style="margin:2px">Vercel (деплой публічного вебгіда web/)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>NEXT_PUBLIC_SITE_URL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>EDITONNY_NATIVE_CONFORMANCE</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: soumatheusgomes/editonny (main @ 49714f2)</span>
+      <span>Останній коміт: 21 жовт. 2026 р. · Зібрано: 5 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>heygen-com/hyperframes — опис функцій і архітектури</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">AI-відеофреймворк (HTML-to-Video)</p>
+      <h1>heygen-com/hyperframes</h1>
+      <p class="lead">Open-source фреймворк та AI-відеоредактор від HeyGen (альтернатива Remotion на Apache 2.0), що перетворює звичайні HTML/CSS/JS-композиції на детерміновані MP4-відео через Chrome BeginFrame + FFmpeg, із ~450 готовими блоками, 9 Agent Skills і хмарним рендером на AWS Lambda та GCP Cloud Run.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Open-source AI-відеоредактор і фреймворк від HeyGen для створення, редагування та рендерингу детермінованих MP4-відео з HTML, CSS, JavaScript та медіа через CLI, агентів (Claude Code, Codex, Cursor) або Studio.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: Apache-2.0</span>
+        <span class="badge">★ 96 123</span>
+        <span class="badge">Гілка: main @ acd8514</span>
+        <span class="badge">Проаналізовано: 5 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://hyperframes.studio" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (8)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>HyperFrames будує відеопродакшен навколо нативного HTML: замість React-компонентів або пропрієтарних таймлайнів кожен ролик описується як `index.html` із `data-*`-атрибутами таймінгу й доріжок і підключає будь-який рушій анімацій (GSAP, CSS, Lottie, Three.js, Anime.js, WAAPI) через адаптери протоколу `window.__hf`. Монорепозиторій на Bun + TypeScript об&#39;єднує ядро компіляції та протоколу (`@hyperframes/core`, `@hyperframes/parsers`), статичний лінтер (`@hyperframes/lint`), рушій покадрового захоплення в headless Chrome (`@hyperframes/engine`), 6-етапний оркестратор рендеру (`@hyperframes/producer`), WebGL-переходи (`@hyperframes/shader-transitions`), вбудовуваний вебкомпонент `&lt;hyperframes-player&gt;`, CLI `hyperframes`, розподілені рендерери для AWS Lambda й GCP Cloud Run та набір агентних навичок для Claude Code, Codex, Cursor і Gemini CLI.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники та команди, які генерують відео програмно (продуктові демо, changelog-відео, візуалізації даних, персоналізований контент) без прив&#39;язки до React</li>
+            <li>Користувачі AI-агентів (Claude Code, Codex, Cursor, Gemini CLI), які створюють і перезбирають відео прямо в кодовій базі</li>
+            <li>Креатори та маркетологи, що монтують власні відео, додають кінетичні субтитри чи перетворюють Figma-макети й сайти на ролики</li>
+            <li>DevOps- та платформні інженери, які розгортають масштабований відеорендеринг на AWS Lambda, Google Cloud Run або в Docker</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#TypeScript</span><span class="tag">#HTML-to-Video</span><span class="tag">#GSAP</span><span class="tag">#Puppeteer</span><span class="tag">#FFmpeg</span><span class="tag">#WebGL</span><span class="tag">#AI Agents</span><span class="tag">#AWS Lambda</span><span class="tag">#Cloud Run</span><span class="tag">#Bun</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">HTML-нативний контракт композицій, еластичний таймінг і адаптери анімацій</h3>
+              </div>
+              <p>Описує відео як звичайний HTML-документ із `data-composition-id`, `data-start`, `data-duration`, `data-track-index` без обов&#39;язкового кроку збірки чи React.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `@hyperframes/core` (`compositionContract.ts`, `compiler/timingCompiler.ts`, `compiler/timingResolver.ts`) і `@hyperframes/parsers` парсять HTML та GSAP-таймлайни через AST (`acorn`), обчислюють тривалості, підтримують word-anchored еластичний таймінг, швидкісні рампи (`speedRamp.js`) і типізовані змінні композиції (`String`, `Number`, `Color`, `Boolean`, `Enum`, `Font`, `Image`). Через інтерфейс `FrameAdapter` (`adapters/gsap.ts`) будь-яка бібліотека анімацій підключається до єдиного seek-протоколу `window.__hf`.</div>
+              <ul class="clean-list">
+                <li>Один `index.html` одразу відтворюється у браузері без бандлера</li>
+                <li>Адаптивна синхронізація таймінгу за таймкодами слів диктора</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/core/src/index.ts" target="_blank" rel="noreferrer">packages/core/src/index.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/core/src/compositionContract.ts" target="_blank" rel="noreferrer">packages/core/src/compositionContract.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/core/src/compiler/timingCompiler.ts" target="_blank" rel="noreferrer">packages/core/src/compiler/timingCompiler.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/core/src/compiler/timingResolver.ts" target="_blank" rel="noreferrer">packages/core/src/compiler/timingResolver.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/core/src/adapters/gsap.ts" target="_blank" rel="noreferrer">packages/core/src/adapters/gsap.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/parsers/src/index.ts" target="_blank" rel="noreferrer">packages/parsers/src/index.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Детермінований 6-етапний рендеринг через Chrome BeginFrame та FFmpeg</h3>
+              </div>
+              <p>Гарантує побітово відтворюваний вивід (однакові кадри за однакового входу) із паралельним захопленням, адаптивним motion blur та ін&#39;єкцією відеокадрів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `executeRenderJob` у `@hyperframes/producer` (`renderOrchestrator.ts`) виконує 6 ізольованих етапів: `compile` (локалізація віддалених медіа/шрифтів у `htmlCompiler.ts`) → `probe` (визначення тривалості у браузері) → `extract videos` (попереднє вилучення відеокадрів для точної синхронізації) → `audio` (зведення аудіодоріжок) → `capture` (детерміноване захоплення через CDP BeginFrame або fallback-скриншоти в `@hyperframes/engine/src/services/frameCapture.ts` з адаптивним `motionBlur.ts` і пулом браузерів `browserManager.ts`) → `encode` + `assemble` через FFmpeg.</div>
+              <ul class="clean-list">
+                <li>Підтримка 4K-суперсемплінгу через DPR, HDR-виводу та детермінованого Docker-рендеру (`--docker`)</li>
+                <li>Паралельна нарізка кадрів між кількома воркерами (`--workers`) з автоматичним прибиранням ресурсів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/producer/src/index.ts" target="_blank" rel="noreferrer">packages/producer/src/index.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/producer/src/services/renderOrchestrator.ts" target="_blank" rel="noreferrer">packages/producer/src/services/renderOrchestrator.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/producer/src/services/htmlCompiler.ts" target="_blank" rel="noreferrer">packages/producer/src/services/htmlCompiler.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/engine/src/index.ts" target="_blank" rel="noreferrer">packages/engine/src/index.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/engine/src/services/frameCapture.ts" target="_blank" rel="noreferrer">packages/engine/src/services/frameCapture.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/engine/src/services/browserManager.ts" target="_blank" rel="noreferrer">packages/engine/src/services/browserManager.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/engine/src/services/motionBlur.ts" target="_blank" rel="noreferrer">packages/engine/src/services/motionBlur.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Багатоформатний експорт, параметризовані змінні та пакетний рендер</h3>
+              </div>
+              <p>Рендерить MP4, прозорі ProRes MOV і WebM, анімовані GIF, RGBA PNG-послідовності та HLS VOD-потоки, включно з масовою генерацією за JSON-даними.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Команда `hyperframes render` (`packages/cli/src/commands/render.ts`) будує план рендеру, запускає пре-рендерний лінт, застосовує значення змінних із `--variables` або `--variables-file`, а `batchRender.ts` (`--batch rows.json --output &quot;renders/{name}.mp4&quot;`) генерує окреме відео для кожного рядка даних на базі одного шаблону. Підтримується також релокація кешу кадрів (`--frames-cache-dir`) і перевизначення GPU/CPU-режиму.</div>
+              <ul class="clean-list">
+                <li>7 цільових форматів виводу: MP4, MOV (ProRes з альфою), WebM (з альфою), GIF, PNG-sequence, HLS VOD та HDR</li>
+                <li>Неінтерактивний JSON-вивід CLI, стійкий до закриття EPIPE у пайпах AI-агентів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/cli/src/cli.ts" target="_blank" rel="noreferrer">packages/cli/src/cli.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/cli/src/commands/render.ts" target="_blank" rel="noreferrer">packages/cli/src/commands/render.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/cli/src/commands/batchRender.ts" target="_blank" rel="noreferrer">packages/cli/src/commands/batchRender.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/cli/src/commands/capture.ts" target="_blank" rel="noreferrer">packages/cli/src/commands/capture.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Каталог ~450 блоків і компонентів, WebGL-переходи, VFX та корекція кольору</h3>
+              </div>
+              <p>Постачає бібліотеку готових редагованих вихідників (титри, кінетичні субтитри, графіки, мапи, 3D, курсори) плюс WebGL-шейдери, VFX-ланцюги й `.cube` LUT.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `hyperframes add &lt;name&gt;` (`packages/cli/src/commands/add.ts`) встановлює блоки та компоненти з каталогу прямо у проєкт як редагований код. `@hyperframes/shader-transitions` (`packages/shader-transitions/src/index.ts`) запускає WebGL-переходи та page-side композитинг на стиках кліпів, а `@hyperframes/core` описує декларативні ланцюги `data-vfx-chain` (`vfx.ts`) і систему корекції кольору (`colorGrading.ts`: колірні колеса, криві, HSL, `.cube` 3D LUT та HDR-to-SDR tone mapping).</div>
+              <ul class="clean-list">
+                <li>Понад 450 готових блоків і компонентів замість написання візуальних примітивів з нуля</li>
+                <li>Підтримка `.cube` LUT-файлів і декларативних колірних груп прямо в HTML</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/cli/src/commands/add.ts" target="_blank" rel="noreferrer">packages/cli/src/commands/add.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/shader-transitions/src/index.ts" target="_blank" rel="noreferrer">packages/shader-transitions/src/index.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/core/src/colorGrading.ts" target="_blank" rel="noreferrer">packages/core/src/colorGrading.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/core/src/vfx.ts" target="_blank" rel="noreferrer">packages/core/src/vfx.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Прев&#39;ю у браузері, `&lt;hyperframes-player&gt;`, слайдшоу та програмний SDK</h3>
+              </div>
+              <p>Забезпечує миттєвий живий перегляд із редагуванням таймлайну, вбудовуваний вебкомпонент плеєра, режим інтерактивних презентацій та SDK для вбудовування редактора.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `hyperframes preview` (`packages/cli/src/commands/preview.ts`) піднімає локальний Hono-сервер з автопроксіюванням важких кодеків (HEVC, ProRes, AV1), підтримкою фонового режиму (`--background`/`--status`/`--stop`) та інспекцією вибору для агентів (`--selection --json`). `@hyperframes/player` надає автономний web component `&lt;hyperframes-player&gt;` і підмодуль `./slideshow` (`packages/core/src/slideshow/index.ts`), а `@hyperframes/sdk` (`session.ts`, `index.ts`) реалізує модель документа, історію Undo/Redo, JSON Patch та адаптери збереження (memory, headless, fs, iframe).</div>
+              <ul class="clean-list">
+                <li>Спільний `@hyperframes/sdk` для Studio UI та сторонніх вбудованих відеоредакторів</li>
+                <li>Режим `/slideshow` створює інтерактивні презентації з нотатками доповідача та переходами</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/cli/src/commands/preview.ts" target="_blank" rel="noreferrer">packages/cli/src/commands/preview.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/player/package.json" target="_blank" rel="noreferrer">packages/player/package.json</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/core/src/slideshow/index.ts" target="_blank" rel="noreferrer">packages/core/src/slideshow/index.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/sdk/src/index.ts" target="_blank" rel="noreferrer">packages/sdk/src/index.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/sdk/src/session.ts" target="_blank" rel="noreferrer">packages/sdk/src/session.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Статичний лінтер композицій (`@hyperframes/lint`)</h3>
+              </div>
+              <p>Перевіряє HTML-композиції до запуску дорогого рендеру на помилки таймінгу, биті медіапосилання, небезпечні атрибути та перевищення лімітів розміру.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `@hyperframes/lint` (`hyperframeLinter.ts`, `project.ts`) без браузера аналізує HTML-розмітку, атрибути аудіо (`rules/audioAttributes.js`), URL-посилання медіа (`lintMediaUrls`) та структуру проєкту з урахуванням `.gitignore`/ignore-правил. Команда `hyperframes check` (`packages/cli/src/commands/check.ts`) і пре-рендерний хук у `render.ts` блокують рендер при критичних помилках (`shouldBlockRender`) і видають структуровані діагностичні підказки для агента.</div>
+              <ul class="clean-list">
+                <li>Ловить типові помилки генерації HTML ще до запуску Chrome та FFmpeg</li>
+                <li>Повертає структурований JSON-звіт для автоматичного самовиправлення агентом</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/lint/src/index.ts" target="_blank" rel="noreferrer">packages/lint/src/index.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/lint/src/hyperframeLinter.ts" target="_blank" rel="noreferrer">packages/lint/src/hyperframeLinter.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/cli/src/commands/check.ts" target="_blank" rel="noreferrer">packages/cli/src/commands/check.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">7</span>
+                <h3 class="feature-name">Розподілений хмарний рендеринг: AWS Lambda та Google Cloud Run</h3>
+              </div>
+              <p>Масштабує рендеринг довгих відео, розбиваючи таймлайн на незалежні чанки кадрів, які паралельно рендеряться у хмарі й збираються в один MP4.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `renderSpan` (`packages/producer/src/services/distributed/renderSpan.ts`) дозволяє рендерити довільний діапазон кадрів без дублювання оркестратора. `@hyperframes/aws-lambda` (`handler.ts`, `index.ts`, CDK construct у `./cdk`) використовує Step Functions + Lambda + S3 (планування → чанки → збірка) з клієнтським SDK (`renderToLambda`, `deploySite`, `computeRenderCost`). Симетричний `@hyperframes/gcp-cloud-run` (`server.ts`, `index.ts`) працює через Cloud Run + Google Workflows + GCS і постачає готовий Terraform-модуль, а CLI підключає їх командами `cloud.ts` та `cloudrun.ts`.</div>
+              <ul class="clean-list">
+                <li>Офіційні інфраструктурні модулі з коробки: AWS CDK для Lambda та Terraform для GCP Cloud Run</li>
+                <li>Вбудований підрахунок вартості рендеру (`computeRenderCost`) і контент-адресоване кешування в S3/GCS</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/producer/src/services/distributed/renderSpan.ts" target="_blank" rel="noreferrer">packages/producer/src/services/distributed/renderSpan.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/aws-lambda/src/index.ts" target="_blank" rel="noreferrer">packages/aws-lambda/src/index.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/aws-lambda/src/handler.ts" target="_blank" rel="noreferrer">packages/aws-lambda/src/handler.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/gcp-cloud-run/src/index.ts" target="_blank" rel="noreferrer">packages/gcp-cloud-run/src/index.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/gcp-cloud-run/src/server.ts" target="_blank" rel="noreferrer">packages/gcp-cloud-run/src/server.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/cli/src/commands/cloud.ts" target="_blank" rel="noreferrer">packages/cli/src/commands/cloud.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/cli/src/commands/cloudrun.ts" target="_blank" rel="noreferrer">packages/cli/src/commands/cloudrun.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">8</span>
+                <h3 class="feature-name">9 Agent Skills, `frame.md` та інтеграції з AI-кодинг агентами</h3>
+              </div>
+              <p>Навчає Claude Code, Codex, Cursor, Gemini CLI й інші агенти повного циклу виробництва відео — від планування й ремейку роликів до імпорту з Figma та міграції з Remotion.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Директорія `skills/` містить 6 базових навичок (`/hyperframes`, `/hyperframes-cli`, `/hyperframes-registry`, `/media-use`, `/reverse-any-video`, `/style-sampling`) і 3 додаткові (`/figma`, `/slideshow`, `/remotion-to-hyperframes`), які встановлюються через `npx skills add heygen-com/hyperframes`, `npx hyperframes skills update` або плагіни для Claude Code/Codex/Cursor. Окремо підтримується `frame.md` — адаптація бренд-системи `DESIGN.md` під відеокадр.</div>
+              <ul class="clean-list">
+                <li>`/reverse-any-video` відтворює довільне відео як редагований HyperFrames-проєкт із покадровою перевіркою</li>
+                <li>`/remotion-to-hyperframes` і `/figma` переносять існуючі проєкти та дизайн-макети у HTML-композиції</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/skills/hyperframes/SKILL.md" target="_blank" rel="noreferrer">skills/hyperframes/SKILL.md</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/skills/hyperframes-cli/SKILL.md" target="_blank" rel="noreferrer">skills/hyperframes-cli/SKILL.md</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/skills/hyperframes-registry/SKILL.md" target="_blank" rel="noreferrer">skills/hyperframes-registry/SKILL.md</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/skills/reverse-any-video/SKILL.md" target="_blank" rel="noreferrer">skills/reverse-any-video/SKILL.md</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/skills/figma/SKILL.md" target="_blank" rel="noreferrer">skills/figma/SKILL.md</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/skills/slideshow/SKILL.md" target="_blank" rel="noreferrer">skills/slideshow/SKILL.md</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/skills/remotion-to-hyperframes/SKILL.md" target="_blank" rel="noreferrer">skills/remotion-to-hyperframes/SKILL.md</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>HyperFrames побудований як Bun + TypeScript монорепозиторій (`packages/*`) із чітким розділенням відповідальності між шарами: чисті браузерно-безпечні парсери й лінтер (`@hyperframes/parsers`, `@hyperframes/lint`), ядро контракту композицій і таймінгу (`@hyperframes/core`), низькорівневий рушій захоплення кадрів Chrome/FFmpeg (`@hyperframes/engine`), 6-етапний оркестратор (`@hyperframes/producer`), вбудовувані плеєр і SDK (`@hyperframes/player`, `@hyperframes/sdk`), хмарні адаптери (`@hyperframes/aws-lambda`, `@hyperframes/gcp-cloud-run`) та CLI-оболонка `@hyperframes/cli`, яка об&#39;єднує всі сценарії локальної розробки й роботи AI-агентів.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/cli/src/cli.ts" target="_blank" rel="noreferrer">packages/cli/src/cli.ts</a></td><td>Головний CLI-бінарник `hyperframes` (на базі `citty`): команди `init`, `preview`, `render`, `check`, `add`, `cloud`, `cloudrun`, `capture`, `skills`.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/core/src/index.ts" target="_blank" rel="noreferrer">packages/core/src/index.ts</a></td><td>Ядро `@hyperframes/core`: контракт композицій, компілятор таймінгу, адаптери анімації, змінні, корекція кольору, VFX та runtime-скрипти.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/producer/src/index.ts" target="_blank" rel="noreferrer">packages/producer/src/index.ts</a></td><td>Програмний API рендерингу (`executeRenderJob`, `renderSpan`, локалізація асетів, file server).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/engine/src/index.ts" target="_blank" rel="noreferrer">packages/engine/src/index.ts</a></td><td>Низькорівневий рушій захоплення сторінки у відео через Puppeteer CDP BeginFrame, пул браузерів і обгортки FFmpeg.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/sdk/src/index.ts" target="_blank" rel="noreferrer">packages/sdk/src/index.ts</a></td><td>Програмний SDK для редагування композицій (`openComposition`, історія, патчі, адаптери збереження й прев&#39;ю).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/aws-lambda/src/index.ts" target="_blank" rel="noreferrer">packages/aws-lambda/src/index.ts</a></td><td>Хендлер і клієнтський SDK для розподіленого рендеру на AWS Lambda + Step Functions.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/gcp-cloud-run/src/index.ts" target="_blank" rel="noreferrer">packages/gcp-cloud-run/src/index.ts</a></td><td>HTTP-сервер і клієнтський SDK для розподіленого рендеру на Google Cloud Run + Workflows.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Ядро композицій, парсери та лінтер</strong>
+              <p style="margin-top:6px">Парсинг HTML/GSAP (Acorn), компіляція таймінгу й змінних, правила корекції кольору, VFX-ланцюгів і пре-рендерна валідація.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/core/src/index.ts" target="_blank" rel="noreferrer">packages/core/src/index.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/core/src/compositionContract.ts" target="_blank" rel="noreferrer">packages/core/src/compositionContract.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/core/src/compiler/timingCompiler.ts" target="_blank" rel="noreferrer">packages/core/src/compiler/timingCompiler.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/parsers/src/index.ts" target="_blank" rel="noreferrer">packages/parsers/src/index.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/lint/src/hyperframeLinter.ts" target="_blank" rel="noreferrer">packages/lint/src/hyperframeLinter.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Рушій захоплення та оркестратор рендеру</strong>
+              <p style="margin-top:6px">6-етапний конвеєр від локалізації HTML і вилучення відеокадрів до CDP BeginFrame захоплення, motion blur, кодування та зведення звуку.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/engine/src/services/frameCapture.ts" target="_blank" rel="noreferrer">packages/engine/src/services/frameCapture.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/engine/src/services/browserManager.ts" target="_blank" rel="noreferrer">packages/engine/src/services/browserManager.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/engine/src/services/motionBlur.ts" target="_blank" rel="noreferrer">packages/engine/src/services/motionBlur.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/producer/src/services/renderOrchestrator.ts" target="_blank" rel="noreferrer">packages/producer/src/services/renderOrchestrator.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/producer/src/services/htmlCompiler.ts" target="_blank" rel="noreferrer">packages/producer/src/services/htmlCompiler.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/producer/src/services/distributed/renderSpan.ts" target="_blank" rel="noreferrer">packages/producer/src/services/distributed/renderSpan.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>CLI, прев&#39;ю та каталог блоків</strong>
+              <p style="margin-top:6px">Командний рядок для людей і AI-агентів, локальний preview-сервер на Hono, інсталяція ~450 блоків каталогу й пакетний рендер.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/cli/src/cli.ts" target="_blank" rel="noreferrer">packages/cli/src/cli.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/cli/src/commands/render.ts" target="_blank" rel="noreferrer">packages/cli/src/commands/render.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/cli/src/commands/preview.ts" target="_blank" rel="noreferrer">packages/cli/src/commands/preview.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/cli/src/commands/add.ts" target="_blank" rel="noreferrer">packages/cli/src/commands/add.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/cli/src/commands/batchRender.ts" target="_blank" rel="noreferrer">packages/cli/src/commands/batchRender.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Плеєр, SDK та WebGL-переходи</strong>
+              <p style="margin-top:6px">Вебкомпонент `&lt;hyperframes-player&gt;`, режим слайдшоу, SDK-модель документа та page-side WebGL-переходи на стиках сцен.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/player/package.json" target="_blank" rel="noreferrer">packages/player/package.json</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/sdk/src/index.ts" target="_blank" rel="noreferrer">packages/sdk/src/index.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/sdk/src/session.ts" target="_blank" rel="noreferrer">packages/sdk/src/session.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/shader-transitions/src/index.ts" target="_blank" rel="noreferrer">packages/shader-transitions/src/index.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Хмарні рендерери та екосистема Agent Skills</strong>
+              <p style="margin-top:6px">Розподілений рендер на AWS Lambda та GCP Cloud Run і 9 спеціалізованих навичок для AI-кодинг агентів.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/aws-lambda/src/handler.ts" target="_blank" rel="noreferrer">packages/aws-lambda/src/handler.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/gcp-cloud-run/src/server.ts" target="_blank" rel="noreferrer">packages/gcp-cloud-run/src/server.ts</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/skills/hyperframes/SKILL.md" target="_blank" rel="noreferrer">skills/hyperframes/SKILL.md</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/skills/reverse-any-video/SKILL.md" target="_blank" rel="noreferrer">skills/reverse-any-video/SKILL.md</a><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/skills/figma/SKILL.md" target="_blank" rel="noreferrer">skills/figma/SKILL.md</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач або AI-агент створює/редагує HTML-композицію (`index.html` + медіа + CSS/GSAP/Lottie/Three.js), за потреби додаючи блоки каталогу (`hyperframes add`).</li>
+            <li>2. `@hyperframes/lint` (`hyperframes check` або пре-рендерний крок) перевіряє розмітку, таймінг і посилання на медіа без запуску браузера.</li>
+            <li>3. У `@hyperframes/producer` (`renderOrchestrator.ts`) етап `compile` локалізує віддалені медіа й шрифти та розгортає змінні композиції, а `probe` визначає фактичну тривалість у браузері.</li>
+            <li>4. Етапи `extract videos` та `audio` попередньо вилучають відеокадри (для покадрової ін&#39;єкції) та зводять аудіодоріжки через FFmpeg.</li>
+            <li>5. Етап `capture` у `@hyperframes/engine` (`frameCapture.ts`) крокує по таймлайну через `window.__hf`, детерміновано знімає кожен кадр у headless Chrome (BeginFrame + motion blur + WebGL-переходи) локально в кілька воркерів або розподілено через AWS Lambda / GCP Cloud Run.</li>
+            <li>6. Етапи `encode` та `assemble` кодують відеопотік через FFmpeg і зводять його з аудіо у фінальний MP4, ProRes MOV, WebM, GIF, PNG-послідовність або HLS VOD.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Кореневий Bun workspace монорепозиторію, скрипти збірки всіх пакетів, лінтингу, генерації каталогу й тестування.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/cli/src/cli.ts" target="_blank" rel="noreferrer">packages/cli/src/cli.ts</a></td><td>Точка входу CLI `hyperframes` із захистом від EPIPE, швидким `--version` та реєстрацією всіх підкоманд.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/cli/src/commands/render.ts" target="_blank" rel="noreferrer">packages/cli/src/commands/render.ts</a></td><td>Реалізація `hyperframes render`: формати виводу, 4K/HDR, змінні, Docker-рендер і багатоворкерний запуск.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/core/src/index.ts" target="_blank" rel="noreferrer">packages/core/src/index.ts</a></td><td>Публічний API `@hyperframes/core`: контракт композиції, компілятори таймінгу, адаптери анімації, колір і VFX.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/engine/src/services/frameCapture.ts" target="_blank" rel="noreferrer">packages/engine/src/services/frameCapture.ts</a></td><td>Сервіс детермінованого захоплення кадрів із Puppeteer через CDP BeginFrame і протокол `window.__hf`.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/producer/src/services/renderOrchestrator.ts" target="_blank" rel="noreferrer">packages/producer/src/services/renderOrchestrator.ts</a></td><td>Головний 6-етапний оркестратор рендеру (`compile` → `probe` → `extract` → `audio` → `capture` → `encode`/`assemble`).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/lint/src/hyperframeLinter.ts" target="_blank" rel="noreferrer">packages/lint/src/hyperframeLinter.ts</a></td><td>Статичний лінтер HTML-композицій для виявлення помилок до запуску браузера.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/shader-transitions/src/index.ts" target="_blank" rel="noreferrer">packages/shader-transitions/src/index.ts</a></td><td>Бібліотека WebGL-переходів і page-side композитингу між сценами.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/sdk/src/index.ts" target="_blank" rel="noreferrer">packages/sdk/src/index.ts</a></td><td>SDK для програмного редагування HyperFrames-документів, Undo/Redo та інтеграції прев&#39;ю.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/aws-lambda/src/index.ts" target="_blank" rel="noreferrer">packages/aws-lambda/src/index.ts</a></td><td>Адаптер і SDK розподіленого рендерингу на AWS Lambda + Step Functions + S3.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/packages/gcp-cloud-run/src/index.ts" target="_blank" rel="noreferrer">packages/gcp-cloud-run/src/index.ts</a></td><td>Адаптер і SDK розподіленого рендерингу на Google Cloud Run + Workflows + GCS.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/heygen-com/hyperframes/blob/acd8514bad3d9e76ee16bb3def678d3ddcd6427b/skills/hyperframes/SKILL.md" target="_blank" rel="noreferrer">skills/hyperframes/SKILL.md</a></td><td>Головна агентна навичка з контрактом рендерингу та робочим циклом для Claude Code, Codex і Cursor.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Node.js</span> <span class="badge badge-accent" style="margin:2px">Bun</span> <span class="badge badge-accent" style="margin:2px">HTML / CSS / JS</span> <span class="badge badge-accent" style="margin:2px">GSAP</span> <span class="badge badge-accent" style="margin:2px">Puppeteer (Chrome BeginFrame)</span> <span class="badge badge-accent" style="margin:2px">FFmpeg</span> <span class="badge badge-accent" style="margin:2px">WebGL</span> <span class="badge badge-accent" style="margin:2px">Hono</span> <span class="badge badge-accent" style="margin:2px">AWS Lambda / GCP Cloud Run</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js &gt;=22.19</code> <code>Bun 1.4.4</code> <code>Headless Chrome / Chromium</code> <code>FFmpeg</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>bun</code> <code>npm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Local Hono Preview Server (`hyperframes preview`)</span> <span class="badge badge-sky" style="margin:2px">AWS Lambda + Step Functions + S3 (опціонально)</span> <span class="badge badge-sky" style="margin:2px">Google Cloud Run + Workflows + GCS (опціонально)</span> <span class="badge badge-sky" style="margin:2px">Docker (детермінований рендер, опціонально)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>GEMINI_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: heygen-com/hyperframes (main @ acd8514)</span>
+      <span>Останній коміт: 5 груд. 2026 р. · Зібрано: 5 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

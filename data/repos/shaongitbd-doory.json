@@ -1,0 +1,443 @@
+{
+  "slug": "shaongitbd-doory",
+  "repo": {
+    "fullName": "shaongitbd/doory",
+    "owner": "shaongitbd",
+    "name": "doory",
+    "url": "https://github.com/shaongitbd/doory",
+    "homepage": "https://doory.art",
+    "description": "Open source canva alternative",
+    "language": "TypeScript",
+    "license": "Attribution Assurance License",
+    "stars": 3110,
+    "topics": [
+      "canva-alternative",
+      "collaborative-editing",
+      "design-editor",
+      "design-tool",
+      "django",
+      "fabricjs",
+      "graphic-design",
+      "mcp-server",
+      "open-source",
+      "react",
+      "self-hosted",
+      "typescript",
+      "yjs"
+    ],
+    "defaultBranch": "main",
+    "commit": "db58b070afadb4c8cbfc649b51eebf7ced6f8e50",
+    "pushedAt": "2026-12-06T07:38:13Z",
+    "analyzedAt": "2026-12-06T09:07:24Z"
+  },
+  "summary": {
+    "headline": "Self-hosted відкрита альтернатива Canva на React 19 + Fabric.js і Django + PostgreSQL із реальним співавторством через Yjs CRDT, анімацією/відеоекспортом, бренд-кітами та вбудованим HTTP MCP-сервером",
+    "overview": "Doory — це повнофункціональний браузерний редактор графічного дизайну для self-hosting (постери, соцмережі, презентації, запрошення, резюме, візитівки, YouTube-прев'ю), який працює без платних тарифів, реклами й обов'язкової реєстрації (гості редагують локально в браузері, а вхід у систему переносить проєкти на сервер). Фронтенд (React 19, TypeScript, Vite, Fabric.js 7, Yjs, Zustand, ONNX Runtime Web, mp4-muxer/webm-muxer/gifenc/jsPDF) забезпечує редагування шарів, викривлений текст, ~27 500 елементів, 27 анімацій входу/виходу, 16 переходів, аудіодоріжки й озвучення, режим презентації та клієнтське видалення фону. Бекенд на Django 6 + DRF + Channels + pycrdt + PostgreSQL (із опційними Redis, S3 і OIDC/Google SSO) додає реальне співавторство через WebSockets, ізольований серверний експорт у Chromium (PNG/JPG/WebP/AVIF, SVG, print PDF із вильотами, буклети, MP4/WebM/GIF), пакетне заповнення шаблонів (`fill`/`bulk-fill`), еталонний CPU AI-сервер видалення фону та stateless HTTP MCP-сервер на `/mcp` із персональними токенами доступу.",
+    "category": "Графічний дизайн і веб-редактори",
+    "audience": [
+      "Дизайнери, маркетологи та контент-команди, яким потрібна безкоштовна self-hosted альтернатива Canva без підписок і реклами",
+      "Компанії та організації, що потребують бренд-кітів, спільного редагування в реальному часі, OIDC SSO та контролю над зберіганням даних (локально або S3)",
+      "Розробники й AI-інженери, які автоматизують генерацію банерів, презентацій і друкованих макетів через REST API (`bulk-fill`) або HTTP MCP-сервер (Claude, Cursor)",
+      "Ентузіасти self-hosting, які розгортають повноцінну дизайн-студію однією командою через Docker Compose або systemd + nginx"
+    ],
+    "tags": [
+      "canva-alternative",
+      "graphic-design",
+      "fabricjs",
+      "yjs",
+      "django",
+      "react",
+      "mcp-server",
+      "self-hosted",
+      "collaborative-editing",
+      "video-export"
+    ]
+  },
+  "features": [
+    {
+      "name": "Повноцінний браузерний дизайн-редактор на Fabric.js 7 із підтримкою гостьового режиму",
+      "summary": "Багатосторінкове полотно, шари, ~27 500 векторних елементів, викривлений текст, бренд-кіти, фотофільтри та режим високої контрастності.",
+      "howItWorks": "Фронтенд у frontend/src/editor/ (771 файл на React 19, TypeScript, Fabric.js 7, Zustand і TanStack Query) об'єднує ліву панель інструментів, контекстну верхню панель, менеджер шарів, групи, розумні напрямні, лінійки, кілька сторінок різного розміру в одному дизайні та миттєвий ресайз формату. Гості починають редагувати без акаунта (дані зберігаються в браузері), а після реєстрації локальні дизайни переносяться на сервер в один крок. Бекенд-додатки elements, fonts і brand синхронізують пакети ~27 500 іконок/ілюстрацій, каталог відкритих шрифтів і корпоративні бренд-кіти (кольори, шрифти, логотипи).",
+      "files": [
+        "README.md",
+        "frontend/package.json",
+        "frontend/src/editor/EditorApp.tsx",
+        "frontend/src/editor/EditorProvider.tsx",
+        "frontend/src/editor/commands.ts",
+        "backend/apps/elements/packsync.py",
+        "backend/apps/fonts/sync.py",
+        "backend/apps/brand/models.py"
+      ],
+      "highlights": [
+        "10 стартових редагованих шаблонів із відкритими шрифтами та CC0-фото, плюс керування власними шаблонами в адмінці Django (django-unfold)",
+        "Вбудована генерація QR-кодів, клієнтське видалення фону (ONNX Runtime Web), 2×–4× апскейл та пошук стокових фото/відео/звуків (Unsplash, Pexels, Pixabay, Freesound)"
+      ]
+    },
+    {
+      "name": "Анімація, аудіодоріжки, режим презентації та клієнтський/серверний експорт",
+      "summary": "27 анімацій входу/виходу, 12 акцентних ефектів, 16 переходів сторінок, 112 CC0-аудіоасетів та експорт у 8 форматів включно з print PDF і відео.",
+      "howItWorks": "У браузері анімації, 24 музичні лупи, 88 звукових ефектів і запис дикторського голосу експортуються клієнтськи через jsPDF, gifenc, mp4-muxer і webm-muxer, а також відтворюються у режимі презентації (нотатки спікера, таймер, автовідтворення, друге вікно доповідача). Для автоматизації та MCP бекенд backend/apps/exports/chromium_worker.py запускає короткоживучий ізольований процес Playwright Chromium (із блокуванням сторонніх мережевих запитів і DNS), який відкриває сторінку рендеру редактора render.html та генерує піксельно ідентичні PNG/JPG/WebP/AVIF, SVG, PDF, друковані PDF із вильотами/мітками обрізки/буклетним спуском (imposition.py), MP4, WebM і GIF.",
+      "files": [
+        "backend/apps/exports/chromium_worker.py",
+        "backend/apps/exports/renderer.py",
+        "backend/apps/exports/imposition.py",
+        "backend/apps/assets/freesound.py",
+        "backend/apps/assets/stock.py"
+      ],
+      "highlights": [
+        "Жорстка мережева ізоляція воркера експорту (--host-resolver-rules, без WebRTC, без редиректів на /media/ і /static/) захищає сервер від SSRF",
+        "Підтримка оптимізаторів зображень (вбудованих, TinyPNG, Kraken, кастомних HTTP) прямо в конвеєрі експорту"
+      ]
+    },
+    {
+      "name": "Спільне редагування в реальному часі на базі Yjs + pycrdt і Django Channels",
+      "summary": "Безконфліктна синхронізація дизайнів, закріплені коментарі, історія версій та гнучкі посилання спільного доступу.",
+      "howItWorks": "Окремий ASGI-сервіс realtime (uvicorn + backend/doory/asgi.py) приймає WebSocket-з'єднання через RealtimeOriginValidator та AuthMiddlewareStack, забезпечуючи синхронізацію стану дизайну між браузером (Yjs + y-protocols) і сервером (pycrdt у backend/apps/collab/crdt.py, room.py, consumers.py). Підтримуються посилання перегляду/коментування/редагування з опційним паролем, захист від перебору паролів і токен-бакет ліміти, а підключення Redis (channels-redis) дозволяє масштабувати сервіс на кілька воркерів і миттєво відображати зміни з MCP чи REST API у відкритих редакторах.",
+      "files": [
+        "backend/doory/asgi.py",
+        "backend/apps/collab/consumers.py",
+        "backend/apps/collab/crdt.py",
+        "backend/apps/collab/room.py",
+        "backend/apps/designs/models.py"
+      ],
+      "highlights": [
+        "Крос-інтероперабельні тести між Node.js Yjs-клієнтом (yjs_client.mjs) і Python pycrdt-бекендом плюс fuzz-тестування відтворення змін",
+        "Обмеження пам'яті контейнера realtime (mem_limit: 2g) і сувора перевірка Origin проти cross-site WebSocket hijacking"
+      ]
+    },
+    {
+      "name": "Вбудований HTTP MCP-сервер (`/mcp`) і пакетне заповнення шаблонів (`bulk-fill`)",
+      "summary": "Повне керування дизайнами, векторною графікою, бекапами `.doory` та експортом із Claude, Cursor і будь-яких HTTP MCP-клієнтів.",
+      "howItWorks": "Окремий stateless ASGI-процес backend/doory/mcp_asgi.py на базі офіційного пакету mcp (Streamable HTTP) піднімає сервер на `/mcp`, захищений персональними токенами доступу з гранулярними скоупами (apps/apitokens/scopes.py: читання, редагування, кошик, завантаження, коментарі, бренд-кіти, посилання спільного доступу) і перевіркою DNS rebinding. Асистенти можуть створювати й редагувати сторінки, малювати кастомні багатокроківні SVG-вектори (`add_vector`), шукати елементи/шрифти/стоки, експортувати файли та буклети (`export_design`), переносити архіви `.doory` (`export_project_backup`/`import_project_backup`) і масово заповнювати шаблони за ключами полів (`fill_design`, `bulk_fill` або REST `/api/v1/designs/{id}/bulk-fill/`).",
+      "files": [
+        "docs/self-hosting/mcp.md",
+        "backend/doory/mcp_asgi.py",
+        "backend/apps/mcp/server.py",
+        "backend/apps/mcp/auth.py",
+        "backend/apps/mcp/tools/designs.py",
+        "backend/apps/mcp/tools/export.py",
+        "backend/apps/mcp/tools/project_backups.py",
+        "backend/apps/apitokens/models.py",
+        "backend/apps/apitokens/scopes.py",
+        "backend/apps/designs/edits.py",
+        "backend/apps/designs/project_archive.py"
+      ],
+      "highlights": [
+        "Кожна правка через MCP автоматично зберігає попередню версію дизайну, а зміна пароля користувача миттєво відкликає всі API-токени",
+        "Підтримка ресурсів `doory://designs/{id}` і живого відображення змін у відкритих вікнах редактора"
+      ]
+    },
+    {
+      "name": "Контракт AI-провайдерів і еталонний self-hosted AI-сервер видалення фону",
+      "summary": "Уніфікований OpenAPI-контракт для серверних AI-задач із шифруванням секретів (Fernet/HKDF), квотами та відкритим ONNX-сервером.",
+      "howItWorks": "Додаток backend/apps/ai/ керує каталогом серверних AI-провайдерів (зашифровані ключі у backend/apps/ai/secrets.py, квоти, кеш результатів, логування викликів AICall, тротлінг). Для повністю локальної роботи без зовнішніх хмар у deploy/ai-server/app.py постачається еталонний FastAPI-сервер на CPU (ONNX Runtime), що реалізує OpenAPI-контракт backend/apps/ai/contract/openapi.yaml і підтримує 4 відкриті моделі видалення фону (isnet-general-use, u2net, u2netp, birefnet-general-lite) під Apache-2.0 / MIT.",
+      "files": [
+        "backend/apps/ai/services.py",
+        "backend/apps/ai/secrets.py",
+        "backend/apps/ai/contract/openapi.yaml",
+        "deploy/ai-server/app.py"
+      ],
+      "highlights": [
+        "Прозоре позначення моделей, що надсилають дані назовні (`sends_offsite`), і попередження користувача перед викликом через MCP",
+        "Безпечний захист зображень до 12 000 px / 80 Мп і обмеження одночасних AI-запитів на користувача"
+      ]
+    },
+    {
+      "name": "Готовий self-hosting стек: Docker Compose, systemd, OIDC/Google SSO та S3",
+      "summary": "Продумане розгортання з ізольованими сервісами (API, Realtime, MCP, Nginx, PostgreSQL, опційний Redis) і корпоративною автентифікацією.",
+      "howItWorks": "docker-compose.yml піднімає PostgreSQL 16, Django API (gunicorn), WebSocket-сервіс realtime (uvicorn), профільний MCP-сервер (`COMPOSE_PROFILES=mcp`), опційний Redis (`--profile redis`) і nginx-фронтенд, який роздає SPA й проксує `/api/`, WebSockets і `/mcp`. Для розгортання без Docker надаються systemd-юніти (`deploy/doory-*.service`) і `deploy/nginx.conf`, а також підтримка Railway. Підсистема backend/apps/accounts/ підтримує локальну реєстрацію з верифікацією email, блокування після невдалих входів, Google Sign-In та довільний OpenID Connect (OIDC) із перевіркою JWT (RSA/EC/EdDSA), а django-storages + boto3 дозволяють винести медіа в будь-яке S3-сумісне сховище.",
+      "files": [
+        "docker-compose.yml",
+        ".env.example",
+        "Makefile",
+        "deploy/nginx.conf",
+        "backend/apps/accounts/oidc.py",
+        "backend/apps/accounts/google.py"
+      ],
+      "highlights": [
+        "Окремі Docker build-аргументи дозволяють гнучко вмикати чи вимикати Chromium, FFmpeg і оптимізатори зображень",
+        "Attribution Assurance License дозволяє безкоштовне комерційне використання й хостинг за умови збереження ліцензії, NOTICE та видимої згадки автора"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Doory побудовано як двокомпонентну full-stack платформу (`frontend/` + `backend/`), розгорнуту за єдиним nginx-проксі. SPA-фронтенд на React 19 + Fabric.js 7 відповідає за інтерактивний дизайн-редактор, локальний гостьовий режим, клієнтську генерацію експортів і синхронізацію через Yjs, тоді як Django-бекенд розділений на 15 доменних додатків (`accounts`, `designs`, `assets`, `elements`, `fonts`, `brand`, `gallery`, `sharing`, `exports`, `collab`, `presets`, `apitokens`, `ai`, `mcp`, `core`) і запускається у трьох спеціалізованих процесах: REST API (gunicorn), WebSocket CRDT-сервер (uvicorn `doory.asgi`) та stateless HTTP MCP-сервер (uvicorn `doory.mcp_asgi`). Спільним сховищем слугують PostgreSQL, локальні томи або S3 і опційний Redis.",
+    "entryPoints": [
+      {
+        "path": "frontend/src/main.tsx",
+        "role": "Точка входу SPA-фронтенду Doory (React 19 + Vite)"
+      },
+      {
+        "path": "frontend/src/App.tsx",
+        "role": "Кореневий компонент вебзастосунку з провайдерами, маршрутизатором і обробкою офлайн-стану"
+      },
+      {
+        "path": "frontend/src/editor/EditorApp.tsx",
+        "role": "Головна точка входу інтерактивного графічного редактора на Fabric.js 7"
+      },
+      {
+        "path": "backend/manage.py",
+        "role": "CLI-точка входу Django для міграцій, створення суперкористувача та команд синхронізації стартового контенту (шрифтів, елементів, аудіо, шаблонів)"
+      },
+      {
+        "path": "backend/doory/urls.py",
+        "role": "Головний маршрутизатор REST API (`/api/v1/*`), адмінки Django та sitemap"
+      },
+      {
+        "path": "backend/doory/asgi.py",
+        "role": "ASGI-точка входу для WebSocket-сервісу реального співавторства (Django Channels + Yjs/pycrdt)"
+      },
+      {
+        "path": "backend/doory/mcp_asgi.py",
+        "role": "Окрема stateless ASGI-точка входу для HTTP MCP-сервера на `/mcp`"
+      },
+      {
+        "path": "deploy/ai-server/app.py",
+        "role": "Точка входу еталонного FastAPI AI-сервера видалення фону на ONNX Runtime"
+      }
+    ],
+    "components": [
+      {
+        "name": "Фронтенд-редактор і клієнтські рушії (frontend/)",
+        "role": "Реалізує полотно Fabric.js 7, шари, анімації, аудіо, режим презентації, клієнтський експорт (PDF/MP4/WebM/GIF), ONNX-видалення фону та Yjs-клієнт",
+        "files": [
+          "frontend/package.json",
+          "frontend/src/main.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/app/router.tsx",
+          "frontend/src/editor/EditorApp.tsx",
+          "frontend/src/editor/EditorProvider.tsx",
+          "frontend/src/editor/commands.ts"
+        ]
+      },
+      {
+        "name": "Ядро REST API, дизайни, асети та каталоги (backend/apps/)",
+        "role": "Керує проєктами, папками, версіями, архівами `.doory`, бренд-кітами, стоковими медіа, 27.5k елементів, шрифтами та автентифікацією (Google/OIDC)",
+        "files": [
+          "backend/doory/urls.py",
+          "backend/apps/designs/models.py",
+          "backend/apps/designs/edits.py",
+          "backend/apps/designs/project_archive.py",
+          "backend/apps/assets/stock.py",
+          "backend/apps/assets/freesound.py",
+          "backend/apps/elements/packsync.py",
+          "backend/apps/fonts/sync.py",
+          "backend/apps/brand/models.py",
+          "backend/apps/accounts/oidc.py",
+          "backend/apps/accounts/google.py"
+        ]
+      },
+      {
+        "name": "Реальне співавторство (backend/apps/collab)",
+        "role": "Синхронізує Yjs CRDT-документи через pycrdt і WebSockets із перевіркою прав доступу, лімітами та опційним Redis-шаром",
+        "files": [
+          "backend/doory/asgi.py",
+          "backend/apps/collab/consumers.py",
+          "backend/apps/collab/crdt.py",
+          "backend/apps/collab/room.py"
+        ]
+      },
+      {
+        "name": "Ізольований серверний експорт (backend/apps/exports)",
+        "role": "Рендерить сторінки дизайну в ізольованому Playwright Chromium у PNG/JPG/WebP/AVIF, SVG, print PDF, буклети, MP4/WebM та GIF",
+        "files": [
+          "backend/apps/exports/chromium_worker.py",
+          "backend/apps/exports/renderer.py",
+          "backend/apps/exports/imposition.py"
+        ]
+      },
+      {
+        "name": "MCP-сервер і персональні API-токени (apps/mcp + apps/apitokens)",
+        "role": "Надає AI-асистентам Streamable HTTP MCP-інтерфейс на `/mcp` із гранулярними скоупами токенів, ресурсами та інструментами редагування й експорту",
+        "files": [
+          "backend/doory/mcp_asgi.py",
+          "backend/apps/mcp/server.py",
+          "backend/apps/mcp/auth.py",
+          "backend/apps/mcp/tools/designs.py",
+          "backend/apps/mcp/tools/export.py",
+          "backend/apps/mcp/tools/project_backups.py",
+          "backend/apps/apitokens/models.py",
+          "backend/apps/apitokens/scopes.py"
+        ]
+      },
+      {
+        "name": "AI-підсистема та інфраструктура розгортання (apps/ai + deploy/)",
+        "role": "Оркеструє серверних AI-провайдерів із шифруванням секретів і квотами, постачає еталонний ONNX AI-сервер, Docker Compose та nginx-конфігурацію",
+        "files": [
+          "backend/apps/ai/services.py",
+          "backend/apps/ai/secrets.py",
+          "backend/apps/ai/contract/openapi.yaml",
+          "deploy/ai-server/app.py",
+          "deploy/nginx.conf",
+          "docker-compose.yml"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач відкриває Doory у браузері (через nginx на порті 8080) і працює або в локальному гостьовому режимі, або під обліковим записом (email/пароль, Google Sign-In чи OIDC SSO).",
+      "2. Редактор на Fabric.js 7 (`frontend/src/editor/`) завантажує дані дизайну, шрифти, бренд-кіт та елементи через Django REST API (`/api/v1/*`) і відображає багатосторінкове полотно.",
+      "3. Під час спільної роботи зміни на полотні кодуються у Yjs-оновлення та передаються WebSocket-з'єднанням на ASGI-сервіс `realtime` (`backend/doory/asgi.py`), де `pycrdt` зводить CRDT-стан, персистить його в PostgreSQL і розсилає іншим учасникам (між воркерами — через Redis).",
+      "4. Зовнішні AI-асистенти (Claude, Cursor) звертаються по HTTP до `/mcp` (`backend/doory/mcp_asgi.py`) із Bearer-токеном з `apps/apitokens`; операції проходять через `apps/designs/edits.py` зі створенням версії й миттєво з'являються у відкритих редакторах.",
+      "5. Експорт у браузері формує файли локально (PNG/JPG/SVG/PDF/MP4/WebM/GIF), а серверний експорт (для MCP, print PDF чи пакетного `bulk-fill`) запускає ізольований процес `chromium_worker.py`, який рендерить дизайн на `render.html` і повертає оптимізований результат."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Огляд можливостей Doory, швидкий запуск через Docker Compose, опис MCP/bulk-fill та умов Attribution Assurance License"
+    },
+    {
+      "path": "docker-compose.yml",
+      "role": "Повна оркестрація сервісів Doory (PostgreSQL 16, Django API, uvicorn realtime, профільний MCP-сервер, опційний Redis і nginx)"
+    },
+    {
+      "path": ".env.example",
+      "role": "Шаблон змінних середовища для self-hosting: секрети, PostgreSQL, синхронізація контенту, OIDC, S3 та стокові API"
+    },
+    {
+      "path": "frontend/package.json",
+      "role": "Залежності та скрипти фронтенду (React 19, Fabric.js 7, Yjs, Zustand, ONNX Runtime Web, mp4-muxer, Playwright E2E)"
+    },
+    {
+      "path": "frontend/src/editor/EditorApp.tsx",
+      "role": "Головний компонент графічного редактора, панелей, тулбару, полотна та взаємодії з Yjs"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "role": "Python-залежності бекенду: Django 6, DRF, Channels, pycrdt, mcp, Playwright, cryptography, pypdf, fonttools"
+    },
+    {
+      "path": "backend/doory/urls.py",
+      "role": "Реєстр усіх 14 груп REST API маршрутів `/api/v1/*` і Django admin"
+    },
+    {
+      "path": "backend/doory/asgi.py",
+      "role": "ASGI-конфігурація протоколів HTTP і WebSocket для сервісу реального співавторства"
+    },
+    {
+      "path": "backend/doory/mcp_asgi.py",
+      "role": "ASGI-точка входу окремого stateless MCP-сервера на `/mcp`"
+    },
+    {
+      "path": "backend/apps/mcp/server.py",
+      "role": "Конструктор MCPServer із реєстрацією 11 модулів інструментів, ресурсів, промптів, токен-авторизації та захисту від DNS rebinding"
+    },
+    {
+      "path": "backend/apps/collab/consumers.py",
+      "role": "WebSocket-споживач реального співавторства з перевіркою Origin, лімітами спроб пароля й маршрутизацією CRDT-фреймів"
+    },
+    {
+      "path": "backend/apps/exports/chromium_worker.py",
+      "role": "Ізольований Playwright Chromium воркер для серверного рендерингу PDF, зображень, SVG і відео з жорсткою мережевою політикою"
+    },
+    {
+      "path": "backend/apps/designs/edits.py",
+      "role": "Серверний рушій атомарних правок дизайну та заповнення полів шаблонів, спільний для REST API і MCP"
+    },
+    {
+      "path": "backend/apps/ai/services.py",
+      "role": "Сервіс виконання серверних AI-задач із перевіркою прав, квот, кешем результатів і журналюванням викликів"
+    },
+    {
+      "path": "deploy/ai-server/app.py",
+      "role": "Еталонний self-hosted FastAPI AI-сервер видалення фону на ONNX Runtime із 4 відкритими моделями"
+    },
+    {
+      "path": "docs/self-hosting/mcp.md",
+      "role": "Документація активації, підключення клієнтів, скоупів токенів і можливостей MCP-сервера Doory"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "React 19",
+      "Vite 8",
+      "Fabric.js 7",
+      "Yjs + pycrdt (CRDT)",
+      "Zustand + TanStack Query",
+      "Python 3 / Django 6 + DRF",
+      "Django Channels + Uvicorn",
+      "Playwright Chromium + FFmpeg",
+      "ONNX Runtime (Web & CPU FastAPI)",
+      "MCP (Streamable HTTP)",
+      "Docker Compose + Nginx"
+    ],
+    "runtimes": [
+      "Node.js",
+      "Python 3"
+    ],
+    "packageManagers": [
+      "npm",
+      "pip"
+    ],
+    "services": [
+      "PostgreSQL 16 (основна БД)",
+      "Redis (опційно: багатопроцесний realtime та миттєві оновлення з MCP)",
+      "S3-сумісне сховище (опційно для медіа)",
+      "OIDC / Google Sign-In (опційна автентифікація)",
+      "Unsplash / Pexels / Pixabay / Freesound API (опційний пошук стоків)"
+    ],
+    "envVars": [
+      {
+        "name": "DJANGO_SECRET_KEY",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "POSTGRES_PASSWORD",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "SITE_URL",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "REDIS_URL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "MCP_ENABLED",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "USE_S3",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "AWS_ACCESS_KEY_ID",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "AWS_SECRET_ACCESS_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "OIDC_CLIENT_SECRET",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "UNSPLASH_ACCESS_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "PEXELS_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "FREESOUND_API_KEY",
+        "secret": true,
+        "optional": true
+      }
+    ]
+  }
+}

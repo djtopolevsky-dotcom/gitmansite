@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WeftCut/WeftCut — опис функцій і архітектури</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">AI-відеоредактор (NLE)</p>
+      <h1>WeftCut/WeftCut</h1>
+      <p class="lead">Кросплатформний нелінійний відеоредактор на Electron + PixiJS + Rust, який надає зовнішнім AI-агентам (Claude, Codex, Cursor) повне керування таймлайном через MCP, живий diff змін і програмовану моушн-графіку (Motifs).</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Безкоштовний open-source AI-відеоредактор для macOS, Windows і Linux, де зовнішні AI-агенти керують усім таймлайном через локальний MCP-сервер.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 523</span>
+        <span class="badge">Гілка: main @ eedffd6</span>
+        <span class="badge">Проаналізовано: 5 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/WeftCut/WeftCut" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://weftcut.com" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (8)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>WeftCut переосмислює AI-відеомонтаж: замість вбудованого чат-бота чи хмарної генерації він відкриває весь редактор для зовнішнього AI-агента через локальний MCP-сервер. Будь-які дії агента — обрізання, ключові кадри, субтитри, зведення звуку, рендер чи створення анімованих оверлеїв на HTML/CSS/SVG/WebGL (Motifs) — застосовуються прямо на відкритому таймлайні під час відтворення з історією скасування, візуальним diff і прив&#39;язаними до часу коментарями (Tacks). Архітектурно додаток поєднує Electron 44 + React 19, GPU-композитор PixiJS v8 (WebGPU/WebGL) з ідентичним пайплайном для прев&#39;ю й експорту, Rust N-API ядро (`@weftcut/core`), опціональний нативний декодер libav (`@weftcut/native-decode`), спільний WASM-модуль математики `weftcut-eval` і легкий Go-бінарник `weftcut` для stdio MCP.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Відеомонтажери та автори відео, які хочуть делегувати рутинний монтаж своєму AI-агенту (Claude, Cursor, Codex)</li>
+            <li>Розробники та технічні креатори, які створюють кастомну моушн-графіку (Motifs) засобами HTML, CSS, SVG і WebGL</li>
+            <li>Інженери медіасистем, яких цікавить архітектура Electron + Rust N-API + PixiJS + WebCodecs + WASM</li>
+            <li>Користувачі macOS, Windows і Linux, які шукають безкоштовний локальний open-source відеоредактор без підписок</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#TypeScript</span><span class="tag">#Rust</span><span class="tag">#Go</span><span class="tag">#Electron</span><span class="tag">#React</span><span class="tag">#PixiJS</span><span class="tag">#WebCodecs</span><span class="tag">#MCP</span><span class="tag">#FFmpeg</span><span class="tag">#WASM</span><span class="tag">#NLE</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Локальний MCP-сервер і Go-бінарник `weftcut` для повного керування редактором</h3>
+              </div>
+              <p>Відкриває всі інструменти відеоредактора (монтаж, ключові кадри, субтитри, мікшування, Motifs, експорт) будь-якому MCP-клієнту без вбудованої LLM.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> У головному процесі Electron працює Streamable HTTP MCP-сервер на `127.0.0.1` (`src/main/mcp/server.ts`, `@modelcontextprotocol/sdk` + Express) із bearer-токеном у `&lt;userData&gt;/mcp_auth.json` (`auth.ts`). `mcpCatalog.ts` об&#39;єднує TypeScript-інструменти мутацій таймлайну з Rust-інструментами аналізу та ресурсами (`native/src/mcp/`). Щоб CLI-клієнти могли підключатися через stdio навіть коли редактор закритий, постачається нативний Go-бінарник (`apps/desktop/cli/main.go`, `serve.go`, лише стандартна бібліотека), який проксує stdio-сесію в локальний HTTP-ендпоінт і надає команди `weftcut mcp`, `info`, `list-tools`, `print-config`.</div>
+              <ul class="clean-list">
+                <li>Жодної зашитої моделі: редактор працює з підпискою Claude, Codex, Cursor або будь-якого іншого MCP-клієнта</li>
+                <li>Спільна функція `callClipComputeTool` обслуговує і UI-кнопки, і MCP-виклики агента</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/mcp/server.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/mcp/server.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/mcp/mcpCatalog.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/mcp/mcpCatalog.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/mcp/auth.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/mcp/auth.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/mcp/mutationTools.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/mcp/mutationTools.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/src/mcp/mod.rs" target="_blank" rel="noreferrer">apps/desktop/native/src/mcp/mod.rs</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/cli/main.go" target="_blank" rel="noreferrer">apps/desktop/cli/main.go</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/cli/serve.go" target="_blank" rel="noreferrer">apps/desktop/cli/serve.go</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Аудит редагувань (Timeline Diff), сесії агента та Tacks</h3>
+              </div>
+              <p>Робить кожну зміну AI-агента прозорою й оборотною: підсвічує додані/змінені/видалені фрагменти на таймлайні та дозволяє вести діалог у прив&#39;язаних до часу нотатках (Tacks).</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `AgentActivityService` (`src/main/agent/activity.ts`) через `AsyncLocalStorage` відстежує кожен коміт агента в історію, автоматично маскує секрети в діагностиці, керує ексклюзивними робочими сесіями з чекпоінтами та транслює дельти змін в UI (Approve all / Revert all). `TackStore` (`tacks.ts`) разом із `rangePlayback.ts` фіксує, що саме відтворюється в обраному діапазоні часу; під час подальших правок Tack автоматично рухається за контентом і позначається як `outdated`, якщо вміст змінився (а при Undo знову стає актуальним).</div>
+              <ul class="clean-list">
+                <li>Зміни агента приземляються прямо на відкритий таймлайн навіть під час відтворення (жовтий — змінено, зелений — нове, червоний — видалено)</li>
+                <li>Tacks можна створювати як з боку агента (через MCP), так і вручну клавішею `N` на таймлайні</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/agent/activity.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/agent/activity.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/agent/tacks.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/agent/tacks.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/agent/rangePlayback.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/agent/rangePlayback.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/mcp/tackTools.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/mcp/tackTools.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/companion/hub.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/companion/hub.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Motifs — програмована моушн-графіка (HTML / CSS / SVG / WebGL)</h3>
+              </div>
+              <p>Перетворює вебкод на редаговані анімовані оверлеї (lower thirds, таймери, текстові ефекти, 3D-сцени), які AI-агент може писати з нуля під конкретну сцену.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `CaptureHost` (`src/main/motif/captureHost.ts`) запускає приховане offscreen-вікно Electron з ізольованою схемою `motif:` (`protocol.ts`, CSP `default-src &#39;none&#39;`), перехоплює системний годинник через Chrome DevTools Protocol і детерміновано захоплює кожен кадр за часом `tSec` і параметрами `props` з інспектора. Зчитування кешованих кадрів винесено в окремий utility-процес (`motif-reader-host.ts`) і запікається в Zstd-кеш у Rust (`native/src/motif_bake.rs`, `motif_runtime.rs`), тому скрабінг, прев&#39;ю та експорт завжди видають ідентичні пікселі.</div>
+              <ul class="clean-list">
+                <li>Жорстка пісочниця без доступу до мережі гарантує відтворюваність і безпеку сторонніх Motif-пакетів</li>
+                <li>Підтримка параметричних пропсів (заголовки, кольори, шрифти, вирівнювання) прямо в інспекторі редактора</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/motif/captureHost.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/motif/captureHost.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/motif/protocol.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/motif/protocol.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/motif/baking.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/motif/baking.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/motif-reader-host.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/motif-reader-host.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/renderer/render/sprite/MotifSprite.ts" target="_blank" rel="noreferrer">apps/desktop/src/renderer/render/sprite/MotifSprite.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Єдиний GPU-композитор для прев&#39;ю та експорту (PixiJS v8 + WebCodecs + 10-bit)</h3>
+              </div>
+              <p>Гарантує піксельну відповідність між тим, що користувач бачить у прев&#39;ю, і фінальним експортованим файлом (H.264, HEVC, AV1, ProRes до 10 біт).</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> У рендерері працює `Compositor` на PixiJS v8 (WebGPU/WebGL) із рекурсивним композитингом вкладених груп і власних YUV→RGB шейдерів. Під час експорту Web Worker (`exportWorker.ts`) піднімає той самий `Compositor` на `OffscreenCanvas`, пакує кадри на GPU у планарний YUV (`PackYuvPlanar.ts` / `PackYuv420p10.ts`), читає їх через PBO і передає rawvideo-потоком у нативний Rust-приймач (`native/src/export/videosink.rs`) або в WebCodecs-енкодер. FFmpeg ніколи не композитить картинку — він лише кодує відеопотік і виконує stream-copy муксинг.</div>
+              <ul class="clean-list">
+                <li>Один і той самий `Compositor` для інтерактивного прев&#39;ю та фонового експорту без розбіжностей</li>
+                <li>Підтримка апаратних і програмних енкодерів H.264, HEVC, AV1 та ProRes до 10 біт</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/renderer/render/Compositor.ts" target="_blank" rel="noreferrer">apps/desktop/src/renderer/render/Compositor.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/renderer/render/worker/exportWorker.ts" target="_blank" rel="noreferrer">apps/desktop/src/renderer/render/worker/exportWorker.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/renderer/render/yuv/PackYuvPlanar.ts" target="_blank" rel="noreferrer">apps/desktop/src/renderer/render/yuv/PackYuvPlanar.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/renderer/render/tenbit/PackYuv420p10.ts" target="_blank" rel="noreferrer">apps/desktop/src/renderer/render/tenbit/PackYuv420p10.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/exportJobs.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/exportJobs.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/src/export/mod.rs" target="_blank" rel="noreferrer">apps/desktop/native/src/export/mod.rs</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/src/export/videosink.rs" target="_blank" rel="noreferrer">apps/desktop/native/src/export/videosink.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Актор єдиного запису (Single-Writer) і спільна Rust/WASM-математика `weftcut-eval`</h3>
+              </div>
+              <p>Забезпечує детерміновану синхронізацію стану між UI, MCP-агентом і нативним експортом без гонок даних і дрейфу кадрів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Усі мутації проєкту (з UI чи MCP) серіалізуються через один TypeScript-актор у головному процесі (`src/main/state/actor.ts`) із замороженими знімками Immer (`setAutoFreeze(true)`), повною історією Undo/Redo, атомарним автозбереженням (`autosave.ts`) і диференціальною публікацією змін у рендерер (`projectPublication.ts`). Уся критична математика (прив&#39;язка до сітки кадрів у мікросекундах через `i128`, криві Безьє ключових кадрів, траєкторії руху, аудіо-обвідні та ролі) написана один раз у `no_std`-сумісному Rust-крейті `weftcut-eval` (`native/eval/src/lib.rs`) і використовується одночасно нативно в Rust та як `wasm32` у JS/TS.</div>
+              <ul class="clean-list">
+                <li>Rust-ядро залишається безстановим: отримує лише потрібний зріз проєкту й ніколи не мутує стан напряму</li>
+                <li>Золоті фікстури перевіряють 100% збіг математики між Rust і TypeScript/WASM</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/state/actor.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/state/actor.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/state/router.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/state/router.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/state/autosave.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/state/autosave.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/renderer/state/projectPublication.ts" target="_blank" rel="noreferrer">apps/desktop/src/renderer/state/projectPublication.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/eval/src/lib.rs" target="_blank" rel="noreferrer">apps/desktop/native/eval/src/lib.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Нелінійний монтаж: A/B Roll, All Tracks, ключові кадри та аудіомікшер за ролями</h3>
+              </div>
+              <p>Поєднує спрощений сюжетний режим A/B Roll із повноцінним багатодоріжковим таймлайном, редактором кривих і професійним зведенням аудіо за ролями.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Інтерфейс побудовано на панелях Dockview (`panelRegistry.ts`), підтримує перемикання між A/B Roll (основний ряд, B-roll, субтитри та панель Playhead) і класичним All Tracks, ripple delete, лінкування кліпів, вкладені композиції, криві Безьє, motion paths і швидку палітру пошуку `Ctrl+K`. Аудіо автоматично конформується у 48 kHz f32; прев&#39;ю мікшується у Web Audio, а експорт — у нативному Rust-мікшері (`native/src/audio/mix.rs`) з ролями (діалог, музика, SFX, озвучка), кросфейдами, панорамуванням і запеченими ефектами (`audioFx/baker.ts`).</div>
+              <ul class="clean-list">
+                <li>Ідентична логіка гейтінгу аудіоролей (`roleGate`) у прев&#39;ю та експорті</li>
+                <li>Видалення пауз в один крок і живі індикатори рівнів за кожною роллю</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/renderer/workspace/panelRegistry.ts" target="_blank" rel="noreferrer">apps/desktop/src/renderer/workspace/panelRegistry.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/audioFx/baker.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/audioFx/baker.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/src/audio/mix.rs" target="_blank" rel="noreferrer">apps/desktop/native/src/audio/mix.rs</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/renderer/render/sprite/VideoClipSprite.ts" target="_blank" rel="noreferrer">apps/desktop/src/renderer/render/sprite/VideoClipSprite.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">7</span>
+                <h3 class="feature-name">Локальне та хмарне розуміння медіа: мовлення (STT/TTS), VLM-описи та детекція планів</h3>
+              </div>
+              <p>Автоматично транскрибує аудіо, генерує озвучку, розбиває відео на сцени й описує кадри простою мовою, щоб AI-агент міг монтувати за змістом.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> У Rust-ядрі реалізовано симетричні trait-архітектури для мовлення (`native/src/speech/mod.rs`: `Transcriber` і `Synthesizer` для `whisper.cpp`, FunASR, OpenAI, ElevenLabs, довільних ендпоінтів + імпорт SRT/VTT/ASS) та візуального розуміння (`native/src/vlm/mod.rs`: `SceneDescriber` через `llama-mtmd-cli` sidecar або OpenAI-сумісний VLM-ендпоінт). Детекція змін кадрів (`native/src/jobs/shot/mod.rs`) і кеш описів віддають результати агенту через MCP-інструменти `transcribe_clip`, `describe_clip` та ресурси `media://`.</div>
+              <ul class="clean-list">
+                <li>Завантаження локальних моделей (whisper.cpp, FunASR, llama-mtmd) відбувається за потреби без роздування інсталятора</li>
+                <li>Кешування описів сцен і транскриптів у мікросекундних таймкодах джерела</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/src/speech/mod.rs" target="_blank" rel="noreferrer">apps/desktop/native/src/speech/mod.rs</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/src/vlm/mod.rs" target="_blank" rel="noreferrer">apps/desktop/native/src/vlm/mod.rs</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/src/jobs/shot/mod.rs" target="_blank" rel="noreferrer">apps/desktop/native/src/jobs/shot/mod.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">8</span>
+                <h3 class="feature-name">Нативне декодування, безпечне керування FFmpeg (`weftcut-reaper`) і пакети `.wcpk`</h3>
+              </div>
+              <p>Прискорює декодування складних кодеків через опціональний libav-модуль, гарантує відсутність «завислих» процесів FFmpeg і пакує проєкти в один портативний файл.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Окремий N-API адон `@weftcut/native-decode` (`native/decode/src/lib.rs`) ізолює залежність `ffmpeg-next` (LGPL), забезпечуючи програмне декодування на всіх ОС і D3D11 shared-texture GPU-прев&#39;ю на Windows. Усі дочірні процеси FFmpeg проходять через `native/src/ffmpeg/mod.rs` із 60-секундним progress watchdog, а на macOS/Linux наглядач `weftcut-reaper` (`native/reaper/src/lib.rs`) коректно завершує їх у разі аварійного закриття додатку. `project_pack.rs` пакує папку проєкту разом із медіа й шрифтами в ZIP64-архів `.wcpk` зі збереженням `mtime`.</div>
+              <ul class="clean-list">
+                <li>Чітке ліцензійне розділення FFmpeg: LGPL-бібліотеки in-process та GPL CLI як зовнішній sidecar</li>
+                <li>Атомарний запис `.wcpk` (через `.part` + rename) із підтримкою файлів понад 4 GiB</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/decode/src/lib.rs" target="_blank" rel="noreferrer">apps/desktop/native/decode/src/lib.rs</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/src/ffmpeg/mod.rs" target="_blank" rel="noreferrer">apps/desktop/native/src/ffmpeg/mod.rs</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/reaper/src/lib.rs" target="_blank" rel="noreferrer">apps/desktop/native/reaper/src/lib.rs</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/src/commands/project_pack.rs" target="_blank" rel="noreferrer">apps/desktop/native/src/commands/project_pack.rs</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>WeftCut — це багатопроцесна настільна система на Electron 44: головний процес (TypeScript) володіє авторитетним станом проєкту (Single-Writer Actor), автозбереженням, IPC-маршрутизацією, MCP-хостом та offscreen-вікнами Motif; у ньому ж завантажені Rust N-API адони `@weftcut/core` (фонові джоби, кеші, аудіомікшер, відео-сінк, STT/VLM, `.wcpk`) і опціональний `@weftcut/native-decode` (libav/D3D11). Рендерер (React 19 + Dockview) містить PixiJS v8 композитор, Web Audio прев&#39;ю та Web Worker експорту. Окремий Go-бінарник `weftcut` забезпечує stdio MCP-міст для зовнішніх агентів.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/entry.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/entry.ts</a></td><td>Перша точка входу Electron main: реєстрація схем `weftcut-media:` і `motif:`, single-instance lock, перевірка застарілих конфігів і запуск `index.ts`.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/index.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/index.ts</a></td><td>Основна ініціалізація головного процесу: завантаження `@weftcut/core`, актора проєкту, IPC-каналів, MCP-сервера та вікон.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/preload/index.ts" target="_blank" rel="noreferrer">apps/desktop/src/preload/index.ts</a></td><td>Ізольований `contextBridge`-міст між рендерером і головним процесом (`api.backend.invoke`, підписка на події).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/renderer/main.tsx" target="_blank" rel="noreferrer">apps/desktop/src/renderer/main.tsx</a></td><td>Точка входу React 19 UI (Dockview, Zustand, i18next) і PixiJS-полотна прев&#39;ю.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/src/lib.rs" target="_blank" rel="noreferrer">apps/desktop/native/src/lib.rs</a></td><td>Кореневий модуль Rust N-API крейту `@weftcut/core` (`Backend.invoke` у `napi_backend.rs`).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/cli/main.go" target="_blank" rel="noreferrer">apps/desktop/cli/main.go</a></td><td>Точка входу Go-бінарника `weftcut` (`mcp`, `info`, `list-tools`, `print-config`).</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Electron Main: актор стану, IPC та автозбереження</strong>
+              <p style="margin-top:6px">Єдина точка валідації й мутації проєкту, історія Undo/Redo, маршрутизація команд між TS і Rust та атомарне збереження `project.wcpr`.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/entry.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/entry.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/index.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/index.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/state/actor.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/state/actor.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/state/router.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/state/router.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/state/autosave.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/state/autosave.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/state/ts-actor-host.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/state/ts-actor-host.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>MCP-хост, Agent UX та Go CLI</strong>
+              <p style="margin-top:6px">Streamable HTTP MCP-сервер на loopback, аутентифікація, об&#39;єднаний каталог TS+Rust інструментів, трекінг активності, Tacks і stdio-клієнт `weftcut`.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/mcp/server.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/mcp/server.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/mcp/mcpCatalog.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/mcp/mcpCatalog.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/agent/activity.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/agent/activity.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/agent/tacks.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/agent/tacks.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/src/mcp/mod.rs" target="_blank" rel="noreferrer">apps/desktop/native/src/mcp/mod.rs</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/cli/main.go" target="_blank" rel="noreferrer">apps/desktop/cli/main.go</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/cli/serve.go" target="_blank" rel="noreferrer">apps/desktop/cli/serve.go</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>PixiJS-композитор, прев&#39;ю та Export Worker</strong>
+              <p style="margin-top:6px">WebGPU/WebGL рендер шарів, вкладених композицій, переходів, YUV-пакування (8/10-біт) і однаковий вивід у вікні прев&#39;ю та `OffscreenCanvas` експорту.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/renderer/render/Compositor.ts" target="_blank" rel="noreferrer">apps/desktop/src/renderer/render/Compositor.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/renderer/render/worker/exportWorker.ts" target="_blank" rel="noreferrer">apps/desktop/src/renderer/render/worker/exportWorker.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/renderer/render/yuv/PackYuvPlanar.ts" target="_blank" rel="noreferrer">apps/desktop/src/renderer/render/yuv/PackYuvPlanar.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/renderer/render/tenbit/PackYuv420p10.ts" target="_blank" rel="noreferrer">apps/desktop/src/renderer/render/tenbit/PackYuv420p10.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/renderer/state/projectPublication.ts" target="_blank" rel="noreferrer">apps/desktop/src/renderer/state/projectPublication.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Рушій Motifs (CDP Capture &amp; Frame Cache)</strong>
+              <p style="margin-top:6px">Ізольований offscreen-рендеринг веб-оверлеїв із перехопленням годинника, utility-процес читання кадрів і Zstd-кешування.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/motif/captureHost.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/motif/captureHost.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/motif/protocol.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/motif/protocol.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/motif/baking.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/motif/baking.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/motif-reader-host.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/motif-reader-host.ts</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/renderer/render/sprite/MotifSprite.ts" target="_blank" rel="noreferrer">apps/desktop/src/renderer/render/sprite/MotifSprite.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Rust-ядро (`@weftcut/core`), декодер і WASM-математика</strong>
+              <p style="margin-top:6px">Фонові медіа-джоби, аудіомікшер, відео-сінк, STT/VLM-бекенди, нативний libav-декодер, reaper процесів FFmpeg і спільна математика `weftcut-eval`.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/src/lib.rs" target="_blank" rel="noreferrer">apps/desktop/native/src/lib.rs</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/src/napi_backend.rs" target="_blank" rel="noreferrer">apps/desktop/native/src/napi_backend.rs</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/src/audio/mix.rs" target="_blank" rel="noreferrer">apps/desktop/native/src/audio/mix.rs</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/src/export/videosink.rs" target="_blank" rel="noreferrer">apps/desktop/native/src/export/videosink.rs</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/src/speech/mod.rs" target="_blank" rel="noreferrer">apps/desktop/native/src/speech/mod.rs</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/src/vlm/mod.rs" target="_blank" rel="noreferrer">apps/desktop/native/src/vlm/mod.rs</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/decode/src/lib.rs" target="_blank" rel="noreferrer">apps/desktop/native/decode/src/lib.rs</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/eval/src/lib.rs" target="_blank" rel="noreferrer">apps/desktop/native/eval/src/lib.rs</a><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/reaper/src/lib.rs" target="_blank" rel="noreferrer">apps/desktop/native/reaper/src/lib.rs</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Команда редагування надходить або з React UI через IPC (`backend:invoke`), або від зовнішнього AI-агента через `weftcut mcp` → Streamable HTTP MCP-сервер (`src/main/mcp/server.ts`).</li>
+            <li>2. Single-Writer Actor (`src/main/state/actor.ts`) валідує аргументи, застосовує мутацію на незмінному знімку проєкту (з математикою `weftcut-eval`), додає запис у History/AgentActivity та генерує `ChangeEvent`.</li>
+            <li>3. Рендерер отримує `evt:project:changed` як диференціальну публікацію (`projectPublication.ts`), оновлює лише змінені вузли в PixiJS `Compositor` і перемальовує прев&#39;ю, а `autosave.ts` атомарно зберігає `project.wcpr`.</li>
+            <li>4. Для важких операцій (проксі, 48 kHz аудіо-конформ, хвильові форми, детекція планів, whisper.cpp/FunASR, VLM-описи) main передає потрібний зріз у Rust `@weftcut/core`, який повертає події завершення назад в актор.</li>
+            <li>5. Для Motif-шарів `CaptureHost` покадрово рендерить HTML/CSS/SVG/WebGL у прихованому вікні через CDP, кешує пікселі та передає їх у композитор прев&#39;ю й експорту.</li>
+            <li>6. Під час експорту `exportWorker.ts` рендерить відеокадри тим самим `Compositor` на `OffscreenCanvas` і передає їх у нативний відео-сінк (FFmpeg), паралельно `native/src/audio/mix.rs` зводить звук, після чого обидві доріжки об&#39;єднуються stream-copy муксингом без перекодування.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Кореневий npm workspace монорепозиторію зі скриптами `bootstrap`, `dev`, `build`, `test`, `e2e`, `package`.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/package.json" target="_blank" rel="noreferrer">apps/desktop/package.json</a></td><td>Залежності та скрипти Electron-додатку, збірки WASM, N-API адонів, Go CLI та перевірки MCP-каталогу.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/electron.vite.config.ts" target="_blank" rel="noreferrer">apps/desktop/electron.vite.config.ts</a></td><td>Конфігурація `electron-vite` для збірки main, preload, renderer і worker-бандлів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/state/actor.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/state/actor.ts</a></td><td>Актор єдиного запису: валідація, історія, чекпоінти та всі доменні мутації проєкту.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/mcp/server.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/mcp/server.ts</a></td><td>Хост MCP-сервера на localhost, маршрутизація інструментів, ресурсів і промптів для AI-агентів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/agent/tacks.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/agent/tacks.ts</a></td><td>Сховище прив&#39;язаних до часового діапазону коментарів (Tacks) із динамічною перевіркою актуальності.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/main/motif/captureHost.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/motif/captureHost.ts</a></td><td>Offscreen-рушій детермінованого покадрового захоплення HTML/SVG/WebGL-оверлеїв через CDP.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/src/renderer/render/worker/exportWorker.ts" target="_blank" rel="noreferrer">apps/desktop/src/renderer/render/worker/exportWorker.ts</a></td><td>Web Worker експорту, який запускає той самий PixiJS `Compositor` на `OffscreenCanvas`.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/Cargo.toml" target="_blank" rel="noreferrer">apps/desktop/native/Cargo.toml</a></td><td>Rust workspace для `@weftcut/core`, `weftcut-eval`, `weftcut-conversion`, `weftcut-native-decode`, `weftcut-reaper` і `weftcut-d3d`.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/native/eval/src/lib.rs" target="_blank" rel="noreferrer">apps/desktop/native/eval/src/lib.rs</a></td><td>Спільна `no_std`-математика часової сітки, ключових кадрів і аудіо-обвідних (native + wasm32).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/apps/desktop/cli/main.go" target="_blank" rel="noreferrer">apps/desktop/cli/main.go</a></td><td>Нативний Go-бінарник `weftcut` для stdio MCP-транспорту та діагностики підключення.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WeftCut/WeftCut/blob/eedffd6fc819bd37d06879a4b88cc77160710ee4/docs/architecture.md" target="_blank" rel="noreferrer">docs/architecture.md</a></td><td>Офіційна карта процесів, меж безпеки, принципів проєкту та індекс ADR.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Rust</span> <span class="badge badge-accent" style="margin:2px">Go</span> <span class="badge badge-accent" style="margin:2px">Electron</span> <span class="badge badge-accent" style="margin:2px">React</span> <span class="badge badge-accent" style="margin:2px">PixiJS v8</span> <span class="badge badge-accent" style="margin:2px">WebGPU / WebGL</span> <span class="badge badge-accent" style="margin:2px">WebCodecs</span> <span class="badge badge-accent" style="margin:2px">WebAssembly (wasm32)</span> <span class="badge badge-accent" style="margin:2px">napi-rs</span> <span class="badge badge-accent" style="margin:2px">MCP</span> <span class="badge badge-accent" style="margin:2px">FFmpeg</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js 24.20.0</code> <code>Electron 44</code> <code>Rust &gt;=1.88 (rust-toolchain.toml)</code> <code>Go 1.27</code> <code>FFmpeg (GPL sidecar + LGPL shared libs)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm</code> <code>Cargo</code> <code>Go modules</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Local Streamable HTTP MCP Server (127.0.0.1)</span> <span class="badge badge-sky" style="margin:2px">whisper.cpp / FunASR (локальний STT, опціонально)</span> <span class="badge badge-sky" style="margin:2px">llama-mtmd-cli (локальний VLM, опціонально)</span> <span class="badge badge-sky" style="margin:2px">Cloud STT/TTS/VLM провайдери (опціонально)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: WeftCut/WeftCut (main @ eedffd6)</span>
+      <span>Останній коміт: 5 груд. 2026 р. · Зібрано: 5 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

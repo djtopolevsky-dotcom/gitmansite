@@ -1,0 +1,470 @@
+{
+  "slug": "kajisho5-ffmpeg-skill",
+  "repo": {
+    "fullName": "kajisho5/ffmpeg-skill",
+    "owner": "kajisho5",
+    "name": "ffmpeg-skill",
+    "url": "https://github.com/kajisho5/ffmpeg-skill",
+    "homepage": "https://www.npmjs.com/package/ffmpeg-skill",
+    "description": "Local video editor for coding agents: 41 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No cloud, no API keys.",
+    "language": "Python",
+    "license": "MIT",
+    "stars": 14466,
+    "topics": [
+      "agent-skills",
+      "ai-agents",
+      "audio-processing",
+      "captions",
+      "claude-code",
+      "codex",
+      "coding-agent",
+      "cursor",
+      "ffmpeg",
+      "gemini-cli-extension",
+      "loudness-normalization",
+      "mcp",
+      "mcp-server",
+      "model-context-protocol",
+      "python",
+      "subtitles",
+      "transcoding",
+      "video",
+      "video-editing",
+      "whisper"
+    ],
+    "defaultBranch": "main",
+    "commit": "213d61c1f1528e1c801f97fc6bcce846929ac9b3",
+    "pushedAt": "2026-12-05T08:04:35Z",
+    "analyzedAt": "2026-12-05T19:25:01Z"
+  },
+  "summary": {
+    "headline": "Локальний відео- та аудіоредактор для агентів програмування з 41 інструментом FFmpeg, самогенерованим контрактом SPEC та MCP-сервером",
+    "overview": "ffmpeg-skill надає агентам програмування (Claude Code, Cursor, Codex, Gemini CLI та будь-яким MCP-клієнтам) структурований локальний відео- й аудіоредактор на базі стандартної бібліотеки Python і локального FFmpeg 6.1+ без хмарних сервісів, API-ключів чи сторонніх Python-залежностей. Замість генерації довільних shell-рядків агент викликає типізовані скрипти за дисципліною «probe → lossless edit → check → verify → look», де кожна дія повертає структурований JSON і ніколи не перезаписує вихідні файли. Унікальною рисою проєкту є патерн SPEC (Self-Producing Execution Contract): схеми аргументів у машиночитаному контракті та stdio MCP-сервері автоматично зчитуються під час виконання безпосередньо з argparse-парсерів кожного інструмента.",
+    "category": "AI-інструменти та автоматизація відеомонтажу",
+    "audience": [
+      "Розробники, які використовують Claude Code, Cursor, Codex або MCP-клієнти для локального монтажу медіа",
+      "Автори мультиагентних пайплайнів відеовиробництва, яким потрібен детермінований шар виконання з контрактом",
+      "Креатори та відеомонтажери, яким потрібна пакетна підготовка роликів під соцмережі, подкасти й EBU R128",
+      "Інженери медіасистем, які цінують верифікацію результатів, безпечний запуск FFmpeg без shell і відсутність хмарних залежностей"
+    ],
+    "tags": [
+      "ffmpeg",
+      "mcp-server",
+      "agent-skills",
+      "video-editing",
+      "audio-processing",
+      "captions",
+      "loudness",
+      "python",
+      "local-first"
+    ]
+  },
+  "features": [
+    {
+      "name": "Самогенерований контракт SPEC і діагностика можливостей (contract / doctor)",
+      "summary": "Машиночитаний опис усіх 41 інструмента (плюс аліас crop), чиї input_schema будуються в рантаймі з живих argparse-парсерів без ручного дублювання.",
+      "howItWorks": "scripts/_contract.py перехоплює parse_args() кожного публічного скрипту в scripts/, витягує прапорці, типи, вибори, позиційні аргументи й взаємовиключні групи, та об'єднує їх із метаданими TOOL_META (роль, вихідна схема, потрібні компоненти FFmpeg, політика верифікації, стабільність stable/beta). Команда doctor інспектує ffmpeg -encoders/-decoders/-filters/-bsfs і позначає незчитані можливості як unknown замість хибного missing, а tests/test_contract.py блокує будь-який дрейф у CI.",
+      "files": [
+        "scripts/_contract.py",
+        "docs/contract.md",
+        "tests/test_contract.py",
+        "SKILL.md"
+      ],
+      "highlights": [
+        "Версія контракту 2.0 відокремлена від версії пакета 4.40.8; підтримується вибірка окремих інструментів через --tool NAME",
+        "12 базових інструментів мають гарантію стабільності stable у гілці 4.x, ще 29 — beta із прозорою політикою deprecation",
+        "Режим --plan FILE зберігає dry-run із відбитками вхідних файлів, а render.py відмовляється запускати план, якщо входи змінилися"
+      ]
+    },
+    {
+      "name": "MCP-сервер поверх stdio, похідний від контракту",
+      "summary": "Нульовий за залежностями JSON-RPC 2.0 MCP-сервер, який не тримає власної таблиці інструментів і будує tools/list безпосередньо з контракту.",
+      "howItWorks": "mcp/server.py під час запуску зчитує ToolSpecs із _contract.build(detect=False) під потокобезпечним блокуванням. За замовчуванням tools/list оголошує лише 12 ключових інструментів (~75.4 kB), щоб економити контекст LLM, тоді як FFMPEG_SKILL_MCP_TOOLS обирає підмножину, а FFMPEG_SKILL_MCP_FULL=1 відкриває всі 41 (при цьому tools/call приймає будь-який інструмент за назвою). Сервер підтримує progressToken із notifications/progress, анотації readOnlyHint/destructiveHint, безпечне екранування значень на '-' і 5 готових MCP-промптів (reel, podcast, multicam, delivery_check, hdr).",
+      "files": [
+        "mcp/server.py",
+        "server.json",
+        "scripts/_contract.py",
+        "scripts/_common/runner.py"
+      ],
+      "highlights": [
+        "FFMPEG_SKILL_ROOTS обмежує читання й запис дозволеними каталогами (помилка path_outside_roots)",
+        "Інструменти з readOnlyHint (probe, check, cropdetect) примусово блокують --plan через FFMPEG_SKILL_READ_ONLY=1",
+        "Зовнішня стеля таймауту (4× per-call + 60 с) гарантує завершення завислих дочірніх процесів"
+      ]
+    },
+    {
+      "name": "Монтаж без зайвого перекодування, Smart Cut і розумне видалення пауз",
+      "summary": "Повний набір монтажних інструментів: lossless-нарізка, покадровий Smart Cut для H.264, склейка з J/L-cut, видалення тиші й слів-паразитів, рефреймінг і B-roll.",
+      "howItWorks": "cut.py за замовчуванням виконує stream copy зі збереженням edit-list, а в режимі --smart (scripts/_smartcut.py) перекодовує лише часткові GOP на межах розрізу з підбором параметрів під оригінал і перевіряє пакети та framemd5 перед заміною. silence.py ріже паузи з налаштовуваними полями (--speech-aware зберігає вдихи всередині речень, --filler прибирає слова-паразити за таймінгами слів). join.py підтримує stream copy, xfade та J/L-cut (--audio-lead/--audio-lag), fit.py виконує рефреймінг і динамічний --crop-path, а broll.py вставляє перебивки без зміни довжини A-roll.",
+      "files": [
+        "scripts/cut.py",
+        "scripts/_smartcut.py",
+        "scripts/join.py",
+        "scripts/silence.py",
+        "scripts/fit.py",
+        "scripts/crop.py",
+        "scripts/cropdetect.py",
+        "scripts/broll.py"
+      ],
+      "highlights": [
+        "Снепінг точок різу до музичного біту через --snap beats на основі scenes.py --beats",
+        "Таймкоди приймаються у секундах, mm:ss, hh:mm:ss.fff або SMPTE hh:mm:ss:ff@fps",
+        "Додаткові інструменти для сферичного 360° відео (sphere), вирівнювання горизонту (straighten), стабілізації (stabilize), speedramp, redact, grid, reverse, freeze і loop"
+      ]
+    },
+    {
+      "name": "Субтитри, анімоване караоке, локальний ASR, графіка та колір",
+      "summary": "Впаювання або муксинг субтитрів з урахуванням безпечних зон платформ, локальна транскрибація без хмари, бренд-кіти, моушн-графіка та HDR→SDR.",
+      "howItWorks": "caption.py працює з SRT, ASS і розміченим текстом, переносить рядки за фразами (scripts/_common/text.py), автоматично підбирає шрифт під писемність (включно з CJK та bidi), зменшує кегль (--fit-size) замість розриву речень і рендерить пословне караоке через libass (scripts/_ass_overlay.py) із підтримкою кольорових емодзі. Опційна транскрибація (_common/asr.py) маршрутизує локальні рушії parakeet-mlx, parakeet.cpp, whisper.cpp, faster-whisper або openai-whisper. overlay.py, graphics.py та color.py забезпечують PiP, хромакей, нижні титри, альфа-канали (--keep-alpha), 3D LUT і тонмапінг Dolby Vision/HDR10/HLG у BT.709.",
+      "files": [
+        "scripts/caption.py",
+        "scripts/_ass_overlay.py",
+        "scripts/_common/asr.py",
+        "scripts/_common/text.py",
+        "scripts/_common/fonts.py",
+        "scripts/_common/emoji.py",
+        "scripts/overlay.py",
+        "scripts/graphics.py",
+        "scripts/color.py"
+      ],
+      "highlights": [
+        "Сувора інваріантність тексту: субтитри впаюються дослівно, ніколи не переписуються для підгонки",
+        "Режим --mode mux додає кілька мовних доріжок (mov_text, srt, webvtt) без перекодування відео й звуку",
+        "Підтримка --brand brand.json уніфікує шрифти, кольори, логотип і відступи між caption, overlay та graphics"
+      ]
+    },
+    {
+      "name": "Аудіо як першокласний вхід, типізована динаміка, EBU R128 та мультикам",
+      "summary": "Повноцінна робота з WAV, FLAC, MP3, M4A, OGG, Opus і MKA: очищення голосу, сайдчейн-дакінг, огинаюча гучності, параметричний EQ, двопрохідний loudnorm і синхронізація камер.",
+      "howItWorks": "audio.py реалізує типізований ланцюг обробки голосу (--voice light|medium|strong), FFT-шумодав, компресор/лімітер (включно з true-peak 4×)/гейт, розміщення музичної й ефектної підкладок із дакінгом, посемпльну огинаючу --gain-point та параметричний EQ (_common/eq.py) без прийняття сирих фільтр-рядків. loudness.py виконує двопрохідний EBU R128 із повторним вимірюванням і перекодуванням при перевищенні true-peak та генерацією кількох версій (--versions). sync.py обчислює зсув із точністю 1 мс на чистому Python (FFT + крос-кореляція) з корекцією дрейфу годинника, а multicam.py зводить кілька камер і перемикає плани за списком або гучністю.",
+      "files": [
+        "scripts/audio.py",
+        "scripts/loudness.py",
+        "scripts/sync.py",
+        "scripts/multicam.py",
+        "scripts/_common/eq.py"
+      ],
+      "highlights": [
+        "Синхронізація камер не потребує numpy/scipy — декодування в 8 кГц PCM і FFT реалізовані на стандартній бібліотеці Python",
+        "Автоматична перевірка кліпінгу після EQ (eq_peak) і повторна перевірка LUFS/dBTP після lossy-кодування",
+        "Підтримка іменованих багатомовних аудіодоріжок (--track FILE --track-name --track-lang)"
+      ]
+    },
+    {
+      "name": "Декларативний рендер проєктів, платформні шаблони та пакетна обробка",
+      "summary": "Опис усього монтажу в одному project.json, 10 готових шаблонів під платформи з безпечними зонами, експорт таймлайнів у NLE і паралельна пакетна обробка тек.",
+      "howItWorks": "render.py виконує стадії clips → join → silence → fit → captions → graphics → overlays → audio → loudness → export → chapters → check із кешуванням етапів (--cache DIR), об'єднаним однопрохідним рендером (fused path) для простих шаблонів і диференційним порівнянням проєктів (--compare-project). Усі специфікації платформ (YouTube, Shorts, Reels, TikTok, X, LinkedIn, Facebook, broadcast, podcast) живуть в єдиній таблиці scripts/_platforms.py, а export.py додатково підтримує ProRes, DNxHR, альфа-майстри та key-fill. batch.py застосовує рецепти або проєкти до теки з контент-хеш кешем, --jobs auto та режимом --watch.",
+      "files": [
+        "scripts/render.py",
+        "scripts/batch.py",
+        "scripts/_platforms.py",
+        "scripts/export.py",
+        "templates/tiktok.json",
+        "templates/reels.json",
+        "templates/youtube.json",
+        "templates/podcast.json",
+        "templates/audiogram.json"
+      ],
+      "highlights": [
+        "--template all рендерить одразу 7 відеоплатформ з одного монтажу і формує зведену таблицю _pack.md",
+        "--export-timeline вивантажує монтаж у .xml (Premiere/Resolve XMEML), .fcpxml (Final Cut), .edl або .otio",
+        "Суворий allowlist скриптів ALLOWED_STEP_SCRIPTS у batch.py захищає від довільного виконання шляхів із чужого batch.json"
+      ]
+    },
+    {
+      "name": "Верифікація якості, контакт-аркуші, HTML-звіти та інтерактивна сторінка рев'ю",
+      "summary": "Контур не-довіри до генерації: автоматична перевірка відповідності платформі, детекція дефектів, SSIM/PSNR-порівняння, контакт-аркуші для візуальної інспекції та локальний HTML-екран рев'ю.",
+      "howItWorks": "probe.py вимірює VFR, HDR/Dolby Vision, Log-профілі та всі потоки. check.py видає таблицю PASS/WARN/FAIL із командами виправлення, виявляє чорні/завислі кадри, тишу, короткі аудіо-дропаути, поодинокі спалахи й плоский перший кадр (--content), контролює broadcast-рівні (--levels bt709|ebu-r103) та порівнює рендер із еталоном через SSIM/PSNR (--compare). look.py генерує PNG контакт-аркуші із затемненням UI-зон соцмереж (--safe) і broadcast-сітками (--guides), report.py збирає однофайловий HTML-звіт, verify.py проганяє весь ланцюг на реальних файлах пристроїв, а scripts/_review.py створює локальну інтерактивну сторінку рев'ю (EN/JA/KO/ZH), де користувач клікає номер кліпу чи субтитру й копіює точну інструкцію назад агенту.",
+      "files": [
+        "scripts/probe.py",
+        "scripts/check.py",
+        "scripts/look.py",
+        "scripts/report.py",
+        "scripts/verify.py",
+        "scripts/_review.py",
+        "scripts/_review.html"
+      ],
+      "highlights": [
+        "Справжня перевірка цілісності файлу через output_identity ({size, mtime_ns}) і check.py --expect-identity",
+        "Розділення жорстких форматних помилок і рекомендаційних лімітів завантаження (basis: guidance)",
+        "Нейтралізація керівних і bidi-символів у повідомленнях помилок (scripts/_common/emit.py) проти prompt injection через імена файлів"
+      ]
+    },
+    {
+      "name": "Крос-агентний інсталятор і мультиплатформні маніфести плагінів",
+      "summary": "Єдина точка входу npx ffmpeg-skill для встановлення навички в Claude Code, Cursor, Codex, проєктні директорії та налаштування FFmpeg, плюс готові маніфести для екосистем агентів.",
+      "howItWorks": "bin/install.js копіює лише allowlist файлів із package.json (2.5 MB замість 17 MB git-репозиторію), перевіряє версії Python 3.10+ і FFmpeg 6.1+, шукає бінарники лише в абсолютних шляхах PATH (захист від підміни в поточному каталозі Windows) і надає підкоманди setup, doctor, contract, mcp та review. Репозиторій також містить готові маніфести плагінів і розширень для Claude Code, Cursor, Codex і Gemini CLI.",
+      "files": [
+        "bin/install.js",
+        "package.json",
+        ".claude-plugin/plugin.json",
+        ".cursor-plugin/plugin.json",
+        ".codex-plugin/plugin.json",
+        "gemini-extension.json",
+        "scripts/_common/emit.py"
+      ],
+      "highlights": [
+        "npx ffmpeg-skill setup автоматично знаходить встановлені агенти, ставить FFmpeg через brew/winget/apt (якщо не передано --no-ffmpeg) і запускає doctor",
+        "Фіксує попередження про депрекацію Python 3.10 (видалення у 5.0.0) синхронно між інсталятором і _contract.py",
+        "Спроєктований як «руки» у ширшій екосистемі відео-навичок із односпрямованою залежністю через контракт"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Архітектура побудована навколо чотирьох ізольованих шарів без жодної сторонньої Python-залежності. На верхньому рівні живе двоярусна інструкція для агентів (SKILL.md + ліниво завантажувані довідники в references/) та Node.js-інсталятор bin/install.js. Нижче — 41 незалежний CLI-скрипт у scripts/*.py, кожен із яких реалізує одну типізовану операцію через спільне ядро scripts/_common/ (запуск процесів без shell, блокування й атомарне розміщення виводів, зондування медіа, прийняття рішень, структурована емісія JSON і локальний ASR). Меташар представлений модулями scripts/_contract.py (SPEC-генератор схем із argparse і doctor) та scripts/_platforms.py (єдина таблиця платформних специфікацій і безпечних зон). Транспорт mcp/server.py є тонкою stdio JSON-RPC обгорткою без власних схем, яка транслює контракт у MCP-інструменти та запускає скрипти як ізольовані процеси.",
+    "entryPoints": [
+      {
+        "path": "SKILL.md",
+        "role": "Компактний вхідний посібник для агентів програмування: порядок дій, маршрутизація запитів у скрипти, формат звіту та однорядкові застереження"
+      },
+      {
+        "path": "bin/install.js",
+        "role": "CLI-обгортка пакета npm (npx ffmpeg-skill): встановлення/оновлення навички в агенти та делегування команд setup, doctor, contract, mcp і review"
+      },
+      {
+        "path": "mcp/server.py",
+        "role": "Stdio JSON-RPC 2.0 MCP-сервер, що динамічно формує tools/list із контракту, запускає скрипти через tools/call, стримить прогрес і надає 5 workflow-промптів"
+      },
+      {
+        "path": "scripts/_contract.py",
+        "role": "Генератор машиночитаного контракту (contract --json) із живих argparse-парсерів і діагностичний інспектор можливостей FFmpeg (doctor)"
+      },
+      {
+        "path": "scripts/render.py",
+        "role": "Декларативний оркестратор повного монтажу з project.json або платформних шаблонів із кешем етапів, однопрохідним рендером і експортом NLE-таймлайнів"
+      },
+      {
+        "path": "scripts/_review.py",
+        "role": "Генератор автономної локальної HTML-сторінки рев'ю з прев'ю-кадрами, таймлайном, безпечними зонами та конструктором правок для агента"
+      }
+    ],
+    "components": [
+      {
+        "name": "Інсталятор і маніфести агентів",
+        "role": "Дистрибуція навички через npm і платформні реєстри (Claude Code, Cursor, Codex, Gemini CLI, MCP Registry) з перевіркою середовища.",
+        "files": [
+          "bin/install.js",
+          "package.json",
+          "server.json",
+          "SKILL.md",
+          ".claude-plugin/plugin.json",
+          ".cursor-plugin/plugin.json",
+          ".codex-plugin/plugin.json",
+          "gemini-extension.json"
+        ]
+      },
+      {
+        "name": "Контракт SPEC і єдина таблиця платформ",
+        "role": "Одинарне джерело істини для схем CLI/MCP, можливостей FFmpeg, версіонування стабільності та специфікацій соцмереж із безпечними зонами UI.",
+        "files": [
+          "scripts/_contract.py",
+          "scripts/_platforms.py",
+          "docs/contract.md",
+          "references/architecture.md"
+        ]
+      },
+      {
+        "name": "Спільне ядро виконання та безпеки (_common)",
+        "role": "Безпечний запуск FFmpeg/FFprobe без shell, таймаути й обробка сигналів, захист вихідних файлів, зондування, формування JSON-документів, типографіка, шрифти, емодзі, EQ та локальний ASR.",
+        "files": [
+          "scripts/_common/runner.py",
+          "scripts/_common/emit.py",
+          "scripts/_common/probe.py",
+          "scripts/_common/decision.py",
+          "scripts/_common/asr.py",
+          "scripts/_common/color.py",
+          "scripts/_common/eq.py",
+          "scripts/_common/text.py",
+          "scripts/_common/fonts.py",
+          "scripts/_common/emoji.py",
+          "scripts/_common/placement.py",
+          "scripts/_common/timeline.py"
+        ]
+      },
+      {
+        "name": "Інструменти аналізу, монтажу, аудіо й картинки",
+        "role": "41 спеціалізований скрипт для інспекції, lossless/smart-нарізки, видалення пауз, рефреймінгу, субтитрів, оверлеїв, кольору, аудіо-міксу, гучності та синхронізації.",
+        "files": [
+          "scripts/probe.py",
+          "scripts/scenes.py",
+          "scripts/cut.py",
+          "scripts/_smartcut.py",
+          "scripts/join.py",
+          "scripts/silence.py",
+          "scripts/fit.py",
+          "scripts/broll.py",
+          "scripts/caption.py",
+          "scripts/_ass_overlay.py",
+          "scripts/overlay.py",
+          "scripts/graphics.py",
+          "scripts/color.py",
+          "scripts/audio.py",
+          "scripts/sync.py",
+          "scripts/loudness.py"
+        ]
+      },
+      {
+        "name": "Оркестрація, доставка та шаблони",
+        "role": "Багатоетапний рендер проєктів, експорт пресетів (соцмережі, ProRes/DNxHR, альфа-майстри), пакетна обробка тек, мультикам і 10 JSON-шаблонів доставки.",
+        "files": [
+          "scripts/render.py",
+          "scripts/export.py",
+          "scripts/batch.py",
+          "scripts/multicam.py",
+          "templates/tiktok.json",
+          "templates/reels.json",
+          "templates/youtube.json",
+          "templates/podcast.json",
+          "templates/audiogram.json"
+        ]
+      },
+      {
+        "name": "Транспорт MCP, верифікація, рев'ю та тестування",
+        "role": "Stdio MCP-адаптер, автоматичні перевірки відповідності й контенту, візуальні контакт-аркуші, інтерактивна HTML-сторінка рев'ю, контрактні тести та фазинг парсерів.",
+        "files": [
+          "mcp/server.py",
+          "scripts/check.py",
+          "scripts/look.py",
+          "scripts/report.py",
+          "scripts/verify.py",
+          "scripts/_review.py",
+          "scripts/_review.html",
+          "tests/test_contract.py",
+          "fuzz/json_input_fuzzer.py",
+          "fuzz/timeline_xml_fuzzer.py"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Агент зчитує SKILL.md (або MCP-клієнт отримує динамічний tools/list від mcp/server.py, побудований із scripts/_contract.py) і обирає типізований інструмент або шаблон render.py.",
+      "Для складних доставок чи незнайомого матеріалу викликається probe.py (або вбудований probe у writing-інструменті), який вимірює реальні fps/VFR, розміри, колірний простір, HDR і аудіодоріжки.",
+      "За потреби формується план через --dry-run --json або --plan FILE (з відбитками входів), щоб перевірити команди FFmpeg і набір потрібних компонентів до запису файлів.",
+      "scripts/_common/runner.py перевіряє FFMPEG_SKILL_ROOTS, забороняє перезапис вхідного файлу, запускає FFmpeg напряму списком аргументів без shell під контролем таймауту й сигналів та атомарно розміщує новий артефакт.",
+      "Інструмент повторно зондує записаний файл, додає output_identity та діагностику через scripts/_common/emit.py і повертає компактний або повний JSON-документ результату.",
+      "Для доставок і змін зображення агент запускає check.py --platform (форматні й контентні перевірки) та look.py (контакт-аркуш PNG для візуальної інспекції), а за запитом користувача формує локальну HTML-сторінку рев'ю через scripts/_review.py або експортує таймлайн у Premiere/Resolve/Final Cut."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "SKILL.md",
+      "role": "Основна інструкція для AI-агентів: робочий цикл, таблиця запитів, межі відповідальності та формат звітування"
+    },
+    {
+      "path": "scripts/_contract.py",
+      "role": "Реалізація патерну SPEC: інтроспекція argparse-парсерів, побудова contract --json і команда doctor"
+    },
+    {
+      "path": "mcp/server.py",
+      "role": "Контрактно-похідний stdio MCP-сервер із прогресом, обмеженням списку інструментів і вбудованими workflow-промптами"
+    },
+    {
+      "path": "scripts/_common/runner.py",
+      "role": "Безпечний запуск FFmpeg/FFprobe, обмеження FFMPEG_SKILL_ROOTS, таймаути, захист від перезапису входів і режим fused-стадій"
+    },
+    {
+      "path": "scripts/_common/emit.py",
+      "role": "Уніфіковане формування JSON-результатів і помилок (emit/die) із нейтралізацією небезпечних керуючих та bidi-символів"
+    },
+    {
+      "path": "scripts/_platforms.py",
+      "role": "Єдина таблиця параметрів платформ: кадри, бітрейт/кодеки, гучність LUFS/TP, дефолти субтитрів і безпечні зони UI"
+    },
+    {
+      "path": "scripts/render.py",
+      "role": "Декларативний рушій проєктів project.json: послідовність стадій, кешування, платформні шаблони, fused-рендер і експорт у NLE"
+    },
+    {
+      "path": "scripts/caption.py",
+      "role": "Пайплайн субтитрів: фразовий перенос, автопідбір шрифтів і кегля, караоке через libass, муксинг і міст до локального ASR"
+    },
+    {
+      "path": "scripts/check.py",
+      "role": "Переддоставкова перевірка PASS/WARN/FAIL: відповідність платформі, контент-дефекти, legal levels і SSIM/PSNR-порівняння"
+    },
+    {
+      "path": "scripts/_review.py",
+      "role": "Конструктор автономної HTML-сторінки рев'ю проєкту з покадровими прев'ю та генератором інструкцій для повторної ітерації"
+    },
+    {
+      "path": "bin/install.js",
+      "role": "Кросплатформний npm-інсталятор і диспетчер підкоманд setup, doctor, contract, mcp і review"
+    },
+    {
+      "path": "docs/contract.md",
+      "role": "Повна специфікація контракту версії 2.0, політика стабільності stable/beta і правила депрекації"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python (stdlib)",
+      "Node.js",
+      "FFmpeg / FFprobe",
+      "MCP (JSON-RPC 2.0 stdio)",
+      "HTML / CSS / JS (Review UI)"
+    ],
+    "runtimes": [
+      "Python 3.10+ (3.11+ рекомендовано)",
+      "FFmpeg 6.1+ (перевірено 6.1, 7.1, 8, 9)",
+      "Node.js >=16"
+    ],
+    "packageManagers": [
+      "npm"
+    ],
+    "services": [
+      "Локальний FFmpeg / FFprobe",
+      "Опційні локальні рушії ASR (parakeet-mlx, parakeet.cpp, whisper.cpp, faster-whisper, openai-whisper)"
+    ],
+    "envVars": [
+      {
+        "name": "FFMPEG_SKILL_ROOTS",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "FFMPEG_SKILL_MCP_FULL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "FFMPEG_SKILL_MCP_TOOLS",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "FFMPEG_SKILL_TIMEOUT",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "FFMPEG_SKILL_ASR_ENGINE",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "FFMPEG_SKILL_ASR_MODEL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "FFMPEG_SKILL_HW",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "FFMPEG_SKILL_EMOJI_ASSETS",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "FFMPEG_SKILL_USAGE_LOG",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "FFMPEG_SKILL_NO_OVERWRITE",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,415 @@
+{
+  "slug": "makevoid-claude-make-an-anime",
+  "repo": {
+    "fullName": "makevoid/claude-make-an-anime",
+    "owner": "makevoid",
+    "name": "claude-make-an-anime",
+    "url": "https://github.com/makevoid/claude-make-an-anime",
+    "homepage": null,
+    "description": "A Claude Code plugin that turns a story into a finished anime: character sheets, camera-directed shots, voices, a score, titles, subtitles, sound effects and finishing VFX.",
+    "language": "Ruby",
+    "license": "MIT",
+    "stars": 0,
+    "topics": [
+      "anime",
+      "animation",
+      "storytelling",
+      "fal",
+      "elevenlabs",
+      "minimax",
+      "p5",
+      "video"
+    ],
+    "defaultBranch": "main",
+    "commit": null,
+    "pushedAt": "2026-12-05T16:46:51.272Z",
+    "analyzedAt": "2026-12-05T18:50:00Z"
+  },
+  "summary": {
+    "headline": "Плагін і поліглотний виробничий конвеєр для Claude Code, що перетворює історію на готове озвучене аніме — від аркушів персонажів до фінального VFX",
+    "overview": "Make an Anime — це Claude Code плагін (`make-an-anime`) із єдиною точкою виконання на Ruby (`mv.rb` / `mcp.rb`), який оркеструє повний цикл виробництва аніме від 12-секундної сцени до багатогодинного епізоду. Агент спершу формує виробничий план (`docs/PLAN.md`) із кошторисом і блокує будь-які платні виклики до криптографічно зафіксованого схвалення користувача (`config/approval.json`). Далі конвеєр генерує аркуші персонажів і локацій (GPT Image 2.6 Sunburst), озвучення персонажів (ElevenLabs v4) і музику (ElevenLabs Music v2.5) через Fal Queue API із кешуванням квитанцій за SHA-256, малює ключові кадри, анімує шоти з режисурою камери та ліпсинк-аудіо в MiniMax H3 Max або Seedance 2.5 US, накладає титри й субтитри через headless p5.js/Puppeteer, міксує SFX (ElevenLabs SFX v3) і додає покадровий фінішинг на Swift Core Image. До проєкту також входять автоматичні перевірки правдоподібності руху, локальний аналіз камери/стиків аудіо на Python, хвильове делегування субагентам і 4 повні приклади фільмів.",
+    "category": "ШІ-відеопродакшн і анімація",
+    "audience": [
+      "Користувачі Claude Code, які хочуть створювати сюжетне аніме, пілотні сцени або повноцінні епізоди з озвученням і музикою",
+      "Режисери та інді-креатори, яким потрібен відтворюваний файловий конвеєр із контролем бюджету, ретейками та локальним рев'ю кожного шоту",
+      "Інженери AI-воркфлоу, що вивчають архітектуру агентних плагінів із MCP-ізоляцією секретів, квитанціями кешування та багатохвильовим виконанням"
+    ],
+    "tags": [
+      "claude-code",
+      "anime",
+      "fal-ai",
+      "minimax-h3",
+      "seedance",
+      "elevenlabs",
+      "p5js",
+      "core-image",
+      "swift",
+      "ruby",
+      "mcp",
+      "ffmpeg"
+    ]
+  },
+  "features": [
+    {
+      "name": "Конвеєр виробництва сцени від аркушів персонажів до фінального рендеру",
+      "summary": "Поетапно будує аніме-сцену з текстових промптів у `prompts/<run>/`, кешуючи результати кожного кроку для точкових перезйомок.",
+      "howItWorks": "Ruby-кроки в `lib/pipeline/steps/` виконуються у строгій послідовності: `RefBase` створює аркуші персонажів і локацій у GPT Image 2.6 Sunburst (`gpt_image26.rb`, з підтримкою реальних фото-референсів); `Dialogue` озвучує репліки через ElevenLabs Eleven v4 (`eleven_tts_v4.rb`), адже тривалість реплік задає довжину шотів; `Music` і `Mix` генерують саундтрек ElevenLabs Music v2.5 (`eleven_music25.rb`) із приглушенням під голоси; `Keyframes` малює стартові кадри кожного шоту з референс-аркушів; `Shots` анімує їх у відео з ліпсинком (`target_audio_url`); `Clips` підтримує манга-панелі (`paperCutPanels`) і композитинг; `Overlay` рендерить титри й субтитри поверх відеоряду.",
+      "files": [
+        "skills/make-an-anime/SKILL.md",
+        "skills/make-an-anime/scripts/lib/pipeline/steps/ref_base.rb",
+        "skills/make-an-anime/scripts/lib/pipeline/steps/dialogue.rb",
+        "skills/make-an-anime/scripts/lib/pipeline/steps/music.rb",
+        "skills/make-an-anime/scripts/lib/pipeline/steps/mix.rb",
+        "skills/make-an-anime/scripts/lib/pipeline/steps/keyframes.rb",
+        "skills/make-an-anime/scripts/lib/pipeline/steps/shots.rb",
+        "skills/make-an-anime/scripts/lib/pipeline/steps/clips.rb",
+        "skills/make-an-anime/scripts/lib/pipeline/steps/overlay.rb"
+      ],
+      "highlights": [
+        "Підтримка безкоштовних вставок (held stills, colour inserts) і повторного використання вдалих дублів через `from_take`",
+        "Чотири готові еталонні приклади в `examples/` (`01-sample-seven` — `04-too-salty`) демонструють усі патерни від діалогів до рукопашного бою"
+      ]
+    },
+    {
+      "name": "Підтримка MiniMax H3 Max та Seedance 2.5 US із квитанціями Fal Queue API",
+      "summary": "Дозволяє перемикатися між MiniMax H3 та Seedance 2.5 (включно з 1080p draft completion) і захищає від повторної оплати ідентичних запитів.",
+      "howItWorks": "`Pipeline::VideoGeneration` (`video_generation.rb`) уніфікує виклики `H3MaxImageToVideo` (768P за замовчуванням, із `end_image_url` і `target_audio_url`) та трьох ендпоінтів Seedance (`SeedanceImageToVideo`, `SeedanceReferenceToVideo` з аудіо-орієнтиром `@AudioN` і `SeedanceDraftComplete` для дорендеру чернеток у 1080p). Клієнт `Fal::Client` (`lib/fal/client.rb`) обчислює SHA-256 від `[endpoint_id, input]`, бере файловий `flock` і зберігає квитанцію в `output/requests/<hash>.json`, тому `FORCE=1` без зміни промпту чи seed повторно повертає готовий результат без нової оплати (для нової спроби потрібен `NEW_REQUEST=1` або зміна промпту).",
+      "files": [
+        "skills/make-an-anime/scripts/lib/fal/client.rb",
+        "skills/make-an-anime/scripts/lib/pipeline/video_generation.rb",
+        "skills/make-an-anime/scripts/lib/fal/models/h3_max_image_to_video.rb",
+        "skills/make-an-anime/scripts/lib/fal/models/seedance_image_to_video.rb",
+        "skills/make-an-anime/scripts/lib/fal/models/seedance_reference_to_video.rb",
+        "skills/make-an-anime/scripts/lib/fal/models/seedance_draft_complete.rb"
+      ],
+      "highlights": [
+        "Атомарні квитанції з файловим блокуванням дають змогу безпечно відновлювати перервані черги Fal",
+        "Автоматичне завантаження локальних медіа на Fal CDN (`fal-cdn-v3`) перед відправленням задачі"
+      ]
+    },
+    {
+      "name": "MCP-ізоляція ключа API та криптографічний гейт схвалення плану",
+      "summary": "Унеможливлює витрати без затвердження виробничого плану й ізолює чутливий `FAL_AI_API_KEY` всередині MCP-сервера.",
+      "howItWorks": "Маніфест `.claude-plugin/plugin.json` передає чутливий ключ користувача виключно в Ruby MCP-сервер (`scripts/mcp.rb` → `Toolkit::McpServer`, `CredentialTasks`), який запускає лише білий список Fal-задач через `Open3.popen2e` (без shell-рядків), редагує потенційні витоки ключа з логів і обмежує паралельність до 10 задач. Перед будь-яким платним викликом і в `CredentialTasks#start`, і в `Fal::Client#run` викликається `Workflow::Approval#check!`: він звіряє SHA-256 поточного `docs/PLAN.md` із зафіксованим у `config/approval.json` і зупиняє виконання, якщо план не затверджено або змінено.",
+      "files": [
+        ".claude-plugin/plugin.json",
+        "skills/make-an-anime/scripts/mcp.rb",
+        "skills/make-an-anime/scripts/lib/toolkit/mcp_server.rb",
+        "skills/make-an-anime/scripts/lib/workflow/approval.rb"
+      ],
+      "highlights": [
+        "Агент ніколи не бачить і не друкує `FAL_AI_API_KEY` у чаті",
+        "Будь-яка зміна `docs/PLAN.md` після затвердження автоматично анулює старий хеш і вимагає повторного погодження"
+      ]
+    },
+    {
+      "name": "Автоматичне рев'ю якості, перевірка правдоподібності руху та Python-аналізатори",
+      "summary": "Відловлює помилки ще до платної генерації та вимірює реальний рух камери, ефект «бігової доріжки» і стики музики у готових дублях.",
+      "howItWorks": "Модуль `Pipeline::Believability` (`believability.rb`) перевіряє промпти ще до звернення до Fal: блокує екшн на хромакеї, біг без рухомої камери та кількох бігунів в одному шоті, а також попереджає про надмірний `rgb`-зсув у VFX чи «наклеєні» ефекти. `Toolkit::AnimeReview` (`anime_review.rb`) надає локальні команди: `review:likeness` (колаж порівняння аркуша персонажа з фото-референсами через ImageMagick), `review:camera` (контактні листи 4 fps + вимірювання pan/tilt/zoom через `tools/python/camera_motion.py`), `review:believable` (вимірювання швидкості землі через `world_motion.py` проти порогу `MIN_RUN_WORLD_SPEED = 0.20`), `dialogue:timeline` і перевірку музичних стиків `audio_seams.py`, а також платну перевірку реплік через Whisper (`whisper.rb`).",
+      "files": [
+        "skills/make-an-anime/scripts/lib/pipeline/believability.rb",
+        "skills/make-an-anime/scripts/lib/toolkit/anime_review.rb",
+        "skills/make-an-anime/scripts/tools/python/camera_motion.py",
+        "skills/make-an-anime/scripts/tools/python/world_motion.py",
+        "skills/make-an-anime/scripts/tools/python/audio_seams.py",
+        "skills/make-an-anime/scripts/tools/python/cutout.py",
+        "skills/make-an-anime/scripts/lib/fal/models/whisper.rb"
+      ],
+      "highlights": [
+        "Запобігає найпоширенішим AI-артефактам (біг на місці, статична камера на пробіжці, бої на зеленому екрані) ще до списання коштів",
+        "Усі відхилені дублі зберігаються в `output/<run>/rejected/` для порівняння"
+      ]
+    },
+    {
+      "name": "Покадровий рендеринг титрів, субтитрів і манга-панелей у headless p5.js",
+      "summary": "Малює прозорі PNG-послідовності з точними шрифтами, інтерфейсами, частинками, різографією та екшн-ефектами поверх відеоряду.",
+      "howItWorks": "Скрипт `tools/p5/render.mjs` (викликається з Ruby `Media::Anim`) піднімає локальний HTTP-сервер із `p5.js` та набором бібліотек (`core`, `time`, `fx`, `type`, `paper`, `riso`, `screens`, `battle`, `particles`) і через `puppeteer-core` у headless Chrome покадрово рендерить `05_overlay.js` на `t = i / fps` у прозорі PNG (із підтримкою часткового рендеру `--only` та підвантаження JSON-даних таймлайну). Підсистема підтримує ізольований світловий шар (`--lights`) для подальшого світлового bloom у VFX.",
+      "files": [
+        "skills/make-an-anime/scripts/tools/p5/render.mjs",
+        "skills/make-an-anime/scripts/lib/media/anim.rb",
+        "skills/make-an-anime/scripts/tools/p5/lib/screens.js",
+        "skills/make-an-anime/scripts/tools/p5/lib/battle.js",
+        "skills/make-an-anime/scripts/tools/p5/lib/particles.js"
+      ],
+      "highlights": [
+        "Детерміновані частинки, ефекти друку, субтитри й паперові спліт-панелі (`Anim.paperCutPanels`) із покадровою точністю 24 fps",
+        "Режим `--only 0,48,120` дозволяє миттєво перевірити ключові кадри оверлею перед повним прогоном"
+      ]
+    },
+    {
+      "name": "Фінішинг SFX і покадровий Swift Core Image VFX-рендерер (`mvfx`)",
+      "summary": "Додає згенеровані звукові ефекти за таймкодами та нативний macOS Core Image постпродакшн (shake, whip, glow, grain, glitch, CRT TV, halo).",
+      "howItWorks": "Звуковий пайплайн (`lib/media/sfx.rb`, `elevenlabs_sfx.rb`, `tools/python/sfx_mix.py`) створює ефекти в ElevenLabs Sound Effects v3 та розставляє їх за `sfx.yml` із вирівнюванням гучності. Нативний Swift-пакет `tools/vfx/` (`mvfx`, macOS 14+ / Swift 5.9+) читає покадрові к'ю з `cues.yml` (`Cues.swift`) і пропускає кожен кадр через фіксований ланцюжок фільтрів Core Image (`Effects.swift`): камерні удари (`punch`, `zoom`, `shake`, `whip`) → розмиття (`mblur`, `edgeblur`) → світло й світловий шар (`glow`, `flash`, `halo`) → оптичні й телевізійні артефакти (`rgb`, `glitch`, `tv`, `grain`) → затемнення (`dark`). Окремий прохід `vfx_bake.rb` дозволяє запекти базове світло без накопичення ефектів при повторному рендері.",
+      "files": [
+        "skills/make-an-anime/scripts/lib/media/sfx.rb",
+        "skills/make-an-anime/scripts/lib/fal/models/elevenlabs_sfx.rb",
+        "skills/make-an-anime/scripts/lib/media/vfx.rb",
+        "skills/make-an-anime/scripts/lib/media/vfx_bake.rb",
+        "skills/make-an-anime/scripts/tools/vfx/Package.swift",
+        "skills/make-an-anime/scripts/tools/vfx/Sources/mvfx/Cues.swift",
+        "skills/make-an-anime/scripts/tools/vfx/Sources/mvfx/Effects.swift",
+        "skills/make-an-anime/scripts/tools/vfx/Sources/mvfx/main.swift"
+      ],
+      "highlights": [
+        "Ефект `halo` застосовує двоступеневий bloom лише до p5-шару світла (лазери, спалахи), не засвічуючи всю сцену",
+        "14 вбудованих Core Image ефектів із точним керуванням по номерах кадрів"
+      ]
+    },
+    {
+      "name": "Масштабування на повні епізоди: хвильові субагенти та вирівнювання гучності сцен",
+      "summary": "Оркеструє паралельну роботу субагентів хвилями та безшовно склеює десятки сцен в один епізод із вирівняними голосами й фейдами.",
+      "howItWorks": "`Workflow::Waves` (`lib/workflow/waves.rb`) керує графом залежностей у `config/production.json` із файловим блокуванням і прогресивними лімітами хвиль (`LIMITS = [2, 4, 8, 10]`), гарантуючи, що жодні два воркери не редагують один ресурс, а прийняття задачі (`work:accept`) вимагає реальний файл доказу рев'ю. Для складання багатогодинних чи багатосценних серій `Toolkit::Episode` (`lib/toolkit/episode.rb`) скафолдить ізольовані сцени (`scene:new`), читає порядок відтворення з `config/episodes/<ep>.yml`, вирівнює гучність сцен за EBU R128 LUFS або медіанним рівнем діалогу (`VOICE_DB`, стеля `-1.0 dBTP`) і додає розумні фейди на стиках (`SEAMS=1`), не обрізаючи сцени, що починаються з різкого удару.",
+      "files": [
+        "skills/make-an-anime/scripts/lib/workflow/waves.rb",
+        "skills/make-an-anime/scripts/lib/workflow/journal.rb",
+        "skills/make-an-anime/scripts/lib/toolkit/episode.rb",
+        "skills/make-an-anime/scripts/lib/media/ffmpeg.rb"
+      ],
+      "highlights": [
+        "Поетапне масштабування хвиль субагентів (2 → 3–4 → 4–8 → 6–10) із захистом від конфліктів спільних конфігів",
+        "Вирівнювання голосів по медіані реплік диктора/персонажів запобігає просіданню діалогу в гучних екшн-сценах"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Архітектура побудована за принципом єдиного командного фасаду: агент Claude Code та всі його субагенти взаємодіють виключно з Ruby-точками входу (`mv.rb` для локальних операцій і `mcp.rb` для Fal-задач із секретним ключем), а Rake-задачі служать тонкими делегатами до об'єктно-орієнтованих Ruby-сервісів. Ruby-ядро поділене на п'ять модулів: `Fal` (черга API з квитанціями та обгортки моделей), `Pipeline` (поетапні генератори й правила правдоподібності), `Workflow` (криптографічне схвалення плану, журнал, хвильове планування), `Toolkit` (MCP-сервер, ініціалізація проєкту, рев'ю, збірка епізодів) і `Media` (безпечні виклики зовнішніх рушіїв через масиви аргументів до FFmpeg, ImageMagick, Python-утиліт, Node/p5+Puppeteer та Swift `mvfx`). Усі дані проєкту зберігаються у прозорій файловій структурі (`config/`, `docs/`, `prompts/<run>/`, `output/<run>/`) поза каталогом плагіна.",
+    "entryPoints": [
+      {
+        "path": ".claude-plugin/plugin.json",
+        "role": "Маніфест Claude Code плагіна: реєструє скіл `make-an-anime`, чутливу опцію `FAL_AI_API_KEY` і MCP-сервер `anime`"
+      },
+      {
+        "path": "skills/make-an-anime/SKILL.md",
+        "role": "Головна інструкція для Claude Code: контракт виконання через Ruby, порядок виробництва, перевірки якості й делегування хвилями"
+      },
+      {
+        "path": "skills/make-an-anime/scripts/mv.rb",
+        "role": "Єдина неінтерактивна CLI-точка входу для ініціалізації проєктів (`init`), налаштування (`setup`), діагностики (`doctor`) і запуску Rake-задач"
+      },
+      {
+        "path": "skills/make-an-anime/scripts/mcp.rb",
+        "role": "Запуск Ruby MCP-сервера (без Bundler) для ізольованого виконання платних Fal-задач із налаштованим ключем плагіна"
+      },
+      {
+        "path": "skills/make-an-anime/scripts/Rakefile",
+        "role": "Визначення всіх Rake-задач проєкту, що делегують роботу сервісам у `lib/tasks.rb`"
+      }
+    ],
+    "components": [
+      {
+        "name": "Плагін, CLI та MCP-ізоляція секретів",
+        "role": "Підключає скіл у Claude Code, приймає чутливий `FAL_AI_API_KEY`, ініціалізує ізольовані проєкти та виконує Fal-задачі з редагуванням логів.",
+        "files": [
+          ".claude-plugin/plugin.json",
+          ".claude-plugin/marketplace.json",
+          "skills/make-an-anime/SKILL.md",
+          "skills/make-an-anime/scripts/mv.rb",
+          "skills/make-an-anime/scripts/mcp.rb",
+          "skills/make-an-anime/scripts/lib/toolkit/mcp_server.rb",
+          "skills/make-an-anime/scripts/lib/toolkit/initializer.rb"
+        ]
+      },
+      {
+        "name": "Fal Queue API клієнт і адаптери моделей",
+        "role": "Керує асинхронною чергою Fal із SHA-256 квитанціями, CDN-завантаженнями та обгортками для GPT Image 2.6, MiniMax H3, Seedance 2.5, ElevenLabs (TTS, Music, SFX) і Whisper.",
+        "files": [
+          "skills/make-an-anime/scripts/lib/fal/client.rb",
+          "skills/make-an-anime/scripts/lib/fal/models/gpt_image26.rb",
+          "skills/make-an-anime/scripts/lib/fal/models/h3_max_image_to_video.rb",
+          "skills/make-an-anime/scripts/lib/fal/models/seedance_image_to_video.rb",
+          "skills/make-an-anime/scripts/lib/fal/models/seedance_reference_to_video.rb",
+          "skills/make-an-anime/scripts/lib/fal/models/seedance_draft_complete.rb",
+          "skills/make-an-anime/scripts/lib/fal/models/eleven_tts_v4.rb",
+          "skills/make-an-anime/scripts/lib/fal/models/eleven_music25.rb",
+          "skills/make-an-anime/scripts/lib/fal/models/elevenlabs_sfx.rb",
+          "skills/make-an-anime/scripts/lib/fal/models/whisper.rb"
+        ]
+      },
+      {
+        "name": "Конвеєр генерації сцен і контроль правдоподібності",
+        "role": "Реалізує кроки виробництва (аркуші, діалоги, музика, мікс, кейфрейми, шоти, кліпи, оверлей), вибір відеопровайдера й передзапускові перевірки руху.",
+        "files": [
+          "skills/make-an-anime/scripts/lib/pipeline/video_generation.rb",
+          "skills/make-an-anime/scripts/lib/pipeline/believability.rb",
+          "skills/make-an-anime/scripts/lib/pipeline/steps/ref_base.rb",
+          "skills/make-an-anime/scripts/lib/pipeline/steps/dialogue.rb",
+          "skills/make-an-anime/scripts/lib/pipeline/steps/music.rb",
+          "skills/make-an-anime/scripts/lib/pipeline/steps/mix.rb",
+          "skills/make-an-anime/scripts/lib/pipeline/steps/keyframes.rb",
+          "skills/make-an-anime/scripts/lib/pipeline/steps/shots.rb",
+          "skills/make-an-anime/scripts/lib/pipeline/steps/clips.rb",
+          "skills/make-an-anime/scripts/lib/pipeline/steps/overlay.rb"
+        ]
+      },
+      {
+        "name": "Оркестрація виробництва, рев'ю та збірка епізодів",
+        "role": "Фіксує схвалення плану за SHA-256, веде журнал і хвилі субагентів, будує діагностичні рев'ю-дошки та склеює епізоди з вирівнюванням гучності.",
+        "files": [
+          "skills/make-an-anime/scripts/lib/workflow/approval.rb",
+          "skills/make-an-anime/scripts/lib/workflow/waves.rb",
+          "skills/make-an-anime/scripts/lib/workflow/journal.rb",
+          "skills/make-an-anime/scripts/lib/toolkit/anime_review.rb",
+          "skills/make-an-anime/scripts/lib/toolkit/episode.rb"
+        ]
+      },
+      {
+        "name": "Поліглотні медіа-бекенди (FFmpeg, Python, p5/Chrome, Swift Core Image)",
+        "role": "Виконує локальний аналіз камери/руху/аудіо, хромакей, покадровий рендеринг p5.js оверлеїв, міксування SFX і нативний Core Image VFX.",
+        "files": [
+          "skills/make-an-anime/scripts/lib/media/ffmpeg.rb",
+          "skills/make-an-anime/scripts/lib/media/anim.rb",
+          "skills/make-an-anime/scripts/lib/media/sfx.rb",
+          "skills/make-an-anime/scripts/lib/media/vfx.rb",
+          "skills/make-an-anime/scripts/lib/media/vfx_bake.rb",
+          "skills/make-an-anime/scripts/tools/p5/render.mjs",
+          "skills/make-an-anime/scripts/tools/python/camera_motion.py",
+          "skills/make-an-anime/scripts/tools/python/world_motion.py",
+          "skills/make-an-anime/scripts/tools/vfx/Package.swift",
+          "skills/make-an-anime/scripts/tools/vfx/Sources/mvfx/Effects.swift"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач викликає `/make-an-anime` у Claude Code; агент ініціалізує ізольований проєкт через `mv.rb init`, встановлює залежності (`setup`) і перевіряє системні інструменти (`doctor`).",
+      "2. Агент вивчає сюжет, фото-референси й еталонний приклад `examples/01-sample-seven`, складає повний `docs/PLAN.md` (стиль, каст, голоси, шоти, бюджет) і після погодження користувачем фіксує SHA-256 плану в `config/approval.json` (`plan:approve`).",
+      "3. Через MCP-сервер `anime` (`mcp.rb`, який тримає `FAL_AI_API_KEY`) або `mv.rb` запускаються етапи `gen:ref_base` → `gen:dialogue` → `gen:music` → `gen:mix` → `gen:keyframes` → `gen:shots`; кожен Fal-запит перевіряє `Approval#check!`, `Believability` і кешується квитанцією в `output/requests/`.",
+      "4. Після генерації агент запускає локальне рев'ю (`review:likeness`, `review:camera`, `review:believable`, `dialogue:timeline`, `audio:seams`), перезнімає невдалі кадри з оновленим промптом (відхилені дублі переміщуються в `output/<run>/rejected/`).",
+      "5. `gen:overlay` рендерить `05_overlay.js` через `tools/p5/render.mjs` (Puppeteer + p5.js) у прозорі PNG-кадри і накладає їх на відеоряд через FFmpeg; `sfx:gen` і `sfx:mix` генерують та підмішують звукові ефекти.",
+      "6. На macOS `vfx:build` і `vfx:render` (Swift `mvfx` на Core Image) накладають покадрові VFX-к'ю (shake, punch, glow, halo, grain) для отримання `output/<run>/final_vfx.mp4`.",
+      "7. Для повних епізодів `Workflow::Waves` координує паралельні хвилі субагентів, а `episode:preview` об'єднує сцени з вирівнюванням гучності голосів і фейдами стиків."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": ".claude-plugin/plugin.json",
+      "role": "Маніфест Claude Code плагіна з описом скілів, чутливої конфігурації `FAL_AI_API_KEY` і MCP-сервера `anime`"
+    },
+    {
+      "path": "skills/make-an-anime/SKILL.md",
+      "role": "Повна специфікація агентного воркфлоу створення й рев'ю аніме через Ruby-інструментарій"
+    },
+    {
+      "path": "skills/make-an-anime/scripts/mv.rb",
+      "role": "Головний CLI-виконавець для ініціалізації проєктів, налаштування та запуску Rake-задач конвеєра"
+    },
+    {
+      "path": "skills/make-an-anime/scripts/lib/toolkit/mcp_server.rb",
+      "role": "MCP-сервер і `CredentialTasks` для безпечного запуску Fal-задач із редагуванням логів і лімітом паралельності"
+    },
+    {
+      "path": "skills/make-an-anime/scripts/lib/fal/client.rb",
+      "role": "Клієнт Fal Queue API на Excon із SHA-256 квитанціями кешування, файловими блокуваннями та CDN-аплоадом"
+    },
+    {
+      "path": "skills/make-an-anime/scripts/lib/workflow/approval.rb",
+      "role": "Криптографічна перевірка схвалення `docs/PLAN.md` перед будь-якими платними API-викликами"
+    },
+    {
+      "path": "skills/make-an-anime/scripts/lib/workflow/waves.rb",
+      "role": "Планувальник залежностей і хвиль субагентів (`LIMITS = [2, 4, 8, 10]`) із вимогою файлів-доказів рев'ю"
+    },
+    {
+      "path": "skills/make-an-anime/scripts/lib/pipeline/video_generation.rb",
+      "role": "Уніфікований маршрутизатор відеогенерації між MiniMax H3 Max та Seedance 2.5 (image/reference/draft completion)"
+    },
+    {
+      "path": "skills/make-an-anime/scripts/lib/pipeline/believability.rb",
+      "role": "Автоматичні правила перевірки промптів, шотів і VFX-к'ю проти типових артефактів AI-анімації"
+    },
+    {
+      "path": "skills/make-an-anime/scripts/lib/toolkit/anime_review.rb",
+      "role": "Локальні інструменти рев'ю: порівняння схожості персонажів, аналіз руху камери, тест «бігової доріжки» і таймлайн реплік"
+    },
+    {
+      "path": "skills/make-an-anime/scripts/lib/toolkit/episode.rb",
+      "role": "Скафолдинг сцен і складання повних епізодів із вирівнюванням гучності (LUFS / `VOICE_DB`) та розумними фейдами"
+    },
+    {
+      "path": "skills/make-an-anime/scripts/tools/p5/render.mjs",
+      "role": "Покадровий Node.js/Puppeteer рендерер p5.js скетчів у прозорі PNG-послідовності"
+    },
+    {
+      "path": "skills/make-an-anime/scripts/tools/vfx/Sources/mvfx/Effects.swift",
+      "role": "Нативний Swift Core Image рушій покадрових VFX-ефектів (`punch`, `shake`, `whip`, `glow`, `halo`, `glitch`, `tv`, `grain`)"
+    },
+    {
+      "path": "skills/make-an-anime/scripts/Gemfile",
+      "role": "Ruby-залежності тулкіту (`excon`, `json`, `rake`, `rspec`)"
+    },
+    {
+      "path": "skills/make-an-anime/scripts/package.json",
+      "role": "Node.js-залежності p5-рендерера (`p5`, `puppeteer-core`)"
+    },
+    {
+      "path": "skills/make-an-anime/scripts/requirements.txt",
+      "role": "Python-залежності для аналізу й обробки кадрів (`numpy`, `Pillow`)"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Ruby",
+      "Rake",
+      "RSpec",
+      "Python",
+      "Node.js",
+      "p5.js",
+      "Puppeteer",
+      "Swift (Core Image)",
+      "FFmpeg",
+      "ImageMagick",
+      "MCP (Model Context Protocol)"
+    ],
+    "runtimes": [
+      "Ruby 3.2+",
+      "Node.js 22.12+",
+      "Python 3",
+      "Swift 5.9+ (опціонально, macOS 14+)"
+    ],
+    "packageManagers": [
+      "Bundler",
+      "npm",
+      "pip",
+      "Swift Package Manager"
+    ],
+    "services": [
+      "Fal Queue API (GPT Image 2.6 Sunburst, MiniMax H3 Max, Seedance 2.5 US, ElevenLabs TTS v4 / Music v2.5 / SFX v3, Whisper)"
+    ],
+    "envVars": [
+      {
+        "name": "FAL_AI_API_KEY",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "FAL_AI_API_KEY_PLUGIN",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "RUN",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "VIDEO_MODEL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "VIDEO_RES",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "CHROME_PATH",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "MV_PYTHON",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,440 @@
+{
+  "slug": "sarpstar-cinecode",
+  "repo": {
+    "fullName": "sarpstar/cinecode",
+    "owner": "sarpstar",
+    "name": "cinecode",
+    "url": "https://github.com/sarpstar/cinecode",
+    "homepage": "https://x.com/sarpstar",
+    "description": "Films made with code. Short films, long YouTube videos, ads, explainers and music videos: an AI coding agent writes the script, builds every frame in code, designs the sound and hands you an MP4.",
+    "language": "Python",
+    "license": "MIT",
+    "stars": 3367,
+    "topics": [],
+    "defaultBranch": "main",
+    "commit": "c8a3e7552699360a2b0142c9620882af2069eedb",
+    "pushedAt": "2026-11-12T21:40:34Z",
+    "analyzedAt": "2026-12-05T22:01:19Z"
+  },
+  "summary": {
+    "headline": "AI-скіл і беззалежний продакшн-кіт для створення фільмів кодом — короткометражок, YouTube-документалок, реклам, експлейнерів і кліпів на headless Chrome, Three.js, Web Audio та FFmpeg",
+    "overview": "cinecode — це самодостатній агентний скіл для Claude Code, Cursor, Codex та інших AI-агентів програмування, який перетворює ідею користувача на готовий MP4-фільм із −14 LUFS мастерингом, написаний повністю кодом без жодних npm- чи pip-залежностей (лише вбудовані модулі Node.js 22+, стандартна бібліотека Python 3.9+, FFmpeg і Google Chrome). Проєкт підтримує два режими виробництва — швидкий однофайловий Quick Mode (film.html із 2.5D/WebGL-камерою та офлайн Web Audio) і багатоетапний студійний Film Mode (Three.js + postprocessing із 8 сімействами виглядів і 58 стильовими рецептами), а також окремі маршрути для музичних кліпів, референсних відео й монтажу власних записів. У комплект входить хук-вартівник для Claude Code (guard.py + hook.cjs), система боротьби з AI-кліше, пошук відкритих архівів і шрифтів із журналом ліцензій, дикторське озвучення з акустичною обробкою та комплексний числовий контроль якості (qc.py).",
+    "category": "AI-скіли для відеопродакшну",
+    "audience": [
+      "Творці короткометражних фільмів, анімацій та арт-роликів за допомогою AI-агентів програмування",
+      "Автори довгих YouTube-документалок, есе та вертикальних експлейнерів для соцмереж",
+      "Бренди, маркетологи та розробники продуктів, яким потрібні рекламні відео у форматах 16:9, 1:1 і 9:16",
+      "Музиканти та контент-мейкери, яким потрібні кліпи під біт-сітку власної пісні або монтаж talking-head записів"
+    ],
+    "tags": [
+      "agent-skills",
+      "claude-code",
+      "threejs",
+      "ffmpeg",
+      "headless-chrome",
+      "web-audio",
+      "short-films",
+      "motion-design",
+      "audio-mastering",
+      "typography"
+    ]
+  },
+  "features": [
+    {
+      "name": "Два режими виробництва (Quick і Film) та два призначення (Sinematik і Reklam)",
+      "summary": "Гнучка оркестрація продакшну — від однофайлового ролика за хвилини до студійного 6-крокового фільму з покадровими затвердженнями.",
+      "howItWorks": "SKILL.md та AGENTS.md починають кожен проєкт із вибору режиму й мети. Quick Mode (references/quick-mode.md) генерує весь фільм в одному автономному файлі templates/quick/film.html (таймлайн, сцени, 2.5D-камера, титри та офлайн Web Audio), проводить швидкі прев'ю двох сцен, напівроздільну чернетку й до двох раундів правок. Film Mode (references/film-mode.md) веде через 6 кроків із контрольними точками (інтерв'ю → дорожня карта → сценарій → style frame → аніматик через scripts/animatic.py → чорновий монтаж і фінал) на базі Three.js. Вибір призначення (references/purpose-cinematic.md або references/purpose-ad.md) автоматично задає перевірки, безпечні зони 9:16/1:1/16:9, налаштування фінішингу та аудіобаланс.",
+      "files": [
+        "SKILL.md",
+        "AGENTS.md",
+        "references/quick-mode.md",
+        "references/film-mode.md",
+        "references/purpose-cinematic.md",
+        "references/purpose-ad.md",
+        "templates/quick/film.html"
+      ],
+      "highlights": [
+        "Безшовне перенесення проєкту з Quick Mode у Film Mode командою init_film.py <film> --to-film зі збереженням напрацювань",
+        "Повне збереження стану в STATE.md дозволяє продовжувати роботу в нових чатах («Continue from STATE.md») без втрати контексту"
+      ]
+    },
+    {
+      "name": "Детермінований беззалежний рендер-рушій (Headless Chrome CDP + Three.js + FFmpeg)",
+      "summary": "Покадрове захоплення HTML/Canvas/Three.js-сцен напряму у відеопотік MP4 або PNG/JPEG-секвенцію з офлайн-рендером звуку.",
+      "howItWorks": "Скрипт scripts/capture.mjs (чистий Node.js 22+ без npm-пакетів) керує локальним Chrome через CDP, очікує window.READY і пофреймово викликає window.captureFrame(i), передаючи кадри напряму в FFmpeg (H.264, BT.709, обмеження бітрейту --maxrate) або на диск із підтримкою паралельних воркерів і --verify для перевірки детермінізму. Для Quick Mode він також викликає window.renderAudio(), щоб записати 32-bit float WAV з OfflineAudioContext. Для Film Mode стартовий рушій starter/looks.mjs і starter/camera.mjs підключає зафіксовані версії Three.js (0.186.1) та pmndrs/postprocessing через importmap із 8 сімействами виглядів і іменованими рухами камери (dolly, orbit, dollyZoom, crane, truck, pan, tilt, pushTo).",
+      "files": [
+        "scripts/capture.mjs",
+        "scripts/make.py",
+        "starter/index.html",
+        "starter/scene.html",
+        "starter/looks.mjs",
+        "starter/camera.mjs",
+        "references/camera-moves.md"
+      ],
+      "highlights": [
+        "Єдина команда make.py stills | draft | final автоматизує захоплення, мікшування, мастеринг і всі перевірки якості з коротким 4-рядковим підсумком",
+        "Режим --probe визначає наявний GPU або попереджає про програмний рендеринг, а --text-check виявляє накладання й низький контраст тексту"
+      ]
+    },
+    {
+      "name": "Антикліше-ідеація, 58 стильових рецептів і вимірювання кінореференсів",
+      "summary": "Система творчого відбору, що поєднує реальні «зерна» зі світу, дошки настрою з кінокадрів і бібліотеку з 58 стилів.",
+      "howItWorks": "Модулі scripts/deal.py і scripts/dice.py разом із колодами scripts/sparks.json та scripts/seeds.json підкидають несподівані відправні точки (музейний артефакт, біологічний вид, винахід, об'єкт у космосі, місце спадщини) і ведуть історію попередніх фільмів, щоб уникати повторів. Каталог styles/ містить 58 детальних стильових рецептів (від woodcut, ukiyo-e, risograph і cel-anime-80s до vox-explainer, blueprint і lidar-survey), індексованих у styles/index.json та доступних через scripts/styles.py. Інструмент scripts/direction.py збирає дошку трьох візуальних напрямів із кадрів FilmGrab і вимірює в CIELAB палітру (k-means, k=5), контраст, теплоту, віньєтування та напрям ключового світла.",
+      "files": [
+        "scripts/deal.py",
+        "scripts/dice.py",
+        "scripts/sparks.json",
+        "scripts/seeds.json",
+        "scripts/styles.py",
+        "styles/index.json",
+        "scripts/direction.py",
+        "references/looks.md"
+      ],
+      "highlights": [
+        "Попередній тест передбачуваності та перевірка перетину з минулими фільмами користувача відсіюють шаблонні ідеї ще до сценарію",
+        "Блокування «звичних AI-образів» (маяки, неон, ліхтарики) без явного сюжетного обґрунтування на картці режисера"
+      ]
+    },
+    {
+      "name": "Дизайнерська типографіка, підбір відкритих шрифтів і журнал смаку",
+      "summary": "Пошук із понад 2000 відкритих шрифтів за емоційним тоном, перевірка діакритики та навчання вподобань користувача між проєктами.",
+      "howItWorks": "scripts/fonts.py звертається до каталогу Fontsource і тегів виразності Google Fonts, автоматично відсіюючи невідкриті ліцензії та перевикористані AI-шрифти за замовчуванням (Inter, Roboto, Montserrat, Poppins, Playfair Display тощо) без явного обґрунтування. Модуль scripts/type_deal.py підбирає 3 шрифтові пари з references/type-library.json, формує картки-зразки у стилі самого фільму (starter/type.mjs), а scripts/type_refs.py та scripts/type_extract.py аналізують типографічні референси з Fonts In Use, Art of the Title, Typewolf, Are.na або локальної папки refs/type/. Рішення зберігаються у спільному журналі смаку ~/.cinecode/taste.json.",
+      "files": [
+        "scripts/fonts.py",
+        "scripts/type_deal.py",
+        "scripts/type_refs.py",
+        "scripts/type_extract.py",
+        "scripts/captions.py",
+        "starter/type.mjs",
+        "references/typography.md",
+        "references/type-library.json"
+      ],
+      "highlights": [
+        "Перевірка читабельності на ширині смартфона (390 px), контрасту та збереження діакритики",
+        "Автоматична перевірка текстів сценарію scripts/words_check.py на тире й характерні штампи згенерованої прози"
+      ]
+    },
+    {
+      "name": "Аудіопродакшн: дикторський TTS, обробка голосу, багатошаровий мікс і −14 LUFS мастеринг",
+      "summary": "Повний звуковий тракт на FFmpeg і Web Audio — від прослуховування дикторів і просторової обробки до лінійної нормалізації гучності.",
+      "howItWorks": "Скрипт scripts/tts.py підтримує Gemini TTS (за замовчуванням, gemini-3.8-flash-tts), ElevenLabs (eleven_v3 / eleven_multilingual_v2) та офлайн-модель EMA Lightning для турецької мови, створюючи окремі файли прослуховування (--audition), щоб голос завжди обирав користувач на слух. Сирий TTS ніколи не йде у фінал: scripts/voice_treat.py пропускає репліки через очищення, 10 медіа-характерів (close, tape, radio, phone, megaphone, underwater, chorus, machine, uncanny) і 5 просторів (dry, room, hall, nave, outdoors) з опційною конволюцією «фірмового звуку» фільму (--imprint). Далі scripts/mix.py зводить шини dialogue/foley/sfx/ambience/music за JSON-планом, а scripts/master_audio.py виконує двопрохідну лінійну нормалізацію до −14 LUFS (і −2 dBTP для AAC) та муксить фінальний MP4.",
+      "files": [
+        "scripts/tts.py",
+        "scripts/voice_treat.py",
+        "scripts/mix.py",
+        "scripts/master_audio.py",
+        "references/sound.md"
+      ],
+      "highlights": [
+        "Безпечне зберігання API-ключів один раз у ~/.cinecode/keys.env (chmod 0600) через scripts/keys.py без друку в чат чи копіювання в проєкт",
+        "Автоматичний аудит звукового покриття екранних подій і попередження про шари, що стартують надто близько до склейки"
+      ]
+    },
+    {
+      "name": "Музичні кліпи, референсні відео та транскрипт-монтаж власних записів",
+      "summary": "Три спеціалізовані маршрути для роботи з піснею користувача, аналізу ритму референсного ролика та нарізки talking-head футажу.",
+      "howItWorks": "Для кліпів scripts/beat_grid.py (stdlib Python + FFmpeg) вимірює BPM, фазу біта й сильні долі тактів через автокореляцію огинаючої атак і низькочастотний діапазон (<150 Гц), а scripts/lyrics_align.py прив'язує рядки тексту до тактів. Для запиту «зроби як це відео, але зміни…» scripts/ref_video.py розбирає референсний MP4 на склейки, темп, палітру, світло й BPM у REFERENCE.md без жодного запозичення кадрів чи аудіо. Для власних відеозаписів scripts/footage_cut.py читає пословні таймкоди Whisper, автоматично підрізає довгі паузи, виявляє затинання й дублі у flags.md для підтвердження користувачем (--apply) і генерує граф фільтрів FFmpeg та таймкоди для графіки.",
+      "files": [
+        "scripts/beat_grid.py",
+        "scripts/lyrics_align.py",
+        "scripts/ref_video.py",
+        "scripts/footage_cut.py",
+        "references/music-video.md",
+        "references/reference-video.md",
+        "references/footage-edit.md"
+      ],
+      "highlights": [
+        "Оцінка сили пульсу в beat_grid.py автоматично визначає, чи має аудіо чіткий ритм для нарізки по тактах",
+        "Збереження формату готового фільму через scripts/formats.py для серійного випуску наступних епізодів у тому ж стилі"
+      ]
+    },
+    {
+      "name": "Пошук відкритих архівів із суворим журналом ліцензій (LICENSES.csv)",
+      "summary": "Єдиний клієнт для відкритих музеїв, бібліотек медіа й HDRI, який автоматично фіксує атрибуцію кожного завантаженого файлу.",
+      "howItWorks": "scripts/asset_search.py працює через офіційні API без браузерної автоматизації з Wikimedia Commons, Internet Archive, Openverse, Poly Haven (CC0 HDRI та текстури), NASA, Art Institute of Chicago, Cleveland Museum of Art, The Met, Rijksmuseum, Pixabay (із безкоштовним ключем) та FilmGrab (тільки для мудбордів — завантаження заборонене). Команда supply заздалегідь оцінює наявність матеріалів в архівах, search формує компактний контакт-лист sheet.jpg, а fetch дописує рядок у LICENSES.csv у момент завантаження; фінальний етап генерує готовий файл титрів <title>-credits.txt для опису відео.",
+      "files": [
+        "scripts/asset_search.py",
+        "references/assets-and-licences.md",
+        "templates/LICENSES.csv",
+        "scripts/keys.py"
+      ],
+      "highlights": [
+        "Автоматичне відфільтровування несумісних або невідомих ліцензій (NC, ND, unknown) і захист від небажаного share-alike у музиці",
+        "Попереднє 30-секундне прев'ю музичних треків (fetch --preview 30) для прослуховування перед повним завантаженням"
+      ]
+    },
+    {
+      "name": "Хук-вартівник Claude Code (guard.py) і числовий контроль якості (qc.py)",
+      "summary": "Автоматичне дотримання правил продакшну, економії контексту та технічної якості кожного рендеру.",
+      "howItWorks": "Фронтматтер SKILL.md реєструє три exec-хуки Claude Code (UserPromptSubmit, PreToolUse, Stop), які через кросплатформний запускач scripts/hook.cjs викликають scripts/guard.py. Вартівник нагадує про хендоф у новий чат на 160K і 260K токенів (scripts/handoff.py, scripts/usage.py), блокує завантаження великих зображень (>1.2 Мп) у чат, обмежує субагентів 25 викликами інструментів, захищає файл ключів і не дає питати підтвердження без попереднього показу артефакта. Після рендеру scripts/qc.py разом зі scripts/scene_check.py перевіряє жорстке правило хука (рух у перші 2 с), чорні кадри, фрізи, дублікати, однокадрові спалахи (pops), повтори сцен, гучність і різкість 2–5 кГц по кожній сцені.",
+      "files": [
+        "scripts/guard.py",
+        "scripts/hook.cjs",
+        "scripts/qc.py",
+        "scripts/scene_check.py",
+        "scripts/words_check.py",
+        "scripts/handoff.py",
+        "scripts/usage.py",
+        "scripts/snapshot.py",
+        "references/context-protocol.md"
+      ],
+      "highlights": [
+        "Покриття автотестами в tests/ (test_capture.py, test_context.py, test_tools.py), які запускаються в CI на Windows і Linux",
+        "Тихе локальне версіонування текстових файлів проєкту через scripts/snapshot.py на кожному етапі без завантаження у зовнішній Git"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "cinecode організовано як самодостатній «кіт» (read-only папка скіла) плюс ізольовані робочі папки проєктів, які створює scripts/init_film.py. Скіл поєднує інструктивний шар (SKILL.md + 24 тематичні довідники в references/ + 58 рецептів у styles/), 39 беззалежних CLI-скриптів (Python 3 stdlib і Node.js 22+), стартові веб-рушії для Quick Mode (templates/quick/film.html) і Film Mode (starter/ на Three.js), а також підсистему перехоплення хуків Claude Code (hook.cjs → guard.py) для контролю бюджету контексту та дотримання виробничих воріт. Спільні для всіх фільмів дані (API-ключі, журнал смаку, збережені формати та кеші) зберігаються поза проєктами в ~/.cinecode/.",
+    "entryPoints": [
+      {
+        "path": "SKILL.md",
+        "role": "Головна точка входу AI-скіла з реєстрацією трьох хуків Claude Code, маршрутизацією типів фільмів, жорсткими правилами та протоколом малого контексту"
+      },
+      {
+        "path": "AGENTS.md",
+        "role": "Точка входу для агентів, що читають AGENTS.md (Cursor, Codex, Antigravity), і правила підтримки самого кіта"
+      },
+      {
+        "path": "scripts/init_film.py",
+        "role": "Ініціалізатор папки фільму: створює структуру Quick або Film проєкту, копіює потрібні скрипти в tools/, шаблони та стартові файли"
+      },
+      {
+        "path": "scripts/make.py",
+        "role": "Єдиний оркестратор рендеру (stills / draft / final / wait): запускає capture.mjs, мікшування, −14 LUFS мастеринг, перевірки qc.py та формує стислий звіт"
+      },
+      {
+        "path": "scripts/capture.mjs",
+        "role": "Беззалежний Node.js 22+ захоплювач кадрів і Web Audio з headless Chrome через CDP напряму у FFmpeg або файлову секвенцію"
+      },
+      {
+        "path": "scripts/hook.cjs",
+        "role": "Кросплатформний Node-перехідник для exec-хуків Claude Code, який знаходить Python 3.9+ і передає події в scripts/guard.py"
+      },
+      {
+        "path": "templates/quick/film.html",
+        "role": "Автономний однофайловий рушій Quick Mode із 2.5D-камерою, 8 сімействами виглядів, переходами, типографікою та офлайн Web Audio"
+      },
+      {
+        "path": "starter/index.html",
+        "role": "Точка входу 3D-рушія Film Mode на Three.js + postprocessing із детермінованим інтерфейсом window.READY / window.captureFrame"
+      }
+    ],
+    "components": [
+      {
+        "name": "Ядро скіла, ремесло та протокол контексту",
+        "role": "Визначає інтерв'ю, режими Quick/Film, правила драматургії, камери, світла, фінішингу й керування довжиною діалогу",
+        "files": [
+          "SKILL.md",
+          "AGENTS.md",
+          "references/quick-mode.md",
+          "references/film-mode.md",
+          "references/context-protocol.md",
+          "references/writing.md",
+          "references/purpose-cinematic.md",
+          "references/purpose-ad.md"
+        ]
+      },
+      {
+        "name": "Рушій рендерингу та 2.5D/3D-стартери",
+        "role": "Забезпечує детерміноване захоплення кадрів у Chrome, 8 сімейств виглядів, камерну граматику та єдиний конвеєр make.py",
+        "files": [
+          "scripts/init_film.py",
+          "scripts/make.py",
+          "scripts/capture.mjs",
+          "scripts/animatic.py",
+          "scripts/validate_shots.py",
+          "starter/index.html",
+          "starter/scene.html",
+          "starter/looks.mjs",
+          "starter/camera.mjs",
+          "templates/quick/film.html"
+        ]
+      },
+      {
+        "name": "Ідеація, 58 стилів, мудборди й типографіка",
+        "role": "Бореться з повторюваністю ідей, формує візуальні дошки, вимірює палітри/світло в CIELAB та підбирає відкриті шрифти",
+        "files": [
+          "scripts/deal.py",
+          "scripts/dice.py",
+          "scripts/sparks.json",
+          "scripts/seeds.json",
+          "scripts/styles.py",
+          "styles/index.json",
+          "scripts/direction.py",
+          "scripts/fonts.py",
+          "scripts/type_deal.py",
+          "scripts/type_refs.py",
+          "starter/type.mjs"
+        ]
+      },
+      {
+        "name": "Аудіо-конвеєр (TTS, обробка голосу, мікс і мастеринг)",
+        "role": "Синтезує прослуховування дикторів, накладає медіа/просторові фільтри на голос, зводить шини та виконує лінійний мастеринг −14 LUFS",
+        "files": [
+          "scripts/tts.py",
+          "scripts/voice_treat.py",
+          "scripts/mix.py",
+          "scripts/master_audio.py",
+          "references/sound.md"
+        ]
+      },
+      {
+        "name": "Спеціальні маршрути (кліпи, референси, монтаж футажу й архіви)",
+        "role": "Аналізує біт-сітку пісень і референсні відео, ріже власні записи за Whisper-транскриптом та шукає відкриті асети з журналом ліцензій",
+        "files": [
+          "scripts/beat_grid.py",
+          "scripts/lyrics_align.py",
+          "scripts/ref_video.py",
+          "scripts/footage_cut.py",
+          "scripts/asset_search.py",
+          "scripts/formats.py",
+          "scripts/keys.py"
+        ]
+      },
+      {
+        "name": "Вартівник Claude Code, QA-перевірки та тестування",
+        "role": "Примусово дотримується правил у реальному часі через хуки, перевіряє якість відео/аудіо/тексту та тестує інструменти в CI",
+        "files": [
+          "scripts/guard.py",
+          "scripts/hook.cjs",
+          "scripts/qc.py",
+          "scripts/scene_check.py",
+          "scripts/words_check.py",
+          "scripts/handoff.py",
+          "scripts/usage.py",
+          "scripts/snapshot.py",
+          "tests/test_capture.py",
+          "tests/test_context.py",
+          "tests/test_tools.py"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач описує ідею (або дає пісню, референсний MP4 чи власний запис); агент читає SKILL.md, перевіряє середовище (Node 22+, Python 3.9+, FFmpeg, Chrome, GPU) та визначає режим (Quick або Film) і призначення (Sinematik або Reklam).",
+      "2. scripts/init_film.py створює окрему папку проєкту, копіює потрібні скрипти у tools/ та ініціалізує STATE.md і LICENSES.csv.",
+      "3. Етап творчого планування: scripts/deal.py + dice.py генерують нешаблонні «іскри», scripts/styles.py і direction.py формують дошку візуальних напрямів та вимірюють палітру й світло, а fonts.py / type_deal.py підбирають відкриті шрифти; користувач затверджує план і перші кадри.",
+      "4. Якщо потрібні зовнішні матеріали, scripts/asset_search.py завантажує відкриті асети й записує ліцензії в LICENSES.csv; для озвучення scripts/tts.py створює проби голосів, а scripts/voice_treat.py обробляє обраний голос під світ фільму.",
+      "5. Агент пише код фільму (один film.html у Quick Mode або сцени Three.js у engine/ для Film Mode) з детермінованою функцією часу і спільною таблицею таймкодів для зображення та звуку.",
+      "6. Команда python3 tools/make.py stills | draft | final викликає scripts/capture.mjs (headless Chrome → FFmpeg/PNG + офлайн WAV), зводить шари через mix.py, нормалізує звук до −14 LUFS через master_audio.py і проганяє перевірки qc.py / scene_check.py / words_check.py.",
+      "7. Протягом усього циклу scripts/guard.py (у Claude Code) контролює розмір контексту, покази артефактів і безпеку ключів; після затвердження фіналу в корені проєкту лежить готовий <title>.mp4 (і <title>-credits.txt за наявності зовнішніх асетів)."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "SKILL.md",
+      "role": "Центральна специфікація скіла: конфігурація хуків Claude Code, вибір режимів/маршрутів, жорсткі правила виробництва та керування контекстом"
+    },
+    {
+      "path": "README.md",
+      "role": "Основна документація проєкту (турецькою, поруч із README.en.md): огляд можливостей, режимів Quick/Film, прикладів фільмів та інструкцій встановлення"
+    },
+    {
+      "path": "scripts/init_film.py",
+      "role": "Інсталятор ізольованої папки проєкту для Quick або Film Mode, оновлення інструментів (--update-tools) і переходу --to-film"
+    },
+    {
+      "path": "scripts/make.py",
+      "role": "Головний CLI-конвеєр рендеру (stills, draft, final, wait), що поєднує захоплення, мікс, мастеринг, перевірки та фоновий моніторинг"
+    },
+    {
+      "path": "scripts/capture.mjs",
+      "role": "Беззалежний CDP-драйвер headless Chrome для детермінованого захоплення кадрів у PNG/JPEG або MP4 та експорту офлайн Web Audio"
+    },
+    {
+      "path": "scripts/guard.py",
+      "role": "Вартівник правил Claude Code: контроль контексту (160K/260K), ліміт зображень і субагентів, захист ключів та дотримання контрольних точок"
+    },
+    {
+      "path": "scripts/hook.cjs",
+      "role": "Кросплатформний exec-обгортник для хуків Claude Code, що кешує шлях до Python 3.9+ і запускає guard.py"
+    },
+    {
+      "path": "scripts/qc.py",
+      "role": "Набір числових і візуальних FFmpeg-перевірок: правило руху перших 2 с (hook), чорні кадри, фрізи, pops, повтори, гучність і контакт-листи"
+    },
+    {
+      "path": "templates/quick/film.html",
+      "role": "Стартовий однофайловий рушій Quick Mode із 2.5D-камерою, 8 візуальними сімействами, шрифтами та Web Audio-синтезом"
+    },
+    {
+      "path": "starter/looks.mjs",
+      "role": "Тривимірний шейдерний і постпроцесинговий пайплайн на Three.js + pmndrs/postprocessing із 8 пресетами та детермінованим FilmGrain"
+    },
+    {
+      "path": "starter/camera.mjs",
+      "role": "Бібліотека чистих математичних функцій для іменованих рухів 3D-камери (dolly, orbit, dollyZoom, truck, crane, pan, tilt, pushTo)"
+    },
+    {
+      "path": "scripts/deal.py",
+      "role": "Генератор різноманітних ідей, звукових концептів, візуальних зерен і шрифтових пар із логуванням виборів та захистом від повторів"
+    },
+    {
+      "path": "scripts/asset_search.py",
+      "role": "Клієнт відкритих колекцій (Wikimedia, Internet Archive, Openverse, Poly Haven, NASA, музеї, Pixabay, FilmGrab) із автоматичним веденням LICENSES.csv"
+    },
+    {
+      "path": "scripts/tts.py",
+      "role": "Інструмент дикторського озвучення з підтримкою Gemini TTS, ElevenLabs і локальної EMA Lightning та режимом прослуховування (--audition)"
+    },
+    {
+      "path": "scripts/voice_treat.py",
+      "role": "Триступенева FFmpeg-обробка дикторського голосу (очищення, 10 медіа-ефектів, 5 просторів, конволюція imprint) із вирівнюванням до −20 LUFS"
+    },
+    {
+      "path": "scripts/master_audio.py",
+      "role": "Двопрохідна лінійна нормалізація гучності FFmpeg до −14 LUFS із збереженням динаміки міксу та муксингом у MP4"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python 3 (stdlib)",
+      "Node.js 22+ (zero-dep)",
+      "HTML5 Canvas 2D",
+      "Three.js + pmndrs/postprocessing",
+      "Web Audio API (OfflineAudioContext)",
+      "Headless Chrome (CDP)",
+      "FFmpeg / FFprobe"
+    ],
+    "runtimes": [
+      "Node.js 22+",
+      "Python 3.9+"
+    ],
+    "packageManagers": [
+      "Без менеджерів пакетів (zero-dependency core; CDN importmap для Three.js)"
+    ],
+    "services": [
+      "Google Gemini TTS API (опційне дикторське озвучення)",
+      "ElevenLabs API (опційне дикторське озвучення)",
+      "Pixabay / Wikimedia / Internet Archive / Openverse / Poly Haven / NASA / Museum APIs / FilmGrab",
+      "Fontsource / Google Fonts (каталог відкритих шрифтів)"
+    ],
+    "envVars": [
+      {
+        "name": "GEMINI_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "ELEVENLABS_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "PIXABAY_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "CHROME_PATH",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "CINECODE_KEYS",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

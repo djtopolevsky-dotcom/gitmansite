@@ -1,0 +1,437 @@
+{
+  "slug": "vincentwei1021-video-shotcraft",
+  "repo": {
+    "fullName": "Vincentwei1021/video-shotcraft",
+    "owner": "Vincentwei1021",
+    "name": "video-shotcraft",
+    "url": "https://github.com/Vincentwei1021/video-shotcraft",
+    "homepage": "https://vincentwei1021.github.io/video-shotcraft/",
+    "description": "AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews, beat sync, sound design, Motion Workbench & JianYing (CapCut CN) export.",
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "stars": 25100,
+    "topics": [
+      "agent-skills",
+      "ai-agents",
+      "ai-video",
+      "claude-code",
+      "claude-code-skills",
+      "claude-skills",
+      "codex",
+      "motion-design",
+      "motion-graphics",
+      "product-video",
+      "promo-video",
+      "remotion",
+      "video-generation",
+      "video-production"
+    ],
+    "defaultBranch": "main",
+    "commit": "4f563b92a0faa6d401ed67249c369609cc304c60",
+    "pushedAt": "2026-12-05T14:35:03Z",
+    "analyzedAt": "2026-12-05T21:53:04Z"
+  },
+  "summary": {
+    "headline": "AI-скіл для Claude Code і Codex для створення кінематографічних промо-відео продуктів на Remotion зі 124 картками кадрів, Motion Workbench та експортом у JianYing",
+    "overview": "video-shotcraft — це автономний пакет знань, компонентів та інструментів для AI-агентів (Claude Code і Codex), який перетворює реальний веб- чи десктоп-продукт на повністю редаговане промо-відео 1920×1080 @ 30fps на базі Remotion. Замість генерації пікселів нейромережею кожен кадр будується кодом із 2x-скриншотів реального інтерфейсу, точних координат елементів і вивірених моушн-рецептів. Репозиторій об'єднує 124 картки-рецепти кадрів (150 стилів і демо-реалізацій у 10 категоріях), готовий 36.2-секундний шаблон Ink Press із 9 темами, браузерний багатодоріжковий редактор Motion Workbench, пайплайн біт-синхронізації та пошуку SFX на Freesound, а також експорт у проєкт JianYing (CapCut CN) і публікацію в соцмережі через Upload-Post.",
+    "category": "AI-скіли для відеопродакшну",
+    "audience": [
+      "Розробники та засновники SaaS- і веб-продуктів, яким потрібні чіткі редаговані промо-ролики з реального UI",
+      "Інженери, які використовують Claude Code або Codex для автоматизованого продакшну відео",
+      "Моушн-дизайнери та фронтенд-розробники на Remotion, які шукають бібліотеку готових кінематографічних кадрів",
+      "Маркетинг- і контент-команди, яким потрібне подальше редагування у Motion Workbench або JianYing"
+    ],
+    "tags": [
+      "remotion",
+      "agent-skills",
+      "claude-code",
+      "codex",
+      "motion-design",
+      "product-video",
+      "beat-sync",
+      "sound-design",
+      "workbench",
+      "jianying"
+    ]
+  },
+  "features": [
+    {
+      "name": "Три режими створення промо та 8-етапний виробничий пайплайн",
+      "summary": "Чіткий оркестрований робочий процес для агента — від мінімальної інспекції продукту до фінального рендеру й здачі.",
+      "howItWorks": "Точка входу SKILL.md спершу визначає обсяг задачі (тільки робота зі звуком або нове повне промо) і пропонує три взаємовиключні режими: пряме використання шаблону Ink Press, автономне вільне створення (references/pipeline.md, етапи 0–7 без проміжних зупинок) або спільне створення з узгодженням брифу, візуального напряму, styleframe, мапінгу фіч на кадри та розкадровки (references/guided-free-creation.md). Для метаданих інтерфейсу Codex передбачено agents/openai.yaml, а загальну енергетичну дугу ролика задає references/sequences/promo-energy-arc.md.",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/pipeline.md",
+        "references/guided-free-creation.md",
+        "references/sequences/promo-energy-arc.md"
+      ],
+      "highlights": [
+        "Виведення токенів характеру руху (тривалість, easing, overshoot, squash) за двома осями бренду: енергія та тональність",
+        "Детермінований рендеринг без Math.random()/Date.now() із фіксованим seed для повної відтворюваності кадрів",
+        "Перевірка дизайну на дешевому HTML/CSS styleframe ще до написання першого рядка коду Remotion"
+      ]
+    },
+    {
+      "name": "Бібліотека 124 карток-рецептів, 150 демо-кадрів і веб-галерея",
+      "summary": "Систематизований словник моушн-прийомів у 10 функціональних категоріях із живими прев'ю та точними TSX-реалізаціями.",
+      "howItWorks": "Картки рецептів у references/shots/ охоплюють 10 категорій: opening, camera, transition, typography, ui-entrance, interaction, data, effects, rhythm та outro (загалом 124 картки й 150 стилів). Кожна картка посилається на точну еталонну Remotion-реалізацію в demos/<category>/<card>/, а статична веб-галерея в gallery/ читає індекс gallery/api/library.json для пошуку, фільтрації, перегляду прев'ю та копіювання назв карток у промпт агенту.",
+      "files": [
+        "gallery/index.html",
+        "gallery/app.js",
+        "gallery/api/library.json",
+        "demos/README.md"
+      ],
+      "highlights": [
+        "Обов'язкове правило звірки через gallery/api/library.json і читання реального TSX-коду демо замість імпровізації за назвою",
+        "Підтримка 66 заморожених legacy-кадрів у demos/_legacy/ для зворотної сумісності зі старими збереженими проєктами"
+      ]
+    },
+    {
+      "name": "Захоплення реальних сторінок у 2x та 2.5D-камера PageCam",
+      "summary": "Перетворення живого веб-додатка на чіткі 2x-текстури, прозорі вирізки елементів і карту координат для 3D-прольотів камери.",
+      "howItWorks": "Шаблонний скрипт assets/scripts/capture-template.mjs на базі Puppeteer відкриває локальний сервер продукту у в'юпорті 1920×1080 з deviceScaleFactor: 2 і зберігає трійку артефактів: повні скриншоти сторінок, окремі PNG-вирізки елементів (cutouts, у т.ч. із прозорим фоном) і live-layout.json із координатами кожного блока. Компонент assets/lib/PageCam.tsx анімує 2.5D/3D-камеру (cx, cy, zoom, rotX/Y/Z, persp, DoF), застосовуючи layout-рівневий CSS zoom замість transform: scale, щоб текст залишався різким без пікселізації, а helpers/motion.ts надає чисті функції швидкості (velocityAt), затримки (lagged) і затухаючих коливань (dampedSettle).",
+      "files": [
+        "assets/scripts/capture-template.mjs",
+        "assets/lib/PageCam.tsx",
+        "assets/lib/ClipCard.tsx",
+        "assets/lib/helpers/motion.ts",
+        "assets/lib/helpers/camera.tsx",
+        "assets/lib/helpers/rand.ts"
+      ],
+      "highlights": [
+        "Підтримка режиму hideForEmptyPlate для отримання порожньої підкладки сторінки під анімацію вльоту карток",
+        "ClipCard обгортає зовнішні MP4-кліпи в OffthreadVideo з безшовним кросфейд-зацикленням",
+        "FlatPanel та helpers/camera.tsx інтегрують 3D-сцени на Three.js, @react-three/fiber та @remotion/three"
+      ]
+    },
+    {
+      "name": "Готовий шаблон Ink Press (36.2 с) і 9 візуальних тем",
+      "summary": "Повністю робочий еталонний Remotion-проєкт із 10 сцен, адаптований під швидку заміну продукту та перефарбування палітр.",
+      "howItWorks": "Каталог template/ містить 1085-кадрове (36.2 с @ 30fps) промо AiflPromo із 10 сегментами — від чорнильного відкриття й 3D-роздачі карток до друкарської машинки звітів і групового фіналу. Усі таблиці часу, заголовків, субтитрів і SFX експортуються з template/src/aifl/Main.tsx як єдине джерело правди для template/src/workbench.ts. Система тем (template/THEMES.md, template/src/themes/palettes.json) пропонує 9 пресетів (Ink Press, Modern Light, Midnight, Sage, Coral, Iris, Deep Ocean, Obsidian Violet, Vintage Kraft) із 7 семантичними кольорами та SVG foreignObject-асетами для миттєвого перефарбування.",
+      "files": [
+        "template/TEMPLATE.md",
+        "template/THEMES.md",
+        "template/src/aifl/Main.tsx",
+        "template/src/themes/palettes.json",
+        "template/src/workbench.ts"
+      ],
+      "highlights": [
+        "Кожна сцена експортує *_DEFAULTS, що автоматично підхоплюються схемою інспектора Motion Workbench",
+        "Прямий рендер із кастомною темою через Remotion inputProps (theme та colors)"
+      ]
+    },
+    {
+      "name": "Motion Workbench: браузерний багатодоріжковий редактор після здачі",
+      "summary": "CapCut-подібний веб-редактор на Vite + Remotion Player для візуального доопрацювання ролика без редагування TSX-коду.",
+      "howItWorks": "Скрипт workbench/scripts/open.mjs підключає зовнішній Remotion-проєкт через симлінк (або junction/керовані копії на Windows), запускає workbench/scripts/gen-index.mjs для індексації 150 демо-кадрів і піднімає Vite dev server на порту 5198 із ?import=project. Модуль workbench/src/projectImport.ts розкладає маніфест src/workbench.ts на доріжки (кадри, переходи, субтитри, оверлеї, музика, SFX), Zustand-стор підтримує undo/redo і локальне автозбереження, а плагін у workbench/vite.config.ts обслуговує POST /api/export, розіменовує симлінки public/ у .render-public/ і викликає Remotion CLI. Тотожність розібраного й оригінального відео перевіряється покадровим тестом workbench/scripts/parity.mjs.",
+      "files": [
+        "workbench/README.md",
+        "workbench/scripts/open.mjs",
+        "workbench/scripts/gen-index.mjs",
+        "workbench/vite.config.ts",
+        "workbench/src/projectImport.ts",
+        "workbench/src/preview/Composition.tsx",
+        "workbench/scripts/parity.mjs"
+      ],
+      "highlights": [
+        "Три рівні редагування: таймінг і трансформації (0.25×–4×, підрізка, freeze), schema-поля інспектора та повне перевпорядкування доріжок",
+        "Локалізація інтерфейсу (English, 中文, Русский) та вбудоване перемикання/експорт палітр тем",
+        "Попередній перегляд у Remotion Player і фінальний рендер використовують одну й ту саму композицію Composition.tsx"
+      ]
+    },
+    {
+      "name": "Біт-синхронізація BGM, саунд-дизайн і пошук SFX на Freesound",
+      "summary": "Точна прив'язка монтажних склейок до ритмічної сітки музики та консольний інструмент добору ліцензованих звукових ефектів.",
+      "howItWorks": "Методологія references/music-beat-sync.md використовує librosa та scipy (через uv run) для побудови рівномірної сітки BPM методом найменших квадратів (допуск залишку ≤ ±15 мс), трисмугової класифікації ударних (kick 40–160 Гц, snare, hihat 6–14 кГц) і зворотного контролю похибки склейок (≤ 3 кадрів). Утиліта assets/scripts/sfx-source.py на чистій стандартній бібліотеці Python (плюс ffmpeg/ffprobe для аналізу) шукає звуки на Freesound без API-ключа, фільтрує ліцензії CC0/CC-BY, завантажує MP3-прев'ю та формує audio-manifest.json і FREESOUND-CREDITS.md.",
+      "files": [
+        "references/music-beat-sync.md",
+        "references/sound-design.md",
+        "references/sfx-sourcing.md",
+        "assets/scripts/sfx-source.py"
+      ],
+      "highlights": [
+        "Автоматична доставка двох версій при наявності BGM (з музикою та без BGM зі збереженими SFX) через inputProp bgm",
+        "Побудова кінематографічних аудіофраз (riser → impact → sparkle) та обмеження повнокадрових ударів ≤ 3 на ролик"
+      ]
+    },
+    {
+      "name": "Експорт у проєкт JianYing (CapCut CN) та публікація через Upload-Post",
+      "summary": "Перетворення готового відео на редаговану чернетку JianYing із нативними титрами й аудіодоріжками та опційна мультиплатформна публікація.",
+      "howItWorks": "Посібник references/jianying-export.md описує рендер «чистої підкладки» (inputProp plate: true без субтитрів і звуку), точний перерахунок кадрів у мікросекунди через pyJianYingDraft і встановлення чернетки за допомогою jianying-export/mac_draft.py (перевірено на JianYing Pro 11.2 для macOS: генерація draft_info.json, пакування медіа в Resources/ для пісочниці macOS і зчитування платформеного відбитка) або windows_draft.py. Для соцмереж скрипт publish/upload_post.py (тільки stdlib Python) підтримує --dry-run, відкладену публікацію та ідемпотентне завантаження на TikTok, Instagram, YouTube, LinkedIn, Facebook, X, Threads, Pinterest і Bluesky з перевіркою через --status.",
+      "files": [
+        "references/jianying-export.md",
+        "jianying-export/mac_draft.py",
+        "jianying-export/windows_draft.py",
+        "jianying-export/aifl_promo.py",
+        "references/publish-upload-post.md",
+        "publish/upload_post.py"
+      ],
+      "highlights": [
+        "Захист від дублювання публікацій через Idempotency-Key і заборону повторного запуску при невизначеному статусі unknown",
+        "Захист від виходу за межі каталогу чернеток у _validate_draft_name та попередження про приватність device_id у локальних чернетках macOS"
+      ]
+    },
+    {
+      "name": "Прецедентні естетичні правила та незалежна фінальна перевірка QA",
+      "summary": "Формалізований чекліст якості ритму, оптики, звуку й безпеки даних, який перевіряє ізольований субагент перед здачею.",
+      "howItWorks": "Файл references/aesthetic-rules.md систематизує практичні правила з реальних ревізій за кодами R (ритм і паузи hold ≥ 1 с), Q (різкість 3D-текстур, заборона дрібної тряски камери, відсутність спаму бліками), S (звук), C (тексти) та P (процес). Перед здачею ролика запускається субагент у чистому контексті за чеклістом references/final-review.md (групи P, F, V, S), який перевіряє фінальний MP4 і витягнуті через ffmpeg ключові кадри на відповідність брифу, токенам бренду, точному TSX демо та вимогам приватності даних.",
+      "files": [
+        "references/aesthetic-rules.md",
+        "references/final-review.md",
+        "assets/lib/Caption.tsx",
+        "assets/lib/DigitRoll.tsx",
+        "assets/lib/FlashCut.tsx"
+      ],
+      "highlights": [
+        "Покадровий самоконтроль через npx remotion still і контакт-листи ffmpeg ще на етапі збирання кожного кадру",
+        "Обов'язковий звіт із номерами кадрів як доказами замість суб'єктивної самооцінки агента-автора"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Репозиторій побудовано як модульний AI-скіл із чітким розмежуванням між інструктивним шаром знань (SKILL.md + references/), бібліотекою моушн-реалізацій (demos/ + gallery/ + assets/lib/), еталонним Remotion-проєктом (template/), браузерним редактором пост-продакшну (workbench/) та автономними Python-утилітами для SFX, експорту в JianYing і соцмереж. Усі підсистеми зв'язані єдиним контрактом часової шкали (src/workbench.ts та експортовані таблиці SHOTS/CAPTIONS/SFX) і правилом детермінованого пофреймового рендерингу.",
+    "entryPoints": [
+      {
+        "path": "SKILL.md",
+        "role": "Головна точка входу AI-скіла для Claude Code та Codex: маршрутизація задач, вибір режиму роботи, 9 базових правил і протокол здачі"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "role": "UI-метадані скіла для середовища Codex (назва, опис, іконки, колір бренду та дефолтний промпт)"
+      },
+      {
+        "path": "workbench/scripts/open.mjs",
+        "role": "CLI-лаунчер Motion Workbench: лінкує Remotion-проєкт, генерує індекс демо-карток, запускає Vite на порту 5198 і відкриває автоімпорт"
+      },
+      {
+        "path": "template/src/Root.tsx",
+        "role": "Точка входу Remotion-композицій еталонного шаблону Ink Press (AiflPromo) із підтримкою тем"
+      },
+      {
+        "path": "assets/scripts/capture-template.mjs",
+        "role": "Налаштовуваний Puppeteer-скрипт для зняття 2x-скриншотів, вирізок елементів і live-layout.json із реального продукту"
+      },
+      {
+        "path": "assets/scripts/sfx-source.py",
+        "role": "CLI для пошуку, завантаження, ліцензійної перевірки та акустичного аналізу SFX із Freesound"
+      },
+      {
+        "path": "jianying-export/mac_draft.py",
+        "role": "Модуль пакування та встановлення редагованої чернетки JianYing Pro для macOS"
+      },
+      {
+        "path": "publish/upload_post.py",
+        "role": "CLI-утиліта на Python stdlib для перевірки (--dry-run), відкладенної публікації та опитування статусів через Upload-Post API"
+      }
+    ],
+    "components": [
+      {
+        "name": "Ядро скіла та виробнича методологія",
+        "role": "Керує діалогом агента, вибором режиму (шаблон / автономний / спільний), 8-етапним пайплайном, естетичними правилами та фінальним QA",
+        "files": [
+          "SKILL.md",
+          "agents/openai.yaml",
+          "references/pipeline.md",
+          "references/guided-free-creation.md",
+          "references/aesthetic-rules.md",
+          "references/final-review.md"
+        ]
+      },
+      {
+        "name": "Бібліотека карток кадрів і веб-галерея",
+        "role": "Зберігає 124 рецепти кадрів, 150 демо-компонентів Remotion у 10 категоріях і статичний веб-каталог із пошуком та API-індексом",
+        "files": [
+          "demos/README.md",
+          "gallery/index.html",
+          "gallery/app.js",
+          "gallery/api/library.json"
+        ]
+      },
+      {
+        "name": "Повторно використовувані компоненти Remotion і захоплення UI",
+        "role": "Забезпечує 2.5D-камеру PageCam, відео-картки ClipCard, титри, одометри, 3D-панелі, математичні хелпери руху та Puppeteer-захоплення сторінок",
+        "files": [
+          "assets/lib/PageCam.tsx",
+          "assets/lib/ClipCard.tsx",
+          "assets/lib/Caption.tsx",
+          "assets/lib/DigitRoll.tsx",
+          "assets/lib/FlashCut.tsx",
+          "assets/lib/FlatPanel.tsx",
+          "assets/lib/VerticalTicker.tsx",
+          "assets/lib/helpers/motion.ts",
+          "assets/scripts/capture-template.mjs"
+        ]
+      },
+      {
+        "name": "Шаблон Ink Press та рушій візуальних тем",
+        "role": "Надає готове 36.2-секундне промо на Remotion із 10 сценами, 9 палітрами тем і еталонним маніфестом інтеграції з Workbench",
+        "files": [
+          "template/TEMPLATE.md",
+          "template/THEMES.md",
+          "template/package.json",
+          "template/src/Root.tsx",
+          "template/src/aifl/Main.tsx",
+          "template/src/themes/palettes.json",
+          "template/src/workbench.ts"
+        ]
+      },
+      {
+        "name": "Motion Workbench (браузерний відеоредактор)",
+        "role": "Реалізує багатодоріжкову таймлайн-модель на Zustand, інспектор зі схемами полів, живий прев'ю Remotion Player, API рендеру MP4 та перевірку parity",
+        "files": [
+          "workbench/package.json",
+          "workbench/vite.config.ts",
+          "workbench/scripts/open.mjs",
+          "workbench/scripts/gen-index.mjs",
+          "workbench/scripts/parity.mjs",
+          "workbench/src/App.tsx",
+          "workbench/src/store.ts",
+          "workbench/src/projectImport.ts",
+          "workbench/src/preview/Composition.tsx",
+          "workbench/src/remotion/Root.tsx"
+        ]
+      },
+      {
+        "name": "Аудіо-інструментарій (біт-синхронізація та Freesound SFX)",
+        "role": "Відповідає за аналіз ритмічної сітки BGM, класифікацію ударних, пошук/завантаження SFX та генерацію файлів атрибуції",
+        "files": [
+          "references/music-beat-sync.md",
+          "references/sound-design.md",
+          "references/sfx-sourcing.md",
+          "assets/scripts/sfx-source.py"
+        ]
+      },
+      {
+        "name": "Експорт у JianYing та публікація в соцмережі",
+        "role": "Конвертує часову шкалу Remotion у локальну чернетку JianYing (macOS/Windows) і публікує фінальний MP4 через Upload-Post API",
+        "files": [
+          "references/jianying-export.md",
+          "jianying-export/mac_draft.py",
+          "jianying-export/windows_draft.py",
+          "jianying-export/aifl_promo.py",
+          "references/publish-upload-post.md",
+          "publish/upload_post.py"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Агент зчитує SKILL.md, робить тільки-для-читання інспекцію цільового продукту (позиціонування, візуальні токени, ризики даних) і визначає режим роботи (шаблон Ink Press, автономний або спільний).",
+      "2. За наявності заданого BGM виконується аналіз ритмічної сітки через librosa/scipy (references/music-beat-sync.md), після чого складається дизайн-специфікація, styleframe, мапінг функцій на картки з references/shots/ і покадрова розкадровка.",
+      "3. Puppeteer-скрипт на базі assets/scripts/capture-template.mjs знімає з локального сервера продукту 2x-скриншоти сторінок, прозорі PNG-вирізки елементів і файл координат live-layout.json.",
+      "4. Агент збирає Remotion-проєкт, копіюючи базові компоненти з assets/lib/ і адаптуючи еталонні TSX-демо з demos/, додає SFX через assets/scripts/sfx-source.py та експортує маніфест src/workbench.ts із того ж джерела таймлайну.",
+      "5. Виконується рендер ключових кадрів (npx remotion still), повний рендер MP4 (за потреби у двох варіантах — із BGM і без BGM) та незалежна фінальна перевірка субагентом за references/final-review.md і references/aesthetic-rules.md.",
+      "6. Після здачі автоматично запускається node workbench/scripts/open.mjs <project>, який розбирає ролик на доріжки у Motion Workbench для подальшого візуального редагування й переекспорту через POST /api/export.",
+      "7. За запитом користувача рендериться чиста підкладка (plate: true) і встановлюється редагована чернетка JianYing через jianying-export/mac_draft.py або виконується публікація у соцмережі через publish/upload_post.py."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "SKILL.md",
+      "role": "Головна інструкція AI-скіла з правилами маршрутизації, трьома режимами виробництва, дев'ятьма інженерними принципами та кроками здачі"
+    },
+    {
+      "path": "README.md",
+      "role": "Оглядова документація репозиторію: встановлення скіла, огляд 10 категорій кадрів, Motion Workbench, вимог і нюансів headless Linux"
+    },
+    {
+      "path": "references/pipeline.md",
+      "role": "Повний 8-етапний виробничий пайплайн від аналізу продукту й виведення токенів руху до рендеру та фінального QA"
+    },
+    {
+      "path": "references/aesthetic-rules.md",
+      "role": "Прецедентні естетичні критерії якості (R/Q/S/C/P) із розбором реальних дефектів, включно з різкістю тексту в 3D та обмеженням ударів по ритму"
+    },
+    {
+      "path": "references/final-review.md",
+      "role": "Чекліст незалежної фінальної ревізії відео ізольованим субагентом із перевіркою брифу, стилю, карток кадрів і приватності даних"
+    },
+    {
+      "path": "references/workbench.md",
+      "role": "Інтеграційний контракт Motion Workbench: формат src/workbench.ts, три рівні редагованості та правила збереження реального прев'ю"
+    },
+    {
+      "path": "assets/lib/PageCam.tsx",
+      "role": "Ключовий 2.5D/3D-компонент камери над 2x-скриншотами сторінок із layout-рівневим CSS zoom та опційним DoF"
+    },
+    {
+      "path": "assets/scripts/capture-template.mjs",
+      "role": "Шаблон Puppeteer-пайплайну для збору 2x-текстур, прозорих вирізок інтерфейсу й координат live-layout.json"
+    },
+    {
+      "path": "assets/scripts/sfx-source.py",
+      "role": "Автономний Python CLI для пошуку, перевірки ліцензій, завантаження та аналізу SFX із Freesound без API-ключа"
+    },
+    {
+      "path": "template/src/aifl/Main.tsx",
+      "role": "Головна композиція 36.2-секундного шаблону Ink Press, що експортує єдині таблиці кадрів, титрів, субтитрів і SFX"
+    },
+    {
+      "path": "template/src/workbench.ts",
+      "role": "Еталонний маніфест підключення Remotion-проєкту до Motion Workbench із прив'язкою *_DEFAULTS і схем інспектора"
+    },
+    {
+      "path": "workbench/scripts/open.mjs",
+      "role": "Скрипт запуску Motion Workbench після здачі: лінкування проєкту, генерація індексу, контроль PID Vite та відкриття браузера"
+    },
+    {
+      "path": "workbench/vite.config.ts",
+      "role": "Конфігурація Vite і серверний middleware POST /api/export для синхронізації .render-public/ та запуску Remotion CLI"
+    },
+    {
+      "path": "workbench/src/projectImport.ts",
+      "role": "Перетворювач маніфесту WorkbenchManifest у багатодоріжковий проєкт із жадібним пакуванням кліпів і сумісністю з parity-перевіркою"
+    },
+    {
+      "path": "jianying-export/mac_draft.py",
+      "role": "Інсталятор чернеток JianYing Pro для macOS із адаптацією формату draft_info.json, пакуванням Resources/ і платформеним відбитком"
+    },
+    {
+      "path": "publish/upload_post.py",
+      "role": "Скрипт ідемпотентної мультиплатформної публікації готового MP4 через Upload-Post API із підтримкою dry-run і опитування статусів"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "React 19",
+      "Remotion 4",
+      "Vite 6",
+      "Zustand",
+      "Three.js / React Three Fiber",
+      "Python 3",
+      "Puppeteer",
+      "FFmpeg"
+    ],
+    "runtimes": [
+      "Node.js 22",
+      "Python 3.11+"
+    ],
+    "packageManagers": [
+      "npm",
+      "uv"
+    ],
+    "services": [
+      "Freesound (пошук і завантаження SFX без API-ключа)",
+      "Upload-Post API (опційна публікація відео у соцмережі)",
+      "JianYing Pro / CapCut CN (локальний експорт редагованої чернетки)"
+    ],
+    "envVars": [
+      {
+        "name": "UPLOAD_POST_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "UPLOAD_POST_USER",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "FFMPEG",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

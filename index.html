@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Довідник репозиторіїв — статичний архів аналізів</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <div class="top-meta">
+        <span>Вивчено проєктів: <strong>21</strong></span>
+        <span>Оновлено: 6 груд. 2026 р.</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Статичний інформаційний сайт</p>
+      <h1>Огляд функцій та архітектури GitHub-репозиторіїв</h1>
+      <p class="lead">Кожна сторінка цього сайту створена локально на основі аналізу вихідного коду репозиторію: призначення проєкту, ключові функції, модулі та карта файлів.</p>
+    </section>
+
+    <section class="controls" aria-label="Пошук та фільтри">
+      <div class="search-row">
+        <input id="repo-search" class="search-input" type="search" placeholder="Пошук за назвою, описом, тегом або технологією…" autocomplete="off" />
+        <div class="count-pill">Показано: <span id="visible-count">21</span> / 21</div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Мова:</span>
+        <button type="button" class="chip-btn" data-filter-lang="Python" aria-pressed="false">Python</button><button type="button" class="chip-btn" data-filter-lang="Ruby" aria-pressed="false">Ruby</button><button type="button" class="chip-btn" data-filter-lang="Rust" aria-pressed="false">Rust</button><button type="button" class="chip-btn" data-filter-lang="TypeScript" aria-pressed="false">TypeScript</button>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Категорія:</span>
+        <button type="button" class="chip-btn" data-filter-cat="AI-відеоредактор (NLE)" aria-pressed="false">AI-відеоредактор (NLE)</button><button type="button" class="chip-btn" data-filter-cat="AI-відеостудія" aria-pressed="false">AI-відеостудія</button><button type="button" class="chip-btn" data-filter-cat="AI-відеофреймворк (HTML-to-Video)" aria-pressed="false">AI-відеофреймворк (HTML-to-Video)</button><button type="button" class="chip-btn" data-filter-cat="AI-скіли для відеопродакшну" aria-pressed="false">AI-скіли для відеопродакшну</button><button type="button" class="chip-btn" data-filter-cat="AI-інструменти та автоматизація відеомонтажу" aria-pressed="false">AI-інструменти та автоматизація відеомонтажу</button><button type="button" class="chip-btn" data-filter-cat="UI-бібліотеки та веб-оптика" aria-pressed="false">UI-бібліотеки та веб-оптика</button><button type="button" class="chip-btn" data-filter-cat="Агентні навички та генеративне виробництво медіа" aria-pressed="false">Агентні навички та генеративне виробництво медіа</button><button type="button" class="chip-btn" data-filter-cat="Агентні навички та стандарти AI-агентів" aria-pressed="false">Агентні навички та стандарти AI-агентів</button><button type="button" class="chip-btn" data-filter-cat="Агентні студії та автоматизація відеовиробництва" aria-pressed="false">Агентні студії та автоматизація відеовиробництва</button><button type="button" class="chip-btn" data-filter-cat="Відеоредактор (NLE)" aria-pressed="false">Відеоредактор (NLE)</button><button type="button" class="chip-btn" data-filter-cat="Відеоредактори (NLE) та креативні студії" aria-pressed="false">Відеоредактори (NLE) та креативні студії</button><button type="button" class="chip-btn" data-filter-cat="Генерація та редагування відео на ШІ" aria-pressed="false">Генерація та редагування відео на ШІ</button><button type="button" class="chip-btn" data-filter-cat="Графічний дизайн і веб-редактори" aria-pressed="false">Графічний дизайн і веб-редактори</button><button type="button" class="chip-btn" data-filter-cat="Запис екрана та відеомонтаж" aria-pressed="false">Запис екрана та відеомонтаж</button><button type="button" class="chip-btn" data-filter-cat="Комп&#39;ютерний зір і обробка відео" aria-pressed="false">Комп&#39;ютерний зір і обробка відео</button><button type="button" class="chip-btn" data-filter-cat="Синтез мовлення, клонування голосу й аудіо-ШІ" aria-pressed="false">Синтез мовлення, клонування голосу й аудіо-ШІ</button><button type="button" class="chip-btn" data-filter-cat="ШІ-відеопродакшн і анімація" aria-pressed="false">ШІ-відеопродакшн і анімація</button><button type="button" class="chip-btn" data-filter-cat="ШІ-відеопродакшн і відеоредактори" aria-pressed="false">ШІ-відеопродакшн і відеоредактори</button>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Список вивчених репозиторіїв">
+      <a class="repo-card" href="repos/shaongitbd-doory/index.html" data-search="shaongitbd/doory self-hosted відкрита альтернатива canva на react 19 + fabric.js і django + postgresql із реальним співавторством через yjs crdt, анімацією/відеоекспортом, бренд-кітами та вбудованим http mcp-сервером doory — це повнофункціональний браузерний редактор графічного дизайну для self-hosting (постери, соцмережі, презентації, запрошення, резюме, візитівки, youtube-прев&#39;ю), який працює без платних тарифів, реклами й обов&#39;язкової реєстрації (гості редагують локально в браузері, а вхід у систему переносить проєкти на сервер). фронтенд (react 19, typescript, vite, fabric.js 7, yjs, zustand, onnx runtime web, mp4-muxer/webm-muxer/gifenc/jspdf) забезпечує редагування шарів, викривлений текст, ~27 500 елементів, 27 анімацій входу/виходу, 16 переходів, аудіодоріжки й озвучення, режим презентації та клієнтське видалення фону. бекенд на django 6 + drf + channels + pycrdt + postgresql (із опційними redis, s3 і oidc/google sso) додає реальне співавторство через websockets, ізольований серверний експорт у chromium (png/jpg/webp/avif, svg, print pdf із вильотами, буклети, mp4/webm/gif), пакетне заповнення шаблонів (`fill`/`bulk-fill`), еталонний cpu ai-сервер видалення фону та stateless http mcp-сервер на `/mcp` із персональними токенами доступу. графічний дизайн і веб-редактори typescript typescript react 19 vite 8 fabric.js 7 yjs + pycrdt (crdt) zustand + tanstack query python 3 / django 6 + drf django channels + uvicorn playwright chromium + ffmpeg onnx runtime (web &amp; cpu fastapi) mcp (streamable http) docker compose + nginx canva-alternative graphic-design fabricjs yjs django react mcp-server self-hosted collaborative-editing video-export" data-lang="TypeScript" data-category="Графічний дизайн і веб-редактори">
+  <div class="card-head">
+    <h2 class="card-title">shaongitbd/doory</h2>
+    <span class="badge badge-sky">TypeScript</span>
+  </div>
+  <p class="card-headline">Self-hosted відкрита альтернатива Canva на React 19 + Fabric.js і Django + PostgreSQL із реальним співавторством через Yjs CRDT, анімацією/відеоекспортом, бренд-кітами та вбудованим HTTP MCP-сервером</p>
+  <p class="card-overview">Doory — це повнофункціональний браузерний редактор графічного дизайну для self-hosting (постери, соцмережі, презентації, запрошення, резюме, візитівки, YouTube-прев&#39;ю), який працює без платних тарифів, реклами й обов&#39;язкової реєстрації (гості редагують локально в браузері, а вхід у систему переносить проєкти на сервер). Фронтенд (React 19, TypeScript, Vite, Fabric.js 7, Yjs, Zustand, ONNX Runtime Web, mp4-muxer/webm-muxer/gifenc/jsPDF) забезпечує редагування шарів, викривлений текст, ~27 500 елементів, 27 анімацій входу/виходу, 16 переходів, аудіодоріжки й озвучення, режим презентації та клієнтське видалення фону. Бекенд на Django 6 + DRF + Channels + pycrdt + PostgreSQL (із опційними Redis, S3 і OIDC/Google SSO) додає реальне співавторство через WebSockets, ізольований серверний експорт у Chromium (PNG/JPG/WebP/AVIF, SVG, print PDF із вильотами, буклети, MP4/WebM/GIF), пакетне заповнення шаблонів (`fill`/`bulk-fill`), еталонний CPU AI-сервер видалення фону та stateless HTTP MCP-сервер на `/mcp` із персональними токенами доступу.</p>
+  <div class="tag-list">
+    <span class="badge">Графічний дизайн і веб-редактори</span>
+    <span class="tag">canva-alternative</span><span class="tag">graphic-design</span><span class="tag">fabricjs</span><span class="tag">yjs</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 3 110</span>
+    <span>Функцій: 6</span>
+    <span>6 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/augani-openreel-video/index.html" data-search="augani/openreel-video відкритий браузерний і десктопний відеоредактор (альтернатива capcut/premiere) на webgpu та webcodecs із вбудованим ai-агентом, mcp-сервером, хостингом au/vst3, редактором зображень і студією ефектів openreel video — це масштабна mit-екосистема відео- та графічного монтажу, що стартувала як 100% клієнтський браузерний відеоредактор без хмарних завантажень і водяних знаків, а виросла у повноцінний монорепозиторій із 5 застосунками та 11 пакетами. вебверсія (apps/web) працює на react 19, typescript, webgpu, webcodecs, three.js, web audio api та indexeddb, забезпечуючи багатодоріжковий 4k-монтаж, кольорокорекцію (lut, криві, колеса, aces), ключові кадри, караоке-субтитри й експорт у mp4/webm/prores. десктопний застосунок electron (apps/desktop) додає ffmpeg-сайдкар (smart render, hdr, dolby, watch-папки, проксі), нативний декодер, хостинг аудіоплагінів audiounit (swift) і vst3 (c++) та локальний mcp-сервер для керування редактором із claude code, cursor чи cline. до екосистеми також входять растровий редактор openreel image (apps/image), студія створення ефектів і фільтрів (apps/studio), хмарний бекенд співпраці й маркетплейсу на cloudflare workers + durable objects (apps/cloud) і спільний шар ai-агента (packages/agent + packages/agent-runner). відеоредактори (nle) та креативні студії typescript typescript react 19 zustand tailwind css webgpu / webcodecs / web audio api three.js electron ffmpeg (sidecar) swift (audiounit) &amp; c++ (vst3) cloudflare workers + durable objects (hono) transformers.js &amp; mediapipe mcp (model context protocol) video-editor capcut-alternative webgpu webcodecs electron mcp-server ai-agent vst3 image-editor cloudflare-workers" data-lang="TypeScript" data-category="Відеоредактори (NLE) та креативні студії">
+  <div class="card-head">
+    <h2 class="card-title">Augani/openreel-video</h2>
+    <span class="badge badge-sky">TypeScript</span>
+  </div>
+  <p class="card-headline">Відкритий браузерний і десктопний відеоредактор (альтернатива CapCut/Premiere) на WebGPU та WebCodecs із вбудованим AI-агентом, MCP-сервером, хостингом AU/VST3, редактором зображень і студією ефектів</p>
+  <p class="card-overview">OpenReel Video — це масштабна MIT-екосистема відео- та графічного монтажу, що стартувала як 100% клієнтський браузерний відеоредактор без хмарних завантажень і водяних знаків, а виросла у повноцінний монорепозиторій із 5 застосунками та 11 пакетами. Вебверсія (apps/web) працює на React 19, TypeScript, WebGPU, WebCodecs, Three.js, Web Audio API та IndexedDB, забезпечуючи багатодоріжковий 4K-монтаж, кольорокорекцію (LUT, криві, колеса, ACES), ключові кадри, караоке-субтитри й експорт у MP4/WebM/ProRes. Десктопний застосунок Electron (apps/desktop) додає FFmpeg-сайдкар (smart render, HDR, Dolby, watch-папки, проксі), нативний декодер, хостинг аудіоплагінів AudioUnit (Swift) і VST3 (C++) та локальний MCP-сервер для керування редактором із Claude Code, Cursor чи Cline. До екосистеми також входять растровий редактор OpenReel Image (apps/image), студія створення ефектів і фільтрів (apps/studio), хмарний бекенд співпраці й маркетплейсу на Cloudflare Workers + Durable Objects (apps/cloud) і спільний шар AI-агента (packages/agent + packages/agent-runner).</p>
+  <div class="tag-list">
+    <span class="badge">Відеоредактори (NLE) та креативні студії</span>
+    <span class="tag">video-editor</span><span class="tag">capcut-alternative</span><span class="tag">webgpu</span><span class="tag">webcodecs</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 6 715</span>
+    <span>Функцій: 6</span>
+    <span>6 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/amarnath3003-quickliquid/index.html" data-search="amarnath3003/quickliquid високооптимізована zero-dependency typescript/react-бібліотека ефекту apple liquid glass із попередньо обчисленою snell-оптикою, хроматичною дисперсією, sdf-метаболами та пружинною анімацією quickliquid (npm-пакет quick-liquid) — це легка бібліотека без зовнішніх рантайм-залежностей для відтворення ефекту apple liquid glass у react і vanilla javascript із мінімальними витратами обчислень. замість пофреймового трасування променів рушій обчислює 1d-таблицю заломлення за законом снелла (512 відліків), заповнює лише вузьку смугу заокругленої фаски з 4-сторонньою дзеркальною симетрією, кешує png-карти зміщення з підрахунком посилань (refcounted) та застосовує їх апаратно через svg fedisplacementmap і backdrop-filter. окрім оптичного рушія з 6 пресетами матеріалів, 5 рівнями якості й 1×–3× оптичним збільшенням, монорепозиторій містить аналітичний пружинний рушій, систему злиття крапель на базі sdf-метаболів (liquidgroup), готові react-примітиви, інтерактивний сайт-плейграунд із 20 статтями, демонстраційну студію та агентний скіл skills/quick-liquid. ui-бібліотеки та веб-оптика typescript typescript react 18/19 (optional peer) svg filters (fedisplacementmap) html5 canvas 2d css backdrop-filter tsup / esbuild vite liquid-glass react typescript svg-filters refraction sdf spring-physics ui-components zero-dependencies agent-skills" data-lang="TypeScript" data-category="UI-бібліотеки та веб-оптика">
+  <div class="card-head">
+    <h2 class="card-title">amarnath3003/quickLiquid</h2>
+    <span class="badge badge-sky">TypeScript</span>
+  </div>
+  <p class="card-headline">Високооптимізована zero-dependency TypeScript/React-бібліотека ефекту Apple Liquid Glass із попередньо обчисленою Snell-оптикою, хроматичною дисперсією, SDF-метаболами та пружинною анімацією</p>
+  <p class="card-overview">quickLiquid (npm-пакет quick-liquid) — це легка бібліотека без зовнішніх рантайм-залежностей для відтворення ефекту Apple Liquid Glass у React і vanilla JavaScript із мінімальними витратами обчислень. Замість пофреймового трасування променів рушій обчислює 1D-таблицю заломлення за законом Снелла (512 відліків), заповнює лише вузьку смугу заокругленої фаски з 4-сторонньою дзеркальною симетрією, кешує PNG-карти зміщення з підрахунком посилань (refcounted) та застосовує їх апаратно через SVG feDisplacementMap і backdrop-filter. Окрім оптичного рушія з 6 пресетами матеріалів, 5 рівнями якості й 1×–3× оптичним збільшенням, монорепозиторій містить аналітичний пружинний рушій, систему злиття крапель на базі SDF-метаболів (LiquidGroup), готові React-примітиви, інтерактивний сайт-плейграунд із 20 статтями, демонстраційну студію та агентний скіл skills/quick-liquid.</p>
+  <div class="tag-list">
+    <span class="badge">UI-бібліотеки та веб-оптика</span>
+    <span class="tag">liquid-glass</span><span class="tag">react</span><span class="tag">typescript</span><span class="tag">svg-filters</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 403</span>
+    <span>Функцій: 6</span>
+    <span>6 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/anthropics-skills/index.html" data-search="anthropics/skills офіційний публічний репозиторій agent skills від anthropic — 19 готових скілів для claude code, claude.ai та claude api, маркетплейс плагінів і фреймворк створення та оцінки власних скілів anthropics/skills — це еталонна колекція модульних агентних скілів від anthropic, оформлена як маркетплейс плагінів claude code (.claude-plugin/marketplace.json) із 5 плагінами та 19 самодостатніми скілами (кожен у власній теці з skill.md, скриптами, схемами й ресурсами, більшість під apache 2.0). репозиторій охоплює продакшн-скіли для роботи з офісними документами (docx, pptx, xlsx, pdf із xsd-валідаторами ooxml та перерахунком формул у libreoffice), вичерпний багатомовний довідник claude api &amp; managed agents (claude-api), мета-скіл skill-creator з автоматичним циклом eval/benchmark та оптимізації описів, технічні скіли (mcp-builder, webapp-testing, web-artifacts-builder), креативний дизайн (frontend-design, canvas-design, algorithmic-art, slack-gif-creator, theme-factory) та корпоративні/навчальні робочі процеси (doc-coauthoring, internal-comms, brand-guidelines, academy-guide, discernment-nudge). агентні навички та стандарти ai-агентів python agent skills (markdown + yaml) python 3 node.js / typescript bash / shell ooxml / xsd (iso/iec 29500) libreoffice / poppler / pandoc playwright react + vite + tailwind + shadcn/ui p5.js agent-skills claude-code claude-api mcp docx pptx xlsx pdf evals playwright" data-lang="Python" data-category="Агентні навички та стандарти AI-агентів">
+  <div class="card-head">
+    <h2 class="card-title">anthropics/skills</h2>
+    <span class="badge badge-sky">Python</span>
+  </div>
+  <p class="card-headline">Офіційний публічний репозиторій Agent Skills від Anthropic — 19 готових скілів для Claude Code, Claude.ai та Claude API, маркетплейс плагінів і фреймворк створення та оцінки власних скілів</p>
+  <p class="card-overview">anthropics/skills — це еталонна колекція модульних агентних скілів від Anthropic, оформлена як маркетплейс плагінів Claude Code (.claude-plugin/marketplace.json) із 5 плагінами та 19 самодостатніми скілами (кожен у власній теці з SKILL.md, скриптами, схемами й ресурсами, більшість під Apache 2.0). Репозиторій охоплює продакшн-скіли для роботи з офісними документами (docx, pptx, xlsx, pdf із XSD-валідаторами OOXML та перерахунком формул у LibreOffice), вичерпний багатомовний довідник Claude API &amp; Managed Agents (claude-api), мета-скіл skill-creator з автоматичним циклом eval/benchmark та оптимізації описів, технічні скіли (mcp-builder, webapp-testing, web-artifacts-builder), креативний дизайн (frontend-design, canvas-design, algorithmic-art, slack-gif-creator, theme-factory) та корпоративні/навчальні робочі процеси (doc-coauthoring, internal-comms, brand-guidelines, academy-guide, discernment-nudge).</p>
+  <div class="tag-list">
+    <span class="badge">Агентні навички та стандарти AI-агентів</span>
+    <span class="tag">agent-skills</span><span class="tag">claude-code</span><span class="tag">claude-api</span><span class="tag">mcp</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 204 740</span>
+    <span>Функцій: 7</span>
+    <span>6 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/sarpstar-cinecode/index.html" data-search="sarpstar/cinecode ai-скіл і беззалежний продакшн-кіт для створення фільмів кодом — короткометражок, youtube-документалок, реклам, експлейнерів і кліпів на headless chrome, three.js, web audio та ffmpeg cinecode — це самодостатній агентний скіл для claude code, cursor, codex та інших ai-агентів програмування, який перетворює ідею користувача на готовий mp4-фільм із −14 lufs мастерингом, написаний повністю кодом без жодних npm- чи pip-залежностей (лише вбудовані модулі node.js 22+, стандартна бібліотека python 3.9+, ffmpeg і google chrome). проєкт підтримує два режими виробництва — швидкий однофайловий quick mode (film.html із 2.5d/webgl-камерою та офлайн web audio) і багатоетапний студійний film mode (three.js + postprocessing із 8 сімействами виглядів і 58 стильовими рецептами), а також окремі маршрути для музичних кліпів, референсних відео й монтажу власних записів. у комплект входить хук-вартівник для claude code (guard.py + hook.cjs), система боротьби з ai-кліше, пошук відкритих архівів і шрифтів із журналом ліцензій, дикторське озвучення з акустичною обробкою та комплексний числовий контроль якості (qc.py). ai-скіли для відеопродакшну python python 3 (stdlib) node.js 22+ (zero-dep) html5 canvas 2d three.js + pmndrs/postprocessing web audio api (offlineaudiocontext) headless chrome (cdp) ffmpeg / ffprobe agent-skills claude-code threejs ffmpeg headless-chrome web-audio short-films motion-design audio-mastering typography" data-lang="Python" data-category="AI-скіли для відеопродакшну">
+  <div class="card-head">
+    <h2 class="card-title">sarpstar/cinecode</h2>
+    <span class="badge badge-sky">Python</span>
+  </div>
+  <p class="card-headline">AI-скіл і беззалежний продакшн-кіт для створення фільмів кодом — короткометражок, YouTube-документалок, реклам, експлейнерів і кліпів на headless Chrome, Three.js, Web Audio та FFmpeg</p>
+  <p class="card-overview">cinecode — це самодостатній агентний скіл для Claude Code, Cursor, Codex та інших AI-агентів програмування, який перетворює ідею користувача на готовий MP4-фільм із −14 LUFS мастерингом, написаний повністю кодом без жодних npm- чи pip-залежностей (лише вбудовані модулі Node.js 22+, стандартна бібліотека Python 3.9+, FFmpeg і Google Chrome). Проєкт підтримує два режими виробництва — швидкий однофайловий Quick Mode (film.html із 2.5D/WebGL-камерою та офлайн Web Audio) і багатоетапний студійний Film Mode (Three.js + postprocessing із 8 сімействами виглядів і 58 стильовими рецептами), а також окремі маршрути для музичних кліпів, референсних відео й монтажу власних записів. У комплект входить хук-вартівник для Claude Code (guard.py + hook.cjs), система боротьби з AI-кліше, пошук відкритих архівів і шрифтів із журналом ліцензій, дикторське озвучення з акустичною обробкою та комплексний числовий контроль якості (qc.py).</p>
+  <div class="tag-list">
+    <span class="badge">AI-скіли для відеопродакшну</span>
+    <span class="tag">agent-skills</span><span class="tag">claude-code</span><span class="tag">threejs</span><span class="tag">ffmpeg</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 3 367</span>
+    <span>Функцій: 8</span>
+    <span>6 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/vincentwei1021-video-shotcraft/index.html" data-search="vincentwei1021/video-shotcraft ai-скіл для claude code і codex для створення кінематографічних промо-відео продуктів на remotion зі 124 картками кадрів, motion workbench та експортом у jianying video-shotcraft — це автономний пакет знань, компонентів та інструментів для ai-агентів (claude code і codex), який перетворює реальний веб- чи десктоп-продукт на повністю редаговане промо-відео 1920×1080 @ 30fps на базі remotion. замість генерації пікселів нейромережею кожен кадр будується кодом із 2x-скриншотів реального інтерфейсу, точних координат елементів і вивірених моушн-рецептів. репозиторій об&#39;єднує 124 картки-рецепти кадрів (150 стилів і демо-реалізацій у 10 категоріях), готовий 36.2-секундний шаблон ink press із 9 темами, браузерний багатодоріжковий редактор motion workbench, пайплайн біт-синхронізації та пошуку sfx на freesound, а також експорт у проєкт jianying (capcut cn) і публікацію в соцмережі через upload-post. ai-скіли для відеопродакшну typescript typescript react 19 remotion 4 vite 6 zustand three.js / react three fiber python 3 puppeteer ffmpeg remotion agent-skills claude-code codex motion-design product-video beat-sync sound-design workbench jianying" data-lang="TypeScript" data-category="AI-скіли для відеопродакшну">
+  <div class="card-head">
+    <h2 class="card-title">Vincentwei1021/video-shotcraft</h2>
+    <span class="badge badge-sky">TypeScript</span>
+  </div>
+  <p class="card-headline">AI-скіл для Claude Code і Codex для створення кінематографічних промо-відео продуктів на Remotion зі 124 картками кадрів, Motion Workbench та експортом у JianYing</p>
+  <p class="card-overview">video-shotcraft — це автономний пакет знань, компонентів та інструментів для AI-агентів (Claude Code і Codex), який перетворює реальний веб- чи десктоп-продукт на повністю редаговане промо-відео 1920×1080 @ 30fps на базі Remotion. Замість генерації пікселів нейромережею кожен кадр будується кодом із 2x-скриншотів реального інтерфейсу, точних координат елементів і вивірених моушн-рецептів. Репозиторій об&#39;єднує 124 картки-рецепти кадрів (150 стилів і демо-реалізацій у 10 категоріях), готовий 36.2-секундний шаблон Ink Press із 9 темами, браузерний багатодоріжковий редактор Motion Workbench, пайплайн біт-синхронізації та пошуку SFX на Freesound, а також експорт у проєкт JianYing (CapCut CN) і публікацію в соцмережі через Upload-Post.</p>
+  <div class="tag-list">
+    <span class="badge">AI-скіли для відеопродакшну</span>
+    <span class="tag">remotion</span><span class="tag">agent-skills</span><span class="tag">claude-code</span><span class="tag">codex</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 25 100</span>
+    <span>Функцій: 8</span>
+    <span>5 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/openmontageinc-openmontage/index.html" data-search="openmontageinc/openmontage агентна система повного циклу відеовиробництва з 12 yaml-пайплайнами, 180+ інструментами, живим сторібордом backlot, подвійним рендером remotion/hyperframes і рушієм ink theater openmontage — відкрита система агентного відеовиробництва (agpl-3.0), яка перетворює ai-асистента програмування (claude code, cursor, copilot, windsurf, codex) на повноцінну відеостудію без окремого python-оркестратора та без викликів загальних llm api у рантаймі: сам кодинг-асистент виступає площиною керування. агент читає yaml-маніфести 12 виробничих пайплайнів (`pipeline_defs/`), слідує покроковим режисерським інструкціям (`skills/pipelines/`) і 93 зовнішнім технічним навичкам (`.agents/skills/`), викликає автоматично виявлені python-інструменти (`tools/`), фіксує стан у json-чекпоїнтах і проходить гейти затвердження на локальній живій дошці backlot (fastapi + sse). система працює як із хмарними провайдерами (fal.ai, kling, veo, sora, elevenlabs, heygen, suno, atlas cloud), так і повністю без api-ключів — через локальний piper tts, clip-пошук реальних архівних кадрів (archive.org, nasa, wikimedia), локальні gpu-моделі, remotion, hyperframes і детермінований рушій мальованої анімації ink theater. агентні студії та автоматизація відеовиробництва python python 3 (pydantic v2, fastapi, watchfiles, json schema) node.js + react 18 + typescript (remotion 4) hyperframes (html/css/gsap) ffmpeg / ffprobe ink theater / ink puppet (svg + gsap + cmu bvh mocap) piper tts + clip + blender / three.js / manim agentic-video video-production remotion hyperframes ffmpeg python fastapi gsap open-source" data-lang="Python" data-category="Агентні студії та автоматизація відеовиробництва">
+  <div class="card-head">
+    <h2 class="card-title">OpenMontageInc/OpenMontage</h2>
+    <span class="badge badge-sky">Python</span>
+  </div>
+  <p class="card-headline">Агентна система повного циклу відеовиробництва з 12 YAML-пайплайнами, 180+ інструментами, живим сторібордом Backlot, подвійним рендером Remotion/HyperFrames і рушієм Ink Theater</p>
+  <p class="card-overview">OpenMontage — відкрита система агентного відеовиробництва (AGPL-3.0), яка перетворює AI-асистента програмування (Claude Code, Cursor, Copilot, Windsurf, Codex) на повноцінну відеостудію без окремого Python-оркестратора та без викликів загальних LLM API у рантаймі: сам кодинг-асистент виступає площиною керування. Агент читає YAML-маніфести 12 виробничих пайплайнів (`pipeline_defs/`), слідує покроковим режисерським інструкціям (`skills/pipelines/`) і 93 зовнішнім технічним навичкам (`.agents/skills/`), викликає автоматично виявлені Python-інструменти (`tools/`), фіксує стан у JSON-чекпоїнтах і проходить гейти затвердження на локальній живій дошці Backlot (FastAPI + SSE). Система працює як із хмарними провайдерами (fal.ai, Kling, Veo, Sora, ElevenLabs, HeyGen, Suno, Atlas Cloud), так і повністю без API-ключів — через локальний Piper TTS, CLIP-пошук реальних архівних кадрів (Archive.org, NASA, Wikimedia), локальні GPU-моделі, Remotion, HyperFrames і детермінований рушій мальованої анімації Ink Theater.</p>
+  <div class="tag-list">
+    <span class="badge">Агентні студії та автоматизація відеовиробництва</span>
+    <span class="tag">agentic-video</span><span class="tag">video-production</span><span class="tag">remotion</span><span class="tag">hyperframes</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 85 708</span>
+    <span>Функцій: 6</span>
+    <span>5 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/debpalash-voicestudio/index.html" data-search="debpalash/voicestudio відкрита локальна альтернатива elevenlabs для клонування й дизайну голосу, відеодубляжу, диктування, транскрипції та аудіокниг у 646 мовах voicestudio — це кросплатформна local-first аудіостудія на базі fastapi-бекенду (`backend/`), десктопної оболонки electron + react 19 (`electron/`), нативних мобільних застосунків ios/android (`mobile/`) і cli (`cli/`). за замовчуванням синтез і клонування голосу працюють на omnivoice (k2-fsa/omnivoice) із підтримкою понад 20 додаткових локальних tts-рушіїв (cosyvoice 3, indextts 2.5, kittentts, mlx-audio, voxcpm2, moss-tts, dots.tts, confucius4-tts, supertonic-3, audiocpp, нативні gguf із vulkan) та 10 asr-бекендів (whisperx, faster-whisper, mlx whisper, parakeet tdt, moonshine, funasr, sherpa-onnx). бекенд надає drop-in сумісні api з elevenlabs (`/elevenlabs`) та openai (`/v1/audio/*`), mcp-сервер (stdio/sse), ізольований шлюз телефонії twilio, систему відеодубляжу з розділенням вокалу (demucs) і синхронізацією тривалості, генератор аудіокниг m4b із кешуванням сегментів та невидимі водяні знаки синтетичного аудіо. синтез мовлення, клонування голосу й аудіо-ші python python fastapi pytorch mlx (apple silicon) whisperx / faster-whisper sherpa-onnx demucs ffmpeg electron typescript react 19 vite 8 tailwind css 4 swiftui (ios) kotlin / jetpack compose (android) mcp (model context protocol) text-to-speech voice-cloning video-dubbing elevenlabs-alternative whisperx omnivoice audiobook electron fastapi mcp local-first python" data-lang="Python" data-category="Синтез мовлення, клонування голосу й аудіо-ШІ">
+  <div class="card-head">
+    <h2 class="card-title">debpalash/VoiceStudio</h2>
+    <span class="badge badge-sky">Python</span>
+  </div>
+  <p class="card-headline">Відкрита локальна альтернатива ElevenLabs для клонування й дизайну голосу, відеодубляжу, диктування, транскрипції та аудіокниг у 646 мовах</p>
+  <p class="card-overview">VoiceStudio — це кросплатформна local-first аудіостудія на базі FastAPI-бекенду (`backend/`), десктопної оболонки Electron + React 19 (`electron/`), нативних мобільних застосунків iOS/Android (`mobile/`) і CLI (`cli/`). За замовчуванням синтез і клонування голосу працюють на OmniVoice (k2-fsa/OmniVoice) із підтримкою понад 20 додаткових локальних TTS-рушіїв (CosyVoice 3, IndexTTS 2.5, KittenTTS, MLX-Audio, VoxCPM2, MOSS-TTS, dots.tts, Confucius4-TTS, Supertonic-3, AudioCPP, нативні GGUF із Vulkan) та 10 ASR-бекендів (WhisperX, Faster-Whisper, MLX Whisper, Parakeet TDT, Moonshine, FunASR, sherpa-onnx). Бекенд надає drop-in сумісні API з ElevenLabs (`/elevenlabs`) та OpenAI (`/v1/audio/*`), MCP-сервер (stdio/SSE), ізольований шлюз телефонії Twilio, систему відеодубляжу з розділенням вокалу (Demucs) і синхронізацією тривалості, генератор аудіокниг M4B із кешуванням сегментів та невидимі водяні знаки синтетичного аудіо.</p>
+  <div class="tag-list">
+    <span class="badge">Синтез мовлення, клонування голосу й аудіо-ШІ</span>
+    <span class="tag">text-to-speech</span><span class="tag">voice-cloning</span><span class="tag">video-dubbing</span><span class="tag">elevenlabs-alternative</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 123 423</span>
+    <span>Функцій: 7</span>
+    <span>5 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/soumatheusgomes-editonny/index.html" data-search="soumatheusgomes/editonny локальний відеомонтаж через діалог для claude code і codex: нарізка пауз, субтитри, рефреймінг, 145 моушн-сцен і вебгід-конструктор запитів editonny — це безкоштовна агентна навичка з відкритим кодом (mit) для claude code (`/editonny`) та codex (`$editonny`), яка дозволяє монтувати відео звичайною мовою повністю локально на комп&#39;ютері користувача без зовнішнього llm api-ключа для транскрибації чи рендеру. навичка інспектує вихідні матеріали, пропонує параметри монтажу на підтвердження, видаляє паузи, вдихи й обмовки за waveform, додає кінетичні субтитри з ocr-перевіркою, рефреймить кадр під популярні співвідношення сторін і перетворює фрагменти мовлення на моушн-сцени з каталогу зі 145 сцен і 79 вбудованих кліпів (на базі hyperframes і three.js). репозиторій також містить монорепозиторій npm (`@editonny/web` на next.js та `@editonny/design-system`) — локалізований вебгід (en / pt-br / es) для складання промптів і перегляду каталогу без завантаження відео користувача. ai-інструменти та автоматизація відеомонтажу python python 3 (uv-керований рушій) ffmpeg / ffprobe next.js + react + typescript hyperframes + three.js onnx (yunet, selfie multiclass) apple vision ocr (swift) / tesseract ocr playwright + vitest + eslint video-editing agent-skills claude-code codex ffmpeg captions motion-graphics nextjs python" data-lang="Python" data-category="AI-інструменти та автоматизація відеомонтажу">
+  <div class="card-head">
+    <h2 class="card-title">soumatheusgomes/editonny</h2>
+    <span class="badge badge-sky">Python</span>
+  </div>
+  <p class="card-headline">Локальний відеомонтаж через діалог для Claude Code і Codex: нарізка пауз, субтитри, рефреймінг, 145 моушн-сцен і вебгід-конструктор запитів</p>
+  <p class="card-overview">editonny — це безкоштовна агентна навичка з відкритим кодом (MIT) для Claude Code (`/editonny`) та Codex (`$editonny`), яка дозволяє монтувати відео звичайною мовою повністю локально на комп&#39;ютері користувача без зовнішнього LLM API-ключа для транскрибації чи рендеру. Навичка інспектує вихідні матеріали, пропонує параметри монтажу на підтвердження, видаляє паузи, вдихи й обмовки за waveform, додає кінетичні субтитри з OCR-перевіркою, рефреймить кадр під популярні співвідношення сторін і перетворює фрагменти мовлення на моушн-сцени з каталогу зі 145 сцен і 79 вбудованих кліпів (на базі HyperFrames і Three.js). Репозиторій також містить монорепозиторій npm (`@editonny/web` на Next.js та `@editonny/design-system`) — локалізований вебгід (EN / PT-BR / ES) для складання промптів і перегляду каталогу без завантаження відео користувача.</p>
+  <div class="tag-list">
+    <span class="badge">AI-інструменти та автоматизація відеомонтажу</span>
+    <span class="tag">video-editing</span><span class="tag">agent-skills</span><span class="tag">claude-code</span><span class="tag">codex</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 855</span>
+    <span>Функцій: 7</span>
+    <span>5 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/higgsfield-ai-skills/index.html" data-search="higgsfield-ai/skills офіційна бібліотека з 9 самодостатніх агентних навичок і локальних python/ffmpeg-інструментів для генерації медіа, брендбуків, faceless-відео, сайтів та ігор через higgsfield cli higgsfield-ai/skills (v0.14.0) — це модульний пакет навичок для ai-агентів програмування (claude code, cursor, codex та інших клієнтів формату agent skills), який перетворює єдиний інтерфейс higgsfield cli на 9 спеціалізованих виробничих пайплайнів: генерацію зображень, відео, 3d і звуку на 30+ моделях (разом із marketing studio та virality predictor), навчання персональних soul-ідентичностей, предметну фотозйомку, картки маркетплейсів, повні візуальні бренд-системи, faceless-відео, обкладинки youtube та деплой повностекових сайтів, додатків і браузерних ігор на cloudflare workers. крім компактних інструкцій skill.md і довідників у references/, репозиторій містить нетривіальні локальні скрипти на python, bash, ffmpeg і blender cli для детермінованої збірки pptx/pdf брендбуків, синхронізації сцен із озвучкою, безшовних pbr-текстур і перенесення 3d-ригів. агентні навички та генеративне виробництво медіа python agent skills (markdown + yaml) python 3 bash / shell ffmpeg / ffprobe higgsfield cli blender python (bpy) + numpy/pillow agent-skills higgsfield ai-video ai-image brandkit faceless-video cloudflare-workers ffmpeg python" data-lang="Python" data-category="Агентні навички та генеративне виробництво медіа">
+  <div class="card-head">
+    <h2 class="card-title">higgsfield-ai/skills</h2>
+    <span class="badge badge-sky">Python</span>
+  </div>
+  <p class="card-headline">Офіційна бібліотека з 9 самодостатніх агентних навичок і локальних Python/FFmpeg-інструментів для генерації медіа, брендбуків, faceless-відео, сайтів та ігор через Higgsfield CLI</p>
+  <p class="card-overview">higgsfield-ai/skills (v0.14.0) — це модульний пакет навичок для AI-агентів програмування (Claude Code, Cursor, Codex та інших клієнтів формату Agent Skills), який перетворює єдиний інтерфейс Higgsfield CLI на 9 спеціалізованих виробничих пайплайнів: генерацію зображень, відео, 3D і звуку на 30+ моделях (разом із Marketing Studio та Virality Predictor), навчання персональних Soul-ідентичностей, предметну фотозйомку, картки маркетплейсів, повні візуальні бренд-системи, faceless-відео, обкладинки YouTube та деплой повностекових сайтів, додатків і браузерних ігор на Cloudflare Workers. Крім компактних інструкцій SKILL.md і довідників у references/, репозиторій містить нетривіальні локальні скрипти на Python, Bash, FFmpeg і Blender CLI для детермінованої збірки PPTX/PDF брендбуків, синхронізації сцен із озвучкою, безшовних PBR-текстур і перенесення 3D-ригів.</p>
+  <div class="tag-list">
+    <span class="badge">Агентні навички та генеративне виробництво медіа</span>
+    <span class="tag">agent-skills</span><span class="tag">higgsfield</span><span class="tag">ai-video</span><span class="tag">ai-image</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 2 142</span>
+    <span>Функцій: 8</span>
+    <span>5 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/getopenscreen-openscreen/index.html" data-search="getopenscreen/openscreen кросплатформна студія запису екрана та gpu-відеомонтажу з rust-композитором, нативними хелперами, локальним whisper, ai-асистентом і mcp-сервером openscreen — безкоштовний десктопний застосунок із відкритим кодом (mit) для windows, macos і linux, який перетворює сирий запис екрана, системного звуку, мікрофона й вебкамери на відполіровані продуктові демо без водяних знаків і підписок. у його основі лежить трипроцесна архітектура electron + react 18: нативні хелпери захоплення (swift/screencapturekit на macos, c++/wgc на windows, rust+c/pipewire або x11 на linux), спільний gpu-композитор на rust (direct3d 11, metal, vulkan/wgpu через napi-rs), який обслуговує і живий прев&#39;ю, і експорт mp4/gif за єдиною сценою, а також єдиний документ-джерело істини axcutdocument v9. проєкт доповнено локальною транскрибацією whisper із монтажем через текст, byok ai-асистентом на langchain, кастомними wgsl-шейдерами від агентів, headless cli та вбудованим mcp-сервером (http + stdio) зі скілом openscreen-demo. запис екрана та відеомонтаж typescript electron react 18 + vite typescript rust (napi-rs, wgpu, windows-rs) swift (screencapturekit) c++ / winrt (wgc, media foundation) ffmpeg (libav*) langchain + mcp sdk screen-recorder video-editor electron rust wgpu ffmpeg whisper mcp-server cross-platform" data-lang="TypeScript" data-category="Запис екрана та відеомонтаж">
+  <div class="card-head">
+    <h2 class="card-title">getopenscreen/openscreen</h2>
+    <span class="badge badge-sky">TypeScript</span>
+  </div>
+  <p class="card-headline">Кросплатформна студія запису екрана та GPU-відеомонтажу з Rust-композитором, нативними хелперами, локальним Whisper, AI-асистентом і MCP-сервером</p>
+  <p class="card-overview">OpenScreen — безкоштовний десктопний застосунок із відкритим кодом (MIT) для Windows, macOS і Linux, який перетворює сирий запис екрана, системного звуку, мікрофона й вебкамери на відполіровані продуктові демо без водяних знаків і підписок. У його основі лежить трипроцесна архітектура Electron + React 18: нативні хелпери захоплення (Swift/ScreenCaptureKit на macOS, C++/WGC на Windows, Rust+C/PipeWire або X11 на Linux), спільний GPU-композитор на Rust (Direct3D 11, Metal, Vulkan/wgpu через napi-rs), який обслуговує і живий прев&#39;ю, і експорт MP4/GIF за єдиною сценою, а також єдиний документ-джерело істини AxcutDocument v9. Проєкт доповнено локальною транскрибацією Whisper із монтажем через текст, BYOK AI-асистентом на LangChain, кастомними WGSL-шейдерами від агентів, headless CLI та вбудованим MCP-сервером (HTTP + stdio) зі скілом openscreen-demo.</p>
+  <div class="tag-list">
+    <span class="badge">Запис екрана та відеомонтаж</span>
+    <span class="tag">screen-recorder</span><span class="tag">video-editor</span><span class="tag">electron</span><span class="tag">rust</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 8 866</span>
+    <span>Функцій: 8</span>
+    <span>5 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/kajisho5-ffmpeg-skill/index.html" data-search="kajisho5/ffmpeg-skill локальний відео- та аудіоредактор для агентів програмування з 41 інструментом ffmpeg, самогенерованим контрактом spec та mcp-сервером ffmpeg-skill надає агентам програмування (claude code, cursor, codex, gemini cli та будь-яким mcp-клієнтам) структурований локальний відео- й аудіоредактор на базі стандартної бібліотеки python і локального ffmpeg 6.1+ без хмарних сервісів, api-ключів чи сторонніх python-залежностей. замість генерації довільних shell-рядків агент викликає типізовані скрипти за дисципліною «probe → lossless edit → check → verify → look», де кожна дія повертає структурований json і ніколи не перезаписує вихідні файли. унікальною рисою проєкту є патерн spec (self-producing execution contract): схеми аргументів у машиночитаному контракті та stdio mcp-сервері автоматично зчитуються під час виконання безпосередньо з argparse-парсерів кожного інструмента. ai-інструменти та автоматизація відеомонтажу python python (stdlib) node.js ffmpeg / ffprobe mcp (json-rpc 2.0 stdio) html / css / js (review ui) ffmpeg mcp-server agent-skills video-editing audio-processing captions loudness python local-first" data-lang="Python" data-category="AI-інструменти та автоматизація відеомонтажу">
+  <div class="card-head">
+    <h2 class="card-title">kajisho5/ffmpeg-skill</h2>
+    <span class="badge badge-sky">Python</span>
+  </div>
+  <p class="card-headline">Локальний відео- та аудіоредактор для агентів програмування з 41 інструментом FFmpeg, самогенерованим контрактом SPEC та MCP-сервером</p>
+  <p class="card-overview">ffmpeg-skill надає агентам програмування (Claude Code, Cursor, Codex, Gemini CLI та будь-яким MCP-клієнтам) структурований локальний відео- й аудіоредактор на базі стандартної бібліотеки Python і локального FFmpeg 6.1+ без хмарних сервісів, API-ключів чи сторонніх Python-залежностей. Замість генерації довільних shell-рядків агент викликає типізовані скрипти за дисципліною «probe → lossless edit → check → verify → look», де кожна дія повертає структурований JSON і ніколи не перезаписує вихідні файли. Унікальною рисою проєкту є патерн SPEC (Self-Producing Execution Contract): схеми аргументів у машиночитаному контракті та stdio MCP-сервері автоматично зчитуються під час виконання безпосередньо з argparse-парсерів кожного інструмента.</p>
+  <div class="tag-list">
+    <span class="badge">AI-інструменти та автоматизація відеомонтажу</span>
+    <span class="tag">ffmpeg</span><span class="tag">mcp-server</span><span class="tag">agent-skills</span><span class="tag">video-editing</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 14 466</span>
+    <span>Функцій: 8</span>
+    <span>5 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/mir-ashiq-canvix/index.html" data-search="mir-ashiq/canvix відкритий графічний редактор і self-hosted альтернатива canva на next.js 16 + konva з ші-дизайн-агентом, mcp-сервером, локальним експортом і спільною роботою canvix (v0.31) — це повнофункціональний браузерний редактор графіки, презентацій, постерів, логотипів і коротких відео на базі next.js 16, react 19, konva, zustand і postgresql (через rust-free prisma client). він поєднує оптимізоване полотно зі структурним спільним доступом, 366 безкоштовних шаблонів, реальну мультикористувацьку колаборацію через sse + postgres із детермінованим офлайн-злиттям (hlc lww), автономний designagent із візуальною самоперевіркою, magic layers для розбиття плоских зображень на шари, stateless mcp-сервер (`post /api/mcp`) із byo-mcp ключами та пісочницю для сторонніх плагінів. усі експорти — векторний pdf із сабсетингом ttf, нативний powerpoint pptx, відео через webcodecs/mediarecorder, анімований gif та svg — виконуються повністю локально в браузері без водяних знаків. графічний дизайн і веб-редактори typescript typescript next.js 16 react 19 konva (react-konva) zustand tailwind css 4 radix ui prisma (rust-free wasm/ts client) postgresql webcodecs mcp (streamable http) vitest playwright canva-alternative graphic-design konva nextjs react mcp ai-agent collaboration pdf-export pptx-export webcodecs self-hosted" data-lang="TypeScript" data-category="Графічний дизайн і веб-редактори">
+  <div class="card-head">
+    <h2 class="card-title">mir-ashiq/canvix</h2>
+    <span class="badge badge-sky">TypeScript</span>
+  </div>
+  <p class="card-headline">Відкритий графічний редактор і self-hosted альтернатива Canva на Next.js 16 + Konva з ШІ-дизайн-агентом, MCP-сервером, локальним експортом і спільною роботою</p>
+  <p class="card-overview">Canvix (v0.31) — це повнофункціональний браузерний редактор графіки, презентацій, постерів, логотипів і коротких відео на базі Next.js 16, React 19, Konva, Zustand і PostgreSQL (через rust-free Prisma Client). Він поєднує оптимізоване полотно зі структурним спільним доступом, 366 безкоштовних шаблонів, реальну мультикористувацьку колаборацію через SSE + Postgres із детермінованим офлайн-злиттям (HLC LWW), автономний DesignAgent із візуальною самоперевіркою, Magic Layers для розбиття плоских зображень на шари, stateless MCP-сервер (`POST /api/mcp`) із BYO-MCP ключами та пісочницю для сторонніх плагінів. Усі експорти — векторний PDF із сабсетингом TTF, нативний PowerPoint PPTX, відео через WebCodecs/MediaRecorder, анімований GIF та SVG — виконуються повністю локально в браузері без водяних знаків.</p>
+  <div class="tag-list">
+    <span class="badge">Графічний дизайн і веб-редактори</span>
+    <span class="tag">canva-alternative</span><span class="tag">graphic-design</span><span class="tag">konva</span><span class="tag">nextjs</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 902</span>
+    <span>Функцій: 7</span>
+    <span>5 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/makevoid-claude-make-an-anime/index.html" data-search="makevoid/claude-make-an-anime плагін і поліглотний виробничий конвеєр для claude code, що перетворює історію на готове озвучене аніме — від аркушів персонажів до фінального vfx make an anime — це claude code плагін (`make-an-anime`) із єдиною точкою виконання на ruby (`mv.rb` / `mcp.rb`), який оркеструє повний цикл виробництва аніме від 12-секундної сцени до багатогодинного епізоду. агент спершу формує виробничий план (`docs/plan.md`) із кошторисом і блокує будь-які платні виклики до криптографічно зафіксованого схвалення користувача (`config/approval.json`). далі конвеєр генерує аркуші персонажів і локацій (gpt image 2.6 sunburst), озвучення персонажів (elevenlabs v4) і музику (elevenlabs music v2.5) через fal queue api із кешуванням квитанцій за sha-256, малює ключові кадри, анімує шоти з режисурою камери та ліпсинк-аудіо в minimax h3 max або seedance 2.5 us, накладає титри й субтитри через headless p5.js/puppeteer, міксує sfx (elevenlabs sfx v3) і додає покадровий фінішинг на swift core image. до проєкту також входять автоматичні перевірки правдоподібності руху, локальний аналіз камери/стиків аудіо на python, хвильове делегування субагентам і 4 повні приклади фільмів. ші-відеопродакшн і анімація ruby ruby rake rspec python node.js p5.js puppeteer swift (core image) ffmpeg imagemagick mcp (model context protocol) claude-code anime fal-ai minimax-h3 seedance elevenlabs p5js core-image swift ruby mcp ffmpeg" data-lang="Ruby" data-category="ШІ-відеопродакшн і анімація">
+  <div class="card-head">
+    <h2 class="card-title">makevoid/claude-make-an-anime</h2>
+    <span class="badge badge-sky">Ruby</span>
+  </div>
+  <p class="card-headline">Плагін і поліглотний виробничий конвеєр для Claude Code, що перетворює історію на готове озвучене аніме — від аркушів персонажів до фінального VFX</p>
+  <p class="card-overview">Make an Anime — це Claude Code плагін (`make-an-anime`) із єдиною точкою виконання на Ruby (`mv.rb` / `mcp.rb`), який оркеструє повний цикл виробництва аніме від 12-секундної сцени до багатогодинного епізоду. Агент спершу формує виробничий план (`docs/PLAN.md`) із кошторисом і блокує будь-які платні виклики до криптографічно зафіксованого схвалення користувача (`config/approval.json`). Далі конвеєр генерує аркуші персонажів і локацій (GPT Image 2.6 Sunburst), озвучення персонажів (ElevenLabs v4) і музику (ElevenLabs Music v2.5) через Fal Queue API із кешуванням квитанцій за SHA-256, малює ключові кадри, анімує шоти з режисурою камери та ліпсинк-аудіо в MiniMax H3 Max або Seedance 2.5 US, накладає титри й субтитри через headless p5.js/Puppeteer, міксує SFX (ElevenLabs SFX v3) і додає покадровий фінішинг на Swift Core Image. До проєкту також входять автоматичні перевірки правдоподібності руху, локальний аналіз камери/стиків аудіо на Python, хвильове делегування субагентам і 4 повні приклади фільмів.</p>
+  <div class="tag-list">
+    <span class="badge">ШІ-відеопродакшн і анімація</span>
+    <span class="tag">claude-code</span><span class="tag">anime</span><span class="tag">fal-ai</span><span class="tag">minimax-h3</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 0</span>
+    <span>Функцій: 7</span>
+    <span>5 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/openfilm-openfilm/index.html" data-search="openfilm/openfilm відкритий ai-відеоагент і десктопна студія, що перетворює будь-якого кодинг-агента на відеоредактор поверх детермінованого html/css-формату фільмів openfilm — це pnpm-монорепозиторій (`openfilm`, `@openfilm/desktop`, `@openfilm/shared` і набір плагінів `plugins/`), який об&#39;єднує агентний відеопродакшн і повноцінні візуальні редактори над спільними файлами проєкту. фільм описується як `film.html` (доріжки `&lt;section&gt;` із кліпами `&lt;iframe&gt;`, `&lt;video&gt;`, `&lt;img&gt;`, `&lt;audio&gt;`), а кожен шот-сторінка реалізує чисту функцію часу `window.film.frame(t)` з підтримкою будь-яких браузерних технологій (css, svg, canvas, webgl, webgpu, three.js, gsap, lottie). ручні правки користувача зберігаються окремо в атрибуті `overrides`, тож агент може переписувати код сцен без втрати правок. проєкт включає cli + mcp-сервер, трьохоригінний сервер studio, десктопний electron-застосунок із acp-підключенням до claude code, codex та інших агентів, професійну кольорокорекцію aces 2 / ocio ctf, локальні ml-моделі вирізання фону й whisper asr, а також експорт у mp4/webm/prores і nle-таймлайни (premiere pro, davinci resolve, final cut pro, jianying). ші-відеопродакшн і відеоредактори typescript typescript node.js react 19 vite tailwind css 4 electron playwright ffmpeg onnx runtime web mediapipe mcp (model context protocol) acp (agent client protocol) opencolorio ctf / aces 2 ai-video video-agent video-editor html-video electron playwright mcp acp color-grading aces nle-export typescript" data-lang="TypeScript" data-category="ШІ-відеопродакшн і відеоредактори">
+  <div class="card-head">
+    <h2 class="card-title">openfilm/openfilm</h2>
+    <span class="badge badge-sky">TypeScript</span>
+  </div>
+  <p class="card-headline">Відкритий AI-відеоагент і десктопна студія, що перетворює будь-якого кодинг-агента на відеоредактор поверх детермінованого HTML/CSS-формату фільмів</p>
+  <p class="card-overview">OpenFilm — це pnpm-монорепозиторій (`openfilm`, `@openfilm/desktop`, `@openfilm/shared` і набір плагінів `plugins/`), який об&#39;єднує агентний відеопродакшн і повноцінні візуальні редактори над спільними файлами проєкту. Фільм описується як `film.html` (доріжки `&lt;section&gt;` із кліпами `&lt;iframe&gt;`, `&lt;video&gt;`, `&lt;img&gt;`, `&lt;audio&gt;`), а кожен шот-сторінка реалізує чисту функцію часу `window.film.frame(t)` з підтримкою будь-яких браузерних технологій (CSS, SVG, Canvas, WebGL, WebGPU, Three.js, GSAP, Lottie). Ручні правки користувача зберігаються окремо в атрибуті `overrides`, тож агент може переписувати код сцен без втрати правок. Проєкт включає CLI + MCP-сервер, трьохоригінний сервер Studio, десктопний Electron-застосунок із ACP-підключенням до Claude Code, Codex та інших агентів, професійну кольорокорекцію ACES 2 / OCIO CTF, локальні ML-моделі вирізання фону й Whisper ASR, а також експорт у MP4/WebM/ProRes і NLE-таймлайни (Premiere Pro, DaVinci Resolve, Final Cut Pro, Jianying).</p>
+  <div class="tag-list">
+    <span class="badge">ШІ-відеопродакшн і відеоредактори</span>
+    <span class="tag">ai-video</span><span class="tag">video-agent</span><span class="tag">video-editor</span><span class="tag">html-video</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 10 380</span>
+    <span>Функцій: 7</span>
+    <span>5 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/d3voz-openjutsu/index.html" data-search="d3voz/openjutsu локальний next.js вебінтерфейс поверх comfyui для заміни персонажів, об&#39;єктів і переосвітлення відео на відкритих моделях minimax h3, sam 3.1, qwen3-vl і flux.3 klein openjutsu — це відкрита локальна альтернатива higgsfield genjutsu, реалізована як вебзастосунок на next.js 16 і react 19 поверх воркфлоу comfyui через `@comfyorg/sdk` та `comfy-api-proxy`. користувач завантажує відео та фото персонажа (або об&#39;єкта), а сервер динамічно обрізає й налаштовує json-графи comfyui під обраний режим: просту чи багатоосібну заміну персонажів (включно з монтажними роликами), заміну/видалення/додавання об&#39;єктів і фону з ручним малюванням масок, пайплайн from picture із flux.3 klein relighting та solarrenderer, а також постобробку облич і кольору. перед кожним запуском виконується перевірка встановлених нод і моделей comfyui, а прогрес кліпів і проміжні прев&#39;ю транслюються в реальному часі через server-sent events. генерація та редагування відео на ші typescript typescript next.js 16 react 19 node.js @comfyorg/sdk comfyui minimax h3 sam 3.1 qwen3-vl flux.3 klein solarrenderer character-swap video-editing comfyui minimax-h3 sam3 flux relighting qwen3-vl nextjs typescript sse open-weights" data-lang="TypeScript" data-category="Генерація та редагування відео на ШІ">
+  <div class="card-head">
+    <h2 class="card-title">D3voz/openjutsu</h2>
+    <span class="badge badge-sky">TypeScript</span>
+  </div>
+  <p class="card-headline">Локальний Next.js вебінтерфейс поверх ComfyUI для заміни персонажів, об&#39;єктів і переосвітлення відео на відкритих моделях MiniMax H3, SAM 3.1, Qwen3-VL і FLUX.3 Klein</p>
+  <p class="card-overview">Openjutsu — це відкрита локальна альтернатива Higgsfield Genjutsu, реалізована як вебзастосунок на Next.js 16 і React 19 поверх воркфлоу ComfyUI через `@comfyorg/sdk` та `comfy-api-proxy`. Користувач завантажує відео та фото персонажа (або об&#39;єкта), а сервер динамічно обрізає й налаштовує JSON-графи ComfyUI під обраний режим: просту чи багатоосібну заміну персонажів (включно з монтажними роликами), заміну/видалення/додавання об&#39;єктів і фону з ручним малюванням масок, пайплайн From picture із FLUX.3 Klein relighting та SolarRenderer, а також постобробку облич і кольору. Перед кожним запуском виконується перевірка встановлених нод і моделей ComfyUI, а прогрес кліпів і проміжні прев&#39;ю транслюються в реальному часі через Server-Sent Events.</p>
+  <div class="tag-list">
+    <span class="badge">Генерація та редагування відео на ШІ</span>
+    <span class="tag">character-swap</span><span class="tag">video-editing</span><span class="tag">comfyui</span><span class="tag">minimax-h3</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 2 805</span>
+    <span>Функцій: 7</span>
+    <span>5 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/hacksider-deep-live-cam/index.html" data-search="hacksider/deep-live-cam десктопний застосунок і cli для заміни обличчя в реальному часі з вебкамери, на фото та відео за одним зображенням deep-live-cam — це локальний python-інструмент для one-shot заміни обличчя на базі insightface (buffalo_l та inswapper_128_fp16) і onnx runtime. він підтримує як інтерактивний режим роботи з вебкамерою через десктопний інтерфейс pyside6, так і пакетну обробку фото й відео через gui або cli. у репозиторії реалізовано плагінні підсилювачі деталізації обличчя (gfpgan, gpen-bfr 256/512) з cuda io binding, графові оптимізації onnx під apple silicon coreml, маску рота для збереження міміки, багатоосібне зіставлення облич через k-means кластеризацію, автозавантаження моделей із hugging face та вбудований nsfw-фільтр. комп&#39;ютерний зір і обробка відео python python onnx runtime insightface opencv pyside6 (qt6) ffmpeg opennsfw2 face-swap deepfake real-time webcam insightface onnxruntime gfpgan gpen pyside6 coreml cuda python" data-lang="Python" data-category="Комп&#39;ютерний зір і обробка відео">
+  <div class="card-head">
+    <h2 class="card-title">hacksider/Deep-Live-Cam</h2>
+    <span class="badge badge-sky">Python</span>
+  </div>
+  <p class="card-headline">Десктопний застосунок і CLI для заміни обличчя в реальному часі з вебкамери, на фото та відео за одним зображенням</p>
+  <p class="card-overview">Deep-Live-Cam — це локальний Python-інструмент для one-shot заміни обличчя на базі InsightFace (buffalo_l та inswapper_128_fp16) і ONNX Runtime. Він підтримує як інтерактивний режим роботи з вебкамерою через десктопний інтерфейс PySide6, так і пакетну обробку фото й відео через GUI або CLI. У репозиторії реалізовано плагінні підсилювачі деталізації обличчя (GFPGAN, GPEN-BFR 256/512) з CUDA IO Binding, графові оптимізації ONNX під Apple Silicon CoreML, маску рота для збереження міміки, багатоосібне зіставлення облич через K-Means кластеризацію, автозавантаження моделей із Hugging Face та вбудований NSFW-фільтр.</p>
+  <div class="tag-list">
+    <span class="badge">Комп&#39;ютерний зір і обробка відео</span>
+    <span class="tag">face-swap</span><span class="tag">deepfake</span><span class="tag">real-time</span><span class="tag">webcam</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 99 307</span>
+    <span>Функцій: 7</span>
+    <span>5 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/heygen-com-hyperframes/index.html" data-search="heygen-com/hyperframes open-source фреймворк та ai-відеоредактор від heygen (альтернатива remotion на apache 2.0), що перетворює звичайні html/css/js-композиції на детерміновані mp4-відео через chrome beginframe + ffmpeg, із ~450 готовими блоками, 9 agent skills і хмарним рендером на aws lambda та gcp cloud run. hyperframes будує відеопродакшен навколо нативного html: замість react-компонентів або пропрієтарних таймлайнів кожен ролик описується як `index.html` із `data-*`-атрибутами таймінгу й доріжок і підключає будь-який рушій анімацій (gsap, css, lottie, three.js, anime.js, waapi) через адаптери протоколу `window.__hf`. монорепозиторій на bun + typescript об&#39;єднує ядро компіляції та протоколу (`@hyperframes/core`, `@hyperframes/parsers`), статичний лінтер (`@hyperframes/lint`), рушій покадрового захоплення в headless chrome (`@hyperframes/engine`), 6-етапний оркестратор рендеру (`@hyperframes/producer`), webgl-переходи (`@hyperframes/shader-transitions`), вбудовуваний вебкомпонент `&lt;hyperframes-player&gt;`, cli `hyperframes`, розподілені рендерери для aws lambda й gcp cloud run та набір агентних навичок для claude code, codex, cursor і gemini cli. ai-відеофреймворк (html-to-video) typescript typescript node.js bun html / css / js gsap puppeteer (chrome beginframe) ffmpeg webgl hono aws lambda / gcp cloud run typescript html-to-video gsap puppeteer ffmpeg webgl ai agents aws lambda cloud run bun" data-lang="TypeScript" data-category="AI-відеофреймворк (HTML-to-Video)">
+  <div class="card-head">
+    <h2 class="card-title">heygen-com/hyperframes</h2>
+    <span class="badge badge-sky">TypeScript</span>
+  </div>
+  <p class="card-headline">Open-source фреймворк та AI-відеоредактор від HeyGen (альтернатива Remotion на Apache 2.0), що перетворює звичайні HTML/CSS/JS-композиції на детерміновані MP4-відео через Chrome BeginFrame + FFmpeg, із ~450 готовими блоками, 9 Agent Skills і хмарним рендером на AWS Lambda та GCP Cloud Run.</p>
+  <p class="card-overview">HyperFrames будує відеопродакшен навколо нативного HTML: замість React-компонентів або пропрієтарних таймлайнів кожен ролик описується як `index.html` із `data-*`-атрибутами таймінгу й доріжок і підключає будь-який рушій анімацій (GSAP, CSS, Lottie, Three.js, Anime.js, WAAPI) через адаптери протоколу `window.__hf`. Монорепозиторій на Bun + TypeScript об&#39;єднує ядро компіляції та протоколу (`@hyperframes/core`, `@hyperframes/parsers`), статичний лінтер (`@hyperframes/lint`), рушій покадрового захоплення в headless Chrome (`@hyperframes/engine`), 6-етапний оркестратор рендеру (`@hyperframes/producer`), WebGL-переходи (`@hyperframes/shader-transitions`), вбудовуваний вебкомпонент `&lt;hyperframes-player&gt;`, CLI `hyperframes`, розподілені рендерери для AWS Lambda й GCP Cloud Run та набір агентних навичок для Claude Code, Codex, Cursor і Gemini CLI.</p>
+  <div class="tag-list">
+    <span class="badge">AI-відеофреймворк (HTML-to-Video)</span>
+    <span class="tag">TypeScript</span><span class="tag">HTML-to-Video</span><span class="tag">GSAP</span><span class="tag">Puppeteer</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 96 123</span>
+    <span>Функцій: 8</span>
+    <span>5 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/acasoq-web-bananav/index.html" data-search="acasoq-web/bananav нелінійний відеоредактор у стилі vegas pro, написаний з нуля на rust (egui + wgpu) із 8-шаровою архітектурою, власними кодеками, aces 1.3, хостами openfx/vst3, 267 gpu-ефектами та вбудованим mcp-сервером. bananav — це повноцінний десктопний відеоредактор (nle) на rust edition 2024 із суворою 8-рівневою модульною архітектурою (~40 крейтів, контрольованих через `cargo xtask layers`, із забороною `unsafe_code` на рівні workspace). замість покладання на важкі зовнішні фреймворки, проєкт реалізує власний рушій композитингу на cpu та gpu (`wgpu` / wgsl), власний opencolorio з aces 1.3, 51 вбудований аудіоефект, 267 gpu-відеоефектів/переходів/генераторів (banana split), власні декодери/енкодери для prores, flac, wav, exr, psd, dpx, mpeg-2 і dvd-video, а також нативні хости openfx 1.5, vst 3 і vst 2 із 32-бітним мостом. починаючи з v0.4.0, редактор містить cli та json-rpc mcp-сервер, які дозволяють ai-агентам редагувати проєкти як у headless-режимі, так і наживо у відкритому вікні. відеоредактор (nle) rust rust egui wgpu wgsl openfx 1.5 vst 3 / vst 2 opencolorio / aces 1.3 mcp rust nle egui wgpu wgsl openfx vst3 aces ocio mcp vegas" data-lang="Rust" data-category="Відеоредактор (NLE)">
+  <div class="card-head">
+    <h2 class="card-title">acasoq-web/BananaV</h2>
+    <span class="badge badge-sky">Rust</span>
+  </div>
+  <p class="card-headline">Нелінійний відеоредактор у стилі VEGAS Pro, написаний з нуля на Rust (egui + wgpu) із 8-шаровою архітектурою, власними кодеками, ACES 1.3, хостами OpenFX/VST3, 267 GPU-ефектами та вбудованим MCP-сервером.</p>
+  <p class="card-overview">BananaV — це повноцінний десктопний відеоредактор (NLE) на Rust Edition 2024 із суворою 8-рівневою модульною архітектурою (~40 крейтів, контрольованих через `cargo xtask layers`, із забороною `unsafe_code` на рівні workspace). Замість покладання на важкі зовнішні фреймворки, проєкт реалізує власний рушій композитингу на CPU та GPU (`wgpu` / WGSL), власний OpenColorIO з ACES 1.3, 51 вбудований аудіоефект, 267 GPU-відеоефектів/переходів/генераторів (Banana Split), власні декодери/енкодери для ProRes, FLAC, WAV, EXR, PSD, DPX, MPEG-2 і DVD-Video, а також нативні хости OpenFX 1.5, VST 3 і VST 2 із 32-бітним мостом. Починаючи з v0.4.0, редактор містить CLI та JSON-RPC MCP-сервер, які дозволяють AI-агентам редагувати проєкти як у headless-режимі, так і наживо у відкритому вікні.</p>
+  <div class="tag-list">
+    <span class="badge">Відеоредактор (NLE)</span>
+    <span class="tag">Rust</span><span class="tag">NLE</span><span class="tag">egui</span><span class="tag">wgpu</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 141</span>
+    <span>Функцій: 8</span>
+    <span>5 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/weftcut-weftcut/index.html" data-search="weftcut/weftcut кросплатформний нелінійний відеоредактор на electron + pixijs + rust, який надає зовнішнім ai-агентам (claude, codex, cursor) повне керування таймлайном через mcp, живий diff змін і програмовану моушн-графіку (motifs). weftcut переосмислює ai-відеомонтаж: замість вбудованого чат-бота чи хмарної генерації він відкриває весь редактор для зовнішнього ai-агента через локальний mcp-сервер. будь-які дії агента — обрізання, ключові кадри, субтитри, зведення звуку, рендер чи створення анімованих оверлеїв на html/css/svg/webgl (motifs) — застосовуються прямо на відкритому таймлайні під час відтворення з історією скасування, візуальним diff і прив&#39;язаними до часу коментарями (tacks). архітектурно додаток поєднує electron 44 + react 19, gpu-композитор pixijs v8 (webgpu/webgl) з ідентичним пайплайном для прев&#39;ю й експорту, rust n-api ядро (`@weftcut/core`), опціональний нативний декодер libav (`@weftcut/native-decode`), спільний wasm-модуль математики `weftcut-eval` і легкий go-бінарник `weftcut` для stdio mcp. ai-відеоредактор (nle) typescript typescript rust go electron react pixijs v8 webgpu / webgl webcodecs webassembly (wasm32) napi-rs mcp ffmpeg typescript rust go electron react pixijs webcodecs mcp ffmpeg wasm nle" data-lang="TypeScript" data-category="AI-відеоредактор (NLE)">
+  <div class="card-head">
+    <h2 class="card-title">WeftCut/WeftCut</h2>
+    <span class="badge badge-sky">TypeScript</span>
+  </div>
+  <p class="card-headline">Кросплатформний нелінійний відеоредактор на Electron + PixiJS + Rust, який надає зовнішнім AI-агентам (Claude, Codex, Cursor) повне керування таймлайном через MCP, живий diff змін і програмовану моушн-графіку (Motifs).</p>
+  <p class="card-overview">WeftCut переосмислює AI-відеомонтаж: замість вбудованого чат-бота чи хмарної генерації він відкриває весь редактор для зовнішнього AI-агента через локальний MCP-сервер. Будь-які дії агента — обрізання, ключові кадри, субтитри, зведення звуку, рендер чи створення анімованих оверлеїв на HTML/CSS/SVG/WebGL (Motifs) — застосовуються прямо на відкритому таймлайні під час відтворення з історією скасування, візуальним diff і прив&#39;язаними до часу коментарями (Tacks). Архітектурно додаток поєднує Electron 44 + React 19, GPU-композитор PixiJS v8 (WebGPU/WebGL) з ідентичним пайплайном для прев&#39;ю й експорту, Rust N-API ядро (`@weftcut/core`), опціональний нативний декодер libav (`@weftcut/native-decode`), спільний WASM-модуль математики `weftcut-eval` і легкий Go-бінарник `weftcut` для stdio MCP.</p>
+  <div class="tag-list">
+    <span class="badge">AI-відеоредактор (NLE)</span>
+    <span class="tag">TypeScript</span><span class="tag">Rust</span><span class="tag">Go</span><span class="tag">Electron</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 523</span>
+    <span>Функцій: 8</span>
+    <span>5 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/zhouxiaoka-autoclip/index.html" data-search="zhouxiaoka/autoclip open-source альтернатива opusclip для локальної ai-нарізки відео, подкастів і стрімів із розумним кадруванням 9:16, 3d-шаблонами, obs-автозахопленням та mcp-сервером для агентів. autoclip перетворює довгі відеофайли, посилання з youtube/bilibili або записи прямих ефірів на готові до публікації вертикальні та горизонтальні кліпи для tiktok, youtube shorts, reels, bilibili, douyin і xiaohongshu. проєкт побудовано за принципом local-first: нарізка, трекінг облич, сегментація спікера, рендеринг субтитрів і композитинг виконуються на машині користувача через ffmpeg та локальні onnx-моделі. доступні три режими запуску: настільна програма на tauri 2 (macos/windows), cli та mcp-сервер (включно з режимом 0 api-ключів для зовнішніх ai-агентів) і self-hosted веб-стек у docker із celery та redis. ai-відеостудія python python typescript rust fastapi react tauri 2 ffmpeg onnx / opencv mcp python fastapi react tauri ffmpeg mcp whisper onnx obs відеомонтаж" data-lang="Python" data-category="AI-відеостудія">
+  <div class="card-head">
+    <h2 class="card-title">zhouxiaoka/autoclip</h2>
+    <span class="badge badge-sky">Python</span>
+  </div>
+  <p class="card-headline">Open-source альтернатива OpusClip для локальної AI-нарізки відео, подкастів і стрімів із розумним кадруванням 9:16, 3D-шаблонами, OBS-автозахопленням та MCP-сервером для агентів.</p>
+  <p class="card-overview">AutoClip перетворює довгі відеофайли, посилання з YouTube/Bilibili або записи прямих ефірів на готові до публікації вертикальні та горизонтальні кліпи для TikTok, YouTube Shorts, Reels, Bilibili, Douyin і Xiaohongshu. Проєкт побудовано за принципом local-first: нарізка, трекінг облич, сегментація спікера, рендеринг субтитрів і композитинг виконуються на машині користувача через FFmpeg та локальні ONNX-моделі. Доступні три режими запуску: настільна програма на Tauri 2 (macOS/Windows), CLI та MCP-сервер (включно з режимом 0 API-ключів для зовнішніх AI-агентів) і self-hosted веб-стек у Docker із Celery та Redis.</p>
+  <div class="tag-list">
+    <span class="badge">AI-відеостудія</span>
+    <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Tauri</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 0</span>
+    <span>Функцій: 8</span>
+    <span>5 груд. 2026 р.</span>
+  </div>
+</a>
+    </section>
+
+    <div id="search-empty" class="empty-box" hidden>
+      <h2>Нічого не знайдено</h2>
+      <p>Спробуйте змінити пошуковий запит або скинути фільтри за мовою та категорією.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Автономний статичний сайт (працює без бекенду та бази даних).</span>
+      <span>Усі сторінки містять лише довідкову інформацію з вихідного коду.</span>
+    </div>
+  </footer>
+
+  <script src="./assets/search.js" defer></script>
+</body>
+</html>

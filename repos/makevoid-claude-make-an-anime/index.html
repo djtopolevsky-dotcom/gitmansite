@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>makevoid/claude-make-an-anime — опис функцій і архітектури</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">ШІ-відеопродакшн і анімація</p>
+      <h1>makevoid/claude-make-an-anime</h1>
+      <p class="lead">Плагін і поліглотний виробничий конвеєр для Claude Code, що перетворює історію на готове озвучене аніме — від аркушів персонажів до фінального VFX</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: A Claude Code plugin that turns a story into a finished anime: character sheets, camera-directed shots, voices, a score, titles, subtitles, sound effects and finishing VFX.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Ruby</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 0</span>
+        <span class="badge">Гілка: main</span>
+        <span class="badge">Проаналізовано: 5 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/makevoid/claude-make-an-anime" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (7)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (16)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Make an Anime — це Claude Code плагін (`make-an-anime`) із єдиною точкою виконання на Ruby (`mv.rb` / `mcp.rb`), який оркеструє повний цикл виробництва аніме від 12-секундної сцени до багатогодинного епізоду. Агент спершу формує виробничий план (`docs/PLAN.md`) із кошторисом і блокує будь-які платні виклики до криптографічно зафіксованого схвалення користувача (`config/approval.json`). Далі конвеєр генерує аркуші персонажів і локацій (GPT Image 2.6 Sunburst), озвучення персонажів (ElevenLabs v4) і музику (ElevenLabs Music v2.5) через Fal Queue API із кешуванням квитанцій за SHA-256, малює ключові кадри, анімує шоти з режисурою камери та ліпсинк-аудіо в MiniMax H3 Max або Seedance 2.5 US, накладає титри й субтитри через headless p5.js/Puppeteer, міксує SFX (ElevenLabs SFX v3) і додає покадровий фінішинг на Swift Core Image. До проєкту також входять автоматичні перевірки правдоподібності руху, локальний аналіз камери/стиків аудіо на Python, хвильове делегування субагентам і 4 повні приклади фільмів.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Користувачі Claude Code, які хочуть створювати сюжетне аніме, пілотні сцени або повноцінні епізоди з озвученням і музикою</li>
+            <li>Режисери та інді-креатори, яким потрібен відтворюваний файловий конвеєр із контролем бюджету, ретейками та локальним рев&#39;ю кожного шоту</li>
+            <li>Інженери AI-воркфлоу, що вивчають архітектуру агентних плагінів із MCP-ізоляцією секретів, квитанціями кешування та багатохвильовим виконанням</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#claude-code</span><span class="tag">#anime</span><span class="tag">#fal-ai</span><span class="tag">#minimax-h3</span><span class="tag">#seedance</span><span class="tag">#elevenlabs</span><span class="tag">#p5js</span><span class="tag">#core-image</span><span class="tag">#swift</span><span class="tag">#ruby</span><span class="tag">#mcp</span><span class="tag">#ffmpeg</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Конвеєр виробництва сцени від аркушів персонажів до фінального рендеру</h3>
+              </div>
+              <p>Поетапно будує аніме-сцену з текстових промптів у `prompts/&lt;run&gt;/`, кешуючи результати кожного кроку для точкових перезйомок.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Ruby-кроки в `lib/pipeline/steps/` виконуються у строгій послідовності: `RefBase` створює аркуші персонажів і локацій у GPT Image 2.6 Sunburst (`gpt_image26.rb`, з підтримкою реальних фото-референсів); `Dialogue` озвучує репліки через ElevenLabs Eleven v4 (`eleven_tts_v4.rb`), адже тривалість реплік задає довжину шотів; `Music` і `Mix` генерують саундтрек ElevenLabs Music v2.5 (`eleven_music25.rb`) із приглушенням під голоси; `Keyframes` малює стартові кадри кожного шоту з референс-аркушів; `Shots` анімує їх у відео з ліпсинком (`target_audio_url`); `Clips` підтримує манга-панелі (`paperCutPanels`) і композитинг; `Overlay` рендерить титри й субтитри поверх відеоряду.</div>
+              <ul class="clean-list">
+                <li>Підтримка безкоштовних вставок (held stills, colour inserts) і повторного використання вдалих дублів через `from_take`</li>
+                <li>Чотири готові еталонні приклади в `examples/` (`01-sample-seven` — `04-too-salty`) демонструють усі патерни від діалогів до рукопашного бою</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/SKILL.md" target="_blank" rel="noreferrer">skills/make-an-anime/SKILL.md</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/steps/ref_base.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/steps/ref_base.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/steps/dialogue.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/steps/dialogue.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/steps/music.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/steps/music.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/steps/mix.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/steps/mix.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/steps/keyframes.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/steps/keyframes.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/steps/shots.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/steps/shots.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/steps/clips.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/steps/clips.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/steps/overlay.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/steps/overlay.rb</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Підтримка MiniMax H3 Max та Seedance 2.5 US із квитанціями Fal Queue API</h3>
+              </div>
+              <p>Дозволяє перемикатися між MiniMax H3 та Seedance 2.5 (включно з 1080p draft completion) і захищає від повторної оплати ідентичних запитів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `Pipeline::VideoGeneration` (`video_generation.rb`) уніфікує виклики `H3MaxImageToVideo` (768P за замовчуванням, із `end_image_url` і `target_audio_url`) та трьох ендпоінтів Seedance (`SeedanceImageToVideo`, `SeedanceReferenceToVideo` з аудіо-орієнтиром `@AudioN` і `SeedanceDraftComplete` для дорендеру чернеток у 1080p). Клієнт `Fal::Client` (`lib/fal/client.rb`) обчислює SHA-256 від `[endpoint_id, input]`, бере файловий `flock` і зберігає квитанцію в `output/requests/&lt;hash&gt;.json`, тому `FORCE=1` без зміни промпту чи seed повторно повертає готовий результат без нової оплати (для нової спроби потрібен `NEW_REQUEST=1` або зміна промпту).</div>
+              <ul class="clean-list">
+                <li>Атомарні квитанції з файловим блокуванням дають змогу безпечно відновлювати перервані черги Fal</li>
+                <li>Автоматичне завантаження локальних медіа на Fal CDN (`fal-cdn-v3`) перед відправленням задачі</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/fal/client.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/fal/client.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/video_generation.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/video_generation.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/fal/models/h3_max_image_to_video.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/fal/models/h3_max_image_to_video.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/fal/models/seedance_image_to_video.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/fal/models/seedance_image_to_video.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/fal/models/seedance_reference_to_video.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/fal/models/seedance_reference_to_video.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/fal/models/seedance_draft_complete.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/fal/models/seedance_draft_complete.rb</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">MCP-ізоляція ключа API та криптографічний гейт схвалення плану</h3>
+              </div>
+              <p>Унеможливлює витрати без затвердження виробничого плану й ізолює чутливий `FAL_AI_API_KEY` всередині MCP-сервера.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Маніфест `.claude-plugin/plugin.json` передає чутливий ключ користувача виключно в Ruby MCP-сервер (`scripts/mcp.rb` → `Toolkit::McpServer`, `CredentialTasks`), який запускає лише білий список Fal-задач через `Open3.popen2e` (без shell-рядків), редагує потенційні витоки ключа з логів і обмежує паралельність до 10 задач. Перед будь-яким платним викликом і в `CredentialTasks#start`, і в `Fal::Client#run` викликається `Workflow::Approval#check!`: він звіряє SHA-256 поточного `docs/PLAN.md` із зафіксованим у `config/approval.json` і зупиняє виконання, якщо план не затверджено або змінено.</div>
+              <ul class="clean-list">
+                <li>Агент ніколи не бачить і не друкує `FAL_AI_API_KEY` у чаті</li>
+                <li>Будь-яка зміна `docs/PLAN.md` після затвердження автоматично анулює старий хеш і вимагає повторного погодження</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/mcp.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/mcp.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/toolkit/mcp_server.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/toolkit/mcp_server.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/workflow/approval.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/workflow/approval.rb</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Автоматичне рев&#39;ю якості, перевірка правдоподібності руху та Python-аналізатори</h3>
+              </div>
+              <p>Відловлює помилки ще до платної генерації та вимірює реальний рух камери, ефект «бігової доріжки» і стики музики у готових дублях.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль `Pipeline::Believability` (`believability.rb`) перевіряє промпти ще до звернення до Fal: блокує екшн на хромакеї, біг без рухомої камери та кількох бігунів в одному шоті, а також попереджає про надмірний `rgb`-зсув у VFX чи «наклеєні» ефекти. `Toolkit::AnimeReview` (`anime_review.rb`) надає локальні команди: `review:likeness` (колаж порівняння аркуша персонажа з фото-референсами через ImageMagick), `review:camera` (контактні листи 4 fps + вимірювання pan/tilt/zoom через `tools/python/camera_motion.py`), `review:believable` (вимірювання швидкості землі через `world_motion.py` проти порогу `MIN_RUN_WORLD_SPEED = 0.20`), `dialogue:timeline` і перевірку музичних стиків `audio_seams.py`, а також платну перевірку реплік через Whisper (`whisper.rb`).</div>
+              <ul class="clean-list">
+                <li>Запобігає найпоширенішим AI-артефактам (біг на місці, статична камера на пробіжці, бої на зеленому екрані) ще до списання коштів</li>
+                <li>Усі відхилені дублі зберігаються в `output/&lt;run&gt;/rejected/` для порівняння</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/believability.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/believability.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/toolkit/anime_review.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/toolkit/anime_review.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/python/camera_motion.py" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/python/camera_motion.py</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/python/world_motion.py" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/python/world_motion.py</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/python/audio_seams.py" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/python/audio_seams.py</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/python/cutout.py" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/python/cutout.py</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/fal/models/whisper.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/fal/models/whisper.rb</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Покадровий рендеринг титрів, субтитрів і манга-панелей у headless p5.js</h3>
+              </div>
+              <p>Малює прозорі PNG-послідовності з точними шрифтами, інтерфейсами, частинками, різографією та екшн-ефектами поверх відеоряду.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Скрипт `tools/p5/render.mjs` (викликається з Ruby `Media::Anim`) піднімає локальний HTTP-сервер із `p5.js` та набором бібліотек (`core`, `time`, `fx`, `type`, `paper`, `riso`, `screens`, `battle`, `particles`) і через `puppeteer-core` у headless Chrome покадрово рендерить `05_overlay.js` на `t = i / fps` у прозорі PNG (із підтримкою часткового рендеру `--only` та підвантаження JSON-даних таймлайну). Підсистема підтримує ізольований світловий шар (`--lights`) для подальшого світлового bloom у VFX.</div>
+              <ul class="clean-list">
+                <li>Детерміновані частинки, ефекти друку, субтитри й паперові спліт-панелі (`Anim.paperCutPanels`) із покадровою точністю 24 fps</li>
+                <li>Режим `--only 0,48,120` дозволяє миттєво перевірити ключові кадри оверлею перед повним прогоном</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/p5/render.mjs" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/p5/render.mjs</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/media/anim.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/media/anim.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/p5/lib/screens.js" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/p5/lib/screens.js</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/p5/lib/battle.js" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/p5/lib/battle.js</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/p5/lib/particles.js" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/p5/lib/particles.js</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Фінішинг SFX і покадровий Swift Core Image VFX-рендерер (`mvfx`)</h3>
+              </div>
+              <p>Додає згенеровані звукові ефекти за таймкодами та нативний macOS Core Image постпродакшн (shake, whip, glow, grain, glitch, CRT TV, halo).</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Звуковий пайплайн (`lib/media/sfx.rb`, `elevenlabs_sfx.rb`, `tools/python/sfx_mix.py`) створює ефекти в ElevenLabs Sound Effects v3 та розставляє їх за `sfx.yml` із вирівнюванням гучності. Нативний Swift-пакет `tools/vfx/` (`mvfx`, macOS 14+ / Swift 5.9+) читає покадрові к&#39;ю з `cues.yml` (`Cues.swift`) і пропускає кожен кадр через фіксований ланцюжок фільтрів Core Image (`Effects.swift`): камерні удари (`punch`, `zoom`, `shake`, `whip`) → розмиття (`mblur`, `edgeblur`) → світло й світловий шар (`glow`, `flash`, `halo`) → оптичні й телевізійні артефакти (`rgb`, `glitch`, `tv`, `grain`) → затемнення (`dark`). Окремий прохід `vfx_bake.rb` дозволяє запекти базове світло без накопичення ефектів при повторному рендері.</div>
+              <ul class="clean-list">
+                <li>Ефект `halo` застосовує двоступеневий bloom лише до p5-шару світла (лазери, спалахи), не засвічуючи всю сцену</li>
+                <li>14 вбудованих Core Image ефектів із точним керуванням по номерах кадрів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/media/sfx.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/media/sfx.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/fal/models/elevenlabs_sfx.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/fal/models/elevenlabs_sfx.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/media/vfx.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/media/vfx.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/media/vfx_bake.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/media/vfx_bake.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/vfx/Package.swift" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/vfx/Package.swift</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/vfx/Sources/mvfx/Cues.swift" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/vfx/Sources/mvfx/Cues.swift</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/vfx/Sources/mvfx/Effects.swift" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/vfx/Sources/mvfx/Effects.swift</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/vfx/Sources/mvfx/main.swift" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/vfx/Sources/mvfx/main.swift</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">7</span>
+                <h3 class="feature-name">Масштабування на повні епізоди: хвильові субагенти та вирівнювання гучності сцен</h3>
+              </div>
+              <p>Оркеструє паралельну роботу субагентів хвилями та безшовно склеює десятки сцен в один епізод із вирівняними голосами й фейдами.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `Workflow::Waves` (`lib/workflow/waves.rb`) керує графом залежностей у `config/production.json` із файловим блокуванням і прогресивними лімітами хвиль (`LIMITS = [2, 4, 8, 10]`), гарантуючи, що жодні два воркери не редагують один ресурс, а прийняття задачі (`work:accept`) вимагає реальний файл доказу рев&#39;ю. Для складання багатогодинних чи багатосценних серій `Toolkit::Episode` (`lib/toolkit/episode.rb`) скафолдить ізольовані сцени (`scene:new`), читає порядок відтворення з `config/episodes/&lt;ep&gt;.yml`, вирівнює гучність сцен за EBU R128 LUFS або медіанним рівнем діалогу (`VOICE_DB`, стеля `-1.0 dBTP`) і додає розумні фейди на стиках (`SEAMS=1`), не обрізаючи сцени, що починаються з різкого удару.</div>
+              <ul class="clean-list">
+                <li>Поетапне масштабування хвиль субагентів (2 → 3–4 → 4–8 → 6–10) із захистом від конфліктів спільних конфігів</li>
+                <li>Вирівнювання голосів по медіані реплік диктора/персонажів запобігає просіданню діалогу в гучних екшн-сценах</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/workflow/waves.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/workflow/waves.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/workflow/journal.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/workflow/journal.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/toolkit/episode.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/toolkit/episode.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/media/ffmpeg.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/media/ffmpeg.rb</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Архітектура побудована за принципом єдиного командного фасаду: агент Claude Code та всі його субагенти взаємодіють виключно з Ruby-точками входу (`mv.rb` для локальних операцій і `mcp.rb` для Fal-задач із секретним ключем), а Rake-задачі служать тонкими делегатами до об&#39;єктно-орієнтованих Ruby-сервісів. Ruby-ядро поділене на п&#39;ять модулів: `Fal` (черга API з квитанціями та обгортки моделей), `Pipeline` (поетапні генератори й правила правдоподібності), `Workflow` (криптографічне схвалення плану, журнал, хвильове планування), `Toolkit` (MCP-сервер, ініціалізація проєкту, рев&#39;ю, збірка епізодів) і `Media` (безпечні виклики зовнішніх рушіїв через масиви аргументів до FFmpeg, ImageMagick, Python-утиліт, Node/p5+Puppeteer та Swift `mvfx`). Усі дані проєкту зберігаються у прозорій файловій структурі (`config/`, `docs/`, `prompts/&lt;run&gt;/`, `output/&lt;run&gt;/`) поза каталогом плагіна.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a></td><td>Маніфест Claude Code плагіна: реєструє скіл `make-an-anime`, чутливу опцію `FAL_AI_API_KEY` і MCP-сервер `anime`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/SKILL.md" target="_blank" rel="noreferrer">skills/make-an-anime/SKILL.md</a></td><td>Головна інструкція для Claude Code: контракт виконання через Ruby, порядок виробництва, перевірки якості й делегування хвилями</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/mv.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/mv.rb</a></td><td>Єдина неінтерактивна CLI-точка входу для ініціалізації проєктів (`init`), налаштування (`setup`), діагностики (`doctor`) і запуску Rake-задач</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/mcp.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/mcp.rb</a></td><td>Запуск Ruby MCP-сервера (без Bundler) для ізольованого виконання платних Fal-задач із налаштованим ключем плагіна</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/Rakefile" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/Rakefile</a></td><td>Визначення всіх Rake-задач проєкту, що делегують роботу сервісам у `lib/tasks.rb`</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Плагін, CLI та MCP-ізоляція секретів</strong>
+              <p style="margin-top:6px">Підключає скіл у Claude Code, приймає чутливий `FAL_AI_API_KEY`, ініціалізує ізольовані проєкти та виконує Fal-задачі з редагуванням логів.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/.claude-plugin/marketplace.json" target="_blank" rel="noreferrer">.claude-plugin/marketplace.json</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/SKILL.md" target="_blank" rel="noreferrer">skills/make-an-anime/SKILL.md</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/mv.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/mv.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/mcp.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/mcp.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/toolkit/mcp_server.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/toolkit/mcp_server.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/toolkit/initializer.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/toolkit/initializer.rb</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Fal Queue API клієнт і адаптери моделей</strong>
+              <p style="margin-top:6px">Керує асинхронною чергою Fal із SHA-256 квитанціями, CDN-завантаженнями та обгортками для GPT Image 2.6, MiniMax H3, Seedance 2.5, ElevenLabs (TTS, Music, SFX) і Whisper.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/fal/client.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/fal/client.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/fal/models/gpt_image26.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/fal/models/gpt_image26.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/fal/models/h3_max_image_to_video.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/fal/models/h3_max_image_to_video.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/fal/models/seedance_image_to_video.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/fal/models/seedance_image_to_video.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/fal/models/seedance_reference_to_video.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/fal/models/seedance_reference_to_video.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/fal/models/seedance_draft_complete.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/fal/models/seedance_draft_complete.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/fal/models/eleven_tts_v4.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/fal/models/eleven_tts_v4.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/fal/models/eleven_music25.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/fal/models/eleven_music25.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/fal/models/elevenlabs_sfx.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/fal/models/elevenlabs_sfx.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/fal/models/whisper.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/fal/models/whisper.rb</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Конвеєр генерації сцен і контроль правдоподібності</strong>
+              <p style="margin-top:6px">Реалізує кроки виробництва (аркуші, діалоги, музика, мікс, кейфрейми, шоти, кліпи, оверлей), вибір відеопровайдера й передзапускові перевірки руху.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/video_generation.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/video_generation.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/believability.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/believability.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/steps/ref_base.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/steps/ref_base.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/steps/dialogue.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/steps/dialogue.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/steps/music.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/steps/music.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/steps/mix.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/steps/mix.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/steps/keyframes.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/steps/keyframes.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/steps/shots.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/steps/shots.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/steps/clips.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/steps/clips.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/steps/overlay.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/steps/overlay.rb</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Оркестрація виробництва, рев&#39;ю та збірка епізодів</strong>
+              <p style="margin-top:6px">Фіксує схвалення плану за SHA-256, веде журнал і хвилі субагентів, будує діагностичні рев&#39;ю-дошки та склеює епізоди з вирівнюванням гучності.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/workflow/approval.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/workflow/approval.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/workflow/waves.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/workflow/waves.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/workflow/journal.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/workflow/journal.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/toolkit/anime_review.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/toolkit/anime_review.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/toolkit/episode.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/toolkit/episode.rb</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Поліглотні медіа-бекенди (FFmpeg, Python, p5/Chrome, Swift Core Image)</strong>
+              <p style="margin-top:6px">Виконує локальний аналіз камери/руху/аудіо, хромакей, покадровий рендеринг p5.js оверлеїв, міксування SFX і нативний Core Image VFX.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/media/ffmpeg.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/media/ffmpeg.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/media/anim.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/media/anim.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/media/sfx.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/media/sfx.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/media/vfx.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/media/vfx.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/media/vfx_bake.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/media/vfx_bake.rb</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/p5/render.mjs" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/p5/render.mjs</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/python/camera_motion.py" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/python/camera_motion.py</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/python/world_motion.py" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/python/world_motion.py</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/vfx/Package.swift" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/vfx/Package.swift</a><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/vfx/Sources/mvfx/Effects.swift" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/vfx/Sources/mvfx/Effects.swift</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач викликає `/make-an-anime` у Claude Code; агент ініціалізує ізольований проєкт через `mv.rb init`, встановлює залежності (`setup`) і перевіряє системні інструменти (`doctor`).</li>
+            <li>2. Агент вивчає сюжет, фото-референси й еталонний приклад `examples/01-sample-seven`, складає повний `docs/PLAN.md` (стиль, каст, голоси, шоти, бюджет) і після погодження користувачем фіксує SHA-256 плану в `config/approval.json` (`plan:approve`).</li>
+            <li>3. Через MCP-сервер `anime` (`mcp.rb`, який тримає `FAL_AI_API_KEY`) або `mv.rb` запускаються етапи `gen:ref_base` → `gen:dialogue` → `gen:music` → `gen:mix` → `gen:keyframes` → `gen:shots`; кожен Fal-запит перевіряє `Approval#check!`, `Believability` і кешується квитанцією в `output/requests/`.</li>
+            <li>4. Після генерації агент запускає локальне рев&#39;ю (`review:likeness`, `review:camera`, `review:believable`, `dialogue:timeline`, `audio:seams`), перезнімає невдалі кадри з оновленим промптом (відхилені дублі переміщуються в `output/&lt;run&gt;/rejected/`).</li>
+            <li>5. `gen:overlay` рендерить `05_overlay.js` через `tools/p5/render.mjs` (Puppeteer + p5.js) у прозорі PNG-кадри і накладає їх на відеоряд через FFmpeg; `sfx:gen` і `sfx:mix` генерують та підмішують звукові ефекти.</li>
+            <li>6. На macOS `vfx:build` і `vfx:render` (Swift `mvfx` на Core Image) накладають покадрові VFX-к&#39;ю (shake, punch, glow, halo, grain) для отримання `output/&lt;run&gt;/final_vfx.mp4`.</li>
+            <li>7. Для повних епізодів `Workflow::Waves` координує паралельні хвилі субагентів, а `episode:preview` об&#39;єднує сцени з вирівнюванням гучності голосів і фейдами стиків.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a></td><td>Маніфест Claude Code плагіна з описом скілів, чутливої конфігурації `FAL_AI_API_KEY` і MCP-сервера `anime`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/SKILL.md" target="_blank" rel="noreferrer">skills/make-an-anime/SKILL.md</a></td><td>Повна специфікація агентного воркфлоу створення й рев&#39;ю аніме через Ruby-інструментарій</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/mv.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/mv.rb</a></td><td>Головний CLI-виконавець для ініціалізації проєктів, налаштування та запуску Rake-задач конвеєра</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/toolkit/mcp_server.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/toolkit/mcp_server.rb</a></td><td>MCP-сервер і `CredentialTasks` для безпечного запуску Fal-задач із редагуванням логів і лімітом паралельності</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/fal/client.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/fal/client.rb</a></td><td>Клієнт Fal Queue API на Excon із SHA-256 квитанціями кешування, файловими блокуваннями та CDN-аплоадом</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/workflow/approval.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/workflow/approval.rb</a></td><td>Криптографічна перевірка схвалення `docs/PLAN.md` перед будь-якими платними API-викликами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/workflow/waves.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/workflow/waves.rb</a></td><td>Планувальник залежностей і хвиль субагентів (`LIMITS = [2, 4, 8, 10]`) із вимогою файлів-доказів рев&#39;ю</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/video_generation.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/video_generation.rb</a></td><td>Уніфікований маршрутизатор відеогенерації між MiniMax H3 Max та Seedance 2.5 (image/reference/draft completion)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/pipeline/believability.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/pipeline/believability.rb</a></td><td>Автоматичні правила перевірки промптів, шотів і VFX-к&#39;ю проти типових артефактів AI-анімації</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/toolkit/anime_review.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/toolkit/anime_review.rb</a></td><td>Локальні інструменти рев&#39;ю: порівняння схожості персонажів, аналіз руху камери, тест «бігової доріжки» і таймлайн реплік</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/lib/toolkit/episode.rb" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/lib/toolkit/episode.rb</a></td><td>Скафолдинг сцен і складання повних епізодів із вирівнюванням гучності (LUFS / `VOICE_DB`) та розумними фейдами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/p5/render.mjs" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/p5/render.mjs</a></td><td>Покадровий Node.js/Puppeteer рендерер p5.js скетчів у прозорі PNG-послідовності</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/tools/vfx/Sources/mvfx/Effects.swift" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/tools/vfx/Sources/mvfx/Effects.swift</a></td><td>Нативний Swift Core Image рушій покадрових VFX-ефектів (`punch`, `shake`, `whip`, `glow`, `halo`, `glitch`, `tv`, `grain`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/Gemfile" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/Gemfile</a></td><td>Ruby-залежності тулкіту (`excon`, `json`, `rake`, `rspec`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/package.json" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/package.json</a></td><td>Node.js-залежності p5-рендерера (`p5`, `puppeteer-core`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/makevoid/claude-make-an-anime/blob/main/skills/make-an-anime/scripts/requirements.txt" target="_blank" rel="noreferrer">skills/make-an-anime/scripts/requirements.txt</a></td><td>Python-залежності для аналізу й обробки кадрів (`numpy`, `Pillow`)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Ruby</span> <span class="badge badge-accent" style="margin:2px">Rake</span> <span class="badge badge-accent" style="margin:2px">RSpec</span> <span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">Node.js</span> <span class="badge badge-accent" style="margin:2px">p5.js</span> <span class="badge badge-accent" style="margin:2px">Puppeteer</span> <span class="badge badge-accent" style="margin:2px">Swift (Core Image)</span> <span class="badge badge-accent" style="margin:2px">FFmpeg</span> <span class="badge badge-accent" style="margin:2px">ImageMagick</span> <span class="badge badge-accent" style="margin:2px">MCP (Model Context Protocol)</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Ruby 3.2+</code> <code>Node.js 22.12+</code> <code>Python 3</code> <code>Swift 5.9+ (опціонально, macOS 14+)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>Bundler</code> <code>npm</code> <code>pip</code> <code>Swift Package Manager</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Fal Queue API (GPT Image 2.6 Sunburst, MiniMax H3 Max, Seedance 2.5 US, ElevenLabs TTS v4 / Music v2.5 / SFX v3, Whisper)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>FAL_AI_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>FAL_AI_API_KEY_PLUGIN</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>RUN</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>VIDEO_MODEL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>VIDEO_RES</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>CHROME_PATH</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>MV_PYTHON</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: makevoid/claude-make-an-anime (main)</span>
+      <span>Останній коміт: 5 груд. 2026 р. · Зібрано: 5 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>zhouxiaoka/autoclip — опис функцій і архітектури</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">AI-відеостудія</p>
+      <h1>zhouxiaoka/autoclip</h1>
+      <p class="lead">Open-source альтернатива OpusClip для локальної AI-нарізки відео, подкастів і стрімів із розумним кадруванням 9:16, 3D-шаблонами, OBS-автозахопленням та MCP-сервером для агентів.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Локальний open-source AI-інструмент для автоматичної нарізки довгих відео, подкастів, інтерв&#39;ю та ігрових стрімів у готові кліпи з розумним кадруванням, субтитрами, обкладинками, шаблонами та MCP-сервером.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 0</span>
+        <span class="badge">Гілка: main</span>
+        <span class="badge">Проаналізовано: 5 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://autoclip.tv/en/" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (8)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>AutoClip перетворює довгі відеофайли, посилання з YouTube/Bilibili або записи прямих ефірів на готові до публікації вертикальні та горизонтальні кліпи для TikTok, YouTube Shorts, Reels, Bilibili, Douyin і Xiaohongshu. Проєкт побудовано за принципом local-first: нарізка, трекінг облич, сегментація спікера, рендеринг субтитрів і композитинг виконуються на машині користувача через FFmpeg та локальні ONNX-моделі. Доступні три режими запуску: настільна програма на Tauri 2 (macOS/Windows), CLI та MCP-сервер (включно з режимом 0 API-ключів для зовнішніх AI-агентів) і self-hosted веб-стек у Docker із Celery та Redis.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Автори подкастів, інтерв&#39;ю та освітнього відеоконтенту</li>
+            <li>Стрімери (OBS, Twitch, YouTube, Kick, Discord), яким потрібна швидка нарізка хайлайтів</li>
+            <li>SMM-команди та відеомонтажери, що адаптують довгі відео під TikTok, Shorts і Reels</li>
+            <li>Розробники та користувачі AI-агентів (Claude Code, Cursor, Codex), які автоматизують відеопродакшен через CLI або MCP</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#Python</span><span class="tag">#FastAPI</span><span class="tag">#React</span><span class="tag">#Tauri</span><span class="tag">#FFmpeg</span><span class="tag">#MCP</span><span class="tag">#Whisper</span><span class="tag">#ONNX</span><span class="tag">#OBS</span><span class="tag">#Відеомонтаж</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">One-pass AI-пошук хайлайтів, 6-кроковий пайплайн і геймплей-нарізка</h3>
+              </div>
+              <p>Автоматично знаходить найкращі фрагменти в інтерв&#39;ю, подкастах та ігрових записах, формує заголовки, оцінки релевантності й тематичні добірки.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Швидкий one-pass модуль `clip_finder.py` стискає транскрипт у формат `id|time|text` (~40% економії токенів), ділить довгі відео на 60-хвилинні вікна з перекриттям (або 20-хвилинні для локальних Ollama/LM Studio) і паралельно відбирає кліпи з дедуплікацією та вирівнюванням меж (`refine_timeline`). За потреби виконується fallback на класичний 6-кроковий пайплайн (`step1_outline` → `step6_video`). Для ігрових записів із мінімумом діалогів `game_highlights.py` та `intelligence.py` виконують обмежений візуальний аналіз кадрів і відбір екшн-сцен від 8 секунд.</div>
+              <ul class="clean-list">
+                <li>Адаптивні вікна контексту: 60 хв для хмарних LLM та 20 хв для локальних моделей</li>
+                <li>Підтримка як субтитрового, так і візуального (кадрового) аналізу для геймплею</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/pipeline/clip_finder.py" target="_blank" rel="noreferrer">backend/pipeline/clip_finder.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/pipeline/step1_outline.py" target="_blank" rel="noreferrer">backend/pipeline/step1_outline.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/pipeline/step2_timeline.py" target="_blank" rel="noreferrer">backend/pipeline/step2_timeline.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/pipeline/step3_scoring.py" target="_blank" rel="noreferrer">backend/pipeline/step3_scoring.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/pipeline/step4_title.py" target="_blank" rel="noreferrer">backend/pipeline/step4_title.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/pipeline/step5_clustering.py" target="_blank" rel="noreferrer">backend/pipeline/step5_clustering.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/pipeline/step6_video.py" target="_blank" rel="noreferrer">backend/pipeline/step6_video.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/intelligence.py" target="_blank" rel="noreferrer">backend/services/studio/intelligence.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/game_highlights.py" target="_blank" rel="noreferrer">backend/services/studio/game_highlights.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Розумне кадрування 9:16 (ONNX YuNet) і 3D-типографіка за спікером (PP-HumanSeg)</h3>
+              </div>
+              <p>Перетворює горизонтальне відео на вертикальний формат із відстеженням активного мовця та дозволяє виводити великі титри позаду голови й плечей спікера.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `framing.py` розбиває сцену на плани за зміною кадрів і напливами, шукає обличчя через вбудовану ONNX-модель OpenCV YuNet, визначає активного спікера за рухом губ або транскриптом і перемикається між режимом `crop` (крупний план на мовця з плавним панорамуванням) та `fit` (повний кадр на розмитому фоні для слайдів або кількох людей). Для 3-шарової глибини `subject_matte.py` запускає локальну ONNX-модель PP-HumanSeg через `cv2.dnn`, згладжує маску в часі (EMA) і передає альфа-маску в FFmpeg (`alphamerge`).</div>
+              <ul class="clean-list">
+                <li>Працює повністю локально на CPU без PyTorch (opencv-python-headless встановлюється за потреби)</li>
+                <li>Маскування вбудованих субтитрів вихідного відео перед накладанням нових</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/framing.py" target="_blank" rel="noreferrer">backend/services/studio/framing.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/subject_matte.py" target="_blank" rel="noreferrer">backend/services/studio/subject_matte.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/render.py" target="_blank" rel="noreferrer">backend/services/studio/render.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">AI Style Cloner і система офлайн-безпечних HTML/ASS-шаблонів</h3>
+              </div>
+              <p>Дозволяє клонувати візуальний стиль будь-якого референсного кліпу у багаторазовий `.zip`-шаблон і застосовувати до 36 шаблонів оформлення з живими бренд-змінними.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `cloner.py` приймає локальне відео, URL (до 60 с через yt-dlp) або текстовий опис, витягує до 6 ключових кадрів через FFmpeg, виводить структуровану Pydantic-схему `StyleBlueprint` (палітра, шрифт, анімація субтитрів, глибина, заголовок) і генерує детермінований пакет шаблону на базі `ac-motion-kit` та `ac-template-sdk.js`. `registry.py` жорстко валідує всі шаблони на відсутність мережевих викликів і `Date.now`/`performance.now`, вимагаючи контракту `window.setData`, `window.renderFrame`, `window.occupiedRects` для покадрового рендерингу.</div>
+              <ul class="clean-list">
+                <li>Миттєва зміна кольорів, масштабу шрифтів і 3D-глибини без повторних LLM-викликів</li>
+                <li>Ізольована валідація користувацьких шаблонів із експортом та імпортом `.zip`-пакетів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/templates/cloner.py" target="_blank" rel="noreferrer">backend/services/studio/templates/cloner.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/templates/registry.py" target="_blank" rel="noreferrer">backend/services/studio/templates/registry.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/packaging_html.py" target="_blank" rel="noreferrer">backend/services/studio/packaging_html.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/packaging_render.py" target="_blank" rel="noreferrer">backend/services/studio/packaging_render.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Локальна та хмарна транскрибація мовлення (Whisper, SenseVoice, Cloud ASR)</h3>
+              </div>
+              <p>Генерує субтитри з таймкодами для відео без готових доріжок, поєднуючи швидкі локальні рушії та хмарні провайдери.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `whisper_runtime.py` за потреби встановлює `faster-whisper` (CTranslate2, лише готові wheel-пакети без PyTorch) в ізольовану користувацьку директорію `&lt;data_dir&gt;/whisper-runtime`, щоб не порушувати підпис настільної програми. Додатково підтримуються локальний `sensevoice_runtime.py` та хмарний `cloud_transcription.py` (зокрема Alibaba Bailian ASR), а при рендерингу `render.py` може перекладати субтитри в цільову мову.</div>
+              <ul class="clean-list">
+                <li>On-demand встановлення Whisper-рантайму у `&lt;data_dir&gt;` без роздування базового інсталятора</li>
+                <li>Повністю офлайн-сценарій у зв&#39;язці з Ollama або LM Studio</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/whisper_runtime.py" target="_blank" rel="noreferrer">backend/services/whisper_runtime.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/sensevoice_runtime.py" target="_blank" rel="noreferrer">backend/services/sensevoice_runtime.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/cloud_transcription.py" target="_blank" rel="noreferrer">backend/services/cloud_transcription.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/render.py" target="_blank" rel="noreferrer">backend/services/studio/render.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Живі реплеї з 6 джерел та автозахоплення OBS WebSocket</h3>
+              </div>
+              <p>Імпортує записи стрімів із OBS Studio, Twitch, YouTube, Kick, Discord і локальних папок та автоматично ставить нарізку в чергу після завершення ефіру.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `obs/listener.py` реалізує read-only клієнт OBS WebSocket 5.x (порт `4455`, SHA-256 challenge-response автентифікація з паролем у системному keychain), відстежує події запису та передає завершені файли воркеру `obs/worker.py` із lossless-обрізанням (`-c copy`). `replay_channels.py` забезпечує OAuth-підключення каналів Twitch (Helix API) та YouTube (Data API v3) і зберігає стан вибраних архівів у SQLite.</div>
+              <ul class="clean-list">
+                <li>Зберігання паролів OBS і токенів каналів у системному сховищі ключів (keychain)</li>
+                <li>Автоматичне відновлення незавершених завдань OBS після перезапуску програми</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/obs/listener.py" target="_blank" rel="noreferrer">backend/services/obs/listener.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/obs/worker.py" target="_blank" rel="noreferrer">backend/services/obs/worker.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/replay_channels.py" target="_blank" rel="noreferrer">backend/services/replay_channels.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/api/v1/obs.py" target="_blank" rel="noreferrer">backend/api/v1/obs.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/api/v1/replay_channels.py" target="_blank" rel="noreferrer">backend/api/v1/replay_channels.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">CLI, MCP-сервер і режим 0 API-ключів для AI-агентів</h3>
+              </div>
+              <p>Надає повноцінний командний рядок `autoclip` і stdio MCP-сервер `autoclip-mcp` для Claude Code, Cursor, Codex та OpenCode, включно з розділеним пайплайном без окремого LLM-ключа.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `cli.py` та `mcp_server.py` (сумісний із `mcp` SDK 1.x/2.x) експортують інструменти нарізки, перевірки середовища, сканування OBS-записів і публікації. У режимі zero-key (`zero_key_pipeline.py`) зовнішній агент викликає `prepare_media` (завантаження + локальна транскрибація, 0 LLM-викликів), самостійно обирає таймкоди й заголовки за власною підпискою та передає JSON-план у `render_from_plan` для локального рендерингу відео, обкладинок і ZIP-пакетів.</div>
+              <ul class="clean-list">
+                <li>Встановлення однією командою: `uvx autoclip-mcp` або `pip install autoclip-mcp`</li>
+                <li>Гаряче перезавантаження конфігурації провайдерів (`settings.json`) у `LLMManager` без перезапуску сервера</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/cli.py" target="_blank" rel="noreferrer">backend/cli.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/mcp_server.py" target="_blank" rel="noreferrer">backend/mcp_server.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/zero_key_pipeline.py" target="_blank" rel="noreferrer">backend/services/zero_key_pipeline.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/core/llm_manager.py" target="_blank" rel="noreferrer">backend/core/llm_manager.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/core/llm_providers.py" target="_blank" rel="noreferrer">backend/core/llm_providers.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">7</span>
+                <h3 class="feature-name">Єдиний шлюз публікації, генерація обкладинок і нативний експорт у NLE</h3>
+              </div>
+              <p>Публікує готові кліпи на зовнішні платформи, створює обкладинки та експортує таймлайни у професійні відеоредактори.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `publish_gateway.py` об&#39;єднує 4 канали публікації — прямі шлюзи Bilibili (`bilibili_publisher.py`) і Bluesky ATProto (`bluesky_publisher.py`), а також агрегатори Zernio (`zernio_publisher.py`) і Upload-Post (`upload_post_publisher.py`) для TikTok, YouTube, Instagram, X, LinkedIn і Threads, плюс локальний запуск для Douyin/Xiaohongshu/WeChat/Kuaishou. `nle_export.py` будує проміжне представлення `NleTimelineIR` (лише стандартна бібліотека Python) і генерує проєкти у 5 форматах: Premiere XML, FCPXML, EDL, Jianying і CapCut.</div>
+              <ul class="clean-list">
+                <li>Експорт у 5 NLE-форматів із 100% збереженням склейок, субтитрів і кадрування</li>
+                <li>Формування готових ZIP-пакетів публікації (відео + обкладинка + опис + теги)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/publish_gateway.py" target="_blank" rel="noreferrer">backend/services/publish_gateway.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/bilibili_publisher.py" target="_blank" rel="noreferrer">backend/services/bilibili_publisher.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/bluesky_publisher.py" target="_blank" rel="noreferrer">backend/services/bluesky_publisher.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/upload_post_publisher.py" target="_blank" rel="noreferrer">backend/services/upload_post_publisher.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/zernio_publisher.py" target="_blank" rel="noreferrer">backend/services/zernio_publisher.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/nle_export.py" target="_blank" rel="noreferrer">backend/services/studio/nle_export.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/cover.py" target="_blank" rel="noreferrer">backend/services/cover.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/api/v1/publish.py" target="_blank" rel="noreferrer">backend/api/v1/publish.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">8</span>
+                <h3 class="feature-name">Настільна оболонка Tauri 2 + React SPA і self-hosted Docker-стек</h3>
+              </div>
+              <p>Поєднує зручну кросплатформну настільну програму з автозапуском локального Python-бекенду та веб-версію для розгортання через Docker Compose.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `src-tauri/src/lib.rs` та `backend_manager.rs` запускають локальний `backend/desktop_main.py` на динамічному порту, підтримують системний трей, автооновлення, захист від випадкового закриття під час рендеру (`quit_guard.rs`), заборону сну (`power.rs`) і 20 мов інтерфейсу (включно з українською та RTL-арабською). В обох режимах `app_factory.py` підключає `LocalOriginGuard` і маскування секретів у логах; у Docker-режимі (`docker-compose.yml`) бекенд працює разом із Redis, Celery Worker, Celery Beat і Flower.</div>
+              <ul class="clean-list">
+                <li>У настільному режимі Studio-завдання виконуються у внутрішньому `ThreadPoolExecutor` без Celery і Redis</li>
+                <li>Вбудований захист `LocalOriginGuard` блокує несанкціонований доступ сторонніх сайтів до локального API</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/src-tauri/src/lib.rs" target="_blank" rel="noreferrer">src-tauri/src/lib.rs</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/src-tauri/src/backend_manager.rs" target="_blank" rel="noreferrer">src-tauri/src/backend_manager.rs</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/src-tauri/src/tray.rs" target="_blank" rel="noreferrer">src-tauri/src/tray.rs</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/app_factory.py" target="_blank" rel="noreferrer">backend/app_factory.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/desktop_main.py" target="_blank" rel="noreferrer">backend/desktop_main.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/frontend/src/App.tsx" target="_blank" rel="noreferrer">frontend/src/App.tsx</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>AutoClip побудований навколо єдиного FastAPI-ядра (`backend/app_factory.py`), яке запускається у двох режимах: `desktop` (всередині Tauri 2 із SQLite, локальним `ThreadPoolExecutor` у `studio/jobs.py`, OBS-слухачем і реплей-каналами) та `web` (у Docker із Redis та Celery-воркерами). Поверх цього ж сервісного шару працюють CLI (`backend/cli.py`), MCP-сервер (`backend/mcp_server.py`) і React/TypeScript-інтерфейс (`frontend/`).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/main.py" target="_blank" rel="noreferrer">backend/main.py</a></td><td>Точка входу FastAPI-сервера для веб-режиму та Docker (`create_app(mode=&quot;web&quot;)`, порт 8000).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/desktop_main.py" target="_blank" rel="noreferrer">backend/desktop_main.py</a></td><td>Локальний сервер настільної програми з динамічним портом, SQLite у директорії даних і без Celery.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/cli.py" target="_blank" rel="noreferrer">backend/cli.py</a></td><td>CLI-інтерфейс `autoclip` для нарізки, zero-key конвеєра (`ingest`/`render`), публікації та діагностики.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/mcp_server.py" target="_blank" rel="noreferrer">backend/mcp_server.py</a></td><td>Stdio MCP-сервер `autoclip-mcp` для інтеграції з AI-агентами (Claude Code, Cursor, Codex, OpenCode).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/src-tauri/src/main.rs" target="_blank" rel="noreferrer">src-tauri/src/main.rs</a></td><td>Нативна точка входу настільної програми Tauri 2 (викликає `autoclip_desktop_lib::run()` із `lib.rs`).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/frontend/src/main.tsx" target="_blank" rel="noreferrer">frontend/src/main.tsx</a></td><td>Точка входу React SPA (Vite, Ant Design, Tailwind CSS, Zustand, i18next).</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>FastAPI-ядро та маршрутизація API v1</strong>
+              <p style="margin-top:6px">Конфігурація застосунку, CORS/LocalOriginGuard, відновлення перерваних завдань, маршрути проєктів, студії, OBS, публікації та налаштувань.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/app_factory.py" target="_blank" rel="noreferrer">backend/app_factory.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/api/v1/__init__.py" target="_blank" rel="noreferrer">backend/api/v1/__init__.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/api/v1/studio.py" target="_blank" rel="noreferrer">backend/api/v1/studio.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/core/local_origin_guard.py" target="_blank" rel="noreferrer">backend/core/local_origin_guard.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/core/database.py" target="_blank" rel="noreferrer">backend/core/database.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Studio-рушій рендерингу, кадрування та шаблонів</strong>
+              <p style="margin-top:6px">Черга рендеру, візуальний і текстовий аналіз сцен, ONNX-трекінг облич, 3D-маскування спікера, HTML/ASS-шаблони, AI Style Cloner та NLE-експорт.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/jobs.py" target="_blank" rel="noreferrer">backend/services/studio/jobs.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/framing.py" target="_blank" rel="noreferrer">backend/services/studio/framing.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/subject_matte.py" target="_blank" rel="noreferrer">backend/services/studio/subject_matte.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/render.py" target="_blank" rel="noreferrer">backend/services/studio/render.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/templates/cloner.py" target="_blank" rel="noreferrer">backend/services/studio/templates/cloner.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/templates/registry.py" target="_blank" rel="noreferrer">backend/services/studio/templates/registry.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/nle_export.py" target="_blank" rel="noreferrer">backend/services/studio/nle_export.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>AI-конвеєр, мультипровайдерний LLM і ASR</strong>
+              <p style="margin-top:6px">Управління підключеннями до хмарних і локальних LLM (DashScope, OpenAI, Gemini, DeepSeek, Ollama, LM Studio), пошук хайлайтів і розпізнавання мовлення.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/core/llm_manager.py" target="_blank" rel="noreferrer">backend/core/llm_manager.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/core/llm_providers.py" target="_blank" rel="noreferrer">backend/core/llm_providers.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/pipeline/clip_finder.py" target="_blank" rel="noreferrer">backend/pipeline/clip_finder.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/whisper_runtime.py" target="_blank" rel="noreferrer">backend/services/whisper_runtime.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/zero_key_pipeline.py" target="_blank" rel="noreferrer">backend/services/zero_key_pipeline.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Live Replays, OBS і публікація</strong>
+              <p style="margin-top:6px">Моніторинг OBS WebSocket, синхронізація записів Twitch/YouTube та єдиний шлюз публікації на Bilibili, Bluesky, Zernio й Upload-Post.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/obs/listener.py" target="_blank" rel="noreferrer">backend/services/obs/listener.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/replay_channels.py" target="_blank" rel="noreferrer">backend/services/replay_channels.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/publish_gateway.py" target="_blank" rel="noreferrer">backend/services/publish_gateway.py</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/cover.py" target="_blank" rel="noreferrer">backend/services/cover.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Фронтенд (React) і настільна оболонка (Tauri 2)</strong>
+              <p style="margin-top:6px">Візуальний інтерфейс студії, редактор чернеток і публікацій, керування життєвим циклом Python-бекенду, системний трей і глибокі посилання.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/frontend/src/App.tsx" target="_blank" rel="noreferrer">frontend/src/App.tsx</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/frontend/src/pages/HomePage.tsx" target="_blank" rel="noreferrer">frontend/src/pages/HomePage.tsx</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/frontend/src/pages/SettingsPage.tsx" target="_blank" rel="noreferrer">frontend/src/pages/SettingsPage.tsx</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/frontend/src/publish/PlatformConnectors.tsx" target="_blank" rel="noreferrer">frontend/src/publish/PlatformConnectors.tsx</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/src-tauri/src/lib.rs" target="_blank" rel="noreferrer">src-tauri/src/lib.rs</a><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/src-tauri/src/backend_manager.rs" target="_blank" rel="noreferrer">src-tauri/src/backend_manager.rs</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач додає локальний файл, URL (YouTube/Bilibili через yt-dlp) або реплей стріму (OBS/Twitch/YouTube) через UI, CLI або MCP-сервер.</li>
+            <li>2. Якщо готових субтитрів немає, система запускає локальний faster-whisper / SenseVoice або хмарний ASR для отримання таймкодованого `.srt`.</li>
+            <li>3. AI-аналізатор (`clip_finder.py`, класичний пайплайн, `game_highlights.py` або зовнішній агент у zero-key режимі) визначає найкращі сцени, заголовки, хуки та рекомендації платформ.</li>
+            <li>4. Studio-воркер (`studio/jobs.py`) будує чернетки (`Draft`), застосовує кадрування 9:16 (`framing.py` з YuNet ONNX) та за потреби 3D-маску спікера (`subject_matte.py` з PP-HumanSeg ONNX).</li>
+            <li>5. Рендерер (`render.py`, `packaging_render.py`, `packaging_html.py`) зводить відео, субтитри та HTML/ASS-шаблон через FFmpeg, формує обкладинку (`cover.py`) і зберігає готовий кліп.</li>
+            <li>6. Результат доступний для перегляду в інтерфейсі, експорту у ZIP-пакет або NLE-проєкт (`nle_export.py`), а також прямої публікації через `publish_gateway.py`.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/pyproject.toml" target="_blank" rel="noreferrer">pyproject.toml</a></td><td>Конфігурація Python-пакета `autoclip-mcp`, зафіксовані залежності та CLI/MCP entry points.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/app_factory.py" target="_blank" rel="noreferrer">backend/app_factory.py</a></td><td>Фабрика FastAPI-застосунку для режимів `web` і `desktop`, middleware безпеки та lifecycle-хуки.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/jobs.py" target="_blank" rel="noreferrer">backend/services/studio/jobs.py</a></td><td>Оркестратор фонових завдань аналізу й локального рендерингу з дедуплікацією та відновленням.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/framing.py" target="_blank" rel="noreferrer">backend/services/studio/framing.py</a></td><td>Сцено-орієнтований трекінг облич (YuNet ONNX) і перемикання `crop`/`fit` для портретного відео.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/subject_matte.py" target="_blank" rel="noreferrer">backend/services/studio/subject_matte.py</a></td><td>Локальна ONNX-сегментація людини (PP-HumanSeg) для 3-шарового композитингу титрів за спікером.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/studio/templates/cloner.py" target="_blank" rel="noreferrer">backend/services/studio/templates/cloner.py</a></td><td>AI Style Cloner: витяг візуальної ДНК із референсного відео в локальний шаблон і `.zip`.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/zero_key_pipeline.py" target="_blank" rel="noreferrer">backend/services/zero_key_pipeline.py</a></td><td>Двокроковий zero-LLM пайплайн (`prepare_media` → `render_from_plan`) для зовнішніх AI-агентів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/mcp_server.py" target="_blank" rel="noreferrer">backend/mcp_server.py</a></td><td>MCP-сервер для підключення AutoClip до Claude Code, Cursor, Codex та інших клієнтів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/backend/services/publish_gateway.py" target="_blank" rel="noreferrer">backend/services/publish_gateway.py</a></td><td>Уніфікований шлюз публікації у Bilibili, Bluesky, Zernio, Upload-Post та локальні платформи.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/src-tauri/src/lib.rs" target="_blank" rel="noreferrer">src-tauri/src/lib.rs</a></td><td>Настільна оболонка Tauri 2: плагіни, системний трей, автооновлення та керування бекендом.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a></td><td>Стек розгортання для веб-версії: FastAPI, Redis, Celery Worker, Celery Beat і Flower.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zhouxiaoka/autoclip/blob/main/env.example" target="_blank" rel="noreferrer">env.example</a></td><td>Шаблон змінних середовища для LLM-провайдерів, БД, Redis, CORS і публікації.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Rust</span> <span class="badge badge-accent" style="margin:2px">FastAPI</span> <span class="badge badge-accent" style="margin:2px">React</span> <span class="badge badge-accent" style="margin:2px">Tauri 2</span> <span class="badge badge-accent" style="margin:2px">FFmpeg</span> <span class="badge badge-accent" style="margin:2px">ONNX / OpenCV</span> <span class="badge badge-accent" style="margin:2px">MCP</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python &gt;=3.11</code> <code>Node.js (Vite / React 18)</code> <code>Rust (Edition 2021, Tauri 2)</code> <code>FFmpeg</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pip</code> <code>npm</code> <code>Cargo</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">SQLite</span> <span class="badge badge-sky" style="margin:2px">Redis</span> <span class="badge badge-sky" style="margin:2px">Celery</span> <span class="badge badge-sky" style="margin:2px">OBS WebSocket 5.x (опціонально)</span> <span class="badge badge-sky" style="margin:2px">Ollama / LM Studio (опціонально)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>LLM_PROVIDER</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>API_DASHSCOPE_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>API_OPENAI_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>API_GEMINI_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>AUTOCLIP_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DATABASE_URL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>REDIS_URL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>UPLOAD_POST_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>AUTOCLIP_ALLOWED_ORIGINS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>VITE_PUBLIC_POSTHOG_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>VITE_PUBLIC_POSTHOG_HOST</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>VITE_PUBLIC_SENTRY_DSN</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: zhouxiaoka/autoclip (main)</span>
+      <span>Останній коміт: 5 груд. 2026 р. · Зібрано: 5 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

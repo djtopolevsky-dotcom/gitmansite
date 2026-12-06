@@ -1,0 +1,387 @@
+{
+  "slug": "augani-openreel-video",
+  "repo": {
+    "fullName": "Augani/openreel-video",
+    "owner": "Augani",
+    "name": "openreel-video",
+    "url": "https://github.com/Augani/openreel-video",
+    "homepage": "https://openreel-3pq.pages.dev/",
+    "description": "OpenReel Video - Professional browser-based video editor. Open source CapCut alternative. 100% browser-based, no installation, no cloud uploads, no watermarks.",
+    "language": "TypeScript",
+    "license": "MIT",
+    "stars": 6715,
+    "topics": [],
+    "defaultBranch": "main",
+    "commit": "b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f",
+    "pushedAt": "2026-11-30T02:28:55Z",
+    "analyzedAt": "2026-12-05T22:50:43Z"
+  },
+  "summary": {
+    "headline": "Відкритий браузерний і десктопний відеоредактор (альтернатива CapCut/Premiere) на WebGPU та WebCodecs із вбудованим AI-агентом, MCP-сервером, хостингом AU/VST3, редактором зображень і студією ефектів",
+    "overview": "OpenReel Video — це масштабна MIT-екосистема відео- та графічного монтажу, що стартувала як 100% клієнтський браузерний відеоредактор без хмарних завантажень і водяних знаків, а виросла у повноцінний монорепозиторій із 5 застосунками та 11 пакетами. Вебверсія (apps/web) працює на React 19, TypeScript, WebGPU, WebCodecs, Three.js, Web Audio API та IndexedDB, забезпечуючи багатодоріжковий 4K-монтаж, кольорокорекцію (LUT, криві, колеса, ACES), ключові кадри, караоке-субтитри й експорт у MP4/WebM/ProRes. Десктопний застосунок Electron (apps/desktop) додає FFmpeg-сайдкар (smart render, HDR, Dolby, watch-папки, проксі), нативний декодер, хостинг аудіоплагінів AudioUnit (Swift) і VST3 (C++) та локальний MCP-сервер для керування редактором із Claude Code, Cursor чи Cline. До екосистеми також входять растровий редактор OpenReel Image (apps/image), студія створення ефектів і фільтрів (apps/studio), хмарний бекенд співпраці й маркетплейсу на Cloudflare Workers + Durable Objects (apps/cloud) і спільний шар AI-агента (packages/agent + packages/agent-runner).",
+    "category": "Відеоредактори (NLE) та креативні студії",
+    "audience": [
+      "Контент-мейкери та відеомонтажери, яким потрібна безкоштовна приватна альтернатива CapCut у браузері або на десктопі без водяних знаків",
+      "Професійні редактори, що працюють із ProRes, HDR, багатоканальним аудіо, AudioUnit/VST3-плагінами та watch-папками на Electron",
+      "Користувачі AI-агентів (Claude Code, Cursor, Cline, OpenAI/Anthropic/Ollama BYOK), які хочуть автоматизувати монтаж через чат, MCP або headless CLI",
+      "Дизайнери й розробники ефектів, яким потрібна відкрита студія створення фільтрів, растровий редактор зображень і колаборація в реальному часі"
+    ],
+    "tags": [
+      "video-editor",
+      "capcut-alternative",
+      "webgpu",
+      "webcodecs",
+      "electron",
+      "mcp-server",
+      "ai-agent",
+      "vst3",
+      "image-editor",
+      "cloudflare-workers"
+    ]
+  },
+  "features": [
+    {
+      "name": "Клієнтський браузерний відеоредактор на WebGPU та WebCodecs (apps/web)",
+      "summary": "Повноцінний багатодоріжковий 4K-монтаж у браузері без завантаження файлів на сервер і без водяних знаків.",
+      "howItWorks": "Застосунок apps/web побудовано на React 19, TypeScript, Zustand, Tailwind CSS, Three.js та ядрі packages/core (понад 1450 модулів у підсистемах video, audio, motion, color, multicam, captions, interchange, export, render-cache). Рендеринг використовує WebGPU з фолбеком на Canvas2D, декодування й експорт спираються на WebCodecs (MP4 H.264/H.265, WebM VP8/VP9/AV1, ProRes, аудіо MP3/WAV/AAC/FLAC/OGG, секвенції зображень), а автозбереження й відновлення після збою працюють через IndexedDB (idb-keyval). Вбудовані локальні ML-моделі працюють через @huggingface/transformers і @mediapipe/tasks-vision.",
+      "files": [
+        "README.md",
+        "apps/web/package.json",
+        "apps/web/src/main.tsx",
+        "apps/web/src/App.tsx",
+        "packages/core/src/index.ts"
+      ],
+      "highlights": [
+        "Необмежені відео-, аудіо-, текстові й графічні доріжки, 20+ текстових анімацій, караоке-субтитри, ключові кадри та запис екрана/камери",
+        "Кольорокорекція з колесами Lift/Gamma/Gain, HSL, RGB-кривими, 3D LUT, 3-прохідним шумозаглушенням, біт-детекцією та дакінгом"
+      ]
+    },
+    {
+      "name": "Десктопна студія Electron із FFmpeg-сайдкаром, Smart Render і нативним рендером Aurora",
+      "summary": "Розширена нативна версія для macOS/Windows/Linux із апаратним декодуванням, паралельним експортом, HDR/Dolby та watch-папками.",
+      "howItWorks": "Electron-додаток apps/desktop (Electron 45) обгортає вебредактор і додає системний шар IPC у apps/desktop/src/main/index.ts: нативне декодування ProRes/MXF (decode/native-decode.ts), інжест із контрольною сумою xxHash64 та генерацією проксі, FFmpeg-сайдкар для паралельного сегментного експорту й Smart Render без перекодування незмінених фрагментів (sidecar/export-job.ts, smart-export.ts), підтримку HDR і Dolby Audio, фоновий рендер-кеш на диску, автоматизовані watch-папки (watch/manager.ts) та нативний рендерер Aurora (aurora-host/native-renderer.ts).",
+      "files": [
+        "apps/desktop/package.json",
+        "apps/desktop/src/main/index.ts",
+        "apps/desktop/src/main/decode/native-decode.ts",
+        "apps/desktop/src/main/sidecar/export-job.ts",
+        "apps/desktop/src/main/sidecar/smart-export.ts",
+        "apps/desktop/src/main/watch/manager.ts",
+        "apps/desktop/src/aurora-host/native-renderer.ts"
+      ],
+      "highlights": [
+        "Понад 150 десктопних юніт-, інтеграційних і Electron E2E-тестів, включно з ProRes, HDR, Dolby, watch-папками та soak-тестами",
+        "Вбудована інтеграція з локальним Ollama (ipc/ollama.ts) і системним Keychain для безпечного зберігання ключів"
+      ]
+    },
+    {
+      "name": "Нативний хостинг аудіоплагінів AudioUnit (Swift) та VST3 (C++)",
+      "summary": "Запуск професійних сторонніх аудіоплагінів у реальному часі та при офлайн-рендері через ізольовані нативні процеси-хости.",
+      "howItWorks": "Десктопна версія компілює два окремі нативні бінарні хости: Swift-хост для macOS AudioUnit (apps/desktop/native/plughost/main.swift) і кросплатформний C++-хост для VST3 (apps/desktop/native/vst3host/main.cpp) з підтримкою нативних вікон інтерфейсу плагінів. Головний процес Electron керує скануванням плагінів, чорним списком несправних плагінів, живими ланцюжками обробки на трек-реках і офлайн-рендером аудіо через IPC-модуль plughost.",
+      "files": [
+        "apps/desktop/native/plughost/main.swift",
+        "apps/desktop/native/vst3host/main.cpp",
+        "apps/desktop/src/main/index.ts",
+        "apps/desktop/package.json"
+      ],
+      "highlights": [
+        "Ізоляція сторонніх плагінів у дочірньому процесі захищає основний редактор від падінь VST3/AU",
+        "Окремі інтеграційні тести для живих ланцюжків AudioUnit, VST3 і трек-реків"
+      ]
+    },
+    {
+      "name": "Три поверхні AI-монтажу: BYOK-чат, локальний MCP-сервер і headless CLI-раннер",
+      "summary": "Єдиний реєстр інструментів редагування для діалогового монтажу в браузері, зовнішніх MCP-клієнтів і серверної автоматизації.",
+      "howItWorks": "Пакет packages/agent (executor.ts, registry.ts) реалізує спільний шар типізованих інструментів редагування (імпорт медіа, таймлайн, підрізка, колір, аудіо, титри, 3D-сцени, експорт) та escape-hatch execute_action/batch_actions. У веб- і десктоп-чаті користувач підключає власний ключ OpenAI, Anthropic або будь-якого OpenAI-сумісного/локального ендпоїнта (ключ зберігається лише в пам'яті сесії, із режимами підтвердження, dry-run і відкату ходу). На десктопі apps/desktop/src/main/mcp/server.ts + http-server.ts запускає локальний HTTP MCP-сервер (127.0.0.1 + bearer token у ~/.openreel/mcp-endpoint.json) із stdio-перехідником apps/desktop/src/mcp-shim/index.ts для Claude Code, Claude Desktop, Cursor і Cline, включно з роботою без видимого вікна. Для CLI/серверної автоматизації передбачено packages/agent-runner.",
+      "files": [
+        "docs/AGENT-GUIDE.md",
+        "docs/MCP-SETUP.md",
+        "docs/AGENT-CAPABILITIES.md",
+        "packages/agent/src/executor.ts",
+        "packages/agent/src/registry.ts",
+        "packages/agent-runner/src/cli.ts",
+        "packages/agent-runner/src/run.ts",
+        "apps/desktop/src/main/mcp/server.ts",
+        "apps/desktop/src/main/mcp/http-server.ts",
+        "apps/desktop/src/mcp-shim/index.ts"
+      ],
+      "highlights": [
+        "Підтримка 4 ревізій протоколу MCP (від 2024-11-05 до 2025-11-25) з анотаціями інструментів і ротацією bearer-токена на льоту",
+        "Динамічна фільтрація реєстру інструментів під поточний запит, щоб укладатися в ліміти функцій LLM-провайдерів"
+      ]
+    },
+    {
+      "name": "Редактор зображень OpenReel Image (apps/image)",
+      "summary": "Окремий клієнтський растрово-векторний редактор із шарами, ретушшю, корекцією кольору та AI-видаленням фону.",
+      "howItWorks": "Застосунок apps/image (React 19 + Radix UI + Zustand + @openreel/image-core) реалізує повноцінний багатошаровий графічний редактор із пензлями, гумкою, розмиттям/різкістю, штампом клонування, відновлювальним пензлем, пластикою (liquify), векторним пером, режимами накладання, кривими, рівнями, вибірковим кольором і локальним видаленням фону через @imgly/background-removal.",
+      "files": [
+        "apps/image/package.json",
+        "apps/image/src/App.tsx",
+        "apps/image/src/components/editor/EditorInterface.tsx",
+        "apps/image/src/services/background-removal-service.ts"
+      ],
+      "highlights": [
+        "Спільна інтернаціоналізація (@openreel/i18n) на 6 мов (англійська, китайська, французька, чеська, турецька, в'єтнамська) та спільний UI-кіт",
+        "Автозбереження проєктів, історія дій і підтримка багатосторінкових артбордів"
+      ]
+    },
+    {
+      "name": "Студія створення ефектів і фільтрів (apps/studio) та хмарна платформа співпраці (apps/cloud)",
+      "summary": "Інструмент авторства візуальних ефектів, фільтрів і шаблонів із публікацією в маркетплейс та кімнатами реального часу на Cloudflare.",
+      "howItWorks": "apps/studio дозволяє конструювати ефекти з атомарних поведінок (blur, glow, particles, mask-edge, distort, replace) із живим прев'ю на MediaPipe (@mediapipe/tasks-vision), збирати стеки кольорових фільтрів і пакувати їх у формат @openreel/fxpkg для публікації. Бекенд apps/cloud працює на Cloudflare Workers + Hono + Durable Objects (ProjectRoom у collab/room-do.ts) та R2-сховищі, обслуговуючи WebSocket-кімнати спільної роботи (@openreel/collab), API маркетплейсу асетів/шаблонів (/v1/assets, /v1/drafts, /templates) і збір звітів про збої (/crash).",
+      "files": [
+        "apps/studio/package.json",
+        "apps/studio/src/App.tsx",
+        "apps/studio/src/effect/EffectEditor.tsx",
+        "apps/studio/src/filter/FilterEditor.tsx",
+        "apps/cloud/package.json",
+        "apps/cloud/src/index.ts",
+        "apps/cloud/src/collab/room-do.ts",
+        "apps/cloud/src/marketplace/marketplace.ts",
+        "packages/collab/src/index.ts",
+        "packages/collab/src/client-engine.ts"
+      ],
+      "highlights": [
+        "Спільне редагування проєктів у реальному часі через ізольовані Cloudflare Durable Object кімнати з WebSocket-синхронізацією",
+        "Повний цикл авторства в Studio: чернетка → валідація → подання → рев'ю → встановлення з маркетплейсу"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "OpenReel побудовано як pnpm-монорепозиторій із чітким розділенням на 5 застосунків (apps/web, apps/desktop, apps/image, apps/studio, apps/cloud) і 11 спільних пакетів (core, agent, agent-runner, collab, fxpkg, i18n, image-core, ui, creation-core, creation-schema, creation-bindings). Усі редакторські операції проходять через імутабельну action-модель стану (Zustand + історія дій), завдяки чому веб-інтерфейс, вбудований AI-чат, зовнішні MCP-клієнти, headless CLI та спільні WebSocket-кімнати керують одним і тим самим проєктним графом.",
+    "entryPoints": [
+      {
+        "path": "apps/web/src/main.tsx",
+        "role": "Точка входу браузерного відеоредактора OpenReel (React 19 + Vite + ліниве завантаження редактора)"
+      },
+      {
+        "path": "apps/web/src/App.tsx",
+        "role": "Головний оболонка вебдодатка: роутинг, вітальний екран, відновлення проєктів, інвайти колаборації та модальні вікна"
+      },
+      {
+        "path": "apps/desktop/src/main/index.ts",
+        "role": "Головний процес Electron: вікна, IPC-канали експорту/проксі/аудіоплагінів, Ollama, watch-папки, автооновлення та MCP-сервер"
+      },
+      {
+        "path": "apps/desktop/src/mcp-shim/index.ts",
+        "role": "CLI-бінарник openreel-mcp (stdio → 127.0.0.1 HTTP із bearer-токеном) для підключення Claude Code, Claude Desktop, Cursor і Cline"
+      },
+      {
+        "path": "apps/image/src/App.tsx",
+        "role": "Точка входу багатошарового растрово-векторного редактора зображень OpenReel Image"
+      },
+      {
+        "path": "apps/studio/src/App.tsx",
+        "role": "Точка входу студії створення ефектів, кольорових фільтрів і шаблонів OpenReel Studio"
+      },
+      {
+        "path": "apps/cloud/src/index.ts",
+        "role": "Cloudflare Worker API (Hono): маршрути маркетплейсу, Studio-чернеток, шаблонів, краш-репортів і Durable Object кімнат ProjectRoom"
+      },
+      {
+        "path": "packages/agent-runner/src/cli.ts",
+        "role": "Headless CLI-раннер для автоматизованого редагування проєктів OpenReel за допомогою AI без відкриття GUI"
+      }
+    ],
+    "components": [
+      {
+        "name": "Ядро відео-, аудіо- та графічної обробки (packages/core)",
+        "role": "Містить незалежні рушії відео (WebGPU/WebCodecs), аудіо (Web Audio, ефекти, біт-детекція), кольору, мультикамери, субтитрів, експорту й сховища",
+        "files": [
+          "packages/core/src/index.ts"
+        ]
+      },
+      {
+        "name": "Браузерний відеоредактор (apps/web)",
+        "role": "Реалізує таймлайн, прев'ю, інспектор, 99 Zustand-сторів, воркери, сервіси запису екрана та 242 Playwright E2E-тести",
+        "files": [
+          "apps/web/package.json",
+          "apps/web/src/main.tsx",
+          "apps/web/src/App.tsx",
+          "apps/web/.env.example"
+        ]
+      },
+      {
+        "name": "Десктопний рантайм, FFmpeg-сайдкар і нативні хости (apps/desktop)",
+        "role": "Забезпечує Electron-оболонку, нативне декодування, Smart Render, паралельний експорт, watch-папки, Aurora-рендерер і хости AU/VST3",
+        "files": [
+          "apps/desktop/package.json",
+          "apps/desktop/src/main/index.ts",
+          "apps/desktop/src/main/decode/native-decode.ts",
+          "apps/desktop/src/main/sidecar/export-job.ts",
+          "apps/desktop/src/main/sidecar/smart-export.ts",
+          "apps/desktop/src/main/watch/manager.ts",
+          "apps/desktop/src/aurora-host/native-renderer.ts",
+          "apps/desktop/native/plughost/main.swift",
+          "apps/desktop/native/vst3host/main.cpp"
+        ]
+      },
+      {
+        "name": "AI-агент, MCP-сервер і headless-раннер",
+        "role": "Надає єдиний каталог типізованих інструментів монтажу для BYOK-чату, локального MCP-сервера Electron і CLI-автоматизації",
+        "files": [
+          "packages/agent/src/executor.ts",
+          "packages/agent/src/registry.ts",
+          "packages/agent-runner/src/cli.ts",
+          "packages/agent-runner/src/run.ts",
+          "apps/desktop/src/main/mcp/server.ts",
+          "apps/desktop/src/main/mcp/http-server.ts",
+          "apps/desktop/src/mcp-shim/index.ts",
+          "docs/AGENT-GUIDE.md",
+          "docs/MCP-SETUP.md"
+        ]
+      },
+      {
+        "name": "OpenReel Image та OpenReel Studio",
+        "role": "Окремі застосунки для редагування зображень із шарами/AI-видаленням фону та візуального створення пакетів ефектів і фільтрів",
+        "files": [
+          "apps/image/package.json",
+          "apps/image/src/App.tsx",
+          "apps/image/src/components/editor/EditorInterface.tsx",
+          "apps/image/src/services/background-removal-service.ts",
+          "apps/studio/package.json",
+          "apps/studio/src/App.tsx",
+          "apps/studio/src/effect/EffectEditor.tsx",
+          "apps/studio/src/filter/FilterEditor.tsx"
+        ]
+      },
+      {
+        "name": "Хмарний API співпраці та маркетплейсу (apps/cloud + packages/collab)",
+        "role": "Керує WebSocket-кімнатами реального часу на Cloudflare Durable Objects, маркетплейсом асетів/шаблонів і прийомом краш-репортів",
+        "files": [
+          "apps/cloud/package.json",
+          "apps/cloud/src/index.ts",
+          "apps/cloud/src/collab/room-do.ts",
+          "apps/cloud/src/marketplace/marketplace.ts",
+          "packages/collab/src/index.ts",
+          "packages/collab/src/client-engine.ts"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач відкриває проєкт у браузері (apps/web, зберігання в IndexedDB) або десктопі (apps/desktop, локальні файли .openreel, інжест і проксі через FFmpeg).",
+      "2. Правки надходять від UI, вбудованого BYOK AI-чату, зовнішнього MCP-клієнта (stdio → openreel-mcp → HTTP 127.0.0.1 → Electron bridge) або іншого учасника WebSocket-кімнати (packages/collab ↔ ProjectRoom DO).",
+      "3. Усі операції виконуються як оборотні екшени над станом Zustand і рушіями packages/core (таймлайн, переходи, колір, текст, 3D-графіка, аудіомікс).",
+      "4. Для живого прев'ю кадри декодуються через WebCodecs (або нативний декодер на десктопі) і компонуються на GPU через WebGPU/Three.js, а аудіо мікшується через Web Audio API та опційні AU/VST3-хости.",
+      "5. Експорт у браузері виконується повністю клієнтськи через WebCodecs (MP4/WebM/аудіо/кадри), а на десктопі може передаватися FFmpeg-сайдкару з підтримкою Smart Render, паралельних сегментів, ProRes, HDR і Dolby."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Оглядова документація OpenReel Video: можливості редактора, швидкий старт, системні вимоги, дорожня карта та архітектура"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "role": "Опис робочих просторів монорепозиторію (apps/* та packages/*)"
+    },
+    {
+      "path": "apps/web/package.json",
+      "role": "Залежності та скрипти вебдодатка (React 19, Three.js, Transformers.js, MediaPipe, Playwright, тести бюджетів і 4K soak)"
+    },
+    {
+      "path": "apps/web/src/App.tsx",
+      "role": "Головний компонент вебдодатка з лінивим завантаженням редактора, відновленням проєктів і колаборацією"
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "role": "Конфігурація Electron-застосунку v1.2.5, збірки нативних хостів (plughost, vst3host, aurora) і бінарника openreel-mcp"
+    },
+    {
+      "path": "apps/desktop/src/main/index.ts",
+      "role": "Центральний головний процес Electron із реєстрацією IPC, сайдкара експорту, Ollama, watch-папок і MCP-сервера"
+    },
+    {
+      "path": "apps/desktop/src/main/mcp/server.ts",
+      "role": "Керування життєвим циклом локального MCP-сервера, генерацією/ротацією bearer-токенів і атомарним записом mcp-endpoint.json"
+    },
+    {
+      "path": "apps/desktop/src/mcp-shim/index.ts",
+      "role": "Stdio-перехідник для підключення зовнішніх MCP-клієнтів до локального HTTP-сервера десктопного OpenReel"
+    },
+    {
+      "path": "apps/desktop/native/plughost/main.swift",
+      "role": "Нативний Swift-хост аудіоплагінів AudioUnit (AU) для macOS"
+    },
+    {
+      "path": "apps/desktop/native/vst3host/main.cpp",
+      "role": "Нативний C++-хост аудіоплагінів VST3 із підтримкою рендеру та редакторів плагінів"
+    },
+    {
+      "path": "docs/AGENT-GUIDE.md",
+      "role": "Посібник користувача AI-агента: BYOK-налаштування OpenAI/Anthropic/OpenAI-compatible, режими dry-run/confirm і керування редактором"
+    },
+    {
+      "path": "docs/MCP-SETUP.md",
+      "role": "Інструкція підключення OpenReel MCP до Claude Code, Claude Desktop, Cursor, Cline та прямих HTTP-клієнтів"
+    },
+    {
+      "path": "packages/agent/src/executor.ts",
+      "role": "Виконавець типізованих інструментів AI-агента над проєктом OpenReel"
+    },
+    {
+      "path": "apps/image/src/App.tsx",
+      "role": "Кореневий компонент растрово-векторного редактора OpenReel Image"
+    },
+    {
+      "path": "apps/studio/src/App.tsx",
+      "role": "Кореневий компонент студії створення ефектів, фільтрів і шаблонів OpenReel Studio"
+    },
+    {
+      "path": "apps/cloud/src/index.ts",
+      "role": "Хмарний API на Cloudflare Workers + Hono + Durable Objects для колаборації, маркетплейсу та шаблонів"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "React 19",
+      "Zustand",
+      "Tailwind CSS",
+      "WebGPU / WebCodecs / Web Audio API",
+      "Three.js",
+      "Electron",
+      "FFmpeg (sidecar)",
+      "Swift (AudioUnit) & C++ (VST3)",
+      "Cloudflare Workers + Durable Objects (Hono)",
+      "Transformers.js & MediaPipe",
+      "MCP (Model Context Protocol)"
+    ],
+    "runtimes": [
+      "Node.js 18+",
+      "Браузер (Chrome 94+, Edge 94+, Firefox 130+, Safari 16.4+)",
+      "Electron 45 (macOS / Windows / Linux)",
+      "Cloudflare Workers"
+    ],
+    "packageManagers": [
+      "pnpm"
+    ],
+    "services": [
+      "Cloudflare Pages / Workers / Durable Objects / R2 (хостинг, колаборація, маркетплейс)",
+      "BYOK AI-провайдери: OpenAI / Anthropic / OpenAI-compatible / Ollama (опційно, прямі клієнтські виклики)",
+      "PostHog (опційна аналітика)"
+    ],
+    "envVars": [
+      {
+        "name": "VITE_PUBLIC_POSTHOG_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "VITE_PUBLIC_POSTHOG_HOST",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "OPENREEL_MCP_PORT",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "OPENREEL_MCP_ENDPOINT_FILE",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

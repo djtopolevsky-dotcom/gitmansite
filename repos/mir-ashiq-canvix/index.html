@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mir-ashiq/canvix — опис функцій і архітектури</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">Графічний дизайн і веб-редактори</p>
+      <h1>mir-ashiq/canvix</h1>
+      <p class="lead">Відкритий графічний редактор і self-hosted альтернатива Canva на Next.js 16 + Konva з ШІ-дизайн-агентом, MCP-сервером, локальним експортом і спільною роботою</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Canvix — Free &amp; open-source graphic design tool. A community-built Canva alternative with a drag-and-drop editor, templates, shapes, text, images &amp; one-click export. Works on desktop, tablet &amp; mobile.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 902</span>
+        <span class="badge">Гілка: main @ 087ff1c</span>
+        <span class="badge">Проаналізовано: 5 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://canvix.app" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (7)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (15)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Canvix (v0.31) — це повнофункціональний браузерний редактор графіки, презентацій, постерів, логотипів і коротких відео на базі Next.js 16, React 19, Konva, Zustand і PostgreSQL (через rust-free Prisma Client). Він поєднує оптимізоване полотно зі структурним спільним доступом, 366 безкоштовних шаблонів, реальну мультикористувацьку колаборацію через SSE + Postgres із детермінованим офлайн-злиттям (HLC LWW), автономний DesignAgent із візуальною самоперевіркою, Magic Layers для розбиття плоских зображень на шари, stateless MCP-сервер (`POST /api/mcp`) із BYO-MCP ключами та пісочницю для сторонніх плагінів. Усі експорти — векторний PDF із сабсетингом TTF, нативний PowerPoint PPTX, відео через WebCodecs/MediaRecorder, анімований GIF та SVG — виконуються повністю локально в браузері без водяних знаків.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Дизайнери, маркетологи й команди, яким потрібна безкоштовна self-hosted альтернатива Canva без підписок і водяних знаків</li>
+            <li>Розробники ШІ-агентів, які підключають Claude Desktop, Cursor або власні клієнти до графічного редактора через MCP чи REST API</li>
+            <li>Інженери фронтенду й full-stack систем, які вивчають високопродуктивний Konva-редактор, офлайн-злиття HLC та браузерні експортери PDF/PPTX/WebCodecs</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#canva-alternative</span><span class="tag">#graphic-design</span><span class="tag">#konva</span><span class="tag">#nextjs</span><span class="tag">#react</span><span class="tag">#mcp</span><span class="tag">#ai-agent</span><span class="tag">#collaboration</span><span class="tag">#pdf-export</span><span class="tag">#pptx-export</span><span class="tag">#webcodecs</span><span class="tag">#self-hosted</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Високопродуктивний Konva-редактор, 366 шаблонів і мобільний режим</h3>
+              </div>
+              <p>Drag-and-drop редактор із таблицями, фреймами, вигнутим текстом, діаграмами, анімаціями, звуком, відео та підтримкою десктопу й тач-пристроїв.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Стан документа у `src/store/editor-store.ts` (Zustand) використовує структурний шеринг та O(1) undo/redo, завдяки чому редагування перерендерює лише змінений мемоізований вузол `ElementNode` (`src/components/editor/canvas/element-node.tsx`). Полотно `CanvasStage.tsx` розділяє Konva-шари на графіку й інтерактивний хром (трансформери, напрямні прив&#39;язки, виділення), кешує зображення в LRU (до 300 записів) і рендерить таблиці, кліп-фрейми, вигнутий текст (`TextPath`), діаграми (`chart-node.tsx`), стікери, embed-картки, аудіо й відео. Бібліотека `src/lib/templates/` містить 366 шаблонів із лінивим рендерингом мініатюр через `IntersectionObserver`, а для смартфонів/планшетів передбачено жести (`use-touch.ts`) та `MobilePropsSheet.tsx`.</div>
+              <ul class="clean-list">
+                <li>Розділені Konva-шари й структурний шеринг усувають лаги навіть на великих багатосторінкових документах</li>
+                <li>Вбудовані бренд-кіти, кастомні шрифти сайту (`CANVIX_CUSTOM_FONTS`), видалення фону в браузері (`@imgly/background-removal`) і фільтри зображень</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/components/editor/Editor.tsx" target="_blank" rel="noreferrer">src/components/editor/Editor.tsx</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/components/editor/canvas/CanvasStage.tsx" target="_blank" rel="noreferrer">src/components/editor/canvas/CanvasStage.tsx</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/components/editor/canvas/element-node.tsx" target="_blank" rel="noreferrer">src/components/editor/canvas/element-node.tsx</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/store/editor-store.ts" target="_blank" rel="noreferrer">src/store/editor-store.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/templates/index.ts" target="_blank" rel="noreferrer">src/lib/templates/index.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/components/editor/MobilePropsSheet.tsx" target="_blank" rel="noreferrer">src/components/editor/MobilePropsSheet.tsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Спільна робота в реальному часі та детерміноване офлайн-злиття (HLC LWW)</h3>
+              </div>
+              <p>Мультиплеєр із кольоровими курсорами, коментарями на полотні та автоматичним безконфліктним злиттям офлайн-правок без WebSocket-сервера.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Колаборація працює поверх PostgreSQL append-only журналу подій, серверних подій SSE (`src/app/api/collab/[designId]/stream/route.ts`) і пакетних POST-операцій (`events/route.ts`, `presence/route.ts`), що дозволяє розгортання на serverless/edge-платформах. Для офлайн-стійкості `src/lib/collab/offline-store.ts` буферизує правки в IndexedDB, а чиста функція `mergeElements` у `src/lib/collab/merge.ts` (спільна для клієнта й сервера) об&#39;єднує елементи як LWW-регістри з мітками гібридного логічного годинника (`src/lib/collab/hlc.ts`) і delete-tombstones. Коментарі з прив&#39;язкою до координат або елементів реалізовані через `CommentsPanel.tsx` і `CommentPins.tsx`.</div>
+              <ul class="clean-list">
+                <li>Схожі на CRDT гарантії збіжності контенту без міграції формату документа на зовнішні бібліотеки</li>
+                <li>Підтримка як відкритих посилань (для анонімних дизайнів), так і захищеного режиму «лише перегляд» для приватних проєктів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/collab/merge.ts" target="_blank" rel="noreferrer">src/lib/collab/merge.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/collab/hlc.ts" target="_blank" rel="noreferrer">src/lib/collab/hlc.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/collab/offline-store.ts" target="_blank" rel="noreferrer">src/lib/collab/offline-store.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/collab/%5BdesignId%5D/stream/route.ts" target="_blank" rel="noreferrer">src/app/api/collab/[designId]/stream/route.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/collab/%5BdesignId%5D/events/route.ts" target="_blank" rel="noreferrer">src/app/api/collab/[designId]/events/route.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/collab/%5BdesignId%5D/presence/route.ts" target="_blank" rel="noreferrer">src/app/api/collab/[designId]/presence/route.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/components/editor/canvas/CollabOverlay.tsx" target="_blank" rel="noreferrer">src/components/editor/canvas/CollabOverlay.tsx</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/components/editor/CommentsPanel.tsx" target="_blank" rel="noreferrer">src/components/editor/CommentsPanel.tsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Автономний DesignAgent, Magic Layers і власні ключі ШІ (BYOK)</h3>
+              </div>
+              <p>Створює й самовиправляє макети з візуальною перевіркою рендеру, розкладає плоскі картинки на редаговані шари та дозволяє кожному користувачу підключати власні AI-провайдери.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `src/lib/design-agent/pipeline.ts` реалізує детермінований Reflexion-конвеєр: модель планує `DesignSpec` (`src/lib/design-spec/parse.ts`), рушій `src/lib/design-engine/compile.ts` компілює його в нативні елементи й запускає детерміновані перевірки, після чого рендерер візуалізує сторінки, а vision-модель критикує реальні пікселі з обмеженим циклом виправлень (`maxRevisions: 3`) і захистом від зациклення. Модуль **Magic Layers** (`src/app/api/ai/magic-layers/route.ts`, `src/lib/magic-layers/reconstruct.ts`) декомпозує завантажене зображення на окремі текстові блоки, фігури й обрізані фото з оцінкою впевненості. Підсистема `src/lib/ai/byok.ts` і `provider.ts` підтримує OpenAI-сумісні шлюзи (NVIDIA NIM, OpenRouter, vLLM, Ollama), слоти text/vision/image/video та індивідуальні ключі користувача (`UserAIProvider`).</div>
+              <ul class="clean-list">
+                <li>Перевірки компілятора завжди мають вищий пріоритет за візуальну критику; у разі неможливості виправлення агент чесно повідомляє результат</li>
+                <li>Усі AI-функції (переклад включно з таблицями, Magic Write, генерація нотаток, тем, зображень і відео) опціональні та працюють із серверними або BYOK-ключами</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/design-agent/pipeline.ts" target="_blank" rel="noreferrer">src/lib/design-agent/pipeline.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/design-engine/compile.ts" target="_blank" rel="noreferrer">src/lib/design-engine/compile.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/design-spec/parse.ts" target="_blank" rel="noreferrer">src/lib/design-spec/parse.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/ai/design-agent/route.ts" target="_blank" rel="noreferrer">src/app/api/ai/design-agent/route.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/ai/magic-layers/route.ts" target="_blank" rel="noreferrer">src/app/api/ai/magic-layers/route.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/magic-layers/reconstruct.ts" target="_blank" rel="noreferrer">src/lib/magic-layers/reconstruct.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/ai/provider.ts" target="_blank" rel="noreferrer">src/lib/ai/provider.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/ai/byok.ts" target="_blank" rel="noreferrer">src/lib/ai/byok.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Агентний MCP-сервер (Streamable HTTP) та скоупований REST API v1</h3>
+              </div>
+              <p>Дозволяє зовнішнім AI-асистентам і скриптам створювати, редагувати й експортувати дизайни в реальному часі з жорстким захистом від SSRF.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Ендпоінт `POST /api/mcp` (`src/app/api/mcp/route.ts`, `src/lib/mcp/server.ts`, `src/lib/mcp/tools.ts`) реалізує stateless MCP JSON-RPC 2.0 (`2025-03-26`, `2025-06-18`) із набором із 20+ інструментів (шаблони, CRUD дизайнів, додавання елементів/таблиць/ембедів, анімація, коментарі, експорт SVG/PNG/JSON і `generate_design`). Підтримуються два контури автентифікації: операторський `CANVIX_MCP_TOKEN` та персональні BYO-MCP API-ключі (`cvx_...` зі скоупом `mcp`, що обмежуються дизайнами власника й використовують його BYOK AI-провайдери). Завантаження зовнішніх зображень проходять через `src/lib/mcp/ssrf-guard.ts` із DNS-pinning проти DNS rebinding, а зміни агентів записуються в спільний collab-лог і миттєво оновлюють відкритий у браузері редактор.</div>
+              <ul class="clean-list">
+                <li>Персональні ключі API (`ApiKey`, збережені як SHA-256 хеш) працюють як для `/api/v1`, так і для BYO-MCP</li>
+                <li>У панелі Dashboard (`McpCard.tsx`) відображається статус MCP та готова конфігурація для Claude Desktop і Cursor</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/mcp/route.ts" target="_blank" rel="noreferrer">src/app/api/mcp/route.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/mcp/server.ts" target="_blank" rel="noreferrer">src/lib/mcp/server.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/mcp/tools.ts" target="_blank" rel="noreferrer">src/lib/mcp/tools.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/mcp/ssrf-guard.ts" target="_blank" rel="noreferrer">src/lib/mcp/ssrf-guard.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/v1/designs/route.ts" target="_blank" rel="noreferrer">src/app/api/v1/designs/route.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/v1/designs/%5Bid%5D/route.ts" target="_blank" rel="noreferrer">src/app/api/v1/designs/[id]/route.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/auth/api-key.ts" target="_blank" rel="noreferrer">src/lib/auth/api-key.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Локальні браузерні експортери без залежностей: векторний PDF, PPTX, відео, GIF і SVG</h3>
+              </div>
+              <p>Генерує професійні файли прямо на пристрої користувача без серверного рендерингу й водяних знаків.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Репозиторій містить власні реалізації експортерів у `src/lib/`: `pdf-export.ts` (`pdf-writer.ts`, `vector-page.ts`, `ttf.ts`) формує PDF 1.4 із виділюваним векторним текстом і сабсетингом TrueType-шрифтів; `pptx-export.ts` (`slide-mapper.ts`, `zip-writer.ts`) пакує нативні OOXML-слайди PowerPoint із фігурами, нотатками доповідача, переходами, вбудованими SFX, анімаціями й шрифтами; `video-export.ts` і `webm-muxer.ts` кодують анімації та відеокліпи з покадровим позиціонуванням і beat-sync (`beat-detect.ts`) через WebCodecs `VideoEncoder` або `MediaRecorder` (MP4/WebM з аудіо); `gif-export.ts` (`gif/gif-encoder.ts`) має власний LZW-кодер GIF, а `svg-export.ts` експортує чистий векторний SVG.</div>
+              <ul class="clean-list">
+                <li>Нативний PPTX-експорт зберігає редаговані фігури, нотатки доповідача, переходи й анімації появи</li>
+                <li>WebCodecs-пайплайн із детермінованими мітками часу усуває пропуски кадрів під час експорту відео в браузері</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/pdf-export.ts" target="_blank" rel="noreferrer">src/lib/pdf-export.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/pdf/pdf-writer.ts" target="_blank" rel="noreferrer">src/lib/pdf/pdf-writer.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/pdf/vector-page.ts" target="_blank" rel="noreferrer">src/lib/pdf/vector-page.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/pptx-export.ts" target="_blank" rel="noreferrer">src/lib/pptx-export.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/pptx/slide-mapper.ts" target="_blank" rel="noreferrer">src/lib/pptx/slide-mapper.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/video-export.ts" target="_blank" rel="noreferrer">src/lib/video-export.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/webm-muxer.ts" target="_blank" rel="noreferrer">src/lib/webm-muxer.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/gif-export.ts" target="_blank" rel="noreferrer">src/lib/gif-export.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/svg-export.ts" target="_blank" rel="noreferrer">src/lib/svg-export.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Пісочниця плагінів на базі iframe і permission-checked RPC брокера</h3>
+              </div>
+              <p>Дозволяє підключати сторонні панелі й кастомні елементи полотна без прямого доступу до DOM чи даних редактора.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Система плагінів вимкнена за замовчуванням і активується прапорцем `CANVIX_PLUGINS=1`. Сторонні плагіни монтуються в ізольовані `iframe` із суворим CSP (`src/lib/security/plugin-csp.ts`) і спілкуються з хостом виключно через `src/lib/plugins/broker.ts`: одноразовий handshake-токен, перевірка ідентичності `ev.source`, default-deny модель дозволів (`permissions.ts`), ліміт 200 викликів/хв, обмеження розміру повідомлень і санітизація SVG (`sanitize-svg.ts`). Плагіни можуть створювати власні вузли `PluginNode.tsx` на полотні (у репозиторії є референсний плагін `public/plugins/wordcloud/`).</div>
+              <ul class="clean-list">
+                <li>Таймаут контракту рендеру 10 с гарантує, що завислий плагін ніколи не заблокує редактор</li>
+                <li>Підписка на події виділення й документа (`selection`, `document`) із підтвердженням доставки</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/plugins/broker.ts" target="_blank" rel="noreferrer">src/lib/plugins/broker.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/plugins/permissions.ts" target="_blank" rel="noreferrer">src/lib/plugins/permissions.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/plugins/sanitize-svg.ts" target="_blank" rel="noreferrer">src/lib/plugins/sanitize-svg.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/security/plugin-csp.ts" target="_blank" rel="noreferrer">src/lib/security/plugin-csp.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/components/editor/apps/PluginRuntime.tsx" target="_blank" rel="noreferrer">src/components/editor/apps/PluginRuntime.tsx</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/components/editor/canvas/PluginNode.tsx" target="_blank" rel="noreferrer">src/components/editor/canvas/PluginNode.tsx</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/plugins/route.ts" target="_blank" rel="noreferrer">src/app/api/plugins/route.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/public/plugins/wordcloud/manifest.json" target="_blank" rel="noreferrer">public/plugins/wordcloud/manifest.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">7</span>
+                <h3 class="feature-name">Акаунти без зовнішніх сервісів, адмін-консоль і мультиплатформний self-hosting</h3>
+              </div>
+              <p>Працює на Docker, VPS, Cloudflare Workers, Netlify та Windows-інсталяторі з власною автентифікацією, стоковими медіа та панеллю адміністратора.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Автентифікація (`src/lib/auth/passwords.ts`, `session.ts`, `csrf.ts`) реалізована без зовнішніх провайдерів: `scrypt` із `node:crypto`, SHA-256 сесії в Postgres, same-origin CSRF-захист і безпечна міграція анонімних дизайнів через cookie `canvix_anon`. Адмін-консоль (`src/app/admin/`) дає змогу керувати користувачами, AI-провайдерами, стоковими інтеграціями (Pexels, Pixabay, Freesound), логами та метриками в реальному часі. Rust-free Prisma Client (`prisma/schema.prisma`, `src/lib/db.ts`, `src/lib/db-url.ts` з автоналаштуванням Supabase/pgbouncer) підтримує запуск у Node/Bun/Docker (`Dockerfile`, `docker-compose.yml`), Cloudflare Workers (`wrangler.jsonc`), Netlify (`netlify.toml`) і як standalone-застосунок для Windows (`packaging/windows/`).</div>
+              <ul class="clean-list">
+                <li>`/api/health` діагностує env, з&#39;єднання з Postgres, міграції та seed за один запит</li>
+                <li>Окремий нативний Windows-лаунчер і WiX MSI інсталятор у `packaging/windows/`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/prisma/schema.prisma" target="_blank" rel="noreferrer">prisma/schema.prisma</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/db.ts" target="_blank" rel="noreferrer">src/lib/db.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/db-url.ts" target="_blank" rel="noreferrer">src/lib/db-url.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/auth/session.ts" target="_blank" rel="noreferrer">src/lib/auth/session.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/auth/csrf.ts" target="_blank" rel="noreferrer">src/lib/auth/csrf.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/admin/page.tsx" target="_blank" rel="noreferrer">src/app/admin/page.tsx</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/health/route.ts" target="_blank" rel="noreferrer">src/app/api/health/route.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/wrangler.jsonc" target="_blank" rel="noreferrer">wrangler.jsonc</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Canvix побудований як повностековий моноліт на Next.js 16 (App Router) із чітким розділенням між клієнтським Konva-редактором (`src/components/editor/`, `src/store/editor-store.ts`), бібліотекою чистих рушіїв (`src/lib/`: експортери, колаборація, дизайн-рушій, плагінний брокер, MCP) та серверним шаром API (`src/app/api/`) поверх PostgreSQL. Використання rust-free Prisma Client (`@prisma/adapter-pg` + `pg-cloudflare`) та SSE-колаборації замість WebSocket робить одну й ту саму кодову базу придатною для Docker, VPS, Cloudflare Workers, Netlify та локального десктоп-пакування під Windows.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/page.tsx" target="_blank" rel="noreferrer">src/app/page.tsx</a></td><td>Головна сторінка застосунку (лендінг і дашборд дизайнів/шаблонів)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/design/%5Bid%5D/page.tsx" target="_blank" rel="noreferrer">src/app/design/[id]/page.tsx</a></td><td>Точка входу графічного редактора для конкретного дизайну</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/admin/page.tsx" target="_blank" rel="noreferrer">src/app/admin/page.tsx</a></td><td>Панель адміністратора інстансу (огляд, користувачі, AI-конфігурація, логи, налаштування)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/mcp/route.ts" target="_blank" rel="noreferrer">src/app/api/mcp/route.ts</a></td><td>Stateless Streamable HTTP MCP-ендпоінт для AI-агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/v1/designs/route.ts" target="_blank" rel="noreferrer">src/app/api/v1/designs/route.ts</a></td><td>Публічний скоупований REST API v1 для інтеграцій за персональними API-ключами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/instrumentation.ts" target="_blank" rel="noreferrer">src/instrumentation.ts</a></td><td>Стартова ініціалізація серверного рантайму Next.js</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Графічний редактор Konva та бібліотека шаблонів</strong>
+              <p style="margin-top:6px">Рендерить інтерактивне полотно зі структурним шерингом, керує шарами, інструментами, мобільним UI, 366 шаблонами й медіапанелями.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/components/editor/Editor.tsx" target="_blank" rel="noreferrer">src/components/editor/Editor.tsx</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/components/editor/canvas/CanvasStage.tsx" target="_blank" rel="noreferrer">src/components/editor/canvas/CanvasStage.tsx</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/components/editor/canvas/element-node.tsx" target="_blank" rel="noreferrer">src/components/editor/canvas/element-node.tsx</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/store/editor-store.ts" target="_blank" rel="noreferrer">src/store/editor-store.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/templates/index.ts" target="_blank" rel="noreferrer">src/lib/templates/index.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/components/editor/MobilePropsSheet.tsx" target="_blank" rel="noreferrer">src/components/editor/MobilePropsSheet.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Спільна робота, присутність і офлайн-злиття</strong>
+              <p style="margin-top:6px">Забезпечує SSE-синхронізацію операцій, курсори й аватари, коментування та HLC LWW-злиття з IndexedDB-чергою.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/collab/merge.ts" target="_blank" rel="noreferrer">src/lib/collab/merge.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/collab/hlc.ts" target="_blank" rel="noreferrer">src/lib/collab/hlc.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/collab/offline-store.ts" target="_blank" rel="noreferrer">src/lib/collab/offline-store.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/collab/%5BdesignId%5D/stream/route.ts" target="_blank" rel="noreferrer">src/app/api/collab/[designId]/stream/route.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/collab/%5BdesignId%5D/events/route.ts" target="_blank" rel="noreferrer">src/app/api/collab/[designId]/events/route.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/collab/%5BdesignId%5D/presence/route.ts" target="_blank" rel="noreferrer">src/app/api/collab/[designId]/presence/route.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/components/editor/canvas/CollabOverlay.tsx" target="_blank" rel="noreferrer">src/components/editor/canvas/CollabOverlay.tsx</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/components/editor/CommentsPanel.tsx" target="_blank" rel="noreferrer">src/components/editor/CommentsPanel.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>ШІ-підсистема: DesignAgent, Magic Layers і BYOK</strong>
+              <p style="margin-top:6px">Компілює `DesignSpec` у макети з візуальною самоперевіркою, розкладає зображення на шари та маршрутизує виклики через операторські або користувацькі AI-провайдери.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/design-agent/pipeline.ts" target="_blank" rel="noreferrer">src/lib/design-agent/pipeline.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/design-engine/compile.ts" target="_blank" rel="noreferrer">src/lib/design-engine/compile.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/design-spec/parse.ts" target="_blank" rel="noreferrer">src/lib/design-spec/parse.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/ai/design-agent/route.ts" target="_blank" rel="noreferrer">src/app/api/ai/design-agent/route.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/ai/magic-layers/route.ts" target="_blank" rel="noreferrer">src/app/api/ai/magic-layers/route.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/magic-layers/reconstruct.ts" target="_blank" rel="noreferrer">src/lib/magic-layers/reconstruct.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/ai/provider.ts" target="_blank" rel="noreferrer">src/lib/ai/provider.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/ai/byok.ts" target="_blank" rel="noreferrer">src/lib/ai/byok.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>MCP-сервер і REST API v1</strong>
+              <p style="margin-top:6px">Надає AI-клієнтам і зовнішнім скриптам інструменти для створення й модифікації дизайнів із захистом від SSRF і скоупами ключів.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/mcp/route.ts" target="_blank" rel="noreferrer">src/app/api/mcp/route.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/mcp/server.ts" target="_blank" rel="noreferrer">src/lib/mcp/server.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/mcp/tools.ts" target="_blank" rel="noreferrer">src/lib/mcp/tools.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/mcp/ssrf-guard.ts" target="_blank" rel="noreferrer">src/lib/mcp/ssrf-guard.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/v1/designs/route.ts" target="_blank" rel="noreferrer">src/app/api/v1/designs/route.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/api/v1/designs/%5Bid%5D/route.ts" target="_blank" rel="noreferrer">src/app/api/v1/designs/[id]/route.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/auth/api-key.ts" target="_blank" rel="noreferrer">src/lib/auth/api-key.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Локальні браузерні експортери</strong>
+              <p style="margin-top:6px">Виконує клієнтський експорт у векторний PDF 1.4, нативний OOXML PPTX, відео (WebCodecs/MediaRecorder), анімований GIF та SVG.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/pdf-export.ts" target="_blank" rel="noreferrer">src/lib/pdf-export.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/pdf/pdf-writer.ts" target="_blank" rel="noreferrer">src/lib/pdf/pdf-writer.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/pdf/vector-page.ts" target="_blank" rel="noreferrer">src/lib/pdf/vector-page.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/pptx-export.ts" target="_blank" rel="noreferrer">src/lib/pptx-export.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/pptx/slide-mapper.ts" target="_blank" rel="noreferrer">src/lib/pptx/slide-mapper.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/video-export.ts" target="_blank" rel="noreferrer">src/lib/video-export.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/webm-muxer.ts" target="_blank" rel="noreferrer">src/lib/webm-muxer.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/gif-export.ts" target="_blank" rel="noreferrer">src/lib/gif-export.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/svg-export.ts" target="_blank" rel="noreferrer">src/lib/svg-export.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Пісочниця плагінів, база даних, безпека й адмін-консоль</strong>
+              <p style="margin-top:6px">Ізолює сторонні плагіни через RPC-брокер і CSP, реалізує scrypt-акаунти, CSRF-захист, схему Postgres/Prisma та адмін-панель.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/plugins/broker.ts" target="_blank" rel="noreferrer">src/lib/plugins/broker.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/plugins/permissions.ts" target="_blank" rel="noreferrer">src/lib/plugins/permissions.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/security/plugin-csp.ts" target="_blank" rel="noreferrer">src/lib/security/plugin-csp.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/prisma/schema.prisma" target="_blank" rel="noreferrer">prisma/schema.prisma</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/db.ts" target="_blank" rel="noreferrer">src/lib/db.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/db-url.ts" target="_blank" rel="noreferrer">src/lib/db-url.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/auth/session.ts" target="_blank" rel="noreferrer">src/lib/auth/session.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/auth/csrf.ts" target="_blank" rel="noreferrer">src/lib/auth/csrf.ts</a><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/app/admin/page.tsx" target="_blank" rel="noreferrer">src/app/admin/page.tsx</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач відкриває дашборд (`src/app/page.tsx`) або переходить за посиланням у редактор (`src/app/design/[id]/page.tsx`), завантажуючи документ із PostgreSQL через rust-free Prisma Client (`src/lib/db.ts`).</li>
+            <li>2. Локальні редагування оновлюють `src/store/editor-store.ts` зі структурним шерингом і HLC-мітками, миттєво перемальовуючи лише змінений Konva-вузол на `CanvasStage.tsx`.</li>
+            <li>3. Паралельно пакетні операції надсилаються на `/api/collab/[designId]/events` (або чергуються в IndexedDB при відсутності мережі), а інші учасники й підключені клієнти отримують оновлення через SSE `/api/collab/[designId]/stream` із детермінованим злиттям у `src/lib/collab/merge.ts`.</li>
+            <li>4. Зовнішні ШІ-агенти викликають `POST /api/mcp` або внутрішній `POST /api/ai/design-agent` (де `pipeline.ts` генерує `DesignSpec`, компілює його й перевіряє пікселі через vision-модель); їхні правки потрапляють у той самий журнал подій і живим потоком відображаються у браузері.</li>
+            <li>5. Сторонні плагіни в ізольованих `iframe` звертаються до документа лише через `src/lib/plugins/broker.ts`, який перевіряє дозволи, ліміти та санітизує SVG.</li>
+            <li>6. Під час експорту вибраний браузерний конвеєр (`pdf-export.ts`, `pptx-export.ts`, `video-export.ts`, `gif-export.ts` або `svg-export.ts`) збирає ресурси документа й локально формує готовий файл для завантаження.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Маніфест Next.js 16 / React 19 / Konva / Prisma / OpenNext проєкту зі скриптами збірки, міграцій і тестування</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/prisma/schema.prisma" target="_blank" rel="noreferrer">prisma/schema.prisma</a></td><td>Схема PostgreSQL для rust-free Prisma Client (акаунти, сесії, API-ключі, BYOK AI-провайдери, дизайни, колаборація, плагіни, версії)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/store/editor-store.ts" target="_blank" rel="noreferrer">src/store/editor-store.ts</a></td><td>Центральне сховище стану редактора на Zustand зі структурним шерингом і O(1) undo/redo</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/components/editor/canvas/CanvasStage.tsx" target="_blank" rel="noreferrer">src/components/editor/canvas/CanvasStage.tsx</a></td><td>Головне інтерактивне Konva-полотно з розділеними шарами графіки й елементів керування</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/collab/merge.ts" target="_blank" rel="noreferrer">src/lib/collab/merge.ts</a></td><td>Чистий алгоритм детермінованого HLC LWW-злиття елементів і tombstones для спільної та офлайн-роботи</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/design-agent/pipeline.ts" target="_blank" rel="noreferrer">src/lib/design-agent/pipeline.ts</a></td><td>Автономний цикл DesignAgent із компіляцією `DesignSpec`, візуальною критикою пікселів і захистом від зациклення</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/mcp/server.ts" target="_blank" rel="noreferrer">src/lib/mcp/server.ts</a></td><td>Stateless Streamable HTTP MCP-сервер із підтримкою операторського токена та персональних BYO-MCP ключів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/mcp/ssrf-guard.ts" target="_blank" rel="noreferrer">src/lib/mcp/ssrf-guard.ts</a></td><td>Захист завантажень зовнішніх медіа від SSRF і DNS rebinding із пінінгом перевіреної IP-адреси</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/plugins/broker.ts" target="_blank" rel="noreferrer">src/lib/plugins/broker.ts</a></td><td>Хостовий RPC-брокер пісочниці плагінів із перевіркою `ev.source`, дозволів, лімітів і розміру повідомлень</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/pdf-export.ts" target="_blank" rel="noreferrer">src/lib/pdf-export.ts</a></td><td>Оркестратор клієнтського векторного PDF 1.4 експорту з вбудовуванням TTF-шрифтів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/pptx-export.ts" target="_blank" rel="noreferrer">src/lib/pptx-export.ts</a></td><td>Оркестратор клієнтського експорту в нативний PowerPoint `.pptx` без сторонніх ZIP/OOXML-бібліотек</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/video-export.ts" target="_blank" rel="noreferrer">src/lib/video-export.ts</a></td><td>Локальний конвеєр експорту анімацій і відео через WebCodecs VideoEncoder / WebM muxer або MediaRecorder</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/ai/provider.ts" target="_blank" rel="noreferrer">src/lib/ai/provider.ts</a></td><td>Серверний клієнт мультипровайдерного ШІ з підтримкою слотів, логування, rate-limit і OpenAI-сумісних шлюзів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/src/lib/db-url.ts" target="_blank" rel="noreferrer">src/lib/db-url.ts</a></td><td>Автоматичне налаштування рядків підключення PostgreSQL (TLS, Supabase transaction pooler / pgbouncer)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mir-ashiq/canvix/blob/087ff1c911faaa73f0efb3d5a5c81535d2124ee1/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a></td><td>Контейнерна збірка для самостійного розгортання Canvix</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Next.js 16</span> <span class="badge badge-accent" style="margin:2px">React 19</span> <span class="badge badge-accent" style="margin:2px">Konva (react-konva)</span> <span class="badge badge-accent" style="margin:2px">Zustand</span> <span class="badge badge-accent" style="margin:2px">Tailwind CSS 4</span> <span class="badge badge-accent" style="margin:2px">Radix UI</span> <span class="badge badge-accent" style="margin:2px">Prisma (rust-free WASM/TS client)</span> <span class="badge badge-accent" style="margin:2px">PostgreSQL</span> <span class="badge badge-accent" style="margin:2px">WebCodecs</span> <span class="badge badge-accent" style="margin:2px">MCP (Streamable HTTP)</span> <span class="badge badge-accent" style="margin:2px">Vitest</span> <span class="badge badge-accent" style="margin:2px">Playwright</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js 22.23+</code> <code>Bun</code> <code>Cloudflare Workers (OpenNext)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>bun</code> <code>npm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">PostgreSQL (Supabase, Neon, RDS або локальний Docker)</span> <span class="badge badge-sky" style="margin:2px">Опціональні OpenAI-сумісні AI-провайдери (BYOK або серверні слоти)</span> <span class="badge badge-sky" style="margin:2px">Опціональні стокові API (Pexels, Pixabay, Freesound)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>DATABASE_URL</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>ZAI_BASE_URL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>ZAI_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>CANVIX_MCP_TOKEN</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>CANVIX_PLUGINS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>CANVIX_CUSTOM_FONTS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PEXELS_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PIXABAY_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>FREESOUND_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: mir-ashiq/canvix (main @ 087ff1c)</span>
+      <span>Останній коміт: 4 груд. 2026 р. · Зібрано: 5 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

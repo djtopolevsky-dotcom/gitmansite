@@ -1,0 +1,380 @@
+{
+  "slug": "weftcut-weftcut",
+  "repo": {
+    "fullName": "WeftCut/WeftCut",
+    "owner": "WeftCut",
+    "name": "WeftCut",
+    "url": "https://github.com/WeftCut/WeftCut",
+    "homepage": "https://weftcut.com",
+    "description": "Безкоштовний open-source AI-відеоредактор для macOS, Windows і Linux, де зовнішні AI-агенти керують усім таймлайном через локальний MCP-сервер.",
+    "language": "TypeScript",
+    "license": "MIT",
+    "stars": 523,
+    "topics": [
+      "ai-agent",
+      "ai-video-editor",
+      "claude",
+      "cross-platform",
+      "desktop-app",
+      "electron",
+      "ffmpeg",
+      "llm",
+      "mcp",
+      "mcp-server",
+      "model-context-protocol",
+      "nle",
+      "non-linear-editor",
+      "pixijs",
+      "rust",
+      "typescript",
+      "video",
+      "video-editing",
+      "video-editor",
+      "webcodecs"
+    ],
+    "defaultBranch": "main",
+    "commit": "eedffd6fc819bd37d06879a4b88cc77160710ee4",
+    "pushedAt": "2026-12-05T13:19:56Z",
+    "analyzedAt": "2026-12-05T14:42:00.000Z"
+  },
+  "summary": {
+    "headline": "Кросплатформний нелінійний відеоредактор на Electron + PixiJS + Rust, який надає зовнішнім AI-агентам (Claude, Codex, Cursor) повне керування таймлайном через MCP, живий diff змін і програмовану моушн-графіку (Motifs).",
+    "overview": "WeftCut переосмислює AI-відеомонтаж: замість вбудованого чат-бота чи хмарної генерації він відкриває весь редактор для зовнішнього AI-агента через локальний MCP-сервер. Будь-які дії агента — обрізання, ключові кадри, субтитри, зведення звуку, рендер чи створення анімованих оверлеїв на HTML/CSS/SVG/WebGL (Motifs) — застосовуються прямо на відкритому таймлайні під час відтворення з історією скасування, візуальним diff і прив'язаними до часу коментарями (Tacks). Архітектурно додаток поєднує Electron 44 + React 19, GPU-композитор PixiJS v8 (WebGPU/WebGL) з ідентичним пайплайном для прев'ю й експорту, Rust N-API ядро (`@weftcut/core`), опціональний нативний декодер libav (`@weftcut/native-decode`), спільний WASM-модуль математики `weftcut-eval` і легкий Go-бінарник `weftcut` для stdio MCP.",
+    "category": "AI-відеоредактор (NLE)",
+    "audience": [
+      "Відеомонтажери та автори відео, які хочуть делегувати рутинний монтаж своєму AI-агенту (Claude, Cursor, Codex)",
+      "Розробники та технічні креатори, які створюють кастомну моушн-графіку (Motifs) засобами HTML, CSS, SVG і WebGL",
+      "Інженери медіасистем, яких цікавить архітектура Electron + Rust N-API + PixiJS + WebCodecs + WASM",
+      "Користувачі macOS, Windows і Linux, які шукають безкоштовний локальний open-source відеоредактор без підписок"
+    ],
+    "tags": [
+      "TypeScript",
+      "Rust",
+      "Go",
+      "Electron",
+      "React",
+      "PixiJS",
+      "WebCodecs",
+      "MCP",
+      "FFmpeg",
+      "WASM",
+      "NLE"
+    ]
+  },
+  "features": [
+    {
+      "name": "Локальний MCP-сервер і Go-бінарник `weftcut` для повного керування редактором",
+      "summary": "Відкриває всі інструменти відеоредактора (монтаж, ключові кадри, субтитри, мікшування, Motifs, експорт) будь-якому MCP-клієнту без вбудованої LLM.",
+      "howItWorks": "У головному процесі Electron працює Streamable HTTP MCP-сервер на `127.0.0.1` (`src/main/mcp/server.ts`, `@modelcontextprotocol/sdk` + Express) із bearer-токеном у `<userData>/mcp_auth.json` (`auth.ts`). `mcpCatalog.ts` об'єднує TypeScript-інструменти мутацій таймлайну з Rust-інструментами аналізу та ресурсами (`native/src/mcp/`). Щоб CLI-клієнти могли підключатися через stdio навіть коли редактор закритий, постачається нативний Go-бінарник (`apps/desktop/cli/main.go`, `serve.go`, лише стандартна бібліотека), який проксує stdio-сесію в локальний HTTP-ендпоінт і надає команди `weftcut mcp`, `info`, `list-tools`, `print-config`.",
+      "files": [
+        "apps/desktop/src/main/mcp/server.ts",
+        "apps/desktop/src/main/mcp/mcpCatalog.ts",
+        "apps/desktop/src/main/mcp/auth.ts",
+        "apps/desktop/src/main/mcp/mutationTools.ts",
+        "apps/desktop/native/src/mcp/mod.rs",
+        "apps/desktop/cli/main.go",
+        "apps/desktop/cli/serve.go"
+      ],
+      "highlights": [
+        "Жодної зашитої моделі: редактор працює з підпискою Claude, Codex, Cursor або будь-якого іншого MCP-клієнта",
+        "Спільна функція `callClipComputeTool` обслуговує і UI-кнопки, і MCP-виклики агента"
+      ]
+    },
+    {
+      "name": "Аудит редагувань (Timeline Diff), сесії агента та Tacks",
+      "summary": "Робить кожну зміну AI-агента прозорою й оборотною: підсвічує додані/змінені/видалені фрагменти на таймлайні та дозволяє вести діалог у прив'язаних до часу нотатках (Tacks).",
+      "howItWorks": "`AgentActivityService` (`src/main/agent/activity.ts`) через `AsyncLocalStorage` відстежує кожен коміт агента в історію, автоматично маскує секрети в діагностиці, керує ексклюзивними робочими сесіями з чекпоінтами та транслює дельти змін в UI (Approve all / Revert all). `TackStore` (`tacks.ts`) разом із `rangePlayback.ts` фіксує, що саме відтворюється в обраному діапазоні часу; під час подальших правок Tack автоматично рухається за контентом і позначається як `outdated`, якщо вміст змінився (а при Undo знову стає актуальним).",
+      "files": [
+        "apps/desktop/src/main/agent/activity.ts",
+        "apps/desktop/src/main/agent/tacks.ts",
+        "apps/desktop/src/main/agent/rangePlayback.ts",
+        "apps/desktop/src/main/mcp/tackTools.ts",
+        "apps/desktop/src/main/companion/hub.ts"
+      ],
+      "highlights": [
+        "Зміни агента приземляються прямо на відкритий таймлайн навіть під час відтворення (жовтий — змінено, зелений — нове, червоний — видалено)",
+        "Tacks можна створювати як з боку агента (через MCP), так і вручну клавішею `N` на таймлайні"
+      ]
+    },
+    {
+      "name": "Motifs — програмована моушн-графіка (HTML / CSS / SVG / WebGL)",
+      "summary": "Перетворює вебкод на редаговані анімовані оверлеї (lower thirds, таймери, текстові ефекти, 3D-сцени), які AI-агент може писати з нуля під конкретну сцену.",
+      "howItWorks": "`CaptureHost` (`src/main/motif/captureHost.ts`) запускає приховане offscreen-вікно Electron з ізольованою схемою `motif:` (`protocol.ts`, CSP `default-src 'none'`), перехоплює системний годинник через Chrome DevTools Protocol і детерміновано захоплює кожен кадр за часом `tSec` і параметрами `props` з інспектора. Зчитування кешованих кадрів винесено в окремий utility-процес (`motif-reader-host.ts`) і запікається в Zstd-кеш у Rust (`native/src/motif_bake.rs`, `motif_runtime.rs`), тому скрабінг, прев'ю та експорт завжди видають ідентичні пікселі.",
+      "files": [
+        "apps/desktop/src/main/motif/captureHost.ts",
+        "apps/desktop/src/main/motif/protocol.ts",
+        "apps/desktop/src/main/motif/baking.ts",
+        "apps/desktop/src/main/motif-reader-host.ts",
+        "apps/desktop/src/renderer/render/sprite/MotifSprite.ts"
+      ],
+      "highlights": [
+        "Жорстка пісочниця без доступу до мережі гарантує відтворюваність і безпеку сторонніх Motif-пакетів",
+        "Підтримка параметричних пропсів (заголовки, кольори, шрифти, вирівнювання) прямо в інспекторі редактора"
+      ]
+    },
+    {
+      "name": "Єдиний GPU-композитор для прев'ю та експорту (PixiJS v8 + WebCodecs + 10-bit)",
+      "summary": "Гарантує піксельну відповідність між тим, що користувач бачить у прев'ю, і фінальним експортованим файлом (H.264, HEVC, AV1, ProRes до 10 біт).",
+      "howItWorks": "У рендерері працює `Compositor` на PixiJS v8 (WebGPU/WebGL) із рекурсивним композитингом вкладених груп і власних YUV→RGB шейдерів. Під час експорту Web Worker (`exportWorker.ts`) піднімає той самий `Compositor` на `OffscreenCanvas`, пакує кадри на GPU у планарний YUV (`PackYuvPlanar.ts` / `PackYuv420p10.ts`), читає їх через PBO і передає rawvideo-потоком у нативний Rust-приймач (`native/src/export/videosink.rs`) або в WebCodecs-енкодер. FFmpeg ніколи не композитить картинку — він лише кодує відеопотік і виконує stream-copy муксинг.",
+      "files": [
+        "apps/desktop/src/renderer/render/Compositor.ts",
+        "apps/desktop/src/renderer/render/worker/exportWorker.ts",
+        "apps/desktop/src/renderer/render/yuv/PackYuvPlanar.ts",
+        "apps/desktop/src/renderer/render/tenbit/PackYuv420p10.ts",
+        "apps/desktop/src/main/exportJobs.ts",
+        "apps/desktop/native/src/export/mod.rs",
+        "apps/desktop/native/src/export/videosink.rs"
+      ],
+      "highlights": [
+        "Один і той самий `Compositor` для інтерактивного прев'ю та фонового експорту без розбіжностей",
+        "Підтримка апаратних і програмних енкодерів H.264, HEVC, AV1 та ProRes до 10 біт"
+      ]
+    },
+    {
+      "name": "Актор єдиного запису (Single-Writer) і спільна Rust/WASM-математика `weftcut-eval`",
+      "summary": "Забезпечує детерміновану синхронізацію стану між UI, MCP-агентом і нативним експортом без гонок даних і дрейфу кадрів.",
+      "howItWorks": "Усі мутації проєкту (з UI чи MCP) серіалізуються через один TypeScript-актор у головному процесі (`src/main/state/actor.ts`) із замороженими знімками Immer (`setAutoFreeze(true)`), повною історією Undo/Redo, атомарним автозбереженням (`autosave.ts`) і диференціальною публікацією змін у рендерер (`projectPublication.ts`). Уся критична математика (прив'язка до сітки кадрів у мікросекундах через `i128`, криві Безьє ключових кадрів, траєкторії руху, аудіо-обвідні та ролі) написана один раз у `no_std`-сумісному Rust-крейті `weftcut-eval` (`native/eval/src/lib.rs`) і використовується одночасно нативно в Rust та як `wasm32` у JS/TS.",
+      "files": [
+        "apps/desktop/src/main/state/actor.ts",
+        "apps/desktop/src/main/state/router.ts",
+        "apps/desktop/src/main/state/autosave.ts",
+        "apps/desktop/src/renderer/state/projectPublication.ts",
+        "apps/desktop/native/eval/src/lib.rs"
+      ],
+      "highlights": [
+        "Rust-ядро залишається безстановим: отримує лише потрібний зріз проєкту й ніколи не мутує стан напряму",
+        "Золоті фікстури перевіряють 100% збіг математики між Rust і TypeScript/WASM"
+      ]
+    },
+    {
+      "name": "Нелінійний монтаж: A/B Roll, All Tracks, ключові кадри та аудіомікшер за ролями",
+      "summary": "Поєднує спрощений сюжетний режим A/B Roll із повноцінним багатодоріжковим таймлайном, редактором кривих і професійним зведенням аудіо за ролями.",
+      "howItWorks": "Інтерфейс побудовано на панелях Dockview (`panelRegistry.ts`), підтримує перемикання між A/B Roll (основний ряд, B-roll, субтитри та панель Playhead) і класичним All Tracks, ripple delete, лінкування кліпів, вкладені композиції, криві Безьє, motion paths і швидку палітру пошуку `Ctrl+K`. Аудіо автоматично конформується у 48 kHz f32; прев'ю мікшується у Web Audio, а експорт — у нативному Rust-мікшері (`native/src/audio/mix.rs`) з ролями (діалог, музика, SFX, озвучка), кросфейдами, панорамуванням і запеченими ефектами (`audioFx/baker.ts`).",
+      "files": [
+        "apps/desktop/src/renderer/workspace/panelRegistry.ts",
+        "apps/desktop/src/main/audioFx/baker.ts",
+        "apps/desktop/native/src/audio/mix.rs",
+        "apps/desktop/src/renderer/render/sprite/VideoClipSprite.ts"
+      ],
+      "highlights": [
+        "Ідентична логіка гейтінгу аудіоролей (`roleGate`) у прев'ю та експорті",
+        "Видалення пауз в один крок і живі індикатори рівнів за кожною роллю"
+      ]
+    },
+    {
+      "name": "Локальне та хмарне розуміння медіа: мовлення (STT/TTS), VLM-описи та детекція планів",
+      "summary": "Автоматично транскрибує аудіо, генерує озвучку, розбиває відео на сцени й описує кадри простою мовою, щоб AI-агент міг монтувати за змістом.",
+      "howItWorks": "У Rust-ядрі реалізовано симетричні trait-архітектури для мовлення (`native/src/speech/mod.rs`: `Transcriber` і `Synthesizer` для `whisper.cpp`, FunASR, OpenAI, ElevenLabs, довільних ендпоінтів + імпорт SRT/VTT/ASS) та візуального розуміння (`native/src/vlm/mod.rs`: `SceneDescriber` через `llama-mtmd-cli` sidecar або OpenAI-сумісний VLM-ендпоінт). Детекція змін кадрів (`native/src/jobs/shot/mod.rs`) і кеш описів віддають результати агенту через MCP-інструменти `transcribe_clip`, `describe_clip` та ресурси `media://`.",
+      "files": [
+        "apps/desktop/native/src/speech/mod.rs",
+        "apps/desktop/native/src/vlm/mod.rs",
+        "apps/desktop/native/src/jobs/shot/mod.rs"
+      ],
+      "highlights": [
+        "Завантаження локальних моделей (whisper.cpp, FunASR, llama-mtmd) відбувається за потреби без роздування інсталятора",
+        "Кешування описів сцен і транскриптів у мікросекундних таймкодах джерела"
+      ]
+    },
+    {
+      "name": "Нативне декодування, безпечне керування FFmpeg (`weftcut-reaper`) і пакети `.wcpk`",
+      "summary": "Прискорює декодування складних кодеків через опціональний libav-модуль, гарантує відсутність «завислих» процесів FFmpeg і пакує проєкти в один портативний файл.",
+      "howItWorks": "Окремий N-API адон `@weftcut/native-decode` (`native/decode/src/lib.rs`) ізолює залежність `ffmpeg-next` (LGPL), забезпечуючи програмне декодування на всіх ОС і D3D11 shared-texture GPU-прев'ю на Windows. Усі дочірні процеси FFmpeg проходять через `native/src/ffmpeg/mod.rs` із 60-секундним progress watchdog, а на macOS/Linux наглядач `weftcut-reaper` (`native/reaper/src/lib.rs`) коректно завершує їх у разі аварійного закриття додатку. `project_pack.rs` пакує папку проєкту разом із медіа й шрифтами в ZIP64-архів `.wcpk` зі збереженням `mtime`.",
+      "files": [
+        "apps/desktop/native/decode/src/lib.rs",
+        "apps/desktop/native/src/ffmpeg/mod.rs",
+        "apps/desktop/native/reaper/src/lib.rs",
+        "apps/desktop/native/src/commands/project_pack.rs"
+      ],
+      "highlights": [
+        "Чітке ліцензійне розділення FFmpeg: LGPL-бібліотеки in-process та GPL CLI як зовнішній sidecar",
+        "Атомарний запис `.wcpk` (через `.part` + rename) із підтримкою файлів понад 4 GiB"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "WeftCut — це багатопроцесна настільна система на Electron 44: головний процес (TypeScript) володіє авторитетним станом проєкту (Single-Writer Actor), автозбереженням, IPC-маршрутизацією, MCP-хостом та offscreen-вікнами Motif; у ньому ж завантажені Rust N-API адони `@weftcut/core` (фонові джоби, кеші, аудіомікшер, відео-сінк, STT/VLM, `.wcpk`) і опціональний `@weftcut/native-decode` (libav/D3D11). Рендерер (React 19 + Dockview) містить PixiJS v8 композитор, Web Audio прев'ю та Web Worker експорту. Окремий Go-бінарник `weftcut` забезпечує stdio MCP-міст для зовнішніх агентів.",
+    "entryPoints": [
+      {
+        "path": "apps/desktop/src/main/entry.ts",
+        "role": "Перша точка входу Electron main: реєстрація схем `weftcut-media:` і `motif:`, single-instance lock, перевірка застарілих конфігів і запуск `index.ts`."
+      },
+      {
+        "path": "apps/desktop/src/main/index.ts",
+        "role": "Основна ініціалізація головного процесу: завантаження `@weftcut/core`, актора проєкту, IPC-каналів, MCP-сервера та вікон."
+      },
+      {
+        "path": "apps/desktop/src/preload/index.ts",
+        "role": "Ізольований `contextBridge`-міст між рендерером і головним процесом (`api.backend.invoke`, підписка на події)."
+      },
+      {
+        "path": "apps/desktop/src/renderer/main.tsx",
+        "role": "Точка входу React 19 UI (Dockview, Zustand, i18next) і PixiJS-полотна прев'ю."
+      },
+      {
+        "path": "apps/desktop/native/src/lib.rs",
+        "role": "Кореневий модуль Rust N-API крейту `@weftcut/core` (`Backend.invoke` у `napi_backend.rs`)."
+      },
+      {
+        "path": "apps/desktop/cli/main.go",
+        "role": "Точка входу Go-бінарника `weftcut` (`mcp`, `info`, `list-tools`, `print-config`)."
+      }
+    ],
+    "components": [
+      {
+        "name": "Electron Main: актор стану, IPC та автозбереження",
+        "role": "Єдина точка валідації й мутації проєкту, історія Undo/Redo, маршрутизація команд між TS і Rust та атомарне збереження `project.wcpr`.",
+        "files": [
+          "apps/desktop/src/main/entry.ts",
+          "apps/desktop/src/main/index.ts",
+          "apps/desktop/src/main/state/actor.ts",
+          "apps/desktop/src/main/state/router.ts",
+          "apps/desktop/src/main/state/autosave.ts",
+          "apps/desktop/src/main/state/ts-actor-host.ts"
+        ]
+      },
+      {
+        "name": "MCP-хост, Agent UX та Go CLI",
+        "role": "Streamable HTTP MCP-сервер на loopback, аутентифікація, об'єднаний каталог TS+Rust інструментів, трекінг активності, Tacks і stdio-клієнт `weftcut`.",
+        "files": [
+          "apps/desktop/src/main/mcp/server.ts",
+          "apps/desktop/src/main/mcp/mcpCatalog.ts",
+          "apps/desktop/src/main/agent/activity.ts",
+          "apps/desktop/src/main/agent/tacks.ts",
+          "apps/desktop/native/src/mcp/mod.rs",
+          "apps/desktop/cli/main.go",
+          "apps/desktop/cli/serve.go"
+        ]
+      },
+      {
+        "name": "PixiJS-композитор, прев'ю та Export Worker",
+        "role": "WebGPU/WebGL рендер шарів, вкладених композицій, переходів, YUV-пакування (8/10-біт) і однаковий вивід у вікні прев'ю та `OffscreenCanvas` експорту.",
+        "files": [
+          "apps/desktop/src/renderer/render/Compositor.ts",
+          "apps/desktop/src/renderer/render/worker/exportWorker.ts",
+          "apps/desktop/src/renderer/render/yuv/PackYuvPlanar.ts",
+          "apps/desktop/src/renderer/render/tenbit/PackYuv420p10.ts",
+          "apps/desktop/src/renderer/state/projectPublication.ts"
+        ]
+      },
+      {
+        "name": "Рушій Motifs (CDP Capture & Frame Cache)",
+        "role": "Ізольований offscreen-рендеринг веб-оверлеїв із перехопленням годинника, utility-процес читання кадрів і Zstd-кешування.",
+        "files": [
+          "apps/desktop/src/main/motif/captureHost.ts",
+          "apps/desktop/src/main/motif/protocol.ts",
+          "apps/desktop/src/main/motif/baking.ts",
+          "apps/desktop/src/main/motif-reader-host.ts",
+          "apps/desktop/src/renderer/render/sprite/MotifSprite.ts"
+        ]
+      },
+      {
+        "name": "Rust-ядро (`@weftcut/core`), декодер і WASM-математика",
+        "role": "Фонові медіа-джоби, аудіомікшер, відео-сінк, STT/VLM-бекенди, нативний libav-декодер, reaper процесів FFmpeg і спільна математика `weftcut-eval`.",
+        "files": [
+          "apps/desktop/native/src/lib.rs",
+          "apps/desktop/native/src/napi_backend.rs",
+          "apps/desktop/native/src/audio/mix.rs",
+          "apps/desktop/native/src/export/videosink.rs",
+          "apps/desktop/native/src/speech/mod.rs",
+          "apps/desktop/native/src/vlm/mod.rs",
+          "apps/desktop/native/decode/src/lib.rs",
+          "apps/desktop/native/eval/src/lib.rs",
+          "apps/desktop/native/reaper/src/lib.rs"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Команда редагування надходить або з React UI через IPC (`backend:invoke`), або від зовнішнього AI-агента через `weftcut mcp` → Streamable HTTP MCP-сервер (`src/main/mcp/server.ts`).",
+      "2. Single-Writer Actor (`src/main/state/actor.ts`) валідує аргументи, застосовує мутацію на незмінному знімку проєкту (з математикою `weftcut-eval`), додає запис у History/AgentActivity та генерує `ChangeEvent`.",
+      "3. Рендерер отримує `evt:project:changed` як диференціальну публікацію (`projectPublication.ts`), оновлює лише змінені вузли в PixiJS `Compositor` і перемальовує прев'ю, а `autosave.ts` атомарно зберігає `project.wcpr`.",
+      "4. Для важких операцій (проксі, 48 kHz аудіо-конформ, хвильові форми, детекція планів, whisper.cpp/FunASR, VLM-описи) main передає потрібний зріз у Rust `@weftcut/core`, який повертає події завершення назад в актор.",
+      "5. Для Motif-шарів `CaptureHost` покадрово рендерить HTML/CSS/SVG/WebGL у прихованому вікні через CDP, кешує пікселі та передає їх у композитор прев'ю й експорту.",
+      "6. Під час експорту `exportWorker.ts` рендерить відеокадри тим самим `Compositor` на `OffscreenCanvas` і передає їх у нативний відео-сінк (FFmpeg), паралельно `native/src/audio/mix.rs` зводить звук, після чого обидві доріжки об'єднуються stream-copy муксингом без перекодування."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "package.json",
+      "role": "Кореневий npm workspace монорепозиторію зі скриптами `bootstrap`, `dev`, `build`, `test`, `e2e`, `package`."
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "role": "Залежності та скрипти Electron-додатку, збірки WASM, N-API адонів, Go CLI та перевірки MCP-каталогу."
+    },
+    {
+      "path": "apps/desktop/electron.vite.config.ts",
+      "role": "Конфігурація `electron-vite` для збірки main, preload, renderer і worker-бандлів."
+    },
+    {
+      "path": "apps/desktop/src/main/state/actor.ts",
+      "role": "Актор єдиного запису: валідація, історія, чекпоінти та всі доменні мутації проєкту."
+    },
+    {
+      "path": "apps/desktop/src/main/mcp/server.ts",
+      "role": "Хост MCP-сервера на localhost, маршрутизація інструментів, ресурсів і промптів для AI-агентів."
+    },
+    {
+      "path": "apps/desktop/src/main/agent/tacks.ts",
+      "role": "Сховище прив'язаних до часового діапазону коментарів (Tacks) із динамічною перевіркою актуальності."
+    },
+    {
+      "path": "apps/desktop/src/main/motif/captureHost.ts",
+      "role": "Offscreen-рушій детермінованого покадрового захоплення HTML/SVG/WebGL-оверлеїв через CDP."
+    },
+    {
+      "path": "apps/desktop/src/renderer/render/worker/exportWorker.ts",
+      "role": "Web Worker експорту, який запускає той самий PixiJS `Compositor` на `OffscreenCanvas`."
+    },
+    {
+      "path": "apps/desktop/native/Cargo.toml",
+      "role": "Rust workspace для `@weftcut/core`, `weftcut-eval`, `weftcut-conversion`, `weftcut-native-decode`, `weftcut-reaper` і `weftcut-d3d`."
+    },
+    {
+      "path": "apps/desktop/native/eval/src/lib.rs",
+      "role": "Спільна `no_std`-математика часової сітки, ключових кадрів і аудіо-обвідних (native + wasm32)."
+    },
+    {
+      "path": "apps/desktop/cli/main.go",
+      "role": "Нативний Go-бінарник `weftcut` для stdio MCP-транспорту та діагностики підключення."
+    },
+    {
+      "path": "docs/architecture.md",
+      "role": "Офіційна карта процесів, меж безпеки, принципів проєкту та індекс ADR."
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "Rust",
+      "Go",
+      "Electron",
+      "React",
+      "PixiJS v8",
+      "WebGPU / WebGL",
+      "WebCodecs",
+      "WebAssembly (wasm32)",
+      "napi-rs",
+      "MCP",
+      "FFmpeg"
+    ],
+    "runtimes": [
+      "Node.js 24.20.0",
+      "Electron 44",
+      "Rust >=1.88 (rust-toolchain.toml)",
+      "Go 1.27",
+      "FFmpeg (GPL sidecar + LGPL shared libs)"
+    ],
+    "packageManagers": [
+      "npm",
+      "Cargo",
+      "Go modules"
+    ],
+    "services": [
+      "Local Streamable HTTP MCP Server (127.0.0.1)",
+      "whisper.cpp / FunASR (локальний STT, опціонально)",
+      "llama-mtmd-cli (локальний VLM, опціонально)",
+      "Cloud STT/TTS/VLM провайдери (опціонально)"
+    ],
+    "envVars": []
+  }
+}

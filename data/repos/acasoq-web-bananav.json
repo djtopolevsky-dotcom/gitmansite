@@ -1,0 +1,361 @@
+{
+  "slug": "acasoq-web-bananav",
+  "repo": {
+    "fullName": "acasoq-web/BananaV",
+    "owner": "acasoq-web",
+    "name": "BananaV",
+    "url": "https://github.com/acasoq-web/BananaV",
+    "homepage": "https://bananav-editor.github.io/",
+    "description": "Безкоштовний open-source нелінійний відеоредактор для Windows, Linux і macOS, написаний з нуля на Rust: багатодоріжковий таймлайн, ефекти на всіх рівнях, хости OpenFX і VST 3/2, студійне аудіо, керування кольором ACES 1.3 та MCP-сервер для AI-агентів.",
+    "language": "Rust",
+    "license": "GPL-3.0",
+    "stars": 141,
+    "topics": [
+      "egui",
+      "gpl-3",
+      "nle",
+      "openfx",
+      "rust",
+      "video-editing",
+      "video-editor",
+      "vst3",
+      "wgpu"
+    ],
+    "defaultBranch": "main",
+    "commit": "b90f41337eba58b8db03ee62f15e49c3faadf15e",
+    "pushedAt": "2026-11-26T06:30:15Z",
+    "analyzedAt": "2026-12-05T16:12:00.000Z"
+  },
+  "summary": {
+    "headline": "Нелінійний відеоредактор у стилі VEGAS Pro, написаний з нуля на Rust (egui + wgpu) із 8-шаровою архітектурою, власними кодеками, ACES 1.3, хостами OpenFX/VST3, 267 GPU-ефектами та вбудованим MCP-сервером.",
+    "overview": "BananaV — це повноцінний десктопний відеоредактор (NLE) на Rust Edition 2024 із суворою 8-рівневою модульною архітектурою (~40 крейтів, контрольованих через `cargo xtask layers`, із забороною `unsafe_code` на рівні workspace). Замість покладання на важкі зовнішні фреймворки, проєкт реалізує власний рушій композитингу на CPU та GPU (`wgpu` / WGSL), власний OpenColorIO з ACES 1.3, 51 вбудований аудіоефект, 267 GPU-відеоефектів/переходів/генераторів (Banana Split), власні декодери/енкодери для ProRes, FLAC, WAV, EXR, PSD, DPX, MPEG-2 і DVD-Video, а також нативні хости OpenFX 1.5, VST 3 і VST 2 із 32-бітним мостом. Починаючи з v0.4.0, редактор містить CLI та JSON-RPC MCP-сервер, які дозволяють AI-агентам редагувати проєкти як у headless-режимі, так і наживо у відкритому вікні.",
+    "category": "Відеоредактор (NLE)",
+    "audience": [
+      "Відеомонтажери, які шукають швидкий open-source редактор із класичним доріжковим робочим процесом у стилі VEGAS Pro",
+      "Саунд-дизайнери та колористи, яким потрібні VST 3/2 плагіни, 5.1 surround, EBU R 128 та ACES 1.3",
+      "Користувачі OpenFX-плагінів і творці відео, яким потрібен експорт/імпорт `.veg`, OTIO, FCPXML і XMEML",
+      "Rust-розробники та користувачі AI-агентів (Claude Desktop, Claude Code), що автоматизують монтаж через CLI або MCP"
+    ],
+    "tags": [
+      "Rust",
+      "NLE",
+      "egui",
+      "wgpu",
+      "WGSL",
+      "OpenFX",
+      "VST3",
+      "ACES",
+      "OCIO",
+      "MCP",
+      "VEGAS"
+    ]
+  },
+  "features": [
+    {
+      "name": "Доріжковий таймлайн у стилі VEGAS Pro та цілочисельна точність часу (`Tick`)",
+      "summary": "Забезпечує нелінійний монтаж із подіями на відео- та аудіодоріжках, ефектами на 4 рівнях (медіа, подія, доріжка, вихід), Pan/Crop, масками, мультикамерою та вкладеними проєктами.",
+      "howItWorks": "`crates/core/src/time.rs` представляє кожну мить як `Tick(i64)` із роздільністю `254_016_000_000` тіків на секунду (2¹² · 3⁴ · 5⁶ · 7²), тому тривалості кадрів (23.976–120 fps), семплів (8–192 kHz) і контейнерних timescale діляться націло без накопичення похибок округлення. Модель проєкту (`crates/timeline/src/model.rs`, `commands.rs`, `history.rs`) підтримує ripple editing, групи, дублі (takes), мультикамерний монтаж (`multicam.rs`), 2D/3D Pan/Crop (`pancrop.rs`), обвідні та повну історію Undo/Redo.",
+      "files": [
+        "crates/core/src/time.rs",
+        "crates/timeline/src/lib.rs",
+        "crates/timeline/src/model.rs",
+        "crates/timeline/src/commands.rs",
+        "crates/timeline/src/history.rs",
+        "crates/timeline/src/pancrop.rs",
+        "crates/timeline/src/multicam.rs"
+      ],
+      "highlights": [
+        "1 `i64` тік охоплює ±420 днів без дрейфу на дробових частотах на кшталт 29.97 fps",
+        "Локалізація інтерфейсу на 21 мову, включно з українською (`crates/ui-egui/src/i18n/uk.rs`)"
+      ]
+    },
+    {
+      "name": "GPU/CPU-композитинг (`wgpu` / WGSL) і 267 ефектів Banana Split",
+      "summary": "Виконує 32-бітний float-композитинг на відеокарті (Direct3D 12, Vulkan, OpenGL) із побітово узгодженим CPU-фолбеком та постачає сотні вбудованих відеоефектів, переходів і генераторів.",
+      "howItWorks": "Сцена формується єдиним описом і малюється або референсним CPU-композитором (`crates/render/`), або на відеокарті через `crates/gpu/src/compositor.rs` з пулом перевикористання 4K-буферів і прямим пакуванням NV12/P010 YUV. Пакет Banana Split (`crates/banana/`) описує 147 відеоефектів, 38 генераторів і 82 переходи через граф WGSL-ядер (`kernels/*.wgsl`): на GPU вони виконуються напряму (`compositor/banana.rs`), а генератор `crates/banana/gen/gen.rs` компілює ці самі шейдери в Rust для CPU, щоб прев'ю будь-якої якості збігалося з рендером. Окремо `crates/effects/` містить ~120 класичних ефектів, 62 GL Transitions (через власний GLSL→WGSL транслятор `glsl/`), стабілізацію, трекінг і optical flow.",
+      "files": [
+        "crates/gpu/src/compositor.rs",
+        "crates/gpu/src/compositor/banana.rs",
+        "crates/render/src/lib.rs",
+        "crates/banana/src/lib.rs",
+        "crates/banana/gen/gen.rs",
+        "crates/effects/src/lib.rs",
+        "crates/effects/src/glsl/mod.rs",
+        "crates/effects/src/optical_flow.rs"
+      ],
+      "highlights": [
+        "Один WGSL-код виконується на GPU і транслюється в Rust для CPU без розбіжностей у зображенні",
+        "Підтримка 8-бітного (full/video levels) і 32-бітного лінійного float-композитингу"
+      ]
+    },
+    {
+      "name": "Власний OpenColorIO, ACES 1.3 і панель корекції кольору",
+      "summary": "Надає професійне керування кольором (ACES 1.2/1.3, 45 view-трансформів, `.cube` LUT, відеоскопи) без зовнішньої C++-бібліотеки OpenColorIO.",
+      "howItWorks": "Крейт `crates/ocio/` містить власний парсер YAML-конфігурацій OpenColorIO v1/v2, процесор перетворень (`processor.rs`, `ops.rs`), реалізацію ACES 1.3 RRT, SDR ODT і Looks (`aces.rs`) та вбудовану конфігурацію `configs/bananav-aces-1.3.ocio`. Кожен крок перетворення має відповідний GPU-шейдер у `bv-gpu`, а панель корекції (`crates/effects/src/color_grading.rs`) об'єднує колірні колеса, криві, HSL, рівні, баланс білого та експорт LUT.",
+      "files": [
+        "crates/ocio/src/lib.rs",
+        "crates/ocio/src/aces.rs",
+        "crates/ocio/configs/bananav-aces-1.3.ocio",
+        "crates/effects/src/color_grading.rs"
+      ],
+      "highlights": [
+        "Вбудована конфігурація ACES 1.3 (ACES2065-1 / ACEScg) прямо в бінарнику редактора",
+        "Підтримка Apple Log, камерних LUT і коректної обробки відеодіапазонів"
+      ]
+    },
+    {
+      "name": "Хости OpenFX 1.5, VST 3 / VST 2, ізоляція збоїв і 32-бітний міст",
+      "summary": "Запускає сторонні відеоплагіни OpenFX та аудіоплагіни VST 3 / VST 2 (включно з 32-бітними) і дозволяє експортувати власні ефекти BananaV як `BananaV.ofx` для DaVinci Resolve, Natron чи Nuke.",
+      "howItWorks": "`crates/ofx/` реалізує хост OpenFX 1.5 із 16 MB стеком для рендер-потоків і C/Rust-гардами (`guard.rs`), які перехоплюють аварійні збої плагінів і вимикають проблемний плагін замість падіння редактора; сканування плагінів відбувається в окремому дочірньому процесі. `crates/vst3/` і `crates/vst2/` реалізують ABI плагінів без стороннього SDK, а `apps/bridge32/` запускає 32-бітні (i686) VST-модулі в окремому процесі через `crates/bridge/`. Зворотний бандл `apps/ofx-bundle/src/lib.rs` експортує `OfxGetNumberOfPlugins`/`OfxGetPlugin` для сторонніх OFX-хостів.",
+      "files": [
+        "crates/ofx/src/lib.rs",
+        "crates/ofx/src/registry.rs",
+        "crates/ofx/src/guard.rs",
+        "crates/vst3/src/lib.rs",
+        "crates/vst2/src/lib.rs",
+        "crates/bridge/src/lib.rs",
+        "apps/bridge32/src/main.rs",
+        "apps/ofx-bundle/src/lib.rs"
+      ],
+      "highlights": [
+        "Крах стороннього OFX чи VST плагіна ізолюється гардом і не закриває проєкт",
+        "Власні ефекти `bv-effects` і `bv-banana` самі написані як OpenFX-плагіни"
+      ]
+    },
+    {
+      "name": "Студійний аудіомікшер, 51 ефект, 5.1 surround і EBU R 128",
+      "summary": "Пропонує повноцінну мікшерну консоль із шинами, призначуваними ланцюгами ефектів, автоматизацією, 5.1-панорамуванням, автодакінгом і вимірюванням гучності.",
+      "howItWorks": "`crates/mixer/src/lib.rs` змішує аудіо з точністю до окремого семпла на рівні кліпів, доріжок, шин, призначуваних FX-ланцюгів і Master-шини, підтримуючи зміну швидкості прев'ю зі збереженням висоти голосу (`stretch.rs`). Вбудований набір (`crates/mixer/src/fx/`) налічує 51 аудіоефект (еквалайзери, динаміка, реверберація, ділеї, модуляція, реставрація), плюс вимірювач гучності EBU R 128 (`loudness.rs`) і детектор темпу та бітів (`beats.rs`).",
+      "files": [
+        "crates/mixer/src/lib.rs",
+        "crates/mixer/src/fx/mod.rs",
+        "crates/mixer/src/loudness.rs",
+        "crates/mixer/src/beats.rs"
+      ],
+      "highlights": [
+        "Звуковий годинник виступає майстром синхронізації під час відтворення в `crates/engine/`",
+        "Вбудована підтримка MIDI-контролерів (Mackie Control) і запису живого звуку"
+      ]
+    },
+    {
+      "name": "Власні медіаформати на Rust, апаратні кодеки та Smart Rendering",
+      "summary": "Читає й записує широкий спектр професійних форматів власним Rust-кодом та використовує апаратне декодування/кодування ОС (Media Foundation, FFmpeg, CUDA).",
+      "howItWorks": "Рівні 0–1 воркспейсу містять власні реалізації для ProRes (`crates/prores/`), зображень PNG/JPEG/TIFF/OpenEXR/DPX/PSD/DDS/TGA/SVG (`crates/image/`), аудіо WAV/Wave64/AIFF/FLAC/AC-3 (`crates/wav/`, `crates/flac/`), а також власний MPEG-2/MPEG-1 енкодер (`crates/mpeg2/`). Системні відеокодеки (H.264, HEVC, AV1) підключаються через `crates/mf/` (Media Foundation на Windows, FFmpeg на Linux/macOS). Під час фінального рендеру `crates/engine/src/render/smart.rs` копіює незмінені фрагменти без перекодування.",
+      "files": [
+        "crates/media/src/files.rs",
+        "crates/mf/src/lib.rs",
+        "crates/prores/src/lib.rs",
+        "crates/image/src/lib.rs",
+        "crates/wav/src/lib.rs",
+        "crates/flac/src/lib.rs",
+        "crates/engine/src/render/mod.rs",
+        "crates/engine/src/render/smart.rs"
+      ],
+      "highlights": [
+        "Окремі чисті крейти для EXR, DPX, PSD, ProRes, FLAC і WAV без зв'язування з великими C-бібліотеками",
+        "Проксі-медіа, пререндер ділянок і автоповорот вертикальних відео зі смартфонів"
+      ]
+    },
+    {
+      "name": "Обмін проєктами (`.veg`, OTIO, FCPXML, XMEML, EDL), DVD/CD та захоплення екрана",
+      "summary": "Імпортує й експортує таймлайни з VEGAS Pro та інших NLE, записує оптичні диски й захоплює екрани, вікна та вебкамери.",
+      "howItWorks": "У `crates/timeline/` реалізовано парсери й генератори для бінарних RIFF-проєктів `.veg` (`veg/mod.rs` — доріжки, події, переходи, Pan/Crop, шини, ключові кадри), OpenTimelineIO (`.otio`, `.otioz`, `.otiod` у `otio/mod.rs`), Final Cut Pro 7 XML (`xmeml/mod.rs`), FCPXML та EDL (`interchange.rs`). Крім того, `crates/dvd/` і `crates/mpeg2/` формують образи DVD-Video й аудіо-CD, а `crates/engine/src/capture.rs` забезпечує запис дисплеїв, вікон, камер і системного звуку.",
+      "files": [
+        "crates/timeline/src/veg/mod.rs",
+        "crates/timeline/src/otio/mod.rs",
+        "crates/timeline/src/xmeml/mod.rs",
+        "crates/timeline/src/interchange.rs",
+        "crates/dvd/src/lib.rs",
+        "crates/mpeg2/src/lib.rs",
+        "crates/engine/src/capture.rs"
+      ],
+      "highlights": [
+        "Нативна підтримка відкриття й збереження `.veg`-проєктів VEGAS Pro",
+        "Вбудований авторінг DVD-Video (VOB/IFO) і запис оптичних носіїв"
+      ]
+    },
+    {
+      "name": "Командний рядок (`bananav-cli`) і MCP-сервер для AI-агентів",
+      "summary": "Дозволяє скриптам та AI-агентам (Claude Desktop, Claude Code) керувати проєктами, ефектами, ключовими кадрами, рендером і переглядати кадри як зображення.",
+      "howItWorks": "`crates/ui-egui/src/agents/mcp.rs` реалізує JSON-RPC 2.0 MCP-сервер (ревізії `2024-11-05` — `2025-11-25`) поверх stdin/stdout, а `cli.rs` — команди `info`, `render`, `frame`, `templates`, `effects`, `tools`, `call`, `run` із JSON-виводом. Підтримуються два режими: **headless** (автономна робота з файлами проєкту без вікна) і **live** (`--live` через локальний сокет `127.0.0.1` з ключем у `link.rs`), де кожна правка стає кроком Undo, а збереження, рендер і відкриття файлу чекають підтвердження користувача. Для складних змін доступні `project_json` і RFC 6902 `patch_project`.",
+      "files": [
+        "crates/ui-egui/src/agents/mod.rs",
+        "crates/ui-egui/src/agents/mcp.rs",
+        "crates/ui-egui/src/agents/cli.rs",
+        "crates/ui-egui/src/agents/link.rs",
+        "apps/cli/src/main.rs",
+        "docs/agents.md"
+      ],
+      "highlights": [
+        "Живе підключення `--live` до відкритого вікна з діалогом підтвердження для запису й рендеру",
+        "Інструмент `preview_frame` повертає агенту візуальний кадр таймлайну для самоперевірки"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "BananaV організований як монолітний Cargo workspace із суворою 8-рівневою ієрархією залежностей (від шару 0 `bv-core` до шару 7 `apps/*`), яку перевіряє `cargo xtask layers`. Нижні шари інкапсулюють час, кодеки, колір і плагінні хости; середні реалізують модель таймлайну, джерела медіа, CPU/GPU композитори та аудіомікшер; верхні поєднують playback/render-рушій (`bv-engine`), інтерфейс на `egui`/`egui_dock` (`bv-ui-egui`), CLI/MCP та кінцеві бінарники.",
+    "entryPoints": [
+      {
+        "path": "apps/bananav/src/main.rs",
+        "role": "Головний бінарник редактора: розгалужує запуск між дочірнім OFX-сканером, CLI/MCP-режимом без вікна та GUI `bv_ui_egui::run()`."
+      },
+      {
+        "path": "apps/cli/src/main.rs",
+        "role": "Консольна обгортка `bananav-cli` для термінала (на Windows проксує stdin/stdout/stderr у GUI-підсистему `bananav.exe --cli`)."
+      },
+      {
+        "path": "apps/ofx-bundle/src/lib.rs",
+        "role": "Точка входу C ABI (`OfxGetNumberOfPlugins`, `OfxGetPlugin`) для складання ефектів BananaV як `BananaV.ofx`."
+      },
+      {
+        "path": "apps/bridge32/src/main.rs",
+        "role": "32-бітний (i686) процес-міст `bananav-bridge32` для сканування й запуску 32-бітних плагінів VST 2 та VST 3."
+      },
+      {
+        "path": "xtask/src/main.rs",
+        "role": "Внутрішній інструмент розробки й CI: перевірка шарів (`layers`), форматування, лінти, тести та генерація CPU-коду з WGSL."
+      }
+    ],
+    "components": [
+      {
+        "name": "Фундамент, кодеки, колір та плагінні хости (шари 0–1)",
+        "role": "Точний час у тіках (`bv-core`), власні медіаформати (`bv-prores`, `bv-image`, `bv-wav`, `bv-flac`, `bv-mpeg2`, `bv-dvd`), системні кодеки (`bv-mf`), OpenColorIO/ACES (`bv-ocio`) та хости OpenFX / VST3 / VST2.",
+        "files": [
+          "crates/core/src/time.rs",
+          "crates/ocio/src/lib.rs",
+          "crates/ofx/src/lib.rs",
+          "crates/vst3/src/lib.rs",
+          "crates/mf/src/lib.rs",
+          "crates/prores/src/lib.rs"
+        ]
+      },
+      {
+        "name": "Модель проєкту та інтеробмін (шар 2)",
+        "role": "Доріжки, події, ключові кадри, шини, мультикамера, історія команд, а також імпорт/експорт `.veg`, OTIO, XMEML, FCPXML і EDL.",
+        "files": [
+          "crates/timeline/src/lib.rs",
+          "crates/timeline/src/model.rs",
+          "crates/timeline/src/veg/mod.rs",
+          "crates/timeline/src/otio/mod.rs",
+          "crates/timeline/src/interchange.rs"
+        ]
+      },
+      {
+        "name": "Ефекти та GPU/CPU-композитинг (шари 2–4)",
+        "role": "Бібліотеки ефектів `bv-effects` і `bv-banana` (WGSL + згенерований CPU Rust), референсний CPU-композитор `bv-render`, wgpu-композитор `bv-gpu` та аудіомікшер `bv-mixer`.",
+        "files": [
+          "crates/banana/src/lib.rs",
+          "crates/effects/src/lib.rs",
+          "crates/render/src/lib.rs",
+          "crates/gpu/src/compositor.rs",
+          "crates/mixer/src/lib.rs"
+        ]
+      },
+      {
+        "name": "Рушій відтворення, прев'ю та рендеру (шар 5)",
+        "role": "Аудіо-ведене відтворення, фоновий прев'ю-потік, проксі, пререндер, smart rendering, трекінг руху та захоплення екрана/камери.",
+        "files": [
+          "crates/engine/src/lib.rs",
+          "crates/engine/src/playback.rs",
+          "crates/engine/src/render/mod.rs",
+          "crates/engine/src/render/smart.rs",
+          "crates/engine/src/capture.rs"
+        ]
+      },
+      {
+        "name": "Інтерфейс egui, докінг та AI-агенти (шари 6–7)",
+        "role": "Док-панелі таймлайну, прев'ю, мікшера, корекції кольору, інтернаціоналізація, а також вбудований CLI і MCP-сервер (headless і `--live`).",
+        "files": [
+          "crates/ui-egui/src/lib.rs",
+          "crates/ui-egui/src/app.rs",
+          "crates/ui-egui/src/dock.rs",
+          "crates/ui-egui/src/timeline/mod.rs",
+          "crates/ui-egui/src/agents/mcp.rs",
+          "crates/ui-egui/src/agents/cli.rs"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач у GUI (`bv-ui-egui`), CLI (`bananav-cli`) або AI-агент через MCP (`agents/mcp.rs`) виконує команду редагування, яка атомарно змінює `Project` у `bv-timeline` і записується в `History`.",
+      "2. Під час відтворення `bv-engine` (`playback.rs`) робить аудіогодинник майстром: окремий потік мікшує аудіоблоки в `bv-mixer` (із вбудованими FX та VST 3/2) і подає їх на аудіопристрій, а поточна позиція відео слідує за лічильником відтворених семплів.",
+      "3. Для кожного потрібного моменту часу `bv-timeline` формує `FrameScene`, а `bv-media` читає кадри з власних декодерів або системних кодеків (`bv-mf`).",
+      "4. `bv-gpu` (через `wgpu` на D3D12/Vulkan/OpenGL) або фолбек `bv-render` (CPU) переводить кадри в робочий колірний простір (`bv-ocio`), застосовує Pan/Crop, ланцюги OpenFX / Banana Split ефектів і переходи.",
+      "5. Для прев'ю фінальний кадр повертається через view-трансформ у RGBA 8-bit (із перевикористанням буферів) у вікно `egui`; під час експорту (`engine/src/render/`) кадри пакуються в NV12/P010 або лінійний формат, кодуються (або копіюються через Smart Rendering) і муксуються в MP4, MOV, ProRes, послідовність зображень чи DVD/CD."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "Cargo.toml",
+      "role": "Корінь Cargo workspace (~40 крейтів), опис 8 архітектурних шарів, профілі збірки та глобальна заборона `unsafe_code`."
+    },
+    {
+      "path": "apps/bananav/src/main.rs",
+      "role": "Головна точка входу BananaV: GUI, headless CLI/MCP та ізольований дочірній сканер плагінів."
+    },
+    {
+      "path": "crates/core/src/time.rs",
+      "role": "Базовий тип `Tick` (254,016,000,000 тіків/с) для абсолютно точних обчислень таймлайну."
+    },
+    {
+      "path": "crates/timeline/src/model.rs",
+      "role": "Повна модель проєкту: доріжки, події, медіа, шини, обвідні, колірні налаштування й маркери."
+    },
+    {
+      "path": "crates/gpu/src/compositor.rs",
+      "role": "GPU-композитор на `wgpu`, пайплайн ефектів, керування пам'яттю відеокарти та вивід у Display/Linear/YUV420."
+    },
+    {
+      "path": "crates/banana/src/lib.rs",
+      "role": "Пакет Banana Split: 267 відеоефектів, переходів і генераторів із єдиних WGSL-ядер."
+    },
+    {
+      "path": "crates/ocio/src/lib.rs",
+      "role": "Власна Rust-реалізація OpenColorIO та вбудований пайплайн керування кольором ACES 1.3."
+    },
+    {
+      "path": "crates/ofx/src/lib.rs",
+      "role": "Хост OpenFX 1.5 із краш-гардами для сторонніх і вбудованих відеоплагінів."
+    },
+    {
+      "path": "crates/vst3/src/lib.rs",
+      "role": "Хост VST 3 (із підтримкою 32-бітного мосту та ізоляцією збоїв) без стороннього SDK."
+    },
+    {
+      "path": "crates/mixer/src/lib.rs",
+      "role": "Семплово-точний аудіомікшер, шини, 51 вбудований аудіоефект, 5.1 surround і EBU R 128."
+    },
+    {
+      "path": "crates/ui-egui/src/agents/mcp.rs",
+      "role": "Вбудований JSON-RPC 2.0 MCP-сервер для AI-агентів (режими headless та `--live`)."
+    },
+    {
+      "path": "docs/architecture.md",
+      "role": "Детальна документація архітектури, шарів крейтів, композитингу, кольору, плагінів та інтерфейсу."
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Rust",
+      "egui",
+      "wgpu",
+      "WGSL",
+      "OpenFX 1.5",
+      "VST 3 / VST 2",
+      "OpenColorIO / ACES 1.3",
+      "MCP"
+    ],
+    "runtimes": [
+      "Rust >=1.95 (Edition 2024)",
+      "Direct3D 12 / Vulkan / OpenGL (wgpu)",
+      "Media Foundation (Windows) / FFmpeg (Linux, macOS)"
+    ],
+    "packageManagers": [
+      "Cargo"
+    ],
+    "services": [
+      "Local stdio MCP Server (`bananav mcp` / `--live`)",
+      "32-bit Plug-in Bridge (`bananav-bridge32`)"
+    ],
+    "envVars": []
+  }
+}

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenMontageInc/OpenMontage — опис функцій і архітектури</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">Агентні студії та автоматизація відеовиробництва</p>
+      <h1>OpenMontageInc/OpenMontage</h1>
+      <p class="lead">Агентна система повного циклу відеовиробництва з 12 YAML-пайплайнами, 180+ інструментами, живим сторібордом Backlot, подвійним рендером Remotion/HyperFrames і рушієм Ink Theater</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: World&#39;s first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge files. Turn your AI coding assistant into a full video production studio.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: AGPL-3.0</span>
+        <span class="badge">★ 85 708</span>
+        <span class="badge">Гілка: main @ ba0f204</span>
+        <span class="badge">Проаналізовано: 5 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/OpenMontageInc/OpenMontage" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://www.openmontage.video/" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>OpenMontage — відкрита система агентного відеовиробництва (AGPL-3.0), яка перетворює AI-асистента програмування (Claude Code, Cursor, Copilot, Windsurf, Codex) на повноцінну відеостудію без окремого Python-оркестратора та без викликів загальних LLM API у рантаймі: сам кодинг-асистент виступає площиною керування. Агент читає YAML-маніфести 12 виробничих пайплайнів (`pipeline_defs/`), слідує покроковим режисерським інструкціям (`skills/pipelines/`) і 93 зовнішнім технічним навичкам (`.agents/skills/`), викликає автоматично виявлені Python-інструменти (`tools/`), фіксує стан у JSON-чекпоїнтах і проходить гейти затвердження на локальній живій дошці Backlot (FastAPI + SSE). Система працює як із хмарними провайдерами (fal.ai, Kling, Veo, Sora, ElevenLabs, HeyGen, Suno, Atlas Cloud), так і повністю без API-ключів — через локальний Piper TTS, CLIP-пошук реальних архівних кадрів (Archive.org, NASA, Wikimedia), локальні GPU-моделі, Remotion, HyperFrames і детермінований рушій мальованої анімації Ink Theater.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники й контент-команди, які створюють експлейнери, трейлери, документальні монтажі та продуктові ролики через Claude Code, Cursor чи Codex</li>
+            <li>Креатори, яким потрібен прозорий контроль бюджету, затвердження сценарію та візуального сторіборду (Backlot) до фінального рендеру</li>
+            <li>Інженери мультимедійних AI-систем, яких цікавить агентна оркестрація без окремого LLM-рантайму, автореєстр інструментів і мультипровайдерна маршрутизація</li>
+            <li>Автори безкоштовних/локальних пайплайнів, які поєднують Piper TTS, відкриті відеоархіви, Remotion, HyperFrames, Blender і Ink Theater</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#agentic-video</span><span class="tag">#video-production</span><span class="tag">#remotion</span><span class="tag">#hyperframes</span><span class="tag">#ffmpeg</span><span class="tag">#python</span><span class="tag">#fastapi</span><span class="tag">#gsap</span><span class="tag">#open-source</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Агентна оркестрація, 12 YAML-пайплайнів і тришарова система навичок</h3>
+              </div>
+              <p>Жодного Python-оркестратора: агент керує всіма 9 етапами виробництва за валідованими YAML-маніфестами, JSON-чекпоїнтами та 700+ файлами знань.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Кожен запит проходить через `pipeline_defs/*.yaml` (`animated-explainer`, `animation`, `avatar-spokesperson`, `character-animation`, `cinematic`, `clip-factory`, `documentary-montage`, `hybrid`, `localization-dub`, `podcast-repurpose`, `screen-demo`, `talking-head`), які валідуються `lib/pipeline_loader.py` проти `schemas/pipelines/pipeline_manifest.schema.json`. Агент іде по стадіях `research → proposal → idea → script → scene_plan → assets → edit → compose → publish`, читає режисерський скіл у `skills/pipelines/` і технічні правила Layer 3 у `.agents/skills/` (93 директорії: FLUX, Manim, GSAP, Three.js, Remotion, HyperFrames, FFmpeg, ComfyUI тощо), а `lib/checkpoint.py` записує артефакти й append-only `decision_log`.</div>
+              <ul class="clean-list">
+                <li>Правило «Rule Zero» забороняє імпровізовані ad-hoc скрипти: кожен проєкт проходить preflight, чекпоїнти, самоперевірку та затвердження користувача</li>
+                <li>Append-only аудит `decision_log` відстежує зміну голосів, моделей і рантаймів за парою `(category, subject)` із позначкою `revised`</li>
+                <li>Візуальні плейбуки стилів (`styles/*.yaml`, `styles/playbook_loader.py`) задають узгоджену естетику для різних жанрів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/AGENT_GUIDE.md" target="_blank" rel="noreferrer">AGENT_GUIDE.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/docs/ARCHITECTURE.md" target="_blank" rel="noreferrer">docs/ARCHITECTURE.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/pipeline_loader.py" target="_blank" rel="noreferrer">lib/pipeline_loader.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/checkpoint.py" target="_blank" rel="noreferrer">lib/checkpoint.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/pipeline_defs/animated-explainer.yaml" target="_blank" rel="noreferrer">pipeline_defs/animated-explainer.yaml</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/pipeline_defs/cinematic.yaml" target="_blank" rel="noreferrer">pipeline_defs/cinematic.yaml</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/pipeline_defs/documentary-montage.yaml" target="_blank" rel="noreferrer">pipeline_defs/documentary-montage.yaml</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/pipeline_defs/character-animation.yaml" target="_blank" rel="noreferrer">pipeline_defs/character-animation.yaml</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/schemas/pipelines/pipeline_manifest.schema.json" target="_blank" rel="noreferrer">schemas/pipelines/pipeline_manifest.schema.json</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/skills/INDEX.md" target="_blank" rel="noreferrer">skills/INDEX.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Backlot — живий локальний сторіборд із гейтами затвердження та реплеєм</h3>
+              </div>
+              <p>Read-only FastAPI + SSE вебдошка на 127.0.0.1, яка в реальному часі візуалізує етапи, сценарій, контакт-аркуш дублів, витрати й історію рішень із файлів проєкту.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `backlot/server.py` запускає локальний FastAPI-сервер із `TrustedHostMiddleware` (захист від DNS rebinding), а `watchfiles` відстежує зміни в `projects/` і сповіщає підписників через `ChangeHub` (SSE) без жодного запису в теки проєктів. Стан дошки (`backlot/state.py`) детерміновано будується з `project.json`, `checkpoint_&lt;stage&gt;.json`, `artifacts/script.json`, `scene_plan × asset_manifest` та `events.jsonl`. Дошка підтримує групування епізодів у серії (`series`), зупинку на гейтах затвердження та повний покадровий `REPLAY RUN` за таймстемпами.</div>
+              <ul class="clean-list">
+                <li>Жодної додаткової звітності від агента — дошка автоматично підтягує все, що пайплайн уже пише на диск</li>
+                <li>Візуальний контакт-аркуш показує дублі, промпти, вартість кожного асету та оцінки якості до запуску фінального рендеру</li>
+                <li>Команда `python scripts/backlot_simulate_run.py` дозволяє переглянути живу симуляцію повного виробництва за ~1 хвилину</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/backlot/README.md" target="_blank" rel="noreferrer">backlot/README.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/backlot/__main__.py" target="_blank" rel="noreferrer">backlot/__main__.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/backlot/server.py" target="_blank" rel="noreferrer">backlot/server.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/backlot/state.py" target="_blank" rel="noreferrer">backlot/state.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/events.py" target="_blank" rel="noreferrer">lib/events.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/scripts/backlot_simulate_run.py" target="_blank" rel="noreferrer">scripts/backlot_simulate_run.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Автореєстр 180+ інструментів, 7-вимірний вибір провайдерів і бюджетний контроль</h3>
+              </div>
+              <p>Єдиний контракт `BaseTool` із автовиявленням через `pkgutil`, динамічним рейтингом провайдерів та циклом бюджету `estimate → reserve → reconcile`.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `tools/tool_registry.py` автоматично сканує пакет `tools/` (10 категорій: 33 відеопровайдери, 29 генераторів зображень і 3D, 18 TTS, 6 музичних генераторів, 17 відкритих відеоархівів, аватари, аналіз, покращення) і формує живі `support_envelope()` та `provider_menu()`. Селектори (`tts_selector`, `image_selector`, `video_selector`) разом із `tools/provider_routing.py` оцінюють доступних провайдерів за 7 вимірами (відповідність задачі, якість, контроль, надійність, вартість, затримка, неперервність) і підтримують fallback-ланцюжки. `tools/cost_tracker.py` резервує бюджет до платного виклику, вимагає підтвердження для нових платних інструментів і звіряє фактичні витрати в `cost_log.json`.</div>
+              <ul class="clean-list">
+                <li>Двопровайдерний принцип: кожна ключова можливість має і хмарні API, і безкоштовні локальні/відкриті альтернативи</li>
+                <li>Повна робота без жодного API-ключа: Piper TTS + Archive.org/NASA/Wikimedia + Remotion/HyperFrames + FFmpeg</li>
+                <li>Опційна локальна GPU-генерація відео (`make install-gpu`: Wan 2.2/2.1, Hunyuan 1.5, LTX-2, CogVideo) і підтримка ComfyUI</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/base_tool.py" target="_blank" rel="noreferrer">tools/base_tool.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/tool_registry.py" target="_blank" rel="noreferrer">tools/tool_registry.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/provider_routing.py" target="_blank" rel="noreferrer">tools/provider_routing.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/provider_pricing.py" target="_blank" rel="noreferrer">tools/provider_pricing.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/cost_tracker.py" target="_blank" rel="noreferrer">tools/cost_tracker.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/video/video_selector.py" target="_blank" rel="noreferrer">tools/video/video_selector.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/graphics/image_selector.py" target="_blank" rel="noreferrer">tools/graphics/image_selector.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/audio/tts_selector.py" target="_blank" rel="noreferrer">tools/audio/tts_selector.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/docs/PROVIDERS.md" target="_blank" rel="noreferrer">docs/PROVIDERS.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Подвійний рушій композиції (Remotion + HyperFrames) та режими Templated і Atelier</h3>
+              </div>
+              <p>Вибір між React-композитором Remotion та HTML/CSS/GSAP рушієм HyperFrames і окремий режим ручної авторської режисури Atelier без шаблонної одноманітності.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `tools/video/video_compose.py` маршрутизує рендер у `remotion-composer/` (Remotion 4.0 + React 18 + d3-geo/world-atlas + пословні субтитри) або у `tools/video/hyperframes_compose.py` (HTML/GSAP, кінетична типографіка, SVG-риги, website-to-video), причому `AGENT_GUIDE.md` вимагає явно презентувати обидва доступні рантайми користувачу перед фіксацією `render_runtime`. Ортогонально обирається режим авторства: швидкий `Templated` на стандартних сценах або `Atelier` (`skills/meta/taste-direction.md`, `skills/meta/bespoke-composition.md`), де заборонені стокові компоненти й створюється унікальна візуальна мова з перевіркою унікальності.</div>
+              <ul class="clean-list">
+                <li>Підтримка 3D-світів і математичних анімацій через Blender, Three.js (`threejs_world`) та Manim (`manim-composer`)</li>
+                <li>Синхронізація візуальних стилів між Python-шаром і HyperFrames через `lib/hyperframes_style_bridge.py`</li>
+                <li>Перед показом відео виконується багатокритеріальна самоперевірка: ffprobe, семплінг кадрів, рівні звуку, delivery promise і субтитри</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/video/video_compose.py" target="_blank" rel="noreferrer">tools/video/video_compose.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/video/hyperframes_compose.py" target="_blank" rel="noreferrer">tools/video/hyperframes_compose.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/remotion-composer/package.json" target="_blank" rel="noreferrer">remotion-composer/package.json</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/remotion-composer/SCENE_TYPES.md" target="_blank" rel="noreferrer">remotion-composer/SCENE_TYPES.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/hyperframes_style_bridge.py" target="_blank" rel="noreferrer">lib/hyperframes_style_bridge.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/skills/core/hyperframes.md" target="_blank" rel="noreferrer">skills/core/hyperframes.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/skills/meta/taste-direction.md" target="_blank" rel="noreferrer">skills/meta/taste-direction.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/skills/meta/bespoke-composition.md" target="_blank" rel="noreferrer">skills/meta/bespoke-composition.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/.agents/skills/hyperframes/SKILL.md" target="_blank" rel="noreferrer">.agents/skills/hyperframes/SKILL.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/.agents/skills/remotion/SKILL.md" target="_blank" rel="noreferrer">.agents/skills/remotion/SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Ink Theater та Ink Puppet — детермінована мальована анімація й CMU mocap</h3>
+              </div>
+              <p>Власний seek-safe JS/SVG/GSAP рушій «рухомого чорнила» без дифузійних моделей: процедурні механізми, 2D FABRIK IK і ретаргетинг реального motion capture.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `ink-theater/ink-theater.js` реалізує п&#39;ять детермінованих модулів для HyperFrames: чорнильні стрічки змінної ширини (`inkRibbon`), seek-safe тремтіння контуру (`boil` через `feTurbulence` на таймлайні GSAP замість SMIL), аналітичні затухаючі пружини (`springEase`), 2D FABRIK зворотну кінематику для рук маскота та параметричні деталі механізмів (`crank`, `gauge`, `hopper`, `lever`). `ink-theater/ink-puppet.js` і `mocap/bvh2clip.mjs` переносять 3D BVH motion-capture кліпи з вільної бібліотеки CMU (12 готових рухів + розширення однією командою `mocap/add-motion.mjs`) на векторну фігуру з анімацією домальовування й коміксними бульбашками.</div>
+              <ul class="clean-list">
+                <li>Кожен кадр є чистою функцією часу (замкнена формула пружин, seeded PRNG, відсутність `Math.random` і `repeat:-1`)</li>
+                <li>Усуває поширену пастку шрифтів Google Fonts subsetting, постачаючи повний `patrickhand.ttf` для коректного рукописного тексту</li>
+                <li>Безкоштовна векторна альтернатива генеративним відеомоделям для пояснювальних сцен і персонажної акторської гри</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/ink-theater/README.md" target="_blank" rel="noreferrer">ink-theater/README.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/ink-theater/ink-theater.js" target="_blank" rel="noreferrer">ink-theater/ink-theater.js</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/ink-theater/ink-puppet.js" target="_blank" rel="noreferrer">ink-theater/ink-puppet.js</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/ink-theater/mocap/bvh2clip.mjs" target="_blank" rel="noreferrer">ink-theater/mocap/bvh2clip.mjs</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/ink-theater/mocap/add-motion.mjs" target="_blank" rel="noreferrer">ink-theater/mocap/add-motion.mjs</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/ink-theater/mocap/catalog.json" target="_blank" rel="noreferrer">ink-theater/mocap/catalog.json</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/character/character_animation.py" target="_blank" rel="noreferrer">tools/character/character_animation.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Старт із референсного відео та CLIP-пошук реального документального футажу</h3>
+              </div>
+              <p>Аналіз будь-якого YouTube/Short/Reel/TikTok чи локального кліпу для побудови диференційованого плану та монтаж справжніх відеоархівів через CLIP-корпус.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Коли користувач вставляє посилання або файл-референс, `skills/meta/video-reference-analyst.md` запускає локальний аналіз (`video_analyzer`, транскрипт, детекцію сцен, семплінг ключових кадрів) і пропонує 2–3 диференційовані концепти з кошторисом і чесним переліком доступних інструментів. Для документальних монтажів (`documentary-montage.yaml`) модулі `lib/corpus.py`, `lib/clip_embedder.py` і `lib/scoring.py` збирають корпус реального рухомого відео з Archive.org, NASA, Wikimedia Commons, Pexels, Pixabay та Unsplash і підбирають кадри через CLIP-пошук замість слайдшоу зі статичних картинок.</div>
+              <ul class="clean-list">
+                <li>Чітко розрізняє референс-натхнення (`video-reference-analyst.md`) і монтаж власних сирців користувача (`source_media_review`)</li>
+                <li>Модуль `lib/slideshow_risk.py` контролює ризик деградації відео в статичне слайдшоу</li>
+                <li>Окремі спеціалізовані пайплайни для нарізки подкастів, дубляжу й локалізації, скрин-демо та масової фабрики кліпів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/skills/meta/video-reference-analyst.md" target="_blank" rel="noreferrer">skills/meta/video-reference-analyst.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/corpus.py" target="_blank" rel="noreferrer">lib/corpus.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/clip_embedder.py" target="_blank" rel="noreferrer">lib/clip_embedder.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/scoring.py" target="_blank" rel="noreferrer">lib/scoring.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/delivery_promise.py" target="_blank" rel="noreferrer">lib/delivery_promise.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/pipeline_defs/documentary-montage.yaml" target="_blank" rel="noreferrer">pipeline_defs/documentary-montage.yaml</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/pipeline_defs/podcast-repurpose.yaml" target="_blank" rel="noreferrer">pipeline_defs/podcast-repurpose.yaml</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/pipeline_defs/localization-dub.yaml" target="_blank" rel="noreferrer">pipeline_defs/localization-dub.yaml</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/pipeline_defs/screen-demo.yaml" target="_blank" rel="noreferrer">pipeline_defs/screen-demo.yaml</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>OpenMontage реалізує шарувату «agent-first» архітектуру: жоден Python-модуль не приймає творчих чи оркестраційних рішень і не викликає LLM API. Верхній шар — сам AI-асистент програмування (Claude Code, Cursor, Copilot, Windsurf, Codex), керований контрактом `AGENT_GUIDE.md`, 12 YAML-маніфестами (`pipeline_defs/`), режисерськими скілами (`skills/`) та 93 технічними скілами (`.agents/skills/`). Середній шар — `lib/` (завантаження маніфестів, JSON-чекпоїнти з валідацією за 35 схемами в `schemas/`, CLIP-корпус, конфігурація Pydantic, аудит подій) та `tools/` (181+ `BaseTool` модулів, автовиявлення `ToolRegistry`, маршрутизатор провайдерів і `CostTracker`). Нижній шар рендерингу й спостереження складається з `remotion-composer/` (Remotion 4/React), HyperFrames + `ink-theater/` (HTML/SVG/GSAP + CMU mocap), FFmpeg та локальної дошки спостереження `backlot/` (FastAPI + watchfiles + SSE).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/AGENT_GUIDE.md" target="_blank" rel="noreferrer">AGENT_GUIDE.md</a></td><td>Головний операційний контракт для AI-асистентів: онбординг, референс-відео, Rule Zero, правила комунікації рішень і вибору Remotion/HyperFrames та Templated/Atelier</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/tool_registry.py" target="_blank" rel="noreferrer">tools/tool_registry.py</a></td><td>Синглтон-реєстр інструментів (`registry.discover()`, `support_envelope()`, `provider_menu()`), що автоматично підхоплює всі підкласи `BaseTool`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/backlot/__main__.py" target="_blank" rel="noreferrer">backlot/__main__.py</a></td><td>CLI-вхід живого сторіборду (`python -m backlot open|serve`), що піднімає FastAPI-сервер на 127.0.0.1 і відкриває бібліотеку або дошку проєкту</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/Makefile" target="_blank" rel="noreferrer">Makefile</a></td><td>Головний скрипт розгортання (`make setup`, `make install`, `make install-gpu`) для Python venv, Remotion, Piper TTS і `.env`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/pipeline_defs/animated-explainer.yaml" target="_blank" rel="noreferrer">pipeline_defs/animated-explainer.yaml</a></td><td>Еталонний YAML-маніфест виробничого пайплайну з етапами препродакшну, генерації, композитингу, бюджетними дефолтами та списком скілів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/ink-theater/ink-theater.js" target="_blank" rel="noreferrer">ink-theater/ink-theater.js</a></td><td>Браузерний/HyperFrames рушій детермінованої чорнильної анімації (strokes, boil, пружини, FABRIK IK, механізми)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Шар агентних інструкцій, маніфестів і стилів</strong>
+              <p style="margin-top:6px">Контракти оркестрації, 12+ YAML-маніфестів пайплайнів, 35 JSON-схем, режисерські скіли, 93 зовнішні технічні скіли та візуальні плейбуки.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/AGENT_GUIDE.md" target="_blank" rel="noreferrer">AGENT_GUIDE.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/PROJECT_CONTEXT.md" target="_blank" rel="noreferrer">PROJECT_CONTEXT.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/skills/INDEX.md" target="_blank" rel="noreferrer">skills/INDEX.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/skills/meta/onboarding.md" target="_blank" rel="noreferrer">skills/meta/onboarding.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/skills/meta/video-reference-analyst.md" target="_blank" rel="noreferrer">skills/meta/video-reference-analyst.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/pipeline_defs/animated-explainer.yaml" target="_blank" rel="noreferrer">pipeline_defs/animated-explainer.yaml</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/pipeline_defs/cinematic.yaml" target="_blank" rel="noreferrer">pipeline_defs/cinematic.yaml</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/pipeline_defs/documentary-montage.yaml" target="_blank" rel="noreferrer">pipeline_defs/documentary-montage.yaml</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/schemas/pipelines/pipeline_manifest.schema.json" target="_blank" rel="noreferrer">schemas/pipelines/pipeline_manifest.schema.json</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/styles/playbook_loader.py" target="_blank" rel="noreferrer">styles/playbook_loader.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/styles/clean-professional.yaml" target="_blank" rel="noreferrer">styles/clean-professional.yaml</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/styles/anime-ghibli.yaml" target="_blank" rel="noreferrer">styles/anime-ghibli.yaml</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Ядро інфраструктури та CLIP-корпусу (lib/)</strong>
+              <p style="margin-top:6px">Завантаження маніфестів, персистенція чекпоїнтів, Pydantic-конфіг, CLIP-індексація реального футажу, перевірка delivery promise і стрім подій.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/pipeline_loader.py" target="_blank" rel="noreferrer">lib/pipeline_loader.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/checkpoint.py" target="_blank" rel="noreferrer">lib/checkpoint.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/config_model.py" target="_blank" rel="noreferrer">lib/config_model.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/corpus.py" target="_blank" rel="noreferrer">lib/corpus.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/clip_embedder.py" target="_blank" rel="noreferrer">lib/clip_embedder.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/scoring.py" target="_blank" rel="noreferrer">lib/scoring.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/delivery_promise.py" target="_blank" rel="noreferrer">lib/delivery_promise.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/events.py" target="_blank" rel="noreferrer">lib/events.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/media_profiles.py" target="_blank" rel="noreferrer">lib/media_profiles.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/hyperframes_style_bridge.py" target="_blank" rel="noreferrer">lib/hyperframes_style_bridge.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Автореєстр інструментів, селектори й бюджет (tools/)</strong>
+              <p style="margin-top:6px">Контракт BaseTool, автовиявлення 180+ інструментів, маршрутизація провайдерів, селектори TTS/зображень/відео та трекер витрат.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/base_tool.py" target="_blank" rel="noreferrer">tools/base_tool.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/tool_registry.py" target="_blank" rel="noreferrer">tools/tool_registry.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/provider_routing.py" target="_blank" rel="noreferrer">tools/provider_routing.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/provider_pricing.py" target="_blank" rel="noreferrer">tools/provider_pricing.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/cost_tracker.py" target="_blank" rel="noreferrer">tools/cost_tracker.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/video/video_selector.py" target="_blank" rel="noreferrer">tools/video/video_selector.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/graphics/image_selector.py" target="_blank" rel="noreferrer">tools/graphics/image_selector.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/audio/tts_selector.py" target="_blank" rel="noreferrer">tools/audio/tts_selector.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/character/character_animation.py" target="_blank" rel="noreferrer">tools/character/character_animation.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Подвійний рендеринг (Remotion + HyperFrames)</strong>
+              <p style="margin-top:6px">Композиція React/Remotion, HTML/CSS/GSAP HyperFrames, режим авторського Atelier і вихідне кодування через FFmpeg.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/video/video_compose.py" target="_blank" rel="noreferrer">tools/video/video_compose.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/video/hyperframes_compose.py" target="_blank" rel="noreferrer">tools/video/hyperframes_compose.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/remotion-composer/package.json" target="_blank" rel="noreferrer">remotion-composer/package.json</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/remotion-composer/SCENE_TYPES.md" target="_blank" rel="noreferrer">remotion-composer/SCENE_TYPES.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/skills/core/hyperframes.md" target="_blank" rel="noreferrer">skills/core/hyperframes.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/skills/meta/taste-direction.md" target="_blank" rel="noreferrer">skills/meta/taste-direction.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/skills/meta/bespoke-composition.md" target="_blank" rel="noreferrer">skills/meta/bespoke-composition.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/.agents/skills/hyperframes/SKILL.md" target="_blank" rel="noreferrer">.agents/skills/hyperframes/SKILL.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/.agents/skills/remotion/SKILL.md" target="_blank" rel="noreferrer">.agents/skills/remotion/SKILL.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/.agents/skills/manim-composer/SKILL.md" target="_blank" rel="noreferrer">.agents/skills/manim-composer/SKILL.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Ink Theater та Ink Puppet (векторна анімація + mocap)</strong>
+              <p style="margin-top:6px">Детермінований рушій мальованої анімації, 2D FABRIK IK, конвертація 3D BVH у 2D-кліпи та бібліотека CMU motion-capture.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/ink-theater/README.md" target="_blank" rel="noreferrer">ink-theater/README.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/ink-theater/ink-theater.js" target="_blank" rel="noreferrer">ink-theater/ink-theater.js</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/ink-theater/ink-puppet.js" target="_blank" rel="noreferrer">ink-theater/ink-puppet.js</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/ink-theater/mocap/bvh2clip.mjs" target="_blank" rel="noreferrer">ink-theater/mocap/bvh2clip.mjs</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/ink-theater/mocap/add-motion.mjs" target="_blank" rel="noreferrer">ink-theater/mocap/add-motion.mjs</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/ink-theater/mocap/catalog.json" target="_blank" rel="noreferrer">ink-theater/mocap/catalog.json</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Backlot — живий сторіборд (FastAPI + SSE)</strong>
+              <p style="margin-top:6px">Локальний read-only вебсервер спостереження за `projects/` із гейтами затвердження, фільмстріпом, серіями та реплеєм прогону.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/backlot/README.md" target="_blank" rel="noreferrer">backlot/README.md</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/backlot/__main__.py" target="_blank" rel="noreferrer">backlot/__main__.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/backlot/server.py" target="_blank" rel="noreferrer">backlot/server.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/backlot/state.py" target="_blank" rel="noreferrer">backlot/state.py</a><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/scripts/backlot_simulate_run.py" target="_blank" rel="noreferrer">scripts/backlot_simulate_run.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Користувач задає ідею, тему або референсне відео в AI-асистенті (Claude Code, Cursor, Copilot, Windsurf, Codex); агент за `AGENT_GUIDE.md` обирає пайплайн із `pipeline_defs/*.yaml`.</li>
+            <li>На етапі preflight агент викликає `registry.discover()`, отримує реальну карту доступних провайдерів (`support_envelope()` / `provider_menu()`) і за наявності референсу проводить його локальний аналіз.</li>
+            <li>Агент пропонує 2–3 концепти, оцінку вартості (`CostTracker`), обидва доступні рантайми композиції (Remotion vs HyperFrames) і режим авторства (Templated vs Atelier), фіксуючи рішення в append-only `decision_log` після затвердження користувача.</li>
+            <li>На кожному етапі (`research` → `script` → `scene_plan` → `assets` → `edit`) агент читає відповідний режисерський скіл і Layer 3 скіл, запускає типізовані `BaseTool` (генерація, TTS, CLIP-пошук реальних архівів, 3D/Ink Theater) і записує JSON-чекпоїнти в `projects/&lt;id&gt;/`.</li>
+            <li>Паралельно локальний сервер Backlot (`watchfiles` + SSE) без втручання агента оновлює сторіборд, контакт-аркуш дублів і лічильник витрат, зупиняючись на креативних і асетних гейтах затвердження.</li>
+            <li>На стадії `compose` викликається `video_compose` (Remotion, HyperFrames або FFmpeg), виконується багатокритеріальна самоперевірка (`ffprobe`, семплінг кадрів, аудіорівні, субтитри, `final_review`), після чого рендериться і пакується фінальне відео.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд проєкту, приклади готових відео з кошторисами, швидкий старт без API-ключів, опис Backlot і матриця провайдерів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/AGENT_GUIDE.md" target="_blank" rel="noreferrer">AGENT_GUIDE.md</a></td><td>Повний контракт роботи AI-агента: онбординг, референс-відео, Rule Zero, протокол комунікації рішень і правила Atelier</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/docs/ARCHITECTURE.md" target="_blank" rel="noreferrer">docs/ARCHITECTURE.md</a></td><td>Архітектурна карта системи: agent-first оркестрація, BaseTool-контракт, інвентар інструментів і структура пайплайнів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/tool_registry.py" target="_blank" rel="noreferrer">tools/tool_registry.py</a></td><td>Автовиявлення всіх `BaseTool`-інструментів, завантаження `.env` і генерація `support_envelope` та `provider_menu`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/provider_routing.py" target="_blank" rel="noreferrer">tools/provider_routing.py</a></td><td>Спільна логіка маршрутизації моделей, операцій і явних обмежень провайдерів для селекторів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/tools/cost_tracker.py" target="_blank" rel="noreferrer">tools/cost_tracker.py</a></td><td>Управління бюджетом проєкту (`estimate → reserve → reconcile`), ліміти витрат і персистенція в `cost_log.json`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/checkpoint.py" target="_blank" rel="noreferrer">lib/checkpoint.py</a></td><td>Персистенція стану стадій, канонічні артефакти пайплайну та валідація проти JSON-схем</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/lib/pipeline_loader.py" target="_blank" rel="noreferrer">lib/pipeline_loader.py</a></td><td>Кешоване завантаження та JSON Schema-валідація YAML-маніфестів із `pipeline_defs/`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/backlot/server.py" target="_blank" rel="noreferrer">backlot/server.py</a></td><td>Локальний FastAPI + SSE сервер живого сторіборду Backlot із `watchfiles` і захистом `TrustedHostMiddleware`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/remotion-composer/package.json" target="_blank" rel="noreferrer">remotion-composer/package.json</a></td><td>Node/React-композитор на базі Remotion 4.0 із підтримкою субтитрів, переходів і карт d3-geo/world-atlas</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/ink-theater/ink-theater.js" target="_blank" rel="noreferrer">ink-theater/ink-theater.js</a></td><td>Детермінований рушій мальованої SVG/GSAP-анімації для режиму Atelier у HyperFrames</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OpenMontageInc/OpenMontage/blob/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745/requirements.txt" target="_blank" rel="noreferrer">requirements.txt</a></td><td>Ядро Python-залежностей: Pydantic v2, JSON Schema, FastAPI/Uvicorn/watchfiles, Google GenAI, OpenAI, Pillow, NumPy</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python 3 (Pydantic v2, FastAPI, watchfiles, JSON Schema)</span> <span class="badge badge-accent" style="margin:2px">Node.js + React 18 + TypeScript (Remotion 4)</span> <span class="badge badge-accent" style="margin:2px">HyperFrames (HTML/CSS/GSAP)</span> <span class="badge badge-accent" style="margin:2px">FFmpeg / FFprobe</span> <span class="badge badge-accent" style="margin:2px">Ink Theater / Ink Puppet (SVG + GSAP + CMU BVH mocap)</span> <span class="badge badge-accent" style="margin:2px">Piper TTS + CLIP + Blender / Three.js / Manim</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python 3.10+ (рекомендовано 3.11)</code> <code>Node.js 22.23.4+ / 24.22.1+ / 26.12.1+</code> <code>FFmpeg</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pip</code> <code>npm</code> <code>Make</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Локальні безкоштовні інструменти: Piper TTS, FFmpeg, Remotion, HyperFrames, Archive.org / NASA / Wikimedia Commons</span> <span class="badge badge-sky" style="margin:2px">Опційні хмарні шлюзи та генератори відео/зображень/аудіо: fal.ai, Atlas Cloud, Kling, Google Veo/Imagen/TTS, ElevenLabs, OpenAI, xAI, HeyGen, Runway, Suno, Replicate, MiniMax, Ark, Higgsfield</span> <span class="badge badge-sky" style="margin:2px">Опційні локальні GPU-моделі відео (Wan 2.2/2.1, Hunyuan 1.5, LTX-2, CogVideo) та ComfyUI</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>FAL_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>ATLASCLOUD_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>ELEVENLABS_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OPENAI_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>GOOGLE_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>KLING_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>HEYGEN_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>RUNWAY_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>SUNO_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PEXELS_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PIXABAY_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>UNSPLASH_ACCESS_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>VIDEO_GEN_LOCAL_ENABLED</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>VIDEO_GEN_LOCAL_MODEL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>COMFYUI_SERVER_URL</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: OpenMontageInc/OpenMontage (main @ ba0f204)</span>
+      <span>Останній коміт: 1 груд. 2026 р. · Зібрано: 5 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

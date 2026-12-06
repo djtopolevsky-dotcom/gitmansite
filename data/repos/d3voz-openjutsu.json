@@ -1,0 +1,402 @@
+{
+  "slug": "d3voz-openjutsu",
+  "repo": {
+    "fullName": "D3voz/openjutsu",
+    "owner": "D3voz",
+    "name": "openjutsu",
+    "url": "https://github.com/D3voz/openjutsu",
+    "homepage": null,
+    "description": "One-click character swap for videos: an open-source, local Higgsfield Genjutsu alternative built on ComfyUI and MiniMax H3, with FLUX.3 Klein relighting.",
+    "language": "TypeScript",
+    "license": "MIT",
+    "stars": 2805,
+    "topics": [
+      "character-swap",
+      "comfyui",
+      "minimax-h3",
+      "nextjs",
+      "open-weights",
+      "opensourcehiggsfield",
+      "video-generation"
+    ],
+    "defaultBranch": "main",
+    "commit": "7fe118bb5a61fcfac0148e1bfea3dd29884dbf26",
+    "pushedAt": "2026-10-30T07:49:51Z",
+    "analyzedAt": "2026-12-05T18:35:00Z"
+  },
+  "summary": {
+    "headline": "Локальний Next.js вебінтерфейс поверх ComfyUI для заміни персонажів, об'єктів і переосвітлення відео на відкритих моделях MiniMax H3, SAM 3.1, Qwen3-VL і FLUX.3 Klein",
+    "overview": "Openjutsu — це відкрита локальна альтернатива Higgsfield Genjutsu, реалізована як вебзастосунок на Next.js 16 і React 19 поверх воркфлоу ComfyUI через `@comfyorg/sdk` та `comfy-api-proxy`. Користувач завантажує відео та фото персонажа (або об'єкта), а сервер динамічно обрізає й налаштовує JSON-графи ComfyUI під обраний режим: просту чи багатоосібну заміну персонажів (включно з монтажними роликами), заміну/видалення/додавання об'єктів і фону з ручним малюванням масок, пайплайн From picture із FLUX.3 Klein relighting та SolarRenderer, а також постобробку облич і кольору. Перед кожним запуском виконується перевірка встановлених нод і моделей ComfyUI, а прогрес кліпів і проміжні прев'ю транслюються в реальному часі через Server-Sent Events.",
+    "category": "Генерація та редагування відео на ШІ",
+    "audience": [
+      "Відеомейкери та VFX-ентузіасти, яким потрібна локальна заміна персонажів, одягу, фону чи освітлення у відео без хмарних підписок",
+      "Користувачі ComfyUI з локальною відеокартою NVIDIA (від 16 ГБ VRAM), які хочуть керувати складними графами MiniMax H3 через простий вебінтерфейс",
+      "Розробники AI-інструментів, що вивчають патерни програмного прунінгу API-воркфлоу ComfyUI, потокового завантаження великих файлів і SSE-прогресу"
+    ],
+    "tags": [
+      "character-swap",
+      "video-editing",
+      "comfyui",
+      "minimax-h3",
+      "sam3",
+      "flux",
+      "relighting",
+      "qwen3-vl",
+      "nextjs",
+      "typescript",
+      "sse",
+      "open-weights"
+    ]
+  },
+  "features": [
+    {
+      "name": "Проста та багатоосібна заміна персонажів із монтажним режимом",
+      "summary": "Замінює головного персонажа або до 4 різних людей у відео за фотографіями, зберігаючи рухи камери, склейки й оригінальний звук.",
+      "howItWorks": "У простому режимі `lib/simple.ts` адаптує `workflows/simple.api.json`: SAM 3.1 трекає ціль (за замовчуванням `person`), формує маску з налаштовуваним відступом (`tight`/`normal`/`loose`) і сірий манекен-референс руху для MiniMax H3; за потреби вирізаються вузли Hat fix або No lip-sync, підтримується попередня перевірка маски (`workflows/mask.api.json`) та вибір фрагмента відео (`Whole`, `Start`, `Middle`, `End`). У розширеному режимі `lib/advanced.ts` працює з 1–4 фотографіями (`workflows/advanced.api.json` або двопрохідним `workflows/advanced_maxq.api.json`), де Qwen3-VL маркує SAM-треки за ролями. Для монтажних роликів без жорстких склейок `lib/montage.ts` додає попередній перегляд `Find people` (`workflows/people.api.json`) зі збереженням треків у `.npz` і рендер у `workflows/montage.api.json`.",
+      "files": [
+        "lib/simple.ts",
+        "lib/advanced.ts",
+        "lib/montage.ts",
+        "workflows/simple.api.json",
+        "workflows/advanced.api.json",
+        "workflows/advanced_maxq.api.json",
+        "workflows/montage.api.json",
+        "workflows/people.api.json",
+        "workflows/mask.api.json"
+      ],
+      "highlights": [
+        "Підтримка 5 пресетів роздільності (480p–1080p) і кастомного розміру 256–2048 px із центр-кропом",
+        "Налаштування розміру референсу руху (512, 768 або 1376 px), прапорці Hat fix та No lip-sync",
+        "Окремий крок `Find people` дозволяє вручну перевірити й призначити фото кожній появі людини в монтажі"
+      ]
+    },
+    {
+      "name": "Редагування об'єктів і фону з інтерактивним редактором масок та ключових кадрів",
+      "summary": "Дозволяє змінювати, видаляти або додавати об'єкти й замінювати фон у відео з точним контролем області редагування.",
+      "howItWorks": "`lib/object.ts` трансформує граф `workflows/object.api.json` під чотири сценарії (`change`, `remove`, `background`, `add`): у `change` SAM трекає обличчя чи речі через кому з опціональним домальовуванням зони пензлем (`parsePaint`, до 64 RLE-ключових кадрів); у `background` інвертується маска людини, а фон замінюється на розмитий сірий рух камери; у `remove` прибирається відео-референс, щоб не з'являвся сірий силует; у `add` використовується ручне розміщення прямокутниками з інтерполяцією між кадрами (`parsePlacement`, `placementAt`). Візуальне малювання масок і рамок у браузері реалізоване на HTML5 Canvas у `components/object-placement.tsx`.",
+      "files": [
+        "lib/object.ts",
+        "components/object-placement.tsx",
+        "workflows/object.api.json"
+      ],
+      "highlights": [
+        "Чотири режими: Change, Remove, Background і Add із підтримкою референсного зображення",
+        "Canvas-інструмент у браузері для пензля/гумки масок і анімованих keyframe-прямокутників"
+      ]
+    },
+    {
+      "name": "Пайплайн From picture із FLUX.3 Klein relighting та SolarRenderer",
+      "summary": "Поєднує кадр відео та фото персонажа в єдиний референсний кадр із новим освітленням, описує дію через VLM і генерує відео без контекст-циклу.",
+      "howItWorks": "Компонент `components/from-picture.tsx` і маршрут `app/api/picture/route.ts` оркеструють три етапи через `lib/picture.ts` і чотири графи в `workflows/picture/`. Спершу FLUX.3 Klein ставить персонажа в позу кадру відео (`from_picture_prepare_flux3.api.json`) з опціональним переосвітленням (`applyRelight` / `applyFrameRelight`) за одним із 17 вбудованих світлових пресетів (`LIGHT_LOOKS`: Cold beam, Golden halo, Venetian blinds, Firelight тощо) або власним описом, використовуючи промпт-апсемплер Qwen. Далі VLM переглядає фрагмент відео та складає редагований опис дії (`from_picture_describe_flux3.api.json`). На фінальному етапі рендер запускається з Metric3D normal-map guidance через 4-кроковий SolarRenderer (rank 384 або 64, `from_picture_solar_flux3.api.json`) або нативний MiniMax H3 (`from_picture_motion_flux3.api.json`) тривалістю до 15 секунд.",
+      "files": [
+        "lib/picture.ts",
+        "app/api/picture/route.ts",
+        "components/from-picture.tsx",
+        "workflows/picture/from_picture_prepare_flux3.api.json",
+        "workflows/picture/from_picture_describe_flux3.api.json",
+        "workflows/picture/from_picture_motion_flux3.api.json",
+        "workflows/picture/from_picture_solar_flux3.api.json"
+      ],
+      "highlights": [
+        "17 готових світлових схем із прикладами у `public/relight/` плюс режим переосвітлення самої людини з відео",
+        "Вибір між швидким 4-кроковим SolarRenderer (rank 384/64) та стандартним H3-рендерером"
+      ]
+    },
+    {
+      "name": "Постобробка готових відео: реставрація облич і кольорокорекція",
+      "summary": "Домальовує дрібні обличчя у високій деталізації та пом'якшує надмірну контрастність відео після MiniMax H3.",
+      "howItWorks": "Режим **Fix faces** (`lib/face.ts`, `workflows/face.api.json`) відстежує обличчя потрібної людини через InsightFace і YOLO, вирізає його у 512×512, ділить на незалежні фрагменти з перекриттям (`H3FaceChunks`, за замовчуванням 6.5 с), перемальовує маску обличчя в режимі `photo` (максимальна схожість) або `mouth` (збереження міміки й рухів рота) і вклеює назад зі збереженням аудіо. Режим **Fix colours** (`lib/color.ts`, `workflows/color.api.json`) не запускає дифузію H3, а застосовує Image Detail Contrast (за замовчуванням -0.20) і DCTL Tone Mapper від Orion4D із вбудованим пресетом `H3 soft` або пресетами ComfyUI через `/api/presets`.",
+      "files": [
+        "lib/face.ts",
+        "lib/color.ts",
+        "app/api/presets/route.ts",
+        "workflows/face.api.json",
+        "workflows/color.api.json"
+      ],
+      "highlights": [
+        "Незалежні фрагменти у Fix faces запобігають дрейфу кольору, а крупні плани автоматично пропускаються",
+        "Гнучкий тонмапінг із 5 режимами (`Filmic Soft`, `Filmic Strong`, `ACES Approx`, `Reinhard`, `Cineon-ish`) і завантаженням пресетів Orion4D"
+      ]
+    },
+    {
+      "name": "Гнучке керування моделями, LoRA-ланцюжками, Spectrum і перевіркою середовища",
+      "summary": "Підміняє компоненти моделей, складає до 4 LoRA, вмикає прискорення Spectrum і перед запуском діагностує відсутні ноди чи файли в ComfyUI.",
+      "howItWorks": "`lib/model.ts` динамічно налаштовує в графі базову дифузійну модель, Qwen3-VL 32B text encoder, відео/аудіо VAE, візуальний описувач (вибір на стартовому екрані `components/welcome.tsx`: Qwen3-VL 8B INT8, Qwen3-VL 4B FP8, Gemma 4 E2B INT8 тощо), будує послідовний ланцюжок до 4 LoRA, ізолює кеш кліпів FNV-хешем при зміні компонентів і може вбудовувати прискорення `SpectrumApplyMiniMaxH3` (коли вимкнені speed-LoRA). Перед кожним відправленням `lib/setup.ts` і `/api/setup` опитують `/object_info/<Node>` лише для активних нод обрізаного графа та перевіряють маршрут `/websocket_reconnect_fix`, повертаючи точний список відсутніх кастомних паків із посиланнями та файлів моделей із цільовими теками.",
+      "files": [
+        "lib/model.ts",
+        "lib/setup.ts",
+        "app/api/setup/route.ts",
+        "app/api/models/route.ts",
+        "components/welcome.tsx"
+      ],
+      "highlights": [
+        "Точковий запит `/object_info/<type>` замість повного каталогу уникає 20-секундних затримок на великих інсталяціях ComfyUI",
+        "Автоматичне виявлення speed-LoRA (DMAD, Turbo, LightX2V) із захистом від конфлікту зі Spectrum"
+      ]
+    },
+    {
+      "name": "Живий прогрес через SSE, розбір циклів кліпів і патч проксі",
+      "summary": "Транслює в браузер поточну стадію генерації, номер кліпу, прогрес кроків і проміжні прев'ю кадрів під час тривалої роботи.",
+      "howItWorks": "Маршрут `app/api/jobs/[id]/events/route.ts` читає низькорівневий потік подій `ComfyLow.getJobEvents` (щоб не втрачати скидання прогресу між вузлами) і ретранслює його клієнту як `text/event-stream`. Модуль `lib/progress.ts` (`nodeDescriber`) розпізнає розгорнуті префікси вузлів циклу `MiniMaxH3ChainLoopStart`/`LoopEnd` (наприклад, `70.0.0.Recurse.0.0.64`) і перетворює їх на зрозумілі назви нод та номер кліпу. Оскільки стандартний `comfy-api-proxy 0.1.6` затримує проміжні файли до завершення задачі й тротлить зміну вузлів, репозиторій містить скрипт `patch_proxy.py` (автоматично викликається зі `start_openjutsu.bat`).",
+      "files": [
+        "app/api/jobs/[id]/events/route.ts",
+        "lib/progress.ts",
+        "lib/comfy.ts",
+        "patch_proxy.py",
+        "start_openjutsu.bat"
+      ],
+      "highlights": [
+        "Автоматичне додавання вузла `H3SoundtrackOrSilence` у `lib/comfy.ts` захищає воркфлоу від падіння на відео без аудіодоріжки",
+        "Облік посилань на завантажені асети (`hold`/`releaseWhenDone`) очищає тимчасові файли з проксі після завершення задачі"
+      ]
+    },
+    {
+      "name": "Потокове завантаження файлів до 512 МБ і багаторівневий захист доступу",
+      "summary": "Приймає великі відео на диск без буферизації в RAM, перевіряє сигнатури файлів і блокує небезпечний мережевий запуск без пароля.",
+      "howItWorks": "`lib/http.ts` реалізує власний потоковий парсер `readFormData`, який пише `multipart/form-data` (до 512 МБ, до 16 файлів) одразу у тимчасові файли на диск (`StoredFile`), перевіряючи перші байти на сигнатури відео (`VIDEO_SIGNATURE`: MP4/MOV/MKV/WebM/AVI) і зображень (`IMAGE_SIGNATURE`: PNG/JPEG/WebP), санітизуючи імена під Windows-обмеження. Авторизація через HTTP Basic Auth (`OPENJUTSU_PASSWORD` від 12 символів, порівняння SHA-256 через `timingSafeEqual`) працює з експоненційним backoff після 5 невдалих спроб (та спільним лімітом 20 спроб), перевіркою same-origin (`Origin`/`Sec-Fetch-Site`), захистом від DNS rebinding у `proxy.ts` і fail-closed перевіркою сокетів у `instrumentation.ts` (відмова стартувати поза loopback без пароля).",
+      "files": [
+        "lib/http.ts",
+        "proxy.ts",
+        "instrumentation.ts",
+        "app/api/jobs/route.ts",
+        "app/api/jobs/[id]/route.ts",
+        "app/api/jobs/[id]/outputs/[outputId]/route.ts"
+      ],
+      "highlights": [
+        "API-маршрути самі викликають `apiAccess()`, щоб middleware у `proxy.ts` не клонував тіло 512 МБ завантажень",
+        "У `lib/comfy.ts` запити `FormData` виконуються з `redirect: 'error'`, аби `undici` не буферизував великий потік у пам'яті"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Openjutsu побудовано як тонкий повностековий Next.js 16 (App Router) застосунок із чітким розділенням на клієнтський інтерфейс (`components/`), серверні API-маршрути (`app/api/`), чисті модулі трансформації ComfyUI-графів (`lib/`) та еталонні API-експорти воркфлоу (`workflows/*.api.json`). Застосунок взаємодіє з локальним або хмарним ComfyUI двома каналами: для основних задач використовує `@comfyorg/sdk` через `comfy-api-proxy` (`COMFY_BASE_URL`), а для опитування списків моделей, пресетів, перевірки нод і багатоетапного режиму `From picture` напряму звертається до REST API ComfyUI (`COMFYUI_URL`). Кожен граф зберігається у максимально повному вигляді та детерміновано обрізається під налаштування запиту перед відправленням.",
+    "entryPoints": [
+      {
+        "path": "app/page.tsx",
+        "role": "Коренева сторінка Next.js, що рендерить головний клієнтський інтерфейс `Openjutsu`"
+      },
+      {
+        "path": "instrumentation.ts",
+        "role": "Стартовий хук Node.js у Next.js: перевіряє довжину `OPENJUTSU_PASSWORD` і блокує запуск без пароля на не-loopback адресах"
+      },
+      {
+        "path": "proxy.ts",
+        "role": "Next.js proxy-обробник на маршруті `/` для перевірки доступу без перехоплення великих API-завантажень"
+      },
+      {
+        "path": "app/api/jobs/route.ts",
+        "role": "Головний API-ендпоінт прийому multipart-завантажень, валідації параметрів і запуску задач у ComfyUI"
+      },
+      {
+        "path": "app/api/picture/route.ts",
+        "role": "Окремий API-оркестратор триетапного режиму From picture (підготовка FLUX.3 Klein, VLM-опис, рендер відео)"
+      },
+      {
+        "path": "start_openjutsu.bat",
+        "role": "Windows-лаунчер, що розгортає `.venv-proxy`, патчить `comfy-api-proxy`, збирає Next.js і запускає проксі з застосунком"
+      }
+    ],
+    "components": [
+      {
+        "name": "Клієнтський інтерфейс і редактори",
+        "role": "Екран вибору візуального описувача, головна студія режимів, інтерфейс From picture з вибором освітлення та Canvas-редактор масок/прямокутників.",
+        "files": [
+          "app/page.tsx",
+          "app/layout.tsx",
+          "components/openjutsu.tsx",
+          "components/welcome.tsx",
+          "components/from-picture.tsx",
+          "components/object-placement.tsx"
+        ]
+      },
+      {
+        "name": "API-шар, безпека та потоковий I/O",
+        "role": "Авторизація з rate-limiting, same-origin контроль, потоковий парсинг multipart-файлів на диск, SSE-потік прогресу, проксування результатів і діагностика ComfyUI.",
+        "files": [
+          "lib/http.ts",
+          "proxy.ts",
+          "instrumentation.ts",
+          "app/api/jobs/route.ts",
+          "app/api/jobs/[id]/route.ts",
+          "app/api/jobs/[id]/events/route.ts",
+          "app/api/jobs/[id]/outputs/[outputId]/route.ts",
+          "app/api/setup/route.ts",
+          "app/api/models/route.ts",
+          "app/api/presets/route.ts"
+        ]
+      },
+      {
+        "name": "Движок прунінгу воркфлоу та клієнт ComfyUI",
+        "role": "Завантажує еталонні API-графи, автоматично підставляє тишу для відео без аудіо, обрізає невикористані гілки під кожен режим, налаштовує моделі/LoRA/Spectrum і керує життєвим циклом асетів.",
+        "files": [
+          "lib/comfy.ts",
+          "lib/simple.ts",
+          "lib/advanced.ts",
+          "lib/montage.ts",
+          "lib/object.ts",
+          "lib/face.ts",
+          "lib/color.ts",
+          "lib/model.ts",
+          "lib/setup.ts",
+          "lib/progress.ts"
+        ]
+      },
+      {
+        "name": "Пайплайн From picture і FLUX.3 Relighting",
+        "role": "Управляє підготовкою кадру в FLUX.3 Klein із 17 світловими схемами, описом руху через VLM та рендером у SolarRenderer чи MiniMax H3.",
+        "files": [
+          "lib/picture.ts",
+          "app/api/picture/route.ts",
+          "workflows/picture/from_picture_prepare_flux3.api.json",
+          "workflows/picture/from_picture_describe_flux3.api.json",
+          "workflows/picture/from_picture_motion_flux3.api.json",
+          "workflows/picture/from_picture_solar_flux3.api.json"
+        ]
+      },
+      {
+        "name": "Еталонні ComfyUI-воркфлоу та утиліти проксі",
+        "role": "Готові API-експорти графів для всіх режимів генерації/постобробки та патчер `comfy-api-proxy` для живої доставки подій.",
+        "files": [
+          "workflows/simple.api.json",
+          "workflows/advanced.api.json",
+          "workflows/advanced_maxq.api.json",
+          "workflows/montage.api.json",
+          "workflows/object.api.json",
+          "workflows/mask.api.json",
+          "workflows/people.api.json",
+          "workflows/face.api.json",
+          "workflows/color.api.json",
+          "patch_proxy.py"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. На старті сервера `instrumentation.ts` перевіряє мережеві сокети й вимоги до `OPENJUTSU_PASSWORD`, а при відкритті інтерфейсу `components/welcome.tsx` підвантажує список встановлених моделей ComfyUI через `/api/models`.",
+      "2. Перед відправленням задачі клієнт звертається до `POST /api/setup`: `lib/setup.ts` будує обрізаний граф для вибраного режиму й перевіряє наявність потрібних нод, моделей і `/websocket_reconnect_fix` у ComfyUI.",
+      "3. Користувач відправляє відео, фото та налаштування на `POST /api/jobs` (або `/api/picture`): `lib/http.ts` перевіряє доступ і потоково зберігає файли на диск із валідацією бінарних сигнатур.",
+      "4. `lib/comfy.ts` завантажує відповідний `workflows/*.api.json`, за потреби додає `H3SoundtrackOrSilence`, застосовує профільний прунер (`lib/simple.ts`, `advanced.ts`, `montage.ts`, `object.ts`, `face.ts`, `color.ts`) і `lib/model.ts` (моделі, LoRA-ланцюжок, Spectrum).",
+      "5. Асети завантажуються у `comfy-api-proxy` через `@comfyorg/sdk` (із підрахунком посилань для автоочищення), а граф ставиться в чергу ComfyUI.",
+      "6. Клієнт підключається до `GET /api/jobs/[id]/events` (SSE): сервер транслює прогрес із `ComfyLow.getJobEvents`, розшифровуючи номери кліпів і назви вузлів через `lib/progress.ts` та передаючи проміжні прев'ю зображень.",
+      "7. Після завершення генерації результат (MP4 або JSON зі списком треків) віддається через `/api/jobs/[id]/outputs/[outputId]`, а фонова функція `releaseWhenDone` видаляє тимчасові вхідні асети з проксі."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "components/openjutsu.tsx",
+      "role": "Головний клієнтський компонент студії з перемиканням усіх режимів, налаштуваннями моделей, прогресом і переглядом результатів"
+    },
+    {
+      "path": "lib/comfy.ts",
+      "role": "Інтеграція з `@comfyorg/sdk` та ComfyUI REST API: завантаження графів, ін'єкція тиші, подача задач і очищення асетів"
+    },
+    {
+      "path": "lib/http.ts",
+      "role": "Потоковий парсер `multipart/form-data` на диск, перевірка сигнатур відео/зображень, Basic Auth із backoff та same-origin захист"
+    },
+    {
+      "path": "lib/simple.ts",
+      "role": "Прунінг графів простого swap та перевірки маски, розрахунок роздільності/кропу, керування відрізком відео, Hat fix і No lip-sync"
+    },
+    {
+      "path": "lib/advanced.ts",
+      "role": "Прунінг багатоосібної заміни (1–4 персонажі) за назвами вузлів і видалення невикористаних гілок фотографій"
+    },
+    {
+      "path": "lib/montage.ts",
+      "role": "Логіка монтажного режиму та попереднього аналізу `Find people` із фільтрацією коротких/дрібних появ і передачею `.npz`-треків"
+    },
+    {
+      "path": "lib/object.ts",
+      "role": "Трансформація воркфлоу редагування об'єктів (`change`, `remove`, `background`, `add`), валідація RLE-масок і інтерполяція keyframe-рамок"
+    },
+    {
+      "path": "lib/picture.ts",
+      "role": "Конфігурація пайплайну From picture, 17 пресетів освітлення FLUX.3 Klein (`LIGHT_LOOKS`), промпт-апсемплер і перемикач SolarRenderer/H3"
+    },
+    {
+      "path": "lib/model.ts",
+      "role": "Динамічна підміна моделей, побудова ланцюжка до 4 LoRA, ізоляція кешу кліпів і вбудовування прискорення Spectrum"
+    },
+    {
+      "path": "lib/setup.ts",
+      "role": "Передзапускова діагностика активного графа проти ComfyUI `/object_info/<type>` із мапінгом відсутніх нод на паки"
+    },
+    {
+      "path": "lib/progress.ts",
+      "role": "Декодування ідентифікаторів розгорнутих вузлів циклу кліпів (`MiniMaxH3ChainLoopStart`/`LoopEnd`) у назви стадій і номери кліпів"
+    },
+    {
+      "path": "app/api/jobs/route.ts",
+      "role": "Серверний обробник завантаження й валідації запитів для всіх основних режимів генерації та постобробки"
+    },
+    {
+      "path": "app/api/jobs/[id]/events/route.ts",
+      "role": "SSE-стрим живого прогресу, статусу черги та проміжних прев'ю зображень із `ComfyLow`"
+    },
+    {
+      "path": "app/api/picture/route.ts",
+      "role": "API-оркестратор етапів підготовки кадру, VLM-опису та відеорендеру в режимі From picture"
+    },
+    {
+      "path": "instrumentation.ts",
+      "role": "Fail-closed перевірка під час старту Next.js на обов'язкову наявність пароля поза `localhost`"
+    },
+    {
+      "path": "patch_proxy.py",
+      "role": "Патч для `comfy-api-proxy 0.1.6`, що виправляє втрату змін вузлів і затримку проміжних прев'ю"
+    },
+    {
+      "path": "package.json",
+      "role": "Залежності та скрипти проєкту (Next.js 16, React 19, TypeScript 7, `@comfyorg/sdk`, вбудовані тести `node --test`)"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "Next.js 16",
+      "React 19",
+      "Node.js",
+      "@comfyorg/sdk",
+      "ComfyUI",
+      "MiniMax H3",
+      "SAM 3.1",
+      "Qwen3-VL",
+      "FLUX.3 Klein",
+      "SolarRenderer"
+    ],
+    "runtimes": [
+      "Node.js >=22.6.0",
+      "Python (для comfy-api-proxy та ComfyUI)"
+    ],
+    "packageManagers": [
+      "npm",
+      "pip"
+    ],
+    "services": [
+      "ComfyUI (локально на 127.0.0.1:8188 або Comfy Developer Platform)",
+      "comfy-api-proxy (локальний проксі API v2 на 127.0.0.1:8189)"
+    ],
+    "envVars": [
+      {
+        "name": "COMFY_BASE_URL",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "COMFY_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "COMFYUI_URL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "OPENJUTSU_PASSWORD",
+        "secret": true,
+        "optional": true
+      }
+    ]
+  }
+}

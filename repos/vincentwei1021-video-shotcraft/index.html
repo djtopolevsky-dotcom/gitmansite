@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vincentwei1021/video-shotcraft — опис функцій і архітектури</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">AI-скіли для відеопродакшну</p>
+      <h1>Vincentwei1021/video-shotcraft</h1>
+      <p class="lead">AI-скіл для Claude Code і Codex для створення кінематографічних промо-відео продуктів на Remotion зі 124 картками кадрів, Motion Workbench та експортом у JianYing</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: AI video skill for Claude Code &amp; Codex — cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews, beat sync, sound design, Motion Workbench &amp; JianYing (CapCut CN) export.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: Apache-2.0</span>
+        <span class="badge">★ 25 100</span>
+        <span class="badge">Гілка: main @ 4f563b9</span>
+        <span class="badge">Проаналізовано: 5 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/Vincentwei1021/video-shotcraft" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://vincentwei1021.github.io/video-shotcraft/" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (8)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (16)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>video-shotcraft — це автономний пакет знань, компонентів та інструментів для AI-агентів (Claude Code і Codex), який перетворює реальний веб- чи десктоп-продукт на повністю редаговане промо-відео 1920×1080 @ 30fps на базі Remotion. Замість генерації пікселів нейромережею кожен кадр будується кодом із 2x-скриншотів реального інтерфейсу, точних координат елементів і вивірених моушн-рецептів. Репозиторій об&#39;єднує 124 картки-рецепти кадрів (150 стилів і демо-реалізацій у 10 категоріях), готовий 36.2-секундний шаблон Ink Press із 9 темами, браузерний багатодоріжковий редактор Motion Workbench, пайплайн біт-синхронізації та пошуку SFX на Freesound, а також експорт у проєкт JianYing (CapCut CN) і публікацію в соцмережі через Upload-Post.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники та засновники SaaS- і веб-продуктів, яким потрібні чіткі редаговані промо-ролики з реального UI</li>
+            <li>Інженери, які використовують Claude Code або Codex для автоматизованого продакшну відео</li>
+            <li>Моушн-дизайнери та фронтенд-розробники на Remotion, які шукають бібліотеку готових кінематографічних кадрів</li>
+            <li>Маркетинг- і контент-команди, яким потрібне подальше редагування у Motion Workbench або JianYing</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#remotion</span><span class="tag">#agent-skills</span><span class="tag">#claude-code</span><span class="tag">#codex</span><span class="tag">#motion-design</span><span class="tag">#product-video</span><span class="tag">#beat-sync</span><span class="tag">#sound-design</span><span class="tag">#workbench</span><span class="tag">#jianying</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Три режими створення промо та 8-етапний виробничий пайплайн</h3>
+              </div>
+              <p>Чіткий оркестрований робочий процес для агента — від мінімальної інспекції продукту до фінального рендеру й здачі.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Точка входу SKILL.md спершу визначає обсяг задачі (тільки робота зі звуком або нове повне промо) і пропонує три взаємовиключні режими: пряме використання шаблону Ink Press, автономне вільне створення (references/pipeline.md, етапи 0–7 без проміжних зупинок) або спільне створення з узгодженням брифу, візуального напряму, styleframe, мапінгу фіч на кадри та розкадровки (references/guided-free-creation.md). Для метаданих інтерфейсу Codex передбачено agents/openai.yaml, а загальну енергетичну дугу ролика задає references/sequences/promo-energy-arc.md.</div>
+              <ul class="clean-list">
+                <li>Виведення токенів характеру руху (тривалість, easing, overshoot, squash) за двома осями бренду: енергія та тональність</li>
+                <li>Детермінований рендеринг без Math.random()/Date.now() із фіксованим seed для повної відтворюваності кадрів</li>
+                <li>Перевірка дизайну на дешевому HTML/CSS styleframe ще до написання першого рядка коду Remotion</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/agents/openai.yaml" target="_blank" rel="noreferrer">agents/openai.yaml</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/pipeline.md" target="_blank" rel="noreferrer">references/pipeline.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/guided-free-creation.md" target="_blank" rel="noreferrer">references/guided-free-creation.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/sequences/promo-energy-arc.md" target="_blank" rel="noreferrer">references/sequences/promo-energy-arc.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Бібліотека 124 карток-рецептів, 150 демо-кадрів і веб-галерея</h3>
+              </div>
+              <p>Систематизований словник моушн-прийомів у 10 функціональних категоріях із живими прев&#39;ю та точними TSX-реалізаціями.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Картки рецептів у references/shots/ охоплюють 10 категорій: opening, camera, transition, typography, ui-entrance, interaction, data, effects, rhythm та outro (загалом 124 картки й 150 стилів). Кожна картка посилається на точну еталонну Remotion-реалізацію в demos/&lt;category&gt;/&lt;card&gt;/, а статична веб-галерея в gallery/ читає індекс gallery/api/library.json для пошуку, фільтрації, перегляду прев&#39;ю та копіювання назв карток у промпт агенту.</div>
+              <ul class="clean-list">
+                <li>Обов&#39;язкове правило звірки через gallery/api/library.json і читання реального TSX-коду демо замість імпровізації за назвою</li>
+                <li>Підтримка 66 заморожених legacy-кадрів у demos/_legacy/ для зворотної сумісності зі старими збереженими проєктами</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/gallery/index.html" target="_blank" rel="noreferrer">gallery/index.html</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/gallery/app.js" target="_blank" rel="noreferrer">gallery/app.js</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/gallery/api/library.json" target="_blank" rel="noreferrer">gallery/api/library.json</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/demos/README.md" target="_blank" rel="noreferrer">demos/README.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Захоплення реальних сторінок у 2x та 2.5D-камера PageCam</h3>
+              </div>
+              <p>Перетворення живого веб-додатка на чіткі 2x-текстури, прозорі вирізки елементів і карту координат для 3D-прольотів камери.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Шаблонний скрипт assets/scripts/capture-template.mjs на базі Puppeteer відкриває локальний сервер продукту у в&#39;юпорті 1920×1080 з deviceScaleFactor: 2 і зберігає трійку артефактів: повні скриншоти сторінок, окремі PNG-вирізки елементів (cutouts, у т.ч. із прозорим фоном) і live-layout.json із координатами кожного блока. Компонент assets/lib/PageCam.tsx анімує 2.5D/3D-камеру (cx, cy, zoom, rotX/Y/Z, persp, DoF), застосовуючи layout-рівневий CSS zoom замість transform: scale, щоб текст залишався різким без пікселізації, а helpers/motion.ts надає чисті функції швидкості (velocityAt), затримки (lagged) і затухаючих коливань (dampedSettle).</div>
+              <ul class="clean-list">
+                <li>Підтримка режиму hideForEmptyPlate для отримання порожньої підкладки сторінки під анімацію вльоту карток</li>
+                <li>ClipCard обгортає зовнішні MP4-кліпи в OffthreadVideo з безшовним кросфейд-зацикленням</li>
+                <li>FlatPanel та helpers/camera.tsx інтегрують 3D-сцени на Three.js, @react-three/fiber та @remotion/three</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/scripts/capture-template.mjs" target="_blank" rel="noreferrer">assets/scripts/capture-template.mjs</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/lib/PageCam.tsx" target="_blank" rel="noreferrer">assets/lib/PageCam.tsx</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/lib/ClipCard.tsx" target="_blank" rel="noreferrer">assets/lib/ClipCard.tsx</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/lib/helpers/motion.ts" target="_blank" rel="noreferrer">assets/lib/helpers/motion.ts</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/lib/helpers/camera.tsx" target="_blank" rel="noreferrer">assets/lib/helpers/camera.tsx</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/lib/helpers/rand.ts" target="_blank" rel="noreferrer">assets/lib/helpers/rand.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Готовий шаблон Ink Press (36.2 с) і 9 візуальних тем</h3>
+              </div>
+              <p>Повністю робочий еталонний Remotion-проєкт із 10 сцен, адаптований під швидку заміну продукту та перефарбування палітр.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Каталог template/ містить 1085-кадрове (36.2 с @ 30fps) промо AiflPromo із 10 сегментами — від чорнильного відкриття й 3D-роздачі карток до друкарської машинки звітів і групового фіналу. Усі таблиці часу, заголовків, субтитрів і SFX експортуються з template/src/aifl/Main.tsx як єдине джерело правди для template/src/workbench.ts. Система тем (template/THEMES.md, template/src/themes/palettes.json) пропонує 9 пресетів (Ink Press, Modern Light, Midnight, Sage, Coral, Iris, Deep Ocean, Obsidian Violet, Vintage Kraft) із 7 семантичними кольорами та SVG foreignObject-асетами для миттєвого перефарбування.</div>
+              <ul class="clean-list">
+                <li>Кожна сцена експортує *_DEFAULTS, що автоматично підхоплюються схемою інспектора Motion Workbench</li>
+                <li>Прямий рендер із кастомною темою через Remotion inputProps (theme та colors)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/template/TEMPLATE.md" target="_blank" rel="noreferrer">template/TEMPLATE.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/template/THEMES.md" target="_blank" rel="noreferrer">template/THEMES.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/template/src/aifl/Main.tsx" target="_blank" rel="noreferrer">template/src/aifl/Main.tsx</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/template/src/themes/palettes.json" target="_blank" rel="noreferrer">template/src/themes/palettes.json</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/template/src/workbench.ts" target="_blank" rel="noreferrer">template/src/workbench.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Motion Workbench: браузерний багатодоріжковий редактор після здачі</h3>
+              </div>
+              <p>CapCut-подібний веб-редактор на Vite + Remotion Player для візуального доопрацювання ролика без редагування TSX-коду.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Скрипт workbench/scripts/open.mjs підключає зовнішній Remotion-проєкт через симлінк (або junction/керовані копії на Windows), запускає workbench/scripts/gen-index.mjs для індексації 150 демо-кадрів і піднімає Vite dev server на порту 5198 із ?import=project. Модуль workbench/src/projectImport.ts розкладає маніфест src/workbench.ts на доріжки (кадри, переходи, субтитри, оверлеї, музика, SFX), Zustand-стор підтримує undo/redo і локальне автозбереження, а плагін у workbench/vite.config.ts обслуговує POST /api/export, розіменовує симлінки public/ у .render-public/ і викликає Remotion CLI. Тотожність розібраного й оригінального відео перевіряється покадровим тестом workbench/scripts/parity.mjs.</div>
+              <ul class="clean-list">
+                <li>Три рівні редагування: таймінг і трансформації (0.25×–4×, підрізка, freeze), schema-поля інспектора та повне перевпорядкування доріжок</li>
+                <li>Локалізація інтерфейсу (English, 中文, Русский) та вбудоване перемикання/експорт палітр тем</li>
+                <li>Попередній перегляд у Remotion Player і фінальний рендер використовують одну й ту саму композицію Composition.tsx</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/README.md" target="_blank" rel="noreferrer">workbench/README.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/scripts/open.mjs" target="_blank" rel="noreferrer">workbench/scripts/open.mjs</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/scripts/gen-index.mjs" target="_blank" rel="noreferrer">workbench/scripts/gen-index.mjs</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/vite.config.ts" target="_blank" rel="noreferrer">workbench/vite.config.ts</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/src/projectImport.ts" target="_blank" rel="noreferrer">workbench/src/projectImport.ts</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/src/preview/Composition.tsx" target="_blank" rel="noreferrer">workbench/src/preview/Composition.tsx</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/scripts/parity.mjs" target="_blank" rel="noreferrer">workbench/scripts/parity.mjs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Біт-синхронізація BGM, саунд-дизайн і пошук SFX на Freesound</h3>
+              </div>
+              <p>Точна прив&#39;язка монтажних склейок до ритмічної сітки музики та консольний інструмент добору ліцензованих звукових ефектів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Методологія references/music-beat-sync.md використовує librosa та scipy (через uv run) для побудови рівномірної сітки BPM методом найменших квадратів (допуск залишку ≤ ±15 мс), трисмугової класифікації ударних (kick 40–160 Гц, snare, hihat 6–14 кГц) і зворотного контролю похибки склейок (≤ 3 кадрів). Утиліта assets/scripts/sfx-source.py на чистій стандартній бібліотеці Python (плюс ffmpeg/ffprobe для аналізу) шукає звуки на Freesound без API-ключа, фільтрує ліцензії CC0/CC-BY, завантажує MP3-прев&#39;ю та формує audio-manifest.json і FREESOUND-CREDITS.md.</div>
+              <ul class="clean-list">
+                <li>Автоматична доставка двох версій при наявності BGM (з музикою та без BGM зі збереженими SFX) через inputProp bgm</li>
+                <li>Побудова кінематографічних аудіофраз (riser → impact → sparkle) та обмеження повнокадрових ударів ≤ 3 на ролик</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/music-beat-sync.md" target="_blank" rel="noreferrer">references/music-beat-sync.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/sound-design.md" target="_blank" rel="noreferrer">references/sound-design.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/sfx-sourcing.md" target="_blank" rel="noreferrer">references/sfx-sourcing.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/scripts/sfx-source.py" target="_blank" rel="noreferrer">assets/scripts/sfx-source.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">7</span>
+                <h3 class="feature-name">Експорт у проєкт JianYing (CapCut CN) та публікація через Upload-Post</h3>
+              </div>
+              <p>Перетворення готового відео на редаговану чернетку JianYing із нативними титрами й аудіодоріжками та опційна мультиплатформна публікація.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Посібник references/jianying-export.md описує рендер «чистої підкладки» (inputProp plate: true без субтитрів і звуку), точний перерахунок кадрів у мікросекунди через pyJianYingDraft і встановлення чернетки за допомогою jianying-export/mac_draft.py (перевірено на JianYing Pro 11.2 для macOS: генерація draft_info.json, пакування медіа в Resources/ для пісочниці macOS і зчитування платформеного відбитка) або windows_draft.py. Для соцмереж скрипт publish/upload_post.py (тільки stdlib Python) підтримує --dry-run, відкладену публікацію та ідемпотентне завантаження на TikTok, Instagram, YouTube, LinkedIn, Facebook, X, Threads, Pinterest і Bluesky з перевіркою через --status.</div>
+              <ul class="clean-list">
+                <li>Захист від дублювання публікацій через Idempotency-Key і заборону повторного запуску при невизначеному статусі unknown</li>
+                <li>Захист від виходу за межі каталогу чернеток у _validate_draft_name та попередження про приватність device_id у локальних чернетках macOS</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/jianying-export.md" target="_blank" rel="noreferrer">references/jianying-export.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/jianying-export/mac_draft.py" target="_blank" rel="noreferrer">jianying-export/mac_draft.py</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/jianying-export/windows_draft.py" target="_blank" rel="noreferrer">jianying-export/windows_draft.py</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/jianying-export/aifl_promo.py" target="_blank" rel="noreferrer">jianying-export/aifl_promo.py</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/publish-upload-post.md" target="_blank" rel="noreferrer">references/publish-upload-post.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/publish/upload_post.py" target="_blank" rel="noreferrer">publish/upload_post.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">8</span>
+                <h3 class="feature-name">Прецедентні естетичні правила та незалежна фінальна перевірка QA</h3>
+              </div>
+              <p>Формалізований чекліст якості ритму, оптики, звуку й безпеки даних, який перевіряє ізольований субагент перед здачею.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Файл references/aesthetic-rules.md систематизує практичні правила з реальних ревізій за кодами R (ритм і паузи hold ≥ 1 с), Q (різкість 3D-текстур, заборона дрібної тряски камери, відсутність спаму бліками), S (звук), C (тексти) та P (процес). Перед здачею ролика запускається субагент у чистому контексті за чеклістом references/final-review.md (групи P, F, V, S), який перевіряє фінальний MP4 і витягнуті через ffmpeg ключові кадри на відповідність брифу, токенам бренду, точному TSX демо та вимогам приватності даних.</div>
+              <ul class="clean-list">
+                <li>Покадровий самоконтроль через npx remotion still і контакт-листи ffmpeg ще на етапі збирання кожного кадру</li>
+                <li>Обов&#39;язковий звіт із номерами кадрів як доказами замість суб&#39;єктивної самооцінки агента-автора</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/aesthetic-rules.md" target="_blank" rel="noreferrer">references/aesthetic-rules.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/final-review.md" target="_blank" rel="noreferrer">references/final-review.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/lib/Caption.tsx" target="_blank" rel="noreferrer">assets/lib/Caption.tsx</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/lib/DigitRoll.tsx" target="_blank" rel="noreferrer">assets/lib/DigitRoll.tsx</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/lib/FlashCut.tsx" target="_blank" rel="noreferrer">assets/lib/FlashCut.tsx</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Репозиторій побудовано як модульний AI-скіл із чітким розмежуванням між інструктивним шаром знань (SKILL.md + references/), бібліотекою моушн-реалізацій (demos/ + gallery/ + assets/lib/), еталонним Remotion-проєктом (template/), браузерним редактором пост-продакшну (workbench/) та автономними Python-утилітами для SFX, експорту в JianYing і соцмереж. Усі підсистеми зв&#39;язані єдиним контрактом часової шкали (src/workbench.ts та експортовані таблиці SHOTS/CAPTIONS/SFX) і правилом детермінованого пофреймового рендерингу.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a></td><td>Головна точка входу AI-скіла для Claude Code та Codex: маршрутизація задач, вибір режиму роботи, 9 базових правил і протокол здачі</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/agents/openai.yaml" target="_blank" rel="noreferrer">agents/openai.yaml</a></td><td>UI-метадані скіла для середовища Codex (назва, опис, іконки, колір бренду та дефолтний промпт)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/scripts/open.mjs" target="_blank" rel="noreferrer">workbench/scripts/open.mjs</a></td><td>CLI-лаунчер Motion Workbench: лінкує Remotion-проєкт, генерує індекс демо-карток, запускає Vite на порту 5198 і відкриває автоімпорт</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/template/src/Root.tsx" target="_blank" rel="noreferrer">template/src/Root.tsx</a></td><td>Точка входу Remotion-композицій еталонного шаблону Ink Press (AiflPromo) із підтримкою тем</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/scripts/capture-template.mjs" target="_blank" rel="noreferrer">assets/scripts/capture-template.mjs</a></td><td>Налаштовуваний Puppeteer-скрипт для зняття 2x-скриншотів, вирізок елементів і live-layout.json із реального продукту</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/scripts/sfx-source.py" target="_blank" rel="noreferrer">assets/scripts/sfx-source.py</a></td><td>CLI для пошуку, завантаження, ліцензійної перевірки та акустичного аналізу SFX із Freesound</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/jianying-export/mac_draft.py" target="_blank" rel="noreferrer">jianying-export/mac_draft.py</a></td><td>Модуль пакування та встановлення редагованої чернетки JianYing Pro для macOS</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/publish/upload_post.py" target="_blank" rel="noreferrer">publish/upload_post.py</a></td><td>CLI-утиліта на Python stdlib для перевірки (--dry-run), відкладенної публікації та опитування статусів через Upload-Post API</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Ядро скіла та виробнича методологія</strong>
+              <p style="margin-top:6px">Керує діалогом агента, вибором режиму (шаблон / автономний / спільний), 8-етапним пайплайном, естетичними правилами та фінальним QA</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/agents/openai.yaml" target="_blank" rel="noreferrer">agents/openai.yaml</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/pipeline.md" target="_blank" rel="noreferrer">references/pipeline.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/guided-free-creation.md" target="_blank" rel="noreferrer">references/guided-free-creation.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/aesthetic-rules.md" target="_blank" rel="noreferrer">references/aesthetic-rules.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/final-review.md" target="_blank" rel="noreferrer">references/final-review.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Бібліотека карток кадрів і веб-галерея</strong>
+              <p style="margin-top:6px">Зберігає 124 рецепти кадрів, 150 демо-компонентів Remotion у 10 категоріях і статичний веб-каталог із пошуком та API-індексом</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/demos/README.md" target="_blank" rel="noreferrer">demos/README.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/gallery/index.html" target="_blank" rel="noreferrer">gallery/index.html</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/gallery/app.js" target="_blank" rel="noreferrer">gallery/app.js</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/gallery/api/library.json" target="_blank" rel="noreferrer">gallery/api/library.json</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Повторно використовувані компоненти Remotion і захоплення UI</strong>
+              <p style="margin-top:6px">Забезпечує 2.5D-камеру PageCam, відео-картки ClipCard, титри, одометри, 3D-панелі, математичні хелпери руху та Puppeteer-захоплення сторінок</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/lib/PageCam.tsx" target="_blank" rel="noreferrer">assets/lib/PageCam.tsx</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/lib/ClipCard.tsx" target="_blank" rel="noreferrer">assets/lib/ClipCard.tsx</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/lib/Caption.tsx" target="_blank" rel="noreferrer">assets/lib/Caption.tsx</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/lib/DigitRoll.tsx" target="_blank" rel="noreferrer">assets/lib/DigitRoll.tsx</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/lib/FlashCut.tsx" target="_blank" rel="noreferrer">assets/lib/FlashCut.tsx</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/lib/FlatPanel.tsx" target="_blank" rel="noreferrer">assets/lib/FlatPanel.tsx</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/lib/VerticalTicker.tsx" target="_blank" rel="noreferrer">assets/lib/VerticalTicker.tsx</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/lib/helpers/motion.ts" target="_blank" rel="noreferrer">assets/lib/helpers/motion.ts</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/scripts/capture-template.mjs" target="_blank" rel="noreferrer">assets/scripts/capture-template.mjs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Шаблон Ink Press та рушій візуальних тем</strong>
+              <p style="margin-top:6px">Надає готове 36.2-секундне промо на Remotion із 10 сценами, 9 палітрами тем і еталонним маніфестом інтеграції з Workbench</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/template/TEMPLATE.md" target="_blank" rel="noreferrer">template/TEMPLATE.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/template/THEMES.md" target="_blank" rel="noreferrer">template/THEMES.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/template/package.json" target="_blank" rel="noreferrer">template/package.json</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/template/src/Root.tsx" target="_blank" rel="noreferrer">template/src/Root.tsx</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/template/src/aifl/Main.tsx" target="_blank" rel="noreferrer">template/src/aifl/Main.tsx</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/template/src/themes/palettes.json" target="_blank" rel="noreferrer">template/src/themes/palettes.json</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/template/src/workbench.ts" target="_blank" rel="noreferrer">template/src/workbench.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Motion Workbench (браузерний відеоредактор)</strong>
+              <p style="margin-top:6px">Реалізує багатодоріжкову таймлайн-модель на Zustand, інспектор зі схемами полів, живий прев&#39;ю Remotion Player, API рендеру MP4 та перевірку parity</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/package.json" target="_blank" rel="noreferrer">workbench/package.json</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/vite.config.ts" target="_blank" rel="noreferrer">workbench/vite.config.ts</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/scripts/open.mjs" target="_blank" rel="noreferrer">workbench/scripts/open.mjs</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/scripts/gen-index.mjs" target="_blank" rel="noreferrer">workbench/scripts/gen-index.mjs</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/scripts/parity.mjs" target="_blank" rel="noreferrer">workbench/scripts/parity.mjs</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/src/App.tsx" target="_blank" rel="noreferrer">workbench/src/App.tsx</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/src/store.ts" target="_blank" rel="noreferrer">workbench/src/store.ts</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/src/projectImport.ts" target="_blank" rel="noreferrer">workbench/src/projectImport.ts</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/src/preview/Composition.tsx" target="_blank" rel="noreferrer">workbench/src/preview/Composition.tsx</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/src/remotion/Root.tsx" target="_blank" rel="noreferrer">workbench/src/remotion/Root.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Аудіо-інструментарій (біт-синхронізація та Freesound SFX)</strong>
+              <p style="margin-top:6px">Відповідає за аналіз ритмічної сітки BGM, класифікацію ударних, пошук/завантаження SFX та генерацію файлів атрибуції</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/music-beat-sync.md" target="_blank" rel="noreferrer">references/music-beat-sync.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/sound-design.md" target="_blank" rel="noreferrer">references/sound-design.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/sfx-sourcing.md" target="_blank" rel="noreferrer">references/sfx-sourcing.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/scripts/sfx-source.py" target="_blank" rel="noreferrer">assets/scripts/sfx-source.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Експорт у JianYing та публікація в соцмережі</strong>
+              <p style="margin-top:6px">Конвертує часову шкалу Remotion у локальну чернетку JianYing (macOS/Windows) і публікує фінальний MP4 через Upload-Post API</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/jianying-export.md" target="_blank" rel="noreferrer">references/jianying-export.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/jianying-export/mac_draft.py" target="_blank" rel="noreferrer">jianying-export/mac_draft.py</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/jianying-export/windows_draft.py" target="_blank" rel="noreferrer">jianying-export/windows_draft.py</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/jianying-export/aifl_promo.py" target="_blank" rel="noreferrer">jianying-export/aifl_promo.py</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/publish-upload-post.md" target="_blank" rel="noreferrer">references/publish-upload-post.md</a><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/publish/upload_post.py" target="_blank" rel="noreferrer">publish/upload_post.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Агент зчитує SKILL.md, робить тільки-для-читання інспекцію цільового продукту (позиціонування, візуальні токени, ризики даних) і визначає режим роботи (шаблон Ink Press, автономний або спільний).</li>
+            <li>2. За наявності заданого BGM виконується аналіз ритмічної сітки через librosa/scipy (references/music-beat-sync.md), після чого складається дизайн-специфікація, styleframe, мапінг функцій на картки з references/shots/ і покадрова розкадровка.</li>
+            <li>3. Puppeteer-скрипт на базі assets/scripts/capture-template.mjs знімає з локального сервера продукту 2x-скриншоти сторінок, прозорі PNG-вирізки елементів і файл координат live-layout.json.</li>
+            <li>4. Агент збирає Remotion-проєкт, копіюючи базові компоненти з assets/lib/ і адаптуючи еталонні TSX-демо з demos/, додає SFX через assets/scripts/sfx-source.py та експортує маніфест src/workbench.ts із того ж джерела таймлайну.</li>
+            <li>5. Виконується рендер ключових кадрів (npx remotion still), повний рендер MP4 (за потреби у двох варіантах — із BGM і без BGM) та незалежна фінальна перевірка субагентом за references/final-review.md і references/aesthetic-rules.md.</li>
+            <li>6. Після здачі автоматично запускається node workbench/scripts/open.mjs &lt;project&gt;, який розбирає ролик на доріжки у Motion Workbench для подальшого візуального редагування й переекспорту через POST /api/export.</li>
+            <li>7. За запитом користувача рендериться чиста підкладка (plate: true) і встановлюється редагована чернетка JianYing через jianying-export/mac_draft.py або виконується публікація у соцмережі через publish/upload_post.py.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a></td><td>Головна інструкція AI-скіла з правилами маршрутизації, трьома режимами виробництва, дев&#39;ятьма інженерними принципами та кроками здачі</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Оглядова документація репозиторію: встановлення скіла, огляд 10 категорій кадрів, Motion Workbench, вимог і нюансів headless Linux</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/pipeline.md" target="_blank" rel="noreferrer">references/pipeline.md</a></td><td>Повний 8-етапний виробничий пайплайн від аналізу продукту й виведення токенів руху до рендеру та фінального QA</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/aesthetic-rules.md" target="_blank" rel="noreferrer">references/aesthetic-rules.md</a></td><td>Прецедентні естетичні критерії якості (R/Q/S/C/P) із розбором реальних дефектів, включно з різкістю тексту в 3D та обмеженням ударів по ритму</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/final-review.md" target="_blank" rel="noreferrer">references/final-review.md</a></td><td>Чекліст незалежної фінальної ревізії відео ізольованим субагентом із перевіркою брифу, стилю, карток кадрів і приватності даних</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/references/workbench.md" target="_blank" rel="noreferrer">references/workbench.md</a></td><td>Інтеграційний контракт Motion Workbench: формат src/workbench.ts, три рівні редагованості та правила збереження реального прев&#39;ю</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/lib/PageCam.tsx" target="_blank" rel="noreferrer">assets/lib/PageCam.tsx</a></td><td>Ключовий 2.5D/3D-компонент камери над 2x-скриншотами сторінок із layout-рівневим CSS zoom та опційним DoF</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/scripts/capture-template.mjs" target="_blank" rel="noreferrer">assets/scripts/capture-template.mjs</a></td><td>Шаблон Puppeteer-пайплайну для збору 2x-текстур, прозорих вирізок інтерфейсу й координат live-layout.json</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/assets/scripts/sfx-source.py" target="_blank" rel="noreferrer">assets/scripts/sfx-source.py</a></td><td>Автономний Python CLI для пошуку, перевірки ліцензій, завантаження та аналізу SFX із Freesound без API-ключа</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/template/src/aifl/Main.tsx" target="_blank" rel="noreferrer">template/src/aifl/Main.tsx</a></td><td>Головна композиція 36.2-секундного шаблону Ink Press, що експортує єдині таблиці кадрів, титрів, субтитрів і SFX</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/template/src/workbench.ts" target="_blank" rel="noreferrer">template/src/workbench.ts</a></td><td>Еталонний маніфест підключення Remotion-проєкту до Motion Workbench із прив&#39;язкою *_DEFAULTS і схем інспектора</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/scripts/open.mjs" target="_blank" rel="noreferrer">workbench/scripts/open.mjs</a></td><td>Скрипт запуску Motion Workbench після здачі: лінкування проєкту, генерація індексу, контроль PID Vite та відкриття браузера</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/vite.config.ts" target="_blank" rel="noreferrer">workbench/vite.config.ts</a></td><td>Конфігурація Vite і серверний middleware POST /api/export для синхронізації .render-public/ та запуску Remotion CLI</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/workbench/src/projectImport.ts" target="_blank" rel="noreferrer">workbench/src/projectImport.ts</a></td><td>Перетворювач маніфесту WorkbenchManifest у багатодоріжковий проєкт із жадібним пакуванням кліпів і сумісністю з parity-перевіркою</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/jianying-export/mac_draft.py" target="_blank" rel="noreferrer">jianying-export/mac_draft.py</a></td><td>Інсталятор чернеток JianYing Pro для macOS із адаптацією формату draft_info.json, пакуванням Resources/ і платформеним відбитком</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Vincentwei1021/video-shotcraft/blob/4f563b92a0faa6d401ed67249c369609cc304c60/publish/upload_post.py" target="_blank" rel="noreferrer">publish/upload_post.py</a></td><td>Скрипт ідемпотентної мультиплатформної публікації готового MP4 через Upload-Post API із підтримкою dry-run і опитування статусів</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">React 19</span> <span class="badge badge-accent" style="margin:2px">Remotion 4</span> <span class="badge badge-accent" style="margin:2px">Vite 6</span> <span class="badge badge-accent" style="margin:2px">Zustand</span> <span class="badge badge-accent" style="margin:2px">Three.js / React Three Fiber</span> <span class="badge badge-accent" style="margin:2px">Python 3</span> <span class="badge badge-accent" style="margin:2px">Puppeteer</span> <span class="badge badge-accent" style="margin:2px">FFmpeg</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js 22</code> <code>Python 3.11+</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm</code> <code>uv</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Freesound (пошук і завантаження SFX без API-ключа)</span> <span class="badge badge-sky" style="margin:2px">Upload-Post API (опційна публікація відео у соцмережі)</span> <span class="badge badge-sky" style="margin:2px">JianYing Pro / CapCut CN (локальний експорт редагованої чернетки)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>UPLOAD_POST_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>UPLOAD_POST_USER</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>FFMPEG</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: Vincentwei1021/video-shotcraft (main @ 4f563b9)</span>
+      <span>Останній коміт: 5 груд. 2026 р. · Зібрано: 5 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>hacksider/Deep-Live-Cam — опис функцій і архітектури</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">Комп&#39;ютерний зір і обробка відео</p>
+      <h1>hacksider/Deep-Live-Cam</h1>
+      <p class="lead">Десктопний застосунок і CLI для заміни обличчя в реальному часі з вебкамери, на фото та відео за одним зображенням</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: real time face swap and one-click video deepfake with only a single image</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: AGPL-3.0</span>
+        <span class="badge">★ 99 307</span>
+        <span class="badge">Гілка: main @ d021758</span>
+        <span class="badge">Проаналізовано: 5 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/hacksider/Deep-Live-Cam" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://deeplivecam.net/" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (7)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (14)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Deep-Live-Cam — це локальний Python-інструмент для one-shot заміни обличчя на базі InsightFace (buffalo_l та inswapper_128_fp16) і ONNX Runtime. Він підтримує як інтерактивний режим роботи з вебкамерою через десктопний інтерфейс PySide6, так і пакетну обробку фото й відео через GUI або CLI. У репозиторії реалізовано плагінні підсилювачі деталізації обличчя (GFPGAN, GPEN-BFR 256/512) з CUDA IO Binding, графові оптимізації ONNX під Apple Silicon CoreML, маску рота для збереження міміки, багатоосібне зіставлення облич через K-Means кластеризацію, автозавантаження моделей із Hugging Face та вбудований NSFW-фільтр.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Стримери та відеокреатори, яким потрібна заміна обличчя наживо з вебкамери або в роликах</li>
+            <li>Інженери комп&#39;ютерного зору, які досліджують локальні ONNX-пайплайни для face swap і реставрації облич</li>
+            <li>Користувачі з GPU (NVIDIA CUDA, AMD ROCm, DirectML, OpenVINO) або Apple Silicon (CoreML), яким потрібен локальний запуск без хмарних API</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#face-swap</span><span class="tag">#deepfake</span><span class="tag">#real-time</span><span class="tag">#webcam</span><span class="tag">#insightface</span><span class="tag">#onnxruntime</span><span class="tag">#gfpgan</span><span class="tag">#gpen</span><span class="tag">#pyside6</span><span class="tag">#coreml</span><span class="tag">#cuda</span><span class="tag">#python</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Заміна обличчя в реальному часі з блендингом і маскою рота</h3>
+              </div>
+              <p>Виконує one-shot підміну обличчя за єдиним вихідним фото з налаштуванням прозорості, різкості, кольорокорекції, Poisson-злиття та збереженням реального рота.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль `face_swapper.py` завантажує модель `inswapper_128_fp16.onnx` через InsightFace і підміняє обличчя в кадрі, після чого може застосовувати перенесення кольору в просторі LAB (`apply_color_transfer`), безтремтійне Poisson-злиття (`_apply_poisson_blend` із кешованою еліптичною маскою та `cv2.seamlessClone`), часову інтерполяцію кадрів (`enable_interpolation`) і асинхронний потік для живого відео (`AsyncLiveSwapper`). Для природної артикуляції `face_masking.py` будує маску нижньої частини рота (`create_lower_mouth_mask`) за 106-точковими орієнтирами обличчя (точки 52–71) із регульованим розміром маски.</div>
+              <ul class="clean-list">
+                <li>Кольорокорекція в LAB і Poisson-блендинг зменшують помітні межі на стику шкіри</li>
+                <li>Маска рота за 106-точковими лендмарками зберігає реальну міміку під час розмови</li>
+                <li>Асинхронний режим і часова інтерполяція згладжують картинку на вебкамері</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/processors/frame/face_swapper.py" target="_blank" rel="noreferrer">modules/processors/frame/face_swapper.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/processors/frame/face_masking.py" target="_blank" rel="noreferrer">modules/processors/frame/face_masking.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/globals.py" target="_blank" rel="noreferrer">modules/globals.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Детекція та багатоосібне зіставлення через K-Means кластеризацію</h3>
+              </div>
+              <p>Знаходить одне або кілька облич у кадрі та дозволяє прив&#39;язувати різні вихідні фото до конкретних людей у відео чи на фото.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль `face_analyser.py` потокобезпечно ініціалізує пайплайн InsightFace `buffalo_l` (модулі `detection`, `recognition`, `landmark_2d_106`) із вибором роздільності детектора `--det-size` (160, 320 або 640). Підтримуються три режими: заміна одного обличчя, масова заміна всіх облич (`--many-faces`) і точне зіставлення пар джерело→ціль (`--map-faces`), де `cluster_analysis.py` групує нормалізовані ембедінги облич методом K-Means (`find_cluster_centroids` та `find_closest_centroid`).</div>
+              <ul class="clean-list">
+                <li>Вибір `det_size` (160/320/640) балансує швидкість FPS і точність пошуку дрібних облич</li>
+                <li>Режим `--map-faces` коректно розводить кількох акторів за ембедінгами облич</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/face_analyser.py" target="_blank" rel="noreferrer">modules/face_analyser.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/cluster_analysis.py" target="_blank" rel="noreferrer">modules/cluster_analysis.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/core.py" target="_blank" rel="noreferrer">modules/core.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">ONNX-підсилювачі обличчя (GFPGAN і GPEN-BFR) із CUDA IO Binding</h3>
+              </div>
+              <p>Плагінна система постобробки підвищує чіткість і деталізацію заміненого обличчя без зайвих копіювань між CPU і GPU.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Реєстр `modules/processors/frame/core.py` динамічно підключає дозволені процесори кадрів (`face_swapper`, `face_enhancer`, `face_enhancer_gpen256`, `face_enhancer_gpen512`) за прапорцем `--frame-processor`. Спільна база `_onnx_enhancer.py` запускає ONNX-моделі `gfpgan-1024.onnx`, `GPEN-BFR-256.onnx` або `GPEN-BFR-512.onnx` через ONNX Runtime, підтримує `session.run_with_iobinding` для CUDA, обмежує одночасне споживання VRAM семафором (до 8 потоків) і вбудовує покращений фрагмент назад у кадр.</div>
+              <ul class="clean-list">
+                <li>Три готові моделі реставрації: GFPGAN 1024, GPEN-BFR 256 (швидший) і GPEN-BFR 512</li>
+                <li>CUDA IO Binding і семафор пам&#39;яті зменшують затримку та ризик переповнення VRAM</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/processors/frame/core.py" target="_blank" rel="noreferrer">modules/processors/frame/core.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/processors/frame/_onnx_enhancer.py" target="_blank" rel="noreferrer">modules/processors/frame/_onnx_enhancer.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/processors/frame/face_enhancer.py" target="_blank" rel="noreferrer">modules/processors/frame/face_enhancer.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/processors/frame/face_enhancer_gpen256.py" target="_blank" rel="noreferrer">modules/processors/frame/face_enhancer_gpen256.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/processors/frame/face_enhancer_gpen512.py" target="_blank" rel="noreferrer">modules/processors/frame/face_enhancer_gpen512.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Графові оптимізації ONNX для Apple Silicon CoreML і кросплатформне прискорення</h3>
+              </div>
+              <p>Автоматично обирає найкращий апаратний бекенд і переписує ONNX-графи для швидкого виконання на macOS Apple Silicon.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> На старті `run.py` додає корінь проєкту до `PATH` (для локального FFmpeg), реєструє DLL-каталоги NVIDIA CUDA/cuDNN та OpenVINO у Windows і попередньо завантажує `lib*.so*` NVIDIA у Linux перед імпортом ONNX Runtime. `modules/core.py` автовизначає провайдери у пріоритеті `cuda &gt; rocm &gt; coreml &gt; openvino &gt; dml &gt; cpu`. Для CoreML модуль `onnx_optimize.py` виконує 4 кешовані на диску оптимізації ONNX-графа (`_coreml_&lt;shape&gt;.onnx`): згортання констант `Shape`/`Gather`, заміну `Pad(reflect)` на `Slice+Concat`, `Split` на `Slice` і розширення скалярного `Gather`, а також розносить детекцію (`CPUAndGPU`) і swap (ANE) для паралельної роботи.</div>
+              <ul class="clean-list">
+                <li>Згортання `Shape`/`Gather` у RetinaFace прискорює детекцію на Apple Silicon M3 Max з ~21 мс до ~4 мс</li>
+                <li>Підтримка CUDA, ROCm, CoreML, OpenVINO, DirectML і CPU з єдиного CLI/GUI</li>
+                <li>Опціональні обгортки OpenCV CUDA вмикаються змінною `OPENCV_CUDA_PROCESSING=1`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/run.py" target="_blank" rel="noreferrer">run.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/core.py" target="_blank" rel="noreferrer">modules/core.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/onnx_optimize.py" target="_blank" rel="noreferrer">modules/onnx_optimize.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/platform_info.py" target="_blank" rel="noreferrer">modules/platform_info.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/gpu_processing.py" target="_blank" rel="noreferrer">modules/gpu_processing.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Живе захоплення вебкамери та десктопний інтерфейс PySide6 із 12 мовами</h3>
+              </div>
+              <p>Надає графічний інтерфейс для вибору джерела/цілі, налаштування фільтрів на льоту та роботи з вебкамерою на Windows, Linux і macOS.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `VideoCapturer` у `modules/video_capture.py` абстрагує захоплення вебкамери під різні ОС: у Windows використовує DirectShow + `pygrabber` із примусовим MJPG на етапі відкриття (обходячи обмеження 5 FPS у YUYV), у Linux — V4L2 (`/dev/videoN`), а на macOS — стандартний OpenCV-бекенд із вибором роздільності від 640×480 до 1080p. Інтерфейс у `modules/ui.py` побудований на PySide6 (Qt6), має живий попередній перегляд, дзеркалення, повзунки прозорості/різкості/маски рота, діалог мапінгу облич і локалізацію через `modules/gettext.py` (англійська + 11 JSON-перекладів у `locales/`).</div>
+              <ul class="clean-list">
+                <li>Примусовий MJPG у Windows DirectShow усуває падіння частоти кадрів вебкамери до 5 FPS</li>
+                <li>12 мов інтерфейсу з перемиканням через `-l`/`--lang`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/ui.py" target="_blank" rel="noreferrer">modules/ui.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/ui_tooltip.py" target="_blank" rel="noreferrer">modules/ui_tooltip.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/video_capture.py" target="_blank" rel="noreferrer">modules/video_capture.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/gettext.py" target="_blank" rel="noreferrer">modules/gettext.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/locales/de.json" target="_blank" rel="noreferrer">locales/de.json</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/locales/zh.json" target="_blank" rel="noreferrer">locales/zh.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Бездисковий FFmpeg-пайплайн для відео, CLI-режим і автозавантаження моделей</h3>
+              </div>
+              <p>Дозволяє запускати обробку фото й відео в headless-режимі, потоково кодувати відео в пам&#39;яті та докачувати ONNX-моделі з перевіркою TLS.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Коли передано прапорці `-s`, `-t` і `-o`, `modules/core.py` обходить GUI і запускає пряму обробку файлів (`.png`, `.jpg`, `.jpeg`, `.bmp`, `.webp`, `.mp4`, `.mkv`). Для відео `modules/processors/frame/core.py` та `modules/utilities.py` підтримують як розпакування кадрів на диск із відновленням аудіодоріжки, так і потокову обробку в пам&#39;яті через FFmpeg-пайпи (`process_video_in_memory`) з вибором кодека (`libx264`, `libx265`, `libvpx-vp9`) і якості. `modules/model_downloader.py` автоматично завантажує моделі з Hugging Face (`hacksider/deep-live-cam`) з підтримкою докачування через HTTP `Range` (`.part`), блокуваннями на рівні потоків і суворою TLS-перевіркою через `certifi`.</div>
+              <ul class="clean-list">
+                <li>Режим `process_video_in_memory` зменшує навантаження на диск при обробці відео</li>
+                <li>Докачування моделей з Hugging Face через HTTP `Range` і обов&#39;язкову перевірку сертифікатів `certifi`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/core.py" target="_blank" rel="noreferrer">modules/core.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/utilities.py" target="_blank" rel="noreferrer">modules/utilities.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/capturer.py" target="_blank" rel="noreferrer">modules/capturer.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/model_downloader.py" target="_blank" rel="noreferrer">modules/model_downloader.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/benchmark_pipeline.py" target="_blank" rel="noreferrer">benchmark_pipeline.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">7</span>
+                <h3 class="feature-name">Вбудований NSFW-фільтр контенту на базі OpenNSFW2</h3>
+              </div>
+              <p>Автоматично перевіряє цільові зображення, відео та живі кадри на небажаний контент, якщо активовано захисний режим.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль `modules/predicter.py` підключає `opennsfw2` на базі Keras 3 (автоматично обираючи доступний бекенд `torch`, `tensorflow` або `jax`) і порівнює ймовірність із порогом `MAX_PROBABILITY = 0.85`. При увімкненому `--nsfw-filter` перевіряються цільові зображення, відео (кожний 100-й кадр) та кадри живого потоку, блокуючи обробку в разі перевищення порогу.</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/predicter.py" target="_blank" rel="noreferrer">modules/predicter.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/core.py" target="_blank" rel="noreferrer">modules/core.py</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Застосунок організовано як модульний Python-пайплайн із єдиною точкою входу `run.py`, глобальним конфігураційним станом у `modules/globals.py` і диспетчером `modules/core.py`. Навколо ядра побудовано чотири основні підсистеми: захоплення та вивід медіа (вебкамера й FFmpeg), аналіз і кластеризація облич (InsightFace `buffalo_l` + K-Means), ланцюжок плагінних процесорів кадрів (face swap + ONNX enhancers із CoreML/CUDA оптимізаціями) і десктопний клієнт PySide6. Кожен процесор кадрів реалізує уніфікований контракт (`pre_check`, `pre_start`, `process_frame`, `process_image`, `process_video`), що дозволяє комбінувати їх у довільній послідовності.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/run.py" target="_blank" rel="noreferrer">run.py</a></td><td>Головна точка входу: налаштовує `PATH` і бібліотеки CUDA/OpenVINO перед імпортом ONNX Runtime та запускає `modules.core.run()`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/core.py" target="_blank" rel="noreferrer">modules/core.py</a></td><td>Парсинг CLI-аргументів, автовибір ONNX Execution Provider, перевірка NSFW, запуск GUI або headless-обробки фото/відео</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/benchmark_pipeline.py" target="_blank" rel="noreferrer">benchmark_pipeline.py</a></td><td>Окремий скрипт бенчмаркінгу для профілювання продуктивності етапів пайплайну</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/run-cuda.bat" target="_blank" rel="noreferrer">run-cuda.bat</a></td><td>Скрипт запуску для Windows із прискоренням NVIDIA CUDA</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/run-directml.bat" target="_blank" rel="noreferrer">run-directml.bat</a></td><td>Скрипт запуску для Windows із прискоренням DirectML</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Ініціалізація, CLI та апаратне середовище</strong>
+              <p style="margin-top:6px">Завантажує нативні GPU-бібліотеки, розбирає прапорці командного рядка, зберігає стан у `globals` і підбирає ONNX-провайдер.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/run.py" target="_blank" rel="noreferrer">run.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/core.py" target="_blank" rel="noreferrer">modules/core.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/globals.py" target="_blank" rel="noreferrer">modules/globals.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/platform_info.py" target="_blank" rel="noreferrer">modules/platform_info.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/gpu_processing.py" target="_blank" rel="noreferrer">modules/gpu_processing.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Аналіз облич і кластеризація</strong>
+              <p style="margin-top:6px">Детектує обличчя, 106-точкові орієнтири й ембедінги через InsightFace `buffalo_l` та виконує K-Means мапінг для кількох осіб.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/face_analyser.py" target="_blank" rel="noreferrer">modules/face_analyser.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/cluster_analysis.py" target="_blank" rel="noreferrer">modules/cluster_analysis.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/onnx_optimize.py" target="_blank" rel="noreferrer">modules/onnx_optimize.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Плагінні процесори кадрів</strong>
+              <p style="margin-top:6px">Оркеструє послідовну або паралельну обробку кадрів: заміна обличчя, маскування рота, блендинг і реставрація через GFPGAN/GPEN.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/processors/frame/core.py" target="_blank" rel="noreferrer">modules/processors/frame/core.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/processors/frame/face_swapper.py" target="_blank" rel="noreferrer">modules/processors/frame/face_swapper.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/processors/frame/face_masking.py" target="_blank" rel="noreferrer">modules/processors/frame/face_masking.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/processors/frame/_onnx_enhancer.py" target="_blank" rel="noreferrer">modules/processors/frame/_onnx_enhancer.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/processors/frame/face_enhancer.py" target="_blank" rel="noreferrer">modules/processors/frame/face_enhancer.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/processors/frame/face_enhancer_gpen256.py" target="_blank" rel="noreferrer">modules/processors/frame/face_enhancer_gpen256.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/processors/frame/face_enhancer_gpen512.py" target="_blank" rel="noreferrer">modules/processors/frame/face_enhancer_gpen512.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Вебкамера, відео-I/O та завантаження моделей</strong>
+              <p style="margin-top:6px">Забезпечує кросплатформне захоплення камери, читання/кодування відео через FFmpeg, безпечне завантаження моделей із Hugging Face і NSFW-перевірку.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/video_capture.py" target="_blank" rel="noreferrer">modules/video_capture.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/capturer.py" target="_blank" rel="noreferrer">modules/capturer.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/utilities.py" target="_blank" rel="noreferrer">modules/utilities.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/model_downloader.py" target="_blank" rel="noreferrer">modules/model_downloader.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/predicter.py" target="_blank" rel="noreferrer">modules/predicter.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Десктопний GUI та локалізація</strong>
+              <p style="margin-top:6px">Надає PySide6-інтерфейс із прев&#39;ю в реальному часі, підказками, налаштуваннями блендингу та багатомовною підтримкою.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/ui.py" target="_blank" rel="noreferrer">modules/ui.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/ui_tooltip.py" target="_blank" rel="noreferrer">modules/ui_tooltip.py</a><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/gettext.py" target="_blank" rel="noreferrer">modules/gettext.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. `run.py` готує системні шляхи для FFmpeg і нативних GPU-бібліотек, після чого `modules/core.py` зчитує CLI-параметри та визначає оптимальний ONNX Execution Provider.</li>
+            <li>2. `modules/model_downloader.py` перевіряє наявність локальних ONNX-моделей (`buffalo_l`, `inswapper_128_fp16`, GFPGAN/GPEN) і за потреби докачує їх із Hugging Face із TLS-перевіркою.</li>
+            <li>3. У GUI-режимі (`modules/ui.py`) користувач обирає вихідне фото та цільовий файл або вебкамеру (`modules/video_capture.py`); у CLI-режимі медіа передається напряму з аргументів `-s`/`-t`/`-o`.</li>
+            <li>4. Якщо увімкнено `--nsfw-filter`, `modules/predicter.py` оцінює контент через `opennsfw2` і зупиняє обробку при перевищенні порогу 0.85.</li>
+            <li>5. `modules/face_analyser.py` (за потреби з CoreML-оптимізованим графом із `modules/onnx_optimize.py`) знаходить обличчя, 106 орієнтирів та ембедінги; у режимі `--map-faces` `cluster_analysis.py` зіставляє обличчя за центроїдами K-Means.</li>
+            <li>6. Реєстр `modules/processors/frame/core.py` проганяє кожен кадр через обрані процесори: спочатку `face_swapper.py` (заміна, LAB-кольорокорекція, Poisson-блендинг, маска рота з `face_masking.py`), а потім опціонально `face_enhancer*` (`_onnx_enhancer.py`).</li>
+            <li>7. Результат відображається в реальному часі у вікні попереднього перегляду або записується у фінальне зображення/відео через FFmpeg-пайп із відновленням оригінального аудіо (`modules/utilities.py`).</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/run.py" target="_blank" rel="noreferrer">run.py</a></td><td>Точка входу, що налаштовує PATH для FFmpeg і нативні бібліотеки CUDA/OpenVINO перед ініціалізацією ONNX Runtime</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/core.py" target="_blank" rel="noreferrer">modules/core.py</a></td><td>Оркестратор CLI/GUI, автовибір ONNX-провайдера, контроль пам&#39;яті та запуск пайплайну обробки зображень і відео</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/globals.py" target="_blank" rel="noreferrer">modules/globals.py</a></td><td>Глобальний стан усіх параметрів запуску, вибраних процесорів, провайдерів, мапінгу облич і налаштувань блендингу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/face_analyser.py" target="_blank" rel="noreferrer">modules/face_analyser.py</a></td><td>Потокобезпечна обгортка над InsightFace `buffalo_l` із кешуванням, вибором `det_size` та CoreML-оптимізацією</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/processors/frame/face_swapper.py" target="_blank" rel="noreferrer">modules/processors/frame/face_swapper.py</a></td><td>Ядро заміни обличчя на `inswapper_128_fp16.onnx` із LAB-кольорокорекцією, Poisson-блендингом, інтерполяцією та `AsyncLiveSwapper`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/processors/frame/face_masking.py" target="_blank" rel="noreferrer">modules/processors/frame/face_masking.py</a></td><td>Побудова маски нижньої частини рота за 106-точковими орієнтирами обличчя для збереження реальної міміки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/processors/frame/_onnx_enhancer.py" target="_blank" rel="noreferrer">modules/processors/frame/_onnx_enhancer.py</a></td><td>Спільний ONNX-рушій реставрації обличчя (GFPGAN, GPEN-BFR 256/512) із підтримкою CUDA IO Binding та VRAM-семафора</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/processors/frame/core.py" target="_blank" rel="noreferrer">modules/processors/frame/core.py</a></td><td>Реєстр дозволених процесорів кадрів, багатопотокова обробка та потоковий FFmpeg-пайплайн `process_video_in_memory`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/onnx_optimize.py" target="_blank" rel="noreferrer">modules/onnx_optimize.py</a></td><td>Чотири графові оптимізації ONNX-моделей із дисковим кешем для прискорення CoreML на Apple Silicon</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/video_capture.py" target="_blank" rel="noreferrer">modules/video_capture.py</a></td><td>Кросплатформне захоплення вебкамери (DirectShow+MJPG у Windows, V4L2 у Linux, OpenCV у macOS)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/ui.py" target="_blank" rel="noreferrer">modules/ui.py</a></td><td>Головний десктопний інтерфейс PySide6 (Qt6) із живим прев&#39;ю, налаштуваннями фільтрів і діалогом мапінгу облич</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/model_downloader.py" target="_blank" rel="noreferrer">modules/model_downloader.py</a></td><td>Завантаження ONNX-моделей із Hugging Face із докачуванням HTTP Range і перевіркою TLS через `certifi`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/modules/predicter.py" target="_blank" rel="noreferrer">modules/predicter.py</a></td><td>NSFW-класифікатор на базі `opennsfw2` і Keras 3 для перевірки зображень, відео та живих кадрів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/hacksider/Deep-Live-Cam/blob/d021758deb8b3f4454b111c03caee6b6b2aa0740/requirements.txt" target="_blank" rel="noreferrer">requirements.txt</a></td><td>Перелік Python-залежностей проєкту (ONNX Runtime, InsightFace, OpenCV, PySide6, OpenNSFW2 та ін.)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">ONNX Runtime</span> <span class="badge badge-accent" style="margin:2px">InsightFace</span> <span class="badge badge-accent" style="margin:2px">OpenCV</span> <span class="badge badge-accent" style="margin:2px">PySide6 (Qt6)</span> <span class="badge badge-accent" style="margin:2px">FFmpeg</span> <span class="badge badge-accent" style="margin:2px">OpenNSFW2</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python 3.11–3.14</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pip</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Hugging Face (завантаження ONNX-моделей)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>OPENCV_CUDA_PROCESSING</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: hacksider/Deep-Live-Cam (main @ d021758)</span>
+      <span>Останній коміт: 4 груд. 2026 р. · Зібрано: 5 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

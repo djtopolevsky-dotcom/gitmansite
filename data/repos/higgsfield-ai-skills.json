@@ -1,0 +1,417 @@
+{
+  "slug": "higgsfield-ai-skills",
+  "repo": {
+    "fullName": "higgsfield-ai/skills",
+    "owner": "higgsfield-ai",
+    "name": "skills",
+    "url": "https://github.com/higgsfield-ai/skills",
+    "homepage": null,
+    "description": null,
+    "language": "Python",
+    "license": "MIT",
+    "stars": 2142,
+    "topics": [],
+    "defaultBranch": "main",
+    "commit": "27000402070db19d958789d05b3b52b6f4718d7c",
+    "pushedAt": "2026-11-05T01:43:26Z",
+    "analyzedAt": "2026-12-05T19:42:59Z"
+  },
+  "summary": {
+    "headline": "Офіційна бібліотека з 9 самодостатніх агентних навичок і локальних Python/FFmpeg-інструментів для генерації медіа, брендбуків, faceless-відео, сайтів та ігор через Higgsfield CLI",
+    "overview": "higgsfield-ai/skills (v0.14.0) — це модульний пакет навичок для AI-агентів програмування (Claude Code, Cursor, Codex та інших клієнтів формату Agent Skills), який перетворює єдиний інтерфейс Higgsfield CLI на 9 спеціалізованих виробничих пайплайнів: генерацію зображень, відео, 3D і звуку на 30+ моделях (разом із Marketing Studio та Virality Predictor), навчання персональних Soul-ідентичностей, предметну фотозйомку, картки маркетплейсів, повні візуальні бренд-системи, faceless-відео, обкладинки YouTube та деплой повностекових сайтів, додатків і браузерних ігор на Cloudflare Workers. Крім компактних інструкцій SKILL.md і довідників у references/, репозиторій містить нетривіальні локальні скрипти на Python, Bash, FFmpeg і Blender CLI для детермінованої збірки PPTX/PDF брендбуків, синхронізації сцен із озвучкою, безшовних PBR-текстур і перенесення 3D-ригів.",
+    "category": "Агентні навички та генеративне виробництво медіа",
+    "audience": [
+      "Розробники й маркетологи, які автоматизують створення зображень, рекламних відео, обкладинок і брендбуків через Claude Code, Cursor або Codex",
+      "E-commerce та DTC-команди, яким потрібні предметні фотосесії, картки товарів і A+ модулі для маркетплейсів",
+      "Автори faceless-каналів і навчальних роликів, які поєднують AI-генерацію сцен із детермінованим локальним монтажем у FFmpeg",
+      "Творці вебпродуктів і браузерних ігор, які розгортають React 19 + TanStack Start застосунки та 3D-асети через Higgsfield CLI"
+    ],
+    "tags": [
+      "agent-skills",
+      "higgsfield",
+      "ai-video",
+      "ai-image",
+      "brandkit",
+      "faceless-video",
+      "cloudflare-workers",
+      "ffmpeg",
+      "python"
+    ]
+  },
+  "features": [
+    {
+      "name": "Мультимодальна генерація, Marketing Studio та Virality Predictor (higgsfield-generate)",
+      "summary": "Універсальний маршрутизатор до 30+ моделей зображень, відео, 3D й аудіо, 9 режимів рекламного відео Marketing Studio та аналізу віральності роликів.",
+      "howItWorks": "higgsfield-generate/SKILL.md описує дерева вибору моделей за наміром користувача (GPT Image 2.6 для графіки та нативних GIF/SVG, Seedance 2.5 для відео 4–30 с, Nano Banana 2 для ілюстрованих персонажів, Seed Audio 1.0 для звуку, Multi-Image to 3D для GLB) і скеровує виклики через однокрокову команду `higgsfield generate create ... --wait` з автозавантаженням локальних файлів. Окремі гілки обслуговують публічні воркфлоу (`draw_to_video`, `reframe`), 9 режимів Marketing Studio (UGC, unboxing, product showcase, TV spot, virtual try-on) і відеоаналітику `brain_activity` (Virality Predictor).",
+      "files": [
+        "higgsfield-generate/SKILL.md",
+        "higgsfield-generate/references/model-catalog.md",
+        "higgsfield-generate/references/workflows.md",
+        "higgsfield-generate/references/marketing-modes.md",
+        "higgsfield-generate/references/marketing-avatars.md",
+        "higgsfield-generate/references/marketing-products.md",
+        "higgsfield-generate/references/media-inputs.md"
+      ],
+      "highlights": [
+        "Використовує живий каталог `higgsfield model list` і `higgsfield workflow list` як джерело істини замість захардкоджених списків",
+        "Передає `--output_format gif|svg` до першої відправки в GPT Image 2.6 для нативних анімованих GIF та векторних SVG",
+        "Маршрутизує запити на оцінку хука й утримання аудиторії на відео-вхідну модель аналізу `brain_activity`"
+      ]
+    },
+    {
+      "name": "Навчання персональних Soul-ідентичностей (higgsfield-soul-id)",
+      "summary": "Одноразове тренування лицевої ідентичності Soul Character із 5–20 фотографій для повторного використання у фото- та відеогенерації.",
+      "howItWorks": "higgsfield-soul-id/SKILL.md приймає ім'я та набір фотографій із різних ракурсів (локальні файли або upload ID), обирає варіант `--soul-2` або `--soul-cinematic`, запускає `higgsfield soul-id create` і очікує завершення через `higgsfield soul-id wait`. Отриманий `reference_id` ланцюжком передається в `higgsfield-generate` (`--soul-id` для `text2image_soul_v2`, `soul_cinematic` або кастомного аватара в Marketing Studio).",
+      "files": [
+        "higgsfield-soul-id/SKILL.md",
+        "higgsfield-soul-id/references/photo-guide.md"
+      ],
+      "highlights": [
+        "Перевіряє тарифний план через `higgsfield account status` до запуску платного навчання (потрібен Basic+)",
+        "Підтримує кураторські стилі через `higgsfield preset list soul-v2` і `--style_id`",
+        "Комунікує з іншими навичками виключно через явне повернене значення `reference_id` без прихованого стану"
+      ]
+    },
+    {
+      "name": "Предметні фотосесії та картки маркетплейсів (product-photoshoot і marketplace-cards)",
+      "summary": "Два самодостатні комерційні пайплайни з бекенд-підсиленням промптів: 10 режимів бренд-фотографії на GPT Image 2 та 4 набори карток товарів із A+ модулями.",
+      "howItWorks": "higgsfield-product-photoshoot/SKILL.md визначає один із 10 режимів (`product_shot`, `lifestyle_scene`, `closeup_product_with_person`, `moodboard_pin`, `hero_banner`, `social_carousel`, `ad_creative_pack`, `virtual_model_tryout`, `conceptual_product`, `restyle`) за наміром користувача та передає стислий бриф у `higgsfield product-photoshoot create`, де бекенд сам формує фінальний промпт для `gpt_image_2`. Аналогічно `higgsfield-marketplace-cards` запускає `higgsfield marketplace-cards create` для бандлів `main`, `product-images`, `aplus`, `full-set` або вибіркових `--asset` (13 типів: інфографіка, деталі, what's in box, A+ банери) на базі `nano_banana_2`.",
+      "files": [
+        "higgsfield-product-photoshoot/SKILL.md",
+        "higgsfield-marketplace-cards/SKILL.md"
+      ],
+      "highlights": [
+        "Забороняє агенту вручну писати фінальні промпти — словник комерційної зйомки та вимоги маркетплейсів інкапсульовані в бекенд-енхансері",
+        "Підтримує перевикористання готового головного зображення товару через `--main-job` для генерації додаткових карток і A+ секцій",
+        "Компактне пре-інтерв'ю (до 1–4 закритих запитань) пропускає параметри, вже відомі з контексту чи фото"
+      ]
+    },
+    {
+      "name": "Візуальні бренд-системи та локальна збірка PPTX/PDF брендбуків (higgsfield-brandkit)",
+      "summary": "Повний цикл створення чи розширення айдентики: палітри, векторні SVG-логотипи, типографіка, мокапи, пакування, мерч і канонічний редагований брендбук.",
+      "howItWorks": "Навичка поєднує хмарну генерацію (Recraft V4.1 vector для трьох лого-кандидатів, Seedream для фотореалістичних мокапів, GPT Image 2 для точних графічних деталей) із локальними Python-скриптами без зовнішніх Python-залежностей. `brandkit.py` веде журнал затверджень `state.json` із графом залежностей (зміна палітри інвалідує логотип і похідні, а зміна шрифтів — ні), рендерить HTML-борди рев'ю та експортує SVG/PNG зі збереженням канонічної геометрії, а `build_brandbook.py` і `render_brandbook_pdf.py` напряму редагують OOXML-шаблон PPTX і збирають верифікований PDF.",
+      "files": [
+        "higgsfield-brandkit/SKILL.md",
+        "higgsfield-brandkit/scripts/brandkit.py",
+        "higgsfield-brandkit/scripts/build_brandbook.py",
+        "higgsfield-brandkit/scripts/render_brandbook_pdf.py",
+        "higgsfield-brandkit/references/brand-lock.md",
+        "higgsfield-brandkit/references/brandbook.md",
+        "higgsfield-brandkit/references/prerequisites.md"
+      ],
+      "highlights": [
+        "Механізм Brand Lock фіксує офіційні логотипи, HEX-кольори, шрифти та заборонені прийоми, не перемальовуючи існуючі активи клієнта",
+        "Скрипти захищені від SSRF і небезпечних завантажень (`assert_public_host`, обмеження розміру SVG/архівів, заборона довільних редиректів)",
+        "Підтримує імпорт бренд-метаданих сайту через `higgsfield marketing-studio brand-kits fetch --url`"
+      ]
+    },
+    {
+      "name": "Виробництво faceless-відео та детермінована FFmpeg-збірка (higgsfield-faceless-video)",
+      "summary": "Пайплайн для озвучених експлейнерів, документалок, ілюстрованих історій і дитячих пісенних відео з локальною збіркою, субтитрами й юніт-тестами.",
+      "howItWorks": "higgsfield-faceless-video (та сумісний вхід `higgsfield-video-explainer`) обирає режим виробництва (motion, channel-motion, picture-story, song, talking-characters, presenter, partial edit), підтягує живі стилі й голоси з CMS (`higgsfield preset list video-explainer`, `higgsfield voices list`), вимірює дублі озвучки й будує точний таймлайн сцен через `SequenceMatcher` за пословними таймінгами (`build_scene_timeline.py`). Скрипт `assemble_blocks.sh` збирає пари відео/аудіо фіксованої довжини без спотворення темпу (`atempo` заборонено), із двостороннім 100 мс RMS-гейтом тривалості мовлення, контролем рівнів (`voice 1.0`, `sfx <= 0.20`, `music 0.10`), sidecar-файлом `.assembly.json` і впаюванням субтитрів (`audio_to_captions.py`, `burn_captions.sh`).",
+      "files": [
+        "higgsfield-faceless-video/SKILL.md",
+        "higgsfield-video-explainer/SKILL.md",
+        "higgsfield-faceless-video/references/production.md",
+        "higgsfield-faceless-video/references/captions.md",
+        "higgsfield-faceless-video/scripts/build_scene_timeline.py",
+        "higgsfield-faceless-video/scripts/audio_to_captions.py",
+        "higgsfield-faceless-video/scripts/measure_narration_takes.py",
+        "higgsfield-faceless-video/scripts/assemble_blocks.sh",
+        "higgsfield-faceless-video/scripts/assemble_final.sh",
+        "higgsfield-faceless-video/scripts/burn_captions.sh",
+        "higgsfield-faceless-video/scripts/presenter_composite.sh",
+        "higgsfield-faceless-video/scripts/tests/test_timeline.py",
+        "higgsfield-faceless-video/scripts/tests/test_captions.py"
+      ],
+      "highlights": [
+        "Вимірює кінець реального мовлення через 100 мс RMS-енергію замість ненадійного `silencedetect`, відсікаючи тишу в кінці TTS-файлів",
+        "Підтримує часткове перемонтування готових роликів (`assemble_partial_edit.sh`) і композитинг ведучого (`presenter_composite.sh`)",
+        "Синтаксис усіх Bash-хелперів та модульні тести Python (`test_captions`, `test_channel`, `test_song`, `test_timeline`) автоматично проганяються в CI"
+      ]
+    },
+    {
+      "name": "Повностекові сайти, AI-додатки, браузерні ігри та 3D/PBR-скрипти (higgsfield-websites)",
+      "summary": "Створення, локальна розробка й деплой React 19 + TanStack Start SSR-продуктів на Cloudflare Workers у трьох режимах (`website`, `app`, `game`) із локальною фабрикою текстур і 3D-ригінгу.",
+      "howItWorks": "Навичка керує повним циклом через `higgsfield website create/repo-access/deploy/publish` + локальний `git` і `bun`. Режим `--type website` створює незалежний брендований сайт (за замовчуванням анімований scroll-scrub фільм із `references/scroll-scrub.md`), `--type app` підключає Sign in with Higgsfield, D1, fnf SDK та дизайн-систему Quanta, а `--type game` будує мультиплеєрні або одиночні ігри на 6-функційному контракті `logic.js` із кімнатами реального часу. Вбудована папка `scripts/` містить фабрику безшовних PBR-текстур (`pipeline.py` на NumPy/Pillow із періодичним розкладом Мойзана й cyclic min-cut по шву) і Blender-пайплайн (`rig_transfer.py`, `fbx2glb.py`, `glb_merge_anims.py`, `proc_rig_dragon.py`) для перенесення скелета й анімацій на згенеровані 3D-меші.",
+      "files": [
+        "higgsfield-websites/SKILL.md",
+        "higgsfield-websites/references/website-flow.md",
+        "higgsfield-websites/references/app-flow.md",
+        "higgsfield-websites/references/game-flow.md",
+        "higgsfield-websites/references/scroll-scrub.md",
+        "higgsfield-websites/scripts/pipeline.py",
+        "higgsfield-websites/scripts/fbx2glb.py",
+        "higgsfield-websites/scripts/glb_merge_anims.py",
+        "higgsfield-websites/scripts/rig_transfer.py",
+        "higgsfield-websites/scripts/proc_rig_dragon.py"
+      ],
+      "highlights": [
+        "Чітке розмежування продуктів: будь-який продукт із AI-генерацією завжди будується як `--type app` на кредитах користувача Higgsfield",
+        "`rig_transfer.py` уникає збоїв автоматичного skinning на фотограметричних AI-мешах, використовуючи Data Transfer ваг вершин від донорського ригу",
+        "`pipeline.py` автоматично обчислює wrap-around PBR-карти (`basecolor`, `normal`, `roughness`, `height`) із гострим min-cut швом"
+      ]
+    },
+    {
+      "name": "Обкладинки YouTube і вертикальних відео (higgsfield-youtube-thumbnail)",
+      "summary": "Створення клікабельних обкладинок 16:9, 9:16 і 4:5 із правдивим інформаційним розривом, збереженням до 3 облич і точковими правками.",
+      "howItWorks": "Навичка проводить короткий інтейк (тема, до 3 осіб, опційний логотип, формат, ліміт до 16 генерацій), внутрішньо генерує щонайменше 5 концептів за фреймворками з `references/thumbnail-frameworks.md`, аналізує референс-обкладинку лише візуально без копіювання ідентичності, формує промпт із явним маніфестом порядку `IMAGE REFERENCES`, рендерить основні кадри в Nano Banana Pro (4K) і вносить локальні правки через Seedream 5.0 Pro.",
+      "files": [
+        "higgsfield-youtube-thumbnail/SKILL.md",
+        "higgsfield-youtube-thumbnail/references/thumbnail-frameworks.md",
+        "higgsfield-youtube-thumbnail/references/text-overlay-bake.md"
+      ],
+      "highlights": [
+        "Забороняє клікбейт із вигаданими фактами, продуктами чи статистикою, яких немає у відео",
+        "Підтримує контрольовані серії емоцій і чіткий порядок передачі фото облич та логотипів у `--image`",
+        "За замовчуванням віддає чисту картинку без впеченого тексту, пропонуючи детермінований текстовий оверлей або впікання за явним запитом"
+      ]
+    },
+    {
+      "name": "Крос-агентне встановлення, автоперевірка оновлень та CI-валідація навичок",
+      "summary": "Чотири способи дистрибуції (npx skills, gh skill, Claude Code Marketplace, Bash-скрипт setup) і суворий CI-контроль самодостатності кожного скілу.",
+      "howItWorks": "Скрипт `./setup` автовизначає агента (`~/.claude/skills`, `~/.cursor/plugins`, `~/.agents/skills`), встановлює `higgsfield` CLI, перевіряє авторизацію і створює ідемпотентні симлінки на всі 9 папок. `scripts/update-check.sh` підтримує тиху перевірку оновлень `VERSION` із відкладенням (snooze 24h/48h/7d). GitHub Actions workflow `.github/workflows/validate-skills.yml` на кожному PR перевіряє YAML-фронтметер (наявність `Use when`, `NOT for`, ліміт 1024 символи), синхронізацію `VERSION` між усіма 9 `SKILL.md` і 4 плагін-маніфестами, відсутність осиротілих довідників і заборону `../` посилань.",
+      "files": [
+        "setup",
+        "scripts/update-check.sh",
+        "VERSION",
+        "INSTALL.md",
+        "INSTALL_FOR_AGENTS.md",
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        ".codex-plugin/plugin.json",
+        ".cursor-plugin/plugin.json",
+        ".github/workflows/validate-skills.yml"
+      ],
+      "highlights": [
+        "Правило 300 рядків у `CLAUDE.md` тримає кожен `SKILL.md` легким для контексту LLM, виносячи довідники в `references/`",
+        "Повна ізоляція папок без `../` дозволяє ставити будь-який скіл окремо через `gh skill install higgsfield-ai/skills <skill-name>`",
+        "Включає каталог сценаріїв оцінки якості (`evals/scenarios.md`) та рецепти наскрізних пайплайнів (`COOKBOOK.md`)"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Репозиторій організовано як федерацію з 9 незалежних директорій `higgsfield-*/`, об'єднаних спільним файлом версії `VERSION`, плагін-маніфестами для Claude Code, Cursor і Codex та єдиною точкою взаємодії з хмарою — бінарником `higgsfield` CLI (прямі `curl`-запити до API заборонені). Кожна навичка двоярусна: компактний `SKILL.md` тримає дерева рішень, правила UX та межі `Use when` / `NOT for`, а детальні довідники ліниво підвантажуються з `references/`. У трьох навичках (`higgsfield-brandkit`, `higgsfield-faceless-video`, `higgsfield-websites`) хмарні генерації доповнені локальним детермінованим шаром скриптів на Python, Bash, FFmpeg і Blender CLI, що відповідає за локальний стан, монтаж, брендбуки та 3D/PBR-постобробку.",
+    "entryPoints": [
+      {
+        "path": "setup",
+        "role": "Ідемпотентний Bash-інсталятор: визначає хост-агента, встановлює Higgsfield CLI, перевіряє авторизацію та лінкує всі 9 навичок"
+      },
+      {
+        "path": ".claude-plugin/marketplace.json",
+        "role": "Маніфест Claude Code Marketplace, що реєструє плагін higgsfield та повний список із 9 навичок"
+      },
+      {
+        "path": "higgsfield-generate/SKILL.md",
+        "role": "Центральна навичка мультимодальної генерації (30+ моделей, workflows, Marketing Studio, Virality Predictor)"
+      },
+      {
+        "path": "higgsfield-brandkit/SKILL.md",
+        "role": "Точка входу системи візуальної айдентики, що координує Recraft/Seedream/GPT Image і локальний state/brandbook пайплайн"
+      },
+      {
+        "path": "higgsfield-faceless-video/SKILL.md",
+        "role": "Точка входу виробництва озвучених faceless-відео із живими CMS-пресетами та локальною збіркою у FFmpeg"
+      },
+      {
+        "path": "higgsfield-websites/SKILL.md",
+        "role": "Точка входу створення й деплою сайтів, Quanta AI-додатків і мультиплеєрних браузерних ігор на Cloudflare Workers"
+      }
+    ],
+    "components": [
+      {
+        "name": "Дистрибуція, маніфести та контроль якості",
+        "role": "Крос-агентні маніфести плагінів, Bash-інсталятор, перевірка оновлень, CI-валідація структури та сценарії оцінки (evals).",
+        "files": [
+          "README.md",
+          "CLAUDE.md",
+          "VERSION",
+          "setup",
+          "scripts/update-check.sh",
+          ".claude-plugin/marketplace.json",
+          ".claude-plugin/plugin.json",
+          ".codex-plugin/plugin.json",
+          ".cursor-plugin/plugin.json",
+          ".github/workflows/validate-skills.yml",
+          "evals/README.md",
+          "evals/scenarios.md"
+        ]
+      },
+      {
+        "name": "Ядро генерації, ідентичності та маркетингу",
+        "role": "Універсальна генерація медіа, Marketing Studio, аналіз віральності, тренування Soul Character і створення обкладинок YouTube.",
+        "files": [
+          "higgsfield-generate/SKILL.md",
+          "higgsfield-generate/references/model-catalog.md",
+          "higgsfield-generate/references/workflows.md",
+          "higgsfield-generate/references/marketing-modes.md",
+          "higgsfield-soul-id/SKILL.md",
+          "higgsfield-youtube-thumbnail/SKILL.md",
+          "higgsfield-youtube-thumbnail/references/thumbnail-frameworks.md"
+        ]
+      },
+      {
+        "name": "Комерційна предметна зйомка та картки маркетплейсів",
+        "role": "Самодостатні навички з бекенд-підсиленням промптів для 10 режимів бренд-фотосесій і повних наборів лістингів/A+ контенту.",
+        "files": [
+          "higgsfield-product-photoshoot/SKILL.md",
+          "higgsfield-marketplace-cards/SKILL.md"
+        ]
+      },
+      {
+        "name": "Детермінована система Brandkit (Python stdlib + OOXML)",
+        "role": "Локальний журнал затверджень із залежностями, рендер HTML-бордів рев'ю, експорт SVG/PNG логотипів і пряма побудова PPTX/PDF брендбуків.",
+        "files": [
+          "higgsfield-brandkit/SKILL.md",
+          "higgsfield-brandkit/scripts/brandkit.py",
+          "higgsfield-brandkit/scripts/build_brandbook.py",
+          "higgsfield-brandkit/scripts/render_brandbook_pdf.py",
+          "higgsfield-brandkit/references/brand-lock.md",
+          "higgsfield-brandkit/references/brandbook.md"
+        ]
+      },
+      {
+        "name": "Локальний пайплайн збірки faceless-відео (Python + Bash/FFmpeg)",
+        "role": "Вирівнювання сцен за таймінгами озвучки, RMS-валідація дублів, покадрово-точна склейка блоків, композитинг ведучого, субтитри та тести.",
+        "files": [
+          "higgsfield-faceless-video/SKILL.md",
+          "higgsfield-video-explainer/SKILL.md",
+          "higgsfield-faceless-video/scripts/build_scene_timeline.py",
+          "higgsfield-faceless-video/scripts/audio_to_captions.py",
+          "higgsfield-faceless-video/scripts/measure_narration_takes.py",
+          "higgsfield-faceless-video/scripts/assemble_blocks.sh",
+          "higgsfield-faceless-video/scripts/assemble_final.sh",
+          "higgsfield-faceless-video/scripts/burn_captions.sh",
+          "higgsfield-faceless-video/scripts/presenter_composite.sh",
+          "higgsfield-faceless-video/scripts/tests/test_timeline.py",
+          "higgsfield-faceless-video/scripts/tests/test_captions.py"
+        ]
+      },
+      {
+        "name": "Веббілдер на Cloudflare Workers та 3D/PBR-інструменти ігор",
+        "role": "Три флоу вебпродуктів (website/app/game) на React 19 + TanStack Start, безшовні PBR-текстури (NumPy/Pillow) і Blender-скрипти перенесення ригів/GLB.",
+        "files": [
+          "higgsfield-websites/SKILL.md",
+          "higgsfield-websites/references/website-flow.md",
+          "higgsfield-websites/references/app-flow.md",
+          "higgsfield-websites/references/game-flow.md",
+          "higgsfield-websites/references/scroll-scrub.md",
+          "higgsfield-websites/scripts/pipeline.py",
+          "higgsfield-websites/scripts/fbx2glb.py",
+          "higgsfield-websites/scripts/glb_merge_anims.py",
+          "higgsfield-websites/scripts/rig_transfer.py",
+          "higgsfield-websites/scripts/proc_rig_dragon.py"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Користувач формулює запит в AI-агенті (Claude Code, Cursor, Codex); агент за YAML-тригерами `Use when` / `NOT for` обирає одну з 9 навичок і підвантажує її `SKILL.md`.",
+      "На кроці Bootstrap агент перевіряє наявність `higgsfield` CLI і статус авторизації (`higgsfield account status`), а за потреби запитує живий каталог моделей, воркфлоу, голосів або пресетів із сервера.",
+      "Агент дочитує лише потрібні модулі з локальної теки `references/` навички та, якщо задача передбачає ланцюжок (наприклад, `higgsfield-soul-id` → `higgsfield-generate`), передає повернений `reference_id` або `job_id` на наступний етап.",
+      "Через `higgsfield` CLI локальні медіафайли автоматично завантажуються на платформу, відправляються джоби генерації чи аналізу з `--wait --json`, і клієнт отримує готові URL артефактів або звіт Virality Predictor.",
+      "Для складних пайплайнів підключаються локальні детерміновані скрипти: `brandkit.py`/`build_brandbook.py` оновлюють `state.json` і будують PPTX/PDF брендбук, `build_scene_timeline.py`/`assemble_blocks.sh` монтують faceless-відео в FFmpeg, а `pipeline.py`/`rig_transfer.py` готують PBR-текстури й анімовані GLB для ігор.",
+      "Результат повертається користувачу у вигляді чистих URL медіа, локальних файлів (SVG/PNG/PPTX/PDF/MP4) або розгорнутого Cloudflare Worker URL (`<subdomain>.<host>`) із опційною публікацією в маркетплейс Higgsfield."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "CLAUDE.md",
+      "role": "Архітектурна конституція репозиторію: конвенції Higgsfield CLI, правило 300 рядків, самодостатність навичок, синхронізація версій і правила ланцюжків"
+    },
+    {
+      "path": "README.md",
+      "role": "Огляд усіх 9 навичок, таблиці режимів Product Photoshoot і Marketing Studio, швидка маршрутизація намірів та інструкції встановлення"
+    },
+    {
+      "path": "setup",
+      "role": "Універсальний ідемпотентний Bash-скрипт встановлення CLI, перевірки логіну та симлінкування навичок у Claude Code, Cursor або Codex"
+    },
+    {
+      "path": ".github/workflows/validate-skills.yml",
+      "role": "CI-конвеєр перевірки frontmatter, синхронності VERSION, відсутності осиротілих references/ і `../`, а також тестів відео-скриптів"
+    },
+    {
+      "path": "higgsfield-generate/SKILL.md",
+      "role": "Головна навичка маршрутизації 30+ моделей зображень/відео/3D/аудіо, воркфлоу, Marketing Studio і Virality Predictor"
+    },
+    {
+      "path": "higgsfield-brandkit/SKILL.md",
+      "role": "Протокол створення й розширення візуальних бренд-систем із Brand Lock, покроковими затвердженнями та локальним експортом"
+    },
+    {
+      "path": "higgsfield-brandkit/scripts/brandkit.py",
+      "role": "Локальний Python-рушій (stdlib) для журналу затверджень `state.json`, HTML-бордів перегляду та експорту SVG/PNG логотипів"
+    },
+    {
+      "path": "higgsfield-brandkit/scripts/build_brandbook.py",
+      "role": "Прямий OOXML-білдер канонічного PPTX-брендбуку з перевіркою обов'язкових фігур і подальшою генерацією PDF"
+    },
+    {
+      "path": "higgsfield-faceless-video/scripts/build_scene_timeline.py",
+      "role": "Детермінований генератор таймлайну сцен (manifest v2), що вирівнює фрази сценарію з пословними таймінгами через SequenceMatcher"
+    },
+    {
+      "path": "higgsfield-faceless-video/scripts/assemble_blocks.sh",
+      "role": "FFmpeg-збирач відеоблоків фіксованої довжини з двостороннім RMS-гейтом тривалості мовлення, контролем рівнів і sidecar-метриками"
+    },
+    {
+      "path": "higgsfield-websites/SKILL.md",
+      "role": "Оркестратор створення й деплою React 19 + TanStack Start сайтів, Quanta AI-додатків і мультиплеєрних ігор на Cloudflare Workers"
+    },
+    {
+      "path": "higgsfield-websites/scripts/pipeline.py",
+      "role": "Фабрика безшовних PBR-текстур (періодичний розклад Мойзана, cyclic min-cut шва та карти basecolor/normal/roughness/height)"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Agent Skills (Markdown + YAML)",
+      "Python 3",
+      "Bash / Shell",
+      "FFmpeg / FFprobe",
+      "Higgsfield CLI",
+      "Blender Python (bpy) + NumPy/Pillow"
+    ],
+    "runtimes": [
+      "Python 3.12 (перевірено в CI)",
+      "Bash",
+      "Higgsfield CLI",
+      "Bun + Git (для higgsfield-websites)",
+      "Blender CLI (опційно для 3D-ригінгу)"
+    ],
+    "packageManagers": [
+      "npx skills",
+      "gh skill",
+      "Claude Code Plugin Marketplace",
+      "pip (PyYAML/NumPy/Pillow для локальних хелперів)"
+    ],
+    "services": [
+      "Higgsfield AI CLI / API (30+ моделей генерації, Marketing Studio, Virality Predictor, Soul ID)",
+      "Cloudflare Workers / D1 / R2 / KV / Containers (деплой через higgsfield website)",
+      "Опційний Meshy API (3D-асети для ігор)",
+      "Опційні локальні інструменти брендбуку (ImageMagick, librsvg, LibreOffice, Poppler, Playwright Chromium)"
+    ],
+    "envVars": [
+      {
+        "name": "MESHY_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "BRANDKIT_WORKDIR",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "BRANDKIT_STATE",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "SKILLS_STATE",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

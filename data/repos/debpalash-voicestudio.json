@@ -1,0 +1,404 @@
+{
+  "slug": "debpalash-voicestudio",
+  "repo": {
+    "fullName": "debpalash/VoiceStudio",
+    "owner": "debpalash",
+    "name": "VoiceStudio",
+    "url": "https://github.com/debpalash/VoiceStudio",
+    "homepage": "https://voicestudio.sh",
+    "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+    "language": "Python",
+    "license": "AGPL-3.0",
+    "stars": 123423,
+    "topics": [
+      "ai",
+      "audiobook",
+      "cuda",
+      "dubbing",
+      "elevenlabs-alternative",
+      "huggingface",
+      "local-first",
+      "mlx",
+      "omnivoice-studio",
+      "speech-to-text",
+      "text-to-speech",
+      "transcription",
+      "translate",
+      "tts",
+      "voice-ai",
+      "voice-cloning",
+      "voice-generation",
+      "voicestudio",
+      "workflow"
+    ],
+    "defaultBranch": "main",
+    "commit": "8fc944d81baafd2ebe909a1b7717f24d2e24df0f",
+    "pushedAt": "2026-12-05T18:30:14Z",
+    "analyzedAt": "2026-12-05T20:55:00Z"
+  },
+  "summary": {
+    "headline": "Відкрита локальна альтернатива ElevenLabs для клонування й дизайну голосу, відеодубляжу, диктування, транскрипції та аудіокниг у 646 мовах",
+    "overview": "VoiceStudio — це кросплатформна local-first аудіостудія на базі FastAPI-бекенду (`backend/`), десктопної оболонки Electron + React 19 (`electron/`), нативних мобільних застосунків iOS/Android (`mobile/`) і CLI (`cli/`). За замовчуванням синтез і клонування голосу працюють на OmniVoice (k2-fsa/OmniVoice) із підтримкою понад 20 додаткових локальних TTS-рушіїв (CosyVoice 3, IndexTTS 2.5, KittenTTS, MLX-Audio, VoxCPM2, MOSS-TTS, dots.tts, Confucius4-TTS, Supertonic-3, AudioCPP, нативні GGUF із Vulkan) та 10 ASR-бекендів (WhisperX, Faster-Whisper, MLX Whisper, Parakeet TDT, Moonshine, FunASR, sherpa-onnx). Бекенд надає drop-in сумісні API з ElevenLabs (`/elevenlabs`) та OpenAI (`/v1/audio/*`), MCP-сервер (stdio/SSE), ізольований шлюз телефонії Twilio, систему відеодубляжу з розділенням вокалу (Demucs) і синхронізацією тривалості, генератор аудіокниг M4B із кешуванням сегментів та невидимі водяні знаки синтетичного аудіо.",
+    "category": "Синтез мовлення, клонування голосу й аудіо-ШІ",
+    "audience": [
+      "Креатори, подкастери й студії локалізації, яким потрібні приватне клонування голосу, відеодубляж і створення аудіокниг без хмарних підписок",
+      "Розробники AI-агентів і голосових пайплайнів, які замінюють платні API ElevenLabs або OpenAI локальним сумісним сервером чи MCP",
+      "Користувачі macOS (Apple Silicon MLX/MPS), Windows (CUDA/ROCm/Vulkan), Linux, Docker і смартфонів iOS/Android, яким потрібен повністю автономний офлайн-стек"
+    ],
+    "tags": [
+      "text-to-speech",
+      "voice-cloning",
+      "video-dubbing",
+      "elevenlabs-alternative",
+      "whisperx",
+      "omnivoice",
+      "audiobook",
+      "electron",
+      "fastapi",
+      "mcp",
+      "local-first",
+      "python"
+    ]
+  },
+  "features": [
+    {
+      "name": "Мультирушійне клонування й дизайн голосу у 646 мовах",
+      "summary": "Поєднує zero-shot клонування голосу з еталонного запису, створення голосу за текстовим описом та керування десятками локальних TTS-рушіїв.",
+      "howItWorks": "`backend/services/tts_backend.py` і `model_manager.py` уніфікують запуск понад 20 рушіїв синтезу — від вбудованого OmniVoice (646 мов) до ізольованих сайдкаров (`sidecar_install.py`) та нативних GGUF-бекендів (`omnivoice_gguf/backend.py`, `cosyvoice_gguf/server.py`) із Vulkan-прискоренням, MLX-Audio на Apple Silicon, легкого ONNX KittenTTS, IndexTTS 2.5, VoxCPM2, MOSS-TTS, dots.tts, Supertonic-3 та RVC-конвертації голосу. Маршрути `generation.py`, `profiles.py` і `tts_stream.py` підтримують профілі голосів зі словниками вимови (PLS), перевіркою ліцензій моделей, початковим невидимим водяним знаком (`watermark.py`) та жорстким керуванням пам'яттю GPU.",
+      "files": [
+        "backend/services/tts_backend.py",
+        "backend/services/model_manager.py",
+        "backend/api/routers/generation.py",
+        "backend/api/routers/profiles.py",
+        "backend/api/routers/tts_stream.py",
+        "backend/engines/omnivoice_gguf/backend.py",
+        "backend/engines/cosyvoice_gguf/server.py",
+        "backend/services/watermark.py"
+      ],
+      "highlights": [
+        "Автовибір апаратного прискорення (CUDA, Apple Silicon MPS/MLX, Vulkan GGUF, експериментальний Windows ROCm, Intel XPU, CPU)",
+        "Вбудована перевірка ліцензій ваг моделей (наприклад, CC-BY-NC для OmniVoice) перед комерційним використанням"
+      ]
+    },
+    {
+      "name": "Повний пайплайн відеодубляжу з перекладом, діаризацією та збереженням фону",
+      "summary": "Автоматично витягує звук із відео, відокремлює вокал від фонової музики, розпізнає спікерів, перекладає й озвучує ролі з попаданням у таймінги.",
+      "howItWorks": "Чотири маршрути (`dub_core.py`, `dub_translate.py`, `dub_generate.py`, `dub_export.py`) спираються на сервіс `backend/services/dub_pipeline.py` і супутні модулі: відокремлення фонового аудіо через Demucs, пословне вирівнювання через WhisperX (±10–30 мс), локальна діаризація спікерів (`pyannote-audio`), переклад, клонування голосів спікерів, планування тривалості й темпу мовлення, SSE-стримінг прогресу, кешування за хешем файлу з відновленням після зупинки та примусовим скасуванням дочірніх процесів FFmpeg/Demucs.",
+      "files": [
+        "backend/services/dub_pipeline.py",
+        "backend/api/routers/dub_core.py",
+        "backend/api/routers/dub_translate.py",
+        "backend/api/routers/dub_generate.py",
+        "backend/api/routers/dub_export.py"
+      ],
+      "highlights": [
+        "Точне вирівнювання таймкодів WhisperX + wav2vec2 покращує синхронізацію дубляжу з оригінальною відеодоріжкою",
+        "Збереження чекпоінтів і кеш за хешем файлу дають змогу переробляти окремі репліки без повторного прогону всього відео"
+      ]
+    },
+    {
+      "name": "Drop-in сумісні API з ElevenLabs (`/elevenlabs`) та OpenAI (`/v1/audio/*`)",
+      "summary": "Дає змогу перевести існуючі SDK, агенти (LiveKit, Pipecat, n8n) та автоматизації на локальний VoiceStudio заміною одного базового URL.",
+      "howItWorks": "`backend/api/routers/openai_compat.py` реалізує `/v1/audio/speech` (mp3/opus/aac/flac/wav/pcm), `/v1/audio/transcriptions`, `/v1/audio/translations`, `/v1/models` і `/v1/audio/voices` із типовим форматом помилок OpenAI (HTTP 400). Поверх нього `backend/api/routers/elevenlabs_compat.py` транслює маршрути ElevenLabs (`/v1/text-to-speech/{voice_id}`, `/stream`, `/with-timestamps`, WebSocket `/stream-input`, `/v1/speech-to-text`, `/v1/speech-to-speech`, `/v1/sound-generation`, `/v1/audio-isolation`, `/v1/text-to-dialogue`, `/v1/dubbing`, `/v1/voices`) із підтримкою заголовка `xi-api-key` або Bearer-токена для віддалених клієнтів.",
+      "files": [
+        "backend/api/routers/elevenlabs_compat.py",
+        "backend/api/routers/openai_compat.py"
+      ],
+      "highlights": [
+        "Локальні (loopback) запити не вимагають ключів, а для віддаленого доступу працює автентифікація `xi-api-key` / Bearer",
+        "Через спільний адаптерний шар працюють ті самі словники вимови, GPU-пул, перевірка ліцензій і водяний знак"
+      ]
+    },
+    {
+      "name": "Аудіокниги M4B із розділами, багатоголоссям і детермінованим кешем",
+      "summary": "Перетворює Markdown-скрипти та книги на аудіокниги з розділами, перемиканням дикторів, паузами та відновленням перерваного рендеру.",
+      "howItWorks": "`backend/services/audiobook.py` парсить заголовки `# H1` у глави, теги `[voice:NAME]` у зміни диктора та `[pause ...]` у паузи, а `segment_seed` обчислює детермінований RNG-seed на основі тексту фрагмента (не позиції), завдяки чому редагування одного абзацу не збиває відтворюваність і контент-адресний кеш сегментів (`longform_render.py`). Фінальний збірник формує FFMETADATA1-глави та пакує їх в аудіокнигу M4B через FFmpeg.",
+      "files": [
+        "backend/services/audiobook.py",
+        "backend/services/longform_render.py",
+        "backend/api/routers/audiobook.py"
+      ],
+      "highlights": [
+        "Контент-адресне кешування сегментів дозволяє перерендерювати лише змінені репліки великих книг",
+        "Підтримка імпорту довгих текстів/EPUB та асинхронних фонових задач"
+      ]
+    },
+    {
+      "name": "Диктування наживо, локальна транскрипція та ізольована телефонія Twilio",
+      "summary": "Надає плаваючий віджет диктування, 10 локальних ASR-рушіїв і виділений безпечний шлюз для голосових телефонних агентів.",
+      "howItWorks": "Для живого диктування `backend/services/sherpa_dictation.py` та `backend/api/routers/dictation.py` працюють на швидкому `sherpa-onnx` із постобробкою тексту, тоді як `asr_backend.py` та `whisper_cpp/backend.py` підтримують WhisperX, Faster-Whisper, MLX Whisper, Parakeet TDT (MLX/NeMo), Moonshine та FunASR. Для телефонних дзвінків `backend/services/telephony/gateway.py` і `telephony_twilio.py` піднімають окремий мінімальний ASGI-слухач (за замовчуванням `127.0.0.1:3950`), що ділить завантажену TTS-модель у пам'яті, але відкриває тунелю лише вебхуки й медіа-стріми з підписом провайдера — основний API залишається ізольованим.",
+      "files": [
+        "backend/services/sherpa_dictation.py",
+        "backend/api/routers/dictation.py",
+        "backend/services/asr_backend.py",
+        "backend/engines/whisper_cpp/backend.py",
+        "backend/services/telephony/gateway.py",
+        "backend/api/routers/telephony_twilio.py"
+      ],
+      "highlights": [
+        "Окремий loopback-шлюз телефонії запобігає випадковому відкриттю всього локального API через ngrok/cloudflared",
+        "На Windows ROCm транскрипція ізолюється в дочірній процес (`backend/core/windows_rocm/runtime.py`) для безпечного fallback на CPU"
+      ]
+    },
+    {
+      "name": "MCP-сервер для AI-агентів, CLI та папка спостереження (watch folders)",
+      "summary": "Інтегрує синтез, клонування й транскрипцію в Claude Desktop чи віддалені агенти, підтримує керування з термінала та пакетну автоматизацію.",
+      "howItWorks": "`backend/mcp_server.py` працює у режимах `stdio` та `--sse`, експортуючи інструменти (`generate_speech`, `clone_voice`, `transcribe`, `list_voices`, `list_languages`, `list_personalities`, `check_health`) і ресурси (`voice://{profile_id}`, `history://recent`). Режим `OMNIVOICE_MCP_OUTPUT_MODE` (`resources`/`files`/`both`) дозволяє уникати потрапляння важкого base64-аудіо в контекст агента, а `OMNIVOICE_MCP_BASE_PATH` задає сувору файлову пісочницю. Окремий пакет `cli/voicestudio_cli/` надає CLI-інтерфейс, а `electron/src/main/watch-folders.ts` автоматично обробляє нові файли у вибраних теках.",
+      "files": [
+        "backend/mcp_server.py",
+        "cli/voicestudio_cli/__main__.py",
+        "cli/voicestudio_cli/application.py",
+        "electron/src/main/watch-folders.ts"
+      ],
+      "highlights": [
+        "Автоматичне визначення формату аудіо за magic bytes (WAV/MP3/FLAC/OGG/M4A) та очищення `data:` URI від LLM-агентів",
+        "Файлові аргументи MCP заблоковані за замовчуванням до явного налаштування `OMNIVOICE_MCP_BASE_PATH`"
+      ]
+    },
+    {
+      "name": "Десктоп Electron, нативні iOS/Android застосунки й суворий local-first дизайн",
+      "summary": "Єдина екосистема для macOS, Windows, Linux, Docker, iOS (SwiftUI) та Android (Compose) без обов'язкових акаунтів і прихованої телеметрії.",
+      "howItWorks": "Десктопний клієнт (`electron/src/main/index.ts`, `backend.ts`, `updater.ts`) на Electron + React 19 + TanStack Router/Query запускає й контролює Python-бекенд через ізольований супервізор процесів (`backend/core/contained_subprocess.py`), перехоплюючи зависання stdio/сокетів на Windows і керуючи оновленнями. Нативні мобільні клієнти (`mobile/ios/`, `mobile/android/`) реалізують єдиний контракт `mobile/contract/SPEC.md` із генерованими дизайн-токенами та OpenAPI-схемою: моделі працюють прямо на телефоні офлайн, а спарювання з ПК (LAN/Tailscale) додає важкі GPU-рушії. Опціональна синхронізація (`backend/services/cloud_sync/engine.py`) вимкнена за замовчуванням.",
+      "files": [
+        "electron/src/main/index.ts",
+        "electron/src/main/backend.ts",
+        "electron/src/main/updater.ts",
+        "backend/core/contained_subprocess.py",
+        "mobile/contract/SPEC.md",
+        "backend/services/cloud_sync/engine.py",
+        "deploy/Dockerfile",
+        "flake.nix"
+      ],
+      "highlights": [
+        "Повний паритет iOS і Android за єдиним контрактом із тестами проти дрейфу OpenAPI, тем і локалізацій",
+        "Постачається як DMG/Homebrew, Windows EXE/PowerShell, Linux DEB/AppImage/AUR/Snap, Nix flake та Docker (CUDA/ROCm)"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "VoiceStudio побудовано як багатоплатформний монорепозиторій навколо центрального локального FastAPI-сервера (`backend/main.py`) із SQLite/Alembic сховищем та ізольованим керуванням дочірніми процесами (`contained_subprocess.py`). Бекенд підтримує плагінну екосистему рушіїв (`backend/engines/` + `sidecar_install.py`), розділяючи важкі залежності (CosyVoice, IndexTTS, MOSS-TTS, OmniVoice GGUF, Whisper.cpp, Windows ROCm ASR) в окремі віртуальні середовища або нативні бінарники. Поверх локального HTTP/WebSocket/SSE API працюють чотири клієнти: десктопна та веб-оболонка Electron (`electron/`), нативні мобільні застосунки (`mobile/ios`, `mobile/android`) з on-device інференсом, CLI (`cli/voicestudio_cli`) та MCP-сервер (`backend/mcp_server.py`) разом із drop-in шлюзами OpenAI та ElevenLabs.",
+    "entryPoints": [
+      {
+        "path": "backend/main.py",
+        "role": "Головна точка входу FastAPI-бекенду: захисні патчі Windows/MKL/stdio, супервізор `--supervise`, маршрутизація API та життєвий цикл моделей"
+      },
+      {
+        "path": "electron/src/main/index.ts",
+        "role": "Головний процес Electron: вікна, трей, запуск і нагляд за Python-бекендом, watch folders, нативне захоплення звуку та автооновлення"
+      },
+      {
+        "path": "backend/mcp_server.py",
+        "role": "Автономний MCP-сервер (stdio / SSE) для інтеграції синтезу, клонування й транскрипції з AI-агентами"
+      },
+      {
+        "path": "cli/voicestudio_cli/__main__.py",
+        "role": "Точка входу пакетного CLI-інструмента `voicestudio`"
+      },
+      {
+        "path": "deploy/Dockerfile",
+        "role": "Контейнерна збірка VoiceStudio для розгортання на серверах із CUDA/ROCm або CPU"
+      }
+    ],
+    "components": [
+      {
+        "name": "Ядро FastAPI, сумісні API та життєвий цикл процесів",
+        "role": "Ініціалізує сервер із захистом від крешів/EPIPE, реалізує основні маршрути, drop-in API ElevenLabs і OpenAI, ізоляцію підпроцесів та Windows ROCm.",
+        "files": [
+          "backend/main.py",
+          "backend/api/routers/elevenlabs_compat.py",
+          "backend/api/routers/openai_compat.py",
+          "backend/api/routers/generation.py",
+          "backend/api/routers/profiles.py",
+          "backend/api/routers/tts_stream.py",
+          "backend/core/contained_subprocess.py",
+          "backend/core/windows_rocm/runtime.py"
+        ]
+      },
+      {
+        "name": "Рушії синтезу, розпізнавання та керування моделями",
+        "role": "Оркеструє 20+ TTS-рушіїв і 10 ASR-рушіїв, GPU-пул, ізольовані сайдкари, нативні GGUF/Vulkan-процеси й невидимі водяні знаки.",
+        "files": [
+          "backend/services/model_manager.py",
+          "backend/services/tts_backend.py",
+          "backend/services/asr_backend.py",
+          "backend/services/sidecar_install.py",
+          "backend/services/watermark.py",
+          "backend/engines/omnivoice_gguf/backend.py",
+          "backend/engines/cosyvoice_gguf/server.py",
+          "backend/engines/whisper_cpp/backend.py"
+        ]
+      },
+      {
+        "name": "Відеодубляж, аудіокниги, диктування й телефонія",
+        "role": "Виконує дубляж відео (Demucs + WhisperX + діаризація + переклад + синхронізація), рендер M4B-аудіокниг із кешем, живе диктування sherpa-onnx та ізольований шлюз Twilio.",
+        "files": [
+          "backend/services/dub_pipeline.py",
+          "backend/api/routers/dub_core.py",
+          "backend/api/routers/dub_translate.py",
+          "backend/api/routers/dub_generate.py",
+          "backend/api/routers/dub_export.py",
+          "backend/services/audiobook.py",
+          "backend/services/longform_render.py",
+          "backend/api/routers/audiobook.py",
+          "backend/services/sherpa_dictation.py",
+          "backend/api/routers/dictation.py",
+          "backend/services/telephony/gateway.py",
+          "backend/api/routers/telephony_twilio.py"
+        ]
+      },
+      {
+        "name": "Десктоп Electron, MCP, CLI та мобільний контракт",
+        "role": "Надає єдиний десктопний/веб-інтерфейс, watch folders, MCP-інструменти, CLI, опціональну хмарну синхронізацію й спільну специфікацію iOS/Android.",
+        "files": [
+          "electron/package.json",
+          "electron/src/main/index.ts",
+          "electron/src/main/backend.ts",
+          "electron/src/main/watch-folders.ts",
+          "electron/src/main/updater.ts",
+          "backend/mcp_server.py",
+          "cli/voicestudio_cli/__main__.py",
+          "cli/voicestudio_cli/application.py",
+          "mobile/contract/SPEC.md",
+          "backend/services/cloud_sync/engine.py"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач запускає десктопний застосунок (`electron/src/main/index.ts`), Docker-контейнер або CLI: `BackendSupervisor` піднімає FastAPI-бекенд (`backend/main.py`) на локальному loopback-порті.",
+      "2. На старті бекенд активує обробники діагностики, ізольовані дескриптори підпроцесів (`contained_subprocess.py`), перевіряє наявність GPU (CUDA/MPS/ROCm/Vulkan/XPU) та застосовує міграції Alembic.",
+      "3. Запит на генерацію, дубляж, диктування чи аудіокнигу надходить із Electron UI, мобільного клієнта, CLI, MCP (`backend/mcp_server.py`) або через сумісний API (`/elevenlabs`, `/v1/audio/*`).",
+      "4. `model_manager.py` та `tts_backend.py`/`asr_backend.py` маршрутизують задачу на обраний рушій (внутрішній PyTorch/MLX, нативний GGUF-процес або ізольований venv-сайдкаp), контролюючи квоту VRAM і ліцензійні обмеження.",
+      "5. Для відеодубляжу `dub_pipeline.py` розділяє доріжки через Demucs, вирівнює таймкоди через WhisperX, перекладає, синтезує клоновані репліки та зводить фінальне відео через FFmpeg із SSE-оновленням прогресу.",
+      "6. Для аудіокниг `audiobook.py` і `longform_render.py` рендерять фрагменти з детермінованими seed-ключами, кешують кожен сегмент і збирають M4B із розділами.",
+      "7. Готове аудіо (за потреби з невидимим водяним знаком `watermark.py`) зберігається локально у сховищі користувача або повертається клієнту потоково без жодних обов'язкових звернень у хмару."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "pyproject.toml",
+      "role": "Головний Python-маніфест (`omnivoice` / VoiceStudio) із залежностями PyTorch, WhisperX, MLX, Demucs, Pedalboard, Alembic і платформами"
+    },
+    {
+      "path": "package.json",
+      "role": "Кореневий маніфест і єдине джерело версії для десктопного та мобільного релізів"
+    },
+    {
+      "path": "backend/main.py",
+      "role": "Точка входу FastAPI-бекенду з кросплатформним захистом від блокувань stdio, MKL-крешів і зависань сокетів"
+    },
+    {
+      "path": "backend/services/model_manager.py",
+      "role": "Менеджер завантаження, життєвого циклу, пам'яті GPU-пулу та перемикання локальних моделей"
+    },
+    {
+      "path": "backend/services/tts_backend.py",
+      "role": "Уніфікований адаптерний шар для понад 20 локальних TTS-рушіїв"
+    },
+    {
+      "path": "backend/services/dub_pipeline.py",
+      "role": "Ядро конвеєра відеодубляжу з кешуванням, трекінгом дочірніх процесів і SSE-подіями"
+    },
+    {
+      "path": "backend/services/audiobook.py",
+      "role": "Парсер скриптів аудіокниг (`# H1`, `[voice:...]`, `[pause ...]`), детерміновані seed-и та збірка глав M4B"
+    },
+    {
+      "path": "backend/api/routers/elevenlabs_compat.py",
+      "role": "Drop-in ElevenLabs-сумісний API під `/elevenlabs` (TTS, WebSocket stream-input, STT, STS, SFX, dubbing)"
+    },
+    {
+      "path": "backend/api/routers/openai_compat.py",
+      "role": "Drop-in OpenAI-сумісний аудіо-API (`/v1/audio/speech`, `transcriptions`, `translations`, `models`)"
+    },
+    {
+      "path": "backend/mcp_server.py",
+      "role": "MCP-сервер (stdio / SSE) для голосових інструментів AI-агентів із файловою пісочницею"
+    },
+    {
+      "path": "backend/services/telephony/gateway.py",
+      "role": "Окремий мінімальний loopback ASGI-шлюз для вебхуків і медіа-стрімів телефонії Twilio"
+    },
+    {
+      "path": "electron/package.json",
+      "role": "Маніфест десктопного/веб-застосунку на Electron 44, React 19, Vite 8, TanStack Router/Query і WaveSurfer"
+    },
+    {
+      "path": "electron/src/main/index.ts",
+      "role": "Головний процес Electron, що запускає бекенд, watch folders, системний трей і автооновлення"
+    },
+    {
+      "path": "mobile/contract/SPEC.md",
+      "role": "Спільний контракт нативних iOS (SwiftUI) та Android (Compose) застосунків із on-device інференсом"
+    },
+    {
+      "path": "cli/voicestudio_cli/application.py",
+      "role": "Реалізація CLI-застосунку VoiceStudio"
+    },
+    {
+      "path": "deploy/Dockerfile",
+      "role": "Docker-образ для самостійного розгортання бекенду й веб-інтерфейсу"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python",
+      "FastAPI",
+      "PyTorch",
+      "MLX (Apple Silicon)",
+      "WhisperX / Faster-Whisper",
+      "sherpa-onnx",
+      "Demucs",
+      "FFmpeg",
+      "Electron",
+      "TypeScript",
+      "React 19",
+      "Vite 8",
+      "Tailwind CSS 4",
+      "SwiftUI (iOS)",
+      "Kotlin / Jetpack Compose (Android)",
+      "MCP (Model Context Protocol)"
+    ],
+    "runtimes": [
+      "Python >=3.11",
+      "Node.js 22",
+      "Bun",
+      "Electron 44"
+    ],
+    "packageManagers": [
+      "uv",
+      "bun"
+    ],
+    "services": [
+      "SQLite (локальна БД з міграціями Alembic)",
+      "Hugging Face Hub (завантаження локальних ваг моделей)",
+      "Опціонально: Twilio (ізольований шлюз телефонії), Tailscale (з'єднання з мобільним клієнтом)"
+    ],
+    "envVars": [
+      {
+        "name": "OMNIVOICE_MCP_OUTPUT_MODE",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "OMNIVOICE_MCP_BASE_PATH",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "OMNIVOICE_TORCH_INDEX",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "OMNIVOICE_TWILIO_HOST",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "OMNIVOICE_TWILIO_PORT",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

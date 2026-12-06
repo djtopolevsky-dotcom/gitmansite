@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>amarnath3003/quickLiquid — опис функцій і архітектури</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">UI-бібліотеки та веб-оптика</p>
+      <h1>amarnath3003/quickLiquid</h1>
+      <p class="lead">Високооптимізована zero-dependency TypeScript/React-бібліотека ефекту Apple Liquid Glass із попередньо обчисленою Snell-оптикою, хроматичною дисперсією, SDF-метаболами та пружинною анімацією</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Liquid Glass - Heavily Optimised</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 403</span>
+        <span class="badge">Гілка: master @ 1469d9d</span>
+        <span class="badge">Проаналізовано: 6 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/amarnath3003/quickLiquid" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://quickliquid.vercel.app" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (16)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>quickLiquid (npm-пакет quick-liquid) — це легка бібліотека без зовнішніх рантайм-залежностей для відтворення ефекту Apple Liquid Glass у React і vanilla JavaScript із мінімальними витратами обчислень. Замість пофреймового трасування променів рушій обчислює 1D-таблицю заломлення за законом Снелла (512 відліків), заповнює лише вузьку смугу заокругленої фаски з 4-сторонньою дзеркальною симетрією, кешує PNG-карти зміщення з підрахунком посилань (refcounted) та застосовує їх апаратно через SVG feDisplacementMap і backdrop-filter. Окрім оптичного рушія з 6 пресетами матеріалів, 5 рівнями якості й 1×–3× оптичним збільшенням, монорепозиторій містить аналітичний пружинний рушій, систему злиття крапель на базі SDF-метаболів (LiquidGroup), готові React-примітиви, інтерактивний сайт-плейграунд із 20 статтями, демонстраційну студію та агентний скіл skills/quick-liquid.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Фронтенд- і React-розробники, які хочуть додати реалістичний ефект Apple Liquid Glass у вебінтерфейси без WebGL-ваги</li>
+            <li>UI/UX-інженери, що будують інтерактивні навігаційні панелі, перемикачі, модальні вікна й мікроанімації на фізиці пружин</li>
+            <li>Автори дизайн-систем, яким потрібна адаптивна оптика з підтримкою темної теми, prefers-reduced-motion та фолбеком у Safari/Firefox</li>
+            <li>Розробники з AI-агентами, які можуть підключити вбудований Agent Skill (quick-liquid) для швидкої інтеграції</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#liquid-glass</span><span class="tag">#react</span><span class="tag">#typescript</span><span class="tag">#svg-filters</span><span class="tag">#refraction</span><span class="tag">#sdf</span><span class="tag">#spring-physics</span><span class="tag">#ui-components</span><span class="tag">#zero-dependencies</span><span class="tag">#agent-skills</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Оптимізований оптичний рушій за законом Снелла (512-sample LUT + 4-стороння симетрія)</h3>
+              </div>
+              <p>Попередньо обчислені SVG-карти зміщення з кешуванням, підрахунком посилань і нульовим пофреймовим рейтрейсингом.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль packages/quick-liquid/src/core/optics.ts зводить обчислення заломлення на опуклій фасці до 1D-таблиці refractionProfile (512 семплів із LRU-кешем на 32 профілі), а функція rasterizeLens проходить лише одну чверть зони фаски й дзеркалить квантовані зсуви (dx, dy) у всі 4 квадранти, заповнюючи буфер через Uint32Array. Рушій LiquidGlassEngine (packages/quick-liquid/src/core/engine.ts) кодує карту в PNG Blob URL, ділиться нею між елементами з однаковою геометрією через refcounted mapCache, автоматично перераховує лише при зміні розміру через ResizeObserver і підтримує 1×–3× оптичний зум (magnification) та роздільну RGB-дисперсію (usesDispersion).</div>
+              <ul class="clean-list">
+                <li>Апаратне застосування зміщення через SVG &lt;feDisplacementMap&gt; та backdrop-filter: url(...) у Chromium</li>
+                <li>Кросбраузерна підтримка: пряме фільтрування сцени через opticalSource у будь-якому браузері або автоматичний CSS-фолбек (refractionMode: &#39;css&#39;) у Safari/Firefox</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/core/optics.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/core/optics.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/core/engine.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/core/engine.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/math/sdf.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/math/sdf.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/math/refraction.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/math/refraction.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/math/specular.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/math/specular.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/PHYSICS.md" target="_blank" rel="noreferrer">packages/quick-liquid/PHYSICS.md</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/OPTIMIZATION.md" target="_blank" rel="noreferrer">packages/quick-liquid/OPTIMIZATION.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">6 пресетів матеріалів, 5 рівнів якості та 30 параметрів конфігурації</h3>
+              </div>
+              <p>Готові оптичні профілі скла з підтримкою темного режиму, адаптивної яскравості фону та системних налаштувань доступності.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Файл packages/quick-liquid/src/core/config.ts визначає 30 опцій LiquidGlassConfig, 6 пресетів MATERIAL_PRESETS (clear, thin, regular, thick, ultra, adaptive) і 5 рівнів деталізації QUALITY_PRESETS (від low 0.5× / 128 px до extreme 3× / 3072 px із повною RGB-дисперсією). Функція resolveGlassConfig об&#39;єднує пресет із користувацькими перевизначеннями, а рушій враховує appearance (&#39;light&#39; | &#39;dark&#39; | &#39;auto&#39;), backdropLuminance, prefers-reduced-motion та prefers-reduced-transparency (respectPreferences).</div>
+              <ul class="clean-list">
+                <li>Автоматичне відсікання зайвої хроматичної дисперсії під сильним розмиттям (dispersionMode: &#39;auto&#39;) або примусове точне RGB (dispersionMode: &#39;exact&#39;)</li>
+                <li>Вбудовані метрики продуктивності getPerformanceMetrics() для діагностики часу генерації карт і влучень у кеш</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/core/config.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/core/config.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/core/engine.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/core/engine.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/math/blur.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/math/blur.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Аналітична фізика пружин і 14 контролерів рідкої анімації та жестів</h3>
+              </div>
+              <p>Замкнений розв&#39;язувач затухаючого гармонійного осцилятора без накопичення похибки та спільний планувальник кадрів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Клас Spring у packages/quick-liquid/src/animations/spring.ts розв&#39;язує диференціальне рівняння пружини аналітично (точна позиція та швидкість у момент t без чутливості до кроку кадру) із 7 пресетами SPRING_PRESETS (default, snappy, bouncy, gentle, stiff, liquidMerge, liquidSplit). Єдиний AnimationScheduler координує анімації в одному rAF-циклі, а модулі interactive.ts, gestures.ts, morph.ts і transitions.ts реалізують LiquidInteractive (натискання й пружний відгук), LiquidSwitch, LiquidMorphModal, LiquidPopover, LiquidContentSwap, LiquidScrollTrack, LiquidTabBar, LiquidGesture та LiquidDrag.</div>
+              <ul class="clean-list">
+                <li>Обчислення обмеженої «желейної» деформації (computeBoundedJellyBox), розтягування перемикача (computeSwitchStretch) і крапельної трансформації</li>
+                <li>Підтримка курсорного освітлення (cursorTracking), паралаксу та інерційного згладжування кута світла</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/spring.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/spring.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/scheduler.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/scheduler.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/interactive.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/interactive.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/gestures.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/gestures.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/morph.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/morph.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/transitions.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/transitions.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/index.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/index.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Злиття скляних крапель на основі SDF-метаболів (LiquidGroup + MetaballSurface)</h3>
+              </div>
+              <p>Плавне з&#39;єднання сусідніх скляних елементів оптичними містками із єдиним полем висот, заломленням і бліковою кромкою.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Клас LiquidGroup (packages/quick-liquid/src/animations/group.ts) відстежує позиції й розміри дочірніх елементів (ResizeObserver + MutationObserver) та керує пружним параметром злиття. Підсистема MetaballSurface (metaball-surface.ts) об&#39;єднує SDF-форми крапель функцією smoothMin із math/sdf.ts, будує спільну карту зміщення за тим самим профілем refractionProfile і малює неперервний скляний місток, відтінок і підсвічування контуру в одному SVG-фільтрі або по наданому canvas-фону (backdrop).</div>
+              <ul class="clean-list">
+                <li>Налаштовуваний поріг злиття (mergeDistance), радіус згладжування (blendRadius) і дільник роздільної здатності поля (resolution)</li>
+                <li>Події onMerge і onSplit дозволяють синхронізувати бізнес-логіку інтерфейсу зі злиттям крапель</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/group.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/group.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/metaball-surface.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/metaball-surface.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/math/sdf.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/math/sdf.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Три точки входу пакету та готові React-примітиви</h3>
+              </div>
+              <p>Три оптимізовані subpaths (quick-liquid, quick-liquid/core, quick-liquid/react) і набір готових React 18/19 компонентів та хуків.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Збірка tsup (packages/quick-liquid/tsup.config.ts) формує CJS + ESM бандли зі спільним графом чанків (splitting: true) і деклараціями .d.ts для трьох точок входу: quick-liquid/core (лише рушій і пресети), quick-liquid (рушій + анімації) та quick-liquid/react. Модуль packages/quick-liquid/src/react/ надає компонент-обгортку &lt;LiquidGlass&gt; (із пропами liquidPress, animateIn, jiggle, opticalSource, onPerformanceUpdate та імперативним ref), хуки useLiquidGlass, useLiquidInteractive, useLiquidFlow і готові компоненти LiquidGlassButton, LiquidSegmented, LiquidToggle, LiquidSwitcher.</div>
+              <ul class="clean-list">
+                <li>Нуль зовнішніх runtime-залежностей; React 18+ є опційною peerDependency лише для quick-liquid/react</li>
+                <li>Єдиний граф збірки tsup гарантує спільний кеш оптичних карт між core, animations і react</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/package.json" target="_blank" rel="noreferrer">packages/quick-liquid/package.json</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/tsup.config.ts" target="_blank" rel="noreferrer">packages/quick-liquid/tsup.config.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/index.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/index.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/core/index.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/core/index.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/react/index.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/react/index.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/react/LiquidGlass.tsx" target="_blank" rel="noreferrer">packages/quick-liquid/src/react/LiquidGlass.tsx</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/react/LiquidPrimitives.tsx" target="_blank" rel="noreferrer">packages/quick-liquid/src/react/LiquidPrimitives.tsx</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/react/useLiquidGlass.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/react/useLiquidGlass.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Інтерактивний сайт документації, Playground, блог і агентний скіл</h3>
+              </div>
+              <p>Повна екосистема для вивчення, тестування й підключення бібліотеки — включно зі скілом для AI-агентів і регресійними тестами.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Воркспейс landingPage/ реалізує сайт quickliquid.vercel.app з інтерактивним API-довідником (DocsApp.tsx), лабораторією анімацій (AnimationStudio.tsx), плейграундом і генератором статичного блогу з 20 технічних статей (landingPage/blog/build.mjs). Окремі воркспейси demo/ та examples/react-navbar/ містять живі приклади й студію для генерації README-асетів (scripts/render-readme-assets.cjs). Каталог skills/quick-liquid/ постачає готовий Agent Skill (SKILL.md + 4 тематичні довідники) для встановлення через npx skills add amarnath3003/quickLiquid --skill quick-liquid, а тести оптики й анімацій запускаються вбудованим node --test.</div>
+              <ul class="clean-list">
+                <li>20 технічних статей у блозі про фізику заломлення, кешування карт, доступність і кросбраузерну підтримку</li>
+                <li>Автотести packages/quick-liquid/test/optics.cjs та animations.cjs без сторонніх тест-раннерів (Node built-in test runner)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/skills/quick-liquid/SKILL.md" target="_blank" rel="noreferrer">skills/quick-liquid/SKILL.md</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/skills/quick-liquid/references/integration.md" target="_blank" rel="noreferrer">skills/quick-liquid/references/integration.md</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/skills/quick-liquid/references/design-and-optics.md" target="_blank" rel="noreferrer">skills/quick-liquid/references/design-and-optics.md</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/landingPage/src/App.tsx" target="_blank" rel="noreferrer">landingPage/src/App.tsx</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/landingPage/src/DocsApp.tsx" target="_blank" rel="noreferrer">landingPage/src/DocsApp.tsx</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/landingPage/src/lab/AnimationStudio.tsx" target="_blank" rel="noreferrer">landingPage/src/lab/AnimationStudio.tsx</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/landingPage/blog/build.mjs" target="_blank" rel="noreferrer">landingPage/blog/build.mjs</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/examples/react-navbar/src/Navbar.tsx" target="_blank" rel="noreferrer">examples/react-navbar/src/Navbar.tsx</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/test/optics.cjs" target="_blank" rel="noreferrer">packages/quick-liquid/test/optics.cjs</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/test/animations.cjs" target="_blank" rel="noreferrer">packages/quick-liquid/test/animations.cjs</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Репозиторій організовано як npm-монорепозиторій (workspaces: packages/quick-liquid, demo, landingPage) із чистим розподілом бібліотеки на чотири шари: чиста DOM-незалежна математика й оптика (math/ + core/optics.ts), браузерний DOM/SVG-рушій із кешуванням карт (core/engine.ts), аналітична система пружин, жестів і SDF-метаболів (animations/) та тонкий адаптер компонентів і хуків React (react/). Доповнюють ядро приклади (examples/react-navbar), інтерактивна вітрина з документацією й блогом (landingPage), демонстраційна студія (demo) та агентний скіл (skills/quick-liquid).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/index.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/index.ts</a></td><td>Головна точка входу quick-liquid: експортує LiquidGlassEngine, пресети матеріалів/якості та всі контролери анімацій і жестів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/core/index.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/core/index.ts</a></td><td>Мінімальна точка входу quick-liquid/core для проєктів, яким потрібна лише DOM-оптика без анімаційного шару</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/react/index.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/react/index.ts</a></td><td>Точка входу quick-liquid/react: &lt;LiquidGlass&gt;, хуки useLiquidGlass/useLiquidInteractive/useLiquidFlow і UI-примітиви</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/skills/quick-liquid/SKILL.md" target="_blank" rel="noreferrer">skills/quick-liquid/SKILL.md</a></td><td>Точка входу Agent Skill для AI-агентів із робочим процесом інтеграції, вибору матеріалів і діагностики браузерів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/landingPage/src/App.tsx" target="_blank" rel="noreferrer">landingPage/src/App.tsx</a></td><td>Головний застосунок інтерактивного лендінгу, плейграунду та вітрини оптичних експериментів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/demo/src/App.tsx" target="_blank" rel="noreferrer">demo/src/App.tsx</a></td><td>Демонстраційний застосунок і студія для тестування ефектів та генерації візуальних прикладів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/examples/react-navbar/src/Navbar.tsx" target="_blank" rel="noreferrer">examples/react-navbar/src/Navbar.tsx</a></td><td>Ізольований мінімальний приклад скляної навігаційної панелі React (доступний також у StackBlitz)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Ядро оптики та конфігурації (core + math)</strong>
+              <p style="margin-top:6px">Обчислює 512-семпловий Snell LUT, растризує симетричні карти зміщення, керує refcounted-кешем Blob URL і будує SVG-фільтри та шари відблисків</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/core/config.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/core/config.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/core/optics.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/core/optics.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/core/engine.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/core/engine.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/math/sdf.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/math/sdf.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/math/refraction.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/math/refraction.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/math/specular.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/math/specular.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/math/blur.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/math/blur.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Рушій пружин, жестів і SDF-метаболів (animations)</strong>
+              <p style="margin-top:6px">Реалізує аналітичний розв&#39;язувач пружин, центральний rAF-планувальник, інтерактивні контролери, морфінг і злиття крапель у LiquidGroup</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/spring.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/spring.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/scheduler.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/scheduler.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/interactive.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/interactive.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/gestures.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/gestures.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/morph.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/morph.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/transitions.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/transitions.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/group.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/group.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/metaball-surface.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/metaball-surface.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>React-адаптер і UI-примітиви (react)</strong>
+              <p style="margin-top:6px">Керує життєвим циклом LiquidGlassEngine у React, підтримує opticalSource і надає готові кнопки, сегментовані контролі й перемикачі</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/react/index.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/react/index.ts</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/react/LiquidGlass.tsx" target="_blank" rel="noreferrer">packages/quick-liquid/src/react/LiquidGlass.tsx</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/react/LiquidPrimitives.tsx" target="_blank" rel="noreferrer">packages/quick-liquid/src/react/LiquidPrimitives.tsx</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/react/useLiquidGlass.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/react/useLiquidGlass.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Agent Skill і технічна документація</strong>
+              <p style="margin-top:6px">Надає AI-агентам покрокові інструкції інтеграції, вибору пресетів і усунення типових проблем браузерного рендеру</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/skills/quick-liquid/SKILL.md" target="_blank" rel="noreferrer">skills/quick-liquid/SKILL.md</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/skills/quick-liquid/references/integration.md" target="_blank" rel="noreferrer">skills/quick-liquid/references/integration.md</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/skills/quick-liquid/references/design-and-optics.md" target="_blank" rel="noreferrer">skills/quick-liquid/references/design-and-optics.md</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/skills/quick-liquid/references/motion-and-controls.md" target="_blank" rel="noreferrer">skills/quick-liquid/references/motion-and-controls.md</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/skills/quick-liquid/references/troubleshooting.md" target="_blank" rel="noreferrer">skills/quick-liquid/references/troubleshooting.md</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/PHYSICS.md" target="_blank" rel="noreferrer">packages/quick-liquid/PHYSICS.md</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/OPTIMIZATION.md" target="_blank" rel="noreferrer">packages/quick-liquid/OPTIMIZATION.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Вітрина, документація, демо та автотести</strong>
+              <p style="margin-top:6px">Інтерактивний сайт quickliquid.vercel.app (документація, плейграунд, лабораторія, 20 статей блогу), демо-студія, приклад navbar і тести Node</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/landingPage/src/App.tsx" target="_blank" rel="noreferrer">landingPage/src/App.tsx</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/landingPage/src/DocsApp.tsx" target="_blank" rel="noreferrer">landingPage/src/DocsApp.tsx</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/landingPage/src/lab/AnimationStudio.tsx" target="_blank" rel="noreferrer">landingPage/src/lab/AnimationStudio.tsx</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/landingPage/blog/build.mjs" target="_blank" rel="noreferrer">landingPage/blog/build.mjs</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/demo/src/App.tsx" target="_blank" rel="noreferrer">demo/src/App.tsx</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/examples/react-navbar/src/Navbar.tsx" target="_blank" rel="noreferrer">examples/react-navbar/src/Navbar.tsx</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/test/optics.cjs" target="_blank" rel="noreferrer">packages/quick-liquid/test/optics.cjs</a><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/test/animations.cjs" target="_blank" rel="noreferrer">packages/quick-liquid/test/animations.cjs</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Додаток передає пресет матеріалу й параметри LiquidGlassConfig у &lt;LiquidGlass&gt; (React) або new LiquidGlassEngine(el, config) (vanilla DOM).</li>
+            <li>2. resolveGlassConfig() об&#39;єднує DEFAULT_CONFIG, обраний MATERIAL_PRESETS і користувацькі параметри, враховуючи системні налаштування доступності та режим appearance.</li>
+            <li>3. При монтуванні або зміні розміру елемента (ResizeObserver) acquireLensMap() перевіряє refcounted mapCache; за відсутності ключа refractionProfile() будує 512-семпловий Snell LUT, а rasterizeLens() растризує одну чверть фаски з 4-стороннім віддзеркаленням і кодує PNG Blob URL.</li>
+            <li>4. LiquidGlassEngine оновлює прихований SVG-фільтр (&lt;feImage&gt; → &lt;feComponentTransfer&gt; → &lt;feDisplacementMap&gt;, опційно для каналів R/G/B при дисперсії) та підключає його до backdrop-filter або прямого шару opticalSource разом із шарами відтінку, бліку й кромки.</li>
+            <li>5. Інтерактивні події (натискання, перемикання, перетягування, рух курсора, зближення крапель у LiquidGroup) проходять через аналітичні пружини Spring і єдиний AnimationScheduler, оновлюючи CSS-трансформації, кут світла або SDF-метаболи без повторної генерації карт заломлення.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Головний огляд бібліотеки з візуальною вітриною, швидким стартом для React/vanilla DOM, таблицею точок входу та інструкцією встановлення Agent Skill</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Коренева конфігурація npm-воркспейсів (packages/quick-liquid, demo, landingPage) і скрипти тестів, typecheck та збірки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/package.json" target="_blank" rel="noreferrer">packages/quick-liquid/package.json</a></td><td>Маніфест npm-пакету quick-liquid v0.2.0 із трьома експортами (., ./core, ./react), нульовими залежностями та опційною peerDependency React 18+</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/tsup.config.ts" target="_blank" rel="noreferrer">packages/quick-liquid/tsup.config.ts</a></td><td>Конфігурація збірки CJS/ESM + .d.ts зі спільним графом модулів для збереження єдиних кешів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/core/config.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/core/config.ts</a></td><td>Опис усіх 30 параметрів LiquidGlassConfig, 6 пресетів матеріалів MATERIAL_PRESETS і 5 рівнів якості QUALITY_PRESETS</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/core/optics.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/core/optics.ts</a></td><td>DOM-незалежна реалізація 512-семплового Snell LUT, 4-сторонньої симетричної растризації лінзи та евристики дисперсії</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/core/engine.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/core/engine.ts</a></td><td>Головний браузерний рушій LiquidGlassEngine: кешування PNG Blob URL, побудова SVG-фільтрів, світло, паралакс, доступність і метрики</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/math/sdf.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/math/sdf.ts</a></td><td>Замкнені формули SDF для заокруглених прямокутників, кіл, капсул і плавного об&#39;єднання smoothMin</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/spring.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/spring.ts</a></td><td>Аналітичний розв&#39;язувач затухаючих пружин і 7 пресетів SPRING_PRESETS для рідких мікроанімацій</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/group.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/group.ts</a></td><td>Контролер LiquidGroup для координації сусідніх скляних елементів і запуску злиття/розділення крапель</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/animations/metaball-surface.ts" target="_blank" rel="noreferrer">packages/quick-liquid/src/animations/metaball-surface.ts</a></td><td>Спільне SDF-поле висот і SVG displacement-рендер оптичних містків між скляними краплями</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/react/LiquidGlass.tsx" target="_blank" rel="noreferrer">packages/quick-liquid/src/react/LiquidGlass.tsx</a></td><td>Основний React-компонент-обгортка з імперативним ref, підтримкою opticalSource, liquidPress, animateIn і jiggle</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/src/react/LiquidPrimitives.tsx" target="_blank" rel="noreferrer">packages/quick-liquid/src/react/LiquidPrimitives.tsx</a></td><td>Готові React UI-примітиви (LiquidGlassButton, LiquidSegmented, LiquidToggle, LiquidSwitcher) та хуки інтерактивності</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/skills/quick-liquid/SKILL.md" target="_blank" rel="noreferrer">skills/quick-liquid/SKILL.md</a></td><td>Агентний скіл для інтеграції, налаштування оптики та діагностики QuickLiquid у вебпроєктах</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/PHYSICS.md" target="_blank" rel="noreferrer">packages/quick-liquid/PHYSICS.md</a></td><td>Математичні нотатки фізичної моделі заломлення, фасок і оптичної дисперсії</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/amarnath3003/quickLiquid/blob/1469d9dff85f54e6e869a73661f1fc40f5076a33/packages/quick-liquid/OPTIMIZATION.md" target="_blank" rel="noreferrer">packages/quick-liquid/OPTIMIZATION.md</a></td><td>Детальний розбір оптимізацій (1D LUT, симетрія, кешування, зменшення навантаження на GPU)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">React 18/19 (optional peer)</span> <span class="badge badge-accent" style="margin:2px">SVG Filters (feDisplacementMap)</span> <span class="badge badge-accent" style="margin:2px">HTML5 Canvas 2D</span> <span class="badge badge-accent" style="margin:2px">CSS backdrop-filter</span> <span class="badge badge-accent" style="margin:2px">tsup / esbuild</span> <span class="badge badge-accent" style="margin:2px">Vite</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js 18+</code> <code>Браузер (Chromium для повної SVG-рефракції, CSS/opticalSource для Safari/Firefox)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: amarnath3003/quickLiquid (master @ 1469d9d)</span>
+      <span>Останній коміт: 4 груд. 2026 р. · Зібрано: 6 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>sarpstar/cinecode — опис функцій і архітектури</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">AI-скіли для відеопродакшну</p>
+      <h1>sarpstar/cinecode</h1>
+      <p class="lead">AI-скіл і беззалежний продакшн-кіт для створення фільмів кодом — короткометражок, YouTube-документалок, реклам, експлейнерів і кліпів на headless Chrome, Three.js, Web Audio та FFmpeg</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Films made with code. Short films, long YouTube videos, ads, explainers and music videos: an AI coding agent writes the script, builds every frame in code, designs the sound and hands you an MP4.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 3 367</span>
+        <span class="badge">Гілка: main @ c8a3e75</span>
+        <span class="badge">Проаналізовано: 6 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/sarpstar/cinecode" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://x.com/sarpstar" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (8)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (16)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>cinecode — це самодостатній агентний скіл для Claude Code, Cursor, Codex та інших AI-агентів програмування, який перетворює ідею користувача на готовий MP4-фільм із −14 LUFS мастерингом, написаний повністю кодом без жодних npm- чи pip-залежностей (лише вбудовані модулі Node.js 22+, стандартна бібліотека Python 3.9+, FFmpeg і Google Chrome). Проєкт підтримує два режими виробництва — швидкий однофайловий Quick Mode (film.html із 2.5D/WebGL-камерою та офлайн Web Audio) і багатоетапний студійний Film Mode (Three.js + postprocessing із 8 сімействами виглядів і 58 стильовими рецептами), а також окремі маршрути для музичних кліпів, референсних відео й монтажу власних записів. У комплект входить хук-вартівник для Claude Code (guard.py + hook.cjs), система боротьби з AI-кліше, пошук відкритих архівів і шрифтів із журналом ліцензій, дикторське озвучення з акустичною обробкою та комплексний числовий контроль якості (qc.py).</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Творці короткометражних фільмів, анімацій та арт-роликів за допомогою AI-агентів програмування</li>
+            <li>Автори довгих YouTube-документалок, есе та вертикальних експлейнерів для соцмереж</li>
+            <li>Бренди, маркетологи та розробники продуктів, яким потрібні рекламні відео у форматах 16:9, 1:1 і 9:16</li>
+            <li>Музиканти та контент-мейкери, яким потрібні кліпи під біт-сітку власної пісні або монтаж talking-head записів</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#agent-skills</span><span class="tag">#claude-code</span><span class="tag">#threejs</span><span class="tag">#ffmpeg</span><span class="tag">#headless-chrome</span><span class="tag">#web-audio</span><span class="tag">#short-films</span><span class="tag">#motion-design</span><span class="tag">#audio-mastering</span><span class="tag">#typography</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Два режими виробництва (Quick і Film) та два призначення (Sinematik і Reklam)</h3>
+              </div>
+              <p>Гнучка оркестрація продакшну — від однофайлового ролика за хвилини до студійного 6-крокового фільму з покадровими затвердженнями.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> SKILL.md та AGENTS.md починають кожен проєкт із вибору режиму й мети. Quick Mode (references/quick-mode.md) генерує весь фільм в одному автономному файлі templates/quick/film.html (таймлайн, сцени, 2.5D-камера, титри та офлайн Web Audio), проводить швидкі прев&#39;ю двох сцен, напівроздільну чернетку й до двох раундів правок. Film Mode (references/film-mode.md) веде через 6 кроків із контрольними точками (інтерв&#39;ю → дорожня карта → сценарій → style frame → аніматик через scripts/animatic.py → чорновий монтаж і фінал) на базі Three.js. Вибір призначення (references/purpose-cinematic.md або references/purpose-ad.md) автоматично задає перевірки, безпечні зони 9:16/1:1/16:9, налаштування фінішингу та аудіобаланс.</div>
+              <ul class="clean-list">
+                <li>Безшовне перенесення проєкту з Quick Mode у Film Mode командою init_film.py &lt;film&gt; --to-film зі збереженням напрацювань</li>
+                <li>Повне збереження стану в STATE.md дозволяє продовжувати роботу в нових чатах («Continue from STATE.md») без втрати контексту</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/AGENTS.md" target="_blank" rel="noreferrer">AGENTS.md</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/quick-mode.md" target="_blank" rel="noreferrer">references/quick-mode.md</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/film-mode.md" target="_blank" rel="noreferrer">references/film-mode.md</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/purpose-cinematic.md" target="_blank" rel="noreferrer">references/purpose-cinematic.md</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/purpose-ad.md" target="_blank" rel="noreferrer">references/purpose-ad.md</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/templates/quick/film.html" target="_blank" rel="noreferrer">templates/quick/film.html</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Детермінований беззалежний рендер-рушій (Headless Chrome CDP + Three.js + FFmpeg)</h3>
+              </div>
+              <p>Покадрове захоплення HTML/Canvas/Three.js-сцен напряму у відеопотік MP4 або PNG/JPEG-секвенцію з офлайн-рендером звуку.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Скрипт scripts/capture.mjs (чистий Node.js 22+ без npm-пакетів) керує локальним Chrome через CDP, очікує window.READY і пофреймово викликає window.captureFrame(i), передаючи кадри напряму в FFmpeg (H.264, BT.709, обмеження бітрейту --maxrate) або на диск із підтримкою паралельних воркерів і --verify для перевірки детермінізму. Для Quick Mode він також викликає window.renderAudio(), щоб записати 32-bit float WAV з OfflineAudioContext. Для Film Mode стартовий рушій starter/looks.mjs і starter/camera.mjs підключає зафіксовані версії Three.js (0.186.1) та pmndrs/postprocessing через importmap із 8 сімействами виглядів і іменованими рухами камери (dolly, orbit, dollyZoom, crane, truck, pan, tilt, pushTo).</div>
+              <ul class="clean-list">
+                <li>Єдина команда make.py stills | draft | final автоматизує захоплення, мікшування, мастеринг і всі перевірки якості з коротким 4-рядковим підсумком</li>
+                <li>Режим --probe визначає наявний GPU або попереджає про програмний рендеринг, а --text-check виявляє накладання й низький контраст тексту</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/capture.mjs" target="_blank" rel="noreferrer">scripts/capture.mjs</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/make.py" target="_blank" rel="noreferrer">scripts/make.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/starter/index.html" target="_blank" rel="noreferrer">starter/index.html</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/starter/scene.html" target="_blank" rel="noreferrer">starter/scene.html</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/starter/looks.mjs" target="_blank" rel="noreferrer">starter/looks.mjs</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/starter/camera.mjs" target="_blank" rel="noreferrer">starter/camera.mjs</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/camera-moves.md" target="_blank" rel="noreferrer">references/camera-moves.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Антикліше-ідеація, 58 стильових рецептів і вимірювання кінореференсів</h3>
+              </div>
+              <p>Система творчого відбору, що поєднує реальні «зерна» зі світу, дошки настрою з кінокадрів і бібліотеку з 58 стилів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модулі scripts/deal.py і scripts/dice.py разом із колодами scripts/sparks.json та scripts/seeds.json підкидають несподівані відправні точки (музейний артефакт, біологічний вид, винахід, об&#39;єкт у космосі, місце спадщини) і ведуть історію попередніх фільмів, щоб уникати повторів. Каталог styles/ містить 58 детальних стильових рецептів (від woodcut, ukiyo-e, risograph і cel-anime-80s до vox-explainer, blueprint і lidar-survey), індексованих у styles/index.json та доступних через scripts/styles.py. Інструмент scripts/direction.py збирає дошку трьох візуальних напрямів із кадрів FilmGrab і вимірює в CIELAB палітру (k-means, k=5), контраст, теплоту, віньєтування та напрям ключового світла.</div>
+              <ul class="clean-list">
+                <li>Попередній тест передбачуваності та перевірка перетину з минулими фільмами користувача відсіюють шаблонні ідеї ще до сценарію</li>
+                <li>Блокування «звичних AI-образів» (маяки, неон, ліхтарики) без явного сюжетного обґрунтування на картці режисера</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/deal.py" target="_blank" rel="noreferrer">scripts/deal.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/dice.py" target="_blank" rel="noreferrer">scripts/dice.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/sparks.json" target="_blank" rel="noreferrer">scripts/sparks.json</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/seeds.json" target="_blank" rel="noreferrer">scripts/seeds.json</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/styles.py" target="_blank" rel="noreferrer">scripts/styles.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/styles/index.json" target="_blank" rel="noreferrer">styles/index.json</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/direction.py" target="_blank" rel="noreferrer">scripts/direction.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/looks.md" target="_blank" rel="noreferrer">references/looks.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Дизайнерська типографіка, підбір відкритих шрифтів і журнал смаку</h3>
+              </div>
+              <p>Пошук із понад 2000 відкритих шрифтів за емоційним тоном, перевірка діакритики та навчання вподобань користувача між проєктами.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> scripts/fonts.py звертається до каталогу Fontsource і тегів виразності Google Fonts, автоматично відсіюючи невідкриті ліцензії та перевикористані AI-шрифти за замовчуванням (Inter, Roboto, Montserrat, Poppins, Playfair Display тощо) без явного обґрунтування. Модуль scripts/type_deal.py підбирає 3 шрифтові пари з references/type-library.json, формує картки-зразки у стилі самого фільму (starter/type.mjs), а scripts/type_refs.py та scripts/type_extract.py аналізують типографічні референси з Fonts In Use, Art of the Title, Typewolf, Are.na або локальної папки refs/type/. Рішення зберігаються у спільному журналі смаку ~/.cinecode/taste.json.</div>
+              <ul class="clean-list">
+                <li>Перевірка читабельності на ширині смартфона (390 px), контрасту та збереження діакритики</li>
+                <li>Автоматична перевірка текстів сценарію scripts/words_check.py на тире й характерні штампи згенерованої прози</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/fonts.py" target="_blank" rel="noreferrer">scripts/fonts.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/type_deal.py" target="_blank" rel="noreferrer">scripts/type_deal.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/type_refs.py" target="_blank" rel="noreferrer">scripts/type_refs.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/type_extract.py" target="_blank" rel="noreferrer">scripts/type_extract.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/captions.py" target="_blank" rel="noreferrer">scripts/captions.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/starter/type.mjs" target="_blank" rel="noreferrer">starter/type.mjs</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/typography.md" target="_blank" rel="noreferrer">references/typography.md</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/type-library.json" target="_blank" rel="noreferrer">references/type-library.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Аудіопродакшн: дикторський TTS, обробка голосу, багатошаровий мікс і −14 LUFS мастеринг</h3>
+              </div>
+              <p>Повний звуковий тракт на FFmpeg і Web Audio — від прослуховування дикторів і просторової обробки до лінійної нормалізації гучності.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Скрипт scripts/tts.py підтримує Gemini TTS (за замовчуванням, gemini-3.8-flash-tts), ElevenLabs (eleven_v3 / eleven_multilingual_v2) та офлайн-модель EMA Lightning для турецької мови, створюючи окремі файли прослуховування (--audition), щоб голос завжди обирав користувач на слух. Сирий TTS ніколи не йде у фінал: scripts/voice_treat.py пропускає репліки через очищення, 10 медіа-характерів (close, tape, radio, phone, megaphone, underwater, chorus, machine, uncanny) і 5 просторів (dry, room, hall, nave, outdoors) з опційною конволюцією «фірмового звуку» фільму (--imprint). Далі scripts/mix.py зводить шини dialogue/foley/sfx/ambience/music за JSON-планом, а scripts/master_audio.py виконує двопрохідну лінійну нормалізацію до −14 LUFS (і −2 dBTP для AAC) та муксить фінальний MP4.</div>
+              <ul class="clean-list">
+                <li>Безпечне зберігання API-ключів один раз у ~/.cinecode/keys.env (chmod 0600) через scripts/keys.py без друку в чат чи копіювання в проєкт</li>
+                <li>Автоматичний аудит звукового покриття екранних подій і попередження про шари, що стартують надто близько до склейки</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/tts.py" target="_blank" rel="noreferrer">scripts/tts.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/voice_treat.py" target="_blank" rel="noreferrer">scripts/voice_treat.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/mix.py" target="_blank" rel="noreferrer">scripts/mix.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/master_audio.py" target="_blank" rel="noreferrer">scripts/master_audio.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/sound.md" target="_blank" rel="noreferrer">references/sound.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Музичні кліпи, референсні відео та транскрипт-монтаж власних записів</h3>
+              </div>
+              <p>Три спеціалізовані маршрути для роботи з піснею користувача, аналізу ритму референсного ролика та нарізки talking-head футажу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Для кліпів scripts/beat_grid.py (stdlib Python + FFmpeg) вимірює BPM, фазу біта й сильні долі тактів через автокореляцію огинаючої атак і низькочастотний діапазон (&lt;150 Гц), а scripts/lyrics_align.py прив&#39;язує рядки тексту до тактів. Для запиту «зроби як це відео, але зміни…» scripts/ref_video.py розбирає референсний MP4 на склейки, темп, палітру, світло й BPM у REFERENCE.md без жодного запозичення кадрів чи аудіо. Для власних відеозаписів scripts/footage_cut.py читає пословні таймкоди Whisper, автоматично підрізає довгі паузи, виявляє затинання й дублі у flags.md для підтвердження користувачем (--apply) і генерує граф фільтрів FFmpeg та таймкоди для графіки.</div>
+              <ul class="clean-list">
+                <li>Оцінка сили пульсу в beat_grid.py автоматично визначає, чи має аудіо чіткий ритм для нарізки по тактах</li>
+                <li>Збереження формату готового фільму через scripts/formats.py для серійного випуску наступних епізодів у тому ж стилі</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/beat_grid.py" target="_blank" rel="noreferrer">scripts/beat_grid.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/lyrics_align.py" target="_blank" rel="noreferrer">scripts/lyrics_align.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/ref_video.py" target="_blank" rel="noreferrer">scripts/ref_video.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/footage_cut.py" target="_blank" rel="noreferrer">scripts/footage_cut.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/music-video.md" target="_blank" rel="noreferrer">references/music-video.md</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/reference-video.md" target="_blank" rel="noreferrer">references/reference-video.md</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/footage-edit.md" target="_blank" rel="noreferrer">references/footage-edit.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">7</span>
+                <h3 class="feature-name">Пошук відкритих архівів із суворим журналом ліцензій (LICENSES.csv)</h3>
+              </div>
+              <p>Єдиний клієнт для відкритих музеїв, бібліотек медіа й HDRI, який автоматично фіксує атрибуцію кожного завантаженого файлу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> scripts/asset_search.py працює через офіційні API без браузерної автоматизації з Wikimedia Commons, Internet Archive, Openverse, Poly Haven (CC0 HDRI та текстури), NASA, Art Institute of Chicago, Cleveland Museum of Art, The Met, Rijksmuseum, Pixabay (із безкоштовним ключем) та FilmGrab (тільки для мудбордів — завантаження заборонене). Команда supply заздалегідь оцінює наявність матеріалів в архівах, search формує компактний контакт-лист sheet.jpg, а fetch дописує рядок у LICENSES.csv у момент завантаження; фінальний етап генерує готовий файл титрів &lt;title&gt;-credits.txt для опису відео.</div>
+              <ul class="clean-list">
+                <li>Автоматичне відфільтровування несумісних або невідомих ліцензій (NC, ND, unknown) і захист від небажаного share-alike у музиці</li>
+                <li>Попереднє 30-секундне прев&#39;ю музичних треків (fetch --preview 30) для прослуховування перед повним завантаженням</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/asset_search.py" target="_blank" rel="noreferrer">scripts/asset_search.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/assets-and-licences.md" target="_blank" rel="noreferrer">references/assets-and-licences.md</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/templates/LICENSES.csv" target="_blank" rel="noreferrer">templates/LICENSES.csv</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/keys.py" target="_blank" rel="noreferrer">scripts/keys.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">8</span>
+                <h3 class="feature-name">Хук-вартівник Claude Code (guard.py) і числовий контроль якості (qc.py)</h3>
+              </div>
+              <p>Автоматичне дотримання правил продакшну, економії контексту та технічної якості кожного рендеру.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Фронтматтер SKILL.md реєструє три exec-хуки Claude Code (UserPromptSubmit, PreToolUse, Stop), які через кросплатформний запускач scripts/hook.cjs викликають scripts/guard.py. Вартівник нагадує про хендоф у новий чат на 160K і 260K токенів (scripts/handoff.py, scripts/usage.py), блокує завантаження великих зображень (&gt;1.2 Мп) у чат, обмежує субагентів 25 викликами інструментів, захищає файл ключів і не дає питати підтвердження без попереднього показу артефакта. Після рендеру scripts/qc.py разом зі scripts/scene_check.py перевіряє жорстке правило хука (рух у перші 2 с), чорні кадри, фрізи, дублікати, однокадрові спалахи (pops), повтори сцен, гучність і різкість 2–5 кГц по кожній сцені.</div>
+              <ul class="clean-list">
+                <li>Покриття автотестами в tests/ (test_capture.py, test_context.py, test_tools.py), які запускаються в CI на Windows і Linux</li>
+                <li>Тихе локальне версіонування текстових файлів проєкту через scripts/snapshot.py на кожному етапі без завантаження у зовнішній Git</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/guard.py" target="_blank" rel="noreferrer">scripts/guard.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/hook.cjs" target="_blank" rel="noreferrer">scripts/hook.cjs</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/qc.py" target="_blank" rel="noreferrer">scripts/qc.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/scene_check.py" target="_blank" rel="noreferrer">scripts/scene_check.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/words_check.py" target="_blank" rel="noreferrer">scripts/words_check.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/handoff.py" target="_blank" rel="noreferrer">scripts/handoff.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/usage.py" target="_blank" rel="noreferrer">scripts/usage.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/snapshot.py" target="_blank" rel="noreferrer">scripts/snapshot.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/context-protocol.md" target="_blank" rel="noreferrer">references/context-protocol.md</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>cinecode організовано як самодостатній «кіт» (read-only папка скіла) плюс ізольовані робочі папки проєктів, які створює scripts/init_film.py. Скіл поєднує інструктивний шар (SKILL.md + 24 тематичні довідники в references/ + 58 рецептів у styles/), 39 беззалежних CLI-скриптів (Python 3 stdlib і Node.js 22+), стартові веб-рушії для Quick Mode (templates/quick/film.html) і Film Mode (starter/ на Three.js), а також підсистему перехоплення хуків Claude Code (hook.cjs → guard.py) для контролю бюджету контексту та дотримання виробничих воріт. Спільні для всіх фільмів дані (API-ключі, журнал смаку, збережені формати та кеші) зберігаються поза проєктами в ~/.cinecode/.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a></td><td>Головна точка входу AI-скіла з реєстрацією трьох хуків Claude Code, маршрутизацією типів фільмів, жорсткими правилами та протоколом малого контексту</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/AGENTS.md" target="_blank" rel="noreferrer">AGENTS.md</a></td><td>Точка входу для агентів, що читають AGENTS.md (Cursor, Codex, Antigravity), і правила підтримки самого кіта</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/init_film.py" target="_blank" rel="noreferrer">scripts/init_film.py</a></td><td>Ініціалізатор папки фільму: створює структуру Quick або Film проєкту, копіює потрібні скрипти в tools/, шаблони та стартові файли</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/make.py" target="_blank" rel="noreferrer">scripts/make.py</a></td><td>Єдиний оркестратор рендеру (stills / draft / final / wait): запускає capture.mjs, мікшування, −14 LUFS мастеринг, перевірки qc.py та формує стислий звіт</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/capture.mjs" target="_blank" rel="noreferrer">scripts/capture.mjs</a></td><td>Беззалежний Node.js 22+ захоплювач кадрів і Web Audio з headless Chrome через CDP напряму у FFmpeg або файлову секвенцію</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/hook.cjs" target="_blank" rel="noreferrer">scripts/hook.cjs</a></td><td>Кросплатформний Node-перехідник для exec-хуків Claude Code, який знаходить Python 3.9+ і передає події в scripts/guard.py</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/templates/quick/film.html" target="_blank" rel="noreferrer">templates/quick/film.html</a></td><td>Автономний однофайловий рушій Quick Mode із 2.5D-камерою, 8 сімействами виглядів, переходами, типографікою та офлайн Web Audio</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/starter/index.html" target="_blank" rel="noreferrer">starter/index.html</a></td><td>Точка входу 3D-рушія Film Mode на Three.js + postprocessing із детермінованим інтерфейсом window.READY / window.captureFrame</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Ядро скіла, ремесло та протокол контексту</strong>
+              <p style="margin-top:6px">Визначає інтерв&#39;ю, режими Quick/Film, правила драматургії, камери, світла, фінішингу й керування довжиною діалогу</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/AGENTS.md" target="_blank" rel="noreferrer">AGENTS.md</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/quick-mode.md" target="_blank" rel="noreferrer">references/quick-mode.md</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/film-mode.md" target="_blank" rel="noreferrer">references/film-mode.md</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/context-protocol.md" target="_blank" rel="noreferrer">references/context-protocol.md</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/writing.md" target="_blank" rel="noreferrer">references/writing.md</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/purpose-cinematic.md" target="_blank" rel="noreferrer">references/purpose-cinematic.md</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/purpose-ad.md" target="_blank" rel="noreferrer">references/purpose-ad.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Рушій рендерингу та 2.5D/3D-стартери</strong>
+              <p style="margin-top:6px">Забезпечує детерміноване захоплення кадрів у Chrome, 8 сімейств виглядів, камерну граматику та єдиний конвеєр make.py</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/init_film.py" target="_blank" rel="noreferrer">scripts/init_film.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/make.py" target="_blank" rel="noreferrer">scripts/make.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/capture.mjs" target="_blank" rel="noreferrer">scripts/capture.mjs</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/animatic.py" target="_blank" rel="noreferrer">scripts/animatic.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/validate_shots.py" target="_blank" rel="noreferrer">scripts/validate_shots.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/starter/index.html" target="_blank" rel="noreferrer">starter/index.html</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/starter/scene.html" target="_blank" rel="noreferrer">starter/scene.html</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/starter/looks.mjs" target="_blank" rel="noreferrer">starter/looks.mjs</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/starter/camera.mjs" target="_blank" rel="noreferrer">starter/camera.mjs</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/templates/quick/film.html" target="_blank" rel="noreferrer">templates/quick/film.html</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Ідеація, 58 стилів, мудборди й типографіка</strong>
+              <p style="margin-top:6px">Бореться з повторюваністю ідей, формує візуальні дошки, вимірює палітри/світло в CIELAB та підбирає відкриті шрифти</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/deal.py" target="_blank" rel="noreferrer">scripts/deal.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/dice.py" target="_blank" rel="noreferrer">scripts/dice.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/sparks.json" target="_blank" rel="noreferrer">scripts/sparks.json</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/seeds.json" target="_blank" rel="noreferrer">scripts/seeds.json</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/styles.py" target="_blank" rel="noreferrer">scripts/styles.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/styles/index.json" target="_blank" rel="noreferrer">styles/index.json</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/direction.py" target="_blank" rel="noreferrer">scripts/direction.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/fonts.py" target="_blank" rel="noreferrer">scripts/fonts.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/type_deal.py" target="_blank" rel="noreferrer">scripts/type_deal.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/type_refs.py" target="_blank" rel="noreferrer">scripts/type_refs.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/starter/type.mjs" target="_blank" rel="noreferrer">starter/type.mjs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Аудіо-конвеєр (TTS, обробка голосу, мікс і мастеринг)</strong>
+              <p style="margin-top:6px">Синтезує прослуховування дикторів, накладає медіа/просторові фільтри на голос, зводить шини та виконує лінійний мастеринг −14 LUFS</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/tts.py" target="_blank" rel="noreferrer">scripts/tts.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/voice_treat.py" target="_blank" rel="noreferrer">scripts/voice_treat.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/mix.py" target="_blank" rel="noreferrer">scripts/mix.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/master_audio.py" target="_blank" rel="noreferrer">scripts/master_audio.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/references/sound.md" target="_blank" rel="noreferrer">references/sound.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Спеціальні маршрути (кліпи, референси, монтаж футажу й архіви)</strong>
+              <p style="margin-top:6px">Аналізує біт-сітку пісень і референсні відео, ріже власні записи за Whisper-транскриптом та шукає відкриті асети з журналом ліцензій</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/beat_grid.py" target="_blank" rel="noreferrer">scripts/beat_grid.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/lyrics_align.py" target="_blank" rel="noreferrer">scripts/lyrics_align.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/ref_video.py" target="_blank" rel="noreferrer">scripts/ref_video.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/footage_cut.py" target="_blank" rel="noreferrer">scripts/footage_cut.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/asset_search.py" target="_blank" rel="noreferrer">scripts/asset_search.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/formats.py" target="_blank" rel="noreferrer">scripts/formats.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/keys.py" target="_blank" rel="noreferrer">scripts/keys.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Вартівник Claude Code, QA-перевірки та тестування</strong>
+              <p style="margin-top:6px">Примусово дотримується правил у реальному часі через хуки, перевіряє якість відео/аудіо/тексту та тестує інструменти в CI</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/guard.py" target="_blank" rel="noreferrer">scripts/guard.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/hook.cjs" target="_blank" rel="noreferrer">scripts/hook.cjs</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/qc.py" target="_blank" rel="noreferrer">scripts/qc.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/scene_check.py" target="_blank" rel="noreferrer">scripts/scene_check.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/words_check.py" target="_blank" rel="noreferrer">scripts/words_check.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/handoff.py" target="_blank" rel="noreferrer">scripts/handoff.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/usage.py" target="_blank" rel="noreferrer">scripts/usage.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/snapshot.py" target="_blank" rel="noreferrer">scripts/snapshot.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/tests/test_capture.py" target="_blank" rel="noreferrer">tests/test_capture.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/tests/test_context.py" target="_blank" rel="noreferrer">tests/test_context.py</a><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/tests/test_tools.py" target="_blank" rel="noreferrer">tests/test_tools.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач описує ідею (або дає пісню, референсний MP4 чи власний запис); агент читає SKILL.md, перевіряє середовище (Node 22+, Python 3.9+, FFmpeg, Chrome, GPU) та визначає режим (Quick або Film) і призначення (Sinematik або Reklam).</li>
+            <li>2. scripts/init_film.py створює окрему папку проєкту, копіює потрібні скрипти у tools/ та ініціалізує STATE.md і LICENSES.csv.</li>
+            <li>3. Етап творчого планування: scripts/deal.py + dice.py генерують нешаблонні «іскри», scripts/styles.py і direction.py формують дошку візуальних напрямів та вимірюють палітру й світло, а fonts.py / type_deal.py підбирають відкриті шрифти; користувач затверджує план і перші кадри.</li>
+            <li>4. Якщо потрібні зовнішні матеріали, scripts/asset_search.py завантажує відкриті асети й записує ліцензії в LICENSES.csv; для озвучення scripts/tts.py створює проби голосів, а scripts/voice_treat.py обробляє обраний голос під світ фільму.</li>
+            <li>5. Агент пише код фільму (один film.html у Quick Mode або сцени Three.js у engine/ для Film Mode) з детермінованою функцією часу і спільною таблицею таймкодів для зображення та звуку.</li>
+            <li>6. Команда python3 tools/make.py stills | draft | final викликає scripts/capture.mjs (headless Chrome → FFmpeg/PNG + офлайн WAV), зводить шари через mix.py, нормалізує звук до −14 LUFS через master_audio.py і проганяє перевірки qc.py / scene_check.py / words_check.py.</li>
+            <li>7. Протягом усього циклу scripts/guard.py (у Claude Code) контролює розмір контексту, покази артефактів і безпеку ключів; після затвердження фіналу в корені проєкту лежить готовий &lt;title&gt;.mp4 (і &lt;title&gt;-credits.txt за наявності зовнішніх асетів).</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a></td><td>Центральна специфікація скіла: конфігурація хуків Claude Code, вибір режимів/маршрутів, жорсткі правила виробництва та керування контекстом</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Основна документація проєкту (турецькою, поруч із README.en.md): огляд можливостей, режимів Quick/Film, прикладів фільмів та інструкцій встановлення</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/init_film.py" target="_blank" rel="noreferrer">scripts/init_film.py</a></td><td>Інсталятор ізольованої папки проєкту для Quick або Film Mode, оновлення інструментів (--update-tools) і переходу --to-film</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/make.py" target="_blank" rel="noreferrer">scripts/make.py</a></td><td>Головний CLI-конвеєр рендеру (stills, draft, final, wait), що поєднує захоплення, мікс, мастеринг, перевірки та фоновий моніторинг</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/capture.mjs" target="_blank" rel="noreferrer">scripts/capture.mjs</a></td><td>Беззалежний CDP-драйвер headless Chrome для детермінованого захоплення кадрів у PNG/JPEG або MP4 та експорту офлайн Web Audio</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/guard.py" target="_blank" rel="noreferrer">scripts/guard.py</a></td><td>Вартівник правил Claude Code: контроль контексту (160K/260K), ліміт зображень і субагентів, захист ключів та дотримання контрольних точок</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/hook.cjs" target="_blank" rel="noreferrer">scripts/hook.cjs</a></td><td>Кросплатформний exec-обгортник для хуків Claude Code, що кешує шлях до Python 3.9+ і запускає guard.py</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/qc.py" target="_blank" rel="noreferrer">scripts/qc.py</a></td><td>Набір числових і візуальних FFmpeg-перевірок: правило руху перших 2 с (hook), чорні кадри, фрізи, pops, повтори, гучність і контакт-листи</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/templates/quick/film.html" target="_blank" rel="noreferrer">templates/quick/film.html</a></td><td>Стартовий однофайловий рушій Quick Mode із 2.5D-камерою, 8 візуальними сімействами, шрифтами та Web Audio-синтезом</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/starter/looks.mjs" target="_blank" rel="noreferrer">starter/looks.mjs</a></td><td>Тривимірний шейдерний і постпроцесинговий пайплайн на Three.js + pmndrs/postprocessing із 8 пресетами та детермінованим FilmGrain</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/starter/camera.mjs" target="_blank" rel="noreferrer">starter/camera.mjs</a></td><td>Бібліотека чистих математичних функцій для іменованих рухів 3D-камери (dolly, orbit, dollyZoom, truck, crane, pan, tilt, pushTo)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/deal.py" target="_blank" rel="noreferrer">scripts/deal.py</a></td><td>Генератор різноманітних ідей, звукових концептів, візуальних зерен і шрифтових пар із логуванням виборів та захистом від повторів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/asset_search.py" target="_blank" rel="noreferrer">scripts/asset_search.py</a></td><td>Клієнт відкритих колекцій (Wikimedia, Internet Archive, Openverse, Poly Haven, NASA, музеї, Pixabay, FilmGrab) із автоматичним веденням LICENSES.csv</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/tts.py" target="_blank" rel="noreferrer">scripts/tts.py</a></td><td>Інструмент дикторського озвучення з підтримкою Gemini TTS, ElevenLabs і локальної EMA Lightning та режимом прослуховування (--audition)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/voice_treat.py" target="_blank" rel="noreferrer">scripts/voice_treat.py</a></td><td>Триступенева FFmpeg-обробка дикторського голосу (очищення, 10 медіа-ефектів, 5 просторів, конволюція imprint) із вирівнюванням до −20 LUFS</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/sarpstar/cinecode/blob/c8a3e7552699360a2b0142c9620882af2069eedb/scripts/master_audio.py" target="_blank" rel="noreferrer">scripts/master_audio.py</a></td><td>Двопрохідна лінійна нормалізація гучності FFmpeg до −14 LUFS із збереженням динаміки міксу та муксингом у MP4</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python 3 (stdlib)</span> <span class="badge badge-accent" style="margin:2px">Node.js 22+ (zero-dep)</span> <span class="badge badge-accent" style="margin:2px">HTML5 Canvas 2D</span> <span class="badge badge-accent" style="margin:2px">Three.js + pmndrs/postprocessing</span> <span class="badge badge-accent" style="margin:2px">Web Audio API (OfflineAudioContext)</span> <span class="badge badge-accent" style="margin:2px">Headless Chrome (CDP)</span> <span class="badge badge-accent" style="margin:2px">FFmpeg / FFprobe</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js 22+</code> <code>Python 3.9+</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>Без менеджерів пакетів (zero-dependency core; CDN importmap для Three.js)</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Google Gemini TTS API (опційне дикторське озвучення)</span> <span class="badge badge-sky" style="margin:2px">ElevenLabs API (опційне дикторське озвучення)</span> <span class="badge badge-sky" style="margin:2px">Pixabay / Wikimedia / Internet Archive / Openverse / Poly Haven / NASA / Museum APIs / FilmGrab</span> <span class="badge badge-sky" style="margin:2px">Fontsource / Google Fonts (каталог відкритих шрифтів)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>GEMINI_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>ELEVENLABS_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PIXABAY_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>CHROME_PATH</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>CINECODE_KEYS</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: sarpstar/cinecode (main @ c8a3e75)</span>
+      <span>Останній коміт: 12 лист. 2026 р. · Зібрано: 6 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

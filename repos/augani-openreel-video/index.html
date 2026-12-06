@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Augani/openreel-video — опис функцій і архітектури</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">Відеоредактори (NLE) та креативні студії</p>
+      <h1>Augani/openreel-video</h1>
+      <p class="lead">Відкритий браузерний і десктопний відеоредактор (альтернатива CapCut/Premiere) на WebGPU та WebCodecs із вбудованим AI-агентом, MCP-сервером, хостингом AU/VST3, редактором зображень і студією ефектів</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: OpenReel Video - Professional browser-based video editor. Open source CapCut alternative. 100% browser-based, no installation, no cloud uploads, no watermarks.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 6 715</span>
+        <span class="badge">Гілка: main @ b8f00fd</span>
+        <span class="badge">Проаналізовано: 6 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/Augani/openreel-video" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://openreel-3pq.pages.dev/" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (16)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>OpenReel Video — це масштабна MIT-екосистема відео- та графічного монтажу, що стартувала як 100% клієнтський браузерний відеоредактор без хмарних завантажень і водяних знаків, а виросла у повноцінний монорепозиторій із 5 застосунками та 11 пакетами. Вебверсія (apps/web) працює на React 19, TypeScript, WebGPU, WebCodecs, Three.js, Web Audio API та IndexedDB, забезпечуючи багатодоріжковий 4K-монтаж, кольорокорекцію (LUT, криві, колеса, ACES), ключові кадри, караоке-субтитри й експорт у MP4/WebM/ProRes. Десктопний застосунок Electron (apps/desktop) додає FFmpeg-сайдкар (smart render, HDR, Dolby, watch-папки, проксі), нативний декодер, хостинг аудіоплагінів AudioUnit (Swift) і VST3 (C++) та локальний MCP-сервер для керування редактором із Claude Code, Cursor чи Cline. До екосистеми також входять растровий редактор OpenReel Image (apps/image), студія створення ефектів і фільтрів (apps/studio), хмарний бекенд співпраці й маркетплейсу на Cloudflare Workers + Durable Objects (apps/cloud) і спільний шар AI-агента (packages/agent + packages/agent-runner).</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Контент-мейкери та відеомонтажери, яким потрібна безкоштовна приватна альтернатива CapCut у браузері або на десктопі без водяних знаків</li>
+            <li>Професійні редактори, що працюють із ProRes, HDR, багатоканальним аудіо, AudioUnit/VST3-плагінами та watch-папками на Electron</li>
+            <li>Користувачі AI-агентів (Claude Code, Cursor, Cline, OpenAI/Anthropic/Ollama BYOK), які хочуть автоматизувати монтаж через чат, MCP або headless CLI</li>
+            <li>Дизайнери й розробники ефектів, яким потрібна відкрита студія створення фільтрів, растровий редактор зображень і колаборація в реальному часі</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#video-editor</span><span class="tag">#capcut-alternative</span><span class="tag">#webgpu</span><span class="tag">#webcodecs</span><span class="tag">#electron</span><span class="tag">#mcp-server</span><span class="tag">#ai-agent</span><span class="tag">#vst3</span><span class="tag">#image-editor</span><span class="tag">#cloudflare-workers</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Клієнтський браузерний відеоредактор на WebGPU та WebCodecs (apps/web)</h3>
+              </div>
+              <p>Повноцінний багатодоріжковий 4K-монтаж у браузері без завантаження файлів на сервер і без водяних знаків.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Застосунок apps/web побудовано на React 19, TypeScript, Zustand, Tailwind CSS, Three.js та ядрі packages/core (понад 1450 модулів у підсистемах video, audio, motion, color, multicam, captions, interchange, export, render-cache). Рендеринг використовує WebGPU з фолбеком на Canvas2D, декодування й експорт спираються на WebCodecs (MP4 H.264/H.265, WebM VP8/VP9/AV1, ProRes, аудіо MP3/WAV/AAC/FLAC/OGG, секвенції зображень), а автозбереження й відновлення після збою працюють через IndexedDB (idb-keyval). Вбудовані локальні ML-моделі працюють через @huggingface/transformers і @mediapipe/tasks-vision.</div>
+              <ul class="clean-list">
+                <li>Необмежені відео-, аудіо-, текстові й графічні доріжки, 20+ текстових анімацій, караоке-субтитри, ключові кадри та запис екрана/камери</li>
+                <li>Кольорокорекція з колесами Lift/Gamma/Gain, HSL, RGB-кривими, 3D LUT, 3-прохідним шумозаглушенням, біт-детекцією та дакінгом</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/README.md" target="_blank" rel="noreferrer">README.md</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/web/package.json" target="_blank" rel="noreferrer">apps/web/package.json</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/web/src/main.tsx" target="_blank" rel="noreferrer">apps/web/src/main.tsx</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/web/src/App.tsx" target="_blank" rel="noreferrer">apps/web/src/App.tsx</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/packages/core/src/index.ts" target="_blank" rel="noreferrer">packages/core/src/index.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Десктопна студія Electron із FFmpeg-сайдкаром, Smart Render і нативним рендером Aurora</h3>
+              </div>
+              <p>Розширена нативна версія для macOS/Windows/Linux із апаратним декодуванням, паралельним експортом, HDR/Dolby та watch-папками.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Electron-додаток apps/desktop (Electron 45) обгортає вебредактор і додає системний шар IPC у apps/desktop/src/main/index.ts: нативне декодування ProRes/MXF (decode/native-decode.ts), інжест із контрольною сумою xxHash64 та генерацією проксі, FFmpeg-сайдкар для паралельного сегментного експорту й Smart Render без перекодування незмінених фрагментів (sidecar/export-job.ts, smart-export.ts), підтримку HDR і Dolby Audio, фоновий рендер-кеш на диску, автоматизовані watch-папки (watch/manager.ts) та нативний рендерер Aurora (aurora-host/native-renderer.ts).</div>
+              <ul class="clean-list">
+                <li>Понад 150 десктопних юніт-, інтеграційних і Electron E2E-тестів, включно з ProRes, HDR, Dolby, watch-папками та soak-тестами</li>
+                <li>Вбудована інтеграція з локальним Ollama (ipc/ollama.ts) і системним Keychain для безпечного зберігання ключів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/package.json" target="_blank" rel="noreferrer">apps/desktop/package.json</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/main/index.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/index.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/main/decode/native-decode.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/decode/native-decode.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/main/sidecar/export-job.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/sidecar/export-job.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/main/sidecar/smart-export.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/sidecar/smart-export.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/main/watch/manager.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/watch/manager.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/aurora-host/native-renderer.ts" target="_blank" rel="noreferrer">apps/desktop/src/aurora-host/native-renderer.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Нативний хостинг аудіоплагінів AudioUnit (Swift) та VST3 (C++)</h3>
+              </div>
+              <p>Запуск професійних сторонніх аудіоплагінів у реальному часі та при офлайн-рендері через ізольовані нативні процеси-хости.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Десктопна версія компілює два окремі нативні бінарні хости: Swift-хост для macOS AudioUnit (apps/desktop/native/plughost/main.swift) і кросплатформний C++-хост для VST3 (apps/desktop/native/vst3host/main.cpp) з підтримкою нативних вікон інтерфейсу плагінів. Головний процес Electron керує скануванням плагінів, чорним списком несправних плагінів, живими ланцюжками обробки на трек-реках і офлайн-рендером аудіо через IPC-модуль plughost.</div>
+              <ul class="clean-list">
+                <li>Ізоляція сторонніх плагінів у дочірньому процесі захищає основний редактор від падінь VST3/AU</li>
+                <li>Окремі інтеграційні тести для живих ланцюжків AudioUnit, VST3 і трек-реків</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/native/plughost/main.swift" target="_blank" rel="noreferrer">apps/desktop/native/plughost/main.swift</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/native/vst3host/main.cpp" target="_blank" rel="noreferrer">apps/desktop/native/vst3host/main.cpp</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/main/index.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/index.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/package.json" target="_blank" rel="noreferrer">apps/desktop/package.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Три поверхні AI-монтажу: BYOK-чат, локальний MCP-сервер і headless CLI-раннер</h3>
+              </div>
+              <p>Єдиний реєстр інструментів редагування для діалогового монтажу в браузері, зовнішніх MCP-клієнтів і серверної автоматизації.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Пакет packages/agent (executor.ts, registry.ts) реалізує спільний шар типізованих інструментів редагування (імпорт медіа, таймлайн, підрізка, колір, аудіо, титри, 3D-сцени, експорт) та escape-hatch execute_action/batch_actions. У веб- і десктоп-чаті користувач підключає власний ключ OpenAI, Anthropic або будь-якого OpenAI-сумісного/локального ендпоїнта (ключ зберігається лише в пам&#39;яті сесії, із режимами підтвердження, dry-run і відкату ходу). На десктопі apps/desktop/src/main/mcp/server.ts + http-server.ts запускає локальний HTTP MCP-сервер (127.0.0.1 + bearer token у ~/.openreel/mcp-endpoint.json) із stdio-перехідником apps/desktop/src/mcp-shim/index.ts для Claude Code, Claude Desktop, Cursor і Cline, включно з роботою без видимого вікна. Для CLI/серверної автоматизації передбачено packages/agent-runner.</div>
+              <ul class="clean-list">
+                <li>Підтримка 4 ревізій протоколу MCP (від 2024-11-05 до 2025-11-25) з анотаціями інструментів і ротацією bearer-токена на льоту</li>
+                <li>Динамічна фільтрація реєстру інструментів під поточний запит, щоб укладатися в ліміти функцій LLM-провайдерів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/docs/AGENT-GUIDE.md" target="_blank" rel="noreferrer">docs/AGENT-GUIDE.md</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/docs/MCP-SETUP.md" target="_blank" rel="noreferrer">docs/MCP-SETUP.md</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/docs/AGENT-CAPABILITIES.md" target="_blank" rel="noreferrer">docs/AGENT-CAPABILITIES.md</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/packages/agent/src/executor.ts" target="_blank" rel="noreferrer">packages/agent/src/executor.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/packages/agent/src/registry.ts" target="_blank" rel="noreferrer">packages/agent/src/registry.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/packages/agent-runner/src/cli.ts" target="_blank" rel="noreferrer">packages/agent-runner/src/cli.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/packages/agent-runner/src/run.ts" target="_blank" rel="noreferrer">packages/agent-runner/src/run.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/main/mcp/server.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/mcp/server.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/main/mcp/http-server.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/mcp/http-server.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/mcp-shim/index.ts" target="_blank" rel="noreferrer">apps/desktop/src/mcp-shim/index.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Редактор зображень OpenReel Image (apps/image)</h3>
+              </div>
+              <p>Окремий клієнтський растрово-векторний редактор із шарами, ретушшю, корекцією кольору та AI-видаленням фону.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Застосунок apps/image (React 19 + Radix UI + Zustand + @openreel/image-core) реалізує повноцінний багатошаровий графічний редактор із пензлями, гумкою, розмиттям/різкістю, штампом клонування, відновлювальним пензлем, пластикою (liquify), векторним пером, режимами накладання, кривими, рівнями, вибірковим кольором і локальним видаленням фону через @imgly/background-removal.</div>
+              <ul class="clean-list">
+                <li>Спільна інтернаціоналізація (@openreel/i18n) на 6 мов (англійська, китайська, французька, чеська, турецька, в&#39;єтнамська) та спільний UI-кіт</li>
+                <li>Автозбереження проєктів, історія дій і підтримка багатосторінкових артбордів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/image/package.json" target="_blank" rel="noreferrer">apps/image/package.json</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/image/src/App.tsx" target="_blank" rel="noreferrer">apps/image/src/App.tsx</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/image/src/components/editor/EditorInterface.tsx" target="_blank" rel="noreferrer">apps/image/src/components/editor/EditorInterface.tsx</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/image/src/services/background-removal-service.ts" target="_blank" rel="noreferrer">apps/image/src/services/background-removal-service.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Студія створення ефектів і фільтрів (apps/studio) та хмарна платформа співпраці (apps/cloud)</h3>
+              </div>
+              <p>Інструмент авторства візуальних ефектів, фільтрів і шаблонів із публікацією в маркетплейс та кімнатами реального часу на Cloudflare.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> apps/studio дозволяє конструювати ефекти з атомарних поведінок (blur, glow, particles, mask-edge, distort, replace) із живим прев&#39;ю на MediaPipe (@mediapipe/tasks-vision), збирати стеки кольорових фільтрів і пакувати їх у формат @openreel/fxpkg для публікації. Бекенд apps/cloud працює на Cloudflare Workers + Hono + Durable Objects (ProjectRoom у collab/room-do.ts) та R2-сховищі, обслуговуючи WebSocket-кімнати спільної роботи (@openreel/collab), API маркетплейсу асетів/шаблонів (/v1/assets, /v1/drafts, /templates) і збір звітів про збої (/crash).</div>
+              <ul class="clean-list">
+                <li>Спільне редагування проєктів у реальному часі через ізольовані Cloudflare Durable Object кімнати з WebSocket-синхронізацією</li>
+                <li>Повний цикл авторства в Studio: чернетка → валідація → подання → рев&#39;ю → встановлення з маркетплейсу</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/studio/package.json" target="_blank" rel="noreferrer">apps/studio/package.json</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/studio/src/App.tsx" target="_blank" rel="noreferrer">apps/studio/src/App.tsx</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/studio/src/effect/EffectEditor.tsx" target="_blank" rel="noreferrer">apps/studio/src/effect/EffectEditor.tsx</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/studio/src/filter/FilterEditor.tsx" target="_blank" rel="noreferrer">apps/studio/src/filter/FilterEditor.tsx</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/cloud/package.json" target="_blank" rel="noreferrer">apps/cloud/package.json</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/cloud/src/index.ts" target="_blank" rel="noreferrer">apps/cloud/src/index.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/cloud/src/collab/room-do.ts" target="_blank" rel="noreferrer">apps/cloud/src/collab/room-do.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/cloud/src/marketplace/marketplace.ts" target="_blank" rel="noreferrer">apps/cloud/src/marketplace/marketplace.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/packages/collab/src/index.ts" target="_blank" rel="noreferrer">packages/collab/src/index.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/packages/collab/src/client-engine.ts" target="_blank" rel="noreferrer">packages/collab/src/client-engine.ts</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>OpenReel побудовано як pnpm-монорепозиторій із чітким розділенням на 5 застосунків (apps/web, apps/desktop, apps/image, apps/studio, apps/cloud) і 11 спільних пакетів (core, agent, agent-runner, collab, fxpkg, i18n, image-core, ui, creation-core, creation-schema, creation-bindings). Усі редакторські операції проходять через імутабельну action-модель стану (Zustand + історія дій), завдяки чому веб-інтерфейс, вбудований AI-чат, зовнішні MCP-клієнти, headless CLI та спільні WebSocket-кімнати керують одним і тим самим проєктним графом.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/web/src/main.tsx" target="_blank" rel="noreferrer">apps/web/src/main.tsx</a></td><td>Точка входу браузерного відеоредактора OpenReel (React 19 + Vite + ліниве завантаження редактора)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/web/src/App.tsx" target="_blank" rel="noreferrer">apps/web/src/App.tsx</a></td><td>Головний оболонка вебдодатка: роутинг, вітальний екран, відновлення проєктів, інвайти колаборації та модальні вікна</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/main/index.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/index.ts</a></td><td>Головний процес Electron: вікна, IPC-канали експорту/проксі/аудіоплагінів, Ollama, watch-папки, автооновлення та MCP-сервер</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/mcp-shim/index.ts" target="_blank" rel="noreferrer">apps/desktop/src/mcp-shim/index.ts</a></td><td>CLI-бінарник openreel-mcp (stdio → 127.0.0.1 HTTP із bearer-токеном) для підключення Claude Code, Claude Desktop, Cursor і Cline</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/image/src/App.tsx" target="_blank" rel="noreferrer">apps/image/src/App.tsx</a></td><td>Точка входу багатошарового растрово-векторного редактора зображень OpenReel Image</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/studio/src/App.tsx" target="_blank" rel="noreferrer">apps/studio/src/App.tsx</a></td><td>Точка входу студії створення ефектів, кольорових фільтрів і шаблонів OpenReel Studio</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/cloud/src/index.ts" target="_blank" rel="noreferrer">apps/cloud/src/index.ts</a></td><td>Cloudflare Worker API (Hono): маршрути маркетплейсу, Studio-чернеток, шаблонів, краш-репортів і Durable Object кімнат ProjectRoom</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/packages/agent-runner/src/cli.ts" target="_blank" rel="noreferrer">packages/agent-runner/src/cli.ts</a></td><td>Headless CLI-раннер для автоматизованого редагування проєктів OpenReel за допомогою AI без відкриття GUI</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Ядро відео-, аудіо- та графічної обробки (packages/core)</strong>
+              <p style="margin-top:6px">Містить незалежні рушії відео (WebGPU/WebCodecs), аудіо (Web Audio, ефекти, біт-детекція), кольору, мультикамери, субтитрів, експорту й сховища</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/packages/core/src/index.ts" target="_blank" rel="noreferrer">packages/core/src/index.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Браузерний відеоредактор (apps/web)</strong>
+              <p style="margin-top:6px">Реалізує таймлайн, прев&#39;ю, інспектор, 99 Zustand-сторів, воркери, сервіси запису екрана та 242 Playwright E2E-тести</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/web/package.json" target="_blank" rel="noreferrer">apps/web/package.json</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/web/src/main.tsx" target="_blank" rel="noreferrer">apps/web/src/main.tsx</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/web/src/App.tsx" target="_blank" rel="noreferrer">apps/web/src/App.tsx</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/web/.env.example" target="_blank" rel="noreferrer">apps/web/.env.example</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Десктопний рантайм, FFmpeg-сайдкар і нативні хости (apps/desktop)</strong>
+              <p style="margin-top:6px">Забезпечує Electron-оболонку, нативне декодування, Smart Render, паралельний експорт, watch-папки, Aurora-рендерер і хости AU/VST3</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/package.json" target="_blank" rel="noreferrer">apps/desktop/package.json</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/main/index.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/index.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/main/decode/native-decode.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/decode/native-decode.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/main/sidecar/export-job.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/sidecar/export-job.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/main/sidecar/smart-export.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/sidecar/smart-export.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/main/watch/manager.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/watch/manager.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/aurora-host/native-renderer.ts" target="_blank" rel="noreferrer">apps/desktop/src/aurora-host/native-renderer.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/native/plughost/main.swift" target="_blank" rel="noreferrer">apps/desktop/native/plughost/main.swift</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/native/vst3host/main.cpp" target="_blank" rel="noreferrer">apps/desktop/native/vst3host/main.cpp</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>AI-агент, MCP-сервер і headless-раннер</strong>
+              <p style="margin-top:6px">Надає єдиний каталог типізованих інструментів монтажу для BYOK-чату, локального MCP-сервера Electron і CLI-автоматизації</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/packages/agent/src/executor.ts" target="_blank" rel="noreferrer">packages/agent/src/executor.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/packages/agent/src/registry.ts" target="_blank" rel="noreferrer">packages/agent/src/registry.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/packages/agent-runner/src/cli.ts" target="_blank" rel="noreferrer">packages/agent-runner/src/cli.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/packages/agent-runner/src/run.ts" target="_blank" rel="noreferrer">packages/agent-runner/src/run.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/main/mcp/server.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/mcp/server.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/main/mcp/http-server.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/mcp/http-server.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/mcp-shim/index.ts" target="_blank" rel="noreferrer">apps/desktop/src/mcp-shim/index.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/docs/AGENT-GUIDE.md" target="_blank" rel="noreferrer">docs/AGENT-GUIDE.md</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/docs/MCP-SETUP.md" target="_blank" rel="noreferrer">docs/MCP-SETUP.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>OpenReel Image та OpenReel Studio</strong>
+              <p style="margin-top:6px">Окремі застосунки для редагування зображень із шарами/AI-видаленням фону та візуального створення пакетів ефектів і фільтрів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/image/package.json" target="_blank" rel="noreferrer">apps/image/package.json</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/image/src/App.tsx" target="_blank" rel="noreferrer">apps/image/src/App.tsx</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/image/src/components/editor/EditorInterface.tsx" target="_blank" rel="noreferrer">apps/image/src/components/editor/EditorInterface.tsx</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/image/src/services/background-removal-service.ts" target="_blank" rel="noreferrer">apps/image/src/services/background-removal-service.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/studio/package.json" target="_blank" rel="noreferrer">apps/studio/package.json</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/studio/src/App.tsx" target="_blank" rel="noreferrer">apps/studio/src/App.tsx</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/studio/src/effect/EffectEditor.tsx" target="_blank" rel="noreferrer">apps/studio/src/effect/EffectEditor.tsx</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/studio/src/filter/FilterEditor.tsx" target="_blank" rel="noreferrer">apps/studio/src/filter/FilterEditor.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Хмарний API співпраці та маркетплейсу (apps/cloud + packages/collab)</strong>
+              <p style="margin-top:6px">Керує WebSocket-кімнатами реального часу на Cloudflare Durable Objects, маркетплейсом асетів/шаблонів і прийомом краш-репортів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/cloud/package.json" target="_blank" rel="noreferrer">apps/cloud/package.json</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/cloud/src/index.ts" target="_blank" rel="noreferrer">apps/cloud/src/index.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/cloud/src/collab/room-do.ts" target="_blank" rel="noreferrer">apps/cloud/src/collab/room-do.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/cloud/src/marketplace/marketplace.ts" target="_blank" rel="noreferrer">apps/cloud/src/marketplace/marketplace.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/packages/collab/src/index.ts" target="_blank" rel="noreferrer">packages/collab/src/index.ts</a><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/packages/collab/src/client-engine.ts" target="_blank" rel="noreferrer">packages/collab/src/client-engine.ts</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач відкриває проєкт у браузері (apps/web, зберігання в IndexedDB) або десктопі (apps/desktop, локальні файли .openreel, інжест і проксі через FFmpeg).</li>
+            <li>2. Правки надходять від UI, вбудованого BYOK AI-чату, зовнішнього MCP-клієнта (stdio → openreel-mcp → HTTP 127.0.0.1 → Electron bridge) або іншого учасника WebSocket-кімнати (packages/collab ↔ ProjectRoom DO).</li>
+            <li>3. Усі операції виконуються як оборотні екшени над станом Zustand і рушіями packages/core (таймлайн, переходи, колір, текст, 3D-графіка, аудіомікс).</li>
+            <li>4. Для живого прев&#39;ю кадри декодуються через WebCodecs (або нативний декодер на десктопі) і компонуються на GPU через WebGPU/Three.js, а аудіо мікшується через Web Audio API та опційні AU/VST3-хости.</li>
+            <li>5. Експорт у браузері виконується повністю клієнтськи через WebCodecs (MP4/WebM/аудіо/кадри), а на десктопі може передаватися FFmpeg-сайдкару з підтримкою Smart Render, паралельних сегментів, ProRes, HDR і Dolby.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Оглядова документація OpenReel Video: можливості редактора, швидкий старт, системні вимоги, дорожня карта та архітектура</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/pnpm-workspace.yaml" target="_blank" rel="noreferrer">pnpm-workspace.yaml</a></td><td>Опис робочих просторів монорепозиторію (apps/* та packages/*)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/web/package.json" target="_blank" rel="noreferrer">apps/web/package.json</a></td><td>Залежності та скрипти вебдодатка (React 19, Three.js, Transformers.js, MediaPipe, Playwright, тести бюджетів і 4K soak)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/web/src/App.tsx" target="_blank" rel="noreferrer">apps/web/src/App.tsx</a></td><td>Головний компонент вебдодатка з лінивим завантаженням редактора, відновленням проєктів і колаборацією</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/package.json" target="_blank" rel="noreferrer">apps/desktop/package.json</a></td><td>Конфігурація Electron-застосунку v1.2.5, збірки нативних хостів (plughost, vst3host, aurora) і бінарника openreel-mcp</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/main/index.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/index.ts</a></td><td>Центральний головний процес Electron із реєстрацією IPC, сайдкара експорту, Ollama, watch-папок і MCP-сервера</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/main/mcp/server.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/mcp/server.ts</a></td><td>Керування життєвим циклом локального MCP-сервера, генерацією/ротацією bearer-токенів і атомарним записом mcp-endpoint.json</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/src/mcp-shim/index.ts" target="_blank" rel="noreferrer">apps/desktop/src/mcp-shim/index.ts</a></td><td>Stdio-перехідник для підключення зовнішніх MCP-клієнтів до локального HTTP-сервера десктопного OpenReel</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/native/plughost/main.swift" target="_blank" rel="noreferrer">apps/desktop/native/plughost/main.swift</a></td><td>Нативний Swift-хост аудіоплагінів AudioUnit (AU) для macOS</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/desktop/native/vst3host/main.cpp" target="_blank" rel="noreferrer">apps/desktop/native/vst3host/main.cpp</a></td><td>Нативний C++-хост аудіоплагінів VST3 із підтримкою рендеру та редакторів плагінів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/docs/AGENT-GUIDE.md" target="_blank" rel="noreferrer">docs/AGENT-GUIDE.md</a></td><td>Посібник користувача AI-агента: BYOK-налаштування OpenAI/Anthropic/OpenAI-compatible, режими dry-run/confirm і керування редактором</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/docs/MCP-SETUP.md" target="_blank" rel="noreferrer">docs/MCP-SETUP.md</a></td><td>Інструкція підключення OpenReel MCP до Claude Code, Claude Desktop, Cursor, Cline та прямих HTTP-клієнтів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/packages/agent/src/executor.ts" target="_blank" rel="noreferrer">packages/agent/src/executor.ts</a></td><td>Виконавець типізованих інструментів AI-агента над проєктом OpenReel</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/image/src/App.tsx" target="_blank" rel="noreferrer">apps/image/src/App.tsx</a></td><td>Кореневий компонент растрово-векторного редактора OpenReel Image</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/studio/src/App.tsx" target="_blank" rel="noreferrer">apps/studio/src/App.tsx</a></td><td>Кореневий компонент студії створення ефектів, фільтрів і шаблонів OpenReel Studio</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/cloud/src/index.ts" target="_blank" rel="noreferrer">apps/cloud/src/index.ts</a></td><td>Хмарний API на Cloudflare Workers + Hono + Durable Objects для колаборації, маркетплейсу та шаблонів</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">React 19</span> <span class="badge badge-accent" style="margin:2px">Zustand</span> <span class="badge badge-accent" style="margin:2px">Tailwind CSS</span> <span class="badge badge-accent" style="margin:2px">WebGPU / WebCodecs / Web Audio API</span> <span class="badge badge-accent" style="margin:2px">Three.js</span> <span class="badge badge-accent" style="margin:2px">Electron</span> <span class="badge badge-accent" style="margin:2px">FFmpeg (sidecar)</span> <span class="badge badge-accent" style="margin:2px">Swift (AudioUnit) &amp; C++ (VST3)</span> <span class="badge badge-accent" style="margin:2px">Cloudflare Workers + Durable Objects (Hono)</span> <span class="badge badge-accent" style="margin:2px">Transformers.js &amp; MediaPipe</span> <span class="badge badge-accent" style="margin:2px">MCP (Model Context Protocol)</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js 18+</code> <code>Браузер (Chrome 94+, Edge 94+, Firefox 130+, Safari 16.4+)</code> <code>Electron 45 (macOS / Windows / Linux)</code> <code>Cloudflare Workers</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pnpm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Cloudflare Pages / Workers / Durable Objects / R2 (хостинг, колаборація, маркетплейс)</span> <span class="badge badge-sky" style="margin:2px">BYOK AI-провайдери: OpenAI / Anthropic / OpenAI-compatible / Ollama (опційно, прямі клієнтські виклики)</span> <span class="badge badge-sky" style="margin:2px">PostHog (опційна аналітика)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>VITE_PUBLIC_POSTHOG_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>VITE_PUBLIC_POSTHOG_HOST</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OPENREEL_MCP_PORT</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OPENREEL_MCP_ENDPOINT_FILE</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: Augani/openreel-video (main @ b8f00fd)</span>
+      <span>Останній коміт: 30 лист. 2026 р. · Зібрано: 6 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>
