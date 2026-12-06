@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PostHog/posthog — опис функцій і архітектури</title>
+  <meta name="description" content="Масштабна модульна платформа продуктової аналітики, session replay, feature flags, A/B-експериментів, логів, AI-спостережуваності та автономних агентів на Django, ClickHouse, Node.js і Rust" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="PostHog/posthog — опис функцій і архітектури" />
+  <meta property="og:description" content="Масштабна модульна платформа продуктової аналітики, session replay, feature flags, A/B-експериментів, логів, AI-спостережуваності та автономних агентів на Django, ClickHouse, Node.js і Rust" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/posthog-posthog/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/posthog-posthog/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PostHog/posthog — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Масштабна модульна платформа продуктової аналітики, session replay, feature flags, A/B-експериментів, логів, AI-спостережуваності та автономних агентів на Django, ClickHouse, Node.js і Rust" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">Веб- і продуктова аналітика</p>
+      <h1>PostHog/posthog</h1>
+      <p class="lead">Масштабна модульна платформа продуктової аналітики, session replay, feature flags, A/B-експериментів, логів, AI-спостережуваності та автономних агентів на Django, ClickHouse, Node.js і Rust</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: :hedgehog: PostHog is the leading platform for building self-driving products. Our developer tools – AI observability, analytics, session replay, flags, experiments, error tracking, logs, and more – capture all the context agents need to diagnose problems, uncover opportunities, and ship fixes. Steer it all from Slack, web, desktop, or the MCP.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: MIT (core) / EE proprietary</span>
+        <span class="badge">★ 41 404</span>
+        <span class="badge">Гілка: master @ 3fa84ed</span>
+        <span class="badge">Проаналізовано: 6 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/PostHog/posthog" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://posthog.com" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>PostHog — комплексна open-source платформа продуктової інженерії та контекстний шар для команд і AI-агентів у форматі поліглотного монорепозиторію (~54 000 файлів, понад 90 продуктових модулів у `products/`). Ядро на Django (Python 3.14 через `uv`), ClickHouse із власним SQL-діалектом HogQL (парсер на ANTLR4/C++), PostgreSQL, Kafka, Temporal і Dagster поєднується з сервісами інгесту й CDP на Node.js 26 (`nodejs/`), вебінтерфейсом на React/Kea/TypeScript (`frontend/`), Rust CLI та UDF (`cli/`, `funnel-udf/`), Go-сервісом `livestream/`, десктопним/мобільним клієнтами та MCP-сервером (`https://mcp.posthog.com/mcp`). Основний код поширюється під ліцензією MIT (за винятком пропрієтарного каталогу `ee/` і окремого `posthog-foss`), а для самостійного розгортання передбачено однорядковий Docker-інсталятор (`bin/deploy-hobby`, `docker-compose.hobby.yml`).</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Продуктові та growth-інженери</li>
+            <li>Data-інженери та аналітики, які працюють із SQL / HogQL і Data Warehouse</li>
+            <li>Команди розробки AI-застосунків (LLM observability та MCP-аналітика)</li>
+            <li>Full-stack та DevOps-команди, що шукають єдину платформу аналітики, реплеїв, прапорців і моніторингу помилок</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#product-analytics</span><span class="tag">#web-analytics</span><span class="tag">#session-replay</span><span class="tag">#feature-flags</span><span class="tag">#experiments</span><span class="tag">#clickhouse</span><span class="tag">#hogql</span><span class="tag">#cdp</span><span class="tag">#ai-observability</span><span class="tag">#mcp</span><span class="tag">#error-tracking</span><span class="tag">#self-hosted</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Продуктова, веб- і групова аналітика на базі ClickHouse та HogQL</h3>
+              </div>
+              <p>Подієва аналітика з автозахопленням, GA-подібні вебдашборди, групова аналітика й власний SQL-діалект HogQL із нативним парсером на ANTLR4/C++.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Аналітичний шар у `posthog/hogql/` та `products/product_analytics/` перетворює запити та візуалізації у безпечні SQL-запити до ClickHouse через компільовану граматику `HogQLParser.g4` (`common/hogql_parser/pyproject.toml`, зібрану через `cibuildwheel` під Linux і macOS). Для складних обчислень воронок у ClickHouse підключається Rust UDF (`funnel-udf/Cargo.toml`), а дашборди й сцени монтуються як модульні продукти через `products/*/manifest.tsx`.</div>
+              <ul class="clean-list">
+                <li>Компілюваний C++ парсер HogQL (ANTLR4) і Rust UDF для швидких воронок у ClickHouse</li>
+                <li>Автозахоплення подій, веб-аналітика, Web Vitals і групова аналітика для B2B-акаунтів</li>
+                <li>Модульна система продуктів (products/*/manifest.tsx), що компілюється в єдиний фронтенд</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/product_analytics/manifest.tsx" target="_blank" rel="noreferrer">products/product_analytics/manifest.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/posthog/hogql/parser.py" target="_blank" rel="noreferrer">posthog/hogql/parser.py</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/posthog/hogql/query.py" target="_blank" rel="noreferrer">posthog/hogql/query.py</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/posthog/hogql/grammar/HogQLParser.g4" target="_blank" rel="noreferrer">posthog/hogql/grammar/HogQLParser.g4</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/common/hogql_parser/pyproject.toml" target="_blank" rel="noreferrer">common/hogql_parser/pyproject.toml</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/funnel-udf/Cargo.toml" target="_blank" rel="noreferrer">funnel-udf/Cargo.toml</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Session Replay, Replay Vision, теплові карти та спостережуваність (Errors, Logs, Tracing)</h3>
+              </div>
+              <p>Запис реальних веб- і мобільних сесій, AI-аналіз відеозаписів, теплові карти кліків і єдина телеметрія помилок, логів та розподілених трейсів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Прийом записів і логів обслуговується воркерами в `nodejs/src/` (підсистеми `session-replay`, `logs`, `ingestion`), а продуктові модулі `products/session_replay/`, `products/replay_vision/`, `products/error_tracking/` і `products/logs/` пов&#39;язують винятки та логи з конкретними сесіями й релізами (`POSTHOG_RELEASE_ID`). Для рендерингу теплових карт і експорту зображень використовується зовнішній контейнер Browserless (`HEATMAP_BROWSERLESS_URL`, `BROWSERLESS_CDP_URL`), без вбудовування браузера в основний образ.</div>
+              <ul class="clean-list">
+                <li>Replay Vision перетворює записи сесій на запитувані AI-спостереження</li>
+                <li>Прив&#39;язка винятків, sourcemap-ів і логів до релізів та сесій користувачів</li>
+                <li>Ізольований рендеринг теплових карт через Browserless по REST/CDP</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/session_replay/manifest.tsx" target="_blank" rel="noreferrer">products/session_replay/manifest.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/replay_vision/manifest.tsx" target="_blank" rel="noreferrer">products/replay_vision/manifest.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/error_tracking/manifest.tsx" target="_blank" rel="noreferrer">products/error_tracking/manifest.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/logs/manifest.tsx" target="_blank" rel="noreferrer">products/logs/manifest.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/nodejs/src/server.ts" target="_blank" rel="noreferrer">nodejs/src/server.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Feature Flags, A/B-експерименти, опитування та комунікації</h3>
+              </div>
+              <p>Безпечний поетапний реліз функцій за когортами, статистичні A/B-експерименти (включно з no-code), вбудовані опитування, підтримка і тригерні воркфлоу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модулі `products/feature_flags/` та `products/experiments/` керують таргетингом прапорців, раннім доступом і розрахунком статистичного впливу змін на цільові метрики. Додаткові продуктові модулі забезпечують вбудовані опитування, чати підтримки з контекстом дій користувача та автоматизовані сценарії повідомлень на базі продуктових подій.</div>
+              <ul class="clean-list">
+                <li>Поетапні rollouts для сегментів і когорт із перевіркою в SDK основних мов</li>
+                <li>No-code та кодові A/B-експерименти, пов&#39;язані з подієвими цілями</li>
+                <li>Опитування, єдиний inbox підтримки з даними користувача та тригерні воркфлоу</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/feature_flags/manifest.tsx" target="_blank" rel="noreferrer">products/feature_flags/manifest.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/experiments/manifest.tsx" target="_blank" rel="noreferrer">products/experiments/manifest.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/cdp/manifest.tsx" target="_blank" rel="noreferrer">products/cdp/manifest.tsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Data Warehouse, CDP-конвеєри та HogVM</h3>
+              </div>
+              <p>Кероване сховище даних із 120+ джерелами, потокові трансформації та фільтри подій, пакетний експорт і власна віртуальна машина HogVM.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `products/data_warehouse/`, `products/cdp/` і `products/batch_exports/` разом із Node.js-воркерами (`nodejs/src/index.ts`, `nodejs/src/capabilities.ts`), `common/hogvm/` та `common/plugin_transpiler/` виконують фільтрацію й трансформацію подій у реальному часі, доставку у 25+ сервісів або вебхуки та масштабний експорт у сховища; оркестрація фонових конвеєрів спирається на Temporal (`posthog/temporal/`) і Dagster (`posthog/dags/`).</div>
+              <ul class="clean-list">
+                <li>120+ джерел для Data Warehouse, SQL-редактор і кастомні API-ендпоінти поверх даних</li>
+                <li>Власна мова та віртуальна машина HogVM + esbuild/Babel-транспілятор для site apps</li>
+                <li>Реалтайм CDP-вебхуки та надійний пакетний експорт через Temporal і Dagster</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/data_warehouse/manifest.tsx" target="_blank" rel="noreferrer">products/data_warehouse/manifest.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/cdp/manifest.tsx" target="_blank" rel="noreferrer">products/cdp/manifest.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/batch_exports/manifest.tsx" target="_blank" rel="noreferrer">products/batch_exports/manifest.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/common/hogvm/typescript/package.json" target="_blank" rel="noreferrer">common/hogvm/typescript/package.json</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/common/plugin_transpiler/package.json" target="_blank" rel="noreferrer">common/plugin_transpiler/package.json</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/nodejs/src/capabilities.ts" target="_blank" rel="noreferrer">nodejs/src/capabilities.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">AI Observability, PostHog AI, Signals та Self-driving продукти</h3>
+              </div>
+              <p>Трейсинг LLM-викликів (генерації, затримки, вартість, LLM-as-a-judge), вбудований AI-аналітик, аналітика MCP-серверів і перетворення сигналів на PR.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модулі `products/ai_observability/`, `products/posthog_ai/`, `products/mcp_analytics/` і `products/signals/` збирають контекст роботи LLM і продуктових аномалій (помилки, rage clicks, збійні запити). PostHog AI будує графіки, генерує HogQL-запити й знаходить реплеї, а конвеєр `signals` та пісочниці (`SANDBOX_PROVIDER`, `SANDBOX_MCP_URL`) дозволяють агентам досліджувати причини та готувати pull request-и; підтримується й голосовий режим через ElevenLabs (`ELEVENLABS_API_KEY`).</div>
+              <ul class="clean-list">
+                <li>Спостережуваність LLM-застосунків: трейси, вартість, затримки та LLM-as-a-judge evals</li>
+                <li>MCP Analytics для контролю використання MCP-серверів агентами</li>
+                <li>Self-driving цикл: автоматичні звіти й pull request-и за продуктовими сигналами</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/ai_observability/manifest.tsx" target="_blank" rel="noreferrer">products/ai_observability/manifest.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/posthog_ai/manifest.tsx" target="_blank" rel="noreferrer">products/posthog_ai/manifest.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/mcp_analytics/manifest.tsx" target="_blank" rel="noreferrer">products/mcp_analytics/manifest.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/signals/ARCHITECTURE.md" target="_blank" rel="noreferrer">products/signals/ARCHITECTURE.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Офіційний MCP-сервер, нативний CLI, Livestream і десктопний застосунок</h3>
+              </div>
+              <p>Керування PostHog через MCP із Claude Code, Cursor, Codex чи VS Code, окремий Rust CLI, Go-сервіс реального часу та автономні клієнти Desktop/Mobile.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Каталог MCP-інструментів визначається в `posthog/mcp_tool_definitions.py` і генерується під час збірки Docker (`cli-catalog-build` -&gt; `/api/cli/catalog.json`, локальний запуск `bin/start-mcp-server`, хмарний ендпоінт `https://mcp.posthog.com/mcp`). До екосистеми входять Rust CLI (`cli/Cargo.toml`), Go-сервіс `livestream` (`livestream/main.go`) для потоків подій наживо та ізольований воркспейс десктопного застосунку (`products/desktop/.env.example`), а для швидкого self-host розгортання передбачено однорядковий інсталятор `bin/deploy-hobby` і `docker-compose.hobby.yml`.</div>
+              <ul class="clean-list">
+                <li>Швидке підключення MCP-сервера командою npx @posthog/wizard mcp add</li>
+                <li>Генерація спільного каталогу CLI/MCP-інструментів прямо в багатоетапному Dockerfile</li>
+                <li>Однорядковий hobby-деплой на Ubuntu з Docker (від 8 ГБ RAM) через bin/deploy-hobby</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/posthog/mcp_tool_definitions.py" target="_blank" rel="noreferrer">posthog/mcp_tool_definitions.py</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/bin/start-mcp-server" target="_blank" rel="noreferrer">bin/start-mcp-server</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/cli/Cargo.toml" target="_blank" rel="noreferrer">cli/Cargo.toml</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/livestream/main.go" target="_blank" rel="noreferrer">livestream/main.go</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/desktop/.env.example" target="_blank" rel="noreferrer">products/desktop/.env.example</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/bin/deploy-hobby" target="_blank" rel="noreferrer">bin/deploy-hobby</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Поліглотний монорепозиторій (~54 000 файлів, керований `pnpm` і `turbo` для JS/TS та `uv` для Python 3.14), побудований навколо ядра Django (`posthog/`), високонавантажених сервісів інгесту й CDP на Node.js 26 (`nodejs/`), понад 90 автономних продуктових модулів (`products/*`), спільного фронтенду на React/Kea/TypeScript (`frontend/`), Rust-компонентів (`cli/`, `funnel-udf/`, `rust/`) та Go-сервісу `livestream/`. Дані зберігаються у ClickHouse (аналітика й події), PostgreSQL (метадані й конфігурація), Kafka (потокова шина) та Redis (кеш і черги) з оркестрацією Temporal і Dagster; основний контейнер збирається багатоетапним `Dockerfile` (з GeoLite2-City, кешем `tiktoken` і `plugin_transpiler`).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/manage.py" target="_blank" rel="noreferrer">manage.py</a></td><td>Точка входу Django CLI (міграції PostgreSQL і ClickHouse, collectstatic, генерація конфігів джерел і каталогу інструментів).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/posthog/urls.py" target="_blank" rel="noreferrer">posthog/urls.py</a></td><td>Головний маршрутизатор Django REST API, вебінтерфейсу, OAuth/MCP-ендпоінтів і каталогів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/nodejs/src/index.ts" target="_blank" rel="noreferrer">nodejs/src/index.ts</a></td><td>Точка входу Node.js-сервісів прийому подій, CDP-трансформацій, логів, месенджингу та session replay.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/frontend/src/index.tsx" target="_blank" rel="noreferrer">frontend/src/index.tsx</a></td><td>Точка входу вебзастосунку PostHog (React, TypeScript, Kea), який підключає згенеровані продуктові сцени (frontend/src/products.tsx).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a></td><td>Багатоетапна продакшн-збірка: node-base, frontend-build, node-scripts-build, cli-catalog-build, posthog-build (Python 3.14 + uv), fetch-geoip-db (GeoLite2-City) та фінальний runtime (порти 8000 та 8001).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/bin/deploy-hobby" target="_blank" rel="noreferrer">bin/deploy-hobby</a></td><td>Скрипт розгортання self-hosted hobby-інстансу PostHog на Docker Compose (docker-compose.hobby.yml).</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Ядро Django, HogQL та оркестрація (posthog/)</strong>
+              <p style="margin-top:6px">REST API, права доступу, компіляція HogQL-запитів, міграції та зв&#39;язок із ClickHouse/PostgreSQL</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/manage.py" target="_blank" rel="noreferrer">manage.py</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/posthog/urls.py" target="_blank" rel="noreferrer">posthog/urls.py</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/posthog/hogql/parser.py" target="_blank" rel="noreferrer">posthog/hogql/parser.py</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/posthog/hogql/query.py" target="_blank" rel="noreferrer">posthog/hogql/query.py</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/posthog/mcp_tool_definitions.py" target="_blank" rel="noreferrer">posthog/mcp_tool_definitions.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Сервіси інгесту, CDP і реплеїв (nodejs/)</strong>
+              <p style="margin-top:6px">Високопродуктивний прийом подій, логів, реплеїв та виконання потокових трансформацій</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/nodejs/src/index.ts" target="_blank" rel="noreferrer">nodejs/src/index.ts</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/nodejs/src/server.ts" target="_blank" rel="noreferrer">nodejs/src/server.ts</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/nodejs/src/capabilities.ts" target="_blank" rel="noreferrer">nodejs/src/capabilities.ts</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/Dockerfile.node" target="_blank" rel="noreferrer">Dockerfile.node</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Модульна бібліотека продуктів (products/)</strong>
+              <p style="margin-top:6px">Понад 90 автономних продуктів (аналітика, реплеї, прапорці, експерименти, Data Warehouse, AI Observability)</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/product_analytics/manifest.tsx" target="_blank" rel="noreferrer">products/product_analytics/manifest.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/session_replay/manifest.tsx" target="_blank" rel="noreferrer">products/session_replay/manifest.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/feature_flags/manifest.tsx" target="_blank" rel="noreferrer">products/feature_flags/manifest.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/experiments/manifest.tsx" target="_blank" rel="noreferrer">products/experiments/manifest.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/data_warehouse/manifest.tsx" target="_blank" rel="noreferrer">products/data_warehouse/manifest.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/ai_observability/manifest.tsx" target="_blank" rel="noreferrer">products/ai_observability/manifest.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Вебінтерфейс і дизайн-система (frontend/ + packages/quill)</strong>
+              <p style="margin-top:6px">SPA-інтерфейс на React і Kea зі спільним реєстром сцен, запитів та дизайн-системою</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/frontend/src/index.tsx" target="_blank" rel="noreferrer">frontend/src/index.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/frontend/src/products.tsx" target="_blank" rel="noreferrer">frontend/src/products.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/frontend/src/productScenes.tsx" target="_blank" rel="noreferrer">frontend/src/productScenes.tsx</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/pnpm-workspace.yaml" target="_blank" rel="noreferrer">pnpm-workspace.yaml</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Спільні рушії (HogVM, HogQL Parser, Plugin Transpiler)</strong>
+              <p style="margin-top:6px">Парсер SQL-діалекту HogQL, віртуальна машина виконання скриптів і esbuild-транспілятор</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/common/hogql_parser/pyproject.toml" target="_blank" rel="noreferrer">common/hogql_parser/pyproject.toml</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/common/hogvm/typescript/package.json" target="_blank" rel="noreferrer">common/hogvm/typescript/package.json</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/common/plugin_transpiler/package.json" target="_blank" rel="noreferrer">common/plugin_transpiler/package.json</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Нативні сервіси та клієнти (Rust CLI/UDF, Go Livestream, Desktop)</strong>
+              <p style="margin-top:6px">Швидкий CLI на Rust, ClickHouse UDF для воронок, Go-стрімінг подій та настільний застосунок</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/cli/Cargo.toml" target="_blank" rel="noreferrer">cli/Cargo.toml</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/funnel-udf/Cargo.toml" target="_blank" rel="noreferrer">funnel-udf/Cargo.toml</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/livestream/main.go" target="_blank" rel="noreferrer">livestream/main.go</a><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/products/desktop/.env.example" target="_blank" rel="noreferrer">products/desktop/.env.example</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>SDK (JS/React/Next.js/Python/Node/iOS/Android/Flutter тощо) або OpenTelemetry/API надсилають події, записи сесій, помилки, логи, LLM-трейси й запити feature flags на сервери PostHog.</li>
+            <li>Потік подій проходить через шину Kafka та Node.js-воркери (`nodejs/src/`), де виконуються фільтри й трансформації CDP / HogVM, збагачення GeoLite2 і запис у відповідні сховища.</li>
+            <li>Аналітичні події, реплеї, логи й таблиці Data Warehouse акумулюються у ClickHouse (з додатковими Rust UDF для воронок), а організації, прапорці, експерименти та налаштування зберігаються у PostgreSQL і кешуються в Redis.</li>
+            <li>Вебінтерфейс (`frontend/` + 90+ модулів у `products/`), PostHog AI, CLI (`cli/`) і зовнішні AI-агенти через MCP звертаються до Django API (`posthog/urls.py`), де HogQL (`posthog/hogql/`) компілює запити до ClickHouse, а Temporal/Dagster керують експортами, синхронізацією джерел і фоновими сигналами.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд усіх продуктів екосистеми PostHog, ліцензування та варіантів розгортання</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a></td><td>Багатоетапна продакшн-збірка вебсервера Django, фронтенду, plugin-transpiler, GeoIP і CLI-каталогу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/docker-compose.hobby.yml" target="_blank" rel="noreferrer">docker-compose.hobby.yml</a></td><td>Конфігурація self-hosted hobby-деплою всіх сервісів на одному сервері</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Кореневий маніфест скриптів збірки, форматування та генерації схем монорепозиторію</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/pnpm-workspace.yaml" target="_blank" rel="noreferrer">pnpm-workspace.yaml</a></td><td>Конфігурація воркспейсів pnpm, пакетів продуктів, спільних модулів і Rust/Node біндингів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/manage.py" target="_blank" rel="noreferrer">manage.py</a></td><td>CLI-точка входу Django для запуску міграцій PostgreSQL/ClickHouse та сервісних команд</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/posthog/urls.py" target="_blank" rel="noreferrer">posthog/urls.py</a></td><td>Коренева таблиця маршрутів Django REST API, UI та OAuth/MCP-інтеграцій</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/posthog/hogql/parser.py" target="_blank" rel="noreferrer">posthog/hogql/parser.py</a></td><td>Інтеграція парсера HogQL (ANTLR4/C++) для безпечної трансляції запитів у ClickHouse SQL</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/nodejs/src/index.ts" target="_blank" rel="noreferrer">nodejs/src/index.ts</a></td><td>Точка входу високонавантажених Node.js-сервісів інгесту, CDP, логів і session replay</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/frontend/src/index.tsx" target="_blank" rel="noreferrer">frontend/src/index.tsx</a></td><td>Ініціалізація фронтенду на React, TypeScript і Kea з підключенням продуктових модулів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/posthog/mcp_tool_definitions.py" target="_blank" rel="noreferrer">posthog/mcp_tool_definitions.py</a></td><td>Визначення MCP-інструментів для AI-агентів та генерації каталогу API</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PostHog/posthog/blob/3fa84ed60c39c546874871ba1fb436032ed692d5/bin/deploy-hobby" target="_blank" rel="noreferrer">bin/deploy-hobby</a></td><td>Автоматизований скрипт розгортання PostHog Hobby на Ubuntu з Docker</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python (Django)</span> <span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">React</span> <span class="badge badge-accent" style="margin:2px">Kea</span> <span class="badge badge-accent" style="margin:2px">Node.js</span> <span class="badge badge-accent" style="margin:2px">Rust</span> <span class="badge badge-accent" style="margin:2px">Go</span> <span class="badge badge-accent" style="margin:2px">ANTLR4 / HogQL</span> <span class="badge badge-accent" style="margin:2px">HogVM</span> <span class="badge badge-accent" style="margin:2px">Temporal</span> <span class="badge badge-accent" style="margin:2px">Dagster</span> <span class="badge badge-accent" style="margin:2px">MCP</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python 3.14</code> <code>Node.js 26.13.1</code> <code>Rust</code> <code>Go</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>uv</code> <code>pnpm</code> <code>Cargo</code> <code>Turbo</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">ClickHouse</span> <span class="badge badge-sky" style="margin:2px">PostgreSQL</span> <span class="badge badge-sky" style="margin:2px">Kafka</span> <span class="badge badge-sky" style="margin:2px">Redis</span> <span class="badge badge-sky" style="margin:2px">Temporal</span> <span class="badge badge-sky" style="margin:2px">Dagster</span> <span class="badge badge-sky" style="margin:2px">Browserless (optional)</span> <span class="badge badge-sky" style="margin:2px">MaxMind GeoLite2</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>OIDC_RSA_PRIVATE_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>SANDBOX_JWT_PRIVATE_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>SANDBOX_PROVIDER</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>SANDBOX_MCP_URL</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>DEBUG</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>ELEVENLABS_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>HEATMAP_BROWSERLESS_URL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>HEATMAP_BROWSERLESS_TOKEN</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>POSTHOG_PERSONAL_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OPENAI_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>ANTHROPIC_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>VITE_POSTHOG_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>VITE_POSTHOG_API_HOST</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: PostHog/posthog (master @ 3fa84ed)</span>
+      <span>Останній коміт: 6 груд. 2026 р. · Зібрано: 6 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

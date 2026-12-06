@@ -1,6 +1,80 @@
 {
-  "updatedAt": "2026-12-06T13:43:00.176Z",
+  "updatedAt": "2026-12-06T21:21:56.548Z",
   "items": [
+    {
+      "slug": "google-elephant-goldfish-model",
+      "fullName": "google/elephant-goldfish-model",
+      "url": "https://github.com/google/elephant-goldfish-model",
+      "headline": "Open-source плагін від Google для spec-driven проєктування й незалежного рев'ю ПЗ агентами за моделлю Elephant-Goldfish для Antigravity, Claude Code, Codex, Cursor, Copilot та Windsurf",
+      "overview": "Elephant-Goldfish Model (EGM, v0.2.0, Apache-2.0) — open-source мультихарнесний плагін від Google для Spec-Driven Development. Кореневий агент **Elephant** утримує глибокий контекст проєкту, проводить мозковий штурм і складає специфікації у файли (`concepts_brief.md`, `docs/designs/*.md`), тоді як **Goldfish**-рев'юери (ізольовані read-only субагенти зі свіжим контекстом без попередньої історії чату) перевіряють чернетки у 5 етапів за версіонованими стандартами документів, щоб виявити приховані припущення, порушення YAGNI й прогалини до написання коду. До складу входять 8 скілів, 10 персон, 5 стандартів, рекурсивний бутстрап документації (`Peanuts & Hay`), виявлення дрейфу коду, відтворюваний білдер (`scripts/pack_plugin.py`), набір pytest/harness-тестів і сайт документації `egm.dev` на Astro/Starlight.",
+      "category": "Агентні навички та стандарти AI-агентів",
+      "language": "Python",
+      "stars": 25484,
+      "stacks": [
+        "Agent Skills (SKILL.md)",
+        "Markdown / YAML Frontmatter",
+        "Python",
+        "Pytest",
+        "Ruff",
+        "Astro 7",
+        "Starlight",
+        "TypeScript"
+      ],
+      "tags": [
+        "spec-driven-development",
+        "agent-skills",
+        "multi-agent",
+        "context-engineering",
+        "design-review",
+        "antigravity",
+        "claude-code",
+        "codex",
+        "cursor",
+        "drift-detection"
+      ],
+      "featureCount": 6,
+      "analyzedAt": "2026-12-06T21:25:00.000Z"
+    },
+    {
+      "slug": "posthog-posthog",
+      "fullName": "PostHog/posthog",
+      "url": "https://github.com/PostHog/posthog",
+      "headline": "Масштабна модульна платформа продуктової аналітики, session replay, feature flags, A/B-експериментів, логів, AI-спостережуваності та автономних агентів на Django, ClickHouse, Node.js і Rust",
+      "overview": "PostHog — комплексна open-source платформа продуктової інженерії та контекстний шар для команд і AI-агентів у форматі поліглотного монорепозиторію (~54 000 файлів, понад 90 продуктових модулів у `products/`). Ядро на Django (Python 3.14 через `uv`), ClickHouse із власним SQL-діалектом HogQL (парсер на ANTLR4/C++), PostgreSQL, Kafka, Temporal і Dagster поєднується з сервісами інгесту й CDP на Node.js 26 (`nodejs/`), вебінтерфейсом на React/Kea/TypeScript (`frontend/`), Rust CLI та UDF (`cli/`, `funnel-udf/`), Go-сервісом `livestream/`, десктопним/мобільним клієнтами та MCP-сервером (`https://mcp.posthog.com/mcp`). Основний код поширюється під ліцензією MIT (за винятком пропрієтарного каталогу `ee/` і окремого `posthog-foss`), а для самостійного розгортання передбачено однорядковий Docker-інсталятор (`bin/deploy-hobby`, `docker-compose.hobby.yml`).",
+      "category": "Веб- і продуктова аналітика",
+      "language": "Python",
+      "stars": 41404,
+      "stacks": [
+        "Python (Django)",
+        "TypeScript",
+        "React",
+        "Kea",
+        "Node.js",
+        "Rust",
+        "Go",
+        "ANTLR4 / HogQL",
+        "HogVM",
+        "Temporal",
+        "Dagster",
+        "MCP"
+      ],
+      "tags": [
+        "product-analytics",
+        "web-analytics",
+        "session-replay",
+        "feature-flags",
+        "experiments",
+        "clickhouse",
+        "hogql",
+        "cdp",
+        "ai-observability",
+        "mcp",
+        "error-tracking",
+        "self-hosted"
+      ],
+      "featureCount": 6,
+      "analyzedAt": "2026-12-06T21:18:00.000Z"
+    },
     {
       "slug": "topoteretes-cognee",
       "fullName": "topoteretes/cognee",

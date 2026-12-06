@@ -33,7 +33,7 @@
         <span>Довідник репозиторіїв</span>
       </a>
       <div class="top-meta">
-        <span>Вивчено проєктів: <strong>28</strong></span>
+        <span>Вивчено проєктів: <strong>30</strong></span>
         <span>Оновлено: 6 груд. 2026 р.</span>
       </div>
     </div>
@@ -49,7 +49,7 @@
     <section class="controls" aria-label="Пошук та фільтри">
       <div class="search-row">
         <input id="repo-search" class="search-input" type="search" placeholder="Пошук за назвою, описом, тегом або технологією…" autocomplete="off" />
-        <div class="count-pill">Показано: <span id="visible-count">28</span> / 28</div>
+        <div class="count-pill">Показано: <span id="visible-count">30</span> / 30</div>
       </div>
       <div class="filter-row">
         <span class="filter-label">Мова:</span>
@@ -62,6 +62,40 @@
     </section>
 
     <section class="grid" aria-label="Список вивчених репозиторіїв">
+      <a class="repo-card" href="repos/google-elephant-goldfish-model/index.html" data-search="google/elephant-goldfish-model open-source плагін від google для spec-driven проєктування й незалежного рев&#39;ю пз агентами за моделлю elephant-goldfish для antigravity, claude code, codex, cursor, copilot та windsurf elephant-goldfish model (egm, v0.2.0, apache-2.0) — open-source мультихарнесний плагін від google для spec-driven development. кореневий агент **elephant** утримує глибокий контекст проєкту, проводить мозковий штурм і складає специфікації у файли (`concepts_brief.md`, `docs/designs/*.md`), тоді як **goldfish**-рев&#39;юери (ізольовані read-only субагенти зі свіжим контекстом без попередньої історії чату) перевіряють чернетки у 5 етапів за версіонованими стандартами документів, щоб виявити приховані припущення, порушення yagni й прогалини до написання коду. до складу входять 8 скілів, 10 персон, 5 стандартів, рекурсивний бутстрап документації (`peanuts &amp; hay`), виявлення дрейфу коду, відтворюваний білдер (`scripts/pack_plugin.py`), набір pytest/harness-тестів і сайт документації `egm.dev` на astro/starlight. агентні навички та стандарти ai-агентів python agent skills (skill.md) markdown / yaml frontmatter python pytest ruff astro 7 starlight typescript spec-driven-development agent-skills multi-agent context-engineering design-review antigravity claude-code codex cursor drift-detection" data-lang="Python" data-category="Агентні навички та стандарти AI-агентів">
+  <div class="card-head">
+    <h2 class="card-title">google/elephant-goldfish-model</h2>
+    <span class="badge badge-sky">Python</span>
+  </div>
+  <p class="card-headline">Open-source плагін від Google для spec-driven проєктування й незалежного рев&#39;ю ПЗ агентами за моделлю Elephant-Goldfish для Antigravity, Claude Code, Codex, Cursor, Copilot та Windsurf</p>
+  <p class="card-overview">Elephant-Goldfish Model (EGM, v0.2.0, Apache-2.0) — open-source мультихарнесний плагін від Google для Spec-Driven Development. Кореневий агент **Elephant** утримує глибокий контекст проєкту, проводить мозковий штурм і складає специфікації у файли (`concepts_brief.md`, `docs/designs/*.md`), тоді як **Goldfish**-рев&#39;юери (ізольовані read-only субагенти зі свіжим контекстом без попередньої історії чату) перевіряють чернетки у 5 етапів за версіонованими стандартами документів, щоб виявити приховані припущення, порушення YAGNI й прогалини до написання коду. До складу входять 8 скілів, 10 персон, 5 стандартів, рекурсивний бутстрап документації (`Peanuts &amp; Hay`), виявлення дрейфу коду, відтворюваний білдер (`scripts/pack_plugin.py`), набір pytest/harness-тестів і сайт документації `egm.dev` на Astro/Starlight.</p>
+  <div class="tag-list">
+    <span class="badge">Агентні навички та стандарти AI-агентів</span>
+    <span class="tag">spec-driven-development</span><span class="tag">agent-skills</span><span class="tag">multi-agent</span><span class="tag">context-engineering</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 25 484</span>
+    <span>Функцій: 6</span>
+    <span>6 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/posthog-posthog/index.html" data-search="posthog/posthog масштабна модульна платформа продуктової аналітики, session replay, feature flags, a/b-експериментів, логів, ai-спостережуваності та автономних агентів на django, clickhouse, node.js і rust posthog — комплексна open-source платформа продуктової інженерії та контекстний шар для команд і ai-агентів у форматі поліглотного монорепозиторію (~54 000 файлів, понад 90 продуктових модулів у `products/`). ядро на django (python 3.14 через `uv`), clickhouse із власним sql-діалектом hogql (парсер на antlr4/c++), postgresql, kafka, temporal і dagster поєднується з сервісами інгесту й cdp на node.js 26 (`nodejs/`), вебінтерфейсом на react/kea/typescript (`frontend/`), rust cli та udf (`cli/`, `funnel-udf/`), go-сервісом `livestream/`, десктопним/мобільним клієнтами та mcp-сервером (`https://mcp.posthog.com/mcp`). основний код поширюється під ліцензією mit (за винятком пропрієтарного каталогу `ee/` і окремого `posthog-foss`), а для самостійного розгортання передбачено однорядковий docker-інсталятор (`bin/deploy-hobby`, `docker-compose.hobby.yml`). веб- і продуктова аналітика python python (django) typescript react kea node.js rust go antlr4 / hogql hogvm temporal dagster mcp product-analytics web-analytics session-replay feature-flags experiments clickhouse hogql cdp ai-observability mcp error-tracking self-hosted" data-lang="Python" data-category="Веб- і продуктова аналітика">
+  <div class="card-head">
+    <h2 class="card-title">PostHog/posthog</h2>
+    <span class="badge badge-sky">Python</span>
+  </div>
+  <p class="card-headline">Масштабна модульна платформа продуктової аналітики, session replay, feature flags, A/B-експериментів, логів, AI-спостережуваності та автономних агентів на Django, ClickHouse, Node.js і Rust</p>
+  <p class="card-overview">PostHog — комплексна open-source платформа продуктової інженерії та контекстний шар для команд і AI-агентів у форматі поліглотного монорепозиторію (~54 000 файлів, понад 90 продуктових модулів у `products/`). Ядро на Django (Python 3.14 через `uv`), ClickHouse із власним SQL-діалектом HogQL (парсер на ANTLR4/C++), PostgreSQL, Kafka, Temporal і Dagster поєднується з сервісами інгесту й CDP на Node.js 26 (`nodejs/`), вебінтерфейсом на React/Kea/TypeScript (`frontend/`), Rust CLI та UDF (`cli/`, `funnel-udf/`), Go-сервісом `livestream/`, десктопним/мобільним клієнтами та MCP-сервером (`https://mcp.posthog.com/mcp`). Основний код поширюється під ліцензією MIT (за винятком пропрієтарного каталогу `ee/` і окремого `posthog-foss`), а для самостійного розгортання передбачено однорядковий Docker-інсталятор (`bin/deploy-hobby`, `docker-compose.hobby.yml`).</p>
+  <div class="tag-list">
+    <span class="badge">Веб- і продуктова аналітика</span>
+    <span class="tag">product-analytics</span><span class="tag">web-analytics</span><span class="tag">session-replay</span><span class="tag">feature-flags</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 41 404</span>
+    <span>Функцій: 6</span>
+    <span>6 груд. 2026 р.</span>
+  </div>
+</a>
       <a class="repo-card" href="repos/topoteretes-cognee/index.html" data-search="topoteretes/cognee open-source платформа довготривалої пам&#39;яті для ai-агентів на базі графів знань і векторного пошуку з локальним режимом без llm-ключа та mcp-сервером cognee (v1.6.12, python 3.10–3.14, apache-2.0) — open-source рушій пам&#39;яті для ai-агентів, який перетворює документи, діалоги, репозиторії коду та зовнішні saas-джерела на постійний гібридний граф знань і векторне сховище. система працює з коробки локально без api-ключа завдяки локальному екстрактору gliner, ембедингам `fastembed` на базі `onnxruntime` і вбудованим сховищам ladybugdb (граф), lancedb (вектори) та sqlite, а для продакшн-навантажень масштабується на postgresql/pgvector, neo4j, redis, fastapi rest api, вебінтерфейс на next.js 16 і окремий сервер `cognee-mcp` на базі fastmcp. ai-пам&#39;ять та графи знань python python fastapi sqlalchemy alembic pydantic litellm fastembed onnx runtime gliner fastmcp next.js 16 react 19 dlt ai-memory knowledge-graph graphrag vector-search mcp gliner lancedb ladybugdb fastapi python" data-lang="Python" data-category="AI-пам&#39;ять та графи знань">
   <div class="card-head">
     <h2 class="card-title">topoteretes/cognee</h2>

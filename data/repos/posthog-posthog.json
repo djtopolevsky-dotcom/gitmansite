@@ -1,0 +1,418 @@
+{
+  "slug": "posthog-posthog",
+  "repo": {
+    "fullName": "PostHog/posthog",
+    "owner": "PostHog",
+    "name": "posthog",
+    "url": "https://github.com/PostHog/posthog",
+    "homepage": "https://posthog.com",
+    "description": ":hedgehog: PostHog is the leading platform for building self-driving products. Our developer tools – AI observability, analytics, session replay, flags, experiments, error tracking, logs, and more – capture all the context agents need to diagnose problems, uncover opportunities, and ship fixes. Steer it all from Slack, web, desktop, or the MCP.",
+    "language": "Python",
+    "license": "MIT (core) / EE proprietary",
+    "stars": 41404,
+    "topics": [
+      "ab-testing",
+      "ai-analytics",
+      "analytics",
+      "cdp",
+      "data-warehouse",
+      "experiments",
+      "feature-flags",
+      "javascript",
+      "product-analytics",
+      "python",
+      "react",
+      "session-replay",
+      "surveys",
+      "typescript",
+      "web-analytics"
+    ],
+    "defaultBranch": "master",
+    "commit": "3fa84ed60c39c546874871ba1fb436032ed692d5",
+    "pushedAt": "2026-12-06T21:05:19Z",
+    "analyzedAt": "2026-12-06T21:18:00.000Z"
+  },
+  "summary": {
+    "headline": "Масштабна модульна платформа продуктової аналітики, session replay, feature flags, A/B-експериментів, логів, AI-спостережуваності та автономних агентів на Django, ClickHouse, Node.js і Rust",
+    "overview": "PostHog — комплексна open-source платформа продуктової інженерії та контекстний шар для команд і AI-агентів у форматі поліглотного монорепозиторію (~54 000 файлів, понад 90 продуктових модулів у `products/`). Ядро на Django (Python 3.14 через `uv`), ClickHouse із власним SQL-діалектом HogQL (парсер на ANTLR4/C++), PostgreSQL, Kafka, Temporal і Dagster поєднується з сервісами інгесту й CDP на Node.js 26 (`nodejs/`), вебінтерфейсом на React/Kea/TypeScript (`frontend/`), Rust CLI та UDF (`cli/`, `funnel-udf/`), Go-сервісом `livestream/`, десктопним/мобільним клієнтами та MCP-сервером (`https://mcp.posthog.com/mcp`). Основний код поширюється під ліцензією MIT (за винятком пропрієтарного каталогу `ee/` і окремого `posthog-foss`), а для самостійного розгортання передбачено однорядковий Docker-інсталятор (`bin/deploy-hobby`, `docker-compose.hobby.yml`).",
+    "category": "Веб- і продуктова аналітика",
+    "audience": [
+      "Продуктові та growth-інженери",
+      "Data-інженери та аналітики, які працюють із SQL / HogQL і Data Warehouse",
+      "Команди розробки AI-застосунків (LLM observability та MCP-аналітика)",
+      "Full-stack та DevOps-команди, що шукають єдину платформу аналітики, реплеїв, прапорців і моніторингу помилок"
+    ],
+    "tags": [
+      "product-analytics",
+      "web-analytics",
+      "session-replay",
+      "feature-flags",
+      "experiments",
+      "clickhouse",
+      "hogql",
+      "cdp",
+      "ai-observability",
+      "mcp",
+      "error-tracking",
+      "self-hosted"
+    ]
+  },
+  "features": [
+    {
+      "name": "Продуктова, веб- і групова аналітика на базі ClickHouse та HogQL",
+      "summary": "Подієва аналітика з автозахопленням, GA-подібні вебдашборди, групова аналітика й власний SQL-діалект HogQL із нативним парсером на ANTLR4/C++.",
+      "howItWorks": "Аналітичний шар у `posthog/hogql/` та `products/product_analytics/` перетворює запити та візуалізації у безпечні SQL-запити до ClickHouse через компільовану граматику `HogQLParser.g4` (`common/hogql_parser/pyproject.toml`, зібрану через `cibuildwheel` під Linux і macOS). Для складних обчислень воронок у ClickHouse підключається Rust UDF (`funnel-udf/Cargo.toml`), а дашборди й сцени монтуються як модульні продукти через `products/*/manifest.tsx`.",
+      "files": [
+        "products/product_analytics/manifest.tsx",
+        "posthog/hogql/parser.py",
+        "posthog/hogql/query.py",
+        "posthog/hogql/grammar/HogQLParser.g4",
+        "common/hogql_parser/pyproject.toml",
+        "funnel-udf/Cargo.toml"
+      ],
+      "highlights": [
+        "Компілюваний C++ парсер HogQL (ANTLR4) і Rust UDF для швидких воронок у ClickHouse",
+        "Автозахоплення подій, веб-аналітика, Web Vitals і групова аналітика для B2B-акаунтів",
+        "Модульна система продуктів (products/*/manifest.tsx), що компілюється в єдиний фронтенд"
+      ]
+    },
+    {
+      "name": "Session Replay, Replay Vision, теплові карти та спостережуваність (Errors, Logs, Tracing)",
+      "summary": "Запис реальних веб- і мобільних сесій, AI-аналіз відеозаписів, теплові карти кліків і єдина телеметрія помилок, логів та розподілених трейсів.",
+      "howItWorks": "Прийом записів і логів обслуговується воркерами в `nodejs/src/` (підсистеми `session-replay`, `logs`, `ingestion`), а продуктові модулі `products/session_replay/`, `products/replay_vision/`, `products/error_tracking/` і `products/logs/` пов'язують винятки та логи з конкретними сесіями й релізами (`POSTHOG_RELEASE_ID`). Для рендерингу теплових карт і експорту зображень використовується зовнішній контейнер Browserless (`HEATMAP_BROWSERLESS_URL`, `BROWSERLESS_CDP_URL`), без вбудовування браузера в основний образ.",
+      "files": [
+        "products/session_replay/manifest.tsx",
+        "products/replay_vision/manifest.tsx",
+        "products/error_tracking/manifest.tsx",
+        "products/logs/manifest.tsx",
+        "nodejs/src/server.ts"
+      ],
+      "highlights": [
+        "Replay Vision перетворює записи сесій на запитувані AI-спостереження",
+        "Прив'язка винятків, sourcemap-ів і логів до релізів та сесій користувачів",
+        "Ізольований рендеринг теплових карт через Browserless по REST/CDP"
+      ]
+    },
+    {
+      "name": "Feature Flags, A/B-експерименти, опитування та комунікації",
+      "summary": "Безпечний поетапний реліз функцій за когортами, статистичні A/B-експерименти (включно з no-code), вбудовані опитування, підтримка і тригерні воркфлоу.",
+      "howItWorks": "Модулі `products/feature_flags/` та `products/experiments/` керують таргетингом прапорців, раннім доступом і розрахунком статистичного впливу змін на цільові метрики. Додаткові продуктові модулі забезпечують вбудовані опитування, чати підтримки з контекстом дій користувача та автоматизовані сценарії повідомлень на базі продуктових подій.",
+      "files": [
+        "products/feature_flags/manifest.tsx",
+        "products/experiments/manifest.tsx",
+        "products/cdp/manifest.tsx"
+      ],
+      "highlights": [
+        "Поетапні rollouts для сегментів і когорт із перевіркою в SDK основних мов",
+        "No-code та кодові A/B-експерименти, пов'язані з подієвими цілями",
+        "Опитування, єдиний inbox підтримки з даними користувача та тригерні воркфлоу"
+      ]
+    },
+    {
+      "name": "Data Warehouse, CDP-конвеєри та HogVM",
+      "summary": "Кероване сховище даних із 120+ джерелами, потокові трансформації та фільтри подій, пакетний експорт і власна віртуальна машина HogVM.",
+      "howItWorks": "`products/data_warehouse/`, `products/cdp/` і `products/batch_exports/` разом із Node.js-воркерами (`nodejs/src/index.ts`, `nodejs/src/capabilities.ts`), `common/hogvm/` та `common/plugin_transpiler/` виконують фільтрацію й трансформацію подій у реальному часі, доставку у 25+ сервісів або вебхуки та масштабний експорт у сховища; оркестрація фонових конвеєрів спирається на Temporal (`posthog/temporal/`) і Dagster (`posthog/dags/`).",
+      "files": [
+        "products/data_warehouse/manifest.tsx",
+        "products/cdp/manifest.tsx",
+        "products/batch_exports/manifest.tsx",
+        "common/hogvm/typescript/package.json",
+        "common/plugin_transpiler/package.json",
+        "nodejs/src/capabilities.ts"
+      ],
+      "highlights": [
+        "120+ джерел для Data Warehouse, SQL-редактор і кастомні API-ендпоінти поверх даних",
+        "Власна мова та віртуальна машина HogVM + esbuild/Babel-транспілятор для site apps",
+        "Реалтайм CDP-вебхуки та надійний пакетний експорт через Temporal і Dagster"
+      ]
+    },
+    {
+      "name": "AI Observability, PostHog AI, Signals та Self-driving продукти",
+      "summary": "Трейсинг LLM-викликів (генерації, затримки, вартість, LLM-as-a-judge), вбудований AI-аналітик, аналітика MCP-серверів і перетворення сигналів на PR.",
+      "howItWorks": "Модулі `products/ai_observability/`, `products/posthog_ai/`, `products/mcp_analytics/` і `products/signals/` збирають контекст роботи LLM і продуктових аномалій (помилки, rage clicks, збійні запити). PostHog AI будує графіки, генерує HogQL-запити й знаходить реплеї, а конвеєр `signals` та пісочниці (`SANDBOX_PROVIDER`, `SANDBOX_MCP_URL`) дозволяють агентам досліджувати причини та готувати pull request-и; підтримується й голосовий режим через ElevenLabs (`ELEVENLABS_API_KEY`).",
+      "files": [
+        "products/ai_observability/manifest.tsx",
+        "products/posthog_ai/manifest.tsx",
+        "products/mcp_analytics/manifest.tsx",
+        "products/signals/ARCHITECTURE.md"
+      ],
+      "highlights": [
+        "Спостережуваність LLM-застосунків: трейси, вартість, затримки та LLM-as-a-judge evals",
+        "MCP Analytics для контролю використання MCP-серверів агентами",
+        "Self-driving цикл: автоматичні звіти й pull request-и за продуктовими сигналами"
+      ]
+    },
+    {
+      "name": "Офіційний MCP-сервер, нативний CLI, Livestream і десктопний застосунок",
+      "summary": "Керування PostHog через MCP із Claude Code, Cursor, Codex чи VS Code, окремий Rust CLI, Go-сервіс реального часу та автономні клієнти Desktop/Mobile.",
+      "howItWorks": "Каталог MCP-інструментів визначається в `posthog/mcp_tool_definitions.py` і генерується під час збірки Docker (`cli-catalog-build` -> `/api/cli/catalog.json`, локальний запуск `bin/start-mcp-server`, хмарний ендпоінт `https://mcp.posthog.com/mcp`). До екосистеми входять Rust CLI (`cli/Cargo.toml`), Go-сервіс `livestream` (`livestream/main.go`) для потоків подій наживо та ізольований воркспейс десктопного застосунку (`products/desktop/.env.example`), а для швидкого self-host розгортання передбачено однорядковий інсталятор `bin/deploy-hobby` і `docker-compose.hobby.yml`.",
+      "files": [
+        "posthog/mcp_tool_definitions.py",
+        "bin/start-mcp-server",
+        "cli/Cargo.toml",
+        "livestream/main.go",
+        "products/desktop/.env.example",
+        "bin/deploy-hobby"
+      ],
+      "highlights": [
+        "Швидке підключення MCP-сервера командою npx @posthog/wizard mcp add",
+        "Генерація спільного каталогу CLI/MCP-інструментів прямо в багатоетапному Dockerfile",
+        "Однорядковий hobby-деплой на Ubuntu з Docker (від 8 ГБ RAM) через bin/deploy-hobby"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Поліглотний монорепозиторій (~54 000 файлів, керований `pnpm` і `turbo` для JS/TS та `uv` для Python 3.14), побудований навколо ядра Django (`posthog/`), високонавантажених сервісів інгесту й CDP на Node.js 26 (`nodejs/`), понад 90 автономних продуктових модулів (`products/*`), спільного фронтенду на React/Kea/TypeScript (`frontend/`), Rust-компонентів (`cli/`, `funnel-udf/`, `rust/`) та Go-сервісу `livestream/`. Дані зберігаються у ClickHouse (аналітика й події), PostgreSQL (метадані й конфігурація), Kafka (потокова шина) та Redis (кеш і черги) з оркестрацією Temporal і Dagster; основний контейнер збирається багатоетапним `Dockerfile` (з GeoLite2-City, кешем `tiktoken` і `plugin_transpiler`).",
+    "entryPoints": [
+      {
+        "path": "manage.py",
+        "role": "Точка входу Django CLI (міграції PostgreSQL і ClickHouse, collectstatic, генерація конфігів джерел і каталогу інструментів)."
+      },
+      {
+        "path": "posthog/urls.py",
+        "role": "Головний маршрутизатор Django REST API, вебінтерфейсу, OAuth/MCP-ендпоінтів і каталогів."
+      },
+      {
+        "path": "nodejs/src/index.ts",
+        "role": "Точка входу Node.js-сервісів прийому подій, CDP-трансформацій, логів, месенджингу та session replay."
+      },
+      {
+        "path": "frontend/src/index.tsx",
+        "role": "Точка входу вебзастосунку PostHog (React, TypeScript, Kea), який підключає згенеровані продуктові сцени (frontend/src/products.tsx)."
+      },
+      {
+        "path": "Dockerfile",
+        "role": "Багатоетапна продакшн-збірка: node-base, frontend-build, node-scripts-build, cli-catalog-build, posthog-build (Python 3.14 + uv), fetch-geoip-db (GeoLite2-City) та фінальний runtime (порти 8000 та 8001)."
+      },
+      {
+        "path": "bin/deploy-hobby",
+        "role": "Скрипт розгортання self-hosted hobby-інстансу PostHog на Docker Compose (docker-compose.hobby.yml)."
+      }
+    ],
+    "components": [
+      {
+        "name": "Ядро Django, HogQL та оркестрація (posthog/)",
+        "role": "REST API, права доступу, компіляція HogQL-запитів, міграції та зв'язок із ClickHouse/PostgreSQL",
+        "files": [
+          "manage.py",
+          "posthog/urls.py",
+          "posthog/hogql/parser.py",
+          "posthog/hogql/query.py",
+          "posthog/mcp_tool_definitions.py"
+        ]
+      },
+      {
+        "name": "Сервіси інгесту, CDP і реплеїв (nodejs/)",
+        "role": "Високопродуктивний прийом подій, логів, реплеїв та виконання потокових трансформацій",
+        "files": [
+          "nodejs/src/index.ts",
+          "nodejs/src/server.ts",
+          "nodejs/src/capabilities.ts",
+          "Dockerfile.node"
+        ]
+      },
+      {
+        "name": "Модульна бібліотека продуктів (products/)",
+        "role": "Понад 90 автономних продуктів (аналітика, реплеї, прапорці, експерименти, Data Warehouse, AI Observability)",
+        "files": [
+          "products/product_analytics/manifest.tsx",
+          "products/session_replay/manifest.tsx",
+          "products/feature_flags/manifest.tsx",
+          "products/experiments/manifest.tsx",
+          "products/data_warehouse/manifest.tsx",
+          "products/ai_observability/manifest.tsx"
+        ]
+      },
+      {
+        "name": "Вебінтерфейс і дизайн-система (frontend/ + packages/quill)",
+        "role": "SPA-інтерфейс на React і Kea зі спільним реєстром сцен, запитів та дизайн-системою",
+        "files": [
+          "frontend/src/index.tsx",
+          "frontend/src/products.tsx",
+          "frontend/src/productScenes.tsx",
+          "pnpm-workspace.yaml"
+        ]
+      },
+      {
+        "name": "Спільні рушії (HogVM, HogQL Parser, Plugin Transpiler)",
+        "role": "Парсер SQL-діалекту HogQL, віртуальна машина виконання скриптів і esbuild-транспілятор",
+        "files": [
+          "common/hogql_parser/pyproject.toml",
+          "common/hogvm/typescript/package.json",
+          "common/plugin_transpiler/package.json"
+        ]
+      },
+      {
+        "name": "Нативні сервіси та клієнти (Rust CLI/UDF, Go Livestream, Desktop)",
+        "role": "Швидкий CLI на Rust, ClickHouse UDF для воронок, Go-стрімінг подій та настільний застосунок",
+        "files": [
+          "cli/Cargo.toml",
+          "funnel-udf/Cargo.toml",
+          "livestream/main.go",
+          "products/desktop/.env.example"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "SDK (JS/React/Next.js/Python/Node/iOS/Android/Flutter тощо) або OpenTelemetry/API надсилають події, записи сесій, помилки, логи, LLM-трейси й запити feature flags на сервери PostHog.",
+      "Потік подій проходить через шину Kafka та Node.js-воркери (`nodejs/src/`), де виконуються фільтри й трансформації CDP / HogVM, збагачення GeoLite2 і запис у відповідні сховища.",
+      "Аналітичні події, реплеї, логи й таблиці Data Warehouse акумулюються у ClickHouse (з додатковими Rust UDF для воронок), а організації, прапорці, експерименти та налаштування зберігаються у PostgreSQL і кешуються в Redis.",
+      "Вебінтерфейс (`frontend/` + 90+ модулів у `products/`), PostHog AI, CLI (`cli/`) і зовнішні AI-агенти через MCP звертаються до Django API (`posthog/urls.py`), де HogQL (`posthog/hogql/`) компілює запити до ClickHouse, а Temporal/Dagster керують експортами, синхронізацією джерел і фоновими сигналами."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Огляд усіх продуктів екосистеми PostHog, ліцензування та варіантів розгортання"
+    },
+    {
+      "path": "Dockerfile",
+      "role": "Багатоетапна продакшн-збірка вебсервера Django, фронтенду, plugin-transpiler, GeoIP і CLI-каталогу"
+    },
+    {
+      "path": "docker-compose.hobby.yml",
+      "role": "Конфігурація self-hosted hobby-деплою всіх сервісів на одному сервері"
+    },
+    {
+      "path": "package.json",
+      "role": "Кореневий маніфест скриптів збірки, форматування та генерації схем монорепозиторію"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "role": "Конфігурація воркспейсів pnpm, пакетів продуктів, спільних модулів і Rust/Node біндингів"
+    },
+    {
+      "path": "manage.py",
+      "role": "CLI-точка входу Django для запуску міграцій PostgreSQL/ClickHouse та сервісних команд"
+    },
+    {
+      "path": "posthog/urls.py",
+      "role": "Коренева таблиця маршрутів Django REST API, UI та OAuth/MCP-інтеграцій"
+    },
+    {
+      "path": "posthog/hogql/parser.py",
+      "role": "Інтеграція парсера HogQL (ANTLR4/C++) для безпечної трансляції запитів у ClickHouse SQL"
+    },
+    {
+      "path": "nodejs/src/index.ts",
+      "role": "Точка входу високонавантажених Node.js-сервісів інгесту, CDP, логів і session replay"
+    },
+    {
+      "path": "frontend/src/index.tsx",
+      "role": "Ініціалізація фронтенду на React, TypeScript і Kea з підключенням продуктових модулів"
+    },
+    {
+      "path": "posthog/mcp_tool_definitions.py",
+      "role": "Визначення MCP-інструментів для AI-агентів та генерації каталогу API"
+    },
+    {
+      "path": "bin/deploy-hobby",
+      "role": "Автоматизований скрипт розгортання PostHog Hobby на Ubuntu з Docker"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python (Django)",
+      "TypeScript",
+      "React",
+      "Kea",
+      "Node.js",
+      "Rust",
+      "Go",
+      "ANTLR4 / HogQL",
+      "HogVM",
+      "Temporal",
+      "Dagster",
+      "MCP"
+    ],
+    "runtimes": [
+      "Python 3.14",
+      "Node.js 26.13.1",
+      "Rust",
+      "Go"
+    ],
+    "packageManagers": [
+      "uv",
+      "pnpm",
+      "Cargo",
+      "Turbo"
+    ],
+    "services": [
+      "ClickHouse",
+      "PostgreSQL",
+      "Kafka",
+      "Redis",
+      "Temporal",
+      "Dagster",
+      "Browserless (optional)",
+      "MaxMind GeoLite2"
+    ],
+    "envVars": [
+      {
+        "name": "OIDC_RSA_PRIVATE_KEY",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "SANDBOX_JWT_PRIVATE_KEY",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "SANDBOX_PROVIDER",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "SANDBOX_MCP_URL",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "DEBUG",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "ELEVENLABS_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "HEATMAP_BROWSERLESS_URL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "HEATMAP_BROWSERLESS_TOKEN",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "POSTHOG_PERSONAL_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "OPENAI_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "ANTHROPIC_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "VITE_POSTHOG_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "VITE_POSTHOG_API_HOST",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

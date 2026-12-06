@@ -1,0 +1,359 @@
+{
+  "slug": "google-elephant-goldfish-model",
+  "repo": {
+    "fullName": "google/elephant-goldfish-model",
+    "owner": "google",
+    "name": "elephant-goldfish-model",
+    "url": "https://github.com/google/elephant-goldfish-model",
+    "homepage": "https://egm.dev",
+    "description": "Open-source plugin for designing and reviewing software with agents",
+    "language": "Python",
+    "license": "Apache-2.0",
+    "stars": 25484,
+    "topics": [
+      "agent-skills",
+      "ai-agents",
+      "antigravity",
+      "claude-code",
+      "claude-code-plugin",
+      "claude-skills",
+      "codex",
+      "codex-plugin",
+      "coding-agents",
+      "context-engineering",
+      "developer-tools",
+      "gemini",
+      "llm",
+      "multi-agent",
+      "prompt-engineering",
+      "spec-driven-development"
+    ],
+    "defaultBranch": "main",
+    "commit": "e295575105a0877cf5773d315001192d2993b775",
+    "pushedAt": "2026-12-06T20:34:42Z",
+    "analyzedAt": "2026-12-06T21:25:00.000Z"
+  },
+  "summary": {
+    "headline": "Open-source плагін від Google для spec-driven проєктування й незалежного рев'ю ПЗ агентами за моделлю Elephant-Goldfish для Antigravity, Claude Code, Codex, Cursor, Copilot та Windsurf",
+    "overview": "Elephant-Goldfish Model (EGM, v0.2.0, Apache-2.0) — open-source мультихарнесний плагін від Google для Spec-Driven Development. Кореневий агент **Elephant** утримує глибокий контекст проєкту, проводить мозковий штурм і складає специфікації у файли (`concepts_brief.md`, `docs/designs/*.md`), тоді як **Goldfish**-рев'юери (ізольовані read-only субагенти зі свіжим контекстом без попередньої історії чату) перевіряють чернетки у 5 етапів за версіонованими стандартами документів, щоб виявити приховані припущення, порушення YAGNI й прогалини до написання коду. До складу входять 8 скілів, 10 персон, 5 стандартів, рекурсивний бутстрап документації (`Peanuts & Hay`), виявлення дрейфу коду, відтворюваний білдер (`scripts/pack_plugin.py`), набір pytest/harness-тестів і сайт документації `egm.dev` на Astro/Starlight.",
+    "category": "Агентні навички та стандарти AI-агентів",
+    "audience": [
+      "Інженери-програмісти та архітектори, які застосовують Spec-Driven Development",
+      "Користувачі Antigravity, Claude Code, Codex, Cursor, Windsurf, Copilot і OpenCode",
+      "Техліди, які борються з дрейфом документації та контекстним зміщенням LLM",
+      "Розробники мультиагентних плагінів і систем рев'ю коду"
+    ],
+    "tags": [
+      "spec-driven-development",
+      "agent-skills",
+      "multi-agent",
+      "context-engineering",
+      "design-review",
+      "antigravity",
+      "claude-code",
+      "codex",
+      "cursor",
+      "drift-detection"
+    ]
+  },
+  "features": [
+    {
+      "name": "Мозковий штурм із 7 лінз (egm-brainstorm) та секційне написання специфікацій (egm-draft, egm-lite)",
+      "summary": "Покрокова кристалізація ідеї без підтакування LLM, паралельний стрес-тест через 7 незалежних «Goldfish»-лінз і компіляція техспецифікації секція за секцією.",
+      "howItWorks": "Скіл `skills/egm-brainstorm/SKILL.md` забороняє компліменти й порожні вибачення, спочатку уточнює задачу серією відкритих запитань у чаті, а після підтвердження гіпотези паралельно запускає 7 ізольованих лінз (`Contrarian/YAGNI`, `Cost & Token Economics`, `UX & Ergonomics`, `Migration & Compatibility`, `Observability & SRE`, `Long-Term Tech Debt`, `Inventive Catalyst`) і записує результат у `concepts_brief.md`. Далі `skills/egm-draft/SKILL.md` перетворює бриф на специфікацію `design_draft.md` / `docs/designs/<feature>.md` із паузами для погодження кожної секції, а `skills/egm-lite/SKILL.md` прискорює малі ітерації та багфікси.",
+      "files": [
+        "skills/egm-brainstorm/SKILL.md",
+        "skills/egm-draft/SKILL.md",
+        "skills/egm-lite/SKILL.md",
+        "agents/inventive_catalyst.md"
+      ],
+      "highlights": [
+        "Принцип Artifact-First: жодних довгих специфікацій у чаті — усе зберігається у файли",
+        "7 паралельних adversarial-лінз включно з TRIZ / Inventive Catalyst",
+        "Анти-сикофантійні правила проти сліпого погодження LLM з гіпотезами користувача"
+      ]
+    },
+    {
+      "name": "П'ятиетапний протокол ізольованого Goldfish-рев'ю (egm-review, egm-review-loop, egm-resolve)",
+      "summary": "Автоматизований аудит дизайн-документів свіжими read-only субагентами без історії чату з поділом на архітектурну специфікацію та план реалізації.",
+      "howItWorks": "`skills/egm-review/SKILL.md` автоматично знаходить семантичну межу `FeatureRange` / `DetailedRange` (за заголовком `## Detailed Implementation Plan`), збирає пов'язані файли у `GoldfishContext` і виконує 5 етапів (Stages 5–9): (5) Initial Zoom Out (`egm-zoom-out` + `egm-inventive-catalyst`), (6) Comprehension Test (прямий запуск `egm-comprehension` без додаткового контексту для перевірки самодостатності документа), (7) Critic Review (`egm-design`, `egm-structural`, `egm-style`), (8) Intermediate Zoom Out і (9) Implementation Readiness (`egm-implementation-readiness`, `egm-codebase-details`, `egm-style`). Кожен етап записує звіт у файл і підтримує режими `interactive`, `uninterrupted` (`consolidated_review_report.md`), `feature_spec` та `implementation`, а `egm-resolve` класифікує зауваження (`PROPOSE FIX`, `CONTEST`, `ESCALATE`, `DECLINE`) та вносить узгоджені правки.",
+      "files": [
+        "skills/egm-review/SKILL.md",
+        "skills/egm-review-loop/SKILL.md",
+        "skills/egm-resolve/SKILL.md",
+        "resources/execution_instructions.md"
+      ],
+      "highlights": [
+        "Обов'язкова ізоляція контексту: якщо харнес не може запускати свіжих субагентів, рев'ю зупиняється",
+        "Пріоритезація знахідок (Blocker / Major / Nit) і матриця трасування у consolidated_review_report.md",
+        "Семантичне розмежування специфікації та плану реалізації з лімітом до 1 повторного аудиту на етап"
+      ]
+    },
+    {
+      "name": "Бібліотека 10 спеціалізованих персон (agents/) і 5 версіонованих стандартів документів",
+      "summary": "Вісім read-only рев'юерів із чіткими векторами аудиту, синтезатор, оркестратор бутстрапу та формальні рубрики оцінювання.",
+      "howItWorks": "Каталог `agents/` містить stateless-промпти для 10 персон (`zoom_out.md`, `comprehension.md`, `design_critic.md`, `implementation_readiness.md`, `codebase_details.md`, `inventive_catalyst.md`, `structural.md`, `style.md`, `synthesizer.md`, `bootstrap_orchestrator.md`). Наприклад, `agents/zoom_out.md` має жорсткий read-only мандат і перевіряє дизайн на YAGNI, «падіння в деталі» (Weeds), дублювання наявних утиліт (через пошук по коду) та передчасні оптимізації за версіонованими рубриками в `resources/document_standards/` (`zoom-out-standard.md`, `feature-spec-standard.md`, `implementation-readiness-standard.md`, `heilmeier-standard.md`, `re-implementation-standard.md`).",
+      "files": [
+        "agents/zoom_out.md",
+        "agents/comprehension.md",
+        "agents/design_critic.md",
+        "agents/implementation_readiness.md",
+        "agents/codebase_details.md",
+        "agents/synthesizer.md",
+        "resources/document_standards/zoom-out-standard.md",
+        "resources/document_standards/feature-spec-standard.md",
+        "resources/document_standards/implementation-readiness-standard.md"
+      ],
+      "highlights": [
+        "Чіткий read-only контракт без інструментів редагування для всіх Goldfish-рев'юерів",
+        "5 версіонованих стандартів (включно з Heilmeier, Feature Spec і Implementation Readiness)",
+        "Єдина модель персон адаптована під формати Claude Code, Cursor та GitHub Copilot"
+      ]
+    },
+    {
+      "name": "Рекурсивний бутстрап документації кодової бази (egm-bootstrap — Peanuts & Hay)",
+      "summary": "Автоматичне створення й оновлення контрактних README.md (Interface, Invariants, Side Effects) знизу вгору для існуючих репозиторіїв.",
+      "howItWorks": "`skills/egm-bootstrap/SKILL.md` виконує BFS-обхід дерева каталогів із відсіканням test-only та не-кодових папок і обов'язковим safety gate при понад 15 підкаталогах. Для великих кодових баз застосовує адаптивне партиціонування (до 5 паралельних `egm-bootstrap-orchestrator` воркерів) та read-only скаутів `goldfish-explorer` на чанки по ~1500 рядків коду, формуючи листові контракти (**Peanuts**) і батьківські індекси (**Hay**) без змін функціонального коду чи git-комітів.",
+      "files": [
+        "skills/egm-bootstrap/SKILL.md",
+        "agents/bootstrap_orchestrator.md"
+      ],
+      "highlights": [
+        "BFS-обхід, фільтрація test-only директорій та обов'язковий Safety Gate при >15 підкаталогах",
+        "Адаптивне розбиття піддерев до 5 паралельних воркерів і чанкінг коду по ~1500 рядків",
+        "Збереження наявних нотаток розробників через merge-політику замість перезапису"
+      ]
+    },
+    {
+      "name": "Виявлення дрейфу документації (egm-drift-report)",
+      "summary": "Систематична звірка закомічених дизайн-документів і README.md із поточним вихідним кодом із формуванням датованого звіту розбіжностей.",
+      "howItWorks": "`skills/egm-drift-report/SKILL.md` послідовно обходить документи в цільовій теці, знаходить відповідні класи, моделі, структури й ендпоінти в коді та виявляє чотири типи розбіжностей: відсутні фічі, неповні моделі даних, спрощення/хардкод замість динамічної логіки та архітектурні відхилення. У файл `YYYY-MM-DD_DRIFT_REPORT.md` записуються лише реальні розбіжності (або \"No drift detected\"), щоб інженер вирішив, чи оновити документ, чи код.",
+      "files": [
+        "skills/egm-drift-report/SKILL.md",
+        "docs/designs/architecture.md"
+      ],
+      "highlights": [
+        "Фокус виключно на фактичних розбіжностях без зайвого опису збіжних частин",
+        "Перевірка 4 типів дрейфу: Missing Features, Incomplete Models, Logic Shortcuts, Architectural Divergence",
+        "Генерація датованого звіту YYYY-MM-DD_DRIFT_REPORT.md для подальшого тріажу"
+      ]
+    },
+    {
+      "name": "Мультихарнесна дистрибуція, відтворюване пакування та тестування (pack_plugin.py, tests/)",
+      "summary": "Нативна підтримка Antigravity, Claude Code, Codex, ChatGPT, Cursor, Windsurf, GitHub Copilot і OpenCode з єдиного джерела правди та суворою валідацією збірок.",
+      "howItWorks": "Кореневий `plugin.json` (v0.2.0) доповнюється адаптерами й маніфестами для конкретних середовищ (`.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `.windsurf/rules/egm.md`, `com.github.copilot/agents/egm.agent.md`, `openai/skills/egm-in-chat/SKILL.md`, `adapters/opencode/install.py`). Скрипт `scripts/pack_plugin.py` збирає відтворювані runtime-пакети й ZIP-архіви без dev-файлів, перевіряючи відсутність симлінків, заборонених хуків/MCP-залежностей і коректність посилань; якість контролюють тести `pytest` (`tests/unit/test_packaging.py`, `tests/unit/test_harnesses.py`) і сайт документації на Astro + Starlight (`site/package.json`).",
+      "files": [
+        "plugin.json",
+        ".claude-plugin/plugin.json",
+        ".codex-plugin/plugin.json",
+        ".cursor-plugin/plugin.json",
+        ".windsurf/rules/egm.md",
+        "com.github.copilot/agents/egm.agent.md",
+        "adapters/opencode/install.py",
+        "openai/skills/egm-in-chat/SKILL.md",
+        "scripts/pack_plugin.py",
+        "tests/unit/test_packaging.py",
+        "site/package.json"
+      ],
+      "highlights": [
+        "Встановлення однією командою в Antigravity (agy plugin install), Claude Code і Codex CLI",
+        "Відтворюваний білдер scripts/pack_plugin.py із перевіркою симлінків і маніфестів",
+        "Автоматизоване тестування маніфестів, лімітів завантаження скілів і трас харнесів на pytest"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Декларативний мультиагентний фреймворк із чотирьох слабкозв'язаних шарів: **Skills** (`skills/` — 8 оркестраційних воркфлоу), **Personas** (`agents/` — 10 ізольованих read-only та оркестраційних промптів), **Document Standards** (`resources/document_standards/` — 5 версіонованих рубрик + спільний протокол `resources/execution_instructions.md`) та **Living Documentation** (`docs/designs/`). Поверх спільного ядра накладено шар адаптерів для 8 AI-харнесів (Antigravity, Claude Code, Codex/ChatGPT, Cursor, Windsurf, Copilot, OpenCode), Python-інструментарій пакування й релізів (`scripts/`, `adapters/opencode/`, `tests/` на `pytest`/`ruff`) та сайт документації `egm.dev` на Astro 7 + Starlight.",
+    "entryPoints": [
+      {
+        "path": "plugin.json",
+        "role": "Портативний маніфест плагіна EGM (v0.2.0, Apache-2.0) із метаданими та розширенням com.openai."
+      },
+      {
+        "path": "skills/egm-brainstorm/SKILL.md",
+        "role": "Точка входу фази 1: інтерв'ювання ідеї, 7-лінзовий Goldfish shootdown і запис concepts_brief.md."
+      },
+      {
+        "path": "skills/egm-draft/SKILL.md",
+        "role": "Точка входу фази 2: покрокова компіляція техспецифікації в design_draft.md / docs/designs/."
+      },
+      {
+        "path": "skills/egm-review/SKILL.md",
+        "role": "Точка входу фази 3: оркестратор 5-етапного ізольованого Goldfish-рев'ю (Stages 5–9)."
+      },
+      {
+        "path": "skills/egm-bootstrap/SKILL.md",
+        "role": "Точка входу генерації контрактних README.md (Peanuts & Hay) для наявних кодових баз."
+      },
+      {
+        "path": "scripts/pack_plugin.py",
+        "role": "Скрипт відтворюваної збірки runtime-пакетів і ZIP-архівів плагіна під Claude та OpenAI/Codex."
+      }
+    ],
+    "components": [
+      {
+        "name": "Шар скілів і воркфлоу (skills/)",
+        "role": "8 декларативних скілів повного життєвого циклу специфікації та документації",
+        "files": [
+          "skills/egm-brainstorm/SKILL.md",
+          "skills/egm-draft/SKILL.md",
+          "skills/egm-review/SKILL.md",
+          "skills/egm-review-loop/SKILL.md",
+          "skills/egm-resolve/SKILL.md",
+          "skills/egm-bootstrap/SKILL.md",
+          "skills/egm-drift-report/SKILL.md",
+          "skills/egm-lite/SKILL.md"
+        ]
+      },
+      {
+        "name": "Шар Goldfish-персон (agents/)",
+        "role": "10 ізольованих stateless-персон для аудиту архітектури, стилю, готовності, синтезу та бутстрапу",
+        "files": [
+          "agents/zoom_out.md",
+          "agents/comprehension.md",
+          "agents/design_critic.md",
+          "agents/implementation_readiness.md",
+          "agents/codebase_details.md",
+          "agents/inventive_catalyst.md",
+          "agents/structural.md",
+          "agents/style.md",
+          "agents/synthesizer.md",
+          "agents/bootstrap_orchestrator.md"
+        ]
+      },
+      {
+        "name": "Стандарти документів і правила виконання (resources/)",
+        "role": "Версіоновані рубрики оцінювання й уніфіковані правила ізоляції субагентів",
+        "files": [
+          "resources/execution_instructions.md",
+          "resources/document_standards/zoom-out-standard.md",
+          "resources/document_standards/feature-spec-standard.md",
+          "resources/document_standards/implementation-readiness-standard.md",
+          "resources/document_standards/heilmeier-standard.md",
+          "resources/document_standards/re-implementation-standard.md"
+        ]
+      },
+      {
+        "name": "Адаптери харнесів і маніфести",
+        "role": "Упакування та налаштування плагіна під Claude Code, Codex, ChatGPT, Cursor, Windsurf, Copilot і OpenCode",
+        "files": [
+          "plugin.json",
+          ".claude-plugin/plugin.json",
+          ".codex-plugin/plugin.json",
+          ".cursor-plugin/plugin.json",
+          ".windsurf/rules/egm.md",
+          "com.github.copilot/agents/egm.agent.md",
+          "adapters/opencode/install.py",
+          "openai/skills/egm-in-chat/SKILL.md"
+        ]
+      },
+      {
+        "name": "Пакування, релізи та тестування",
+        "role": "Валідація цілісності плагіна, збірка дистрибутивів і регресійні тести на pytest",
+        "files": [
+          "scripts/pack_plugin.py",
+          "scripts/prepare_release.py",
+          "pyproject.toml",
+          "tests/unit/test_packaging.py",
+          "tests/unit/test_harnesses.py"
+        ]
+      },
+      {
+        "name": "Документація та сайт egm.dev",
+        "role": "Архітектурні специфікації самого EGM, матриця харнесів і портал на Astro + Starlight",
+        "files": [
+          "docs/designs/architecture.md",
+          "docs/harnesses.md",
+          "site/package.json"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Інженер запускає `/egm-brainstorm` (Elephant) для прояснення задачі; після фіксації гіпотези паралельний рій із 7 ізольованих Goldfish-лінз атакує слабкі місця, а узгоджений результат зберігається у `concepts_brief.md`.",
+      "`/egm-draft` перетворює бриф у техспецифікацію `docs/designs/<feature>.md`, зупиняючись після кожної секції для погодження з людиною (без модифікації робочого коду на фазах 1–4).",
+      "`/egm-review` знаходить межу між специфікацією (`FeatureRange`) і планом реалізації (`DetailedRange`), підтягує пов'язані локальні файли в `GoldfishContext` та проганяє документ через 5 етапів (Stages 5–9) свіжими read-only субагентами, пишучи звіти (`zoom_out_report.md`, `comprehension_report.md`, `critic_report.md`, `intermediate_zoom_out_report.md`, `implementation_readiness_report.md`).",
+      "Через `/egm-resolve` інженер приймає, оскаржує або відхиляє знахідки та вносить погоджені правки у специфікацію, після чого затверджений документ іде в PR і слугує контрактом для фази реалізації коду.",
+      "Під час розвитку проєкту `/egm-bootstrap` створює контрактні `README.md` по дереву коду, а `/egm-drift-report` звіряє закомічені специфікації з актуальним кодом у `YYYY-MM-DD_DRIFT_REPORT.md`."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Огляд моделі Elephant-Goldfish, команд швидкого старту та встановлення в усі підтримувані агенти"
+    },
+    {
+      "path": "plugin.json",
+      "role": "Портативний маніфест плагіна EGM (v0.2.0) зі спільною конфігурацією та метаданими для OpenAI"
+    },
+    {
+      "path": "docs/designs/architecture.md",
+      "role": "Специфікація архітектури, чотирьох шарів компонентів і 5-фазного життєвого циклу EGM"
+    },
+    {
+      "path": "docs/harnesses.md",
+      "role": "Матриця сумісності AI-харнесів, обмежень ізоляції субагентів та інструкцій встановлення"
+    },
+    {
+      "path": "resources/execution_instructions.md",
+      "role": "Спільні правила резолвінгу шляхів плагіна, Goldfish-ізоляції та обмежень чернеток і рев'ю"
+    },
+    {
+      "path": "skills/egm-brainstorm/SKILL.md",
+      "role": "Процес багатоетапного інтерв'ювання та 7-лінзового стрес-тесту концепції"
+    },
+    {
+      "path": "skills/egm-draft/SKILL.md",
+      "role": "Секційна компіляція концепт-брифу у формальну дизайн-специфікацію з паузами на фідбек"
+    },
+    {
+      "path": "skills/egm-review/SKILL.md",
+      "role": "Оркестратор 5-етапного рев'ю специфікації та плану реалізації ізольованими субагентами"
+    },
+    {
+      "path": "skills/egm-bootstrap/SKILL.md",
+      "role": "Рекурсивний генератор контрактних README.md (Peanuts & Hay) із BFS і адаптивним партиціонуванням"
+    },
+    {
+      "path": "skills/egm-drift-report/SKILL.md",
+      "role": "Детектор розбіжностей між закоміченою документацією та актуальним вихідним кодом"
+    },
+    {
+      "path": "agents/zoom_out.md",
+      "role": "Персона Skeptical Architect (Zoom Out Goldfish) для виявлення YAGNI та надлишкової складності"
+    },
+    {
+      "path": "scripts/pack_plugin.py",
+      "role": "Відтворюваний пакувальник runtime-бандлів і ZIP-дистрибутивів під Claude та OpenAI"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Agent Skills (SKILL.md)",
+      "Markdown / YAML Frontmatter",
+      "Python",
+      "Pytest",
+      "Ruff",
+      "Astro 7",
+      "Starlight",
+      "TypeScript"
+    ],
+    "runtimes": [
+      "Python 3 (scripts/tests)",
+      "Node.js >=22.23.4 (site/)"
+    ],
+    "packageManagers": [
+      "uv / pip (pyproject.toml)",
+      "npm (site/)"
+    ],
+    "services": [
+      "Antigravity CLI / IDE",
+      "Claude Code / Cowork",
+      "Codex CLI / ChatGPT",
+      "Cursor",
+      "Windsurf",
+      "GitHub Copilot",
+      "OpenCode"
+    ],
+    "envVars": []
+  }
+}
