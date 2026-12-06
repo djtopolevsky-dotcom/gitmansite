@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>topoteretes/cognee — опис функцій і архітектури</title>
+  <meta name="description" content="Open-source платформа довготривалої пам&#39;яті для AI-агентів на базі графів знань і векторного пошуку з локальним режимом без LLM-ключа та MCP-сервером" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="topoteretes/cognee — опис функцій і архітектури" />
+  <meta property="og:description" content="Open-source платформа довготривалої пам&#39;яті для AI-агентів на базі графів знань і векторного пошуку з локальним режимом без LLM-ключа та MCP-сервером" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/topoteretes-cognee/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/topoteretes-cognee/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="topoteretes/cognee — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Open-source платформа довготривалої пам&#39;яті для AI-агентів на базі графів знань і векторного пошуку з локальним режимом без LLM-ключа та MCP-сервером" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">AI-пам&#39;ять та графи знань</p>
+      <h1>topoteretes/cognee</h1>
+      <p class="lead">Open-source платформа довготривалої пам&#39;яті для AI-агентів на базі графів знань і векторного пошуку з локальним режимом без LLM-ключа та MCP-сервером</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Cognee - is a library for enriching LLM context with a semantic layer for better understanding and reasoning.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: Apache-2.0</span>
+        <span class="badge">★ 0</span>
+        <span class="badge">Гілка: main</span>
+        <span class="badge">Проаналізовано: 6 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/topoteretes/cognee" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://www.cognee.ai" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Cognee (v1.6.12, Python 3.10–3.14, Apache-2.0) — open-source рушій пам&#39;яті для AI-агентів, який перетворює документи, діалоги, репозиторії коду та зовнішні SaaS-джерела на постійний гібридний граф знань і векторне сховище. Система працює з коробки локально без API-ключа завдяки локальному екстрактору GLiNER, ембедингам `fastembed` на базі `onnxruntime` і вбудованим сховищам LadybugDB (граф), LanceDB (вектори) та SQLite, а для продакшн-навантажень масштабується на PostgreSQL/pgvector, Neo4j, Redis, FastAPI REST API, вебінтерфейс на Next.js 16 і окремий сервер `cognee-mcp` на базі FastMCP.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники AI-агентів і мультиагентних систем</li>
+            <li>Інженери RAG та графів знань (GraphRAG)</li>
+            <li>Команди, які будують корпоративну базу знань (Company Brain)</li>
+            <li>Користувачі Claude Code, Codex та IDE-агентів через MCP</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#ai-memory</span><span class="tag">#knowledge-graph</span><span class="tag">#graphrag</span><span class="tag">#vector-search</span><span class="tag">#mcp</span><span class="tag">#gliner</span><span class="tag">#lancedb</span><span class="tag">#ladybugdb</span><span class="tag">#fastapi</span><span class="tag">#python</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Memory-орієнтований V2 API (remember, recall, improve, forget) і локальний режим без LLM</h3>
+              </div>
+              <p>Єдиний інтерфейс для запису, пошуку, самовдосконалення й видалення пам&#39;яті агентів, який може працювати повністю локально на CPU без API-ключа.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Публічний пакет `cognee/__init__.py` поєднує класичний V1-конвеєр (`add` -&gt; `cognify` -&gt; `search`) та memory-орієнтований V2 API (`remember`, `recall`, `improve`, `forget`, `push`, `export`). За відсутності `LLM_API_KEY` конвеєр `cognify` автоматично підхоплює локальний екстрактор GLiNER (`cognee/tasks/graph/gliner_demo/extractor.py`) і локальні ембединги `fastembed` на `onnxruntime`, записуючи граф у LadybugDB, вектори в LanceDB і метадані в SQLite.</div>
+              <ul class="clean-list">
+                <li>Працює локально на CPU без LLM_API_KEY через GLiNER і fastembed</li>
+                <li>Підтримує постійну пам&#39;ять, сесійні записи (QAEntry, TraceEntry, FeedbackEntry) і фоновий інгест</li>
+                <li>Офіційний CLI cognee-cli з командами remember, recall та вбудованим demo без завантаження моделей</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/__init__.py" target="_blank" rel="noreferrer">cognee/__init__.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/v1/remember/remember.py" target="_blank" rel="noreferrer">cognee/api/v1/remember/remember.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/v1/cognify/cognify.py" target="_blank" rel="noreferrer">cognee/api/v1/cognify/cognify.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/v1/forget/forget.py" target="_blank" rel="noreferrer">cognee/api/v1/forget/forget.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/tasks/graph/gliner_demo/extractor.py" target="_blank" rel="noreferrer">cognee/tasks/graph/gliner_demo/extractor.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Гібридний пошук і маршрутизація запитів (SearchType та recall)</h3>
+              </div>
+              <p>Понад півтора десятка стратегій вилучення контексту — від гібридного Graph+Vector і темпорального переранжування до BM25, Cypher, SQL-агрегацій і агентного пошуку.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `cognee/api/v1/recall/recall.py` за відсутності явного `query_type` застосовує rule-based маршрутизатор без виклику LLM (`query_router.py`), підбираючи стратегію з `SearchType` (`HYBRID_COMPLETION`, `GRAPH_COMPLETION`, `GRAPH_COMPLETION_COT`, `RAG_COMPLETION`, `TEMPORAL`, `BROAD`, `AGENTIC_COMPLETION`, `CHUNKS`, `CHUNKS_LEXICAL`, `CODE`, `CODING_RULES`, `SKILLS`, `CYPHER`, `GRAPH_REPORT`). Реалізовано маркери часткової готовності пам&#39;яті (пошук по чанках, поки триває побудова графа), ретраї при порожньому результаті та контроль доступу на рівні датасетів.</div>
+              <ul class="clean-list">
+                <li>Автоматичний LLM-free роутинг запитів у recall() за типом запитання</li>
+                <li>Темпоральне переранжування за вузлами Timestamp та аналітичний режим BROAD поверх усього датасету</li>
+                <li>Захист довільних Cypher-запитів прапорцем ALLOW_CYPHER_QUERY</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/v1/recall/recall.py" target="_blank" rel="noreferrer">cognee/api/v1/recall/recall.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/v1/recall/query_router.py" target="_blank" rel="noreferrer">cognee/api/v1/recall/query_router.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/v1/search/search.py" target="_blank" rel="noreferrer">cognee/api/v1/search/search.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/modules/search/types/SearchType.py" target="_blank" rel="noreferrer">cognee/modules/search/types/SearchType.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Цикл самовдосконалення пам&#39;яті (improve), дистиляція сесій і вирішення конфліктів</h3>
+              </div>
+              <p>Багатоетапний фоновий процес, який переносить уроки із сесій у постійний граф, оновлює ваги зворотного зв&#39;язку та виявляє суперечності у фактах.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `cognee/api/v1/improve/improve.py` покроково виконує зареєстровані стадії (`cognee/modules/improve/stages.py`, `registry.py`) із водяними знаками (watermarks), блокуваннями на рівні датасету/сесії та контролем бюджету LLM. Стадії дистилюють сесійні Q&amp;A та трейси агентів (`session_distillation`), оновлюють `feedback_weights`, перевіряють конфлікти (`review_conflicts.py`, `list_conflicts` / `resolve_conflict`) і автоматично пропускають кроки, що вимагають LLM, у локальному безключовому режимі.</div>
+              <ul class="clean-list">
+                <li>Fail-open виконання стадій із захистом критичної стадії persist_session_qa від втрати даних</li>
+                <li>Watermark-відстеження, щоб не переобробляти вже перенесені сесійні записи</li>
+                <li>Декоратор @agent_memory для прозорого підключення пам&#39;яті до функцій агентів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/v1/improve/improve.py" target="_blank" rel="noreferrer">cognee/api/v1/improve/improve.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/modules/improve/stages.py" target="_blank" rel="noreferrer">cognee/modules/improve/stages.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/modules/improve/registry.py" target="_blank" rel="noreferrer">cognee/modules/improve/registry.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/modules/improve/review_conflicts.py" target="_blank" rel="noreferrer">cognee/modules/improve/review_conflicts.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/modules/agent_memory/decorator.py" target="_blank" rel="noreferrer">cognee/modules/agent_memory/decorator.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Детермінований граф коду, онтології та міграція пам&#39;яті</h3>
+              </div>
+              <p>Індексація репозиторіїв у граф символів і залежностей через enola-cli, прив&#39;язка до OWL/RDF-онтологій та імпорт пам&#39;яті з інших платформ.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Для кодових баз (`content_type=&quot;code&quot;`) конвеєр `cognee/tasks/code_graph/` (`code_repo.py`, `code_files.py`) будує детермінований граф символів і залежностей за допомогою `enola-cli`, доступний через `SearchType.CODE`. Модуль онтологій (`get_default_ontology_resolver.py`, `rdflib`, опційно `owlrl`) структурує сутності за доменною схемою, а підсистема міграції (`cognee/modules/migration/`) імпортує пам&#39;ять із `Mem0Source`, `ZepSource`/`GraphitiSource`, `LettaSource` та архівів `COGXArchiveSource`.</div>
+              <ul class="clean-list">
+                <li>Детермінований кодовий граф символів і залежностей на базі enola-cli</li>
+                <li>Підтримка доменних онтологій (RDFLib / OWL-RL) і кастомних DataPoint-моделей</li>
+                <li>Готові мігратори з Mem0, Zep/Graphiti, Letta та експорт/імпорт COGX-архівів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/tasks/code_graph/code_repo.py" target="_blank" rel="noreferrer">cognee/tasks/code_graph/code_repo.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/tasks/code_graph/code_files.py" target="_blank" rel="noreferrer">cognee/tasks/code_graph/code_files.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/modules/ontology/get_default_ontology_resolver.py" target="_blank" rel="noreferrer">cognee/modules/ontology/get_default_ontology_resolver.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/modules/migration/sources/base.py" target="_blank" rel="noreferrer">cognee/modules/migration/sources/base.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/modules/migration/cogx.py" target="_blank" rel="noreferrer">cognee/modules/migration/cogx.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Модульна мультибазова інфраструктура та інтеграції з джерелами даних</h3>
+              </div>
+              <p>Замінювані адаптери графових, векторних і реляційних БД, завантаження через dlt та вбудовані конектори до робочих сервісів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Інфраструктурний шар абстрагує три рівні сховищ: графове (`get_graph_engine.py`: LadybugDB за замовчуванням, Neo4j, Kuzu, Turso, Postgres), векторне (`create_vector_engine.py`: LanceDB за замовчуванням із обмеженою компакцією, pgvector, Turso) та реляційне (`get_relational_engine.py`: SQLite або PostgreSQL через SQLAlchemy + Alembic). FastAPI-сервер (`cognee/api/client.py`) підключає інтеграції Slack, GitHub, Linear, Notion, Gmail, Google Drive, Google Calendar і Dropbox (із шифруванням OAuth-токенів AES-256-GCM) та підтримує OpenTelemetry-трейсинг.</div>
+              <ul class="clean-list">
+                <li>Вбудований стек за замовчуванням (LadybugDB + LanceDB + SQLite) без зовнішніх БД</li>
+                <li>Продакшн-адаптери PostgreSQL/pgvector, Neo4j, Redis і Turso</li>
+                <li>Вбудовані конектори Slack, GitHub, Linear, Notion, Google Workspace, Dropbox і dlt</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/infrastructure/databases/graph/get_graph_engine.py" target="_blank" rel="noreferrer">cognee/infrastructure/databases/graph/get_graph_engine.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/infrastructure/databases/vector/create_vector_engine.py" target="_blank" rel="noreferrer">cognee/infrastructure/databases/vector/create_vector_engine.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/infrastructure/databases/relational/get_relational_engine.py" target="_blank" rel="noreferrer">cognee/infrastructure/databases/relational/get_relational_engine.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/client.py" target="_blank" rel="noreferrer">cognee/api/client.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/modules/observability/trace_context.py" target="_blank" rel="noreferrer">cognee/modules/observability/trace_context.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Окремий FastMCP-сервер, FastAPI REST API та вебстудія на Next.js 16</h3>
+              </div>
+              <p>Готовий MCP-сервер для підключення Claude Code, Codex та IDE-агентів, повноцінний REST API із правами доступу та візуалізація графа у вебзастонку.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `cognee-mcp/src/server.py` на базі `FastMCP` підтримує транспорти `stdio` та Streamable HTTP (`/mcp`, порт 8001 у `docker-compose.yml`) із захистом від DNS-rebinding (`HostOriginGuardMiddleware`), реєстром рівнів інструментів (`tool_registry.py`), підказками щодо виправлення конфігурації та спільним сховищем з основним FastAPI-сервером (порт 8000). Фронтенд `cognee-frontend` (Next.js 16, React 19, Mantine 8, `react-force-graph-2d`, D3) надає інтерфейс для перегляду графа знань, датасетів і налаштувань.</div>
+              <ul class="clean-list">
+                <li>Streamable HTTP (/mcp) та stdio у cognee-mcp із спільними Docker-томами пам&#39;яті</li>
+                <li>Захист Host/Origin guard і контроль доступу до локальних шляхів (ACCEPT_LOCAL_FILE_PATH)</li>
+                <li>Інтерактивна візуалізація графа знань у cognee-frontend на Next.js 16 + react-force-graph-2d</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee-mcp/src/server.py" target="_blank" rel="noreferrer">cognee-mcp/src/server.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee-mcp/src/tool_registry.py" target="_blank" rel="noreferrer">cognee-mcp/src/tool_registry.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee-mcp/src/cognee_client.py" target="_blank" rel="noreferrer">cognee-mcp/src/cognee_client.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/client.py" target="_blank" rel="noreferrer">cognee/api/client.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee-frontend/package.json" target="_blank" rel="noreferrer">cognee-frontend/package.json</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Модульна Python-платформа (`cognee`, `cognee_db_workers`, `cognee-mcp`, `cognee-frontend`, `cognee-connectors`, `cognee-integrations`) із трирівневим сховищем даних: графовою БД (LadybugDB / Neo4j / Kuzu / Turso), векторною БД (LanceDB / pgvector / Turso) та реляційною БД (SQLite / PostgreSQL + Alembic), плюс опційним кешем сесій у Redis або FakeRedis. Операції `remember`, `cognify`, `recall` і `improve` побудовані як асинхронні конвеєри задач (`cognee/modules/pipelines/` та `cognee/tasks/`) і доступні через Python SDK, `cognee-cli`, FastAPI REST API і FastMCP-сервер.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/__init__.py" target="_blank" rel="noreferrer">cognee/__init__.py</a></td><td>Публічний Python SDK (remember, recall, improve, forget, add, cognify, search, agent_memory, migration, visualize).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/client.py" target="_blank" rel="noreferrer">cognee/api/client.py</a></td><td>HTTP-сервер FastAPI (порт 8000): маршрути V1/V2 API, автентифікація, інтеграції (Slack, GitHub, Linear, Notion, Google, Dropbox), міграції та graceful drain фонових задач.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/cli/_cognee.py" target="_blank" rel="noreferrer">cognee/cli/_cognee.py</a></td><td>Точка входу консольної утиліти cognee-cli (команди remember, recall, add, cognify, search, demo, запуск UI).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee-mcp/src/server.py" target="_blank" rel="noreferrer">cognee-mcp/src/server.py</a></td><td>MCP-сервер на FastMCP (stdio або Streamable HTTP /mcp) із реєстром інструментів і захистом від DNS-rebinding.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a></td><td>Контейнерна оркестрація основного API-сервісу cognee (8000), профілю mcp (cognee-mcp, 8001) і опційних зовнішніх БД зі спільними томами пам&#39;яті.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Публічний API пам&#39;яті (V1 + V2)</strong>
+              <p style="margin-top:6px">Запис, інгест, пошук, цикл самовдосконалення та видалення датасетів і сесійних записів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/__init__.py" target="_blank" rel="noreferrer">cognee/__init__.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/v1/remember/remember.py" target="_blank" rel="noreferrer">cognee/api/v1/remember/remember.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/v1/recall/recall.py" target="_blank" rel="noreferrer">cognee/api/v1/recall/recall.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/v1/improve/improve.py" target="_blank" rel="noreferrer">cognee/api/v1/improve/improve.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/v1/cognify/cognify.py" target="_blank" rel="noreferrer">cognee/api/v1/cognify/cognify.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Конвеєри екстракції графа, коду й онтологій</strong>
+              <p style="margin-top:6px">Побудова графа знань через LLM або локальний GLiNER, детермінований граф коду enola-cli і прив&#39;язка онтологій</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/tasks/graph/extract_graph_and_summarize.py" target="_blank" rel="noreferrer">cognee/tasks/graph/extract_graph_and_summarize.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/tasks/graph/gliner_demo/extractor.py" target="_blank" rel="noreferrer">cognee/tasks/graph/gliner_demo/extractor.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/tasks/code_graph/code_repo.py" target="_blank" rel="noreferrer">cognee/tasks/code_graph/code_repo.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/modules/ontology/get_default_ontology_resolver.py" target="_blank" rel="noreferrer">cognee/modules/ontology/get_default_ontology_resolver.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Пошук, маршрутизація та агентна пам&#39;ять</strong>
+              <p style="margin-top:6px">Rule-based вибір стратегії SearchType, дистиляція сесій, розв&#39;язання конфліктів і @agent_memory</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/v1/recall/query_router.py" target="_blank" rel="noreferrer">cognee/api/v1/recall/query_router.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/modules/search/types/SearchType.py" target="_blank" rel="noreferrer">cognee/modules/search/types/SearchType.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/modules/agent_memory/decorator.py" target="_blank" rel="noreferrer">cognee/modules/agent_memory/decorator.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/modules/improve/stages.py" target="_blank" rel="noreferrer">cognee/modules/improve/stages.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Трирівнева інфраструктура сховищ</strong>
+              <p style="margin-top:6px">Фабрики та кешування рушіїв для графа (LadybugDB/Neo4j), векторів (LanceDB/pgvector), SQLite/PostgreSQL та сесій</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/infrastructure/databases/graph/get_graph_engine.py" target="_blank" rel="noreferrer">cognee/infrastructure/databases/graph/get_graph_engine.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/infrastructure/databases/vector/create_vector_engine.py" target="_blank" rel="noreferrer">cognee/infrastructure/databases/vector/create_vector_engine.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/infrastructure/databases/relational/get_relational_engine.py" target="_blank" rel="noreferrer">cognee/infrastructure/databases/relational/get_relational_engine.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/infrastructure/session/get_session_manager.py" target="_blank" rel="noreferrer">cognee/infrastructure/session/get_session_manager.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>REST API, CLI, MCP-сервер і Web UI</strong>
+              <p style="margin-top:6px">Зовнішні точки доступу для вебзастосунку, CLI-скриптів та AI-агентів через FastAPI, FastMCP і Next.js</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/client.py" target="_blank" rel="noreferrer">cognee/api/client.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/cli/_cognee.py" target="_blank" rel="noreferrer">cognee/cli/_cognee.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee-mcp/src/server.py" target="_blank" rel="noreferrer">cognee-mcp/src/server.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee-frontend/package.json" target="_blank" rel="noreferrer">cognee-frontend/package.json</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Міграція пам&#39;яті та спостережуваність</strong>
+              <p style="margin-top:6px">Імпорт пам&#39;яті з Mem0/Zep/Letta/COGX і OpenTelemetry-трейсинг операцій</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/modules/migration/sources/base.py" target="_blank" rel="noreferrer">cognee/modules/migration/sources/base.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/modules/migration/cogx.py" target="_blank" rel="noreferrer">cognee/modules/migration/cogx.py</a><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/modules/observability/trace_context.py" target="_blank" rel="noreferrer">cognee/modules/observability/trace_context.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Текст, файли (PDF/Office/HTML/Markdown), кодовий репозиторій, сесійні Q&amp;A або зовнішні джерела надходять через `cognee.remember()` / `add()`, `cognee-cli`, FastAPI або `cognee-mcp`.</li>
+            <li>Конвеєр `cognify` класифікує документи, розбиває їх на чанки, індексує вектори через `fastembed` або налаштований провайдер ембедингів і будує граф сутностей та зв&#39;язків через локальний GLiNER або LLM (або граф символів через `enola-cli` для коду).</li>
+            <li>Вузли `DataPoint` і зв&#39;язки записуються у графову БД (LadybugDB за замовчуванням), векторні колекції — у LanceDB, а метадані датасетів, дозволи та статуси пайплайнів — у SQLite або PostgreSQL.</li>
+            <li>Під час `recall()` або `search()` маршрутизатор обирає стратегію `SearchType`, поєднує векторний і лексичний пошук з обходом графа (та опційно темпоральним переранжуванням або SQL/Cypher) і повертає доказові фрагменти чи відповідь LLM.</li>
+            <li>Цикл `improve()` за watermark-мітками переносить сесійні діалоги та трейси агентів у постійний граф, оновлює ваги за зворотним зв&#39;язком і виявляє конфлікти фактів.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/__init__.py" target="_blank" rel="noreferrer">cognee/__init__.py</a></td><td>Головна точка входу Python SDK з експортом V1/V2 API, візуалізації, міграцій і трейсингу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/client.py" target="_blank" rel="noreferrer">cognee/api/client.py</a></td><td>FastAPI REST-сервер із роутерами, автентифікацією, інтеграціями та керуванням життєвим циклом</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/v1/remember/remember.py" target="_blank" rel="noreferrer">cognee/api/v1/remember/remember.py</a></td><td>Універсальна операція запису пам&#39;яті (текст, файли, код, скіли, сесійні записи) з фоновим режимом</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/v1/recall/recall.py" target="_blank" rel="noreferrer">cognee/api/v1/recall/recall.py</a></td><td>Інтелектуальне вилучення пам&#39;яті з автоматичним роутингом стратегій і діагностикою готовності графа</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/v1/improve/improve.py" target="_blank" rel="noreferrer">cognee/api/v1/improve/improve.py</a></td><td>Оркестратор циклу самовдосконалення пам&#39;яті з блокуваннями та контролем стадій</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/api/v1/cognify/cognify.py" target="_blank" rel="noreferrer">cognee/api/v1/cognify/cognify.py</a></td><td>Конвеєр перетворення сирих даних у чанки, ембединги та структурований граф знань</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/modules/search/types/SearchType.py" target="_blank" rel="noreferrer">cognee/modules/search/types/SearchType.py</a></td><td>Перелік і специфікація всіх стратегій пошуку (Hybrid, Graph, Temporal, Broad, Code, Cypher, Agentic)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/tasks/graph/gliner_demo/extractor.py" target="_blank" rel="noreferrer">cognee/tasks/graph/gliner_demo/extractor.py</a></td><td>Локальний безключовий екстрактор сутностей та зв&#39;язків на базі GLiNER</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/tasks/code_graph/code_repo.py" target="_blank" rel="noreferrer">cognee/tasks/code_graph/code_repo.py</a></td><td>Конвеєр побудови детермінованого графа кодового репозиторію на основі enola-cli</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/infrastructure/databases/graph/get_graph_engine.py" target="_blank" rel="noreferrer">cognee/infrastructure/databases/graph/get_graph_engine.py</a></td><td>Фабрика графових рушіїв (LadybugDB, Neo4j, Kuzu, Turso, Postgres) із безпечним кешуванням</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee/infrastructure/databases/vector/create_vector_engine.py" target="_blank" rel="noreferrer">cognee/infrastructure/databases/vector/create_vector_engine.py</a></td><td>Фабрика векторних рушіїв (LanceDB, pgvector, Turso) та ініціалізація ембедингів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/topoteretes/cognee/blob/main/cognee-mcp/src/server.py" target="_blank" rel="noreferrer">cognee-mcp/src/server.py</a></td><td>MCP-сервер на FastMCP зі Streamable HTTP (/mcp) та stdio для інтеграції з IDE й AI-агентами</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">FastAPI</span> <span class="badge badge-accent" style="margin:2px">SQLAlchemy</span> <span class="badge badge-accent" style="margin:2px">Alembic</span> <span class="badge badge-accent" style="margin:2px">Pydantic</span> <span class="badge badge-accent" style="margin:2px">LiteLLM</span> <span class="badge badge-accent" style="margin:2px">FastEmbed</span> <span class="badge badge-accent" style="margin:2px">ONNX Runtime</span> <span class="badge badge-accent" style="margin:2px">GLiNER</span> <span class="badge badge-accent" style="margin:2px">FastMCP</span> <span class="badge badge-accent" style="margin:2px">Next.js 16</span> <span class="badge badge-accent" style="margin:2px">React 19</span> <span class="badge badge-accent" style="margin:2px">dlt</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python &gt;=3.10,&lt;3.15</code> <code>Node.js &gt;=20.9 (cognee-frontend)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>uv</code> <code>pip</code> <code>npm (cognee-frontend)</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">LadybugDB (embedded graph)</span> <span class="badge badge-sky" style="margin:2px">LanceDB (embedded vector)</span> <span class="badge badge-sky" style="margin:2px">SQLite (embedded relational)</span> <span class="badge badge-sky" style="margin:2px">PostgreSQL + pgvector (optional)</span> <span class="badge badge-sky" style="margin:2px">Neo4j (optional)</span> <span class="badge badge-sky" style="margin:2px">Redis (optional)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>LLM_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>LLM_PROVIDER</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>LLM_MODEL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>LLM_ENDPOINT</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DB_PROVIDER</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>DB_NAME</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>GRAPH_DATABASE_PROVIDER</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>VECTOR_DB_PROVIDER</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>ALLOW_CYPHER_QUERY</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>REQUIRE_AUTHENTICATION</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>ENABLE_BACKEND_ACCESS_CONTROL</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>HASH_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>JWT_LIFETIME_SECONDS</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>COGNEE_CLOUD_API_URL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>COGNEE_CLOUD_AUTH_TOKEN</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>ENV</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: topoteretes/cognee (main)</span>
+      <span>Останній коміт: 6 груд. 2026 р. · Зібрано: 6 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

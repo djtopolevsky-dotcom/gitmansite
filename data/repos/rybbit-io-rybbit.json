@@ -1,0 +1,433 @@
+{
+  "slug": "rybbit-io-rybbit",
+  "repo": {
+    "fullName": "rybbit-io/rybbit",
+    "owner": "rybbit-io",
+    "name": "rybbit",
+    "url": "https://github.com/rybbit-io/rybbit",
+    "homepage": "https://rybbit.com",
+    "description": "🐸 Rybbit - open-source and privacy-friendly alternative to Google Analytics that is 10x more intuitive.",
+    "language": "TypeScript",
+    "license": "AGPL-3.0",
+    "stars": 13417,
+    "topics": [
+      "analytics",
+      "google-analytics",
+      "product-analytics",
+      "web-analytics"
+    ],
+    "defaultBranch": "master",
+    "commit": "333fd111385d265c6cc7784b97a0aa3aa3e39f45",
+    "pushedAt": "2026-12-04T00:45:26Z",
+    "analyzedAt": "2026-12-06T13:35:00.000Z"
+  },
+  "summary": {
+    "headline": "Open-source веб- і продуктова аналітика без cookie на ClickHouse, Fastify та Next.js із записами сесій, антибот-фільтрацією, A/B-експериментами та MCP-сервером",
+    "overview": "Rybbit — self-hosted і privacy-first альтернатива Google Analytics у форматі TypeScript-монорепозиторію на pnpm (`server`, `client`, `shared`, `react-native`, `docs`). Серверна частина на Fastify 5 поєднує ClickHouse для високошвидкісного зберігання подій і реплеїв, PostgreSQL 17 через Drizzle ORM для сайтів, організацій та експериментів і Redis 8 для сесій, лімітів запитів та антибот-лічильників, а інтерфейс на Next.js 16 підтримує 12 мов (включно з українською). Платформа працює без cookie завдяки хешованій ідентифікації з опційною добовою сіллю, підтримує записи сесій rrweb, Web Vitals, воронки, шляхи користувачів, ретеншн, байєсівські A/B-експерименти та feature flags, ізольований SQL-редактор, інтеграцію з Google Search Console і stateless Streamable HTTP MCP-ендпоінт для AI-агентів.",
+    "category": "Веб- і продуктова аналітика",
+    "audience": [
+      "SaaS-команди та продуктові аналітики",
+      "Веброзробники, які шукають self-hosted альтернативу Google Analytics",
+      "Інженери даних та DevOps-команди для приватної аналітики без cookie",
+      "Маркетологи й SEO-фахівці з інтеграцією Google Search Console",
+      "Команди, що підключають AI-агентів до аналітики через MCP"
+    ],
+    "tags": [
+      "web-analytics",
+      "product-analytics",
+      "clickhouse",
+      "session-replay",
+      "privacy-first",
+      "bot-detection",
+      "ab-testing",
+      "feature-flags",
+      "mcp",
+      "self-hosted"
+    ]
+  },
+  "features": [
+    {
+      "name": "Трекер без cookie, автозбір подій і Web Vitals",
+      "summary": "Легкий клієнтський скрипт із нейтральними шляхами проти адблокерів, чергою викликів до ініціалізації та автотрекінгом SPA-навігації, кліків, копіювання, форм, JS-помилок і Core Web Vitals.",
+      "howItWorks": "Бекенд роздає зібрані через esbuild і terser скрипти за нейтральними URL `/api/script.js`, `/api/replay.js` (`rrweb.min.js`) та `/api/metrics.js` (`web-vitals.iife.js`) із кешуванням (`1h` / `1d`). Скрипт у `server/src/analytics-script/index.ts` перевіряє opt-out через `window.__RYBBIT_OPTOUT__` або `localStorage`, буферизує ранні виклики `window.rybbit.*` у чергу до завантаження конфігурації сайту, відстежує `data-rybbit-event` / `data-rybbit-prop-*`, глобальні `error` / `unhandledrejection` та модулі кліків, форм, копіювання і Web Vitals; для мобільних застосунків передбачено пакет `react-native/index.js`.",
+      "files": [
+        "server/src/analytics-script/index.ts",
+        "server/src/analytics-script/tracking.ts",
+        "server/src/analytics-script/webVitals.ts",
+        "server/src/analytics-script/build.js",
+        "react-native/index.js"
+      ],
+      "highlights": [
+        "Нейтральні URL (/api/script.js, /api/replay.js, /api/metrics.js) із Cache-Control кешуванням",
+        "Opt-out, черга ранніх викликів та декларативний трекінг через data-rybbit-event",
+        "Окремий мобільний SDK у пакеті react-native/"
+      ]
+    },
+    {
+      "name": "Приватна ідентифікація та батч-інгест подій у ClickHouse",
+      "summary": "П'ятиетапний конвеєр прийому подій із виключеннями сайту, хешуванням відбитка з добовою UTC-сіллю, гео/ASN-збагаченням MaxMind і пакетним записом у ClickHouse.",
+      "howItWorks": "`POST /api/track` (`trackEvent.ts`) валідує payload через Zod і передає його в `ingestEvent.ts`, який суворо по черзі виконує: (1) перевірку правил виключення сайту (IP, хости, шляхи, query-параметри, UA, ASN), (2) перевірку квот тарифу, (3) антибот-двигун, (4) формування анонімного `user_id` у `UserIdService` (усічений SHA-256 із групуванням datacenter-IP, нормалізацією версій User-Agent та опційною добовою сіллю від `BETTER_AUTH_SECRET`) й оновлення сесії в Redis, (5) додавання до `PageviewQueue`. Черга раз на 1000 мс (або при 5000 подіях) збагачує батч локальними базами MaxMind GeoIP2/ASN і записує в таблицю ClickHouse `events` із `timestamp_ms DateTime64(3, 'UTC')`.",
+      "files": [
+        "server/src/services/tracker/trackEvent.ts",
+        "server/src/services/tracker/ingestEvent.ts",
+        "server/src/services/tracker/pageviewQueue.ts",
+        "server/src/services/userId/userIdService.ts",
+        "server/src/db/clickhouse/schema/core.ts"
+      ],
+      "highlights": [
+        "Батчевий запис у ClickHouse (до 5000 подій / 1 с) із graceful drain при завершенні процесу",
+        "Нормалізація версій браузера в User-Agent і добова ротація солі за UTC-днем події",
+        "Колонка timestamp_ms з точністю до мілісекунд у UTC для точних воронок і атрибуції входу/виходу"
+      ]
+    },
+    {
+      "name": "Багаторівневе виявлення й аудит бот-трафіку",
+      "summary": "Комбінована антибот-система (клієнтські сигнали, сигнатури UA, евристика заголовків, ASN дата-центрів і Redis-лічильники аномалій) із shadow-режимом спостереження.",
+      "howItWorks": "`checkBotBlocking` поєднує бітову маску клієнтських сигналів (`botSignals.ts` і спільний контракт `shared/src/botSignalContract.ts`), класифікацію User-Agent, аналіз HTTP-заголовків (`headerHeuristics.ts`), довідники ASN хостинг-провайдерів та поведінкові лічильники аномалій у Redis (`anomalyScorer.ts`). Якщо на сайті увімкнено `blockBots`, виявлені боти потрапляють в аудит-таблицю `bot_events`; якщо блокування вимкнене або правило працює в shadow-режимі — подія лишається в аналітиці, але дзеркалюється в `bot_observations` для оцінки ефективності.",
+      "files": [
+        "server/src/services/tracker/botBlocking/index.ts",
+        "server/src/services/tracker/botBlocking/anomalyScorer.ts",
+        "server/src/services/tracker/botBlocking/headerHeuristics.ts",
+        "server/src/analytics-script/botSignals.ts",
+        "shared/src/botSignalContract.ts"
+      ],
+      "highlights": [
+        "Shadow-таблиця bot_observations для безпечної оцінки правил без втрати трафіку",
+        "Атрибуція операторів ботів, ASN-провайдерів і конкретних причин спрацювання аномалій",
+        "Автоматичний пропуск браузерних евристик для мобільних SDK"
+      ]
+    },
+    {
+      "name": "Записи сесій (Session Replay) на базі rrweb",
+      "summary": "Запис DOM-взаємодій користувачів із корекцією зсуву клієнтських годинників, контролем бюджету розміру сесії та підтримкою зберігання в ClickHouse або Cloudflare R2.",
+      "howItWorks": "Клієнтський модуль `sessionReplay.ts` динамічно підвантажує `/api/replay.js` і відправляє пакети rrweb-подій. На бекенді `SessionReplayIngestService` вирівнює часові мітки через `correctReplayClockSkew`, відтворює ідентичний анонімний відбиток відвідувача, прив'язує батч до аналітичної сесії без штучного подовження її тривалості (і сигналізує `needsFullSnapshot` для нових сесій), контролює квоту розміру сесії та зберігає фрагменти для відтворення в інтерфейсі через `rrweb-player`.",
+      "files": [
+        "server/src/analytics-script/sessionReplay.ts",
+        "server/src/services/replay/sessionReplayIngestService.ts",
+        "server/src/services/replay/sessionReplayQueryService.ts"
+      ],
+      "highlights": [
+        "Корекція клієнтського clock skew перед партиціонуванням і застосуванням TTL",
+        "Синхронізація з аналітичною сесією без її штучного продовження фоновими DOM-змінами",
+        "Автоматичний запит нового FullSnapshot при старті нової сесії"
+      ]
+    },
+    {
+      "name": "Воронки, шляхи, A/B-експерименти, Feature Flags та ізольований SQL",
+      "summary": "Повний набір продуктової аналітики — воронки, ретеншн, цілі, шляхи користувачів, Google Search Console, прапорці функцій, байєсівські A/B-тести та ізольований SQL-редактор.",
+      "howItWorks": "REST API у `server/src/api/routes.ts` реалізує дашборди, воронки, шляхи, ретеншн, відстеження помилок, PDF-звіти, Google Search Console, оцінку feature flags (`api/featureFlags`) і A/B-експерименти, де `shared/src/experimentStats.ts` обчислює ймовірність перемоги над контролем, 95% інтервал відносного lift і expected loss через бета-апостеріорний розподіл. Для довільних SQL-запитів (`runCustomQuery.ts` і AI-генератор `generateCustomQuery.ts`) використовується ізольований ClickHouse-користувач `rybbit_query` (`queryUser.ts`) із row-policy за `site_id`, режимом `readonly` та жорсткими лімітами пам'яті, часу й рядків.",
+      "files": [
+        "server/src/api/routes.ts",
+        "server/src/api/analytics/runCustomQuery.ts",
+        "server/src/api/analytics/generateCustomQuery.ts",
+        "server/src/db/clickhouse/queryUser.ts",
+        "server/src/api/featureFlags/index.ts",
+        "server/src/api/experiments/index.ts",
+        "shared/src/experimentStats.ts"
+      ],
+      "highlights": [
+        "Ізольований ClickHouse-користувач rybbit_query з row-policy та обмеженнями ресурсів",
+        "Байєсівський аналіз A/B-експериментів (chance to beat control, 95% lift interval, expected loss)",
+        "Інтеграція з Google Search Console, кастомні дашборди та 12 мов інтерфейсу (включно з українською)"
+      ]
+    },
+    {
+      "name": "Stateless MCP-сервер для AI-агентів",
+      "summary": "Вбудований Streamable HTTP MCP-ендпоінт із OAuth/API-key автентифікацією та прозорим делегуванням ролей для запиту аналітики й керування сайтами з AI-клієнтів.",
+      "howItWorks": "`POST /api/mcp` (`server/src/mcp/index.ts`) піднімає свіжий stateless `McpServer` + `StreamableHTTPServerTransport` на кожен запит, забезпечуючи горизонтальне масштабування без стану сесії. Підтримуються OAuth discovery метадані (`wellKnown.ts`, RFC 8414 / RFC 9728 через Better Auth MCP) і Bearer API-ключі; виклики інструментів проксіюються in-process до наявних REST-маршрутів Fastify, успадковуючи всі перевірки ролей (`viewer`–`owner`), скоупів і Redis rate-limitів.",
+      "files": [
+        "server/src/mcp/index.ts",
+        "server/src/mcp/wellKnown.ts",
+        "server/src/index.ts"
+      ],
+      "highlights": [
+        "Stateless Streamable HTTP на POST /api/mcp без потреби у sticky-сесіях",
+        "Підтримка OAuth 2.0 discovery (RFC 8414 / RFC 9728) і стандартних Bearer API-ключів",
+        "Повне успадкування RBAC-ролей, скоупів і rate-limitів основного REST API"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Монорепозиторій на pnpm (`server`, `client`, `shared`, `react-native`, `docs`), що розгортається через Docker Compose разом із ClickHouse (події, реплеї, аудит ботів), PostgreSQL 17 (користувачі, організації, сайти, цілі, прапорці функцій, експерименти через Drizzle ORM), Redis 8 (сесії, ліміти запитів, лічильники бот-аномалій, вибори лідерів кластера) і Caddy як зворотним проксі з автоматичним HTTPS. Бекенд на Fastify 5 підтримує багатопроцесний кластер (`CLUSTER_WORKERS`) з IPC-синхронізацією квот від primary-процесу до воркерів.",
+    "entryPoints": [
+      {
+        "path": "server/src/cluster.ts",
+        "role": "Точка входу кластера Node.js: ініціалізує ClickHouse і PostgreSQL, запускає cron-завдання на primary-процесі та форкає воркери з IPC-синхронізацією лімітів."
+      },
+      {
+        "path": "server/src/index.ts",
+        "role": "HTTP-сервер Fastify 5 (порт 3001): налаштовує CORS, per-route rate limiting у Redis, Better Auth, OAuth well-known, видачу трекер-скриптів, /api/track, /api/identify, REST і MCP API."
+      },
+      {
+        "path": "server/src/analytics-script/index.ts",
+        "role": "Клієнтський трекер-скрипт (script.js), який підключається на відстежувані сайти та керує чергами подій, автотрекінгом, Web Vitals і session replay."
+      },
+      {
+        "path": "client/src/app/layout.tsx",
+        "role": "Кореневий App Router layout вебінтерфейсу на Next.js 16 + React 19 із next-intl (12 мов, включно з українською) та провайдерами стану."
+      },
+      {
+        "path": "docker-compose.yml",
+        "role": "Оркестрація self-hosted і продакшн стеку: ClickHouse, PostgreSQL 17, Redis 8, backend, frontend та опційний Caddy (профіль with-webserver)."
+      }
+    ],
+    "components": [
+      {
+        "name": "Клієнтський трекер і мобільний SDK",
+        "role": "Збирає перегляди, кастомні події, кліки, форми, помилки, Web Vitals, сигнали антиботу й DOM-реплеї без cookie",
+        "files": [
+          "server/src/analytics-script/index.ts",
+          "server/src/analytics-script/tracking.ts",
+          "server/src/analytics-script/botSignals.ts",
+          "server/src/analytics-script/sessionReplay.ts",
+          "react-native/index.js"
+        ]
+      },
+      {
+        "name": "Конвеєр інгесту подій і антибот-двигун",
+        "role": "Валідує вхідний трафік, фільтрує виключення сайту та ботів, формує анонімні відбитки й батчами пише події",
+        "files": [
+          "server/src/services/tracker/trackEvent.ts",
+          "server/src/services/tracker/ingestEvent.ts",
+          "server/src/services/tracker/pageviewQueue.ts",
+          "server/src/services/userId/userIdService.ts",
+          "server/src/services/tracker/botBlocking/index.ts"
+        ]
+      },
+      {
+        "name": "Сховище даних (ClickHouse + PostgreSQL + Redis)",
+        "role": "Зберігає часові ряди подій, реплеї та аудит ботів у ClickHouse, конфігурацію й білінг у PostgreSQL, а оперативний стан у Redis",
+        "files": [
+          "server/src/db/clickhouse/clickhouse.ts",
+          "server/src/db/clickhouse/schema/core.ts",
+          "server/src/db/clickhouse/queryUser.ts",
+          "server/src/db/postgres/schema.ts"
+        ]
+      },
+      {
+        "name": "Аналітичний REST API, SQL та MCP-сервер",
+        "role": "Надає агреговані звіти, воронки, експерименти, ізольований SQL, session replay API та інтерфейс для AI-агентів",
+        "files": [
+          "server/src/api/routes.ts",
+          "server/src/api/analytics/runCustomQuery.ts",
+          "server/src/mcp/index.ts",
+          "server/src/services/replay/sessionReplayIngestService.ts"
+        ]
+      },
+      {
+        "name": "Вебдашборд (Next.js 16)",
+        "role": "Інтерактивні графіки, глобус, реплеї сесій, SQL-редактор та налаштування сайтів і команд",
+        "files": [
+          "client/src/app/layout.tsx",
+          "client/src/app/[site]/layout.tsx",
+          "client/src/app/[site]/page.tsx"
+        ]
+      },
+      {
+        "name": "Спільні контракти й статистика (@rybbit/shared)",
+        "role": "Спільні типи, контракти бот-сигналів і байєсівська математика A/B-експериментів між клієнтом і сервером",
+        "files": [
+          "shared/src/experimentStats.ts",
+          "shared/src/botSignalContract.ts"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Браузер підвантажує `/api/script.js` (і за потреби `/api/replay.js` чи `/api/metrics.js`), збирає перегляди сторінок, кліки, помилки, Web Vitals і сигнали антиботу та надсилає їх на `POST /api/track` (або батчі rrweb на replay-ендпоінт).",
+      "`trackEvent.ts` валідує payload через Zod, а `ingestEvent.ts` послідовно застосовує правила виключення сайту, перевірку квот і багаторівневий аналіз ботів (UA, заголовки, клієнтські сигнали, ASN, Redis-аномалії).",
+      "`UserIdService` формує анонімний SHA-256 відбиток (із бакетуванням datacenter-IP, нормалізацією версії UA і опційною добовою UTC-сіллю), а `sessionsService` оновлює стан сесії в Redis.",
+      "Чисті події буферизуються в `PageviewQueue`, збагачуються геолокацією та ASN через локальні бази MaxMind GeoLite2 і раз на секунду (або по 5000 записів) пакетно вставляються в ClickHouse (`events`); заблоковані або спостережувані боти пишуться в `bot_events` / `bot_observations`.",
+      "Вебдашборд на Next.js (`client/src/app/[site]/`) та AI-агенти через `POST /api/mcp` запитують агрегації, воронки, реплеї, результати A/B-тестів і ізольовані SQL-запити (`rybbit_query`) поверх ClickHouse і PostgreSQL."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "server/src/cluster.ts",
+      "role": "Кластерний запуск Node.js, ініціалізація БД на primary-процесі, cron-задачі та IPC-обмін станом квот із воркерами"
+    },
+    {
+      "path": "server/src/index.ts",
+      "role": "Ініціалізація Fastify 5, CORS, Redis rate limiter, Better Auth, MCP, роздача трекера і точки прийому подій"
+    },
+    {
+      "path": "server/src/api/routes.ts",
+      "role": "Реєстр усіх REST-маршрутів: аналітика, воронки, цілі, експерименти, feature flags, GSC, реплеї, сайти та адміністрування"
+    },
+    {
+      "path": "server/src/analytics-script/index.ts",
+      "role": "Точка входу клієнтського трекер-скрипта, черга викликів, opt-out, автотрекінг та ініціалізація модулів"
+    },
+    {
+      "path": "server/src/services/tracker/ingestEvent.ts",
+      "role": "5-етапний конвеєр обробки подій: виключення сайту, квоти, антибот, ідентифікація та постановка в чергу"
+    },
+    {
+      "path": "server/src/services/tracker/pageviewQueue.ts",
+      "role": "Пакетний буфер запису подій у ClickHouse (до 5000 записів або раз на 1000 мс) із MaxMind GeoIP2/ASN-збагаченням"
+    },
+    {
+      "path": "server/src/services/userId/userIdService.ts",
+      "role": "Генерація приватного SHA-256 ідентифікатора відвідувача без cookie з бакетуванням IP і опційною добовою UTC-сіллю"
+    },
+    {
+      "path": "server/src/services/tracker/botBlocking/index.ts",
+      "role": "Оркестрація антибот-шарів (UA, заголовки, клієнтські сигнали, ASN, Redis-аномалії) та shadow-спостереження"
+    },
+    {
+      "path": "server/src/db/clickhouse/schema/core.ts",
+      "role": "Схема та міграції базових таблиць ClickHouse (`events`, `bot_events`, `bot_observations`) з UTC-мітками"
+    },
+    {
+      "path": "server/src/api/analytics/runCustomQuery.ts",
+      "role": "Виконання користувацьких SQL-запитів через ізольованого ClickHouse-користувача `rybbit_query` із row-policy за `site_id`"
+    },
+    {
+      "path": "server/src/mcp/index.ts",
+      "role": "Stateless Streamable HTTP MCP-сервер на `POST /api/mcp` з OAuth/API-key перевіркою та in-process викликом REST API"
+    },
+    {
+      "path": "docker-compose.yml",
+      "role": "Конфігурація розгортання ClickHouse, PostgreSQL, Redis, бекенду, фронтенду та зворотного проксі Caddy"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "Node.js",
+      "Fastify 5",
+      "Next.js 16",
+      "React 19",
+      "Tailwind CSS 4",
+      "Drizzle ORM",
+      "Better Auth",
+      "MCP SDK",
+      "rrweb"
+    ],
+    "runtimes": [
+      "Node.js 24 (>=22.13.0)"
+    ],
+    "packageManagers": [
+      "pnpm"
+    ],
+    "services": [
+      "ClickHouse",
+      "PostgreSQL 17",
+      "Redis 8",
+      "Caddy",
+      "MaxMind GeoIP2",
+      "Cloudflare R2 (optional)"
+    ],
+    "envVars": [
+      {
+        "name": "DOMAIN_NAME",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "BASE_URL",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "BETTER_AUTH_SECRET",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "DISABLE_SIGNUP",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "USE_WEBSERVER",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "HOST_BACKEND_PORT",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "HOST_CLIENT_PORT",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "CLICKHOUSE_HOST",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "CLICKHOUSE_DB",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "CLICKHOUSE_USER",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "CLICKHOUSE_PASSWORD",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "POSTGRES_HOST",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "POSTGRES_PORT",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "POSTGRES_DB",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "POSTGRES_USER",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "POSTGRES_PASSWORD",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "REDIS_HOST",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "REDIS_PORT",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "REDIS_PASSWORD",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "DASHBOARD_CACHE_TTL_SECONDS",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "MAPBOX_TOKEN",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "R2_BUCKET_NAME",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

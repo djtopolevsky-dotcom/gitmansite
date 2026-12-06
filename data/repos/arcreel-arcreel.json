@@ -1,0 +1,339 @@
+{
+  "slug": "arcreel-arcreel",
+  "repo": {
+    "fullName": "ArcReel/ArcReel",
+    "owner": "ArcReel",
+    "name": "ArcReel",
+    "url": "https://github.com/ArcReel/ArcReel",
+    "homepage": "https://docs.arc-reel.com/en/",
+    "description": "Self-hosted AI video workspace for stories, storyboards and short-form video production",
+    "language": "Python",
+    "license": "AGPL-3.0",
+    "stars": 0,
+    "topics": [
+      "agentic-workflow",
+      "ai-agent",
+      "ai-animation",
+      "ai-video-generator",
+      "capcut",
+      "claude-agent-sdk",
+      "content-creation",
+      "docker",
+      "ffmpeg",
+      "image-to-video",
+      "multi-provider",
+      "novel-to-video",
+      "reference-to-video",
+      "script-to-video",
+      "self-hosted",
+      "short-drama",
+      "short-video",
+      "storyboard",
+      "text-to-video",
+      "video-generation"
+    ],
+    "defaultBranch": "main",
+    "commit": "a627c318d2d524b454a7ec39368d7ff88f16b27a",
+    "pushedAt": "2026-12-06T13:00:34.571Z",
+    "analyzedAt": "2026-12-06T13:10:00Z"
+  },
+  "summary": {
+    "headline": "Відкрита self-hosted AI-відеостудія (AGPL-3.0) на базі FastAPI, Claude Agent SDK, MCP, React 19 і FFmpeg для перетворення новел, сценаріїв або товарних матеріалів на узгоджені за персонажами короткі відео та редаговані проєкти Jianying із мультипровайдерним маршрутизуванням і контролем витрат.",
+    "overview": "ArcReel — це повнофункціональний автономний робочий простір для виробництва короткометражного, оповідного, драматичного та рекламного відео з керованим втручанням людини на кожному етапі. Бекенд на Python 3.12 (FastAPI + Uvicorn + SQLAlchemy asyncio + Alembic) об'єднує оркестратор на базі Claude Agent SDK із гілкуванням сесій та ізольованими скілами (Narration, Drama, Ad), асинхронну чергу завдань `GenerationWorker` із квотами на провайдера й відновленням після перезапуску, підтримку вбудованих і кастомних провайдерів (включно з ComfyUI) для тексту, зображень, відео та TTS, а також систему білінгу й попередньої оцінки вартості. Фінальний монтаж зводиться атомарно через FFmpeg (музика, озвучка, впечені субтитри) або експортується у ZIP-чернетку Jianying 5.x/6+ через `pyJianYingDraft`, тоді як клієнтський інтерфейс на React 19 + Vite 8 + Base UI + Zustand і віддалений stateless Streamable-HTTP MCP-сервер працюють із єдиного контейнера Docker на порту 1241.",
+    "category": "Агентні студії та автоматизація відеовиробництва",
+    "audience": [
+      "Самостійні AI-відеокріейтори та автори коротких драм або озвучених історій",
+      "E-commerce маркетологи й продакт-команди, що створюють короткі рекламні ролики з референсів товару",
+      "Інженери та DevOps-фахівці, які розгортають self-hosted мультипровайдерні агентні відеоконвеєри в Docker"
+    ],
+    "tags": [
+      "ai-video-studio",
+      "claude-agent-sdk",
+      "self-hosted",
+      "fastapi",
+      "react",
+      "ffmpeg",
+      "jianying",
+      "mcp-server",
+      "multi-provider",
+      "storyboard"
+    ]
+  },
+  "features": [
+    {
+      "name": "Оркестрація відеовиробництва на Claude Agent SDK із гілкуванням сесій і скілами режимів",
+      "summary": "Покроково планує сценарій, активи й генерації під три творчі режими (`Narration`, `Drama`, `Ad`) з можливістю перевірки, переписування або розгалуження діалогу.",
+      "howItWorks": "`server/agent_runtime/service.py` керує клієнтами `ClaudeSDKClient` із блокуваннями `KeyedLocks`, журналом подій і адаптером транскриптів; `session_branch.py` підтримує розгалуження сесій від довільного повідомлення, а `arcreel_mcp.py` підключає внутрішні інструменти агента. Поведінка для кожного типу контенту (від затвердження плану епізодів до профілів розкадровки й відео-юнітів) задається через профілі та скіли в `agent_runtime_profile/`.",
+      "files": [
+        "server/agent_runtime/service.py",
+        "server/agent_runtime/session_manager.py",
+        "server/agent_runtime/session_branch.py",
+        "server/agent_runtime/arcreel_mcp.py",
+        "agent_runtime_profile/.claude/skills/video-workflow/SKILL.md",
+        "agent_runtime_profile/CLAUDE.drama.md",
+        "agent_runtime_profile/CLAUDE.narration.md",
+        "agent_runtime_profile/CLAUDE.ad.md"
+      ],
+      "highlights": [
+        "Чекпойнти затвердження: у режимах `Narration` і `Drama` спершу узгоджується сценарний план, а потім візуали",
+        "Два режими генерації кліпів: storyboard-to-video (початкові кадри) та reference-to-video (активи + відео-юніти)"
+      ]
+    },
+    {
+      "name": "Мультипровайдерна генерація тексту, зображень, відео й TTS + кастомні ендпоінти та ComfyUI",
+      "summary": "Абстрагує десятки комерційних і власних AI-провайдерів за єдиною чергою завдань із контролем пропускної здатності.",
+      "howItWorks": "`lib/backends/providers.py` та `builtin_endpoints.py` реєструють вбудовані адаптери (`OpenAI`, `Anthropic`, `Google GenAI`, `Volcengine Ark`, `xAI`, `Kling`, `MiniMax`, `Vidu`, `DashScope` тощо), а `server/routers/custom_providers.py` дозволяє підключати довільні HTTP-ендпоінти та ComfyUI-воркфлоу. Усі завдання проходять через `GenerationQueue` та єдиний воркер `GenerationWorker`, який розподіляє слоти по парі `(provider, media_type)` із захистом лізів і відновленням перерваних викликів (`RestartRecovery`, `VideoResumeRunner`).",
+      "files": [
+        "lib/backends/providers.py",
+        "lib/backends/builtin_endpoints.py",
+        "server/routers/custom_providers.py",
+        "server/routers/generate.py",
+        "lib/generation/generation_worker.py",
+        "lib/generation/generation_queue.py"
+      ]
+    },
+    {
+      "name": "Керування активами персонажів, сцен, реквізиту й товарів із версіонуванням і збереженням узгодженості",
+      "summary": "Зберігає перевикористовувані референси для узгодженості кадрів, порівнює варіанти генерацій і підтримує маркетплейс шаблонів.",
+      "howItWorks": "`ProjectManager` керує ізольованими проєктами на диску та БД, `VersionManager` зберігає незмінні версійні знімки кожного артефакту для порівняння та відкату, а `server/routers/market.py` разом із пакетами `arcreel-market-core` і `arcreel-catalog-core` забезпечує синхронізацію офіційного каталогу та встановлення користувацьких розширень. Фронтенд (`frontend/src/router.tsx`) підтримує динамічне брендування через `branding.ts`.",
+      "files": [
+        "lib/project/project_manager.py",
+        "lib/artifacts/version_manager.py",
+        "server/routers/market.py",
+        "frontend/src/router.tsx",
+        "frontend/src/branding.ts"
+      ]
+    },
+    {
+      "name": "Прозорий білінг, попередня оцінка вартості та журнал витрат (Ledger)",
+      "summary": "Показує орієнтовну вартість пакетних генерацій до запуску та фіксує фактичне споживання токенів і медіавикликів у журналі.",
+      "howItWorks": "За принципом «вартість перед виконанням» `server/routers/cost_estimation.py` обчислює попередній кошторис до старту масових відеогенерацій (у зв'язці з одноразовою перевіркою допуску), а `lib/billing/metering.py` і `lib/billing/ledger.py` реєструють кожен виклик провайдера, вхідні/вихідні токени LLM і мультиплікатори вартості у SQLite або PostgreSQL.",
+      "files": [
+        "lib/billing/ledger.py",
+        "lib/billing/metering.py",
+        "server/routers/cost_estimation.py"
+      ]
+    },
+    {
+      "name": "Фінальний рендер через FFmpeg та експорт редагованих чернеток Jianying (5.x / 6+)",
+      "summary": "Збирає готовий MP4 зі зведеним аудіо й субтитрами або пакує портативну чернетку для подальшого ручного доопрацювання в Jianying.",
+      "howItWorks": "`lib/final_cut/service.py` будує рендер за незмінним знімком таймлайну (`edit_timelines.py`): перевіряє актуальність (`stale`-детектор при редагуванні під час рендера), мікшує BGM із кешованим підсиленням гучності, накладає озвучку та впалює субтитри через `ffmpeg_render.py` (`imageio-ffmpeg`). Для зовнішнього монтажу `lib/jianying_draft/archive.py` і `placement.py` генерують через `pyJianYingDraft` ZIP-архів із `draft_content.json` / `draft_info.json`, стоп-кадрами та індексом `arcreel_jianying_draft.json`.",
+      "files": [
+        "lib/final_cut/service.py",
+        "lib/final_cut/ffmpeg_render.py",
+        "lib/jianying_draft/archive.py",
+        "lib/jianying_draft/placement.py",
+        "server/routers/edit_timelines.py"
+      ]
+    },
+    {
+      "name": "Віддалений Streamable-HTTP MCP-сервер і self-hosted Docker-розгортання з ізоляцією bubblewrap",
+      "summary": "Надає зовнішнім MCP-клієнтам захищений доступ до інструментів студії через `arc-` API-ключі та пакує весь стек у єдиний контейнер.",
+      "howItWorks": "`server/remote_mcp.py` монтує stateless `FastMCP` адаптер зі Streamable-HTTP і перевіркою Bearer-токенів `ArcApiKeyVerifier`. Багатоетапний `Dockerfile` збирає React-SPA у Node 26 (`pnpm build`), встановлює залежності Python 3.12 через `uv sync --locked` разом із `git` і `bubblewrap` для ізольованих агентних worktree, а `deploy/docker-compose.yml` запускає єдиний процес Uvicorn на порту `1241` із міграціями `alembic/`.",
+      "files": [
+        "server/remote_mcp.py",
+        "server/app.py",
+        "server/auth.py",
+        "Dockerfile",
+        "deploy/docker-compose.yml",
+        "alembic/env.py"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Самодостатня full-stack архітектура з єдиним процесом Uvicorn/FastAPI (`server/app.py`, порт `1241`), що роздає зібраний фронтенд (`React 19 + Vite 8 + Base UI + Zustand`), керує асинхронною чергою завдань (`GenerationWorker`) поверх SQLAlchemy + Alembic (`SQLite` або `PostgreSQL`), оркеструє агентні сесії `Claude Agent SDK` зі скілами з `agent_runtime_profile/` у `bubblewrap`-пісочниці, відкриває stateless Streamable-HTTP MCP (`server/remote_mcp.py`) і виконує локальний фінальний рендер (`FFmpeg`) та пакування чернеток `Jianying` (`pyJianYingDraft`).",
+    "entryPoints": [
+      {
+        "path": "server/app.py",
+        "role": "Головний FastAPI-застосунок: lifespan БД, запуск `GenerationWorker`, монтування API-роутерів, SPA-статики та MCP"
+      },
+      {
+        "path": "server/agent_runtime/service.py",
+        "role": "Оркестратор ClaudeSDKClient, SSE-стримінгу діалогів, блокувань і керування сесіями агента"
+      },
+      {
+        "path": "server/remote_mcp.py",
+        "role": "Точка входу віддаленого Streamable-HTTP MCP-сервера з Bearer `arc-` автентифікацією"
+      },
+      {
+        "path": "lib/generation/generation_worker.py",
+        "role": "Фоновий воркер черги медіагенерацій із керуванням слотами провайдерів і відновленням після рестарту"
+      },
+      {
+        "path": "frontend/src/router.tsx",
+        "role": "Головний роутер React 19 SPA: проєкти, полотно студії, бібліотека активів, налаштування і онбординг"
+      },
+      {
+        "path": "deploy/docker-compose.yml",
+        "role": "Конфігурація self-hosted Docker Compose розгортання на порту 1241 із `NET_ADMIN` та seccomp/apparmor для `bwrap`"
+      }
+    ],
+    "components": [
+      {
+        "name": "FastAPI-сервер, автентифікація та HTTP-роутери",
+        "files": [
+          "server/app.py",
+          "server/auth.py",
+          "server/routers/generate.py",
+          "server/routers/cost_estimation.py",
+          "server/routers/custom_providers.py",
+          "server/routers/edit_timelines.py",
+          "server/routers/market.py"
+        ],
+        "role": "Обслуговує REST/SSE API для проєктів, активів, генерацій, оцінки вартості, таймлайнів, маркетплейсу та JWT/`arc-` ключів."
+      },
+      {
+        "name": "Рантайм AI-агента, профілі режимів і MCP",
+        "files": [
+          "server/agent_runtime/service.py",
+          "server/agent_runtime/session_manager.py",
+          "server/agent_runtime/session_branch.py",
+          "server/agent_runtime/arcreel_mcp.py",
+          "server/remote_mcp.py",
+          "agent_runtime_profile/.claude/skills/video-workflow/SKILL.md"
+        ],
+        "role": "Інкапсулює сесії Claude Agent SDK, розгалуження історії, виклики MCP-інструментів і режимні промпти/скіли відеоконвеєра."
+      },
+      {
+        "name": "Черга генерацій, мультипровайдери та білінг",
+        "files": [
+          "lib/generation/generation_worker.py",
+          "lib/generation/generation_queue.py",
+          "lib/backends/providers.py",
+          "lib/backends/builtin_endpoints.py",
+          "lib/billing/ledger.py",
+          "lib/billing/metering.py"
+        ],
+        "role": "Маршрутизує виклики до вбудованих і кастомних AI-провайдерів із урахуванням лімітів, ретраїв та обліку витрат."
+      },
+      {
+        "name": "Фінальний монтаж FFmpeg, чернетки Jianying і керування версіями",
+        "files": [
+          "lib/final_cut/service.py",
+          "lib/final_cut/ffmpeg_render.py",
+          "lib/jianying_draft/archive.py",
+          "lib/jianying_draft/placement.py",
+          "lib/project/project_manager.py",
+          "lib/artifacts/version_manager.py"
+        ],
+        "role": "Відповідає за версійні знімки активів, атомарне зведення фінального MP4 у FFmpeg та формування ZIP-чернеток Jianying 5.x/6+."
+      },
+      {
+        "name": "Веб-інтерфейс React 19 + Vite 8 та Docker-інфраструктура",
+        "files": [
+          "frontend/package.json",
+          "frontend/src/router.tsx",
+          "frontend/src/branding.ts",
+          "pyproject.toml",
+          "Dockerfile",
+          "deploy/docker-compose.yml",
+          "alembic/env.py"
+        ],
+        "role": "Реалізує багатомовну студію з полотном редагування, динамічним брендуванням, міграціями БД і контейнерним білдом."
+      }
+    ],
+    "dataFlow": [
+      "Користувач завантажує новелу, сценарій або товарні матеріали через веб-інтерфейс (`frontend/src/router.tsx`) і задає провайдерів у налаштуваннях.",
+      "Агентний рантайм (`server/agent_runtime/service.py`) зі скілами з `agent_runtime_profile/` формує план епізодів/сценарій і виділяє перевикористовувані активи персонажів, сцен, реквізиту й товарів.",
+      "Перед запуском пакетних генерацій `cost_estimation.py` і білінг-модуль (`lib/billing/ledger.py`) перевіряють ліміти та показують попередню оцінку вартості.",
+      "Затверджені задачі потрапляють у `GenerationQueue`, де `GenerationWorker` розподіляє слоти по провайдерах і викликає адаптери тексту, зображень, відео або TTS (включаючи ComfyUI).",
+      "Отримані версії активів і кліпів зберігаються через `VersionManager` у локальному або S3-сховищі та редагуються на таймлайні (`edit_timelines.py`).",
+      "На фіналі `lib/final_cut/service.py` рендерить MP4-відео через FFmpeg за знімком ревізії або `lib/jianying_draft/archive.py` формує ZIP-архів редагованої чернетки Jianying."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "server/app.py",
+      "role": "Точка входу FastAPI-бекенду, ініціалізація БД, воркера генерацій, роутерів та SPA"
+    },
+    {
+      "path": "server/agent_runtime/service.py",
+      "role": "Сервіс оркестрації Claude Agent SDK із гілкуванням, блокуваннями й SSE"
+    },
+    {
+      "path": "server/remote_mcp.py",
+      "role": "Stateless Streamable-HTTP MCP-сервер із Bearer `arc-` API-ключами"
+    },
+    {
+      "path": "lib/generation/generation_worker.py",
+      "role": "Асинхронний воркер черги генерацій із пер-провайдерними квотами й self-healing"
+    },
+    {
+      "path": "lib/backends/providers.py",
+      "role": "Реєстр і маршрутизація AI-провайдерів тексту, зображень, відео та озвучення"
+    },
+    {
+      "path": "lib/billing/ledger.py",
+      "role": "Обліковий журнал викликів провайдерів, витрачених токенів і вартості"
+    },
+    {
+      "path": "lib/final_cut/service.py",
+      "role": "Конвеєр фінального рендеру FFmpeg із перевіркою актуальності ревізії таймлайну"
+    },
+    {
+      "path": "lib/jianying_draft/archive.py",
+      "role": "Пакувальник редагованих чернеток Jianying 5.x/6+ на базі pyJianYingDraft"
+    },
+    {
+      "path": "agent_runtime_profile/.claude/skills/video-workflow/SKILL.md",
+      "role": "Головний скіл агентного робочого процесу відеовиробництва"
+    },
+    {
+      "path": "frontend/src/router.tsx",
+      "role": "Клієнтський маршрутизатор React 19 студії, полотна проєкту й онбордингу"
+    },
+    {
+      "path": "pyproject.toml",
+      "role": "Залежності Python 3.12 (`uv`), workspace-пакети та конфігурація pytest/ruff/basedpyright"
+    },
+    {
+      "path": "deploy/docker-compose.yml",
+      "role": "Self-hosted Docker Compose маніфест для запуску ArcReel на порту 1241"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python 3.12 + FastAPI + Uvicorn",
+      "Claude Agent SDK + FastMCP (Streamable HTTP)",
+      "SQLAlchemy (asyncio) + Alembic (SQLite / PostgreSQL)",
+      "React 19 + TypeScript 6 + Vite 8 + Tailwind CSS 4 + Base UI + Zustand",
+      "FFmpeg (imageio-ffmpeg) + pyJianYingDraft",
+      "Docker + Docker Compose + bubblewrap"
+    ],
+    "runtimes": [
+      "Python >=3.12",
+      "Node.js >=26.14 (збірка фронтенду)"
+    ],
+    "packageManagers": [
+      "uv (Python workspace)",
+      "pnpm 12 (frontend)"
+    ],
+    "services": [
+      "SQLite / PostgreSQL",
+      "S3-сумісне об'єктне сховище (boto3, опційно)",
+      "Зовнішні AI-провайдери (Anthropic, OpenAI, Google GenAI, Volcengine Ark, xAI, Kling, MiniMax, Vidu, ComfyUI)"
+    ],
+    "envVars": [
+      {
+        "name": "AUTH_USERNAME",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "AUTH_PASSWORD",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "AUTH_TOKEN_SECRET",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "POSTGRES_PASSWORD",
+        "secret": true,
+        "optional": false
+      }
+    ]
+  }
+}

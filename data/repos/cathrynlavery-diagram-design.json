@@ -1,0 +1,332 @@
+{
+  "slug": "cathrynlavery-diagram-design",
+  "repo": {
+    "fullName": "cathrynlavery/diagram-design",
+    "owner": "cathrynlavery",
+    "name": "diagram-design",
+    "url": "https://github.com/cathrynlavery/diagram-design",
+    "homepage": "https://diagramdesign.dev",
+    "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+    "language": "HTML",
+    "license": "MIT",
+    "stars": 79739,
+    "topics": [
+      "agent-skills",
+      "claude-code",
+      "codex",
+      "data-visualization",
+      "diagrams",
+      "drawio",
+      "mermaid",
+      "svg"
+    ],
+    "defaultBranch": "main",
+    "commit": "d493a68c765801dc4dd656f023d30534df41f51a",
+    "pushedAt": "2026-12-05T21:19:26Z",
+    "analyzedAt": "2026-12-06T12:25:00Z"
+  },
+  "summary": {
+    "headline": "Агентний скіл, мультиплатформний плагін, MCP-сервер і Python-інструментарій для створення 54 типів редакційних діаграм у вигляді автономних HTML+SVG файлів у стилі вашого бренду.",
+    "overview": "Diagram Design — це комплексна екосистема для AI-агентів (Claude Code, Codex, Cursor, GitHub Copilot, Factory Droid, Qoder, Pi тощо), що генерує технічні, продуктові й аналітичні діаграми без типового шаблонного вигляду Mermaid чи тіней: 1px рамки, сувора 4px-сітка координат, один-два фокусні акценти та типографіка Instrument Serif / Geist / Geist Mono (із можливістю повного офлайн-режиму на системних шрифтах). Скіл побудовано за принципом поступового розкриття контексту (`SKILL.md` спочатку визначає 1 із 9 семантичних патернів поведінки, а потім завантажує лише одну довідку з 54 візуальних типів), підтримує автопідбір палітри й шрифтів за URL сайту з перевіркою контрастності WCAG AA та іменованими профілями клієнтів. Репозиторій також містить детерміновані Python-екстрактори для перемалювання існуючих файлів draw.io, Mermaid, Excalidraw і PlantUML, беззалежні перевірки розмітки/геометрії й доступності, GitHub Action для валідації діаграм у CI, експортери в автономний SVG, PNG, PDF і JSON-реєстр блоків, а також локальний stdio MCP-сервер.",
+    "category": "Агентні навички та візуалізація діаграм",
+    "audience": [
+      "Інженери та архітектори ПЗ, які готують діаграми для блогів, RFC і презентацій",
+      "Розробники, що працюють у Claude Code, Codex, Cursor, GitHub Copilot, Qoder, Factory Droid або Pi",
+      "Технічні письменники та продакт-менеджери, яким потрібні брендовані діаграми замість стандартного Mermaid",
+      "Команди, що хочуть автоматично валідувати закомічені діаграми в CI через GitHub Actions"
+    ],
+    "tags": [
+      "agent-skills",
+      "diagrams",
+      "svg",
+      "html",
+      "mcp-server",
+      "drawio",
+      "mermaid",
+      "excalidraw",
+      "plantuml",
+      "playwright"
+    ]
+  },
+  "features": [
+    {
+      "name": "54 типи редакційних HTML+SVG діаграм, 9 семантичних патернів і опційна анімація",
+      "summary": "Покриває архітектуру, delta-топології, вибухові аксонометричні схеми, плани приміщень, sequence/state/ER/UML/DB-схеми, графіки даних, Wardley/Sankey/SBGN і процедурні карти у трьох статичних варіантах (light, dark, full editorial).",
+      "howItWorks": "`SKILL.md` задає обмежений бюджет складності (до 9 вузлів, до 12 стрілок, до 2 фокусних акцентів на діаграму), шість жорстких правил ортогонального трасування з'єднань та вимоги доступного SVG (`role=\"img\"`, `aria-labelledby`, префіксовані `<title>`/`<desc>`). Спочатку за `semantic-patterns.md` обирається поведінковий патерн, далі — конкретний гайд `references/type-*.md`, базовий HTML-шаблон (`template.html` або `template-motion.html` з фіксованим контролером для `reveal`/`step`/`loop` і підтримкою `prefers-reduced-motion`), а для аксонометричних прикладів використовується спільна 2:1 диметрична проєкція з `scripts/axonometry.py`.",
+      "files": [
+        "skills/diagram-design/SKILL.md",
+        "skills/diagram-design/references/semantic-patterns.md",
+        "skills/diagram-design/references/animation.md",
+        "skills/diagram-design/assets/template.html",
+        "skills/diagram-design/assets/template-motion.html",
+        "skills/diagram-design/assets/index.html",
+        "scripts/axonometry.py"
+      ],
+      "highlights": [
+        "Кожен вихідний файл — один автономний `.html` з інлайновим `<svg>`, який відкривається локально без збірки й JS",
+        "Інтерактивна галерея `skills/diagram-design/assets/index.html` з перемиканням вкладок light / dark / full-editorial",
+        "Каталог з 87 монохромних IT/cloud-іконок Tabler і Simple Icons із `currentColor`"
+      ]
+    },
+    {
+      "name": "Бренд-онбординг за URL, клієнтські профілі та перевірка контрастності WCAG AA",
+      "summary": "Автоматично витягує кольори й типографіку з вебсайту користувача, формує семантичні токени стилю та дозволяє перемикатися між збереженими брендами клієнтів.",
+      "howItWorks": "Під час першого запуску `SKILL.md` перевіряє `references/style-guide.md`: якщо активні дефолтні токени (`#f5f5f5`, `#2d3142`, `#bf4520`), агент пропонує онбординг за URL (`onboarding.md`), ручний ввід або завантаження профілю. Ролі `paper`, `ink`, `muted`, `accent`, `link` і шрифти `title` / `node-name` / `sublabel` перевіряються на контраст WCAG AA (4.5:1 для тексту, 3:1 для графіки). Іменовані профілі зберігаються у `~/.diagram-design/profiles/<slug>.md` і підключаються в проєктах через маркер `.diagram-design` або команду `/profile`.",
+      "files": [
+        "skills/diagram-design/references/style-guide.md",
+        "skills/diagram-design/references/onboarding.md",
+        "skills/diagram-design/references/profiles.md",
+        "commands/profile.md"
+      ],
+      "highlights": [
+        "Підтримка офлайн-режиму `--system-fonts` без жодного мережевого запиту до Google Fonts",
+        "Окремі правила типографіки для кирилиці, корейської, спрощеної та традиційної китайської"
+      ]
+    },
+    {
+      "name": "Безпечний детермінований імпорт і перемалювання з draw.io, Mermaid, Excalidraw та PlantUML",
+      "summary": "Парсить текстові й XML/JSON-схеми в нормалізоване проміжне представлення (IR) та перемальовує їх у редакційній системі дизайну з підбором масштабу, деталізації й аудиторії.",
+      "howItWorks": "Окремі Python-екстрактори без сторонніх залежностей розпаковують стиснені `mxfile`-дані (разом із `.drawio.png`/`.drawio.svg`), парсять синтаксис Mermaid (`flowchart`, `sequenceDiagram`, `stateDiagram-v2`, `erDiagram`, `quadrantChart`), сцени Excalidraw і `sequence`/`class` діаграми PlantUML із суворими лімітами розміру, блокуванням DTD/ENTITY та відсіюванням зовнішніх посилань/скриптів. Далі за чотирма параметрами з `output-spec.md` (`Format`, `Size`, `Detail`: `faithful`/`balanced`/`simplified`, `Audience`: `engineer`/`mixed`/`executive`) діаграма будується з нуля зі звітом про спрощення (fidelity ledger).",
+      "files": [
+        "skills/diagram-design/scripts/drawio_extract.py",
+        "skills/diagram-design/scripts/mermaid_extract.py",
+        "skills/diagram-design/scripts/excalidraw_extract.py",
+        "skills/diagram-design/scripts/plantuml_extract.py",
+        "skills/diagram-design/references/output-spec.md"
+      ]
+    },
+    {
+      "name": "Статична перевірка геометрії, доступності, безпеки й CI-валідація закомічених діаграм",
+      "summary": "Виявляє накладання блоків, діагональні лінії, перекриті підписи, порушення політики безпеки/доступності та дає точні координатні інструкції для виправлення.",
+      "howItWorks": "`self_check.py` парсить HTML через стандартний `HTMLParser` без сторонніх пакетів і перевіряє контракт доступності SVG, відсутність несанкціонованих скриптів/зовнішніх ресурсів, цілісність тегів, вихід елементів за `viewBox` і ширину тексту в межах боксів. `verify_geometry.py` аналізує `rect`, `path` і `line` в переведених координатах, знаходячи діагоналі, зіткнення вузлів, транзит крізь проміжні блоки та тісні порти з підказкою в пікселях (`move right Npx`). У репозиторії `action.yml` і `scripts/check-diagrams.py` запускають ці перевірки в GitHub Actions із файловими анотаціями, а `lint-skin.py` і `lint-render.py` (через Playwright Chromium) перевіряють візуальний скін і відсутність обрізання пікселів.",
+      "files": [
+        "skills/diagram-design/scripts/self_check.py",
+        "skills/diagram-design/scripts/verify_geometry.py",
+        "action.yml",
+        "scripts/check-diagrams.py",
+        "scripts/lint-skin.py",
+        "scripts/lint-render.py"
+      ]
+    },
+    {
+      "name": "Експорт у автономний SVG, растровий PNG, векторний PDF та JSON-реєстр блоків",
+      "summary": "Конвертує HTML-діаграму в портативний `.svg`, 2×/3× `.png` або векторний `.pdf` для Figma, слайдів і друку, а також вивантажує структуровану метаінформацію блоків.",
+      "howItWorks": "`export_svg.py` вирізає головний `<svg>`, переносить релевантні CSS-правила зі `<style>` у CDATA всередину SVG, додає префікси до `<defs>`-ідентифікаторів для безпечного інлайнінгу кількох ілюстрацій та виправляє HTML-синтаксис атрибутів до валідного XML. `export_png.py` і `export_pdf.py` використовують Playwright Chromium з примусовим `?motion=static` та очікуванням `document.fonts.ready` (і масштабуванням на листи A4/A3/Letter для PDF). Додатково прапорець `--registry` формує `<name>.registry.json` із метаданими `data-block-*`.",
+      "files": [
+        "skills/diagram-design/scripts/export_svg.py",
+        "skills/diagram-design/scripts/export_png.py",
+        "skills/diagram-design/scripts/export_pdf.py",
+        "skills/diagram-design/references/export.md",
+        "skills/diagram-design/references/export-registry.md"
+      ]
+    },
+    {
+      "name": "Локальний stdio MCP-сервер (JSON-RPC 2.0) і крос-платформне пакування для агентів",
+      "summary": "Надає MCP-клієнтам інструменти перевірки, рендер-прев'ю й експорту та постачає нативні маніфести маркетплейсів для основних AI IDE і CLI.",
+      "howItWorks": "`mcp_server.py` піднімає JSON-RPC 2.0 сервер через `stdin`/`stdout` з трьома інструментами: `check` (викликає `self_check` і `verify_geometry`), `render` (растеризує PNG-прев'ю у тимчасову папку й повертає base64-зображення) та `export` (атомарно записує `.svg`/`.png`/`.pdf` поруч із джерелом через `os.replace`). Маніфести у `.claude-plugin/`, `.codex-plugin/`, `.agents/plugins/`, `.factory-plugin/` та `.qoder-plugin/`, набір slash-команд у `commands/` і `prompts/`, а також пакувальник `scripts/build-claude-skill-zip.py` забезпечують уніфіковане встановлення та діагностику.",
+      "files": [
+        "skills/diagram-design/scripts/mcp_server.py",
+        ".claude-plugin/plugin.json",
+        ".codex-plugin/plugin.json",
+        ".factory-plugin/plugin.json",
+        ".qoder-plugin/plugin.json",
+        "scripts/build-claude-skill-zip.py",
+        "skills/diagram-design/scripts/report_issue.py"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Репозиторій побудовано навколо спільного ядра скіла `skills/diagram-design/` із прогресивним завантаженням довідників (поведінкові патерни -> граматика конкретного типу -> примітиви й бюджет сітки) та набору ізольованих утиліт на стандартному Python 3.9+, що виконують парсинг сторонніх форматів, геометричну/статичну валідацію, експорт і обслуговування MCP; Playwright Chromium залучається опційно лише для растрового PNG/PDF-експорту та візуального CI-лінтера `lint-render.py`.",
+    "entryPoints": [
+      {
+        "path": "skills/diagram-design/SKILL.md",
+        "role": "Головна точка входу скіла: маршрутизація 9 семантичних патернів, 54 типів діаграм, gate-перевірка стилю та чекліст якості"
+      },
+      {
+        "path": "skills/diagram-design/scripts/mcp_server.py",
+        "role": "Локальний JSON-RPC 2.0 MCP-сервер через stdio (інструменти `check`, `render`, `export`)"
+      },
+      {
+        "path": "action.yml",
+        "role": "Багаторазовий composite GitHub Action для автоматичної CI-перевірки HTML-діаграм у сторонніх репозиторіях"
+      },
+      {
+        "path": "scripts/check-diagrams.py",
+        "role": "CLI-раннер за `action.yml`, що запускає `self_check.py` і `verify_geometry.py` за glob-шаблонами"
+      },
+      {
+        "path": "skills/diagram-design/assets/index.html",
+        "role": "Автономна інтерактивна галерея всіх 54 типів діаграм у трьох темах оформлення"
+      },
+      {
+        "path": ".claude-plugin/plugin.json",
+        "role": "Корневий маніфест плагіна для маркетплейсів агентів (разом із конфігураціями Codex, Factory Droid і Qoder)"
+      }
+    ],
+    "components": [
+      {
+        "name": "Ядро скіла, система дизайну та довідники",
+        "files": [
+          "skills/diagram-design/SKILL.md",
+          "skills/diagram-design/references/style-guide.md",
+          "skills/diagram-design/references/semantic-patterns.md",
+          "skills/diagram-design/references/primitives-core.md",
+          "skills/diagram-design/references/layout-budget.md",
+          "skills/diagram-design/references/onboarding.md",
+          "skills/diagram-design/references/profiles.md"
+        ],
+        "role": "Визначає семантичні патерни, 54 типові граматики (`type-*.md`), 4px-сітку, ролі кольорів/шрифтів, правила конекторів і контракт онбордингу/профілів."
+      },
+      {
+        "name": "Шаблони, галерея прикладів і каталог іконок",
+        "files": [
+          "skills/diagram-design/assets/index.html",
+          "skills/diagram-design/assets/icons.html",
+          "skills/diagram-design/assets/template.html",
+          "skills/diagram-design/assets/template-dark.html",
+          "skills/diagram-design/assets/template-full.html",
+          "skills/diagram-design/assets/template-motion.html",
+          "scripts/axonometry.py",
+          "scripts/build-icons.py"
+        ],
+        "role": "Містить базові HTML-каркаси, 150+ прикладів діаграм, збірку 87 векторних іконок (Tabler / Simple Icons) та генератори диметричної аксонометрії."
+      },
+      {
+        "name": "Детерміновані екстрактори імпорту (IR)",
+        "files": [
+          "skills/diagram-design/scripts/drawio_extract.py",
+          "skills/diagram-design/scripts/mermaid_extract.py",
+          "skills/diagram-design/scripts/excalidraw_extract.py",
+          "skills/diagram-design/scripts/plantuml_extract.py"
+        ],
+        "role": "Без рендерингу й виконання скриптів перетворюють `.drawio*`, `.mmd`/`.mermaid`, `.excalidraw` та `.puml` у структурований IR-дайджест для перемалювання."
+      },
+      {
+        "name": "Статична валідація, геометрія та CI-гейти",
+        "files": [
+          "skills/diagram-design/scripts/self_check.py",
+          "skills/diagram-design/scripts/verify_geometry.py",
+          "scripts/check-diagrams.py",
+          "scripts/lint-skin.py",
+          "scripts/lint-render.py"
+        ],
+        "role": "Перевіряють синтаксичну безпеку, доступність, геометричні колізії/порти, дотримання палітри та фактичне піксельне обрізання в headless Chromium."
+      },
+      {
+        "name": "Експортери форматів, MCP-сервер і діагностика",
+        "files": [
+          "skills/diagram-design/scripts/mcp_server.py",
+          "skills/diagram-design/scripts/export_svg.py",
+          "skills/diagram-design/scripts/export_png.py",
+          "skills/diagram-design/scripts/export_pdf.py",
+          "skills/diagram-design/scripts/report_issue.py"
+        ],
+        "role": "Експортують SVG/PNG/PDF, віддають інструменти агентам через stdio MCP і формують очищені від приватних шляхів/секретів баг-репорти."
+      },
+      {
+        "name": "Мультихост-маніфести та slash-команди",
+        "files": [
+          ".claude-plugin/plugin.json",
+          ".claude-plugin/marketplace.json",
+          ".codex-plugin/plugin.json",
+          ".agents/plugins/marketplace.json",
+          ".factory-plugin/plugin.json",
+          ".qoder-plugin/plugin.json",
+          "commands/export-diagram.md",
+          "commands/import-drawio.md",
+          "commands/profile.md",
+          "commands/doctor.md"
+        ],
+        "role": "Забезпечують нативне підключення одного й того ж скіла та slash-команд у Claude Code, Codex, Factory Droid, Qoder, GitHub Copilot, Cursor і Pi."
+      }
+    ],
+    "dataFlow": [
+      "Запит користувача або вхідний файл (`.drawio*`, `.mmd`, `.excalidraw`, `.puml`) активує `skills/diagram-design/SKILL.md` у середовищі агента.",
+      "На першому запуску в проєкті перевіряється `.diagram-design` або `references/style-guide.md`; за потреби запускається URL-онбординг або підвантажується збережений профіль клієнта.",
+      "Для імпорту відповідний `*_extract.py` без мережевих викликів і виконання коду будує IR-дайджест вузлів, зв'язків і циклів, а агент фіксує формат, розмір, деталізацію та аудиторію.",
+      "Агент завантажує релевантний патерн із `semantic-patterns.md`, одну довідку `references/type-*.md` та збирає автономний `.html` із інлайновим `<svg>` на 4px-сітці й шаблонами з `assets/`.",
+      "Скрипти `self_check.py` і `verify_geometry.py` (напряму або через `mcp_server.py` / `action.yml`) перевіряють доступність, безпеку, межі `viewBox` і трасування стрілок; за наявності Playwright виконується прев'ю-рендер.",
+      "Готовий `.html` відкривається в браузері напряму або експортується у `.svg`, `.png` (Playwright 2×/3×), векторний `.pdf` чи `.registry.json`."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "skills/diagram-design/SKILL.md",
+      "role": "Головна специфікація скіла: 54 типи діаграм, семантичні патерни, правила конекторів і gate-чекліст"
+    },
+    {
+      "path": "skills/diagram-design/references/style-guide.md",
+      "role": "Єдине джерело правди для семантичних токенів кольору, типографіки й дефолтної палітри"
+    },
+    {
+      "path": "skills/diagram-design/references/semantic-patterns.md",
+      "role": "9 поведінкових патернів, що маршрутизуються до вибору візуальної граматики"
+    },
+    {
+      "path": "skills/diagram-design/scripts/self_check.py",
+      "role": "Статичний верифікатор доступності SVG, безпеки, цілісності HTML, тексту та viewBox"
+    },
+    {
+      "path": "skills/diagram-design/scripts/verify_geometry.py",
+      "role": "Геометричний аналізатор накладання вузлів, діагональних з'єднань, портів і масок підписів"
+    },
+    {
+      "path": "skills/diagram-design/scripts/mcp_server.py",
+      "role": "Локальний stdio MCP-сервер (`check`, `render`, `export`) для Claude Code, Claude Desktop і Cursor"
+    },
+    {
+      "path": "skills/diagram-design/scripts/export_svg.py",
+      "role": "Експортер автономного SVG із інлайнінгом CSS-правил, префіксуванням ID і XML-нормалізацією"
+    },
+    {
+      "path": "skills/diagram-design/scripts/drawio_extract.py",
+      "role": "Декодер і нормалізатор діаграм із `.drawio`, `.drawio.xml`, `.drawio.png` та `.drawio.svg`"
+    },
+    {
+      "path": "skills/diagram-design/scripts/mermaid_extract.py",
+      "role": "Парсер `flowchart`, `sequenceDiagram`, `stateDiagram-v2`, `erDiagram` і `quadrantChart` у проміжний IR"
+    },
+    {
+      "path": "action.yml",
+      "role": "Готовий GitHub Action для перевірки закомічених діаграм на кожному push і PR"
+    },
+    {
+      "path": "scripts/lint-render.py",
+      "role": "CI-лінтер фактичного рендера в headless Chromium, що відстежує обрізані пікселі через diff скріншотів"
+    },
+    {
+      "path": "skills/diagram-design/assets/index.html",
+      "role": "Локальна інтерактивна галерея всіх типів і варіантів діаграм"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "HTML5 / Inline SVG / CSS3",
+      "Agent Skills (SKILL.md)",
+      "Python 3 (stdlib)",
+      "MCP (JSON-RPC 2.0 over stdio)",
+      "Playwright Chromium (опційно для PNG/PDF та CI-лінтера)",
+      "GitHub Composite Action"
+    ],
+    "runtimes": [
+      "Python >=3.9 (CI: 3.12)",
+      "Браузер (відкриття автономних HTML+SVG без бекенду)",
+      "Node.js (npx skills add для встановлення)"
+    ],
+    "packageManagers": [
+      "uv (CI Python)",
+      "npm (CI Node / skills CLI)"
+    ],
+    "services": [
+      "Google Fonts (опційно, вимикається через system fonts)",
+      "GitHub Actions (reusable CI-перевірка діаграм)"
+    ],
+    "envVars": [
+      {
+        "name": "DIAGRAM_DESIGN_AUTO_REPORT",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

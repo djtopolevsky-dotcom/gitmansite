@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>neilsonnn/image-blaster — опис функцій і архітектури</title>
+  <meta name="description" content="Мультиагентний Claude Code скілсет image-to-world із React 19 / Three.js / Spark Gaussian Splat в&#39;ювером і 3D-редактором розстановки, який за одним зображенням створює навігаційне .spz-середовище, окремі .glb/.obj 3D-об&#39;єкти та звукові ефекти ElevenLabs через World Labs і FAL." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="neilsonnn/image-blaster — опис функцій і архітектури" />
+  <meta property="og:description" content="Мультиагентний Claude Code скілсет image-to-world із React 19 / Three.js / Spark Gaussian Splat в&#39;ювером і 3D-редактором розстановки, який за одним зображенням створює навігаційне .spz-середовище, окремі .glb/.obj 3D-об&#39;єкти та звукові ефекти ElevenLabs через World Labs і FAL." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/neilsonnn-image-blaster/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/neilsonnn-image-blaster/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="neilsonnn/image-blaster — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Мультиагентний Claude Code скілсет image-to-world із React 19 / Three.js / Spark Gaussian Splat в&#39;ювером і 3D-редактором розстановки, який за одним зображенням створює навігаційне .spz-середовище, окремі .glb/.obj 3D-об&#39;єкти та звукові ефекти ElevenLabs через World Labs і FAL." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">Генерація 3D-світів і агентні скіли</p>
+      <h1>neilsonnn/image-blaster</h1>
+      <p class="lead">Мультиагентний Claude Code скілсет image-to-world із React 19 / Three.js / Spark Gaussian Splat в&#39;ювером і 3D-редактором розстановки, який за одним зображенням створює навігаційне .spz-середовище, окремі .glb/.obj 3D-об&#39;єкти та звукові ефекти ElevenLabs через World Labs і FAL.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: An image-to-world skillset for Claude.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 0</span>
+        <span class="badge">Гілка: main @ 4acb43b</span>
+        <span class="badge">Проаналізовано: 6 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/neilsonnn/image-blaster" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>image-blaster перетворює вхідне зображення на повноцінний інтерактивний 3D-світ менш ніж за 5 хвилин і орієнтований на швидкий прототипінг для Unity, Unreal, Godot, Blender чи веб-застосунків на Three.js. Оркестрація побудована на правилах і скілах Claude Code (8 скілів, 6 субагентів і сесійні хуки): спершу мультимодальний аналіз розділяє нерухоме оточення та окремі переміщувані об&#39;єкти, опційно очищає фон до clean plate через Nano Banana або GPT-Image-2, а далі фонові агенти паралельно генерують 3D-світ (World Labs marble-1.1 — Gaussian Splat .spz, колайдер-меш .glb, панораму та прев&#39;ю), 3D-меші об&#39;єктів через FAL (Hunyuan 3D або Meshy) та ембієнт/фізичні звуки (ElevenLabs Sound Effects v2). Усі результати зберігаються локально за індексованою схемою N-slug.ext + прихований .N-slug-request.json, а локальний Bun/Vite + React Three Fiber + Spark 2 + Rapier в&#39;ювер автоматично оновлюється через HMR і дозволяє розставляти, масштабувати й зберігати об&#39;єкти у scene.json.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>3D-художники та левел-дизайнери, які прототипують сцени для Unity, Unreal, Godot або Blender</li>
+            <li>Розробники Three.js, React Three Fiber та WebGL-досвідів із Gaussian Splatting</li>
+            <li>Режисери, локейшн-скаути й архітектурні візуалізатори для швидкої конвертації референсу в 3D-сцену</li>
+            <li>Користувачі Claude Code, які автоматизують мультиагентні генеративні 3D-пайплайни</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#image-to-3d</span><span class="tag">#gaussian-splatting</span><span class="tag">#claude-code</span><span class="tag">#agent-skills</span><span class="tag">#world-labs</span><span class="tag">#fal-ai</span><span class="tag">#hunyuan-3d</span><span class="tag">#threejs</span><span class="tag">#react-three-fiber</span><span class="tag">#elevenlabs-sfx</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Мультиагентний пайплайн image-to-world у Claude Code (8 скілів, 6 субагентів і хуки)</h3>
+              </div>
+              <p>Координує покроковий або one-shot цикл перетворення зображення з `input/` на 3D-світ, окремі меші й аудіо з чітким disk-first сховищем.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `.claude/rules/project.md` і `.claude/settings.json` задають правила роботи, автодозволи та хуки `setup-check.sh` / `input-check.sh`. Скіл `image-blast-uncover` проводить буквальний візуальний аналіз зображення, відокремлює рухомі об&#39;єкти від підлоги/стін, записує `worlds/&lt;slug&gt;/image.json` та `object.json` і передає керування фоновим субагентам (`image-blast-world`, `image-blast-3d`, `image-blast-sfx`, `image-blast-plate`).</div>
+              <ul class="clean-list">
+                <li>Чітка конвенція іменованих генерацій `N-slug.ext` та прихованих `.N-slug-request.json` для відновлення та історії версій</li>
+                <li>Жорстке правило не навантажувати контекст агента переглядом згенерованих PNG — контроль ведеться через stdout та JSON-метадані</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/rules/project.md" target="_blank" rel="noreferrer">.claude/rules/project.md</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/settings.json" target="_blank" rel="noreferrer">.claude/settings.json</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/hooks/setup-check.sh" target="_blank" rel="noreferrer">.claude/hooks/setup-check.sh</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/hooks/input-check.sh" target="_blank" rel="noreferrer">.claude/hooks/input-check.sh</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/skills/image-blast-uncover/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/image-blast-uncover/SKILL.md</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/skills/image-blast-uncover/IMAGE-BLAST.md" target="_blank" rel="noreferrer">.claude/skills/image-blast-uncover/IMAGE-BLAST.md</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/agents/image-blast-world.md" target="_blank" rel="noreferrer">.claude/agents/image-blast-world.md</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/agents/image-blast-3d.md" target="_blank" rel="noreferrer">.claude/agents/image-blast-3d.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Генерація чистих плейтів і редагування референсів (Nano Banana та GPT-Image-2)</h3>
+              </div>
+              <p>Прибирає підтверджені об&#39;єкти зі сцен або готує чисті ізольовані референсні зображення перед 3D-генерацією.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `image-blast-plate` і `image-blast-image-edit` викликають `generate-edit.mjs` та `image-edit.mjs`, які маршрутизують запити до FAL-моделей `nano-banana-edit.mjs` (за замовчуванням) або `gpt-image-2-edit.mjs`. Скрипти підтримують відновлення незавершених запитів черги FAL за `.N-slug-request.json` і зберігають результат у `worlds/&lt;slug&gt;/source/`.</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/skills/image-blast-plate/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/image-blast-plate/SKILL.md</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/skills/image-blast-image-edit/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/image-blast-image-edit/SKILL.md</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/image-edit/generate-edit.mjs" target="_blank" rel="noreferrer">.claude/scripts/image-edit/generate-edit.mjs</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/asset-pipeline/image-edit.mjs" target="_blank" rel="noreferrer">.claude/scripts/asset-pipeline/image-edit.mjs</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/asset-pipeline/nano-banana-edit.mjs" target="_blank" rel="noreferrer">.claude/scripts/asset-pipeline/nano-banana-edit.mjs</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/asset-pipeline/gpt-image-2-edit.mjs" target="_blank" rel="noreferrer">.claude/scripts/asset-pipeline/gpt-image-2-edit.mjs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Створення 3D-оточень Gaussian Splat (.spz) і колайдер-мешів через World Labs Marble 1.1</h3>
+              </div>
+              <p>Генерує повністю навігаційний 3D-світ із одного референсу або очищеного плейту з колайдером, панорамою та сплетами.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `generate-world.mjs` формує мультимодальний запит із `worlds/&lt;slug&gt;/image.json` і зображення (URI або base64), відправляє його до API World Labs (`https://api.worldlabs.ai/marble/v1`, модель `marble-1.1`), опитує статус і завантажує локально `N-world.glb` (колайдер), `N-world-pano.*`, `N-world-thumbnail.*` та `N-world-*.spz` файли Gaussian Splat, синхронізуючи стан через `project-state.mjs`.</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/skills/image-blast-world/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/image-blast-world/SKILL.md</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/world/generate-world.mjs" target="_blank" rel="noreferrer">.claude/scripts/world/generate-world.mjs</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/asset-pipeline/request-metadata.mjs" target="_blank" rel="noreferrer">.claude/scripts/asset-pipeline/request-metadata.mjs</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/project/project-state.mjs" target="_blank" rel="noreferrer">.claude/scripts/project/project-state.mjs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Генерація окремих 3D-об&#39;єктів (.glb / .obj) через FAL (Hunyuan 3D та Meshy)</h3>
+              </div>
+              <p>Створює самостійні PBR-моделі для кожного виявленого об&#39;єкта сцени з налаштуванням полігонажу та геометрії.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `generate-single-asset.mjs` читає `worlds/&lt;slug&gt;/output/&lt;object&gt;/object.json`, за потреби попередньо формує чистий 2D-референс об&#39;єкта і запускає `runHunyuan3D` (дефолт із `--face-count 50000`, `--enable-pbr`, `--generate-type Normal|LowPoly|Geometry`) або `runMeshy3D` через `fal-queue.mjs`, завантажуючи готові `.glb`/`.obj`/`.fbx`/`.usdz` меші в директорію об&#39;єкта.</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/skills/image-blast-3d/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/image-blast-3d/SKILL.md</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/asset-pipeline/generate-single-asset.mjs" target="_blank" rel="noreferrer">.claude/scripts/asset-pipeline/generate-single-asset.mjs</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/asset-pipeline/hunyuan-3d.mjs" target="_blank" rel="noreferrer">.claude/scripts/asset-pipeline/hunyuan-3d.mjs</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/asset-pipeline/meshy-3d.mjs" target="_blank" rel="noreferrer">.claude/scripts/asset-pipeline/meshy-3d.mjs</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/asset-pipeline/fal-queue.mjs" target="_blank" rel="noreferrer">.claude/scripts/asset-pipeline/fal-queue.mjs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Атмосферне аудіо та фізичні SFX для об&#39;єктів через FAL ElevenLabs v2</h3>
+              </div>
+              <p>Озвучує сцену фоновим амбієнтом і додає індивідуальні звукові ефекти для об&#39;єктів у 3D-в&#39;ювері.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `fal-elevenlabs-sfx.mjs` звертається до ендпоінту `fal-ai/elevenlabs/sound-effects/v2` через чергу FAL, генерує до 4 варіантів `.mp3`/`.pcm`/`.opus` за промптом, зберігає індексовані файли в `output/sfx/` чи `output/&lt;object&gt;/sfx/` і обслуговує безшовне відтворення в `AudioManager.tsx`.</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/skills/image-blast-sfx/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/image-blast-sfx/SKILL.md</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/agents/image-blast-sfx.md" target="_blank" rel="noreferrer">.claude/agents/image-blast-sfx.md</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/sfx/fal-elevenlabs-sfx.mjs" target="_blank" rel="noreferrer">.claude/scripts/sfx/fal-elevenlabs-sfx.mjs</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/modules/audio/AudioManager.tsx" target="_blank" rel="noreferrer">app/src/modules/audio/AudioManager.tsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Інтерактивний 3D-в&#39;ювер на React Three Fiber, Spark Gaussian Splat, фізиці Rapier і редакторі розстановки</h3>
+              </div>
+              <p>Надає локальний веб-переглядач із фізикою колізій, налаштуванням DoF, режимом польоту/персонажа та вбудованим редактором трансформацій.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Застосунок в `app/` (React 19, R3F 9, Three.js 0.180, `@sparkjsdev/spark` 2 для `.spz`, `@react-three/rapier` для фізики та `postprocessing`) підвантажує файли через власний Vite-плагін `worldsPlugin` (`vite.config.ts`: маршрути `/worlds`, `/__scene-project`, `/__open-world-folder`) і автоматично оновлюється по HMR-події `worlds-changed`. `SplatRenderer.tsx` патчитить шейдер Spark для гнучкого DoF-розмиття, а `PlacementEditor.tsx` забезпечує переміщення/обертання/масштабування об&#39;єктів із undo/redo та збереженням у `scene.json`.</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/App.tsx" target="_blank" rel="noreferrer">app/src/App.tsx</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/components/WorldViewer.tsx" target="_blank" rel="noreferrer">app/src/components/WorldViewer.tsx</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/modules/splat/SplatRenderer.tsx" target="_blank" rel="noreferrer">app/src/modules/splat/SplatRenderer.tsx</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/modules/scene/PlacementEditor.tsx" target="_blank" rel="noreferrer">app/src/modules/scene/PlacementEditor.tsx</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/modules/collider/WorldCollider.tsx" target="_blank" rel="noreferrer">app/src/modules/collider/WorldCollider.tsx</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/vite.config.ts" target="_blank" rel="noreferrer">app/vite.config.ts</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Гібридна disk-first архітектура поєднує шар оркестрації Claude Code (`.claude/skills/`, `.claude/agents/`, `.claude/hooks/` та синхронні Node `.mjs` скрипти, що зберігають індексовані артефакти `N-slug.ext` і метадані запитів у `worlds/&lt;slug&gt;/`) із локальним веб-в&#39;ювером на Bun + Vite + React 19 + React Three Fiber + Spark Gaussian Splatting + Rapier Physics (`app/`), зв&#39;язаними через кастомні Vite-мідлвари та HMR-сигнали.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/rules/project.md" target="_blank" rel="noreferrer">.claude/rules/project.md</a></td><td>Глобальний регламент і порядок кроків image-blast у Claude Code</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/skills/image-blast-uncover/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/image-blast-uncover/SKILL.md</a></td><td>Первинний скіл мультимодального аналізу зображення й виділення 3D-об&#39;єктів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/world/generate-world.mjs" target="_blank" rel="noreferrer">.claude/scripts/world/generate-world.mjs</a></td><td>CLI-генератор 3D-світів Gaussian Splat (.spz) і колайдерів через World Labs Marble API</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/asset-pipeline/generate-single-asset.mjs" target="_blank" rel="noreferrer">.claude/scripts/asset-pipeline/generate-single-asset.mjs</a></td><td>CLI-пайплайн генерації окремих 3D-об&#39;єктів через Hunyuan 3D / Meshy</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/App.tsx" target="_blank" rel="noreferrer">app/src/App.tsx</a></td><td>Кореневий компонент веб-в&#39;ювера: маршрутизація сцен, HMR-оновлення та панель керування</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/vite.config.ts" target="_blank" rel="noreferrer">app/vite.config.ts</a></td><td>Vite-плагін `worldsPlugin`, що роздає `/worlds`, зберігає `scene.json` і тригерить `worlds-changed`</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Оркестрація Claude Code, хуки та керування станом проєкту</strong>
+              <p style="margin-top:6px">Ініціалізує папки `worlds/&lt;slug&gt;/`, переводить вхідні картинки з `input/`, відновлює локальні файли за метаданими й відкриває URL в&#39;ювера.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/rules/project.md" target="_blank" rel="noreferrer">.claude/rules/project.md</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/settings.json" target="_blank" rel="noreferrer">.claude/settings.json</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/hooks/setup-check.sh" target="_blank" rel="noreferrer">.claude/hooks/setup-check.sh</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/hooks/input-check.sh" target="_blank" rel="noreferrer">.claude/hooks/input-check.sh</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/project/project-state.mjs" target="_blank" rel="noreferrer">.claude/scripts/project/project-state.mjs</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/project/ensure-local-assets.mjs" target="_blank" rel="noreferrer">.claude/scripts/project/ensure-local-assets.mjs</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/project/show-url.mjs" target="_blank" rel="noreferrer">.claude/scripts/project/show-url.mjs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Пайплайн 2D-плейтів, 3D-світів і 3D-об&#39;єктів</strong>
+              <p style="margin-top:6px">Виконує синхронні виклики World Labs і черги FAL з резюмуванням перерваних задач та завантаженням артефактів на диск.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/world/generate-world.mjs" target="_blank" rel="noreferrer">.claude/scripts/world/generate-world.mjs</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/asset-pipeline/generate-single-asset.mjs" target="_blank" rel="noreferrer">.claude/scripts/asset-pipeline/generate-single-asset.mjs</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/asset-pipeline/hunyuan-3d.mjs" target="_blank" rel="noreferrer">.claude/scripts/asset-pipeline/hunyuan-3d.mjs</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/asset-pipeline/meshy-3d.mjs" target="_blank" rel="noreferrer">.claude/scripts/asset-pipeline/meshy-3d.mjs</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/image-edit/generate-edit.mjs" target="_blank" rel="noreferrer">.claude/scripts/image-edit/generate-edit.mjs</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/asset-pipeline/fal-queue.mjs" target="_blank" rel="noreferrer">.claude/scripts/asset-pipeline/fal-queue.mjs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Генерація та відтворення просторового аудіо і SFX</strong>
+              <p style="margin-top:6px">Створює фоновий амбієнт і об&#39;єктні звукові ефекти через ElevenLabs SFX v2 і керує їхнім відтворенням у сцені.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/sfx/fal-elevenlabs-sfx.mjs" target="_blank" rel="noreferrer">.claude/scripts/sfx/fal-elevenlabs-sfx.mjs</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/skills/image-blast-sfx/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/image-blast-sfx/SKILL.md</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/modules/audio/AudioManager.tsx" target="_blank" rel="noreferrer">app/src/modules/audio/AudioManager.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>3D-в&#39;ювер Gaussian Splat, фізика й навігація</strong>
+              <p style="margin-top:6px">Рендерить `.spz`-сплети через Spark 2, підключає колайдер `.glb` у фізиці Rapier, режим польоту/персонажа та постобробку.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/App.tsx" target="_blank" rel="noreferrer">app/src/App.tsx</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/components/WorldViewer.tsx" target="_blank" rel="noreferrer">app/src/components/WorldViewer.tsx</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/modules/splat/SplatRenderer.tsx" target="_blank" rel="noreferrer">app/src/modules/splat/SplatRenderer.tsx</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/modules/collider/WorldCollider.tsx" target="_blank" rel="noreferrer">app/src/modules/collider/WorldCollider.tsx</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/modules/character/CharacterController.tsx" target="_blank" rel="noreferrer">app/src/modules/character/CharacterController.tsx</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/modules/character/FlyController.tsx" target="_blank" rel="noreferrer">app/src/modules/character/FlyController.tsx</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/modules/postprocessing/PostProcessing.tsx" target="_blank" rel="noreferrer">app/src/modules/postprocessing/PostProcessing.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Редактор розстановки об&#39;єктів і локальний Vite-сервер</strong>
+              <p style="margin-top:6px">Дозволяє інтерактивно розміщувати, копіювати, дублювати й приземлювати 3D-об&#39;єкти в сцені зі збереженням у `worlds/&lt;slug&gt;/scene.json`.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/modules/scene/PlacementEditor.tsx" target="_blank" rel="noreferrer">app/src/modules/scene/PlacementEditor.tsx</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/components/WorldSidebar.tsx" target="_blank" rel="noreferrer">app/src/components/WorldSidebar.tsx</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/utils/worldLoader.ts" target="_blank" rel="noreferrer">app/src/utils/worldLoader.ts</a><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/vite.config.ts" target="_blank" rel="noreferrer">app/vite.config.ts</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Користувач додає референсне зображення в `input/`, а `project-state.mjs` створює папку `worlds/&lt;slug&gt;/source/` і піднімає локальний сервер перегляду (`bun run dev` на порту `5173`).</li>
+            <li>Скіл `image-blast-uncover` аналізує картинку, описує сцену в `worlds/&lt;slug&gt;/image.json` та формує окремі `worlds/&lt;slug&gt;/output/&lt;object&gt;/object.json` для кожного переміщуваного об&#39;єкта.</li>
+            <li>Опційно `image-blast-plate` через `generate-edit.mjs` (Nano Banana / GPT-Image-2) очищає вихідне зображення від динамічних об&#39;єктів перед генерацією фону.</li>
+            <li>Фонові субагенти паралельно запускають `generate-world.mjs` (World Labs `marble-1.1` → `.spz` і `.glb`), `generate-single-asset.mjs` (FAL Hunyuan 3D / Meshy → `.glb`/`.obj`) та `fal-elevenlabs-sfx.mjs` (аудіо `.mp3`).</li>
+            <li>Кожен скрипт записує файли на диск (`N-slug.ext` + `.N-slug-request.json`), а `vite.config.ts` відслідковує `worlds/` і надсилає HMR-подію `worlds-changed` у відкритий браузер.</li>
+            <li>Користувач досліджує світ у `WorldViewer.tsx` із фізикою Rapier, а в режимі редагування (`PlacementEditor.tsx`) розставляє згенеровані об&#39;єкти й зберігає маніфест через `POST /__scene-project`.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/rules/project.md" target="_blank" rel="noreferrer">.claude/rules/project.md</a></td><td>Архітектурні правила проєкту, формат індексованих файлів і послідовність кроків пайплайна</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/settings.json" target="_blank" rel="noreferrer">.claude/settings.json</a></td><td>Дозволи Claude Code для скілів, Node-скриптів, Bun та стартові/промптові хуки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/skills/image-blast-uncover/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/image-blast-uncover/SKILL.md</a></td><td>Інструкція первинного візуального аналізу сцени та виділення об&#39;єктів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/world/generate-world.mjs" target="_blank" rel="noreferrer">.claude/scripts/world/generate-world.mjs</a></td><td>Генератор 3D-оточень Gaussian Splat (.spz) і колайдер-мешів через World Labs Marble</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/asset-pipeline/generate-single-asset.mjs" target="_blank" rel="noreferrer">.claude/scripts/asset-pipeline/generate-single-asset.mjs</a></td><td>Пайплайн генерації окремих 3D-моделей об&#39;єктів (Hunyuan 3D / Meshy) та їхніх референсів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/sfx/fal-elevenlabs-sfx.mjs" target="_blank" rel="noreferrer">.claude/scripts/sfx/fal-elevenlabs-sfx.mjs</a></td><td>Генератор ембієнту та звукових ефектів через FAL ElevenLabs SFX v2</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/scripts/project/project-state.mjs" target="_blank" rel="noreferrer">.claude/scripts/project/project-state.mjs</a></td><td>Синхронізатор стану проєкту, стейджинг `input/` та інвентаризація артефактів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/vite.config.ts" target="_blank" rel="noreferrer">app/vite.config.ts</a></td><td>Серверний плагін `worldsPlugin`: роздача `/worlds`, API `/__scene-project` і HMR-оновлення</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/App.tsx" target="_blank" rel="noreferrer">app/src/App.tsx</a></td><td>Точка входу React-в&#39;ювера з вибором світів, версій та підключенням панелей</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/components/WorldViewer.tsx" target="_blank" rel="noreferrer">app/src/components/WorldViewer.tsx</a></td><td>Головна 3D-сцена R3F із фізикою Rapier, камерою, світлом, HDRI та об&#39;єктами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/modules/splat/SplatRenderer.tsx" target="_blank" rel="noreferrer">app/src/modules/splat/SplatRenderer.tsx</a></td><td>Рендерер `.spz` Gaussian Splat на `@sparkjsdev/spark` із кастомним шейдером глибини різкості</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/app/src/modules/scene/PlacementEditor.tsx" target="_blank" rel="noreferrer">app/src/modules/scene/PlacementEditor.tsx</a></td><td>Інтерактивний 3D-редактор розстановки об&#39;єктів, колайдерів і тіней зі збереженням у `scene.json`</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">React 19</span> <span class="badge badge-accent" style="margin:2px">Three.js 0.180 + React Three Fiber 9</span> <span class="badge badge-accent" style="margin:2px">@sparkjsdev/spark 2 (Gaussian Splatting)</span> <span class="badge badge-accent" style="margin:2px">@react-three/rapier (фізика)</span> <span class="badge badge-accent" style="margin:2px">Vite 5 + Tailwind CSS + Radix Themes + Zustand</span> <span class="badge badge-accent" style="margin:2px">Node.js ESM (.mjs)</span> <span class="badge badge-accent" style="margin:2px">Claude Code Skills &amp; Subagents</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Bun (workspace dev/build/test)</code> <code>Node.js LTS (генераційні .mjs скрипти)</code> <code>Браузер із WebGL2</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>bun</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">World Labs Marble API (marble-1.1)</span> <span class="badge badge-sky" style="margin:2px">FAL Queue API (Hunyuan 3D, Meshy, Nano Banana, GPT-Image-2, ElevenLabs SFX v2)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>WORLD_LABS_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>FAL_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: neilsonnn/image-blaster (main @ 4acb43b)</span>
+      <span>Останній коміт: 6 груд. 2026 р. · Зібрано: 6 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

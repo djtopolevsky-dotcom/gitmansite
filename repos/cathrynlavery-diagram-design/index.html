@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>cathrynlavery/diagram-design — опис функцій і архітектури</title>
+  <meta name="description" content="Агентний скіл, мультиплатформний плагін, MCP-сервер і Python-інструментарій для створення 54 типів редакційних діаграм у вигляді автономних HTML+SVG файлів у стилі вашого бренду." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="cathrynlavery/diagram-design — опис функцій і архітектури" />
+  <meta property="og:description" content="Агентний скіл, мультиплатформний плагін, MCP-сервер і Python-інструментарій для створення 54 типів редакційних діаграм у вигляді автономних HTML+SVG файлів у стилі вашого бренду." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/cathrynlavery-diagram-design/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/cathrynlavery-diagram-design/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="cathrynlavery/diagram-design — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Агентний скіл, мультиплатформний плагін, MCP-сервер і Python-інструментарій для створення 54 типів редакційних діаграм у вигляді автономних HTML+SVG файлів у стилі вашого бренду." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">Агентні навички та візуалізація діаграм</p>
+      <h1>cathrynlavery/diagram-design</h1>
+      <p class="lead">Агентний скіл, мультиплатформний плагін, MCP-сервер і Python-інструментарій для створення 54 типів редакційних діаграм у вигляді автономних HTML+SVG файлів у стилі вашого бренду.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">HTML</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 79 739</span>
+        <span class="badge">Гілка: main @ d493a68</span>
+        <span class="badge">Проаналізовано: 6 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://diagramdesign.dev" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Diagram Design — це комплексна екосистема для AI-агентів (Claude Code, Codex, Cursor, GitHub Copilot, Factory Droid, Qoder, Pi тощо), що генерує технічні, продуктові й аналітичні діаграми без типового шаблонного вигляду Mermaid чи тіней: 1px рамки, сувора 4px-сітка координат, один-два фокусні акценти та типографіка Instrument Serif / Geist / Geist Mono (із можливістю повного офлайн-режиму на системних шрифтах). Скіл побудовано за принципом поступового розкриття контексту (`SKILL.md` спочатку визначає 1 із 9 семантичних патернів поведінки, а потім завантажує лише одну довідку з 54 візуальних типів), підтримує автопідбір палітри й шрифтів за URL сайту з перевіркою контрастності WCAG AA та іменованими профілями клієнтів. Репозиторій також містить детерміновані Python-екстрактори для перемалювання існуючих файлів draw.io, Mermaid, Excalidraw і PlantUML, беззалежні перевірки розмітки/геометрії й доступності, GitHub Action для валідації діаграм у CI, експортери в автономний SVG, PNG, PDF і JSON-реєстр блоків, а також локальний stdio MCP-сервер.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Інженери та архітектори ПЗ, які готують діаграми для блогів, RFC і презентацій</li>
+            <li>Розробники, що працюють у Claude Code, Codex, Cursor, GitHub Copilot, Qoder, Factory Droid або Pi</li>
+            <li>Технічні письменники та продакт-менеджери, яким потрібні брендовані діаграми замість стандартного Mermaid</li>
+            <li>Команди, що хочуть автоматично валідувати закомічені діаграми в CI через GitHub Actions</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#agent-skills</span><span class="tag">#diagrams</span><span class="tag">#svg</span><span class="tag">#html</span><span class="tag">#mcp-server</span><span class="tag">#drawio</span><span class="tag">#mermaid</span><span class="tag">#excalidraw</span><span class="tag">#plantuml</span><span class="tag">#playwright</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">54 типи редакційних HTML+SVG діаграм, 9 семантичних патернів і опційна анімація</h3>
+              </div>
+              <p>Покриває архітектуру, delta-топології, вибухові аксонометричні схеми, плани приміщень, sequence/state/ER/UML/DB-схеми, графіки даних, Wardley/Sankey/SBGN і процедурні карти у трьох статичних варіантах (light, dark, full editorial).</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `SKILL.md` задає обмежений бюджет складності (до 9 вузлів, до 12 стрілок, до 2 фокусних акцентів на діаграму), шість жорстких правил ортогонального трасування з&#39;єднань та вимоги доступного SVG (`role=&quot;img&quot;`, `aria-labelledby`, префіксовані `&lt;title&gt;`/`&lt;desc&gt;`). Спочатку за `semantic-patterns.md` обирається поведінковий патерн, далі — конкретний гайд `references/type-*.md`, базовий HTML-шаблон (`template.html` або `template-motion.html` з фіксованим контролером для `reveal`/`step`/`loop` і підтримкою `prefers-reduced-motion`), а для аксонометричних прикладів використовується спільна 2:1 диметрична проєкція з `scripts/axonometry.py`.</div>
+              <ul class="clean-list">
+                <li>Кожен вихідний файл — один автономний `.html` з інлайновим `&lt;svg&gt;`, який відкривається локально без збірки й JS</li>
+                <li>Інтерактивна галерея `skills/diagram-design/assets/index.html` з перемиканням вкладок light / dark / full-editorial</li>
+                <li>Каталог з 87 монохромних IT/cloud-іконок Tabler і Simple Icons із `currentColor`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/SKILL.md" target="_blank" rel="noreferrer">skills/diagram-design/SKILL.md</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/references/semantic-patterns.md" target="_blank" rel="noreferrer">skills/diagram-design/references/semantic-patterns.md</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/references/animation.md" target="_blank" rel="noreferrer">skills/diagram-design/references/animation.md</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/assets/template.html" target="_blank" rel="noreferrer">skills/diagram-design/assets/template.html</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/assets/template-motion.html" target="_blank" rel="noreferrer">skills/diagram-design/assets/template-motion.html</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/assets/index.html" target="_blank" rel="noreferrer">skills/diagram-design/assets/index.html</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/scripts/axonometry.py" target="_blank" rel="noreferrer">scripts/axonometry.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Бренд-онбординг за URL, клієнтські профілі та перевірка контрастності WCAG AA</h3>
+              </div>
+              <p>Автоматично витягує кольори й типографіку з вебсайту користувача, формує семантичні токени стилю та дозволяє перемикатися між збереженими брендами клієнтів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Під час першого запуску `SKILL.md` перевіряє `references/style-guide.md`: якщо активні дефолтні токени (`#f5f5f5`, `#2d3142`, `#bf4520`), агент пропонує онбординг за URL (`onboarding.md`), ручний ввід або завантаження профілю. Ролі `paper`, `ink`, `muted`, `accent`, `link` і шрифти `title` / `node-name` / `sublabel` перевіряються на контраст WCAG AA (4.5:1 для тексту, 3:1 для графіки). Іменовані профілі зберігаються у `~/.diagram-design/profiles/&lt;slug&gt;.md` і підключаються в проєктах через маркер `.diagram-design` або команду `/profile`.</div>
+              <ul class="clean-list">
+                <li>Підтримка офлайн-режиму `--system-fonts` без жодного мережевого запиту до Google Fonts</li>
+                <li>Окремі правила типографіки для кирилиці, корейської, спрощеної та традиційної китайської</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/references/style-guide.md" target="_blank" rel="noreferrer">skills/diagram-design/references/style-guide.md</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/references/onboarding.md" target="_blank" rel="noreferrer">skills/diagram-design/references/onboarding.md</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/references/profiles.md" target="_blank" rel="noreferrer">skills/diagram-design/references/profiles.md</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/commands/profile.md" target="_blank" rel="noreferrer">commands/profile.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Безпечний детермінований імпорт і перемалювання з draw.io, Mermaid, Excalidraw та PlantUML</h3>
+              </div>
+              <p>Парсить текстові й XML/JSON-схеми в нормалізоване проміжне представлення (IR) та перемальовує їх у редакційній системі дизайну з підбором масштабу, деталізації й аудиторії.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Окремі Python-екстрактори без сторонніх залежностей розпаковують стиснені `mxfile`-дані (разом із `.drawio.png`/`.drawio.svg`), парсять синтаксис Mermaid (`flowchart`, `sequenceDiagram`, `stateDiagram-v2`, `erDiagram`, `quadrantChart`), сцени Excalidraw і `sequence`/`class` діаграми PlantUML із суворими лімітами розміру, блокуванням DTD/ENTITY та відсіюванням зовнішніх посилань/скриптів. Далі за чотирма параметрами з `output-spec.md` (`Format`, `Size`, `Detail`: `faithful`/`balanced`/`simplified`, `Audience`: `engineer`/`mixed`/`executive`) діаграма будується з нуля зі звітом про спрощення (fidelity ledger).</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/drawio_extract.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/drawio_extract.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/mermaid_extract.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/mermaid_extract.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/excalidraw_extract.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/excalidraw_extract.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/plantuml_extract.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/plantuml_extract.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/references/output-spec.md" target="_blank" rel="noreferrer">skills/diagram-design/references/output-spec.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Статична перевірка геометрії, доступності, безпеки й CI-валідація закомічених діаграм</h3>
+              </div>
+              <p>Виявляє накладання блоків, діагональні лінії, перекриті підписи, порушення політики безпеки/доступності та дає точні координатні інструкції для виправлення.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `self_check.py` парсить HTML через стандартний `HTMLParser` без сторонніх пакетів і перевіряє контракт доступності SVG, відсутність несанкціонованих скриптів/зовнішніх ресурсів, цілісність тегів, вихід елементів за `viewBox` і ширину тексту в межах боксів. `verify_geometry.py` аналізує `rect`, `path` і `line` в переведених координатах, знаходячи діагоналі, зіткнення вузлів, транзит крізь проміжні блоки та тісні порти з підказкою в пікселях (`move right Npx`). У репозиторії `action.yml` і `scripts/check-diagrams.py` запускають ці перевірки в GitHub Actions із файловими анотаціями, а `lint-skin.py` і `lint-render.py` (через Playwright Chromium) перевіряють візуальний скін і відсутність обрізання пікселів.</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/self_check.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/self_check.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/verify_geometry.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/verify_geometry.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/action.yml" target="_blank" rel="noreferrer">action.yml</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/scripts/check-diagrams.py" target="_blank" rel="noreferrer">scripts/check-diagrams.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/scripts/lint-skin.py" target="_blank" rel="noreferrer">scripts/lint-skin.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/scripts/lint-render.py" target="_blank" rel="noreferrer">scripts/lint-render.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Експорт у автономний SVG, растровий PNG, векторний PDF та JSON-реєстр блоків</h3>
+              </div>
+              <p>Конвертує HTML-діаграму в портативний `.svg`, 2×/3× `.png` або векторний `.pdf` для Figma, слайдів і друку, а також вивантажує структуровану метаінформацію блоків.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `export_svg.py` вирізає головний `&lt;svg&gt;`, переносить релевантні CSS-правила зі `&lt;style&gt;` у CDATA всередину SVG, додає префікси до `&lt;defs&gt;`-ідентифікаторів для безпечного інлайнінгу кількох ілюстрацій та виправляє HTML-синтаксис атрибутів до валідного XML. `export_png.py` і `export_pdf.py` використовують Playwright Chromium з примусовим `?motion=static` та очікуванням `document.fonts.ready` (і масштабуванням на листи A4/A3/Letter для PDF). Додатково прапорець `--registry` формує `&lt;name&gt;.registry.json` із метаданими `data-block-*`.</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/export_svg.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/export_svg.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/export_png.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/export_png.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/export_pdf.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/export_pdf.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/references/export.md" target="_blank" rel="noreferrer">skills/diagram-design/references/export.md</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/references/export-registry.md" target="_blank" rel="noreferrer">skills/diagram-design/references/export-registry.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Локальний stdio MCP-сервер (JSON-RPC 2.0) і крос-платформне пакування для агентів</h3>
+              </div>
+              <p>Надає MCP-клієнтам інструменти перевірки, рендер-прев&#39;ю й експорту та постачає нативні маніфести маркетплейсів для основних AI IDE і CLI.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `mcp_server.py` піднімає JSON-RPC 2.0 сервер через `stdin`/`stdout` з трьома інструментами: `check` (викликає `self_check` і `verify_geometry`), `render` (растеризує PNG-прев&#39;ю у тимчасову папку й повертає base64-зображення) та `export` (атомарно записує `.svg`/`.png`/`.pdf` поруч із джерелом через `os.replace`). Маніфести у `.claude-plugin/`, `.codex-plugin/`, `.agents/plugins/`, `.factory-plugin/` та `.qoder-plugin/`, набір slash-команд у `commands/` і `prompts/`, а також пакувальник `scripts/build-claude-skill-zip.py` забезпечують уніфіковане встановлення та діагностику.</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/mcp_server.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/mcp_server.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/.codex-plugin/plugin.json" target="_blank" rel="noreferrer">.codex-plugin/plugin.json</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/.factory-plugin/plugin.json" target="_blank" rel="noreferrer">.factory-plugin/plugin.json</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/.qoder-plugin/plugin.json" target="_blank" rel="noreferrer">.qoder-plugin/plugin.json</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/scripts/build-claude-skill-zip.py" target="_blank" rel="noreferrer">scripts/build-claude-skill-zip.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/report_issue.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/report_issue.py</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Репозиторій побудовано навколо спільного ядра скіла `skills/diagram-design/` із прогресивним завантаженням довідників (поведінкові патерни -&gt; граматика конкретного типу -&gt; примітиви й бюджет сітки) та набору ізольованих утиліт на стандартному Python 3.9+, що виконують парсинг сторонніх форматів, геометричну/статичну валідацію, експорт і обслуговування MCP; Playwright Chromium залучається опційно лише для растрового PNG/PDF-експорту та візуального CI-лінтера `lint-render.py`.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/SKILL.md" target="_blank" rel="noreferrer">skills/diagram-design/SKILL.md</a></td><td>Головна точка входу скіла: маршрутизація 9 семантичних патернів, 54 типів діаграм, gate-перевірка стилю та чекліст якості</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/mcp_server.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/mcp_server.py</a></td><td>Локальний JSON-RPC 2.0 MCP-сервер через stdio (інструменти `check`, `render`, `export`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/action.yml" target="_blank" rel="noreferrer">action.yml</a></td><td>Багаторазовий composite GitHub Action для автоматичної CI-перевірки HTML-діаграм у сторонніх репозиторіях</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/scripts/check-diagrams.py" target="_blank" rel="noreferrer">scripts/check-diagrams.py</a></td><td>CLI-раннер за `action.yml`, що запускає `self_check.py` і `verify_geometry.py` за glob-шаблонами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/assets/index.html" target="_blank" rel="noreferrer">skills/diagram-design/assets/index.html</a></td><td>Автономна інтерактивна галерея всіх 54 типів діаграм у трьох темах оформлення</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a></td><td>Корневий маніфест плагіна для маркетплейсів агентів (разом із конфігураціями Codex, Factory Droid і Qoder)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Ядро скіла, система дизайну та довідники</strong>
+              <p style="margin-top:6px">Визначає семантичні патерни, 54 типові граматики (`type-*.md`), 4px-сітку, ролі кольорів/шрифтів, правила конекторів і контракт онбордингу/профілів.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/SKILL.md" target="_blank" rel="noreferrer">skills/diagram-design/SKILL.md</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/references/style-guide.md" target="_blank" rel="noreferrer">skills/diagram-design/references/style-guide.md</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/references/semantic-patterns.md" target="_blank" rel="noreferrer">skills/diagram-design/references/semantic-patterns.md</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/references/primitives-core.md" target="_blank" rel="noreferrer">skills/diagram-design/references/primitives-core.md</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/references/layout-budget.md" target="_blank" rel="noreferrer">skills/diagram-design/references/layout-budget.md</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/references/onboarding.md" target="_blank" rel="noreferrer">skills/diagram-design/references/onboarding.md</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/references/profiles.md" target="_blank" rel="noreferrer">skills/diagram-design/references/profiles.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Шаблони, галерея прикладів і каталог іконок</strong>
+              <p style="margin-top:6px">Містить базові HTML-каркаси, 150+ прикладів діаграм, збірку 87 векторних іконок (Tabler / Simple Icons) та генератори диметричної аксонометрії.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/assets/index.html" target="_blank" rel="noreferrer">skills/diagram-design/assets/index.html</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/assets/icons.html" target="_blank" rel="noreferrer">skills/diagram-design/assets/icons.html</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/assets/template.html" target="_blank" rel="noreferrer">skills/diagram-design/assets/template.html</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/assets/template-dark.html" target="_blank" rel="noreferrer">skills/diagram-design/assets/template-dark.html</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/assets/template-full.html" target="_blank" rel="noreferrer">skills/diagram-design/assets/template-full.html</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/assets/template-motion.html" target="_blank" rel="noreferrer">skills/diagram-design/assets/template-motion.html</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/scripts/axonometry.py" target="_blank" rel="noreferrer">scripts/axonometry.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/scripts/build-icons.py" target="_blank" rel="noreferrer">scripts/build-icons.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Детерміновані екстрактори імпорту (IR)</strong>
+              <p style="margin-top:6px">Без рендерингу й виконання скриптів перетворюють `.drawio*`, `.mmd`/`.mermaid`, `.excalidraw` та `.puml` у структурований IR-дайджест для перемалювання.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/drawio_extract.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/drawio_extract.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/mermaid_extract.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/mermaid_extract.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/excalidraw_extract.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/excalidraw_extract.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/plantuml_extract.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/plantuml_extract.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Статична валідація, геометрія та CI-гейти</strong>
+              <p style="margin-top:6px">Перевіряють синтаксичну безпеку, доступність, геометричні колізії/порти, дотримання палітри та фактичне піксельне обрізання в headless Chromium.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/self_check.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/self_check.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/verify_geometry.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/verify_geometry.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/scripts/check-diagrams.py" target="_blank" rel="noreferrer">scripts/check-diagrams.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/scripts/lint-skin.py" target="_blank" rel="noreferrer">scripts/lint-skin.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/scripts/lint-render.py" target="_blank" rel="noreferrer">scripts/lint-render.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Експортери форматів, MCP-сервер і діагностика</strong>
+              <p style="margin-top:6px">Експортують SVG/PNG/PDF, віддають інструменти агентам через stdio MCP і формують очищені від приватних шляхів/секретів баг-репорти.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/mcp_server.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/mcp_server.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/export_svg.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/export_svg.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/export_png.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/export_png.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/export_pdf.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/export_pdf.py</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/report_issue.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/report_issue.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Мультихост-маніфести та slash-команди</strong>
+              <p style="margin-top:6px">Забезпечують нативне підключення одного й того ж скіла та slash-команд у Claude Code, Codex, Factory Droid, Qoder, GitHub Copilot, Cursor і Pi.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/.claude-plugin/marketplace.json" target="_blank" rel="noreferrer">.claude-plugin/marketplace.json</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/.codex-plugin/plugin.json" target="_blank" rel="noreferrer">.codex-plugin/plugin.json</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/.agents/plugins/marketplace.json" target="_blank" rel="noreferrer">.agents/plugins/marketplace.json</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/.factory-plugin/plugin.json" target="_blank" rel="noreferrer">.factory-plugin/plugin.json</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/.qoder-plugin/plugin.json" target="_blank" rel="noreferrer">.qoder-plugin/plugin.json</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/commands/export-diagram.md" target="_blank" rel="noreferrer">commands/export-diagram.md</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/commands/import-drawio.md" target="_blank" rel="noreferrer">commands/import-drawio.md</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/commands/profile.md" target="_blank" rel="noreferrer">commands/profile.md</a><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/commands/doctor.md" target="_blank" rel="noreferrer">commands/doctor.md</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Запит користувача або вхідний файл (`.drawio*`, `.mmd`, `.excalidraw`, `.puml`) активує `skills/diagram-design/SKILL.md` у середовищі агента.</li>
+            <li>На першому запуску в проєкті перевіряється `.diagram-design` або `references/style-guide.md`; за потреби запускається URL-онбординг або підвантажується збережений профіль клієнта.</li>
+            <li>Для імпорту відповідний `*_extract.py` без мережевих викликів і виконання коду будує IR-дайджест вузлів, зв&#39;язків і циклів, а агент фіксує формат, розмір, деталізацію та аудиторію.</li>
+            <li>Агент завантажує релевантний патерн із `semantic-patterns.md`, одну довідку `references/type-*.md` та збирає автономний `.html` із інлайновим `&lt;svg&gt;` на 4px-сітці й шаблонами з `assets/`.</li>
+            <li>Скрипти `self_check.py` і `verify_geometry.py` (напряму або через `mcp_server.py` / `action.yml`) перевіряють доступність, безпеку, межі `viewBox` і трасування стрілок; за наявності Playwright виконується прев&#39;ю-рендер.</li>
+            <li>Готовий `.html` відкривається в браузері напряму або експортується у `.svg`, `.png` (Playwright 2×/3×), векторний `.pdf` чи `.registry.json`.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/SKILL.md" target="_blank" rel="noreferrer">skills/diagram-design/SKILL.md</a></td><td>Головна специфікація скіла: 54 типи діаграм, семантичні патерни, правила конекторів і gate-чекліст</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/references/style-guide.md" target="_blank" rel="noreferrer">skills/diagram-design/references/style-guide.md</a></td><td>Єдине джерело правди для семантичних токенів кольору, типографіки й дефолтної палітри</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/references/semantic-patterns.md" target="_blank" rel="noreferrer">skills/diagram-design/references/semantic-patterns.md</a></td><td>9 поведінкових патернів, що маршрутизуються до вибору візуальної граматики</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/self_check.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/self_check.py</a></td><td>Статичний верифікатор доступності SVG, безпеки, цілісності HTML, тексту та viewBox</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/verify_geometry.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/verify_geometry.py</a></td><td>Геометричний аналізатор накладання вузлів, діагональних з&#39;єднань, портів і масок підписів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/mcp_server.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/mcp_server.py</a></td><td>Локальний stdio MCP-сервер (`check`, `render`, `export`) для Claude Code, Claude Desktop і Cursor</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/export_svg.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/export_svg.py</a></td><td>Експортер автономного SVG із інлайнінгом CSS-правил, префіксуванням ID і XML-нормалізацією</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/drawio_extract.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/drawio_extract.py</a></td><td>Декодер і нормалізатор діаграм із `.drawio`, `.drawio.xml`, `.drawio.png` та `.drawio.svg`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/scripts/mermaid_extract.py" target="_blank" rel="noreferrer">skills/diagram-design/scripts/mermaid_extract.py</a></td><td>Парсер `flowchart`, `sequenceDiagram`, `stateDiagram-v2`, `erDiagram` і `quadrantChart` у проміжний IR</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/action.yml" target="_blank" rel="noreferrer">action.yml</a></td><td>Готовий GitHub Action для перевірки закомічених діаграм на кожному push і PR</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/scripts/lint-render.py" target="_blank" rel="noreferrer">scripts/lint-render.py</a></td><td>CI-лінтер фактичного рендера в headless Chromium, що відстежує обрізані пікселі через diff скріншотів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/cathrynlavery/diagram-design/blob/d493a68c765801dc4dd656f023d30534df41f51a/skills/diagram-design/assets/index.html" target="_blank" rel="noreferrer">skills/diagram-design/assets/index.html</a></td><td>Локальна інтерактивна галерея всіх типів і варіантів діаграм</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">HTML5 / Inline SVG / CSS3</span> <span class="badge badge-accent" style="margin:2px">Agent Skills (SKILL.md)</span> <span class="badge badge-accent" style="margin:2px">Python 3 (stdlib)</span> <span class="badge badge-accent" style="margin:2px">MCP (JSON-RPC 2.0 over stdio)</span> <span class="badge badge-accent" style="margin:2px">Playwright Chromium (опційно для PNG/PDF та CI-лінтера)</span> <span class="badge badge-accent" style="margin:2px">GitHub Composite Action</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python &gt;=3.9 (CI: 3.12)</code> <code>Браузер (відкриття автономних HTML+SVG без бекенду)</code> <code>Node.js (npx skills add для встановлення)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>uv (CI Python)</code> <code>npm (CI Node / skills CLI)</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Google Fonts (опційно, вимикається через system fonts)</span> <span class="badge badge-sky" style="margin:2px">GitHub Actions (reusable CI-перевірка діаграм)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>DIAGRAM_DESIGN_AUTO_REPORT</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: cathrynlavery/diagram-design (main @ d493a68)</span>
+      <span>Останній коміт: 5 груд. 2026 р. · Зібрано: 6 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

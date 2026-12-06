@@ -1,0 +1,412 @@
+{
+  "slug": "topoteretes-cognee",
+  "repo": {
+    "fullName": "topoteretes/cognee",
+    "owner": "topoteretes",
+    "name": "cognee",
+    "url": "https://github.com/topoteretes/cognee",
+    "homepage": "https://www.cognee.ai",
+    "description": "Cognee - is a library for enriching LLM context with a semantic layer for better understanding and reasoning.",
+    "language": "Python",
+    "license": "Apache-2.0",
+    "stars": 0,
+    "topics": [
+      "ai-memory",
+      "knowledge-graph",
+      "llm",
+      "mcp",
+      "rag",
+      "ai-agents"
+    ],
+    "defaultBranch": "main",
+    "commit": null,
+    "pushedAt": "2026-12-06T13:34:58.966Z",
+    "analyzedAt": "2026-12-06T13:40:00.000Z"
+  },
+  "summary": {
+    "headline": "Open-source платформа довготривалої пам'яті для AI-агентів на базі графів знань і векторного пошуку з локальним режимом без LLM-ключа та MCP-сервером",
+    "overview": "Cognee (v1.6.12, Python 3.10–3.14, Apache-2.0) — open-source рушій пам'яті для AI-агентів, який перетворює документи, діалоги, репозиторії коду та зовнішні SaaS-джерела на постійний гібридний граф знань і векторне сховище. Система працює з коробки локально без API-ключа завдяки локальному екстрактору GLiNER, ембедингам `fastembed` на базі `onnxruntime` і вбудованим сховищам LadybugDB (граф), LanceDB (вектори) та SQLite, а для продакшн-навантажень масштабується на PostgreSQL/pgvector, Neo4j, Redis, FastAPI REST API, вебінтерфейс на Next.js 16 і окремий сервер `cognee-mcp` на базі FastMCP.",
+    "category": "AI-пам'ять та графи знань",
+    "audience": [
+      "Розробники AI-агентів і мультиагентних систем",
+      "Інженери RAG та графів знань (GraphRAG)",
+      "Команди, які будують корпоративну базу знань (Company Brain)",
+      "Користувачі Claude Code, Codex та IDE-агентів через MCP"
+    ],
+    "tags": [
+      "ai-memory",
+      "knowledge-graph",
+      "graphrag",
+      "vector-search",
+      "mcp",
+      "gliner",
+      "lancedb",
+      "ladybugdb",
+      "fastapi",
+      "python"
+    ]
+  },
+  "features": [
+    {
+      "name": "Memory-орієнтований V2 API (remember, recall, improve, forget) і локальний режим без LLM",
+      "summary": "Єдиний інтерфейс для запису, пошуку, самовдосконалення й видалення пам'яті агентів, який може працювати повністю локально на CPU без API-ключа.",
+      "howItWorks": "Публічний пакет `cognee/__init__.py` поєднує класичний V1-конвеєр (`add` -> `cognify` -> `search`) та memory-орієнтований V2 API (`remember`, `recall`, `improve`, `forget`, `push`, `export`). За відсутності `LLM_API_KEY` конвеєр `cognify` автоматично підхоплює локальний екстрактор GLiNER (`cognee/tasks/graph/gliner_demo/extractor.py`) і локальні ембединги `fastembed` на `onnxruntime`, записуючи граф у LadybugDB, вектори в LanceDB і метадані в SQLite.",
+      "files": [
+        "cognee/__init__.py",
+        "cognee/api/v1/remember/remember.py",
+        "cognee/api/v1/cognify/cognify.py",
+        "cognee/api/v1/forget/forget.py",
+        "cognee/tasks/graph/gliner_demo/extractor.py"
+      ],
+      "highlights": [
+        "Працює локально на CPU без LLM_API_KEY через GLiNER і fastembed",
+        "Підтримує постійну пам'ять, сесійні записи (QAEntry, TraceEntry, FeedbackEntry) і фоновий інгест",
+        "Офіційний CLI cognee-cli з командами remember, recall та вбудованим demo без завантаження моделей"
+      ]
+    },
+    {
+      "name": "Гібридний пошук і маршрутизація запитів (SearchType та recall)",
+      "summary": "Понад півтора десятка стратегій вилучення контексту — від гібридного Graph+Vector і темпорального переранжування до BM25, Cypher, SQL-агрегацій і агентного пошуку.",
+      "howItWorks": "`cognee/api/v1/recall/recall.py` за відсутності явного `query_type` застосовує rule-based маршрутизатор без виклику LLM (`query_router.py`), підбираючи стратегію з `SearchType` (`HYBRID_COMPLETION`, `GRAPH_COMPLETION`, `GRAPH_COMPLETION_COT`, `RAG_COMPLETION`, `TEMPORAL`, `BROAD`, `AGENTIC_COMPLETION`, `CHUNKS`, `CHUNKS_LEXICAL`, `CODE`, `CODING_RULES`, `SKILLS`, `CYPHER`, `GRAPH_REPORT`). Реалізовано маркери часткової готовності пам'яті (пошук по чанках, поки триває побудова графа), ретраї при порожньому результаті та контроль доступу на рівні датасетів.",
+      "files": [
+        "cognee/api/v1/recall/recall.py",
+        "cognee/api/v1/recall/query_router.py",
+        "cognee/api/v1/search/search.py",
+        "cognee/modules/search/types/SearchType.py"
+      ],
+      "highlights": [
+        "Автоматичний LLM-free роутинг запитів у recall() за типом запитання",
+        "Темпоральне переранжування за вузлами Timestamp та аналітичний режим BROAD поверх усього датасету",
+        "Захист довільних Cypher-запитів прапорцем ALLOW_CYPHER_QUERY"
+      ]
+    },
+    {
+      "name": "Цикл самовдосконалення пам'яті (improve), дистиляція сесій і вирішення конфліктів",
+      "summary": "Багатоетапний фоновий процес, який переносить уроки із сесій у постійний граф, оновлює ваги зворотного зв'язку та виявляє суперечності у фактах.",
+      "howItWorks": "`cognee/api/v1/improve/improve.py` покроково виконує зареєстровані стадії (`cognee/modules/improve/stages.py`, `registry.py`) із водяними знаками (watermarks), блокуваннями на рівні датасету/сесії та контролем бюджету LLM. Стадії дистилюють сесійні Q&A та трейси агентів (`session_distillation`), оновлюють `feedback_weights`, перевіряють конфлікти (`review_conflicts.py`, `list_conflicts` / `resolve_conflict`) і автоматично пропускають кроки, що вимагають LLM, у локальному безключовому режимі.",
+      "files": [
+        "cognee/api/v1/improve/improve.py",
+        "cognee/modules/improve/stages.py",
+        "cognee/modules/improve/registry.py",
+        "cognee/modules/improve/review_conflicts.py",
+        "cognee/modules/agent_memory/decorator.py"
+      ],
+      "highlights": [
+        "Fail-open виконання стадій із захистом критичної стадії persist_session_qa від втрати даних",
+        "Watermark-відстеження, щоб не переобробляти вже перенесені сесійні записи",
+        "Декоратор @agent_memory для прозорого підключення пам'яті до функцій агентів"
+      ]
+    },
+    {
+      "name": "Детермінований граф коду, онтології та міграція пам'яті",
+      "summary": "Індексація репозиторіїв у граф символів і залежностей через enola-cli, прив'язка до OWL/RDF-онтологій та імпорт пам'яті з інших платформ.",
+      "howItWorks": "Для кодових баз (`content_type=\"code\"`) конвеєр `cognee/tasks/code_graph/` (`code_repo.py`, `code_files.py`) будує детермінований граф символів і залежностей за допомогою `enola-cli`, доступний через `SearchType.CODE`. Модуль онтологій (`get_default_ontology_resolver.py`, `rdflib`, опційно `owlrl`) структурує сутності за доменною схемою, а підсистема міграції (`cognee/modules/migration/`) імпортує пам'ять із `Mem0Source`, `ZepSource`/`GraphitiSource`, `LettaSource` та архівів `COGXArchiveSource`.",
+      "files": [
+        "cognee/tasks/code_graph/code_repo.py",
+        "cognee/tasks/code_graph/code_files.py",
+        "cognee/modules/ontology/get_default_ontology_resolver.py",
+        "cognee/modules/migration/sources/base.py",
+        "cognee/modules/migration/cogx.py"
+      ],
+      "highlights": [
+        "Детермінований кодовий граф символів і залежностей на базі enola-cli",
+        "Підтримка доменних онтологій (RDFLib / OWL-RL) і кастомних DataPoint-моделей",
+        "Готові мігратори з Mem0, Zep/Graphiti, Letta та експорт/імпорт COGX-архівів"
+      ]
+    },
+    {
+      "name": "Модульна мультибазова інфраструктура та інтеграції з джерелами даних",
+      "summary": "Замінювані адаптери графових, векторних і реляційних БД, завантаження через dlt та вбудовані конектори до робочих сервісів.",
+      "howItWorks": "Інфраструктурний шар абстрагує три рівні сховищ: графове (`get_graph_engine.py`: LadybugDB за замовчуванням, Neo4j, Kuzu, Turso, Postgres), векторне (`create_vector_engine.py`: LanceDB за замовчуванням із обмеженою компакцією, pgvector, Turso) та реляційне (`get_relational_engine.py`: SQLite або PostgreSQL через SQLAlchemy + Alembic). FastAPI-сервер (`cognee/api/client.py`) підключає інтеграції Slack, GitHub, Linear, Notion, Gmail, Google Drive, Google Calendar і Dropbox (із шифруванням OAuth-токенів AES-256-GCM) та підтримує OpenTelemetry-трейсинг.",
+      "files": [
+        "cognee/infrastructure/databases/graph/get_graph_engine.py",
+        "cognee/infrastructure/databases/vector/create_vector_engine.py",
+        "cognee/infrastructure/databases/relational/get_relational_engine.py",
+        "cognee/api/client.py",
+        "cognee/modules/observability/trace_context.py"
+      ],
+      "highlights": [
+        "Вбудований стек за замовчуванням (LadybugDB + LanceDB + SQLite) без зовнішніх БД",
+        "Продакшн-адаптери PostgreSQL/pgvector, Neo4j, Redis і Turso",
+        "Вбудовані конектори Slack, GitHub, Linear, Notion, Google Workspace, Dropbox і dlt"
+      ]
+    },
+    {
+      "name": "Окремий FastMCP-сервер, FastAPI REST API та вебстудія на Next.js 16",
+      "summary": "Готовий MCP-сервер для підключення Claude Code, Codex та IDE-агентів, повноцінний REST API із правами доступу та візуалізація графа у вебзастонку.",
+      "howItWorks": "`cognee-mcp/src/server.py` на базі `FastMCP` підтримує транспорти `stdio` та Streamable HTTP (`/mcp`, порт 8001 у `docker-compose.yml`) із захистом від DNS-rebinding (`HostOriginGuardMiddleware`), реєстром рівнів інструментів (`tool_registry.py`), підказками щодо виправлення конфігурації та спільним сховищем з основним FastAPI-сервером (порт 8000). Фронтенд `cognee-frontend` (Next.js 16, React 19, Mantine 8, `react-force-graph-2d`, D3) надає інтерфейс для перегляду графа знань, датасетів і налаштувань.",
+      "files": [
+        "cognee-mcp/src/server.py",
+        "cognee-mcp/src/tool_registry.py",
+        "cognee-mcp/src/cognee_client.py",
+        "cognee/api/client.py",
+        "cognee-frontend/package.json"
+      ],
+      "highlights": [
+        "Streamable HTTP (/mcp) та stdio у cognee-mcp із спільними Docker-томами пам'яті",
+        "Захист Host/Origin guard і контроль доступу до локальних шляхів (ACCEPT_LOCAL_FILE_PATH)",
+        "Інтерактивна візуалізація графа знань у cognee-frontend на Next.js 16 + react-force-graph-2d"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Модульна Python-платформа (`cognee`, `cognee_db_workers`, `cognee-mcp`, `cognee-frontend`, `cognee-connectors`, `cognee-integrations`) із трирівневим сховищем даних: графовою БД (LadybugDB / Neo4j / Kuzu / Turso), векторною БД (LanceDB / pgvector / Turso) та реляційною БД (SQLite / PostgreSQL + Alembic), плюс опційним кешем сесій у Redis або FakeRedis. Операції `remember`, `cognify`, `recall` і `improve` побудовані як асинхронні конвеєри задач (`cognee/modules/pipelines/` та `cognee/tasks/`) і доступні через Python SDK, `cognee-cli`, FastAPI REST API і FastMCP-сервер.",
+    "entryPoints": [
+      {
+        "path": "cognee/__init__.py",
+        "role": "Публічний Python SDK (remember, recall, improve, forget, add, cognify, search, agent_memory, migration, visualize)."
+      },
+      {
+        "path": "cognee/api/client.py",
+        "role": "HTTP-сервер FastAPI (порт 8000): маршрути V1/V2 API, автентифікація, інтеграції (Slack, GitHub, Linear, Notion, Google, Dropbox), міграції та graceful drain фонових задач."
+      },
+      {
+        "path": "cognee/cli/_cognee.py",
+        "role": "Точка входу консольної утиліти cognee-cli (команди remember, recall, add, cognify, search, demo, запуск UI)."
+      },
+      {
+        "path": "cognee-mcp/src/server.py",
+        "role": "MCP-сервер на FastMCP (stdio або Streamable HTTP /mcp) із реєстром інструментів і захистом від DNS-rebinding."
+      },
+      {
+        "path": "docker-compose.yml",
+        "role": "Контейнерна оркестрація основного API-сервісу cognee (8000), профілю mcp (cognee-mcp, 8001) і опційних зовнішніх БД зі спільними томами пам'яті."
+      }
+    ],
+    "components": [
+      {
+        "name": "Публічний API пам'яті (V1 + V2)",
+        "role": "Запис, інгест, пошук, цикл самовдосконалення та видалення датасетів і сесійних записів",
+        "files": [
+          "cognee/__init__.py",
+          "cognee/api/v1/remember/remember.py",
+          "cognee/api/v1/recall/recall.py",
+          "cognee/api/v1/improve/improve.py",
+          "cognee/api/v1/cognify/cognify.py"
+        ]
+      },
+      {
+        "name": "Конвеєри екстракції графа, коду й онтологій",
+        "role": "Побудова графа знань через LLM або локальний GLiNER, детермінований граф коду enola-cli і прив'язка онтологій",
+        "files": [
+          "cognee/tasks/graph/extract_graph_and_summarize.py",
+          "cognee/tasks/graph/gliner_demo/extractor.py",
+          "cognee/tasks/code_graph/code_repo.py",
+          "cognee/modules/ontology/get_default_ontology_resolver.py"
+        ]
+      },
+      {
+        "name": "Пошук, маршрутизація та агентна пам'ять",
+        "role": "Rule-based вибір стратегії SearchType, дистиляція сесій, розв'язання конфліктів і @agent_memory",
+        "files": [
+          "cognee/api/v1/recall/query_router.py",
+          "cognee/modules/search/types/SearchType.py",
+          "cognee/modules/agent_memory/decorator.py",
+          "cognee/modules/improve/stages.py"
+        ]
+      },
+      {
+        "name": "Трирівнева інфраструктура сховищ",
+        "role": "Фабрики та кешування рушіїв для графа (LadybugDB/Neo4j), векторів (LanceDB/pgvector), SQLite/PostgreSQL та сесій",
+        "files": [
+          "cognee/infrastructure/databases/graph/get_graph_engine.py",
+          "cognee/infrastructure/databases/vector/create_vector_engine.py",
+          "cognee/infrastructure/databases/relational/get_relational_engine.py",
+          "cognee/infrastructure/session/get_session_manager.py"
+        ]
+      },
+      {
+        "name": "REST API, CLI, MCP-сервер і Web UI",
+        "role": "Зовнішні точки доступу для вебзастосунку, CLI-скриптів та AI-агентів через FastAPI, FastMCP і Next.js",
+        "files": [
+          "cognee/api/client.py",
+          "cognee/cli/_cognee.py",
+          "cognee-mcp/src/server.py",
+          "cognee-frontend/package.json"
+        ]
+      },
+      {
+        "name": "Міграція пам'яті та спостережуваність",
+        "role": "Імпорт пам'яті з Mem0/Zep/Letta/COGX і OpenTelemetry-трейсинг операцій",
+        "files": [
+          "cognee/modules/migration/sources/base.py",
+          "cognee/modules/migration/cogx.py",
+          "cognee/modules/observability/trace_context.py"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Текст, файли (PDF/Office/HTML/Markdown), кодовий репозиторій, сесійні Q&A або зовнішні джерела надходять через `cognee.remember()` / `add()`, `cognee-cli`, FastAPI або `cognee-mcp`.",
+      "Конвеєр `cognify` класифікує документи, розбиває їх на чанки, індексує вектори через `fastembed` або налаштований провайдер ембедингів і будує граф сутностей та зв'язків через локальний GLiNER або LLM (або граф символів через `enola-cli` для коду).",
+      "Вузли `DataPoint` і зв'язки записуються у графову БД (LadybugDB за замовчуванням), векторні колекції — у LanceDB, а метадані датасетів, дозволи та статуси пайплайнів — у SQLite або PostgreSQL.",
+      "Під час `recall()` або `search()` маршрутизатор обирає стратегію `SearchType`, поєднує векторний і лексичний пошук з обходом графа (та опційно темпоральним переранжуванням або SQL/Cypher) і повертає доказові фрагменти чи відповідь LLM.",
+      "Цикл `improve()` за watermark-мітками переносить сесійні діалоги та трейси агентів у постійний граф, оновлює ваги за зворотним зв'язком і виявляє конфлікти фактів."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "cognee/__init__.py",
+      "role": "Головна точка входу Python SDK з експортом V1/V2 API, візуалізації, міграцій і трейсингу"
+    },
+    {
+      "path": "cognee/api/client.py",
+      "role": "FastAPI REST-сервер із роутерами, автентифікацією, інтеграціями та керуванням життєвим циклом"
+    },
+    {
+      "path": "cognee/api/v1/remember/remember.py",
+      "role": "Універсальна операція запису пам'яті (текст, файли, код, скіли, сесійні записи) з фоновим режимом"
+    },
+    {
+      "path": "cognee/api/v1/recall/recall.py",
+      "role": "Інтелектуальне вилучення пам'яті з автоматичним роутингом стратегій і діагностикою готовності графа"
+    },
+    {
+      "path": "cognee/api/v1/improve/improve.py",
+      "role": "Оркестратор циклу самовдосконалення пам'яті з блокуваннями та контролем стадій"
+    },
+    {
+      "path": "cognee/api/v1/cognify/cognify.py",
+      "role": "Конвеєр перетворення сирих даних у чанки, ембединги та структурований граф знань"
+    },
+    {
+      "path": "cognee/modules/search/types/SearchType.py",
+      "role": "Перелік і специфікація всіх стратегій пошуку (Hybrid, Graph, Temporal, Broad, Code, Cypher, Agentic)"
+    },
+    {
+      "path": "cognee/tasks/graph/gliner_demo/extractor.py",
+      "role": "Локальний безключовий екстрактор сутностей та зв'язків на базі GLiNER"
+    },
+    {
+      "path": "cognee/tasks/code_graph/code_repo.py",
+      "role": "Конвеєр побудови детермінованого графа кодового репозиторію на основі enola-cli"
+    },
+    {
+      "path": "cognee/infrastructure/databases/graph/get_graph_engine.py",
+      "role": "Фабрика графових рушіїв (LadybugDB, Neo4j, Kuzu, Turso, Postgres) із безпечним кешуванням"
+    },
+    {
+      "path": "cognee/infrastructure/databases/vector/create_vector_engine.py",
+      "role": "Фабрика векторних рушіїв (LanceDB, pgvector, Turso) та ініціалізація ембедингів"
+    },
+    {
+      "path": "cognee-mcp/src/server.py",
+      "role": "MCP-сервер на FastMCP зі Streamable HTTP (/mcp) та stdio для інтеграції з IDE й AI-агентами"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "Alembic",
+      "Pydantic",
+      "LiteLLM",
+      "FastEmbed",
+      "ONNX Runtime",
+      "GLiNER",
+      "FastMCP",
+      "Next.js 16",
+      "React 19",
+      "dlt"
+    ],
+    "runtimes": [
+      "Python >=3.10,<3.15",
+      "Node.js >=20.9 (cognee-frontend)"
+    ],
+    "packageManagers": [
+      "uv",
+      "pip",
+      "npm (cognee-frontend)"
+    ],
+    "services": [
+      "LadybugDB (embedded graph)",
+      "LanceDB (embedded vector)",
+      "SQLite (embedded relational)",
+      "PostgreSQL + pgvector (optional)",
+      "Neo4j (optional)",
+      "Redis (optional)"
+    ],
+    "envVars": [
+      {
+        "name": "LLM_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "LLM_PROVIDER",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "LLM_MODEL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "LLM_ENDPOINT",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DB_PROVIDER",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "DB_NAME",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "GRAPH_DATABASE_PROVIDER",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "VECTOR_DB_PROVIDER",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "ALLOW_CYPHER_QUERY",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "REQUIRE_AUTHENTICATION",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "ENABLE_BACKEND_ACCESS_CONTROL",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "HASH_API_KEY",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "JWT_LIFETIME_SECONDS",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "COGNEE_CLOUD_API_URL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "COGNEE_CLOUD_AUTH_TOKEN",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "ENV",
+        "secret": false,
+        "optional": false
+      }
+    ]
+  }
+}

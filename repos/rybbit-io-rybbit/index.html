@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>rybbit-io/rybbit — опис функцій і архітектури</title>
+  <meta name="description" content="Open-source веб- і продуктова аналітика без cookie на ClickHouse, Fastify та Next.js із записами сесій, антибот-фільтрацією, A/B-експериментами та MCP-сервером" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="rybbit-io/rybbit — опис функцій і архітектури" />
+  <meta property="og:description" content="Open-source веб- і продуктова аналітика без cookie на ClickHouse, Fastify та Next.js із записами сесій, антибот-фільтрацією, A/B-експериментами та MCP-сервером" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/rybbit-io-rybbit/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/rybbit-io-rybbit/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="rybbit-io/rybbit — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Open-source веб- і продуктова аналітика без cookie на ClickHouse, Fastify та Next.js із записами сесій, антибот-фільтрацією, A/B-експериментами та MCP-сервером" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">Веб- і продуктова аналітика</p>
+      <h1>rybbit-io/rybbit</h1>
+      <p class="lead">Open-source веб- і продуктова аналітика без cookie на ClickHouse, Fastify та Next.js із записами сесій, антибот-фільтрацією, A/B-експериментами та MCP-сервером</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: 🐸 Rybbit - open-source and privacy-friendly alternative to Google Analytics that is 10x more intuitive.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: AGPL-3.0</span>
+        <span class="badge">★ 13 417</span>
+        <span class="badge">Гілка: master @ 333fd11</span>
+        <span class="badge">Проаналізовано: 6 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/rybbit-io/rybbit" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://rybbit.com" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Rybbit — self-hosted і privacy-first альтернатива Google Analytics у форматі TypeScript-монорепозиторію на pnpm (`server`, `client`, `shared`, `react-native`, `docs`). Серверна частина на Fastify 5 поєднує ClickHouse для високошвидкісного зберігання подій і реплеїв, PostgreSQL 17 через Drizzle ORM для сайтів, організацій та експериментів і Redis 8 для сесій, лімітів запитів та антибот-лічильників, а інтерфейс на Next.js 16 підтримує 12 мов (включно з українською). Платформа працює без cookie завдяки хешованій ідентифікації з опційною добовою сіллю, підтримує записи сесій rrweb, Web Vitals, воронки, шляхи користувачів, ретеншн, байєсівські A/B-експерименти та feature flags, ізольований SQL-редактор, інтеграцію з Google Search Console і stateless Streamable HTTP MCP-ендпоінт для AI-агентів.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>SaaS-команди та продуктові аналітики</li>
+            <li>Веброзробники, які шукають self-hosted альтернативу Google Analytics</li>
+            <li>Інженери даних та DevOps-команди для приватної аналітики без cookie</li>
+            <li>Маркетологи й SEO-фахівці з інтеграцією Google Search Console</li>
+            <li>Команди, що підключають AI-агентів до аналітики через MCP</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#web-analytics</span><span class="tag">#product-analytics</span><span class="tag">#clickhouse</span><span class="tag">#session-replay</span><span class="tag">#privacy-first</span><span class="tag">#bot-detection</span><span class="tag">#ab-testing</span><span class="tag">#feature-flags</span><span class="tag">#mcp</span><span class="tag">#self-hosted</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Трекер без cookie, автозбір подій і Web Vitals</h3>
+              </div>
+              <p>Легкий клієнтський скрипт із нейтральними шляхами проти адблокерів, чергою викликів до ініціалізації та автотрекінгом SPA-навігації, кліків, копіювання, форм, JS-помилок і Core Web Vitals.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Бекенд роздає зібрані через esbuild і terser скрипти за нейтральними URL `/api/script.js`, `/api/replay.js` (`rrweb.min.js`) та `/api/metrics.js` (`web-vitals.iife.js`) із кешуванням (`1h` / `1d`). Скрипт у `server/src/analytics-script/index.ts` перевіряє opt-out через `window.__RYBBIT_OPTOUT__` або `localStorage`, буферизує ранні виклики `window.rybbit.*` у чергу до завантаження конфігурації сайту, відстежує `data-rybbit-event` / `data-rybbit-prop-*`, глобальні `error` / `unhandledrejection` та модулі кліків, форм, копіювання і Web Vitals; для мобільних застосунків передбачено пакет `react-native/index.js`.</div>
+              <ul class="clean-list">
+                <li>Нейтральні URL (/api/script.js, /api/replay.js, /api/metrics.js) із Cache-Control кешуванням</li>
+                <li>Opt-out, черга ранніх викликів та декларативний трекінг через data-rybbit-event</li>
+                <li>Окремий мобільний SDK у пакеті react-native/</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/analytics-script/index.ts" target="_blank" rel="noreferrer">server/src/analytics-script/index.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/analytics-script/tracking.ts" target="_blank" rel="noreferrer">server/src/analytics-script/tracking.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/analytics-script/webVitals.ts" target="_blank" rel="noreferrer">server/src/analytics-script/webVitals.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/analytics-script/build.js" target="_blank" rel="noreferrer">server/src/analytics-script/build.js</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/react-native/index.js" target="_blank" rel="noreferrer">react-native/index.js</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Приватна ідентифікація та батч-інгест подій у ClickHouse</h3>
+              </div>
+              <p>П&#39;ятиетапний конвеєр прийому подій із виключеннями сайту, хешуванням відбитка з добовою UTC-сіллю, гео/ASN-збагаченням MaxMind і пакетним записом у ClickHouse.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `POST /api/track` (`trackEvent.ts`) валідує payload через Zod і передає його в `ingestEvent.ts`, який суворо по черзі виконує: (1) перевірку правил виключення сайту (IP, хости, шляхи, query-параметри, UA, ASN), (2) перевірку квот тарифу, (3) антибот-двигун, (4) формування анонімного `user_id` у `UserIdService` (усічений SHA-256 із групуванням datacenter-IP, нормалізацією версій User-Agent та опційною добовою сіллю від `BETTER_AUTH_SECRET`) й оновлення сесії в Redis, (5) додавання до `PageviewQueue`. Черга раз на 1000 мс (або при 5000 подіях) збагачує батч локальними базами MaxMind GeoIP2/ASN і записує в таблицю ClickHouse `events` із `timestamp_ms DateTime64(3, &#39;UTC&#39;)`.</div>
+              <ul class="clean-list">
+                <li>Батчевий запис у ClickHouse (до 5000 подій / 1 с) із graceful drain при завершенні процесу</li>
+                <li>Нормалізація версій браузера в User-Agent і добова ротація солі за UTC-днем події</li>
+                <li>Колонка timestamp_ms з точністю до мілісекунд у UTC для точних воронок і атрибуції входу/виходу</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/tracker/trackEvent.ts" target="_blank" rel="noreferrer">server/src/services/tracker/trackEvent.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/tracker/ingestEvent.ts" target="_blank" rel="noreferrer">server/src/services/tracker/ingestEvent.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/tracker/pageviewQueue.ts" target="_blank" rel="noreferrer">server/src/services/tracker/pageviewQueue.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/userId/userIdService.ts" target="_blank" rel="noreferrer">server/src/services/userId/userIdService.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/db/clickhouse/schema/core.ts" target="_blank" rel="noreferrer">server/src/db/clickhouse/schema/core.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Багаторівневе виявлення й аудит бот-трафіку</h3>
+              </div>
+              <p>Комбінована антибот-система (клієнтські сигнали, сигнатури UA, евристика заголовків, ASN дата-центрів і Redis-лічильники аномалій) із shadow-режимом спостереження.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `checkBotBlocking` поєднує бітову маску клієнтських сигналів (`botSignals.ts` і спільний контракт `shared/src/botSignalContract.ts`), класифікацію User-Agent, аналіз HTTP-заголовків (`headerHeuristics.ts`), довідники ASN хостинг-провайдерів та поведінкові лічильники аномалій у Redis (`anomalyScorer.ts`). Якщо на сайті увімкнено `blockBots`, виявлені боти потрапляють в аудит-таблицю `bot_events`; якщо блокування вимкнене або правило працює в shadow-режимі — подія лишається в аналітиці, але дзеркалюється в `bot_observations` для оцінки ефективності.</div>
+              <ul class="clean-list">
+                <li>Shadow-таблиця bot_observations для безпечної оцінки правил без втрати трафіку</li>
+                <li>Атрибуція операторів ботів, ASN-провайдерів і конкретних причин спрацювання аномалій</li>
+                <li>Автоматичний пропуск браузерних евристик для мобільних SDK</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/tracker/botBlocking/index.ts" target="_blank" rel="noreferrer">server/src/services/tracker/botBlocking/index.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/tracker/botBlocking/anomalyScorer.ts" target="_blank" rel="noreferrer">server/src/services/tracker/botBlocking/anomalyScorer.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/tracker/botBlocking/headerHeuristics.ts" target="_blank" rel="noreferrer">server/src/services/tracker/botBlocking/headerHeuristics.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/analytics-script/botSignals.ts" target="_blank" rel="noreferrer">server/src/analytics-script/botSignals.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/shared/src/botSignalContract.ts" target="_blank" rel="noreferrer">shared/src/botSignalContract.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Записи сесій (Session Replay) на базі rrweb</h3>
+              </div>
+              <p>Запис DOM-взаємодій користувачів із корекцією зсуву клієнтських годинників, контролем бюджету розміру сесії та підтримкою зберігання в ClickHouse або Cloudflare R2.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Клієнтський модуль `sessionReplay.ts` динамічно підвантажує `/api/replay.js` і відправляє пакети rrweb-подій. На бекенді `SessionReplayIngestService` вирівнює часові мітки через `correctReplayClockSkew`, відтворює ідентичний анонімний відбиток відвідувача, прив&#39;язує батч до аналітичної сесії без штучного подовження її тривалості (і сигналізує `needsFullSnapshot` для нових сесій), контролює квоту розміру сесії та зберігає фрагменти для відтворення в інтерфейсі через `rrweb-player`.</div>
+              <ul class="clean-list">
+                <li>Корекція клієнтського clock skew перед партиціонуванням і застосуванням TTL</li>
+                <li>Синхронізація з аналітичною сесією без її штучного продовження фоновими DOM-змінами</li>
+                <li>Автоматичний запит нового FullSnapshot при старті нової сесії</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/analytics-script/sessionReplay.ts" target="_blank" rel="noreferrer">server/src/analytics-script/sessionReplay.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/replay/sessionReplayIngestService.ts" target="_blank" rel="noreferrer">server/src/services/replay/sessionReplayIngestService.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/replay/sessionReplayQueryService.ts" target="_blank" rel="noreferrer">server/src/services/replay/sessionReplayQueryService.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Воронки, шляхи, A/B-експерименти, Feature Flags та ізольований SQL</h3>
+              </div>
+              <p>Повний набір продуктової аналітики — воронки, ретеншн, цілі, шляхи користувачів, Google Search Console, прапорці функцій, байєсівські A/B-тести та ізольований SQL-редактор.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> REST API у `server/src/api/routes.ts` реалізує дашборди, воронки, шляхи, ретеншн, відстеження помилок, PDF-звіти, Google Search Console, оцінку feature flags (`api/featureFlags`) і A/B-експерименти, де `shared/src/experimentStats.ts` обчислює ймовірність перемоги над контролем, 95% інтервал відносного lift і expected loss через бета-апостеріорний розподіл. Для довільних SQL-запитів (`runCustomQuery.ts` і AI-генератор `generateCustomQuery.ts`) використовується ізольований ClickHouse-користувач `rybbit_query` (`queryUser.ts`) із row-policy за `site_id`, режимом `readonly` та жорсткими лімітами пам&#39;яті, часу й рядків.</div>
+              <ul class="clean-list">
+                <li>Ізольований ClickHouse-користувач rybbit_query з row-policy та обмеженнями ресурсів</li>
+                <li>Байєсівський аналіз A/B-експериментів (chance to beat control, 95% lift interval, expected loss)</li>
+                <li>Інтеграція з Google Search Console, кастомні дашборди та 12 мов інтерфейсу (включно з українською)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/api/routes.ts" target="_blank" rel="noreferrer">server/src/api/routes.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/api/analytics/runCustomQuery.ts" target="_blank" rel="noreferrer">server/src/api/analytics/runCustomQuery.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/api/analytics/generateCustomQuery.ts" target="_blank" rel="noreferrer">server/src/api/analytics/generateCustomQuery.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/db/clickhouse/queryUser.ts" target="_blank" rel="noreferrer">server/src/db/clickhouse/queryUser.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/api/featureFlags/index.ts" target="_blank" rel="noreferrer">server/src/api/featureFlags/index.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/api/experiments/index.ts" target="_blank" rel="noreferrer">server/src/api/experiments/index.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/shared/src/experimentStats.ts" target="_blank" rel="noreferrer">shared/src/experimentStats.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Stateless MCP-сервер для AI-агентів</h3>
+              </div>
+              <p>Вбудований Streamable HTTP MCP-ендпоінт із OAuth/API-key автентифікацією та прозорим делегуванням ролей для запиту аналітики й керування сайтами з AI-клієнтів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `POST /api/mcp` (`server/src/mcp/index.ts`) піднімає свіжий stateless `McpServer` + `StreamableHTTPServerTransport` на кожен запит, забезпечуючи горизонтальне масштабування без стану сесії. Підтримуються OAuth discovery метадані (`wellKnown.ts`, RFC 8414 / RFC 9728 через Better Auth MCP) і Bearer API-ключі; виклики інструментів проксіюються in-process до наявних REST-маршрутів Fastify, успадковуючи всі перевірки ролей (`viewer`–`owner`), скоупів і Redis rate-limitів.</div>
+              <ul class="clean-list">
+                <li>Stateless Streamable HTTP на POST /api/mcp без потреби у sticky-сесіях</li>
+                <li>Підтримка OAuth 2.0 discovery (RFC 8414 / RFC 9728) і стандартних Bearer API-ключів</li>
+                <li>Повне успадкування RBAC-ролей, скоупів і rate-limitів основного REST API</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/mcp/index.ts" target="_blank" rel="noreferrer">server/src/mcp/index.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/mcp/wellKnown.ts" target="_blank" rel="noreferrer">server/src/mcp/wellKnown.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/index.ts" target="_blank" rel="noreferrer">server/src/index.ts</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Монорепозиторій на pnpm (`server`, `client`, `shared`, `react-native`, `docs`), що розгортається через Docker Compose разом із ClickHouse (події, реплеї, аудит ботів), PostgreSQL 17 (користувачі, організації, сайти, цілі, прапорці функцій, експерименти через Drizzle ORM), Redis 8 (сесії, ліміти запитів, лічильники бот-аномалій, вибори лідерів кластера) і Caddy як зворотним проксі з автоматичним HTTPS. Бекенд на Fastify 5 підтримує багатопроцесний кластер (`CLUSTER_WORKERS`) з IPC-синхронізацією квот від primary-процесу до воркерів.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/cluster.ts" target="_blank" rel="noreferrer">server/src/cluster.ts</a></td><td>Точка входу кластера Node.js: ініціалізує ClickHouse і PostgreSQL, запускає cron-завдання на primary-процесі та форкає воркери з IPC-синхронізацією лімітів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/index.ts" target="_blank" rel="noreferrer">server/src/index.ts</a></td><td>HTTP-сервер Fastify 5 (порт 3001): налаштовує CORS, per-route rate limiting у Redis, Better Auth, OAuth well-known, видачу трекер-скриптів, /api/track, /api/identify, REST і MCP API.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/analytics-script/index.ts" target="_blank" rel="noreferrer">server/src/analytics-script/index.ts</a></td><td>Клієнтський трекер-скрипт (script.js), який підключається на відстежувані сайти та керує чергами подій, автотрекінгом, Web Vitals і session replay.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/client/src/app/layout.tsx" target="_blank" rel="noreferrer">client/src/app/layout.tsx</a></td><td>Кореневий App Router layout вебінтерфейсу на Next.js 16 + React 19 із next-intl (12 мов, включно з українською) та провайдерами стану.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a></td><td>Оркестрація self-hosted і продакшн стеку: ClickHouse, PostgreSQL 17, Redis 8, backend, frontend та опційний Caddy (профіль with-webserver).</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Клієнтський трекер і мобільний SDK</strong>
+              <p style="margin-top:6px">Збирає перегляди, кастомні події, кліки, форми, помилки, Web Vitals, сигнали антиботу й DOM-реплеї без cookie</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/analytics-script/index.ts" target="_blank" rel="noreferrer">server/src/analytics-script/index.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/analytics-script/tracking.ts" target="_blank" rel="noreferrer">server/src/analytics-script/tracking.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/analytics-script/botSignals.ts" target="_blank" rel="noreferrer">server/src/analytics-script/botSignals.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/analytics-script/sessionReplay.ts" target="_blank" rel="noreferrer">server/src/analytics-script/sessionReplay.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/react-native/index.js" target="_blank" rel="noreferrer">react-native/index.js</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Конвеєр інгесту подій і антибот-двигун</strong>
+              <p style="margin-top:6px">Валідує вхідний трафік, фільтрує виключення сайту та ботів, формує анонімні відбитки й батчами пише події</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/tracker/trackEvent.ts" target="_blank" rel="noreferrer">server/src/services/tracker/trackEvent.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/tracker/ingestEvent.ts" target="_blank" rel="noreferrer">server/src/services/tracker/ingestEvent.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/tracker/pageviewQueue.ts" target="_blank" rel="noreferrer">server/src/services/tracker/pageviewQueue.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/userId/userIdService.ts" target="_blank" rel="noreferrer">server/src/services/userId/userIdService.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/tracker/botBlocking/index.ts" target="_blank" rel="noreferrer">server/src/services/tracker/botBlocking/index.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Сховище даних (ClickHouse + PostgreSQL + Redis)</strong>
+              <p style="margin-top:6px">Зберігає часові ряди подій, реплеї та аудит ботів у ClickHouse, конфігурацію й білінг у PostgreSQL, а оперативний стан у Redis</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/db/clickhouse/clickhouse.ts" target="_blank" rel="noreferrer">server/src/db/clickhouse/clickhouse.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/db/clickhouse/schema/core.ts" target="_blank" rel="noreferrer">server/src/db/clickhouse/schema/core.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/db/clickhouse/queryUser.ts" target="_blank" rel="noreferrer">server/src/db/clickhouse/queryUser.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/db/postgres/schema.ts" target="_blank" rel="noreferrer">server/src/db/postgres/schema.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Аналітичний REST API, SQL та MCP-сервер</strong>
+              <p style="margin-top:6px">Надає агреговані звіти, воронки, експерименти, ізольований SQL, session replay API та інтерфейс для AI-агентів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/api/routes.ts" target="_blank" rel="noreferrer">server/src/api/routes.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/api/analytics/runCustomQuery.ts" target="_blank" rel="noreferrer">server/src/api/analytics/runCustomQuery.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/mcp/index.ts" target="_blank" rel="noreferrer">server/src/mcp/index.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/replay/sessionReplayIngestService.ts" target="_blank" rel="noreferrer">server/src/services/replay/sessionReplayIngestService.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Вебдашборд (Next.js 16)</strong>
+              <p style="margin-top:6px">Інтерактивні графіки, глобус, реплеї сесій, SQL-редактор та налаштування сайтів і команд</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/client/src/app/layout.tsx" target="_blank" rel="noreferrer">client/src/app/layout.tsx</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/client/src/app/%5Bsite%5D/layout.tsx" target="_blank" rel="noreferrer">client/src/app/[site]/layout.tsx</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/client/src/app/%5Bsite%5D/page.tsx" target="_blank" rel="noreferrer">client/src/app/[site]/page.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Спільні контракти й статистика (@rybbit/shared)</strong>
+              <p style="margin-top:6px">Спільні типи, контракти бот-сигналів і байєсівська математика A/B-експериментів між клієнтом і сервером</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/shared/src/experimentStats.ts" target="_blank" rel="noreferrer">shared/src/experimentStats.ts</a><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/shared/src/botSignalContract.ts" target="_blank" rel="noreferrer">shared/src/botSignalContract.ts</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Браузер підвантажує `/api/script.js` (і за потреби `/api/replay.js` чи `/api/metrics.js`), збирає перегляди сторінок, кліки, помилки, Web Vitals і сигнали антиботу та надсилає їх на `POST /api/track` (або батчі rrweb на replay-ендпоінт).</li>
+            <li>`trackEvent.ts` валідує payload через Zod, а `ingestEvent.ts` послідовно застосовує правила виключення сайту, перевірку квот і багаторівневий аналіз ботів (UA, заголовки, клієнтські сигнали, ASN, Redis-аномалії).</li>
+            <li>`UserIdService` формує анонімний SHA-256 відбиток (із бакетуванням datacenter-IP, нормалізацією версії UA і опційною добовою UTC-сіллю), а `sessionsService` оновлює стан сесії в Redis.</li>
+            <li>Чисті події буферизуються в `PageviewQueue`, збагачуються геолокацією та ASN через локальні бази MaxMind GeoLite2 і раз на секунду (або по 5000 записів) пакетно вставляються в ClickHouse (`events`); заблоковані або спостережувані боти пишуться в `bot_events` / `bot_observations`.</li>
+            <li>Вебдашборд на Next.js (`client/src/app/[site]/`) та AI-агенти через `POST /api/mcp` запитують агрегації, воронки, реплеї, результати A/B-тестів і ізольовані SQL-запити (`rybbit_query`) поверх ClickHouse і PostgreSQL.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/cluster.ts" target="_blank" rel="noreferrer">server/src/cluster.ts</a></td><td>Кластерний запуск Node.js, ініціалізація БД на primary-процесі, cron-задачі та IPC-обмін станом квот із воркерами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/index.ts" target="_blank" rel="noreferrer">server/src/index.ts</a></td><td>Ініціалізація Fastify 5, CORS, Redis rate limiter, Better Auth, MCP, роздача трекера і точки прийому подій</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/api/routes.ts" target="_blank" rel="noreferrer">server/src/api/routes.ts</a></td><td>Реєстр усіх REST-маршрутів: аналітика, воронки, цілі, експерименти, feature flags, GSC, реплеї, сайти та адміністрування</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/analytics-script/index.ts" target="_blank" rel="noreferrer">server/src/analytics-script/index.ts</a></td><td>Точка входу клієнтського трекер-скрипта, черга викликів, opt-out, автотрекінг та ініціалізація модулів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/tracker/ingestEvent.ts" target="_blank" rel="noreferrer">server/src/services/tracker/ingestEvent.ts</a></td><td>5-етапний конвеєр обробки подій: виключення сайту, квоти, антибот, ідентифікація та постановка в чергу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/tracker/pageviewQueue.ts" target="_blank" rel="noreferrer">server/src/services/tracker/pageviewQueue.ts</a></td><td>Пакетний буфер запису подій у ClickHouse (до 5000 записів або раз на 1000 мс) із MaxMind GeoIP2/ASN-збагаченням</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/userId/userIdService.ts" target="_blank" rel="noreferrer">server/src/services/userId/userIdService.ts</a></td><td>Генерація приватного SHA-256 ідентифікатора відвідувача без cookie з бакетуванням IP і опційною добовою UTC-сіллю</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/services/tracker/botBlocking/index.ts" target="_blank" rel="noreferrer">server/src/services/tracker/botBlocking/index.ts</a></td><td>Оркестрація антибот-шарів (UA, заголовки, клієнтські сигнали, ASN, Redis-аномалії) та shadow-спостереження</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/db/clickhouse/schema/core.ts" target="_blank" rel="noreferrer">server/src/db/clickhouse/schema/core.ts</a></td><td>Схема та міграції базових таблиць ClickHouse (`events`, `bot_events`, `bot_observations`) з UTC-мітками</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/api/analytics/runCustomQuery.ts" target="_blank" rel="noreferrer">server/src/api/analytics/runCustomQuery.ts</a></td><td>Виконання користувацьких SQL-запитів через ізольованого ClickHouse-користувача `rybbit_query` із row-policy за `site_id`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/server/src/mcp/index.ts" target="_blank" rel="noreferrer">server/src/mcp/index.ts</a></td><td>Stateless Streamable HTTP MCP-сервер на `POST /api/mcp` з OAuth/API-key перевіркою та in-process викликом REST API</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/rybbit-io/rybbit/blob/333fd111385d265c6cc7784b97a0aa3aa3e39f45/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a></td><td>Конфігурація розгортання ClickHouse, PostgreSQL, Redis, бекенду, фронтенду та зворотного проксі Caddy</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Node.js</span> <span class="badge badge-accent" style="margin:2px">Fastify 5</span> <span class="badge badge-accent" style="margin:2px">Next.js 16</span> <span class="badge badge-accent" style="margin:2px">React 19</span> <span class="badge badge-accent" style="margin:2px">Tailwind CSS 4</span> <span class="badge badge-accent" style="margin:2px">Drizzle ORM</span> <span class="badge badge-accent" style="margin:2px">Better Auth</span> <span class="badge badge-accent" style="margin:2px">MCP SDK</span> <span class="badge badge-accent" style="margin:2px">rrweb</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js 24 (&gt;=22.13.0)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pnpm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">ClickHouse</span> <span class="badge badge-sky" style="margin:2px">PostgreSQL 17</span> <span class="badge badge-sky" style="margin:2px">Redis 8</span> <span class="badge badge-sky" style="margin:2px">Caddy</span> <span class="badge badge-sky" style="margin:2px">MaxMind GeoIP2</span> <span class="badge badge-sky" style="margin:2px">Cloudflare R2 (optional)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>DOMAIN_NAME</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>BASE_URL</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>BETTER_AUTH_SECRET</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>DISABLE_SIGNUP</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>USE_WEBSERVER</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>HOST_BACKEND_PORT</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>HOST_CLIENT_PORT</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>CLICKHOUSE_HOST</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>CLICKHOUSE_DB</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>CLICKHOUSE_USER</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>CLICKHOUSE_PASSWORD</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>POSTGRES_HOST</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>POSTGRES_PORT</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>POSTGRES_DB</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>POSTGRES_USER</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>POSTGRES_PASSWORD</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>REDIS_HOST</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>REDIS_PORT</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>REDIS_PASSWORD</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>DASHBOARD_CACHE_TTL_SECONDS</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>MAPBOX_TOKEN</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>R2_BUCKET_NAME</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: rybbit-io/rybbit (master @ 333fd11)</span>
+      <span>Останній коміт: 4 груд. 2026 р. · Зібрано: 6 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,305 @@
+{
+  "slug": "neilsonnn-image-blaster",
+  "repo": {
+    "fullName": "neilsonnn/image-blaster",
+    "owner": "neilsonnn",
+    "name": "image-blaster",
+    "url": "https://github.com/neilsonnn/image-blaster",
+    "homepage": null,
+    "description": "An image-to-world skillset for Claude.",
+    "language": "TypeScript",
+    "license": "MIT",
+    "stars": 0,
+    "topics": [],
+    "defaultBranch": "main",
+    "commit": "4acb43ba126a12358f71838d1b1a05e856b10eaf",
+    "pushedAt": "2026-12-06T12:43:19.100Z",
+    "analyzedAt": "2026-12-06T12:48:00Z"
+  },
+  "summary": {
+    "headline": "Мультиагентний Claude Code скілсет image-to-world із React 19 / Three.js / Spark Gaussian Splat в'ювером і 3D-редактором розстановки, який за одним зображенням створює навігаційне .spz-середовище, окремі .glb/.obj 3D-об'єкти та звукові ефекти ElevenLabs через World Labs і FAL.",
+    "overview": "image-blaster перетворює вхідне зображення на повноцінний інтерактивний 3D-світ менш ніж за 5 хвилин і орієнтований на швидкий прототипінг для Unity, Unreal, Godot, Blender чи веб-застосунків на Three.js. Оркестрація побудована на правилах і скілах Claude Code (8 скілів, 6 субагентів і сесійні хуки): спершу мультимодальний аналіз розділяє нерухоме оточення та окремі переміщувані об'єкти, опційно очищає фон до clean plate через Nano Banana або GPT-Image-2, а далі фонові агенти паралельно генерують 3D-світ (World Labs marble-1.1 — Gaussian Splat .spz, колайдер-меш .glb, панораму та прев'ю), 3D-меші об'єктів через FAL (Hunyuan 3D або Meshy) та ембієнт/фізичні звуки (ElevenLabs Sound Effects v2). Усі результати зберігаються локально за індексованою схемою N-slug.ext + прихований .N-slug-request.json, а локальний Bun/Vite + React Three Fiber + Spark 2 + Rapier в'ювер автоматично оновлюється через HMR і дозволяє розставляти, масштабувати й зберігати об'єкти у scene.json.",
+    "category": "Генерація 3D-світів і агентні скіли",
+    "audience": [
+      "3D-художники та левел-дизайнери, які прототипують сцени для Unity, Unreal, Godot або Blender",
+      "Розробники Three.js, React Three Fiber та WebGL-досвідів із Gaussian Splatting",
+      "Режисери, локейшн-скаути й архітектурні візуалізатори для швидкої конвертації референсу в 3D-сцену",
+      "Користувачі Claude Code, які автоматизують мультиагентні генеративні 3D-пайплайни"
+    ],
+    "tags": [
+      "image-to-3d",
+      "gaussian-splatting",
+      "claude-code",
+      "agent-skills",
+      "world-labs",
+      "fal-ai",
+      "hunyuan-3d",
+      "threejs",
+      "react-three-fiber",
+      "elevenlabs-sfx"
+    ]
+  },
+  "features": [
+    {
+      "name": "Мультиагентний пайплайн image-to-world у Claude Code (8 скілів, 6 субагентів і хуки)",
+      "summary": "Координує покроковий або one-shot цикл перетворення зображення з `input/` на 3D-світ, окремі меші й аудіо з чітким disk-first сховищем.",
+      "howItWorks": "`.claude/rules/project.md` і `.claude/settings.json` задають правила роботи, автодозволи та хуки `setup-check.sh` / `input-check.sh`. Скіл `image-blast-uncover` проводить буквальний візуальний аналіз зображення, відокремлює рухомі об'єкти від підлоги/стін, записує `worlds/<slug>/image.json` та `object.json` і передає керування фоновим субагентам (`image-blast-world`, `image-blast-3d`, `image-blast-sfx`, `image-blast-plate`).",
+      "files": [
+        ".claude/rules/project.md",
+        ".claude/settings.json",
+        ".claude/hooks/setup-check.sh",
+        ".claude/hooks/input-check.sh",
+        ".claude/skills/image-blast-uncover/SKILL.md",
+        ".claude/skills/image-blast-uncover/IMAGE-BLAST.md",
+        ".claude/agents/image-blast-world.md",
+        ".claude/agents/image-blast-3d.md"
+      ],
+      "highlights": [
+        "Чітка конвенція іменованих генерацій `N-slug.ext` та прихованих `.N-slug-request.json` для відновлення та історії версій",
+        "Жорстке правило не навантажувати контекст агента переглядом згенерованих PNG — контроль ведеться через stdout та JSON-метадані"
+      ]
+    },
+    {
+      "name": "Генерація чистих плейтів і редагування референсів (Nano Banana та GPT-Image-2)",
+      "summary": "Прибирає підтверджені об'єкти зі сцен або готує чисті ізольовані референсні зображення перед 3D-генерацією.",
+      "howItWorks": "`image-blast-plate` і `image-blast-image-edit` викликають `generate-edit.mjs` та `image-edit.mjs`, які маршрутизують запити до FAL-моделей `nano-banana-edit.mjs` (за замовчуванням) або `gpt-image-2-edit.mjs`. Скрипти підтримують відновлення незавершених запитів черги FAL за `.N-slug-request.json` і зберігають результат у `worlds/<slug>/source/`.",
+      "files": [
+        ".claude/skills/image-blast-plate/SKILL.md",
+        ".claude/skills/image-blast-image-edit/SKILL.md",
+        ".claude/scripts/image-edit/generate-edit.mjs",
+        ".claude/scripts/asset-pipeline/image-edit.mjs",
+        ".claude/scripts/asset-pipeline/nano-banana-edit.mjs",
+        ".claude/scripts/asset-pipeline/gpt-image-2-edit.mjs"
+      ]
+    },
+    {
+      "name": "Створення 3D-оточень Gaussian Splat (.spz) і колайдер-мешів через World Labs Marble 1.1",
+      "summary": "Генерує повністю навігаційний 3D-світ із одного референсу або очищеного плейту з колайдером, панорамою та сплетами.",
+      "howItWorks": "`generate-world.mjs` формує мультимодальний запит із `worlds/<slug>/image.json` і зображення (URI або base64), відправляє його до API World Labs (`https://api.worldlabs.ai/marble/v1`, модель `marble-1.1`), опитує статус і завантажує локально `N-world.glb` (колайдер), `N-world-pano.*`, `N-world-thumbnail.*` та `N-world-*.spz` файли Gaussian Splat, синхронізуючи стан через `project-state.mjs`.",
+      "files": [
+        ".claude/skills/image-blast-world/SKILL.md",
+        ".claude/scripts/world/generate-world.mjs",
+        ".claude/scripts/asset-pipeline/request-metadata.mjs",
+        ".claude/scripts/project/project-state.mjs"
+      ]
+    },
+    {
+      "name": "Генерація окремих 3D-об'єктів (.glb / .obj) через FAL (Hunyuan 3D та Meshy)",
+      "summary": "Створює самостійні PBR-моделі для кожного виявленого об'єкта сцени з налаштуванням полігонажу та геометрії.",
+      "howItWorks": "`generate-single-asset.mjs` читає `worlds/<slug>/output/<object>/object.json`, за потреби попередньо формує чистий 2D-референс об'єкта і запускає `runHunyuan3D` (дефолт із `--face-count 50000`, `--enable-pbr`, `--generate-type Normal|LowPoly|Geometry`) або `runMeshy3D` через `fal-queue.mjs`, завантажуючи готові `.glb`/`.obj`/`.fbx`/`.usdz` меші в директорію об'єкта.",
+      "files": [
+        ".claude/skills/image-blast-3d/SKILL.md",
+        ".claude/scripts/asset-pipeline/generate-single-asset.mjs",
+        ".claude/scripts/asset-pipeline/hunyuan-3d.mjs",
+        ".claude/scripts/asset-pipeline/meshy-3d.mjs",
+        ".claude/scripts/asset-pipeline/fal-queue.mjs"
+      ]
+    },
+    {
+      "name": "Атмосферне аудіо та фізичні SFX для об'єктів через FAL ElevenLabs v2",
+      "summary": "Озвучує сцену фоновим амбієнтом і додає індивідуальні звукові ефекти для об'єктів у 3D-в'ювері.",
+      "howItWorks": "`fal-elevenlabs-sfx.mjs` звертається до ендпоінту `fal-ai/elevenlabs/sound-effects/v2` через чергу FAL, генерує до 4 варіантів `.mp3`/`.pcm`/`.opus` за промптом, зберігає індексовані файли в `output/sfx/` чи `output/<object>/sfx/` і обслуговує безшовне відтворення в `AudioManager.tsx`.",
+      "files": [
+        ".claude/skills/image-blast-sfx/SKILL.md",
+        ".claude/agents/image-blast-sfx.md",
+        ".claude/scripts/sfx/fal-elevenlabs-sfx.mjs",
+        "app/src/modules/audio/AudioManager.tsx"
+      ]
+    },
+    {
+      "name": "Інтерактивний 3D-в'ювер на React Three Fiber, Spark Gaussian Splat, фізиці Rapier і редакторі розстановки",
+      "summary": "Надає локальний веб-переглядач із фізикою колізій, налаштуванням DoF, режимом польоту/персонажа та вбудованим редактором трансформацій.",
+      "howItWorks": "Застосунок в `app/` (React 19, R3F 9, Three.js 0.180, `@sparkjsdev/spark` 2 для `.spz`, `@react-three/rapier` для фізики та `postprocessing`) підвантажує файли через власний Vite-плагін `worldsPlugin` (`vite.config.ts`: маршрути `/worlds`, `/__scene-project`, `/__open-world-folder`) і автоматично оновлюється по HMR-події `worlds-changed`. `SplatRenderer.tsx` патчитить шейдер Spark для гнучкого DoF-розмиття, а `PlacementEditor.tsx` забезпечує переміщення/обертання/масштабування об'єктів із undo/redo та збереженням у `scene.json`.",
+      "files": [
+        "app/src/App.tsx",
+        "app/src/components/WorldViewer.tsx",
+        "app/src/modules/splat/SplatRenderer.tsx",
+        "app/src/modules/scene/PlacementEditor.tsx",
+        "app/src/modules/collider/WorldCollider.tsx",
+        "app/vite.config.ts"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Гібридна disk-first архітектура поєднує шар оркестрації Claude Code (`.claude/skills/`, `.claude/agents/`, `.claude/hooks/` та синхронні Node `.mjs` скрипти, що зберігають індексовані артефакти `N-slug.ext` і метадані запитів у `worlds/<slug>/`) із локальним веб-в'ювером на Bun + Vite + React 19 + React Three Fiber + Spark Gaussian Splatting + Rapier Physics (`app/`), зв'язаними через кастомні Vite-мідлвари та HMR-сигнали.",
+    "entryPoints": [
+      {
+        "path": ".claude/rules/project.md",
+        "role": "Глобальний регламент і порядок кроків image-blast у Claude Code"
+      },
+      {
+        "path": ".claude/skills/image-blast-uncover/SKILL.md",
+        "role": "Первинний скіл мультимодального аналізу зображення й виділення 3D-об'єктів"
+      },
+      {
+        "path": ".claude/scripts/world/generate-world.mjs",
+        "role": "CLI-генератор 3D-світів Gaussian Splat (.spz) і колайдерів через World Labs Marble API"
+      },
+      {
+        "path": ".claude/scripts/asset-pipeline/generate-single-asset.mjs",
+        "role": "CLI-пайплайн генерації окремих 3D-об'єктів через Hunyuan 3D / Meshy"
+      },
+      {
+        "path": "app/src/App.tsx",
+        "role": "Кореневий компонент веб-в'ювера: маршрутизація сцен, HMR-оновлення та панель керування"
+      },
+      {
+        "path": "app/vite.config.ts",
+        "role": "Vite-плагін `worldsPlugin`, що роздає `/worlds`, зберігає `scene.json` і тригерить `worlds-changed`"
+      }
+    ],
+    "components": [
+      {
+        "name": "Оркестрація Claude Code, хуки та керування станом проєкту",
+        "files": [
+          ".claude/rules/project.md",
+          ".claude/settings.json",
+          ".claude/hooks/setup-check.sh",
+          ".claude/hooks/input-check.sh",
+          ".claude/scripts/project/project-state.mjs",
+          ".claude/scripts/project/ensure-local-assets.mjs",
+          ".claude/scripts/project/show-url.mjs"
+        ],
+        "role": "Ініціалізує папки `worlds/<slug>/`, переводить вхідні картинки з `input/`, відновлює локальні файли за метаданими й відкриває URL в'ювера."
+      },
+      {
+        "name": "Пайплайн 2D-плейтів, 3D-світів і 3D-об'єктів",
+        "files": [
+          ".claude/scripts/world/generate-world.mjs",
+          ".claude/scripts/asset-pipeline/generate-single-asset.mjs",
+          ".claude/scripts/asset-pipeline/hunyuan-3d.mjs",
+          ".claude/scripts/asset-pipeline/meshy-3d.mjs",
+          ".claude/scripts/image-edit/generate-edit.mjs",
+          ".claude/scripts/asset-pipeline/fal-queue.mjs"
+        ],
+        "role": "Виконує синхронні виклики World Labs і черги FAL з резюмуванням перерваних задач та завантаженням артефактів на диск."
+      },
+      {
+        "name": "Генерація та відтворення просторового аудіо і SFX",
+        "files": [
+          ".claude/scripts/sfx/fal-elevenlabs-sfx.mjs",
+          ".claude/skills/image-blast-sfx/SKILL.md",
+          "app/src/modules/audio/AudioManager.tsx"
+        ],
+        "role": "Створює фоновий амбієнт і об'єктні звукові ефекти через ElevenLabs SFX v2 і керує їхнім відтворенням у сцені."
+      },
+      {
+        "name": "3D-в'ювер Gaussian Splat, фізика й навігація",
+        "files": [
+          "app/src/App.tsx",
+          "app/src/components/WorldViewer.tsx",
+          "app/src/modules/splat/SplatRenderer.tsx",
+          "app/src/modules/collider/WorldCollider.tsx",
+          "app/src/modules/character/CharacterController.tsx",
+          "app/src/modules/character/FlyController.tsx",
+          "app/src/modules/postprocessing/PostProcessing.tsx"
+        ],
+        "role": "Рендерить `.spz`-сплети через Spark 2, підключає колайдер `.glb` у фізиці Rapier, режим польоту/персонажа та постобробку."
+      },
+      {
+        "name": "Редактор розстановки об'єктів і локальний Vite-сервер",
+        "files": [
+          "app/src/modules/scene/PlacementEditor.tsx",
+          "app/src/components/WorldSidebar.tsx",
+          "app/src/utils/worldLoader.ts",
+          "app/vite.config.ts"
+        ],
+        "role": "Дозволяє інтерактивно розміщувати, копіювати, дублювати й приземлювати 3D-об'єкти в сцені зі збереженням у `worlds/<slug>/scene.json`."
+      }
+    ],
+    "dataFlow": [
+      "Користувач додає референсне зображення в `input/`, а `project-state.mjs` створює папку `worlds/<slug>/source/` і піднімає локальний сервер перегляду (`bun run dev` на порту `5173`).",
+      "Скіл `image-blast-uncover` аналізує картинку, описує сцену в `worlds/<slug>/image.json` та формує окремі `worlds/<slug>/output/<object>/object.json` для кожного переміщуваного об'єкта.",
+      "Опційно `image-blast-plate` через `generate-edit.mjs` (Nano Banana / GPT-Image-2) очищає вихідне зображення від динамічних об'єктів перед генерацією фону.",
+      "Фонові субагенти паралельно запускають `generate-world.mjs` (World Labs `marble-1.1` → `.spz` і `.glb`), `generate-single-asset.mjs` (FAL Hunyuan 3D / Meshy → `.glb`/`.obj`) та `fal-elevenlabs-sfx.mjs` (аудіо `.mp3`).",
+      "Кожен скрипт записує файли на диск (`N-slug.ext` + `.N-slug-request.json`), а `vite.config.ts` відслідковує `worlds/` і надсилає HMR-подію `worlds-changed` у відкритий браузер.",
+      "Користувач досліджує світ у `WorldViewer.tsx` із фізикою Rapier, а в режимі редагування (`PlacementEditor.tsx`) розставляє згенеровані об'єкти й зберігає маніфест через `POST /__scene-project`."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": ".claude/rules/project.md",
+      "role": "Архітектурні правила проєкту, формат індексованих файлів і послідовність кроків пайплайна"
+    },
+    {
+      "path": ".claude/settings.json",
+      "role": "Дозволи Claude Code для скілів, Node-скриптів, Bun та стартові/промптові хуки"
+    },
+    {
+      "path": ".claude/skills/image-blast-uncover/SKILL.md",
+      "role": "Інструкція первинного візуального аналізу сцени та виділення об'єктів"
+    },
+    {
+      "path": ".claude/scripts/world/generate-world.mjs",
+      "role": "Генератор 3D-оточень Gaussian Splat (.spz) і колайдер-мешів через World Labs Marble"
+    },
+    {
+      "path": ".claude/scripts/asset-pipeline/generate-single-asset.mjs",
+      "role": "Пайплайн генерації окремих 3D-моделей об'єктів (Hunyuan 3D / Meshy) та їхніх референсів"
+    },
+    {
+      "path": ".claude/scripts/sfx/fal-elevenlabs-sfx.mjs",
+      "role": "Генератор ембієнту та звукових ефектів через FAL ElevenLabs SFX v2"
+    },
+    {
+      "path": ".claude/scripts/project/project-state.mjs",
+      "role": "Синхронізатор стану проєкту, стейджинг `input/` та інвентаризація артефактів"
+    },
+    {
+      "path": "app/vite.config.ts",
+      "role": "Серверний плагін `worldsPlugin`: роздача `/worlds`, API `/__scene-project` і HMR-оновлення"
+    },
+    {
+      "path": "app/src/App.tsx",
+      "role": "Точка входу React-в'ювера з вибором світів, версій та підключенням панелей"
+    },
+    {
+      "path": "app/src/components/WorldViewer.tsx",
+      "role": "Головна 3D-сцена R3F із фізикою Rapier, камерою, світлом, HDRI та об'єктами"
+    },
+    {
+      "path": "app/src/modules/splat/SplatRenderer.tsx",
+      "role": "Рендерер `.spz` Gaussian Splat на `@sparkjsdev/spark` із кастомним шейдером глибини різкості"
+    },
+    {
+      "path": "app/src/modules/scene/PlacementEditor.tsx",
+      "role": "Інтерактивний 3D-редактор розстановки об'єктів, колайдерів і тіней зі збереженням у `scene.json`"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "React 19",
+      "Three.js 0.180 + React Three Fiber 9",
+      "@sparkjsdev/spark 2 (Gaussian Splatting)",
+      "@react-three/rapier (фізика)",
+      "Vite 5 + Tailwind CSS + Radix Themes + Zustand",
+      "Node.js ESM (.mjs)",
+      "Claude Code Skills & Subagents"
+    ],
+    "runtimes": [
+      "Bun (workspace dev/build/test)",
+      "Node.js LTS (генераційні .mjs скрипти)",
+      "Браузер із WebGL2"
+    ],
+    "packageManagers": [
+      "bun"
+    ],
+    "services": [
+      "World Labs Marble API (marble-1.1)",
+      "FAL Queue API (Hunyuan 3D, Meshy, Nano Banana, GPT-Image-2, ElevenLabs SFX v2)"
+    ],
+    "envVars": [
+      {
+        "name": "WORLD_LABS_API_KEY",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "FAL_KEY",
+        "secret": true,
+        "optional": false
+      }
+    ]
+  }
+}

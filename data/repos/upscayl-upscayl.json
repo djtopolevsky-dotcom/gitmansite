@@ -1,0 +1,307 @@
+{
+  "slug": "upscayl-upscayl",
+  "repo": {
+    "fullName": "upscayl/upscayl",
+    "owner": "upscayl",
+    "name": "upscayl",
+    "url": "https://github.com/upscayl/upscayl",
+    "homepage": "https://upscayl.org",
+    "description": "🆙 Upscayl - #1 Free and Open Source AI Image Upscaler for Linux, MacOS and Windows.",
+    "language": "TypeScript",
+    "license": "AGPL-3.0",
+    "stars": 53792,
+    "topics": [
+      "ai",
+      "electron",
+      "esrgan",
+      "gigapixel",
+      "gigapixel-images",
+      "image",
+      "image-upscaling",
+      "topaz",
+      "upscale",
+      "upscalerimage",
+      "upscayl"
+    ],
+    "defaultBranch": "main",
+    "commit": "a00d55fee90e0f9435d5eaa86e76700df8199af8",
+    "pushedAt": "2026-12-04T17:39:19Z",
+    "analyzedAt": "2026-12-06T12:30:00Z"
+  },
+  "summary": {
+    "headline": "Кросплатформний AGPL-3.0 десктопний AI-апскейлер зображень на Electron 33 і Next.js 15, що локально запускає Real-ESRGAN / NCNN Vulkan (`upscayl-bin`) для одиночного, подвійного та пакетного масштабування зі збереженням EXIF.",
+    "overview": "Upscayl — це безкоштовний десктопний застосунок із відкритим кодом для збільшення роздільної здатності та відновлення деталей низькоякісних зображень без хмарних підписок. Фронтенд побудований на Next.js 15, React 18, Jotai, Tailwind CSS, DaisyUI і Radix UI та взаємодіє через ізольований `contextBridge` (`electron/preload.ts`) із головним процесом Electron 33 (`electron/index.ts`), який запускає нативний Vulkan-бекенд `upscayl-bin` (на базі Real-ESRGAN / NCNN) для Linux, macOS та Windows. Застосунок постачається із сімома вбудованими 4× моделями (`upscayl-standard-4x`, `upscayl-lite-4x`, `high-fidelity-4x`, `remacri-4x`, `ultramix-balanced-4x`, `ultrasharp-4x`, `digital-art-4x`), підтримує імпорт кастомних `.param`/`.bin` моделей, двопрохідний режим Double Upscayl, пакетну обробку папок, порівняння «до/після» у вигляді слайдера або лупи, 20 мов локалізації включно з українською (`renderer/locales/uk.json`), копіювання EXIF-тегів через `exiftool-vendored` та дистрибуцію під AppImage, DEB, RPM, Flatpak, DMG, Mac App Store і Windows NSIS.",
+    "category": "AI-обробка зображень та апскейлінг",
+    "audience": [
+      "Дизайнери, фотографи й ілюстратори, яким потрібен локальний офлайн-апскейлер без водяних знаків і підписок",
+      "Контент-кріейтори та користувачі Linux/macOS/Windows для швидкого пакетного покращення зображень",
+      "Розробники, які досліджують інтеграцію Electron + Next.js із нативними Vulkan/NCNN CLI-бінарниками або кастомними Real-ESRGAN моделями"
+    ],
+    "tags": [
+      "ai-upscaler",
+      "real-esrgan",
+      "ncnn",
+      "vulkan",
+      "electron",
+      "nextjs",
+      "desktop-app",
+      "image-processing",
+      "batch-upscaling",
+      "open-source"
+    ]
+  },
+  "features": [
+    {
+      "name": "Локальний AI-апскейлінг на Real-ESRGAN і NCNN Vulkan (одиночний, подвійний і пакетний)",
+      "summary": "Виконує локальне збільшення одного файлу, двопрохідний Double Upscayl або масову обробку цілої папки через нативний `upscayl-bin` з прогресом у реальному часі.",
+      "howItWorks": "Команди `image-upscayl.ts`, `double-upscayl.ts` і `batch-upscayl.ts` формують CLI-аргументи через `get-arguments.ts` (`-i`, `-o`, `-s`, `-m`, `-n`, `-g`, `-f`, `-w`, `-c`, `-t`, `-x` для TTA) і запускають `upscayl-bin` функцією `spawnUpscayl` без відриву дочірнього процесу. Потік `stderr` парситься для оновлення прогресу в UI та `mainWindow.setProgressBar(...)`, виявлення помилок GPU або переривання через `stop.ts`; у режимі Double Upscayl після першого проходу автоматично запускається другий на проміжному вихідному файлі.",
+      "files": [
+        "electron/commands/image-upscayl.ts",
+        "electron/commands/double-upscayl.ts",
+        "electron/commands/batch-upscayl.ts",
+        "electron/utils/spawn-upscayl.ts",
+        "electron/utils/get-arguments.ts",
+        "electron/commands/stop.ts"
+      ],
+      "highlights": [
+        "Перевірка довжини шляху до `>= 255` символів із захистом для Windows",
+        "Захист від повторної обробки вже існуючого вихідного файлу, якщо вимкнено `overwrite`"
+      ]
+    },
+    {
+      "name": "7 вбудованих 4× моделей і підключення кастомних NCNN-моделей (.param / .bin)",
+      "summary": "Включає добірку готових моделей для фото, арту й тексту та дозволяє вказати власну папку з NCNN-моделями.",
+      "howItWorks": "`common/models-list.ts` визначає словник `MODELS` (`upscayl-standard-4x`, `upscayl-lite-4x`, `high-fidelity-4x`, `remacri-4x`, `ultramix-balanced-4x`, `ultrasharp-4x`, `digital-art-4x`), а `check-model-scale.ts` визначає базовий коефіцієнт моделі, щоб уникати зайвого прапорця `-s`. При виборі зовнішньої директорії (`custom-models-select.ts`) `get-models.ts` сканує `.param`/`.bin` файли (включно з security-scoped bookmarks для Mac App Store) і повертає список у UI.",
+      "files": [
+        "common/models-list.ts",
+        "common/check-model-scale.ts",
+        "electron/utils/get-models.ts",
+        "electron/commands/custom-models-select.ts",
+        "electron/commands/get-models-list.ts",
+        "electron/utils/get-resource-paths.ts"
+      ]
+    },
+    {
+      "name": "Інтерактивне порівняння «до/після» (слайдер і лупа), вставка з буфера та 20 мов",
+      "summary": "Забезпечує візуальну перевірку результату прямо у вікні застосунку, вставку зображення з буфера обміну та переклад інтерфейсу українською й ще 19 мовами.",
+      "howItWorks": "Компонент `image-viewer.tsx` на базі `react-compare-slider` рендерить режими `SliderView` (перетягуваний розділювач «до/після») та `LensView` (інтерактивна лупа збільшення). Головна сторінка `renderer/pages/index.tsx` валідує формати, слухає IPC-події прогресу/помилок (`Invalid GPU` із швидким копіюванням логу), а команда `paste-image.ts` приймає зображення з буфера. Стан локалізації зберігається у `renderer/locales/*.json`, зокрема в `uk.json`.",
+      "files": [
+        "renderer/pages/index.tsx",
+        "renderer/components/main-content/image-viewer.tsx",
+        "renderer/components/main-content/slider-view.tsx",
+        "renderer/components/main-content/lens-view.tsx",
+        "electron/commands/paste-image.ts",
+        "renderer/locales/uk.json"
+      ]
+    },
+    {
+      "name": "Тонке налаштування GPU, TTA, тайлів, кастомної роздільної здатності та збереження EXIF-метаданих",
+      "summary": "Дає змогу обрати конкретний GPU ID, формат збереження, рівень стиснення, розмір тайлів, ширину виходу або ввімкнути перенесення EXIF.",
+      "howItWorks": "Налаштування користувача зберігаються через Jotai-атоми (`user-settings-atom.ts`) і панель `settings-tab/index.tsx` (масштаб або фіксована ширина `-w`, `tileSize` `-t`, режим `ttaMode` `-x`, `gpuId` `-g`). Після успішного завершення процесу `upscayl-bin` за ввімкненого прапорця `copyMetadata` утиліта `copy-metadata.ts` викликає `exiftool-vendored` (`-overwrite_original_in_place -tagsFromFile`), переносячи теги з оригіналу у вихідний файл (окремо або пофайлово в батчі).",
+      "files": [
+        "electron/utils/copy-metadata.ts",
+        "renderer/components/sidebar/settings-tab/index.tsx",
+        "renderer/atoms/user-settings-atom.ts",
+        "electron/utils/get-device-specs.ts"
+      ]
+    },
+    {
+      "name": "Кросплатформна збірка, пісочниця Mac App Store і автооновлення FOSS-версій",
+      "summary": "Збирає універсальні інсталятори для Linux, macOS (включно з MAS і нотаризацією) та Windows із розділенням поведінки за feature-прапорцем.",
+      "howItWorks": "Скрипти в `package.json` перед збіркою `electron-builder` можуть перемикати `APP_STORE_BUILD` у `common/feature-flags.ts`: у режимі Mac App Store в `electron/index.ts` активуються `in-process-gpu` і `startAccessingSecurityScopedResource` для доступу до папок поза пісочницею, а у звичайному FOSS-режимі працює `electron-updater` (`commands/auto-update.ts`) через GitHub Releases. Конфіг підтримує AppImage, DEB, RPM, Flatpak (`org.upscayl.Upscayl.json`), DMG + `notarize.js` та Windows NSIS.",
+      "files": [
+        "electron/index.ts",
+        "common/feature-flags.ts",
+        "electron/commands/auto-update.ts",
+        "package.json",
+        "notarize.js",
+        "flatpak/org.upscayl.Upscayl.json"
+      ]
+    },
+    {
+      "name": "Специфікація хмарного Upscayl API та інфраструктура оновлення NCNN-бінарників",
+      "summary": "Описує OpenAPI-контракт завантаження, запуску й опитування статусу задач апскейлу та автоматизує оновлення бінарників `upscayl-ncnn`.",
+      "howItWorks": "У `docs/openapi.yaml` задокументовано REST-ендпоінти асинхронної обробки зображень (генерація pre-signed URL для multipart-завантаження, старт задачі апскейлінгу та перевірка її статусу). Для локального бекенду скрипт `update_upscayl_ncnn_binaries.sh` синхронізує скомпільовані виконувані файли `upscayl-bin` у `resources/{linux,mac,win}/bin`, тоді як `electron/preload.ts` безпечно відкриває фронтенду методи `send`, `on`, `invoke`, `getSystemInfo` і `getAppVersion`.",
+      "files": [
+        "docs/openapi.yaml",
+        "update_upscayl_ncnn_binaries.sh",
+        "electron/preload.ts",
+        "common/electron-commands.ts"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Двопроцесна десктопна архітектура Electron 33: фронтенд-рендерер на Next.js 15 / React 18 (Jotai, Tailwind CSS, DaisyUI, Radix UI) ізольовано спілкується через `contextBridge` (`electron/preload.ts`) і типізовані IPC-канали (`common/electron-commands.ts`) з головним процесом Electron (`electron/index.ts`), який запускає нативний Vulkan/NCNN бінарник `upscayl-bin`, транслює прогрес із `stderr` у UI та панель задач і за потреби копіює EXIF через `exiftool-vendored`.",
+    "entryPoints": [
+      {
+        "path": "electron/index.ts",
+        "role": "Головний процес Electron: ініціалізація `electron-next`, кастомних протоколів `file://`/`public://`, IPC-обробників, GPU-інформації та автооновлення"
+      },
+      {
+        "path": "electron/preload.ts",
+        "role": "Скрипт preload, що експонує `window.electron` (`send`, `on`, `invoke`, `platform`, `getSystemInfo`, `getAppVersion`) у рендерер"
+      },
+      {
+        "path": "renderer/pages/index.tsx",
+        "role": "Коренева сторінка Next.js-інтерфейсу: вибір файлів/папок, валідація форматів, підписка на події апскейлінгу та рендер бокової панелі й в'ювера"
+      },
+      {
+        "path": "electron/utils/spawn-upscayl.ts",
+        "role": "Точка запуску дочірнього нативного процесу `upscayl-bin` для обчислень на GPU через Vulkan"
+      },
+      {
+        "path": "package.json",
+        "role": "Маніфест проєкту, npm-скрипти збірки TypeScript/Next.js і повна конфігурація `electron-builder` під усі ОС"
+      }
+    ],
+    "components": [
+      {
+        "name": "Головний процес Electron та IPC-маршрутизація",
+        "files": [
+          "electron/index.ts",
+          "electron/main-window.ts",
+          "electron/preload.ts",
+          "common/electron-commands.ts",
+          "common/feature-flags.ts"
+        ],
+        "role": "Піднімає вікно застосунку, реєструє протоколи ресурсів, перемикає поведінку MAS/FOSS і маршрутизує IPC-команди."
+      },
+      {
+        "name": "Команди апскейлу й керування процесами upscayl-bin",
+        "files": [
+          "electron/commands/image-upscayl.ts",
+          "electron/commands/double-upscayl.ts",
+          "electron/commands/batch-upscayl.ts",
+          "electron/commands/stop.ts",
+          "electron/utils/spawn-upscayl.ts",
+          "electron/utils/get-arguments.ts"
+        ],
+        "role": "Конструюють прапорці CLI, запускають 1-прохідний, 2-прохідний або пакетний апскейл і транслюють прогрес та помилки назад у UI."
+      },
+      {
+        "name": "Реєстр моделей, шляхів ресурсів і копіювання EXIF",
+        "files": [
+          "common/models-list.ts",
+          "common/check-model-scale.ts",
+          "electron/utils/get-models.ts",
+          "electron/utils/get-resource-paths.ts",
+          "electron/utils/copy-metadata.ts"
+        ],
+        "role": "Визначає дефолтні й кастомні `.param`/`.bin` моделі, розв'язує шляхи `upscayl-bin` у dev/prod і копіює метадані через `exiftool-vendored`."
+      },
+      {
+        "name": "UI-рендерер на Next.js, Jotai, Tailwind/DaisyUI",
+        "files": [
+          "renderer/pages/index.tsx",
+          "renderer/pages/_app.tsx",
+          "renderer/atoms/user-settings-atom.ts",
+          "renderer/components/sidebar/upscayl-tab/upscayl-steps.tsx",
+          "renderer/components/main-content/image-viewer.tsx",
+          "renderer/components/main-content/slider-view.tsx",
+          "renderer/components/main-content/lens-view.tsx"
+        ],
+        "role": "Надає покрокову бокову панель вибору зображення/моделі/режиму, налаштування параметрів і візуальне порівняння «до/після»."
+      },
+      {
+        "name": "Пакування, нотаризація та хмарна API-документація",
+        "files": [
+          "package.json",
+          "notarize.js",
+          "flatpak/org.upscayl.Upscayl.json",
+          "update_upscayl_ncnn_binaries.sh",
+          "docs/openapi.yaml"
+        ],
+        "role": "Автоматизує збірку дистрибутивів, підпис Apple macOS, оновлення NCNN-бінарників і описує REST API хмарного сервісу."
+      }
+    ],
+    "dataFlow": [
+      "Користувач обирає зображення, папку для пакетної обробки або вставляє картинку з буфера обміну у Next.js-інтерфейсі (`renderer/pages/index.tsx`).",
+      "Натискання запуску в `upscayl-steps.tsx` збирає налаштування з Jotai-атомів (`model`, `scale`, `customWidth`, `gpuId`, `tileSize`, `compression`, `ttaMode`) і надсилає IPC-команду через `window.electron` (`electron/preload.ts`).",
+      "Відповідний обробник (`image-upscayl.ts`, `double-upscayl.ts` або `batch-upscayl.ts`) визначає папку моделей (`modelsPath` або `savedCustomModelsPath`) і формує аргументи через `get-arguments.ts`.",
+      "`spawnUpscayl` запускає нативний виконуваний файл `upscayl-bin` (Vulkan/NCNN) в один прохід, два проходи (для Double Upscayl) або на всю папку.",
+      "Вивід `stderr` процесу в реальному часі надходить у UI як прогрес у відсотках (`*_PROGRESS`), оновлює індикатор у док-панелі/таскбарі та відловлює GPU-помилки.",
+      "Після завершення за ввімкненої опції `copyMetadata` запускається `exiftool-vendored`, після чого `image-viewer.tsx` відображає готовий результат у режимі слайдера чи лупи."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "electron/index.ts",
+      "role": "Головний процес Electron, протоколи файлів і реєстрація всіх IPC-команд"
+    },
+    {
+      "path": "electron/preload.ts",
+      "role": "Безпечний `contextBridge` API (`window.electron`) між Node/Electron і Next.js"
+    },
+    {
+      "path": "electron/commands/image-upscayl.ts",
+      "role": "Обробник одиночного апскейлінгу одного зображення з відстеженням прогресу й EXIF"
+    },
+    {
+      "path": "electron/commands/double-upscayl.ts",
+      "role": "Двопрохідний апскейл із послідовним запуском першого й другого проходу `upscayl-bin`"
+    },
+    {
+      "path": "electron/commands/batch-upscayl.ts",
+      "role": "Пакетний апскейл усіх зображень у вибраній директорії"
+    },
+    {
+      "path": "electron/utils/get-arguments.ts",
+      "role": "Побудова CLI-прапорців для `upscayl-bin` у трьох режимах роботи"
+    },
+    {
+      "path": "electron/utils/spawn-upscayl.ts",
+      "role": "Обгортка запуску й зупинки нативного бінарника `upscayl-bin`"
+    },
+    {
+      "path": "common/models-list.ts",
+      "role": "Перелік 7 вбудованих моделей Real-ESRGAN / NCNN"
+    },
+    {
+      "path": "electron/utils/get-models.ts",
+      "role": "Сканування кастомних `.param`/`.bin` моделей і робота з MAS bookmarks"
+    },
+    {
+      "path": "renderer/pages/index.tsx",
+      "role": "Кореневий компонент UI на Next.js, що координує вибір файлів, стан і помилки"
+    },
+    {
+      "path": "renderer/components/main-content/image-viewer.tsx",
+      "role": "Переглядач результатів із режимами слайдера («до/після») та лупи"
+    },
+    {
+      "path": "package.json",
+      "role": "Скрипти збірки й конфігурація `electron-builder` для Linux, macOS і Windows"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "Electron 33",
+      "Next.js 15 + React 18",
+      "Jotai",
+      "Tailwind CSS + DaisyUI + Radix UI",
+      "Real-ESRGAN / NCNN Vulkan (upscayl-bin)",
+      "exiftool-vendored",
+      "electron-builder + electron-updater"
+    ],
+    "runtimes": [
+      "Node.js 18.20.5 (Volta)",
+      "Electron 33 / Chromium",
+      "Vulkan GPU (для локального NCNN-інференсу)"
+    ],
+    "packageManagers": [
+      "npm"
+    ],
+    "services": [
+      "GitHub Releases (electron-updater для FOSS-збірок)",
+      "PostHog / Firebase (опційна аналітика та хмарні функції у UI)"
+    ],
+    "envVars": [
+      {
+        "name": "GH_TOKEN",
+        "secret": true,
+        "optional": true
+      }
+    ]
+  }
+}

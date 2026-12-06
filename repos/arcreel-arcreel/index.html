@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ArcReel/ArcReel — опис функцій і архітектури</title>
+  <meta name="description" content="Відкрита self-hosted AI-відеостудія (AGPL-3.0) на базі FastAPI, Claude Agent SDK, MCP, React 19 і FFmpeg для перетворення новел, сценаріїв або товарних матеріалів на узгоджені за персонажами короткі відео та редаговані проєкти Jianying із мультипровайдерним маршрутизуванням і контролем витрат." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="ArcReel/ArcReel — опис функцій і архітектури" />
+  <meta property="og:description" content="Відкрита self-hosted AI-відеостудія (AGPL-3.0) на базі FastAPI, Claude Agent SDK, MCP, React 19 і FFmpeg для перетворення новел, сценаріїв або товарних матеріалів на узгоджені за персонажами короткі відео та редаговані проєкти Jianying із мультипровайдерним маршрутизуванням і контролем витрат." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/arcreel-arcreel/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/arcreel-arcreel/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ArcReel/ArcReel — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Відкрита self-hosted AI-відеостудія (AGPL-3.0) на базі FastAPI, Claude Agent SDK, MCP, React 19 і FFmpeg для перетворення новел, сценаріїв або товарних матеріалів на узгоджені за персонажами короткі відео та редаговані проєкти Jianying із мультипровайдерним маршрутизуванням і контролем витрат." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">Агентні студії та автоматизація відеовиробництва</p>
+      <h1>ArcReel/ArcReel</h1>
+      <p class="lead">Відкрита self-hosted AI-відеостудія (AGPL-3.0) на базі FastAPI, Claude Agent SDK, MCP, React 19 і FFmpeg для перетворення новел, сценаріїв або товарних матеріалів на узгоджені за персонажами короткі відео та редаговані проєкти Jianying із мультипровайдерним маршрутизуванням і контролем витрат.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Self-hosted AI video workspace for stories, storyboards and short-form video production</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: AGPL-3.0</span>
+        <span class="badge">★ 0</span>
+        <span class="badge">Гілка: main @ a627c31</span>
+        <span class="badge">Проаналізовано: 6 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/ArcReel/ArcReel" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://docs.arc-reel.com/en/" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>ArcReel — це повнофункціональний автономний робочий простір для виробництва короткометражного, оповідного, драматичного та рекламного відео з керованим втручанням людини на кожному етапі. Бекенд на Python 3.12 (FastAPI + Uvicorn + SQLAlchemy asyncio + Alembic) об&#39;єднує оркестратор на базі Claude Agent SDK із гілкуванням сесій та ізольованими скілами (Narration, Drama, Ad), асинхронну чергу завдань `GenerationWorker` із квотами на провайдера й відновленням після перезапуску, підтримку вбудованих і кастомних провайдерів (включно з ComfyUI) для тексту, зображень, відео та TTS, а також систему білінгу й попередньої оцінки вартості. Фінальний монтаж зводиться атомарно через FFmpeg (музика, озвучка, впечені субтитри) або експортується у ZIP-чернетку Jianying 5.x/6+ через `pyJianYingDraft`, тоді як клієнтський інтерфейс на React 19 + Vite 8 + Base UI + Zustand і віддалений stateless Streamable-HTTP MCP-сервер працюють із єдиного контейнера Docker на порту 1241.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Самостійні AI-відеокріейтори та автори коротких драм або озвучених історій</li>
+            <li>E-commerce маркетологи й продакт-команди, що створюють короткі рекламні ролики з референсів товару</li>
+            <li>Інженери та DevOps-фахівці, які розгортають self-hosted мультипровайдерні агентні відеоконвеєри в Docker</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#ai-video-studio</span><span class="tag">#claude-agent-sdk</span><span class="tag">#self-hosted</span><span class="tag">#fastapi</span><span class="tag">#react</span><span class="tag">#ffmpeg</span><span class="tag">#jianying</span><span class="tag">#mcp-server</span><span class="tag">#multi-provider</span><span class="tag">#storyboard</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Оркестрація відеовиробництва на Claude Agent SDK із гілкуванням сесій і скілами режимів</h3>
+              </div>
+              <p>Покроково планує сценарій, активи й генерації під три творчі режими (`Narration`, `Drama`, `Ad`) з можливістю перевірки, переписування або розгалуження діалогу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `server/agent_runtime/service.py` керує клієнтами `ClaudeSDKClient` із блокуваннями `KeyedLocks`, журналом подій і адаптером транскриптів; `session_branch.py` підтримує розгалуження сесій від довільного повідомлення, а `arcreel_mcp.py` підключає внутрішні інструменти агента. Поведінка для кожного типу контенту (від затвердження плану епізодів до профілів розкадровки й відео-юнітів) задається через профілі та скіли в `agent_runtime_profile/`.</div>
+              <ul class="clean-list">
+                <li>Чекпойнти затвердження: у режимах `Narration` і `Drama` спершу узгоджується сценарний план, а потім візуали</li>
+                <li>Два режими генерації кліпів: storyboard-to-video (початкові кадри) та reference-to-video (активи + відео-юніти)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/agent_runtime/service.py" target="_blank" rel="noreferrer">server/agent_runtime/service.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/agent_runtime/session_manager.py" target="_blank" rel="noreferrer">server/agent_runtime/session_manager.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/agent_runtime/session_branch.py" target="_blank" rel="noreferrer">server/agent_runtime/session_branch.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/agent_runtime/arcreel_mcp.py" target="_blank" rel="noreferrer">server/agent_runtime/arcreel_mcp.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/agent_runtime_profile/.claude/skills/video-workflow/SKILL.md" target="_blank" rel="noreferrer">agent_runtime_profile/.claude/skills/video-workflow/SKILL.md</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/agent_runtime_profile/CLAUDE.drama.md" target="_blank" rel="noreferrer">agent_runtime_profile/CLAUDE.drama.md</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/agent_runtime_profile/CLAUDE.narration.md" target="_blank" rel="noreferrer">agent_runtime_profile/CLAUDE.narration.md</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/agent_runtime_profile/CLAUDE.ad.md" target="_blank" rel="noreferrer">agent_runtime_profile/CLAUDE.ad.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Мультипровайдерна генерація тексту, зображень, відео й TTS + кастомні ендпоінти та ComfyUI</h3>
+              </div>
+              <p>Абстрагує десятки комерційних і власних AI-провайдерів за єдиною чергою завдань із контролем пропускної здатності.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `lib/backends/providers.py` та `builtin_endpoints.py` реєструють вбудовані адаптери (`OpenAI`, `Anthropic`, `Google GenAI`, `Volcengine Ark`, `xAI`, `Kling`, `MiniMax`, `Vidu`, `DashScope` тощо), а `server/routers/custom_providers.py` дозволяє підключати довільні HTTP-ендпоінти та ComfyUI-воркфлоу. Усі завдання проходять через `GenerationQueue` та єдиний воркер `GenerationWorker`, який розподіляє слоти по парі `(provider, media_type)` із захистом лізів і відновленням перерваних викликів (`RestartRecovery`, `VideoResumeRunner`).</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/backends/providers.py" target="_blank" rel="noreferrer">lib/backends/providers.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/backends/builtin_endpoints.py" target="_blank" rel="noreferrer">lib/backends/builtin_endpoints.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/routers/custom_providers.py" target="_blank" rel="noreferrer">server/routers/custom_providers.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/routers/generate.py" target="_blank" rel="noreferrer">server/routers/generate.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/generation/generation_worker.py" target="_blank" rel="noreferrer">lib/generation/generation_worker.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/generation/generation_queue.py" target="_blank" rel="noreferrer">lib/generation/generation_queue.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Керування активами персонажів, сцен, реквізиту й товарів із версіонуванням і збереженням узгодженості</h3>
+              </div>
+              <p>Зберігає перевикористовувані референси для узгодженості кадрів, порівнює варіанти генерацій і підтримує маркетплейс шаблонів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `ProjectManager` керує ізольованими проєктами на диску та БД, `VersionManager` зберігає незмінні версійні знімки кожного артефакту для порівняння та відкату, а `server/routers/market.py` разом із пакетами `arcreel-market-core` і `arcreel-catalog-core` забезпечує синхронізацію офіційного каталогу та встановлення користувацьких розширень. Фронтенд (`frontend/src/router.tsx`) підтримує динамічне брендування через `branding.ts`.</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/project/project_manager.py" target="_blank" rel="noreferrer">lib/project/project_manager.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/artifacts/version_manager.py" target="_blank" rel="noreferrer">lib/artifacts/version_manager.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/routers/market.py" target="_blank" rel="noreferrer">server/routers/market.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/frontend/src/router.tsx" target="_blank" rel="noreferrer">frontend/src/router.tsx</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/frontend/src/branding.ts" target="_blank" rel="noreferrer">frontend/src/branding.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Прозорий білінг, попередня оцінка вартості та журнал витрат (Ledger)</h3>
+              </div>
+              <p>Показує орієнтовну вартість пакетних генерацій до запуску та фіксує фактичне споживання токенів і медіавикликів у журналі.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> За принципом «вартість перед виконанням» `server/routers/cost_estimation.py` обчислює попередній кошторис до старту масових відеогенерацій (у зв&#39;язці з одноразовою перевіркою допуску), а `lib/billing/metering.py` і `lib/billing/ledger.py` реєструють кожен виклик провайдера, вхідні/вихідні токени LLM і мультиплікатори вартості у SQLite або PostgreSQL.</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/billing/ledger.py" target="_blank" rel="noreferrer">lib/billing/ledger.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/billing/metering.py" target="_blank" rel="noreferrer">lib/billing/metering.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/routers/cost_estimation.py" target="_blank" rel="noreferrer">server/routers/cost_estimation.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Фінальний рендер через FFmpeg та експорт редагованих чернеток Jianying (5.x / 6+)</h3>
+              </div>
+              <p>Збирає готовий MP4 зі зведеним аудіо й субтитрами або пакує портативну чернетку для подальшого ручного доопрацювання в Jianying.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `lib/final_cut/service.py` будує рендер за незмінним знімком таймлайну (`edit_timelines.py`): перевіряє актуальність (`stale`-детектор при редагуванні під час рендера), мікшує BGM із кешованим підсиленням гучності, накладає озвучку та впалює субтитри через `ffmpeg_render.py` (`imageio-ffmpeg`). Для зовнішнього монтажу `lib/jianying_draft/archive.py` і `placement.py` генерують через `pyJianYingDraft` ZIP-архів із `draft_content.json` / `draft_info.json`, стоп-кадрами та індексом `arcreel_jianying_draft.json`.</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/final_cut/service.py" target="_blank" rel="noreferrer">lib/final_cut/service.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/final_cut/ffmpeg_render.py" target="_blank" rel="noreferrer">lib/final_cut/ffmpeg_render.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/jianying_draft/archive.py" target="_blank" rel="noreferrer">lib/jianying_draft/archive.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/jianying_draft/placement.py" target="_blank" rel="noreferrer">lib/jianying_draft/placement.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/routers/edit_timelines.py" target="_blank" rel="noreferrer">server/routers/edit_timelines.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Віддалений Streamable-HTTP MCP-сервер і self-hosted Docker-розгортання з ізоляцією bubblewrap</h3>
+              </div>
+              <p>Надає зовнішнім MCP-клієнтам захищений доступ до інструментів студії через `arc-` API-ключі та пакує весь стек у єдиний контейнер.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `server/remote_mcp.py` монтує stateless `FastMCP` адаптер зі Streamable-HTTP і перевіркою Bearer-токенів `ArcApiKeyVerifier`. Багатоетапний `Dockerfile` збирає React-SPA у Node 26 (`pnpm build`), встановлює залежності Python 3.12 через `uv sync --locked` разом із `git` і `bubblewrap` для ізольованих агентних worktree, а `deploy/docker-compose.yml` запускає єдиний процес Uvicorn на порту `1241` із міграціями `alembic/`.</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/remote_mcp.py" target="_blank" rel="noreferrer">server/remote_mcp.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/app.py" target="_blank" rel="noreferrer">server/app.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/auth.py" target="_blank" rel="noreferrer">server/auth.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/deploy/docker-compose.yml" target="_blank" rel="noreferrer">deploy/docker-compose.yml</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/alembic/env.py" target="_blank" rel="noreferrer">alembic/env.py</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Самодостатня full-stack архітектура з єдиним процесом Uvicorn/FastAPI (`server/app.py`, порт `1241`), що роздає зібраний фронтенд (`React 19 + Vite 8 + Base UI + Zustand`), керує асинхронною чергою завдань (`GenerationWorker`) поверх SQLAlchemy + Alembic (`SQLite` або `PostgreSQL`), оркеструє агентні сесії `Claude Agent SDK` зі скілами з `agent_runtime_profile/` у `bubblewrap`-пісочниці, відкриває stateless Streamable-HTTP MCP (`server/remote_mcp.py`) і виконує локальний фінальний рендер (`FFmpeg`) та пакування чернеток `Jianying` (`pyJianYingDraft`).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/app.py" target="_blank" rel="noreferrer">server/app.py</a></td><td>Головний FastAPI-застосунок: lifespan БД, запуск `GenerationWorker`, монтування API-роутерів, SPA-статики та MCP</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/agent_runtime/service.py" target="_blank" rel="noreferrer">server/agent_runtime/service.py</a></td><td>Оркестратор ClaudeSDKClient, SSE-стримінгу діалогів, блокувань і керування сесіями агента</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/remote_mcp.py" target="_blank" rel="noreferrer">server/remote_mcp.py</a></td><td>Точка входу віддаленого Streamable-HTTP MCP-сервера з Bearer `arc-` автентифікацією</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/generation/generation_worker.py" target="_blank" rel="noreferrer">lib/generation/generation_worker.py</a></td><td>Фоновий воркер черги медіагенерацій із керуванням слотами провайдерів і відновленням після рестарту</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/frontend/src/router.tsx" target="_blank" rel="noreferrer">frontend/src/router.tsx</a></td><td>Головний роутер React 19 SPA: проєкти, полотно студії, бібліотека активів, налаштування і онбординг</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/deploy/docker-compose.yml" target="_blank" rel="noreferrer">deploy/docker-compose.yml</a></td><td>Конфігурація self-hosted Docker Compose розгортання на порту 1241 із `NET_ADMIN` та seccomp/apparmor для `bwrap`</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>FastAPI-сервер, автентифікація та HTTP-роутери</strong>
+              <p style="margin-top:6px">Обслуговує REST/SSE API для проєктів, активів, генерацій, оцінки вартості, таймлайнів, маркетплейсу та JWT/`arc-` ключів.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/app.py" target="_blank" rel="noreferrer">server/app.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/auth.py" target="_blank" rel="noreferrer">server/auth.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/routers/generate.py" target="_blank" rel="noreferrer">server/routers/generate.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/routers/cost_estimation.py" target="_blank" rel="noreferrer">server/routers/cost_estimation.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/routers/custom_providers.py" target="_blank" rel="noreferrer">server/routers/custom_providers.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/routers/edit_timelines.py" target="_blank" rel="noreferrer">server/routers/edit_timelines.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/routers/market.py" target="_blank" rel="noreferrer">server/routers/market.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Рантайм AI-агента, профілі режимів і MCP</strong>
+              <p style="margin-top:6px">Інкапсулює сесії Claude Agent SDK, розгалуження історії, виклики MCP-інструментів і режимні промпти/скіли відеоконвеєра.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/agent_runtime/service.py" target="_blank" rel="noreferrer">server/agent_runtime/service.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/agent_runtime/session_manager.py" target="_blank" rel="noreferrer">server/agent_runtime/session_manager.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/agent_runtime/session_branch.py" target="_blank" rel="noreferrer">server/agent_runtime/session_branch.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/agent_runtime/arcreel_mcp.py" target="_blank" rel="noreferrer">server/agent_runtime/arcreel_mcp.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/remote_mcp.py" target="_blank" rel="noreferrer">server/remote_mcp.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/agent_runtime_profile/.claude/skills/video-workflow/SKILL.md" target="_blank" rel="noreferrer">agent_runtime_profile/.claude/skills/video-workflow/SKILL.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Черга генерацій, мультипровайдери та білінг</strong>
+              <p style="margin-top:6px">Маршрутизує виклики до вбудованих і кастомних AI-провайдерів із урахуванням лімітів, ретраїв та обліку витрат.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/generation/generation_worker.py" target="_blank" rel="noreferrer">lib/generation/generation_worker.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/generation/generation_queue.py" target="_blank" rel="noreferrer">lib/generation/generation_queue.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/backends/providers.py" target="_blank" rel="noreferrer">lib/backends/providers.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/backends/builtin_endpoints.py" target="_blank" rel="noreferrer">lib/backends/builtin_endpoints.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/billing/ledger.py" target="_blank" rel="noreferrer">lib/billing/ledger.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/billing/metering.py" target="_blank" rel="noreferrer">lib/billing/metering.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Фінальний монтаж FFmpeg, чернетки Jianying і керування версіями</strong>
+              <p style="margin-top:6px">Відповідає за версійні знімки активів, атомарне зведення фінального MP4 у FFmpeg та формування ZIP-чернеток Jianying 5.x/6+.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/final_cut/service.py" target="_blank" rel="noreferrer">lib/final_cut/service.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/final_cut/ffmpeg_render.py" target="_blank" rel="noreferrer">lib/final_cut/ffmpeg_render.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/jianying_draft/archive.py" target="_blank" rel="noreferrer">lib/jianying_draft/archive.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/jianying_draft/placement.py" target="_blank" rel="noreferrer">lib/jianying_draft/placement.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/project/project_manager.py" target="_blank" rel="noreferrer">lib/project/project_manager.py</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/artifacts/version_manager.py" target="_blank" rel="noreferrer">lib/artifacts/version_manager.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Веб-інтерфейс React 19 + Vite 8 та Docker-інфраструктура</strong>
+              <p style="margin-top:6px">Реалізує багатомовну студію з полотном редагування, динамічним брендуванням, міграціями БД і контейнерним білдом.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/frontend/package.json" target="_blank" rel="noreferrer">frontend/package.json</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/frontend/src/router.tsx" target="_blank" rel="noreferrer">frontend/src/router.tsx</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/frontend/src/branding.ts" target="_blank" rel="noreferrer">frontend/src/branding.ts</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/pyproject.toml" target="_blank" rel="noreferrer">pyproject.toml</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/deploy/docker-compose.yml" target="_blank" rel="noreferrer">deploy/docker-compose.yml</a><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/alembic/env.py" target="_blank" rel="noreferrer">alembic/env.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Користувач завантажує новелу, сценарій або товарні матеріали через веб-інтерфейс (`frontend/src/router.tsx`) і задає провайдерів у налаштуваннях.</li>
+            <li>Агентний рантайм (`server/agent_runtime/service.py`) зі скілами з `agent_runtime_profile/` формує план епізодів/сценарій і виділяє перевикористовувані активи персонажів, сцен, реквізиту й товарів.</li>
+            <li>Перед запуском пакетних генерацій `cost_estimation.py` і білінг-модуль (`lib/billing/ledger.py`) перевіряють ліміти та показують попередню оцінку вартості.</li>
+            <li>Затверджені задачі потрапляють у `GenerationQueue`, де `GenerationWorker` розподіляє слоти по провайдерах і викликає адаптери тексту, зображень, відео або TTS (включаючи ComfyUI).</li>
+            <li>Отримані версії активів і кліпів зберігаються через `VersionManager` у локальному або S3-сховищі та редагуються на таймлайні (`edit_timelines.py`).</li>
+            <li>На фіналі `lib/final_cut/service.py` рендерить MP4-відео через FFmpeg за знімком ревізії або `lib/jianying_draft/archive.py` формує ZIP-архів редагованої чернетки Jianying.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/app.py" target="_blank" rel="noreferrer">server/app.py</a></td><td>Точка входу FastAPI-бекенду, ініціалізація БД, воркера генерацій, роутерів та SPA</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/agent_runtime/service.py" target="_blank" rel="noreferrer">server/agent_runtime/service.py</a></td><td>Сервіс оркестрації Claude Agent SDK із гілкуванням, блокуваннями й SSE</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/server/remote_mcp.py" target="_blank" rel="noreferrer">server/remote_mcp.py</a></td><td>Stateless Streamable-HTTP MCP-сервер із Bearer `arc-` API-ключами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/generation/generation_worker.py" target="_blank" rel="noreferrer">lib/generation/generation_worker.py</a></td><td>Асинхронний воркер черги генерацій із пер-провайдерними квотами й self-healing</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/backends/providers.py" target="_blank" rel="noreferrer">lib/backends/providers.py</a></td><td>Реєстр і маршрутизація AI-провайдерів тексту, зображень, відео та озвучення</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/billing/ledger.py" target="_blank" rel="noreferrer">lib/billing/ledger.py</a></td><td>Обліковий журнал викликів провайдерів, витрачених токенів і вартості</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/final_cut/service.py" target="_blank" rel="noreferrer">lib/final_cut/service.py</a></td><td>Конвеєр фінального рендеру FFmpeg із перевіркою актуальності ревізії таймлайну</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/lib/jianying_draft/archive.py" target="_blank" rel="noreferrer">lib/jianying_draft/archive.py</a></td><td>Пакувальник редагованих чернеток Jianying 5.x/6+ на базі pyJianYingDraft</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/agent_runtime_profile/.claude/skills/video-workflow/SKILL.md" target="_blank" rel="noreferrer">agent_runtime_profile/.claude/skills/video-workflow/SKILL.md</a></td><td>Головний скіл агентного робочого процесу відеовиробництва</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/frontend/src/router.tsx" target="_blank" rel="noreferrer">frontend/src/router.tsx</a></td><td>Клієнтський маршрутизатор React 19 студії, полотна проєкту й онбордингу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/pyproject.toml" target="_blank" rel="noreferrer">pyproject.toml</a></td><td>Залежності Python 3.12 (`uv`), workspace-пакети та конфігурація pytest/ruff/basedpyright</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ArcReel/ArcReel/blob/a627c318d2d524b454a7ec39368d7ff88f16b27a/deploy/docker-compose.yml" target="_blank" rel="noreferrer">deploy/docker-compose.yml</a></td><td>Self-hosted Docker Compose маніфест для запуску ArcReel на порту 1241</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python 3.12 + FastAPI + Uvicorn</span> <span class="badge badge-accent" style="margin:2px">Claude Agent SDK + FastMCP (Streamable HTTP)</span> <span class="badge badge-accent" style="margin:2px">SQLAlchemy (asyncio) + Alembic (SQLite / PostgreSQL)</span> <span class="badge badge-accent" style="margin:2px">React 19 + TypeScript 6 + Vite 8 + Tailwind CSS 4 + Base UI + Zustand</span> <span class="badge badge-accent" style="margin:2px">FFmpeg (imageio-ffmpeg) + pyJianYingDraft</span> <span class="badge badge-accent" style="margin:2px">Docker + Docker Compose + bubblewrap</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python &gt;=3.12</code> <code>Node.js &gt;=26.14 (збірка фронтенду)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>uv (Python workspace)</code> <code>pnpm 12 (frontend)</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">SQLite / PostgreSQL</span> <span class="badge badge-sky" style="margin:2px">S3-сумісне об&#39;єктне сховище (boto3, опційно)</span> <span class="badge badge-sky" style="margin:2px">Зовнішні AI-провайдери (Anthropic, OpenAI, Google GenAI, Volcengine Ark, xAI, Kling, MiniMax, Vidu, ComfyUI)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>AUTH_USERNAME</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>AUTH_PASSWORD</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>AUTH_TOKEN_SECRET</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>POSTGRES_PASSWORD</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: ArcReel/ArcReel (main @ a627c31)</span>
+      <span>Останній коміт: 6 груд. 2026 р. · Зібрано: 6 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

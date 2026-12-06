@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>upscayl/upscayl — опис функцій і архітектури</title>
+  <meta name="description" content="Кросплатформний AGPL-3.0 десктопний AI-апскейлер зображень на Electron 33 і Next.js 15, що локально запускає Real-ESRGAN / NCNN Vulkan (`upscayl-bin`) для одиночного, подвійного та пакетного масштабування зі збереженням EXIF." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="upscayl/upscayl — опис функцій і архітектури" />
+  <meta property="og:description" content="Кросплатформний AGPL-3.0 десктопний AI-апскейлер зображень на Electron 33 і Next.js 15, що локально запускає Real-ESRGAN / NCNN Vulkan (`upscayl-bin`) для одиночного, подвійного та пакетного масштабування зі збереженням EXIF." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/upscayl-upscayl/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/upscayl-upscayl/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="upscayl/upscayl — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Кросплатформний AGPL-3.0 десктопний AI-апскейлер зображень на Electron 33 і Next.js 15, що локально запускає Real-ESRGAN / NCNN Vulkan (`upscayl-bin`) для одиночного, подвійного та пакетного масштабування зі збереженням EXIF." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport">
+      <p class="eyebrow">AI-обробка зображень та апскейлінг</p>
+      <h1>upscayl/upscayl</h1>
+      <p class="lead">Кросплатформний AGPL-3.0 десктопний AI-апскейлер зображень на Electron 33 і Next.js 15, що локально запускає Real-ESRGAN / NCNN Vulkan (`upscayl-bin`) для одиночного, подвійного та пакетного масштабування зі збереженням EXIF.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: 🆙 Upscayl - #1 Free and Open Source AI Image Upscaler for Linux, MacOS and Windows.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: AGPL-3.0</span>
+        <span class="badge">★ 53 792</span>
+        <span class="badge">Гілка: main @ a00d55f</span>
+        <span class="badge">Проаналізовано: 6 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/upscayl/upscayl" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://upscayl.org" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Upscayl — це безкоштовний десктопний застосунок із відкритим кодом для збільшення роздільної здатності та відновлення деталей низькоякісних зображень без хмарних підписок. Фронтенд побудований на Next.js 15, React 18, Jotai, Tailwind CSS, DaisyUI і Radix UI та взаємодіє через ізольований `contextBridge` (`electron/preload.ts`) із головним процесом Electron 33 (`electron/index.ts`), який запускає нативний Vulkan-бекенд `upscayl-bin` (на базі Real-ESRGAN / NCNN) для Linux, macOS та Windows. Застосунок постачається із сімома вбудованими 4× моделями (`upscayl-standard-4x`, `upscayl-lite-4x`, `high-fidelity-4x`, `remacri-4x`, `ultramix-balanced-4x`, `ultrasharp-4x`, `digital-art-4x`), підтримує імпорт кастомних `.param`/`.bin` моделей, двопрохідний режим Double Upscayl, пакетну обробку папок, порівняння «до/після» у вигляді слайдера або лупи, 20 мов локалізації включно з українською (`renderer/locales/uk.json`), копіювання EXIF-тегів через `exiftool-vendored` та дистрибуцію під AppImage, DEB, RPM, Flatpak, DMG, Mac App Store і Windows NSIS.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Дизайнери, фотографи й ілюстратори, яким потрібен локальний офлайн-апскейлер без водяних знаків і підписок</li>
+            <li>Контент-кріейтори та користувачі Linux/macOS/Windows для швидкого пакетного покращення зображень</li>
+            <li>Розробники, які досліджують інтеграцію Electron + Next.js із нативними Vulkan/NCNN CLI-бінарниками або кастомними Real-ESRGAN моделями</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#ai-upscaler</span><span class="tag">#real-esrgan</span><span class="tag">#ncnn</span><span class="tag">#vulkan</span><span class="tag">#electron</span><span class="tag">#nextjs</span><span class="tag">#desktop-app</span><span class="tag">#image-processing</span><span class="tag">#batch-upscaling</span><span class="tag">#open-source</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Локальний AI-апскейлінг на Real-ESRGAN і NCNN Vulkan (одиночний, подвійний і пакетний)</h3>
+              </div>
+              <p>Виконує локальне збільшення одного файлу, двопрохідний Double Upscayl або масову обробку цілої папки через нативний `upscayl-bin` з прогресом у реальному часі.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Команди `image-upscayl.ts`, `double-upscayl.ts` і `batch-upscayl.ts` формують CLI-аргументи через `get-arguments.ts` (`-i`, `-o`, `-s`, `-m`, `-n`, `-g`, `-f`, `-w`, `-c`, `-t`, `-x` для TTA) і запускають `upscayl-bin` функцією `spawnUpscayl` без відриву дочірнього процесу. Потік `stderr` парситься для оновлення прогресу в UI та `mainWindow.setProgressBar(...)`, виявлення помилок GPU або переривання через `stop.ts`; у режимі Double Upscayl після першого проходу автоматично запускається другий на проміжному вихідному файлі.</div>
+              <ul class="clean-list">
+                <li>Перевірка довжини шляху до `&gt;= 255` символів із захистом для Windows</li>
+                <li>Захист від повторної обробки вже існуючого вихідного файлу, якщо вимкнено `overwrite`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/commands/image-upscayl.ts" target="_blank" rel="noreferrer">electron/commands/image-upscayl.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/commands/double-upscayl.ts" target="_blank" rel="noreferrer">electron/commands/double-upscayl.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/commands/batch-upscayl.ts" target="_blank" rel="noreferrer">electron/commands/batch-upscayl.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/utils/spawn-upscayl.ts" target="_blank" rel="noreferrer">electron/utils/spawn-upscayl.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/utils/get-arguments.ts" target="_blank" rel="noreferrer">electron/utils/get-arguments.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/commands/stop.ts" target="_blank" rel="noreferrer">electron/commands/stop.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">7 вбудованих 4× моделей і підключення кастомних NCNN-моделей (.param / .bin)</h3>
+              </div>
+              <p>Включає добірку готових моделей для фото, арту й тексту та дозволяє вказати власну папку з NCNN-моделями.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `common/models-list.ts` визначає словник `MODELS` (`upscayl-standard-4x`, `upscayl-lite-4x`, `high-fidelity-4x`, `remacri-4x`, `ultramix-balanced-4x`, `ultrasharp-4x`, `digital-art-4x`), а `check-model-scale.ts` визначає базовий коефіцієнт моделі, щоб уникати зайвого прапорця `-s`. При виборі зовнішньої директорії (`custom-models-select.ts`) `get-models.ts` сканує `.param`/`.bin` файли (включно з security-scoped bookmarks для Mac App Store) і повертає список у UI.</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/common/models-list.ts" target="_blank" rel="noreferrer">common/models-list.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/common/check-model-scale.ts" target="_blank" rel="noreferrer">common/check-model-scale.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/utils/get-models.ts" target="_blank" rel="noreferrer">electron/utils/get-models.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/commands/custom-models-select.ts" target="_blank" rel="noreferrer">electron/commands/custom-models-select.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/commands/get-models-list.ts" target="_blank" rel="noreferrer">electron/commands/get-models-list.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/utils/get-resource-paths.ts" target="_blank" rel="noreferrer">electron/utils/get-resource-paths.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Інтерактивне порівняння «до/після» (слайдер і лупа), вставка з буфера та 20 мов</h3>
+              </div>
+              <p>Забезпечує візуальну перевірку результату прямо у вікні застосунку, вставку зображення з буфера обміну та переклад інтерфейсу українською й ще 19 мовами.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Компонент `image-viewer.tsx` на базі `react-compare-slider` рендерить режими `SliderView` (перетягуваний розділювач «до/після») та `LensView` (інтерактивна лупа збільшення). Головна сторінка `renderer/pages/index.tsx` валідує формати, слухає IPC-події прогресу/помилок (`Invalid GPU` із швидким копіюванням логу), а команда `paste-image.ts` приймає зображення з буфера. Стан локалізації зберігається у `renderer/locales/*.json`, зокрема в `uk.json`.</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/pages/index.tsx" target="_blank" rel="noreferrer">renderer/pages/index.tsx</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/components/main-content/image-viewer.tsx" target="_blank" rel="noreferrer">renderer/components/main-content/image-viewer.tsx</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/components/main-content/slider-view.tsx" target="_blank" rel="noreferrer">renderer/components/main-content/slider-view.tsx</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/components/main-content/lens-view.tsx" target="_blank" rel="noreferrer">renderer/components/main-content/lens-view.tsx</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/commands/paste-image.ts" target="_blank" rel="noreferrer">electron/commands/paste-image.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/locales/uk.json" target="_blank" rel="noreferrer">renderer/locales/uk.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Тонке налаштування GPU, TTA, тайлів, кастомної роздільної здатності та збереження EXIF-метаданих</h3>
+              </div>
+              <p>Дає змогу обрати конкретний GPU ID, формат збереження, рівень стиснення, розмір тайлів, ширину виходу або ввімкнути перенесення EXIF.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Налаштування користувача зберігаються через Jotai-атоми (`user-settings-atom.ts`) і панель `settings-tab/index.tsx` (масштаб або фіксована ширина `-w`, `tileSize` `-t`, режим `ttaMode` `-x`, `gpuId` `-g`). Після успішного завершення процесу `upscayl-bin` за ввімкненого прапорця `copyMetadata` утиліта `copy-metadata.ts` викликає `exiftool-vendored` (`-overwrite_original_in_place -tagsFromFile`), переносячи теги з оригіналу у вихідний файл (окремо або пофайлово в батчі).</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/utils/copy-metadata.ts" target="_blank" rel="noreferrer">electron/utils/copy-metadata.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/components/sidebar/settings-tab/index.tsx" target="_blank" rel="noreferrer">renderer/components/sidebar/settings-tab/index.tsx</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/atoms/user-settings-atom.ts" target="_blank" rel="noreferrer">renderer/atoms/user-settings-atom.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/utils/get-device-specs.ts" target="_blank" rel="noreferrer">electron/utils/get-device-specs.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Кросплатформна збірка, пісочниця Mac App Store і автооновлення FOSS-версій</h3>
+              </div>
+              <p>Збирає універсальні інсталятори для Linux, macOS (включно з MAS і нотаризацією) та Windows із розділенням поведінки за feature-прапорцем.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Скрипти в `package.json` перед збіркою `electron-builder` можуть перемикати `APP_STORE_BUILD` у `common/feature-flags.ts`: у режимі Mac App Store в `electron/index.ts` активуються `in-process-gpu` і `startAccessingSecurityScopedResource` для доступу до папок поза пісочницею, а у звичайному FOSS-режимі працює `electron-updater` (`commands/auto-update.ts`) через GitHub Releases. Конфіг підтримує AppImage, DEB, RPM, Flatpak (`org.upscayl.Upscayl.json`), DMG + `notarize.js` та Windows NSIS.</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/index.ts" target="_blank" rel="noreferrer">electron/index.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/common/feature-flags.ts" target="_blank" rel="noreferrer">common/feature-flags.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/commands/auto-update.ts" target="_blank" rel="noreferrer">electron/commands/auto-update.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/package.json" target="_blank" rel="noreferrer">package.json</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/notarize.js" target="_blank" rel="noreferrer">notarize.js</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/flatpak/org.upscayl.Upscayl.json" target="_blank" rel="noreferrer">flatpak/org.upscayl.Upscayl.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Специфікація хмарного Upscayl API та інфраструктура оновлення NCNN-бінарників</h3>
+              </div>
+              <p>Описує OpenAPI-контракт завантаження, запуску й опитування статусу задач апскейлу та автоматизує оновлення бінарників `upscayl-ncnn`.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> У `docs/openapi.yaml` задокументовано REST-ендпоінти асинхронної обробки зображень (генерація pre-signed URL для multipart-завантаження, старт задачі апскейлінгу та перевірка її статусу). Для локального бекенду скрипт `update_upscayl_ncnn_binaries.sh` синхронізує скомпільовані виконувані файли `upscayl-bin` у `resources/{linux,mac,win}/bin`, тоді як `electron/preload.ts` безпечно відкриває фронтенду методи `send`, `on`, `invoke`, `getSystemInfo` і `getAppVersion`.</div>
+              
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/docs/openapi.yaml" target="_blank" rel="noreferrer">docs/openapi.yaml</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/update_upscayl_ncnn_binaries.sh" target="_blank" rel="noreferrer">update_upscayl_ncnn_binaries.sh</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/preload.ts" target="_blank" rel="noreferrer">electron/preload.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/common/electron-commands.ts" target="_blank" rel="noreferrer">common/electron-commands.ts</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Двопроцесна десктопна архітектура Electron 33: фронтенд-рендерер на Next.js 15 / React 18 (Jotai, Tailwind CSS, DaisyUI, Radix UI) ізольовано спілкується через `contextBridge` (`electron/preload.ts`) і типізовані IPC-канали (`common/electron-commands.ts`) з головним процесом Electron (`electron/index.ts`), який запускає нативний Vulkan/NCNN бінарник `upscayl-bin`, транслює прогрес із `stderr` у UI та панель задач і за потреби копіює EXIF через `exiftool-vendored`.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/index.ts" target="_blank" rel="noreferrer">electron/index.ts</a></td><td>Головний процес Electron: ініціалізація `electron-next`, кастомних протоколів `file://`/`public://`, IPC-обробників, GPU-інформації та автооновлення</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/preload.ts" target="_blank" rel="noreferrer">electron/preload.ts</a></td><td>Скрипт preload, що експонує `window.electron` (`send`, `on`, `invoke`, `platform`, `getSystemInfo`, `getAppVersion`) у рендерер</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/pages/index.tsx" target="_blank" rel="noreferrer">renderer/pages/index.tsx</a></td><td>Коренева сторінка Next.js-інтерфейсу: вибір файлів/папок, валідація форматів, підписка на події апскейлінгу та рендер бокової панелі й в&#39;ювера</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/utils/spawn-upscayl.ts" target="_blank" rel="noreferrer">electron/utils/spawn-upscayl.ts</a></td><td>Точка запуску дочірнього нативного процесу `upscayl-bin` для обчислень на GPU через Vulkan</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Маніфест проєкту, npm-скрипти збірки TypeScript/Next.js і повна конфігурація `electron-builder` під усі ОС</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Головний процес Electron та IPC-маршрутизація</strong>
+              <p style="margin-top:6px">Піднімає вікно застосунку, реєструє протоколи ресурсів, перемикає поведінку MAS/FOSS і маршрутизує IPC-команди.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/index.ts" target="_blank" rel="noreferrer">electron/index.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/main-window.ts" target="_blank" rel="noreferrer">electron/main-window.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/preload.ts" target="_blank" rel="noreferrer">electron/preload.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/common/electron-commands.ts" target="_blank" rel="noreferrer">common/electron-commands.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/common/feature-flags.ts" target="_blank" rel="noreferrer">common/feature-flags.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Команди апскейлу й керування процесами upscayl-bin</strong>
+              <p style="margin-top:6px">Конструюють прапорці CLI, запускають 1-прохідний, 2-прохідний або пакетний апскейл і транслюють прогрес та помилки назад у UI.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/commands/image-upscayl.ts" target="_blank" rel="noreferrer">electron/commands/image-upscayl.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/commands/double-upscayl.ts" target="_blank" rel="noreferrer">electron/commands/double-upscayl.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/commands/batch-upscayl.ts" target="_blank" rel="noreferrer">electron/commands/batch-upscayl.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/commands/stop.ts" target="_blank" rel="noreferrer">electron/commands/stop.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/utils/spawn-upscayl.ts" target="_blank" rel="noreferrer">electron/utils/spawn-upscayl.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/utils/get-arguments.ts" target="_blank" rel="noreferrer">electron/utils/get-arguments.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Реєстр моделей, шляхів ресурсів і копіювання EXIF</strong>
+              <p style="margin-top:6px">Визначає дефолтні й кастомні `.param`/`.bin` моделі, розв&#39;язує шляхи `upscayl-bin` у dev/prod і копіює метадані через `exiftool-vendored`.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/common/models-list.ts" target="_blank" rel="noreferrer">common/models-list.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/common/check-model-scale.ts" target="_blank" rel="noreferrer">common/check-model-scale.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/utils/get-models.ts" target="_blank" rel="noreferrer">electron/utils/get-models.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/utils/get-resource-paths.ts" target="_blank" rel="noreferrer">electron/utils/get-resource-paths.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/utils/copy-metadata.ts" target="_blank" rel="noreferrer">electron/utils/copy-metadata.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>UI-рендерер на Next.js, Jotai, Tailwind/DaisyUI</strong>
+              <p style="margin-top:6px">Надає покрокову бокову панель вибору зображення/моделі/режиму, налаштування параметрів і візуальне порівняння «до/після».</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/pages/index.tsx" target="_blank" rel="noreferrer">renderer/pages/index.tsx</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/pages/_app.tsx" target="_blank" rel="noreferrer">renderer/pages/_app.tsx</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/atoms/user-settings-atom.ts" target="_blank" rel="noreferrer">renderer/atoms/user-settings-atom.ts</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/components/sidebar/upscayl-tab/upscayl-steps.tsx" target="_blank" rel="noreferrer">renderer/components/sidebar/upscayl-tab/upscayl-steps.tsx</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/components/main-content/image-viewer.tsx" target="_blank" rel="noreferrer">renderer/components/main-content/image-viewer.tsx</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/components/main-content/slider-view.tsx" target="_blank" rel="noreferrer">renderer/components/main-content/slider-view.tsx</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/components/main-content/lens-view.tsx" target="_blank" rel="noreferrer">renderer/components/main-content/lens-view.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Пакування, нотаризація та хмарна API-документація</strong>
+              <p style="margin-top:6px">Автоматизує збірку дистрибутивів, підпис Apple macOS, оновлення NCNN-бінарників і описує REST API хмарного сервісу.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/package.json" target="_blank" rel="noreferrer">package.json</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/notarize.js" target="_blank" rel="noreferrer">notarize.js</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/flatpak/org.upscayl.Upscayl.json" target="_blank" rel="noreferrer">flatpak/org.upscayl.Upscayl.json</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/update_upscayl_ncnn_binaries.sh" target="_blank" rel="noreferrer">update_upscayl_ncnn_binaries.sh</a><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/docs/openapi.yaml" target="_blank" rel="noreferrer">docs/openapi.yaml</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Користувач обирає зображення, папку для пакетної обробки або вставляє картинку з буфера обміну у Next.js-інтерфейсі (`renderer/pages/index.tsx`).</li>
+            <li>Натискання запуску в `upscayl-steps.tsx` збирає налаштування з Jotai-атомів (`model`, `scale`, `customWidth`, `gpuId`, `tileSize`, `compression`, `ttaMode`) і надсилає IPC-команду через `window.electron` (`electron/preload.ts`).</li>
+            <li>Відповідний обробник (`image-upscayl.ts`, `double-upscayl.ts` або `batch-upscayl.ts`) визначає папку моделей (`modelsPath` або `savedCustomModelsPath`) і формує аргументи через `get-arguments.ts`.</li>
+            <li>`spawnUpscayl` запускає нативний виконуваний файл `upscayl-bin` (Vulkan/NCNN) в один прохід, два проходи (для Double Upscayl) або на всю папку.</li>
+            <li>Вивід `stderr` процесу в реальному часі надходить у UI як прогрес у відсотках (`*_PROGRESS`), оновлює індикатор у док-панелі/таскбарі та відловлює GPU-помилки.</li>
+            <li>Після завершення за ввімкненої опції `copyMetadata` запускається `exiftool-vendored`, після чого `image-viewer.tsx` відображає готовий результат у режимі слайдера чи лупи.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/index.ts" target="_blank" rel="noreferrer">electron/index.ts</a></td><td>Головний процес Electron, протоколи файлів і реєстрація всіх IPC-команд</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/preload.ts" target="_blank" rel="noreferrer">electron/preload.ts</a></td><td>Безпечний `contextBridge` API (`window.electron`) між Node/Electron і Next.js</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/commands/image-upscayl.ts" target="_blank" rel="noreferrer">electron/commands/image-upscayl.ts</a></td><td>Обробник одиночного апскейлінгу одного зображення з відстеженням прогресу й EXIF</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/commands/double-upscayl.ts" target="_blank" rel="noreferrer">electron/commands/double-upscayl.ts</a></td><td>Двопрохідний апскейл із послідовним запуском першого й другого проходу `upscayl-bin`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/commands/batch-upscayl.ts" target="_blank" rel="noreferrer">electron/commands/batch-upscayl.ts</a></td><td>Пакетний апскейл усіх зображень у вибраній директорії</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/utils/get-arguments.ts" target="_blank" rel="noreferrer">electron/utils/get-arguments.ts</a></td><td>Побудова CLI-прапорців для `upscayl-bin` у трьох режимах роботи</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/utils/spawn-upscayl.ts" target="_blank" rel="noreferrer">electron/utils/spawn-upscayl.ts</a></td><td>Обгортка запуску й зупинки нативного бінарника `upscayl-bin`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/common/models-list.ts" target="_blank" rel="noreferrer">common/models-list.ts</a></td><td>Перелік 7 вбудованих моделей Real-ESRGAN / NCNN</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/electron/utils/get-models.ts" target="_blank" rel="noreferrer">electron/utils/get-models.ts</a></td><td>Сканування кастомних `.param`/`.bin` моделей і робота з MAS bookmarks</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/pages/index.tsx" target="_blank" rel="noreferrer">renderer/pages/index.tsx</a></td><td>Кореневий компонент UI на Next.js, що координує вибір файлів, стан і помилки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/components/main-content/image-viewer.tsx" target="_blank" rel="noreferrer">renderer/components/main-content/image-viewer.tsx</a></td><td>Переглядач результатів із режимами слайдера («до/після») та лупи</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Скрипти збірки й конфігурація `electron-builder` для Linux, macOS і Windows</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Electron 33</span> <span class="badge badge-accent" style="margin:2px">Next.js 15 + React 18</span> <span class="badge badge-accent" style="margin:2px">Jotai</span> <span class="badge badge-accent" style="margin:2px">Tailwind CSS + DaisyUI + Radix UI</span> <span class="badge badge-accent" style="margin:2px">Real-ESRGAN / NCNN Vulkan (upscayl-bin)</span> <span class="badge badge-accent" style="margin:2px">exiftool-vendored</span> <span class="badge badge-accent" style="margin:2px">electron-builder + electron-updater</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js 18.20.5 (Volta)</code> <code>Electron 33 / Chromium</code> <code>Vulkan GPU (для локального NCNN-інференсу)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">GitHub Releases (electron-updater для FOSS-збірок)</span> <span class="badge badge-sky" style="margin:2px">PostHog / Firebase (опційна аналітика та хмарні функції у UI)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>GH_TOKEN</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: upscayl/upscayl (main @ a00d55f)</span>
+      <span>Останній коміт: 4 груд. 2026 р. · Зібрано: 6 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>
