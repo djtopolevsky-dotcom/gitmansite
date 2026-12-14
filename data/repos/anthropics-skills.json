@@ -21,7 +21,7 @@
   "summary": {
     "headline": "Офіційний публічний репозиторій Agent Skills від Anthropic — 19 готових скілів для Claude Code, Claude.ai та Claude API, маркетплейс плагінів і фреймворк створення та оцінки власних скілів",
     "overview": "anthropics/skills — це еталонна колекція модульних агентних скілів від Anthropic, оформлена як маркетплейс плагінів Claude Code (.claude-plugin/marketplace.json) із 5 плагінами та 19 самодостатніми скілами (кожен у власній теці з SKILL.md, скриптами, схемами й ресурсами, більшість під Apache 2.0). Репозиторій охоплює продакшн-скіли для роботи з офісними документами (docx, pptx, xlsx, pdf із XSD-валідаторами OOXML та перерахунком формул у LibreOffice), вичерпний багатомовний довідник Claude API & Managed Agents (claude-api), мета-скіл skill-creator з автоматичним циклом eval/benchmark та оптимізації описів, технічні скіли (mcp-builder, webapp-testing, web-artifacts-builder), креативний дизайн (frontend-design, canvas-design, algorithmic-art, slack-gif-creator, theme-factory) та корпоративні/навчальні робочі процеси (doc-coauthoring, internal-comms, brand-guidelines, academy-guide, discernment-nudge).",
-    "category": "Агентні навички та стандарти AI-агентів",
+    "category": "AI агенти",
     "audience": [
       "Розробники Claude Code, Claude API та AI-агентів, які встановлюють готові скіли або створюють власні за стандартом Agent Skills",
       "Інженери документообігу та автоматизації, яким потрібна надійна генерація, редагування й валідація DOCX, PPTX, XLSX та PDF",
@@ -39,7 +39,9 @@
       "pdf",
       "evals",
       "playwright"
-    ]
+    ],
+    "subcategory": "Агентні навички та стандарти AI-агентів",
+    "categoryKey": "ai-agents"
   },
   "features": [
     {

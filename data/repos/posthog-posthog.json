@@ -35,7 +35,7 @@
   "summary": {
     "headline": "Масштабна модульна платформа продуктової аналітики, session replay, feature flags, A/B-експериментів, логів, AI-спостережуваності та автономних агентів на Django, ClickHouse, Node.js і Rust",
     "overview": "PostHog — комплексна open-source платформа продуктової інженерії та контекстний шар для команд і AI-агентів у форматі поліглотного монорепозиторію (~54 000 файлів, понад 90 продуктових модулів у `products/`). Ядро на Django (Python 3.14 через `uv`), ClickHouse із власним SQL-діалектом HogQL (парсер на ANTLR4/C++), PostgreSQL, Kafka, Temporal і Dagster поєднується з сервісами інгесту й CDP на Node.js 26 (`nodejs/`), вебінтерфейсом на React/Kea/TypeScript (`frontend/`), Rust CLI та UDF (`cli/`, `funnel-udf/`), Go-сервісом `livestream/`, десктопним/мобільним клієнтами та MCP-сервером (`https://mcp.posthog.com/mcp`). Основний код поширюється під ліцензією MIT (за винятком пропрієтарного каталогу `ee/` і окремого `posthog-foss`), а для самостійного розгортання передбачено однорядковий Docker-інсталятор (`bin/deploy-hobby`, `docker-compose.hobby.yml`).",
-    "category": "Веб- і продуктова аналітика",
+    "category": "Аналітика",
     "audience": [
       "Продуктові та growth-інженери",
       "Data-інженери та аналітики, які працюють із SQL / HogQL і Data Warehouse",
@@ -55,7 +55,9 @@
       "mcp",
       "error-tracking",
       "self-hosted"
-    ]
+    ],
+    "subcategory": "Веб- і продуктова аналітика",
+    "categoryKey": "analytics"
   },
   "features": [
     {

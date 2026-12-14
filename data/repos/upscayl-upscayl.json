@@ -31,7 +31,7 @@
   "summary": {
     "headline": "Кросплатформний AGPL-3.0 десктопний AI-апскейлер зображень на Electron 33 і Next.js 15, що локально запускає Real-ESRGAN / NCNN Vulkan (`upscayl-bin`) для одиночного, подвійного та пакетного масштабування зі збереженням EXIF.",
     "overview": "Upscayl — це безкоштовний десктопний застосунок із відкритим кодом для збільшення роздільної здатності та відновлення деталей низькоякісних зображень без хмарних підписок. Фронтенд побудований на Next.js 15, React 18, Jotai, Tailwind CSS, DaisyUI і Radix UI та взаємодіє через ізольований `contextBridge` (`electron/preload.ts`) із головним процесом Electron 33 (`electron/index.ts`), який запускає нативний Vulkan-бекенд `upscayl-bin` (на базі Real-ESRGAN / NCNN) для Linux, macOS та Windows. Застосунок постачається із сімома вбудованими 4× моделями (`upscayl-standard-4x`, `upscayl-lite-4x`, `high-fidelity-4x`, `remacri-4x`, `ultramix-balanced-4x`, `ultrasharp-4x`, `digital-art-4x`), підтримує імпорт кастомних `.param`/`.bin` моделей, двопрохідний режим Double Upscayl, пакетну обробку папок, порівняння «до/після» у вигляді слайдера або лупи, 20 мов локалізації включно з українською (`renderer/locales/uk.json`), копіювання EXIF-тегів через `exiftool-vendored` та дистрибуцію під AppImage, DEB, RPM, Flatpak, DMG, Mac App Store і Windows NSIS.",
-    "category": "AI-обробка зображень та апскейлінг",
+    "category": "Дизайн і графіка",
     "audience": [
       "Дизайнери, фотографи й ілюстратори, яким потрібен локальний офлайн-апскейлер без водяних знаків і підписок",
       "Контент-кріейтори та користувачі Linux/macOS/Windows для швидкого пакетного покращення зображень",
@@ -48,7 +48,9 @@
       "image-processing",
       "batch-upscaling",
       "open-source"
-    ]
+    ],
+    "subcategory": "AI-обробка зображень та апскейлінг",
+    "categoryKey": "design"
   },
   "features": [
     {

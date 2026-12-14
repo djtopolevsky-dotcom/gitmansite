@@ -183,6 +183,69 @@ h1 {
   border-color: var(--ink);
 }
 
+/* Кольорові теми категорій (блідий фон для карток і кнопок) */
+[data-cat-key="video"] {
+  --cat-card-bg: #fff1eb;
+  --cat-btn-bg: #ffe6dc;
+  --cat-border: #f0baa5;
+  --cat-ink: #8a2f10;
+}
+[data-cat-key="ai-agents"] {
+  --cat-card-bg: #f3efff;
+  --cat-btn-bg: #e8e0ff;
+  --cat-border: #c5b3f5;
+  --cat-ink: #4c2889;
+}
+[data-cat-key="design"] {
+  --cat-card-bg: #fdf0f6;
+  --cat-btn-bg: #fbe0ee;
+  --cat-border: #e8afc9;
+  --cat-ink: #8b1f54;
+}
+[data-cat-key="analytics"] {
+  --cat-card-bg: #eef6ff;
+  --cat-btn-bg: #dceeff;
+  --cat-border: #a6ccf2;
+  --cat-ink: #164e87;
+}
+[data-cat-key="audio"] {
+  --cat-card-bg: #edf9f2;
+  --cat-btn-bg: #daf4e5;
+  --cat-border: #9bd9b7;
+  --cat-ink: #115e3b;
+}
+[data-cat-key="ui-web"] {
+  --cat-card-bg: #fef9e7;
+  --cat-btn-bg: #fdf0c4;
+  --cat-border: #e6cc7a;
+  --cat-ink: #735100;
+}
+
+.chip-btn[data-cat-key] {
+  background: var(--cat-btn-bg);
+  border-color: var(--cat-border);
+  color: var(--cat-ink);
+  transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+}
+.chip-btn[data-cat-key]:hover {
+  border-color: var(--cat-ink);
+  transform: translate(-1px, -1px);
+}
+.chip-btn[data-cat-key][aria-pressed="true"] {
+  background: var(--cat-ink);
+  color: #ffffff;
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.chip-count {
+  font: 600 11.5px/1 var(--mono);
+  opacity: 0.75;
+  margin-left: 4px;
+}
+.chip-btn[data-cat-key][aria-pressed="true"] .chip-count {
+  opacity: 0.9;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -201,6 +264,17 @@ h1 {
   text-decoration: none;
   box-shadow: var(--shadow);
   transition: transform 0.12s ease;
+}
+.repo-card[data-cat-key] {
+  background: var(--cat-card-bg);
+}
+.repo-card[data-cat-key] .tag {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(21, 22, 26, 0.14);
+  color: var(--pencil);
+}
+.repo-card[data-cat-key] .card-foot {
+  border-top-color: rgba(21, 22, 26, 0.12);
 }
 .repo-card:hover { transform: translate(-2px, -2px); }
 .repo-card[hidden] { display: none; }
@@ -230,6 +304,7 @@ h1 {
 .badge-sky { background: var(--sky); color: var(--sky-ink); border-color: #b7d7f8; }
 .badge-warn { background: var(--warn); color: var(--warn-ink); border-color: #ebd082; }
 .badge-yes { background: var(--yes); color: var(--yes-ink); border-color: #96dfc0; }
+.badge-cat { background: var(--cat-btn-bg); color: var(--cat-ink); border-color: var(--cat-border); }
 
 .card-headline { margin: 0; font-weight: 600; font-size: 15px; }
 .card-overview {
@@ -279,6 +354,16 @@ h1 {
   padding: 24px;
   box-shadow: var(--shadow);
   margin: 28px 0 24px;
+}
+.passport[data-cat-key] {
+  background: var(--cat-card-bg);
+}
+.passport-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
 }
 .meta-pills {
   display: flex;

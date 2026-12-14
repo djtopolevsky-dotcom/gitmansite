@@ -39,7 +39,7 @@
   "summary": {
     "headline": "Відкрита локальна альтернатива ElevenLabs для клонування й дизайну голосу, відеодубляжу, диктування, транскрипції та аудіокниг у 646 мовах",
     "overview": "VoiceStudio — це кросплатформна local-first аудіостудія на базі FastAPI-бекенду (`backend/`), десктопної оболонки Electron + React 19 (`electron/`), нативних мобільних застосунків iOS/Android (`mobile/`) і CLI (`cli/`). За замовчуванням синтез і клонування голосу працюють на OmniVoice (k2-fsa/OmniVoice) із підтримкою понад 20 додаткових локальних TTS-рушіїв (CosyVoice 3, IndexTTS 2.5, KittenTTS, MLX-Audio, VoxCPM2, MOSS-TTS, dots.tts, Confucius4-TTS, Supertonic-3, AudioCPP, нативні GGUF із Vulkan) та 10 ASR-бекендів (WhisperX, Faster-Whisper, MLX Whisper, Parakeet TDT, Moonshine, FunASR, sherpa-onnx). Бекенд надає drop-in сумісні API з ElevenLabs (`/elevenlabs`) та OpenAI (`/v1/audio/*`), MCP-сервер (stdio/SSE), ізольований шлюз телефонії Twilio, систему відеодубляжу з розділенням вокалу (Demucs) і синхронізацією тривалості, генератор аудіокниг M4B із кешуванням сегментів та невидимі водяні знаки синтетичного аудіо.",
-    "category": "Синтез мовлення, клонування голосу й аудіо-ШІ",
+    "category": "Аудіо та голос",
     "audience": [
       "Креатори, подкастери й студії локалізації, яким потрібні приватне клонування голосу, відеодубляж і створення аудіокниг без хмарних підписок",
       "Розробники AI-агентів і голосових пайплайнів, які замінюють платні API ElevenLabs або OpenAI локальним сумісним сервером чи MCP",
@@ -58,7 +58,9 @@
       "mcp",
       "local-first",
       "python"
-    ]
+    ],
+    "subcategory": "Синтез мовлення, клонування голосу й аудіо-ШІ",
+    "categoryKey": "audio"
   },
   "features": [
     {

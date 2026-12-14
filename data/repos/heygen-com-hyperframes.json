@@ -40,7 +40,7 @@
   "summary": {
     "headline": "Open-source фреймворк та AI-відеоредактор від HeyGen (альтернатива Remotion на Apache 2.0), що перетворює звичайні HTML/CSS/JS-композиції на детерміновані MP4-відео через Chrome BeginFrame + FFmpeg, із ~450 готовими блоками, 9 Agent Skills і хмарним рендером на AWS Lambda та GCP Cloud Run.",
     "overview": "HyperFrames будує відеопродакшен навколо нативного HTML: замість React-компонентів або пропрієтарних таймлайнів кожен ролик описується як `index.html` із `data-*`-атрибутами таймінгу й доріжок і підключає будь-який рушій анімацій (GSAP, CSS, Lottie, Three.js, Anime.js, WAAPI) через адаптери протоколу `window.__hf`. Монорепозиторій на Bun + TypeScript об'єднує ядро компіляції та протоколу (`@hyperframes/core`, `@hyperframes/parsers`), статичний лінтер (`@hyperframes/lint`), рушій покадрового захоплення в headless Chrome (`@hyperframes/engine`), 6-етапний оркестратор рендеру (`@hyperframes/producer`), WebGL-переходи (`@hyperframes/shader-transitions`), вбудовуваний вебкомпонент `<hyperframes-player>`, CLI `hyperframes`, розподілені рендерери для AWS Lambda й GCP Cloud Run та набір агентних навичок для Claude Code, Codex, Cursor і Gemini CLI.",
-    "category": "AI-відеофреймворк (HTML-to-Video)",
+    "category": "Відео",
     "audience": [
       "Розробники та команди, які генерують відео програмно (продуктові демо, changelog-відео, візуалізації даних, персоналізований контент) без прив'язки до React",
       "Користувачі AI-агентів (Claude Code, Codex, Cursor, Gemini CLI), які створюють і перезбирають відео прямо в кодовій базі",
@@ -58,7 +58,9 @@
       "AWS Lambda",
       "Cloud Run",
       "Bun"
-    ]
+    ],
+    "subcategory": "AI-відеофреймворк (HTML-to-Video)",
+    "categoryKey": "video"
   },
   "features": [
     {

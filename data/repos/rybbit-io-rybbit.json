@@ -24,7 +24,7 @@
   "summary": {
     "headline": "Open-source веб- і продуктова аналітика без cookie на ClickHouse, Fastify та Next.js із записами сесій, антибот-фільтрацією, A/B-експериментами та MCP-сервером",
     "overview": "Rybbit — self-hosted і privacy-first альтернатива Google Analytics у форматі TypeScript-монорепозиторію на pnpm (`server`, `client`, `shared`, `react-native`, `docs`). Серверна частина на Fastify 5 поєднує ClickHouse для високошвидкісного зберігання подій і реплеїв, PostgreSQL 17 через Drizzle ORM для сайтів, організацій та експериментів і Redis 8 для сесій, лімітів запитів та антибот-лічильників, а інтерфейс на Next.js 16 підтримує 12 мов (включно з українською). Платформа працює без cookie завдяки хешованій ідентифікації з опційною добовою сіллю, підтримує записи сесій rrweb, Web Vitals, воронки, шляхи користувачів, ретеншн, байєсівські A/B-експерименти та feature flags, ізольований SQL-редактор, інтеграцію з Google Search Console і stateless Streamable HTTP MCP-ендпоінт для AI-агентів.",
-    "category": "Веб- і продуктова аналітика",
+    "category": "Аналітика",
     "audience": [
       "SaaS-команди та продуктові аналітики",
       "Веброзробники, які шукають self-hosted альтернативу Google Analytics",
@@ -43,7 +43,9 @@
       "feature-flags",
       "mcp",
       "self-hosted"
-    ]
+    ],
+    "subcategory": "Веб- і продуктова аналітика",
+    "categoryKey": "analytics"
   },
   "features": [
     {

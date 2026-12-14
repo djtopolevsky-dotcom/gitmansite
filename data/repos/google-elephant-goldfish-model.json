@@ -36,7 +36,7 @@
   "summary": {
     "headline": "Open-source плагін від Google для spec-driven проєктування й незалежного рев'ю ПЗ агентами за моделлю Elephant-Goldfish для Antigravity, Claude Code, Codex, Cursor, Copilot та Windsurf",
     "overview": "Elephant-Goldfish Model (EGM, v0.2.0, Apache-2.0) — open-source мультихарнесний плагін від Google для Spec-Driven Development. Кореневий агент **Elephant** утримує глибокий контекст проєкту, проводить мозковий штурм і складає специфікації у файли (`concepts_brief.md`, `docs/designs/*.md`), тоді як **Goldfish**-рев'юери (ізольовані read-only субагенти зі свіжим контекстом без попередньої історії чату) перевіряють чернетки у 5 етапів за версіонованими стандартами документів, щоб виявити приховані припущення, порушення YAGNI й прогалини до написання коду. До складу входять 8 скілів, 10 персон, 5 стандартів, рекурсивний бутстрап документації (`Peanuts & Hay`), виявлення дрейфу коду, відтворюваний білдер (`scripts/pack_plugin.py`), набір pytest/harness-тестів і сайт документації `egm.dev` на Astro/Starlight.",
-    "category": "Агентні навички та стандарти AI-агентів",
+    "category": "AI агенти",
     "audience": [
       "Інженери-програмісти та архітектори, які застосовують Spec-Driven Development",
       "Користувачі Antigravity, Claude Code, Codex, Cursor, Windsurf, Copilot і OpenCode",
@@ -54,7 +54,9 @@
       "codex",
       "cursor",
       "drift-detection"
-    ]
+    ],
+    "subcategory": "Агентні навички та стандарти AI-агентів",
+    "categoryKey": "ai-agents"
   },
   "features": [
     {

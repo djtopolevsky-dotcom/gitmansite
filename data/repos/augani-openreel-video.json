@@ -19,7 +19,7 @@
   "summary": {
     "headline": "Відкритий браузерний і десктопний відеоредактор (альтернатива CapCut/Premiere) на WebGPU та WebCodecs із вбудованим AI-агентом, MCP-сервером, хостингом AU/VST3, редактором зображень і студією ефектів",
     "overview": "OpenReel Video — це масштабна MIT-екосистема відео- та графічного монтажу, що стартувала як 100% клієнтський браузерний відеоредактор без хмарних завантажень і водяних знаків, а виросла у повноцінний монорепозиторій із 5 застосунками та 11 пакетами. Вебверсія (apps/web) працює на React 19, TypeScript, WebGPU, WebCodecs, Three.js, Web Audio API та IndexedDB, забезпечуючи багатодоріжковий 4K-монтаж, кольорокорекцію (LUT, криві, колеса, ACES), ключові кадри, караоке-субтитри й експорт у MP4/WebM/ProRes. Десктопний застосунок Electron (apps/desktop) додає FFmpeg-сайдкар (smart render, HDR, Dolby, watch-папки, проксі), нативний декодер, хостинг аудіоплагінів AudioUnit (Swift) і VST3 (C++) та локальний MCP-сервер для керування редактором із Claude Code, Cursor чи Cline. До екосистеми також входять растровий редактор OpenReel Image (apps/image), студія створення ефектів і фільтрів (apps/studio), хмарний бекенд співпраці й маркетплейсу на Cloudflare Workers + Durable Objects (apps/cloud) і спільний шар AI-агента (packages/agent + packages/agent-runner).",
-    "category": "Відеоредактори (NLE) та креативні студії",
+    "category": "Відео",
     "audience": [
       "Контент-мейкери та відеомонтажери, яким потрібна безкоштовна приватна альтернатива CapCut у браузері або на десктопі без водяних знаків",
       "Професійні редактори, що працюють із ProRes, HDR, багатоканальним аудіо, AudioUnit/VST3-плагінами та watch-папками на Electron",
@@ -37,7 +37,9 @@
       "vst3",
       "image-editor",
       "cloudflare-workers"
-    ]
+    ],
+    "subcategory": "Відеоредактори (NLE) та креативні студії",
+    "categoryKey": "video"
   },
   "features": [
     {

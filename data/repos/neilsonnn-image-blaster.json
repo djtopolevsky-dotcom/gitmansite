@@ -19,7 +19,7 @@
   "summary": {
     "headline": "Мультиагентний Claude Code скілсет image-to-world із React 19 / Three.js / Spark Gaussian Splat в'ювером і 3D-редактором розстановки, який за одним зображенням створює навігаційне .spz-середовище, окремі .glb/.obj 3D-об'єкти та звукові ефекти ElevenLabs через World Labs і FAL.",
     "overview": "image-blaster перетворює вхідне зображення на повноцінний інтерактивний 3D-світ менш ніж за 5 хвилин і орієнтований на швидкий прототипінг для Unity, Unreal, Godot, Blender чи веб-застосунків на Three.js. Оркестрація побудована на правилах і скілах Claude Code (8 скілів, 6 субагентів і сесійні хуки): спершу мультимодальний аналіз розділяє нерухоме оточення та окремі переміщувані об'єкти, опційно очищає фон до clean plate через Nano Banana або GPT-Image-2, а далі фонові агенти паралельно генерують 3D-світ (World Labs marble-1.1 — Gaussian Splat .spz, колайдер-меш .glb, панораму та прев'ю), 3D-меші об'єктів через FAL (Hunyuan 3D або Meshy) та ембієнт/фізичні звуки (ElevenLabs Sound Effects v2). Усі результати зберігаються локально за індексованою схемою N-slug.ext + прихований .N-slug-request.json, а локальний Bun/Vite + React Three Fiber + Spark 2 + Rapier в'ювер автоматично оновлюється через HMR і дозволяє розставляти, масштабувати й зберігати об'єкти у scene.json.",
-    "category": "Генерація 3D-світів і агентні скіли",
+    "category": "AI агенти",
     "audience": [
       "3D-художники та левел-дизайнери, які прототипують сцени для Unity, Unreal, Godot або Blender",
       "Розробники Three.js, React Three Fiber та WebGL-досвідів із Gaussian Splatting",
@@ -37,7 +37,9 @@
       "threejs",
       "react-three-fiber",
       "elevenlabs-sfx"
-    ]
+    ],
+    "subcategory": "Генерація 3D-світів і агентні скіли",
+    "categoryKey": "ai-agents"
   },
   "features": [
     {
