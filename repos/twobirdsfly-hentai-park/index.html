@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>twobirdsfly/Hentai-Park — опис функцій і архітектури</title>
+  <meta name="description" content="Кросплатформний медіа-клієнт (18+) зі спільним ядром Rust/UniFFI, вбудованим QuickJS-рантаймом для 102 JS-плагінів джерел, офлайн-експортом і self-hosted Web-режимом" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="twobirdsfly/Hentai-Park — опис функцій і архітектури" />
+  <meta property="og:description" content="Кросплатформний медіа-клієнт (18+) зі спільним ядром Rust/UniFFI, вбудованим QuickJS-рантаймом для 102 JS-плагінів джерел, офлайн-експортом і self-hosted Web-режимом" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/twobirdsfly-hentai-park/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/twobirdsfly-hentai-park/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="twobirdsfly/Hentai-Park — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Кросплатформний медіа-клієнт (18+) зі спільним ядром Rust/UniFFI, вбудованим QuickJS-рантаймом для 102 JS-плагінів джерел, офлайн-експортом і self-hosted Web-режимом" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ui-web">
+      <div class="passport-eyebrow"><span class="badge badge-cat">UI / Веб</span><span class="eyebrow" style="margin:0">Кросплатформні медіа-клієнти та плагінні агрегатори</span></div>
+      <h1>twobirdsfly/Hentai-Park</h1>
+      <p class="lead">Кросплатформний медіа-клієнт (18+) зі спільним ядром Rust/UniFFI, вбудованим QuickJS-рантаймом для 102 JS-плагінів джерел, офлайн-експортом і self-hosted Web-режимом</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: 跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: AGPL-3.0</span>
+        <span class="badge">★ 14 695</span>
+        <span class="badge">Гілка: main @ 9f7ed72</span>
+        <span class="badge">Проаналізовано: 14 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/twobirdsfly/Hentai-Park" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>`twobirdsfly/Hentai-Park` (v0.17.0, AGPL-3.0, 14 695 ★) — кросплатформний плагінний клієнт-агрегатор медіаресурсів (18+, не хостить контент самостійно), який об&#39;єднує пошук, рейтинги, читання/перегляд, підписки, офлайн-завантаження та засоби приватності у п&#39;яти клієнтських реалізаціях: Android (Jetpack Compose, основна продакшн-платформа), Apple (SwiftUI для iOS/iPadOS/macOS), Windows (WinUI 3), Linux (GTK 4 + WebKitGTK + GStreamer) та self-hosted Web-версії (TypeScript/Node.js у Docker). Архітектура спирається на 9 Rust-крейтів (`Cargo.toml`, біндинги через `uniffi 0.32.2`), ізольований рушій QuickJS (`rquickjs 0.14`) для виконання 102 JS-плагінів з `assets/sources/`, шифровані бекапи `.parkbak`, 8-мовну локалізацію та мережеву ізоляцію запитів.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Інженери кросплатформних клієнтів на Rust + UniFFI (Android/Apple/Windows/Linux/Web)</li>
+            <li>Розробники систем із динамічними JS-плагінами у вбудованому QuickJS-рантаймі</li>
+            <li>Дорослі користувачі (18+), які шукають self-hosted або локальний агрегатор із контролем приватності</li>
+            <li>Розробники офлайн-завантажувачів HLS/CBZ/PDF та захищених систем резервного копіювання</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#rust</span><span class="tag">#uniffi</span><span class="tag">#quickjs</span><span class="tag">#typescript</span><span class="tag">#cross-platform</span><span class="tag">#plugin-runtime</span><span class="tag">#hls</span><span class="tag">#offline-first</span><span class="tag">#self-hosted</span><span class="tag">#privacy</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Плагінний JavaScript-рантайм на базі QuickJS і 102 джерела (assets/sources/, park-runtime)</h3>
+              </div>
+              <p>Динамічне завантаження, оновлення й виконання 102 незалежних JS-плагінів без перекомпіляції клієнта за єдиним протоколом apiVersion: 2.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Кожне джерело в `assets/sources/*.js` реєструється через `Park.register({...})` (`docs/SOURCE_API.md`), а спільний рантайм `assets/runtime/park_runtime.js` виконується в ізольованому `rquickjs 0.14` (`native/park-runtime/src/engine.rs` на Android/Apple з пулом до 6 екземплярів, у дочірніх процесах на Web і в headless WebView2 на Windows). Можливості (`capabilities`) виводяться автоматично з реалізованих методів, а для локальних тестів є Node-раннер `tools/source-runner/host.mjs`. Оновлення плагінів розносяться по 4 каналах (`sources`, `reverse-search`, `metadata`, `tag-translations`) із транзакційним відкатом.</div>
+              <ul class="clean-list">
+                <li>102 готові JS-плагіни в assets/sources/ без перезбірки самого застосунку</li>
+                <li>Ізоляція доменів, Cookie-партицій, тайм-аутів і токенів скасування (Invocation)</li>
+                <li>Чотири канали оновлень (sources, reverse-search, metadata, tag-translations) із перевіркою minAppVersion</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/docs/SOURCE_API.md" target="_blank" rel="noreferrer">docs/SOURCE_API.md</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/assets/runtime/park_runtime.js" target="_blank" rel="noreferrer">assets/runtime/park_runtime.js</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/assets/sources/index.json" target="_blank" rel="noreferrer">assets/sources/index.json</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-runtime/src/engine.rs" target="_blank" rel="noreferrer">native/park-runtime/src/engine.rs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-runtime/src/catalog.rs" target="_blank" rel="noreferrer">native/park-runtime/src/catalog.rs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/tools/source-runner/host.mjs" target="_blank" rel="noreferrer">tools/source-runner/host.mjs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Спільне ядро Rust + UniFFI для п&#39;яти платформ (Cargo.toml, native/park-ffi)</h3>
+              </div>
+              <p>Єдина бізнес-логіка мережі, сховища, медіа, бекапів і каталогу в 9 Rust-крейтах, експортована в нативні клієнти Android, Apple, Windows, Linux і Web.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Робочий простір `Cargo.toml` об&#39;єднує `park-domain`, `park-runtime`, `park-net`, `park-storage`, `park-media`, `park-ffi`, `park-daemon`, `tools/park-bindgen` і `clients/linux`. Крейт `native/park-ffi/src/lib.rs` через `uniffi = &quot;0.32.2&quot;` експортує контракти та сервіси, а `assets/public-contract.json` + `tools/generate_public_contract.mjs` синхронізують типи між клієнтами: Android (Jetpack Compose + Kotlin), Apple (SwiftUI + XCFramework через `tools/build_apple_core.py`), Windows (WinUI 3 / C#), Linux (GTK 4 + WebKitGTK + GStreamer) і Web (TypeScript + Node.js 24).</div>
+              <ul class="clean-list">
+                <li>9 Rust-крейтів у монорепозиторії зі спільною генерацією біндингів через UniFFI 0.32</li>
+                <li>5 клієнтів: Android, iOS/iPadOS/macOS, Windows, Linux та self-hosted Web</li>
+                <li>Єдиний контракт даних assets/public-contract.json для узгодженості платформ</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/Cargo.toml" target="_blank" rel="noreferrer">Cargo.toml</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-ffi/src/lib.rs" target="_blank" rel="noreferrer">native/park-ffi/src/lib.rs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-daemon/src/main.rs" target="_blank" rel="noreferrer">native/park-daemon/src/main.rs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/assets/public-contract.json" target="_blank" rel="noreferrer">assets/public-contract.json</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/tools/generate_public_contract.mjs" target="_blank" rel="noreferrer">tools/generate_public_contract.mjs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/tools/build_apple_core.py" target="_blank" rel="noreferrer">tools/build_apple_core.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Мережева ізоляція, HLS/fMP4-стрімінг, офлайн-завантаження та експорт CBZ/PDF</h3>
+              </div>
+              <p>Потокове відтворення з перемиканням CDN, on-demand інкапсуляція TS у fMP4, багатопотокова черга офлайн-завантажень та експорт у CBZ, PDF і медіаконтейнери.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `native/park-net/src/connect.rs` перевіряє DNS-адреси (блокує приватні й loopback-діапазони, пропускаючи лише fake-ip діапазони проксі `198.18.0.0/15` і `2001:2::/48`) зі збереженням SNI та валідації TLS. Підсистема `native/park-media/src/download.rs` і клієнти реалізують керовану паралельність завантажень (сайтів, задач і сторінок), атомарні локальні маніфести (`pending.json` -&gt; `pages.json`, `bundle.json`), перевірку шляхів HLS-сегментів проти path-traversal, реінкапсуляцію довгих TS-потоків у fMP4 (на Android) та експорт у CBZ і PDF.</div>
+              <ul class="clean-list">
+                <li>Захист DNS/SSRF із підтримкою fake-ip проксі та збереженням TLS SNI</li>
+                <li>Атомарні офлайн-маніфести й роздільний контроль конкурентності по сайтах і задачах</li>
+                <li>Експорт завершених розділів у CBZ і PDF, а відео/аудіо — у системну галерею або ZIP</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-net/src/connect.rs" target="_blank" rel="noreferrer">native/park-net/src/connect.rs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-media/src/download.rs" target="_blank" rel="noreferrer">native/park-media/src/download.rs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/docs/DEVELOPMENT.md" target="_blank" rel="noreferrer">docs/DEVELOPMENT.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Агрегований пошук, зворотний пошук за зображенням, фільтрація тегів і 8-мовна локалізація</h3>
+              </div>
+              <p>Крос-сайтовий пошук за текстом, посиланням або ID, реверс-пошук зображень, регулярна фільтрація контенту та локальні словники тегів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Агрегатор шукає одночасно по кількох джерелах, підтримує прямий перехід за `linkPatterns` / `idPattern` і реверс-пошук зображень через `reverseSearch(image)` (до 1,8 МБ у пам&#39;яті без метаданих і шляху файлу) із пагінацією `continuation`. Локальна система блокування підтримує `namespace:`, `tag:`, `title:`, маски `*`/`?`, регістронезалежні `regex:` і синоніми без звернення до мережі; інтерфейс перекладено на 8 мов (`assets/i18n/`), а теги спершу резолвляться через локальні словники `assets/tag_translations/`.</div>
+              <ul class="clean-list">
+                <li>Гнучкий синтаксис локальної фільтрації: namespace, title, wildcard та regex</li>
+                <li>Реверс-пошук зображень у пам&#39;яті (&lt;= 1,8 МБ) із захистом від витоку шляхів</li>
+                <li>8 мов інтерфейсу та вбудовані словники тегів без зайвих звернень до перекладача</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/docs/SOURCE_API.md" target="_blank" rel="noreferrer">docs/SOURCE_API.md</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/docs/DEVELOPMENT.md" target="_blank" rel="noreferrer">docs/DEVELOPMENT.md</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/apple/App/AggregateSearchPage.swift" target="_blank" rel="noreferrer">clients/apple/App/AggregateSearchPage.swift</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Шифровані резервні копії .parkbak, контроль приватності та безпечна діагностика</h3>
+              </div>
+              <p>Парольне й ключове шифрування бекапів колекцій і налаштувань, режим інкогніто, блокування застосунку, розмиття обкладинок і білий список діагностичних логів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модулі `native/park-storage/src/backup/envelope.rs`, `archive.rs`, `native/park-ffi/src/backup.rs` та `clients/web/apps/api/src/backup-encryption.ts` реалізують експорт/злиття `.parkbak` з обов&#39;язковим шифруванням, якщо архів містить Cookie або облікові дані сайтів. Підтримуються PIN/біометрія (`local_auth`), режим інкогніто, розмиття обкладинок і анти-скріншот; журнали діагностики (`RuntimeJournal.kt`, `diagnostics-log.ts`) фільтруються за суворим білим списком JSONL, виключаючи URL, токени й назви творів.</div>
+              <ul class="clean-list">
+                <li>Обов&#39;язкове шифрування .parkbak при збереженні Cookie чи API-ключів</li>
+                <li>Білий список діагностичних полів JSONL без витоку URL, секретів або історії перегляду</li>
+                <li>Режим інкогніто, PIN/біометрія, розмиття обкладинок і захист від скріншотів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-storage/src/backup/envelope.rs" target="_blank" rel="noreferrer">native/park-storage/src/backup/envelope.rs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-storage/src/backup/archive.rs" target="_blank" rel="noreferrer">native/park-storage/src/backup/archive.rs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-ffi/src/backup.rs" target="_blank" rel="noreferrer">native/park-ffi/src/backup.rs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/web/apps/api/src/backup-encryption.ts" target="_blank" rel="noreferrer">clients/web/apps/api/src/backup-encryption.ts</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/android/app/src/main/kotlin/com/hentaipark/hentai_park/RuntimeJournal.kt" target="_blank" rel="noreferrer">clients/android/app/src/main/kotlin/com/hentaipark/hentai_park/RuntimeJournal.kt</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/web/apps/api/src/diagnostics-log.ts" target="_blank" rel="noreferrer">clients/web/apps/api/src/diagnostics-log.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Self-hosted Web-режим у Docker із зовнішнім ключем шифрування</h3>
+              </div>
+              <p>Однокористувацький вебсервер на Node.js 24 і TypeScript із QuickJS-воркерами, автентифікацією за AUTH_TOKEN і 32-байтним ключем шифрування даних поза data-томом.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `clients/web/` (`package.json`, `apps/api/src/index.ts`, `DEPLOYMENT.md`) розгортається через Docker Compose на порту `8787` від непривілейованого користувача з healthcheck. Сервер перевіряє межі мережі (дозволяє прямий HTTP лише на loopback / RFC 1918 / ULA або вимагає HTTPS через зворотний проксі з `WEB_ALLOWED_ORIGIN`), зберігає 32-байтний ключ шифрування (`WEB_DATA_KEY_FILE` / том `park-keys`) окремо від `/data` та керує дочірніми QuickJS-процесами для виконання плагінів.</div>
+              <ul class="clean-list">
+                <li>Розгортання одним Docker Compose файлом на порту 8787 із не-root контейнером</li>
+                <li>Винесення 32-байтного ключа шифрування (WEB_DATA_KEY_FILE / park-keys) окремо від даних</li>
+                <li>Валідація приватних підмереж для LAN HTTP і підтримка HTTPS-проксі (Caddy)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/web/package.json" target="_blank" rel="noreferrer">clients/web/package.json</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/web/DEPLOYMENT.md" target="_blank" rel="noreferrer">clients/web/DEPLOYMENT.md</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/web/apps/api/src/index.ts" target="_blank" rel="noreferrer">clients/web/apps/api/src/index.ts</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>П&#39;ятиплатформний монорепозиторій зі спільним ядром на Rust (`native/` — 7 бібліотечних крейтів + `tools/park-bindgen`), єдиним JSON-контрактом (`assets/public-contract.json`) і динамічною екосистемою зі 102 JavaScript-плагінів (`assets/sources/`). Мобільні та десктопні клієнти (Android Compose, Apple SwiftUI, Windows WinUI 3, Linux GTK 4) підключають Rust-ядро через UniFFI 0.32 та виконують плагіни в ізольованому QuickJS (`rquickjs`) або headless WebView2, а Web-редакція (`clients/web/`) запускає TypeScript API-сервер на Node.js 24 із пулом дочірніх QuickJS-воркерів у Docker.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/Cargo.toml" target="_blank" rel="noreferrer">Cargo.toml</a></td><td>Кореневий Rust workspace: 9 крейтів ядра (park-ffi, park-daemon, park-domain, park-runtime, park-net, park-storage, park-media, park-bindgen, clients/linux).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-ffi/src/lib.rs" target="_blank" rel="noreferrer">native/park-ffi/src/lib.rs</a></td><td>Точка входу UniFFI-біндингів, що експортує доменні сервіси, бекапи, офлайн-сховище і рантайм для Android/Apple/Windows.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-daemon/src/main.rs" target="_blank" rel="noreferrer">native/park-daemon/src/main.rs</a></td><td>Фоновий Rust-демон бібліотеки та офлайн-операцій.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/assets/runtime/park_runtime.js" target="_blank" rel="noreferrer">assets/runtime/park_runtime.js</a></td><td>Спільний JavaScript-рантайм (Park.register), у якому виконуються всі 102 плагіни джерел.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/web/apps/api/src/index.ts" target="_blank" rel="noreferrer">clients/web/apps/api/src/index.ts</a></td><td>Точка входу self-hosted TypeScript API-сервера Web-клієнта (порт 8787).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/linux/src/app.rs" target="_blank" rel="noreferrer">clients/linux/src/app.rs</a></td><td>Нативний Linux-клієнт на Rust + GTK 4 + WebKitGTK + GStreamer.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/windows/src/Park.App/App.xaml.cs" target="_blank" rel="noreferrer">clients/windows/src/Park.App/App.xaml.cs</a></td><td>Точка входу Windows-клієнта на WinUI 3 / C#.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Ядро Rust і UniFFI-міст (native/)</strong>
+              <p style="margin-top:6px">Спільна логіка мережі, DNS/TLS-ізоляції, медіа-завантажень і нативних FFI-експортів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/Cargo.toml" target="_blank" rel="noreferrer">Cargo.toml</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-ffi/src/lib.rs" target="_blank" rel="noreferrer">native/park-ffi/src/lib.rs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-daemon/src/main.rs" target="_blank" rel="noreferrer">native/park-daemon/src/main.rs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-net/src/connect.rs" target="_blank" rel="noreferrer">native/park-net/src/connect.rs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-media/src/download.rs" target="_blank" rel="noreferrer">native/park-media/src/download.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>QuickJS-рантайм і 102 JS-плагіни (assets/ + park-runtime)</strong>
+              <p style="margin-top:6px">Ізольоване виконання JS-адаптерів сайтів, кешування каталогу, оновлення по 4 каналах і Node-раннер</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/assets/runtime/park_runtime.js" target="_blank" rel="noreferrer">assets/runtime/park_runtime.js</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/assets/sources/index.json" target="_blank" rel="noreferrer">assets/sources/index.json</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-runtime/src/engine.rs" target="_blank" rel="noreferrer">native/park-runtime/src/engine.rs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-runtime/src/catalog.rs" target="_blank" rel="noreferrer">native/park-runtime/src/catalog.rs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/tools/source-runner/host.mjs" target="_blank" rel="noreferrer">tools/source-runner/host.mjs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Шифровані бекапи .parkbak і діагностика</strong>
+              <p style="margin-top:6px">Шифрований конверт резервних копій та санітизований JSONL-журнал діагностики</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-storage/src/backup/envelope.rs" target="_blank" rel="noreferrer">native/park-storage/src/backup/envelope.rs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-storage/src/backup/archive.rs" target="_blank" rel="noreferrer">native/park-storage/src/backup/archive.rs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-ffi/src/backup.rs" target="_blank" rel="noreferrer">native/park-ffi/src/backup.rs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/web/apps/api/src/backup-encryption.ts" target="_blank" rel="noreferrer">clients/web/apps/api/src/backup-encryption.ts</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/android/app/src/main/kotlin/com/hentaipark/hentai_park/RuntimeJournal.kt" target="_blank" rel="noreferrer">clients/android/app/src/main/kotlin/com/hentaipark/hentai_park/RuntimeJournal.kt</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Нативні клієнти (Android, Apple, Windows, Linux)</strong>
+              <p style="margin-top:6px">Платформні UI-оболонки (Compose, SwiftUI, WinUI 3, GTK 4) і скрипти складання під Android та Apple</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/pubspec.yaml" target="_blank" rel="noreferrer">pubspec.yaml</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/apple/App/AggregateSearchPage.swift" target="_blank" rel="noreferrer">clients/apple/App/AggregateSearchPage.swift</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/windows/src/Park.App/App.xaml.cs" target="_blank" rel="noreferrer">clients/windows/src/Park.App/App.xaml.cs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/linux/src/app.rs" target="_blank" rel="noreferrer">clients/linux/src/app.rs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/tools/build_apple_core.py" target="_blank" rel="noreferrer">tools/build_apple_core.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Self-hosted Web-клієнт і Docker (clients/web/)</strong>
+              <p style="margin-top:6px">Вебінтерфейс, Node.js API-сервер із дочірніми QuickJS-процесами й Docker Compose розгортання</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/web/package.json" target="_blank" rel="noreferrer">clients/web/package.json</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/web/DEPLOYMENT.md" target="_blank" rel="noreferrer">clients/web/DEPLOYMENT.md</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/web/apps/api/src/index.ts" target="_blank" rel="noreferrer">clients/web/apps/api/src/index.ts</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/web/apps/api/src/diagnostics-log.ts" target="_blank" rel="noreferrer">clients/web/apps/api/src/diagnostics-log.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Спільні контракти та інженерна документація</strong>
+              <p style="margin-top:6px">Генерація спільних контрактів типів, специфікація плагінів і правила розробки</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/assets/public-contract.json" target="_blank" rel="noreferrer">assets/public-contract.json</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/tools/generate_public_contract.mjs" target="_blank" rel="noreferrer">tools/generate_public_contract.mjs</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/docs/DEVELOPMENT.md" target="_blank" rel="noreferrer">docs/DEVELOPMENT.md</a><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/docs/SOURCE_API.md" target="_blank" rel="noreferrer">docs/SOURCE_API.md</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Користувач відкриває стрічку, агрегований пошук або зворотний пошук зображень у клієнті (Android, Apple, Windows, Linux чи Web).</li>
+            <li>Клієнт звертається через UniFFI (`park-ffi`) або Web API до пулу `park-runtime` (`rquickjs` / headless WebView2), який завантажує відповідний плагін із `assets/sources/*.js` поверх `assets/runtime/park_runtime.js`.</li>
+            <li>HTTP- та медіа-запити плагіна проходять через `park-net` із перевіркою DNS/TLS/SNI, ізоляцією Cookie по доменах і контролем тайм-аутів/скасування (`Invocation`).</li>
+            <li>Отримані елементи фільтруються локальними правилами тегів/регулярних виразів і локальними словниками (`assets/tag_translations/`), а медіа потоково відтворюються (включно з HLS/fMP4) або ставляться в чергу офлайн-завантажень (`park-media`) з атомарними маніфестами та експортом у CBZ/PDF.</li>
+            <li>Колекції, прогрес, підписки та конфігурації зберігаються локально й за запитом експортуються в шифрований архів `.parkbak` (`park-storage`), тоді як діагностичні події проходять через білий список у JSONL-журнал.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд функціональності клієнта, підтримки 6 платформ і правил безпеки та обмежень</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/Cargo.toml" target="_blank" rel="noreferrer">Cargo.toml</a></td><td>Конфігурація Rust workspace із 9 крейтів ядра, UniFFI-залежностей і десктопного профілю збірки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/pubspec.yaml" target="_blank" rel="noreferrer">pubspec.yaml</a></td><td>Оголошення версії застосунку (0.17.0+91), ресурсів і залежностей пакетів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/docs/DEVELOPMENT.md" target="_blank" rel="noreferrer">docs/DEVELOPMENT.md</a></td><td>Інженерна документація: збірка всіх платформ, кеш, офлайн-черги, HLS/fMP4 і діагностика</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/docs/SOURCE_API.md" target="_blank" rel="noreferrer">docs/SOURCE_API.md</a></td><td>Єдина специфікація протоколу JS-плагінів (apiVersion: 2), методів, реверс-пошуку й каналів релізу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/assets/public-contract.json" target="_blank" rel="noreferrer">assets/public-contract.json</a></td><td>Спільний міжплатформний контракт моделей даних і переліків</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/assets/runtime/park_runtime.js" target="_blank" rel="noreferrer">assets/runtime/park_runtime.js</a></td><td>Спільний JS-рантайм для виконання плагінів джерел у QuickJS та Node-тестовому хості</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/assets/sources/index.json" target="_blank" rel="noreferrer">assets/sources/index.json</a></td><td>Офіційний маніфест-реєстр 102 плагінів джерел, версій і мінімальних версій застосунку</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-ffi/src/lib.rs" target="_blank" rel="noreferrer">native/park-ffi/src/lib.rs</a></td><td>UniFFI-інтерфейс ядра Rust для мобільних і настільних клієнтів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-runtime/src/engine.rs" target="_blank" rel="noreferrer">native/park-runtime/src/engine.rs</a></td><td>QuickJS-рушій із контролем життєвого циклу, тайм-аутів і токенів скасування</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/native/park-storage/src/backup/envelope.rs" target="_blank" rel="noreferrer">native/park-storage/src/backup/envelope.rs</a></td><td>Криптографічний конверт шифрованих резервних копій .parkbak</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/twobirdsfly/Hentai-Park/blob/9f7ed72c39b10bc5c12a9fad7620d26f188504b9/clients/web/DEPLOYMENT.md" target="_blank" rel="noreferrer">clients/web/DEPLOYMENT.md</a></td><td>Інструкція розгортання self-hosted Web-версії у Docker Compose з окремим ключем шифрування</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Rust</span> <span class="badge badge-accent" style="margin:2px">UniFFI</span> <span class="badge badge-accent" style="margin:2px">QuickJS (rquickjs)</span> <span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">JavaScript (Plugins)</span> <span class="badge badge-accent" style="margin:2px">Kotlin / Jetpack Compose</span> <span class="badge badge-accent" style="margin:2px">SwiftUI</span> <span class="badge badge-accent" style="margin:2px">C# / WinUI 3</span> <span class="badge badge-accent" style="margin:2px">GTK 4 / WebKitGTK / GStreamer</span> <span class="badge badge-accent" style="margin:2px">Flutter (assets/version)</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Rust stable</code> <code>Node.js 24.22.3 (Web)</code> <code>JDK 17 / Android SDK 36 / NDK 28</code> <code>QuickJS 0.14</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>Cargo</code> <code>pnpm 10.33.2</code> <code>Gradle 9.3.1</code> <code>Dart/Flutter pub</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Docker / Compose (Web self-hosted)</span> <span class="badge badge-sky" style="margin:2px">Caddy / HTTPS reverse proxy (optional)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>AUTH_TOKEN</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>WEB_DATA_KEY_FILE</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>WEB_SESSION_MODE</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>HOST</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PORT</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>WEB_PORT</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DATA_DIR</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>WEB_ALLOWED_ORIGIN</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: twobirdsfly/Hentai-Park (main @ 9f7ed72)</span>
+      <span>Останній коміт: 14 груд. 2026 р. · Зібрано: 14 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

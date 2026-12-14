@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>jub0t/Concat — опис функцій і архітектури</title>
+  <meta name="description" content="Нативний офлайн-відеоредактор на Rust (альтернатива CapCut) зі Slint/wgpu-композитором, локальними AI-моделями, вбудованим MCP-сервером і Android-версією" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="jub0t/Concat — опис функцій і архітектури" />
+  <meta property="og:description" content="Нативний офлайн-відеоредактор на Rust (альтернатива CapCut) зі Slint/wgpu-композитором, локальними AI-моделями, вбудованим MCP-сервером і Android-версією" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/jub0t-concat/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/jub0t-concat/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="jub0t/Concat — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Нативний офлайн-відеоредактор на Rust (альтернатива CapCut) зі Slint/wgpu-композитором, локальними AI-моделями, вбудованим MCP-сервером і Android-версією" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="video">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Відео</span><span class="eyebrow" style="margin:0">Нативний відеоредактор (NLE) на Rust із MCP</span></div>
+      <h1>jub0t/Concat</h1>
+      <p class="lead">Нативний офлайн-відеоредактор на Rust (альтернатива CapCut) зі Slint/wgpu-композитором, локальними AI-моделями, вбудованим MCP-сервером і Android-версією</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: The open-source CapCut alternative (with MCP).</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Rust</span>
+        <span class="badge">Ліцензія: AGPL-3.0</span>
+        <span class="badge">★ 27 351</span>
+        <span class="badge">Гілка: main @ 1fe16cc</span>
+        <span class="badge">Проаналізовано: 14 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/jub0t/Concat" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://concatapp.com" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Concat (`jub0t/Concat`, v0.2.14, AGPL-3.0, 27 351 ★, Rust 1.95) — повністю локальний кросплатформний нелінійний відеоредактор для macOS, Windows, Linux та Android без водяних знаків, акаунтів і завантаження відео в хмару (підтримує 27 мов, включно з українською). Побудований як односпрямований 23-крейтовий Rust workspace (`src/Cargo.toml`): точні раціональні мітки часу (`concat-core`), напряму злінкований FFmpeg 7+ (`concat-media`), спільний із Slint 1.19 GPU-композитор `wgpu 30` (`concat-render`), 100+ пакетів ефектів із WGSL-шейдерами (`concat-effects`), завантажувані за вимогою SHA-256 верифіковані локальні AI-моделі (Whisper.cpp, Kokoro TTS із клонуванням голосу, ONNX Runtime для видалення фону, ізоляції вокалу й 2K-апскейлу), процес-ізольовані воркери експорту (`concat-worker`), нативний Android-клієнт на Jetpack Compose + UniFFI та вбудований MCP-сервер (`concat --mcp`) із JSON-RPC 2.0 API.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Креатори TikTok, Reels, YouTube Shorts і подкастів, які шукають безкоштовну офлайн-альтернативу CapCut</li>
+            <li>Користувачі AI-агентів (Claude Code / Desktop), що автоматизують відеомонтаж через MCP або JSON-RPC</li>
+            <li>Системні Rust-розробники, яких цікавить архітектура нативного NLE на wgpu, Slint, FFmpeg і ONNX Runtime</li>
+            <li>Автори контенту на Linux, macOS, Windows та Android із суворими вимогами до приватності медіа</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#video-editor</span><span class="tag">#capcut-alternative</span><span class="tag">#rust</span><span class="tag">#ffmpeg</span><span class="tag">#wgpu</span><span class="tag">#slint</span><span class="tag">#mcp</span><span class="tag">#offline-ai</span><span class="tag">#whisper</span><span class="tag">#voice-cloning</span><span class="tag">#onnx</span><span class="tag">#android</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Точний покадровий рушій NLE на Rust, wgpu та FFmpeg 7+ (concat-core, concat-media, concat-render)</h3>
+              </div>
+              <p>Багатодоріжковий нелінійний монтаж із точними раціональними мітками часу, вбудованими проксі для 4K, GPU-композитингом без копіювання кадрів і програмним fallback.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `concat-core` (лише `std`, без зовнішніх залежностей) оперує точним типом часу `Rational` замість `f64` та графом на аренах хендлів, а `serde_json` із `float_roundtrip` гарантує ідентичність таймінгів після збереження й повторного відкриття. `concat-media` лінкує бібліотеки `libav*` (FFmpeg 7+) напряму без виклику зовнішнього `ffmpeg`, `concat-render` використовує спільний із Slint 1.19 GPU-пристрій `wgpu 30` (кадр прев&#39;ю не покидає GPU, а при збої GPU-чипа прев&#39;ю лишається працездатним на CPU), `concat-doc` оформлює кожну правку як валідовану команду з undo/redo, а `concat-export` кодує H.264/HEVC/AV1 до 4K 60 fps 10-bit апаратними енкодерами.</div>
+              <ul class="clean-list">
+                <li>Точний раціональний час (Rational) замість float — зрізи не зміщуються на кадр</li>
+                <li>Пряме лінкування libav* (FFmpeg 7+) без запуску зовнішніх CLI-процесів</li>
+                <li>Спільний пристрій wgpu 30 + Slint Skia та автоматичний fallback при відмові GPU</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/Cargo.toml" target="_blank" rel="noreferrer">src/Cargo.toml</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/README.md" target="_blank" rel="noreferrer">src/README.md</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-core/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-core/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-media/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-media/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-render/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-render/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-doc/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-doc/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-export/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-export/src/lib.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">100+ пакетів ефектів, WGSL-шейдери, анімації, ключові кадри та Bungee speed ramps</h3>
+              </div>
+              <p>Модульний каталог ефектів, фільтрів, переходів, титрів, фігур, масок і кривих швидкості з живим прев&#39;ю в реальному часі.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Кожен вбудований ефект у `concat-effects` оформлено як окремий пакет із TOML-маніфестом, WGSL-шейдерами для зображення та шаблонами FFmpeg-фільтрів для звуку; переходи поводяться на таймлайні як звичайні кліпи. `concat-text` багатопотоково рендерить титри, кольорові емодзі, субтитри й пресети для 12+ писемностей, `concat-stretch` інтегрує бібліотеку Bungee для якісного розтягування аудіо під криві швидкості (speed ramps) і реверс, а ключові кадри з редактором кривих керують трансформаціями, масками, гучністю й параметрами ефектів.</div>
+              <ul class="clean-list">
+                <li>WGSL-шейдери та аудіо-ланцюги FFmpeg у декларативних пакетах concat-effects</li>
+                <li>Плавний тайм-стретчинг аудіо через Bungee при зміні швидкості й реверсі</li>
+                <li>Багатоядерний рендеринг титрів, стеки масок із ключовими кадрами та хромакей</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-effects/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-effects/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-text/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-text/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-stretch/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-stretch/src/lib.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">100% локальний AI-стек: автосубтитри, TTS/клонування голосу, вирізання фону, ізоляція вокалу та 2K-апскейл</h3>
+              </div>
+              <p>Усі нейромережі завантажуються один раз із перевіркою SHA-256 і працюють повністю офлайн з апаратним прискоренням CoreML, DirectML або NNAPI.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Реєстр `models/manifest.toml` (перевіряється `scripts/models.py --check`) фіксує SHA-256 хеші моделей на дзеркалі `models-v1`. Крейт `concat-speech` виконує транскрипцію in-process через `whisper-rs` (`whisper.cpp`) та TTS/клонування голосу Kokoro через `sherpa-onnx`. Крейт `concat-vision` на базі ONNX Runtime (`ort`) запускає `RobustVideoMatting` (`rvm-mobilenetv3.onnx`) і `ISNet` для видалення фону, `SlimSAM` (`slimsam-77`) для інтерактивного пензля виділення, `RealESR` (`realesr-general-x4v3.onnx`) для покращення до 2K і 2-стемний `Spleeter` для розділення голосу та музики.</div>
+              <ul class="clean-list">
+                <li>Жодного завантаження в хмару: Whisper.cpp, Kokoro TTS, RVM, ISNet, SlimSAM, RealESR і Spleeter локально</li>
+                <li>Обов&#39;язкова верифікація SHA-256 кожної завантаженої моделі з manifest.toml</li>
+                <li>Апаратне прискорення ONNX Runtime через CoreML (macOS), DirectML (Windows) та NNAPI (Android)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/models/manifest.toml" target="_blank" rel="noreferrer">models/manifest.toml</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-speech/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-speech/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-vision/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-vision/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/scripts/models.py" target="_blank" rel="noreferrer">scripts/models.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Ізольовані воркер-процеси в одному бінарнику (concat-worker, concat)</h3>
+              </div>
+              <p>Ризиковані операції (експорт, probing апаратних енкодерів, транскрипція та озвучування) ізольовані в окремих підпроцесах того самого виконуваного файлу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Точка входу `src/crates/concat/src/main.rs` диспетчеризує режими єдиного бінарника: Slint GUI, `--mcp`, `ProbeEncoders`, `WhisperCpu`, експорт JSON-схеми API та воркери `concat-worker` (`Export`, `Transcribe`, `Speak`). Якщо системний GPU-драйвер або енкодер падає під час експорту чи перевірки кодеків, завершується лише дочірній воркер — головне вікно редактора й відкритий проєкт лишаються захищеними.</div>
+              <ul class="clean-list">
+                <li>Процесна самоізоляція Export / Transcribe / Speak / ProbeEncoders в одному бінарнику</li>
+                <li>Падіння драйвера кодека не закриває вікно редактора й не втрачає монтаж</li>
+                <li>Релізний бінарник збирається з fat LTO, panic=abort і strip (~22 МБ)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat/src/main.rs" target="_blank" rel="noreferrer">src/crates/concat/src/main.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-host/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-host/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-sched/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-sched/src/lib.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Вбудований MCP-сервер (concat --mcp) та JSON-RPC 2.0 API (concat-api, concat-server, concat-cli)</h3>
+              </div>
+              <p>Повноцінне керування монтажем з AI-агентів (Claude Code, Claude Desktop) і скриптів через понад 40 інструментів із автогенерованими JSON-схемами.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `concat-mcp` (`src/crates/concat-mcp/src/lib.rs`, `docs/MCP.md`) працює як тонкий stdio-адаптер поверх `concat-api`, генеруючи схеми аргументів прямо з Rust-типів через `schemars` (агенти бачать точно ті самі команди й обмеження, що й GUI). Підтримує два режими: `window` (через `automation.json` і токен запущеного вікна) та `headless` (автономний запуск із файловими блокуваннями `concat.lock` і обмеженням каталогів `CONCAT_MCP_ROOTS`), включно з візуальним переглядом кадрів (`preview_frame`, `project_cover`, `clips_bounds`), а `concat-cli serve` віддає той самий JSON-RPC 2.0 по TCP або Unix-сокету.</div>
+              <ul class="clean-list">
+                <li>Вбудовано прямо в concat --mcp без сторонніх серверів і додаткових залежностей</li>
+                <li>Схеми MCP-інструментів генеруються з Rust-типів через schemars без розбіжностей із GUI</li>
+                <li>Режими window / headless, блокування проєктів concat.lock та інспекція кадрів preview_frame</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/docs/MCP.md" target="_blank" rel="noreferrer">docs/MCP.md</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-mcp/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-mcp/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-api/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-api/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-server/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-server/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-cli/src/main.rs" target="_blank" rel="noreferrer">src/crates/concat-cli/src/main.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Кросплатформна доставка: Slint Desktop, нативний Android (Compose + UniFFI) і 27 мов</h3>
+              </div>
+              <p>Єдиний рушій і спільний формат проєктів для Windows, macOS, Linux (включно з Nix flake і Flatpak) та нативного Android-застосунку.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Десктопний UI побудований на Slint (Skia renderer) у `src/crates/concat/`, а для Android створено нативний застосунок `android-native/` на Kotlin і Jetpack Compose, який викликає той самий Rust-рушій (`concat-mobile`) через UniFFI (`NativeEngineBridge.kt`) із крос-компільованим FFmpeg (MediaCodec), whisper.cpp і sherpa-onnx. Інтерфейс перекладено на 27 мов включно з українською, а синхронність рядків перевіряє `scripts/locales.py`.</div>
+              <ul class="clean-list">
+                <li>Нативний Android-клієнт на Jetpack Compose + UniFFI з апаратним MediaCodec</li>
+                <li>Підтримка macOS (Intel + Apple Silicon), Windows, Linux (.deb/.rpm/AppImage/Arch/Nix) і Android</li>
+                <li>27 мов інтерфейсу (включно з українською) зі спільними файлами проєктів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-mobile/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-mobile/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/android-native/app/src/main/java/app/concat/editor/MainActivity.kt" target="_blank" rel="noreferrer">android-native/app/src/main/java/app/concat/editor/MainActivity.kt</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/android-native/app/src/native/java/app/concat/editor/engine/NativeEngineBridge.kt" target="_blank" rel="noreferrer">android-native/app/src/native/java/app/concat/editor/engine/NativeEngineBridge.kt</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/android-native/uniffi-bindgen/Cargo.toml" target="_blank" rel="noreferrer">android-native/uniffi-bindgen/Cargo.toml</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/scripts/locales.py" target="_blank" rel="noreferrer">scripts/locales.py</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Односпрямований 23-крейтовий Rust-монорепозиторій (`src/Cargo.toml`, Rust 1.95 / Edition 2024) за принципом «потоки замість async для CPU-bound рендеру, без GC і без зовнішнього CLI FFmpeg». Усі клієнти — десктопне вікно Slint (`concat`), нативний Android Compose (`android-native/` через `concat-mobile` + UniFFI), CLI/сокет-сервер (`concat-cli`, `concat-server`) і вбудований MCP-сервер (`concat-mcp`) — працюють через єдиний диспетчер `concat-api` і командну модель проєкту `concat-doc` поверх `concat-host`, `concat-export`, `concat-render`, `concat-media` і `concat-core`.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/Cargo.toml" target="_blank" rel="noreferrer">src/Cargo.toml</a></td><td>Кореневий Cargo workspace (23 крейти, профілі quick для швидкої розробки й app із fat LTO/strip для релізів).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat/src/main.rs" target="_blank" rel="noreferrer">src/crates/concat/src/main.rs</a></td><td>Головний десктопний бінарник: запускає Slint GUI, режим --mcp, ізольовані concat-worker процеси або діагностику енкодерів/Whisper.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-cli/src/main.rs" target="_blank" rel="noreferrer">src/crates/concat-cli/src/main.rs</a></td><td>CLI-утиліта (probe, render, api over stdio, serve JSON-RPC 2.0 на 127.0.0.1:7420 або Unix-сокеті).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-mcp/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-mcp/src/lib.rs</a></td><td>Вбудований MCP-сервер поверх stdio (concat --mcp) із режимами window та headless.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/android-native/app/src/main/java/app/concat/editor/MainActivity.kt" target="_blank" rel="noreferrer">android-native/app/src/main/java/app/concat/editor/MainActivity.kt</a></td><td>Точка входу нативного Android-додатку на Kotlin і Jetpack Compose.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/models/manifest.toml" target="_blank" rel="noreferrer">models/manifest.toml</a></td><td>Декларативний реєстр локальних AI-моделей (Whisper, Kokoro, RVM, ISNet, SlimSAM, RealESR, Spleeter) із SHA-256.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Базовий рушій, медіа і рендер</strong>
+              <p style="margin-top:6px">Раціональна модель часу, арена-графи, декодування FFmpeg 7+, GPU-композитор wgpu 30 та фінальний експорт</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-core/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-core/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-media/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-media/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-render/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-render/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-export/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-export/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-doc/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-doc/src/lib.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Ефекти, титри і тайм-стретчинг</strong>
+              <p style="margin-top:6px">100+ пакетів ефектів із WGSL-шейдерами й FFmpeg-фільтрами, багатоядерний рендер тексту та Bungee time-stretch</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-effects/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-effects/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-text/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-text/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-stretch/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-stretch/src/lib.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Локальні AI-моделі (Speech &amp; Vision)</strong>
+              <p style="margin-top:6px">Офлайн-транскрипція Whisper.cpp, синтез/клонування голосу Kokoro та ONNX-моделі сегментації, апскейлу й ізоляції вокалу</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-speech/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-speech/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-vision/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-vision/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/models/manifest.toml" target="_blank" rel="noreferrer">models/manifest.toml</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/scripts/models.py" target="_blank" rel="noreferrer">scripts/models.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Хост, планувальник і десктопний UI (Slint)</strong>
+              <p style="margin-top:6px">Управління сесіями, прев&#39;ю, фоновими джобами, воркерами та інтерфейсом редактора на Slint/Skia</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat/src/main.rs" target="_blank" rel="noreferrer">src/crates/concat/src/main.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-host/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-host/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-sched/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-sched/src/lib.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>API, JSON-RPC сервер, CLI та MCP</strong>
+              <p style="margin-top:6px">Єдиний диспетчер команд редагування, автогенеровані схеми та інтерфейси автоматизації для скриптів і AI-агентів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-api/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-api/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-server/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-server/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-mcp/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-mcp/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-cli/src/main.rs" target="_blank" rel="noreferrer">src/crates/concat-cli/src/main.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/docs/MCP.md" target="_blank" rel="noreferrer">docs/MCP.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Нативний Android (Kotlin/Compose + UniFFI)</strong>
+              <p style="margin-top:6px">Мобільний редактор для смартфонів і планшетів поверх спільного Rust-рушія з MediaCodec</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-mobile/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-mobile/src/lib.rs</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/android-native/app/src/main/java/app/concat/editor/MainActivity.kt" target="_blank" rel="noreferrer">android-native/app/src/main/java/app/concat/editor/MainActivity.kt</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/android-native/app/src/native/java/app/concat/editor/engine/NativeEngineBridge.kt" target="_blank" rel="noreferrer">android-native/app/src/native/java/app/concat/editor/engine/NativeEngineBridge.kt</a><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/android-native/uniffi-bindgen/Cargo.toml" target="_blank" rel="noreferrer">android-native/uniffi-bindgen/Cargo.toml</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Медіафайли імпортуються в проєкт через `concat-host` і декодуються через напряму злінкований FFmpeg 7+ у `concat-media` (із генерацією проксі для плавного скрабінгу 4K).</li>
+            <li>Кожна дія користувача в Slint/Android або виклик AI-агента через `concat-mcp` / `concat-server` проходить через `concat-api` і перетворюється на валідовану команду `concat-doc` із точними раціональними мітками часу (`Rational`) та історією undo/redo.</li>
+            <li>Для живого прев&#39;ю `concat-render` об&#39;єднує доріжки, маски, WGSL-шейдери (`concat-effects`), титри (`concat-text`) і аудіо-стретчинг (`concat-stretch`) на спільному GPU-пристрої `wgpu 30` + Slint (або CPU fallback).</li>
+            <li>За запитом AI-інструменти завантажують верифіковані за SHA-256 моделі з `models/manifest.toml` і виконують транскрипцію (`whisper-rs`), озвучування (`sherpa-onnx` Kokoro), вирізання фону/апскейл/ізоляцію вокалу (`ort` ONNX Runtime) повністю локально.</li>
+            <li>Експорт (`concat-export`) та важкі AI-задачі виконуються в ізольованих дочірніх процесах `concat-worker`, кодуючи H.264/HEVC/AV1 до 4K 60 fps 10-bit і транслюючи прогрес у UI, JSON-RPC або MCP (`export_wait`).</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд можливостей Concat, платформ (macOS/Windows/Linux/Android), збірки й локальних AI-інструментів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/Cargo.toml" target="_blank" rel="noreferrer">src/Cargo.toml</a></td><td>Конфігурація 23-крейтового Rust workspace, спільні залежності (wgpu, ort, schemars) і профілі збірки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/README.md" target="_blank" rel="noreferrer">src/README.md</a></td><td>Карта залежностей крейтів рушія, команди запуску, Android-збірка та опис JSON-RPC API</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/docs/MCP.md" target="_blank" rel="noreferrer">docs/MCP.md</a></td><td>Документація підключення concat --mcp, режимів window/headless і каталогу MCP-інструментів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/models/manifest.toml" target="_blank" rel="noreferrer">models/manifest.toml</a></td><td>Таблиця офлайн AI-моделей (Whisper, Kokoro, RVM, ISNet, SlimSAM, RealESR, Spleeter) із SHA-256</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat/src/main.rs" target="_blank" rel="noreferrer">src/crates/concat/src/main.rs</a></td><td>Точка входу програми, роутинг GUI, --mcp, ізольованих воркерів і перевірок енкодерів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-core/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-core/src/lib.rs</a></td><td>Базова модель таймлайну, арени та раціональної арифметики часу без зовнішніх залежностей</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-media/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-media/src/lib.rs</a></td><td>Декодування, кодування та пробінг медіафайлів через напряму злінкований FFmpeg 7+</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-render/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-render/src/lib.rs</a></td><td>GPU/CPU-композитор кадрів таймлайну на wgpu 30</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-effects/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-effects/src/lib.rs</a></td><td>Система 100+ пакетів ефектів із WGSL-шейдерами та аудіо-ланцюгами FFmpeg</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-mcp/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-mcp/src/lib.rs</a></td><td>Stateless/stdio MCP-сервер поверх concat-api зі схемами аргументів із schemars</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jub0t/Concat/blob/1fe16cc335555518fa70e2954cc6adb39f2d7833/src/crates/concat-mobile/src/lib.rs" target="_blank" rel="noreferrer">src/crates/concat-mobile/src/lib.rs</a></td><td>UniFFI-обгортка рушія й прев&#39;ю для нативного Android-клієнта</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Rust (Edition 2024)</span> <span class="badge badge-accent" style="margin:2px">Slint 1.19 (Skia)</span> <span class="badge badge-accent" style="margin:2px">wgpu 30 / WGSL</span> <span class="badge badge-accent" style="margin:2px">FFmpeg 7+ (libav*)</span> <span class="badge badge-accent" style="margin:2px">Whisper.cpp (whisper-rs)</span> <span class="badge badge-accent" style="margin:2px">ONNX Runtime (ort)</span> <span class="badge badge-accent" style="margin:2px">sherpa-onnx (Kokoro TTS)</span> <span class="badge badge-accent" style="margin:2px">Bungee (Audio Stretch)</span> <span class="badge badge-accent" style="margin:2px">MCP / JSON-RPC 2.0</span> <span class="badge badge-accent" style="margin:2px">Kotlin / Jetpack Compose + UniFFI</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Rust 1.95+</code> <code>FFmpeg 7+ shared libs</code> <code>Android NDK / JDK 17 (Android build)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>Cargo</code> <code>Gradle (Android)</code> <code>Nix Flake (Linux)</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">CoreML / DirectML / NNAPI (local AI acceleration)</span> <span class="badge badge-sky" style="margin:2px">GitHub Releases models-v1 mirror (optional first-time download)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>CONCAT_MCP_MODE</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>CONCAT_MCP_ROOTS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>CONCAT_API_ADDRESS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>CONCAT_API_TOKEN</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>CONCAT_LOG</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>FFMPEG_DIR</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: jub0t/Concat (main @ 1fe16cc)</span>
+      <span>Останній коміт: 14 груд. 2026 р. · Зібрано: 14 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

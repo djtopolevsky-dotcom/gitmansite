@@ -1,6 +1,118 @@
 {
-  "updatedAt": "2026-12-06T21:21:56.548Z",
+  "updatedAt": "2026-12-14T17:28:08.787Z",
   "items": [
+    {
+      "slug": "jub0t-concat",
+      "fullName": "jub0t/Concat",
+      "url": "https://github.com/jub0t/Concat",
+      "headline": "Нативний офлайн-відеоредактор на Rust (альтернатива CapCut) зі Slint/wgpu-композитором, локальними AI-моделями, вбудованим MCP-сервером і Android-версією",
+      "overview": "Concat (`jub0t/Concat`, v0.2.14, AGPL-3.0, 27 351 ★, Rust 1.95) — повністю локальний кросплатформний нелінійний відеоредактор для macOS, Windows, Linux та Android без водяних знаків, акаунтів і завантаження відео в хмару (підтримує 27 мов, включно з українською). Побудований як односпрямований 23-крейтовий Rust workspace (`src/Cargo.toml`): точні раціональні мітки часу (`concat-core`), напряму злінкований FFmpeg 7+ (`concat-media`), спільний із Slint 1.19 GPU-композитор `wgpu 30` (`concat-render`), 100+ пакетів ефектів із WGSL-шейдерами (`concat-effects`), завантажувані за вимогою SHA-256 верифіковані локальні AI-моделі (Whisper.cpp, Kokoro TTS із клонуванням голосу, ONNX Runtime для видалення фону, ізоляції вокалу й 2K-апскейлу), процес-ізольовані воркери експорту (`concat-worker`), нативний Android-клієнт на Jetpack Compose + UniFFI та вбудований MCP-сервер (`concat --mcp`) із JSON-RPC 2.0 API.",
+      "category": "Відео",
+      "subcategory": "Нативний відеоредактор (NLE) на Rust із MCP",
+      "categoryKey": "video",
+      "language": "Rust",
+      "stars": 27351,
+      "stacks": [
+        "Rust (Edition 2024)",
+        "Slint 1.19 (Skia)",
+        "wgpu 30 / WGSL",
+        "FFmpeg 7+ (libav*)",
+        "Whisper.cpp (whisper-rs)",
+        "ONNX Runtime (ort)",
+        "sherpa-onnx (Kokoro TTS)",
+        "Bungee (Audio Stretch)",
+        "MCP / JSON-RPC 2.0",
+        "Kotlin / Jetpack Compose + UniFFI"
+      ],
+      "tags": [
+        "video-editor",
+        "capcut-alternative",
+        "rust",
+        "ffmpeg",
+        "wgpu",
+        "slint",
+        "mcp",
+        "offline-ai",
+        "whisper",
+        "voice-cloning",
+        "onnx",
+        "android"
+      ],
+      "featureCount": 6,
+      "analyzedAt": "2026-12-14T17:30:00.000Z"
+    },
+    {
+      "slug": "twobirdsfly-hentai-park",
+      "fullName": "twobirdsfly/Hentai-Park",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "headline": "Кросплатформний медіа-клієнт (18+) зі спільним ядром Rust/UniFFI, вбудованим QuickJS-рантаймом для 102 JS-плагінів джерел, офлайн-експортом і self-hosted Web-режимом",
+      "overview": "`twobirdsfly/Hentai-Park` (v0.17.0, AGPL-3.0, 14 695 ★) — кросплатформний плагінний клієнт-агрегатор медіаресурсів (18+, не хостить контент самостійно), який об'єднує пошук, рейтинги, читання/перегляд, підписки, офлайн-завантаження та засоби приватності у п'яти клієнтських реалізаціях: Android (Jetpack Compose, основна продакшн-платформа), Apple (SwiftUI для iOS/iPadOS/macOS), Windows (WinUI 3), Linux (GTK 4 + WebKitGTK + GStreamer) та self-hosted Web-версії (TypeScript/Node.js у Docker). Архітектура спирається на 9 Rust-крейтів (`Cargo.toml`, біндинги через `uniffi 0.32.2`), ізольований рушій QuickJS (`rquickjs 0.14`) для виконання 102 JS-плагінів з `assets/sources/`, шифровані бекапи `.parkbak`, 8-мовну локалізацію та мережеву ізоляцію запитів.",
+      "category": "UI / Веб",
+      "subcategory": "Кросплатформні медіа-клієнти та плагінні агрегатори",
+      "categoryKey": "ui-web",
+      "language": "TypeScript",
+      "stars": 14695,
+      "stacks": [
+        "Rust",
+        "UniFFI",
+        "QuickJS (rquickjs)",
+        "TypeScript",
+        "JavaScript (Plugins)",
+        "Kotlin / Jetpack Compose",
+        "SwiftUI",
+        "C# / WinUI 3",
+        "GTK 4 / WebKitGTK / GStreamer",
+        "Flutter (assets/version)"
+      ],
+      "tags": [
+        "rust",
+        "uniffi",
+        "quickjs",
+        "typescript",
+        "cross-platform",
+        "plugin-runtime",
+        "hls",
+        "offline-first",
+        "self-hosted",
+        "privacy"
+      ],
+      "featureCount": 6,
+      "analyzedAt": "2026-12-14T17:20:00.000Z"
+    },
+    {
+      "slug": "msitarzewski-agency-agents",
+      "fullName": "msitarzewski/agency-agents",
+      "url": "https://github.com/msitarzewski/agency-agents",
+      "headline": "Каталог із 283 спеціалізованих AI-агентів у 18 дивізіонах із конвертером та інсталятором для 17 агентних середовищ, NEXUS-ранбуками й MCP-пам'яттю",
+      "overview": "The Agency (`msitarzewski/agency-agents`, 175 447 ★, MIT) — структурована бібліотека з 283 вузькоспеціалізованих AI-агентів, розбитих на 18 дивізіонів (`divisions.json`: Engineering, Design, Marketing, Security, Testing, Game Development, GIS, Finance, Healthcare, Paid Media, Product, Project Management, Sales, Support, Academic, Research, Spatial Computing, Specialized). Кожен агент описується за жорстким контрактом Markdown + YAML frontmatter (роль, правила, робочі процеси, приклади результатів і метрики), детерміновано компілюється через `scripts/convert.sh` у нативні формати для 17 AI-інструментів (`tools.json`: Antigravity, Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, OpenCode, Windsurf, Aider, Qwen, ZCode, Kimi, OpenClaw, Osaurus, Hermes, Mistral Vibe, DeepSeek Harness), вибірково встановлюється через `scripts/install.sh` і доповнюється мультиагентними сценаріями NEXUS (`strategy/runbooks.json`) та інтеграцією MCP-пам'яті (`integrations/mcp-memory/`).",
+      "category": "AI агенти",
+      "subcategory": "Каталоги агентів та мультиагентні ролі",
+      "categoryKey": "ai-agents",
+      "language": "Shell",
+      "stars": 175447,
+      "stacks": [
+        "Markdown + YAML Frontmatter",
+        "Bash (3.2+)",
+        "Python 3",
+        "JSON Schemas / Registries",
+        "PowerShell (i18n)",
+        "GitHub Actions"
+      ],
+      "tags": [
+        "ai-agents",
+        "agent-skills",
+        "claude-code",
+        "antigravity",
+        "cursor",
+        "codex",
+        "multi-agent",
+        "shell",
+        "nexus",
+        "mcp-memory"
+      ],
+      "featureCount": 6,
+      "analyzedAt": "2026-12-14T17:12:00.000Z"
+    },
     {
       "slug": "google-elephant-goldfish-model",
       "fullName": "google/elephant-goldfish-model",
@@ -8,6 +120,8 @@
       "headline": "Open-source плагін від Google для spec-driven проєктування й незалежного рев'ю ПЗ агентами за моделлю Elephant-Goldfish для Antigravity, Claude Code, Codex, Cursor, Copilot та Windsurf",
       "overview": "Elephant-Goldfish Model (EGM, v0.2.0, Apache-2.0) — open-source мультихарнесний плагін від Google для Spec-Driven Development. Кореневий агент **Elephant** утримує глибокий контекст проєкту, проводить мозковий штурм і складає специфікації у файли (`concepts_brief.md`, `docs/designs/*.md`), тоді як **Goldfish**-рев'юери (ізольовані read-only субагенти зі свіжим контекстом без попередньої історії чату) перевіряють чернетки у 5 етапів за версіонованими стандартами документів, щоб виявити приховані припущення, порушення YAGNI й прогалини до написання коду. До складу входять 8 скілів, 10 персон, 5 стандартів, рекурсивний бутстрап документації (`Peanuts & Hay`), виявлення дрейфу коду, відтворюваний білдер (`scripts/pack_plugin.py`), набір pytest/harness-тестів і сайт документації `egm.dev` на Astro/Starlight.",
       "category": "AI агенти",
+      "subcategory": "Агентні навички та стандарти AI-агентів",
+      "categoryKey": "ai-agents",
       "language": "Python",
       "stars": 25484,
       "stacks": [
@@ -33,9 +147,7 @@
         "drift-detection"
       ],
       "featureCount": 6,
-      "analyzedAt": "2026-12-06T21:25:00.000Z",
-      "subcategory": "Агентні навички та стандарти AI-агентів",
-      "categoryKey": "ai-agents"
+      "analyzedAt": "2026-12-06T21:25:00.000Z"
     },
     {
       "slug": "posthog-posthog",
@@ -44,6 +156,8 @@
       "headline": "Масштабна модульна платформа продуктової аналітики, session replay, feature flags, A/B-експериментів, логів, AI-спостережуваності та автономних агентів на Django, ClickHouse, Node.js і Rust",
       "overview": "PostHog — комплексна open-source платформа продуктової інженерії та контекстний шар для команд і AI-агентів у форматі поліглотного монорепозиторію (~54 000 файлів, понад 90 продуктових модулів у `products/`). Ядро на Django (Python 3.14 через `uv`), ClickHouse із власним SQL-діалектом HogQL (парсер на ANTLR4/C++), PostgreSQL, Kafka, Temporal і Dagster поєднується з сервісами інгесту й CDP на Node.js 26 (`nodejs/`), вебінтерфейсом на React/Kea/TypeScript (`frontend/`), Rust CLI та UDF (`cli/`, `funnel-udf/`), Go-сервісом `livestream/`, десктопним/мобільним клієнтами та MCP-сервером (`https://mcp.posthog.com/mcp`). Основний код поширюється під ліцензією MIT (за винятком пропрієтарного каталогу `ee/` і окремого `posthog-foss`), а для самостійного розгортання передбачено однорядковий Docker-інсталятор (`bin/deploy-hobby`, `docker-compose.hobby.yml`).",
       "category": "Аналітика",
+      "subcategory": "Веб- і продуктова аналітика",
+      "categoryKey": "analytics",
       "language": "Python",
       "stars": 41404,
       "stacks": [
@@ -75,9 +189,7 @@
         "self-hosted"
       ],
       "featureCount": 6,
-      "analyzedAt": "2026-12-06T21:18:00.000Z",
-      "subcategory": "Веб- і продуктова аналітика",
-      "categoryKey": "analytics"
+      "analyzedAt": "2026-12-06T21:18:00.000Z"
     },
     {
       "slug": "topoteretes-cognee",
@@ -86,6 +198,8 @@
       "headline": "Open-source платформа довготривалої пам'яті для AI-агентів на базі графів знань і векторного пошуку з локальним режимом без LLM-ключа та MCP-сервером",
       "overview": "Cognee (v1.6.12, Python 3.10–3.14, Apache-2.0) — open-source рушій пам'яті для AI-агентів, який перетворює документи, діалоги, репозиторії коду та зовнішні SaaS-джерела на постійний гібридний граф знань і векторне сховище. Система працює з коробки локально без API-ключа завдяки локальному екстрактору GLiNER, ембедингам `fastembed` на базі `onnxruntime` і вбудованим сховищам LadybugDB (граф), LanceDB (вектори) та SQLite, а для продакшн-навантажень масштабується на PostgreSQL/pgvector, Neo4j, Redis, FastAPI REST API, вебінтерфейс на Next.js 16 і окремий сервер `cognee-mcp` на базі FastMCP.",
       "category": "AI агенти",
+      "subcategory": "AI-пам'ять та графи знань",
+      "categoryKey": "ai-agents",
       "language": "Python",
       "stars": 0,
       "stacks": [
@@ -116,9 +230,7 @@
         "python"
       ],
       "featureCount": 6,
-      "analyzedAt": "2026-12-06T13:40:00.000Z",
-      "subcategory": "AI-пам'ять та графи знань",
-      "categoryKey": "ai-agents"
+      "analyzedAt": "2026-12-06T13:40:00.000Z"
     },
     {
       "slug": "rybbit-io-rybbit",
@@ -127,6 +239,8 @@
       "headline": "Open-source веб- і продуктова аналітика без cookie на ClickHouse, Fastify та Next.js із записами сесій, антибот-фільтрацією, A/B-експериментами та MCP-сервером",
       "overview": "Rybbit — self-hosted і privacy-first альтернатива Google Analytics у форматі TypeScript-монорепозиторію на pnpm (`server`, `client`, `shared`, `react-native`, `docs`). Серверна частина на Fastify 5 поєднує ClickHouse для високошвидкісного зберігання подій і реплеїв, PostgreSQL 17 через Drizzle ORM для сайтів, організацій та експериментів і Redis 8 для сесій, лімітів запитів та антибот-лічильників, а інтерфейс на Next.js 16 підтримує 12 мов (включно з українською). Платформа працює без cookie завдяки хешованій ідентифікації з опційною добовою сіллю, підтримує записи сесій rrweb, Web Vitals, воронки, шляхи користувачів, ретеншн, байєсівські A/B-експерименти та feature flags, ізольований SQL-редактор, інтеграцію з Google Search Console і stateless Streamable HTTP MCP-ендпоінт для AI-агентів.",
       "category": "Аналітика",
+      "subcategory": "Веб- і продуктова аналітика",
+      "categoryKey": "analytics",
       "language": "TypeScript",
       "stars": 13417,
       "stacks": [
@@ -154,9 +268,7 @@
         "self-hosted"
       ],
       "featureCount": 6,
-      "analyzedAt": "2026-12-06T13:35:00.000Z",
-      "subcategory": "Веб- і продуктова аналітика",
-      "categoryKey": "analytics"
+      "analyzedAt": "2026-12-06T13:35:00.000Z"
     },
     {
       "slug": "arcreel-arcreel",
@@ -165,6 +277,8 @@
       "headline": "Відкрита self-hosted AI-відеостудія (AGPL-3.0) на базі FastAPI, Claude Agent SDK, MCP, React 19 і FFmpeg для перетворення новел, сценаріїв або товарних матеріалів на узгоджені за персонажами короткі відео та редаговані проєкти Jianying із мультипровайдерним маршрутизуванням і контролем витрат.",
       "overview": "ArcReel — це повнофункціональний автономний робочий простір для виробництва короткометражного, оповідного, драматичного та рекламного відео з керованим втручанням людини на кожному етапі. Бекенд на Python 3.12 (FastAPI + Uvicorn + SQLAlchemy asyncio + Alembic) об'єднує оркестратор на базі Claude Agent SDK із гілкуванням сесій та ізольованими скілами (Narration, Drama, Ad), асинхронну чергу завдань `GenerationWorker` із квотами на провайдера й відновленням після перезапуску, підтримку вбудованих і кастомних провайдерів (включно з ComfyUI) для тексту, зображень, відео та TTS, а також систему білінгу й попередньої оцінки вартості. Фінальний монтаж зводиться атомарно через FFmpeg (музика, озвучка, впечені субтитри) або експортується у ZIP-чернетку Jianying 5.x/6+ через `pyJianYingDraft`, тоді як клієнтський інтерфейс на React 19 + Vite 8 + Base UI + Zustand і віддалений stateless Streamable-HTTP MCP-сервер працюють із єдиного контейнера Docker на порту 1241.",
       "category": "Відео",
+      "subcategory": "Агентні студії та автоматизація відеовиробництва",
+      "categoryKey": "video",
       "language": "Python",
       "stars": 0,
       "stacks": [
@@ -188,9 +302,7 @@
         "storyboard"
       ],
       "featureCount": 6,
-      "analyzedAt": "2026-12-06T13:10:00Z",
-      "subcategory": "Агентні студії та автоматизація відеовиробництва",
-      "categoryKey": "video"
+      "analyzedAt": "2026-12-06T13:10:00Z"
     },
     {
       "slug": "neilsonnn-image-blaster",
@@ -199,6 +311,8 @@
       "headline": "Мультиагентний Claude Code скілсет image-to-world із React 19 / Three.js / Spark Gaussian Splat в'ювером і 3D-редактором розстановки, який за одним зображенням створює навігаційне .spz-середовище, окремі .glb/.obj 3D-об'єкти та звукові ефекти ElevenLabs через World Labs і FAL.",
       "overview": "image-blaster перетворює вхідне зображення на повноцінний інтерактивний 3D-світ менш ніж за 5 хвилин і орієнтований на швидкий прототипінг для Unity, Unreal, Godot, Blender чи веб-застосунків на Three.js. Оркестрація побудована на правилах і скілах Claude Code (8 скілів, 6 субагентів і сесійні хуки): спершу мультимодальний аналіз розділяє нерухоме оточення та окремі переміщувані об'єкти, опційно очищає фон до clean plate через Nano Banana або GPT-Image-2, а далі фонові агенти паралельно генерують 3D-світ (World Labs marble-1.1 — Gaussian Splat .spz, колайдер-меш .glb, панораму та прев'ю), 3D-меші об'єктів через FAL (Hunyuan 3D або Meshy) та ембієнт/фізичні звуки (ElevenLabs Sound Effects v2). Усі результати зберігаються локально за індексованою схемою N-slug.ext + прихований .N-slug-request.json, а локальний Bun/Vite + React Three Fiber + Spark 2 + Rapier в'ювер автоматично оновлюється через HMR і дозволяє розставляти, масштабувати й зберігати об'єкти у scene.json.",
       "category": "AI агенти",
+      "subcategory": "Генерація 3D-світів і агентні скіли",
+      "categoryKey": "ai-agents",
       "language": "TypeScript",
       "stars": 0,
       "stacks": [
@@ -224,9 +338,7 @@
         "elevenlabs-sfx"
       ],
       "featureCount": 6,
-      "analyzedAt": "2026-12-06T12:48:00Z",
-      "subcategory": "Генерація 3D-світів і агентні скіли",
-      "categoryKey": "ai-agents"
+      "analyzedAt": "2026-12-06T12:48:00Z"
     },
     {
       "slug": "kaankiziltug-logo-design-skill",
@@ -235,6 +347,8 @@
       "headline": "Агентний скіл для професійного дизайну логотипів і бренд-айдентики в Claude Code, Gemini CLI, Codex і Cursor із 7-фазним процесом, бібліотекою з 1 432 класифікованих SVG-логотипів та беззалежними Python-інструментами аудиту, презентації й експорту.",
       "overview": "Logo Design Skill перетворює AI-агента на системного дизайнера айдентики — від початкового брифу й дослідження категорії до геометрично чистого векторного SVG, бренд-гайдлайнів і повного набору веб-іконок. Репозиторій поєднує дисципліновану методологію в `SKILL.md` і 14 спеціалізованих довідниках (типи знаків, оптичні корекції, палітра, типографіка, критика, редизайн, система айдентики), пошукову базу з 1 432 реальних SVG-логотипів (класифікованих за типом знака, технікою, геометрією, індустрією й палітрою) та 9 Python-скриптів без сторонніх залежностей на базі спільного рушія `svglib.py`. Обов'язковий чекпойнт після Фази 6 зупиняє процес і показує замовнику чорно-білу картку концептів з оцінкою на 64/32/16 px, а повний бренд-кіт (колір, локапи, галузева презентаційна дошка з мокапами, PNG/ICO/webmanifest і бренд-гайдлайни) генерується лише після вибору напряму.",
       "category": "AI агенти",
+      "subcategory": "Агентні навички та брендинг-дизайн",
+      "categoryKey": "ai-agents",
       "language": "Python",
       "stars": 0,
       "stacks": [
@@ -256,9 +370,7 @@
         "favicons"
       ],
       "featureCount": 6,
-      "analyzedAt": "2026-12-06T12:42:00Z",
-      "subcategory": "Агентні навички та брендинг-дизайн",
-      "categoryKey": "ai-agents"
+      "analyzedAt": "2026-12-06T12:42:00Z"
     },
     {
       "slug": "upscayl-upscayl",
@@ -267,6 +379,8 @@
       "headline": "Кросплатформний AGPL-3.0 десктопний AI-апскейлер зображень на Electron 33 і Next.js 15, що локально запускає Real-ESRGAN / NCNN Vulkan (`upscayl-bin`) для одиночного, подвійного та пакетного масштабування зі збереженням EXIF.",
       "overview": "Upscayl — це безкоштовний десктопний застосунок із відкритим кодом для збільшення роздільної здатності та відновлення деталей низькоякісних зображень без хмарних підписок. Фронтенд побудований на Next.js 15, React 18, Jotai, Tailwind CSS, DaisyUI і Radix UI та взаємодіє через ізольований `contextBridge` (`electron/preload.ts`) із головним процесом Electron 33 (`electron/index.ts`), який запускає нативний Vulkan-бекенд `upscayl-bin` (на базі Real-ESRGAN / NCNN) для Linux, macOS та Windows. Застосунок постачається із сімома вбудованими 4× моделями (`upscayl-standard-4x`, `upscayl-lite-4x`, `high-fidelity-4x`, `remacri-4x`, `ultramix-balanced-4x`, `ultrasharp-4x`, `digital-art-4x`), підтримує імпорт кастомних `.param`/`.bin` моделей, двопрохідний режим Double Upscayl, пакетну обробку папок, порівняння «до/після» у вигляді слайдера або лупи, 20 мов локалізації включно з українською (`renderer/locales/uk.json`), копіювання EXIF-тегів через `exiftool-vendored` та дистрибуцію під AppImage, DEB, RPM, Flatpak, DMG, Mac App Store і Windows NSIS.",
       "category": "Дизайн і графіка",
+      "subcategory": "AI-обробка зображень та апскейлінг",
+      "categoryKey": "design",
       "language": "TypeScript",
       "stars": 53792,
       "stacks": [
@@ -292,9 +406,7 @@
         "open-source"
       ],
       "featureCount": 6,
-      "analyzedAt": "2026-12-06T12:30:00Z",
-      "subcategory": "AI-обробка зображень та апскейлінг",
-      "categoryKey": "design"
+      "analyzedAt": "2026-12-06T12:30:00Z"
     },
     {
       "slug": "cathrynlavery-diagram-design",
@@ -303,6 +415,8 @@
       "headline": "Агентний скіл, мультиплатформний плагін, MCP-сервер і Python-інструментарій для створення 54 типів редакційних діаграм у вигляді автономних HTML+SVG файлів у стилі вашого бренду.",
       "overview": "Diagram Design — це комплексна екосистема для AI-агентів (Claude Code, Codex, Cursor, GitHub Copilot, Factory Droid, Qoder, Pi тощо), що генерує технічні, продуктові й аналітичні діаграми без типового шаблонного вигляду Mermaid чи тіней: 1px рамки, сувора 4px-сітка координат, один-два фокусні акценти та типографіка Instrument Serif / Geist / Geist Mono (із можливістю повного офлайн-режиму на системних шрифтах). Скіл побудовано за принципом поступового розкриття контексту (`SKILL.md` спочатку визначає 1 із 9 семантичних патернів поведінки, а потім завантажує лише одну довідку з 54 візуальних типів), підтримує автопідбір палітри й шрифтів за URL сайту з перевіркою контрастності WCAG AA та іменованими профілями клієнтів. Репозиторій також містить детерміновані Python-екстрактори для перемалювання існуючих файлів draw.io, Mermaid, Excalidraw і PlantUML, беззалежні перевірки розмітки/геометрії й доступності, GitHub Action для валідації діаграм у CI, експортери в автономний SVG, PNG, PDF і JSON-реєстр блоків, а також локальний stdio MCP-сервер.",
       "category": "AI агенти",
+      "subcategory": "Агентні навички та візуалізація діаграм",
+      "categoryKey": "ai-agents",
       "language": "HTML",
       "stars": 79739,
       "stacks": [
@@ -326,9 +440,7 @@
         "playwright"
       ],
       "featureCount": 6,
-      "analyzedAt": "2026-12-06T12:25:00Z",
-      "subcategory": "Агентні навички та візуалізація діаграм",
-      "categoryKey": "ai-agents"
+      "analyzedAt": "2026-12-06T12:25:00Z"
     },
     {
       "slug": "shaongitbd-doory",
@@ -337,6 +449,8 @@
       "headline": "Self-hosted відкрита альтернатива Canva на React 19 + Fabric.js і Django + PostgreSQL із реальним співавторством через Yjs CRDT, анімацією/відеоекспортом, бренд-кітами та вбудованим HTTP MCP-сервером",
       "overview": "Doory — це повнофункціональний браузерний редактор графічного дизайну для self-hosting (постери, соцмережі, презентації, запрошення, резюме, візитівки, YouTube-прев'ю), який працює без платних тарифів, реклами й обов'язкової реєстрації (гості редагують локально в браузері, а вхід у систему переносить проєкти на сервер). Фронтенд (React 19, TypeScript, Vite, Fabric.js 7, Yjs, Zustand, ONNX Runtime Web, mp4-muxer/webm-muxer/gifenc/jsPDF) забезпечує редагування шарів, викривлений текст, ~27 500 елементів, 27 анімацій входу/виходу, 16 переходів, аудіодоріжки й озвучення, режим презентації та клієнтське видалення фону. Бекенд на Django 6 + DRF + Channels + pycrdt + PostgreSQL (із опційними Redis, S3 і OIDC/Google SSO) додає реальне співавторство через WebSockets, ізольований серверний експорт у Chromium (PNG/JPG/WebP/AVIF, SVG, print PDF із вильотами, буклети, MP4/WebM/GIF), пакетне заповнення шаблонів (`fill`/`bulk-fill`), еталонний CPU AI-сервер видалення фону та stateless HTTP MCP-сервер на `/mcp` із персональними токенами доступу.",
       "category": "Дизайн і графіка",
+      "subcategory": "Графічний дизайн і веб-редактори",
+      "categoryKey": "design",
       "language": "TypeScript",
       "stars": 3110,
       "stacks": [
@@ -366,9 +480,7 @@
         "video-export"
       ],
       "featureCount": 6,
-      "analyzedAt": "2026-12-06T09:07:24Z",
-      "subcategory": "Графічний дизайн і веб-редактори",
-      "categoryKey": "design"
+      "analyzedAt": "2026-12-06T09:07:24Z"
     },
     {
       "slug": "augani-openreel-video",
@@ -377,6 +489,8 @@
       "headline": "Відкритий браузерний і десктопний відеоредактор (альтернатива CapCut/Premiere) на WebGPU та WebCodecs із вбудованим AI-агентом, MCP-сервером, хостингом AU/VST3, редактором зображень і студією ефектів",
       "overview": "OpenReel Video — це масштабна MIT-екосистема відео- та графічного монтажу, що стартувала як 100% клієнтський браузерний відеоредактор без хмарних завантажень і водяних знаків, а виросла у повноцінний монорепозиторій із 5 застосунками та 11 пакетами. Вебверсія (apps/web) працює на React 19, TypeScript, WebGPU, WebCodecs, Three.js, Web Audio API та IndexedDB, забезпечуючи багатодоріжковий 4K-монтаж, кольорокорекцію (LUT, криві, колеса, ACES), ключові кадри, караоке-субтитри й експорт у MP4/WebM/ProRes. Десктопний застосунок Electron (apps/desktop) додає FFmpeg-сайдкар (smart render, HDR, Dolby, watch-папки, проксі), нативний декодер, хостинг аудіоплагінів AudioUnit (Swift) і VST3 (C++) та локальний MCP-сервер для керування редактором із Claude Code, Cursor чи Cline. До екосистеми також входять растровий редактор OpenReel Image (apps/image), студія створення ефектів і фільтрів (apps/studio), хмарний бекенд співпраці й маркетплейсу на Cloudflare Workers + Durable Objects (apps/cloud) і спільний шар AI-агента (packages/agent + packages/agent-runner).",
       "category": "Відео",
+      "subcategory": "Відеоредактори (NLE) та креативні студії",
+      "categoryKey": "video",
       "language": "TypeScript",
       "stars": 6715,
       "stacks": [
@@ -406,9 +520,7 @@
         "cloudflare-workers"
       ],
       "featureCount": 6,
-      "analyzedAt": "2026-12-05T22:50:43Z",
-      "subcategory": "Відеоредактори (NLE) та креативні студії",
-      "categoryKey": "video"
+      "analyzedAt": "2026-12-05T22:50:43Z"
     },
     {
       "slug": "amarnath3003-quickliquid",
@@ -417,6 +529,8 @@
       "headline": "Високооптимізована zero-dependency TypeScript/React-бібліотека ефекту Apple Liquid Glass із попередньо обчисленою Snell-оптикою, хроматичною дисперсією, SDF-метаболами та пружинною анімацією",
       "overview": "quickLiquid (npm-пакет quick-liquid) — це легка бібліотека без зовнішніх рантайм-залежностей для відтворення ефекту Apple Liquid Glass у React і vanilla JavaScript із мінімальними витратами обчислень. Замість пофреймового трасування променів рушій обчислює 1D-таблицю заломлення за законом Снелла (512 відліків), заповнює лише вузьку смугу заокругленої фаски з 4-сторонньою дзеркальною симетрією, кешує PNG-карти зміщення з підрахунком посилань (refcounted) та застосовує їх апаратно через SVG feDisplacementMap і backdrop-filter. Окрім оптичного рушія з 6 пресетами матеріалів, 5 рівнями якості й 1×–3× оптичним збільшенням, монорепозиторій містить аналітичний пружинний рушій, систему злиття крапель на базі SDF-метаболів (LiquidGroup), готові React-примітиви, інтерактивний сайт-плейграунд із 20 статтями, демонстраційну студію та агентний скіл skills/quick-liquid.",
       "category": "UI / Веб",
+      "subcategory": "UI-бібліотеки та веб-оптика",
+      "categoryKey": "ui-web",
       "language": "TypeScript",
       "stars": 403,
       "stacks": [
@@ -441,9 +555,7 @@
         "agent-skills"
       ],
       "featureCount": 6,
-      "analyzedAt": "2026-12-05T22:17:06Z",
-      "subcategory": "UI-бібліотеки та веб-оптика",
-      "categoryKey": "ui-web"
+      "analyzedAt": "2026-12-05T22:17:06Z"
     },
     {
       "slug": "anthropics-skills",
@@ -452,6 +564,8 @@
       "headline": "Офіційний публічний репозиторій Agent Skills від Anthropic — 19 готових скілів для Claude Code, Claude.ai та Claude API, маркетплейс плагінів і фреймворк створення та оцінки власних скілів",
       "overview": "anthropics/skills — це еталонна колекція модульних агентних скілів від Anthropic, оформлена як маркетплейс плагінів Claude Code (.claude-plugin/marketplace.json) із 5 плагінами та 19 самодостатніми скілами (кожен у власній теці з SKILL.md, скриптами, схемами й ресурсами, більшість під Apache 2.0). Репозиторій охоплює продакшн-скіли для роботи з офісними документами (docx, pptx, xlsx, pdf із XSD-валідаторами OOXML та перерахунком формул у LibreOffice), вичерпний багатомовний довідник Claude API & Managed Agents (claude-api), мета-скіл skill-creator з автоматичним циклом eval/benchmark та оптимізації описів, технічні скіли (mcp-builder, webapp-testing, web-artifacts-builder), креативний дизайн (frontend-design, canvas-design, algorithmic-art, slack-gif-creator, theme-factory) та корпоративні/навчальні робочі процеси (doc-coauthoring, internal-comms, brand-guidelines, academy-guide, discernment-nudge).",
       "category": "AI агенти",
+      "subcategory": "Агентні навички та стандарти AI-агентів",
+      "categoryKey": "ai-agents",
       "language": "Python",
       "stars": 204740,
       "stacks": [
@@ -478,9 +592,7 @@
         "playwright"
       ],
       "featureCount": 7,
-      "analyzedAt": "2026-12-05T22:07:31Z",
-      "subcategory": "Агентні навички та стандарти AI-агентів",
-      "categoryKey": "ai-agents"
+      "analyzedAt": "2026-12-05T22:07:31Z"
     },
     {
       "slug": "sarpstar-cinecode",
@@ -489,6 +601,8 @@
       "headline": "AI-скіл і беззалежний продакшн-кіт для створення фільмів кодом — короткометражок, YouTube-документалок, реклам, експлейнерів і кліпів на headless Chrome, Three.js, Web Audio та FFmpeg",
       "overview": "cinecode — це самодостатній агентний скіл для Claude Code, Cursor, Codex та інших AI-агентів програмування, який перетворює ідею користувача на готовий MP4-фільм із −14 LUFS мастерингом, написаний повністю кодом без жодних npm- чи pip-залежностей (лише вбудовані модулі Node.js 22+, стандартна бібліотека Python 3.9+, FFmpeg і Google Chrome). Проєкт підтримує два режими виробництва — швидкий однофайловий Quick Mode (film.html із 2.5D/WebGL-камерою та офлайн Web Audio) і багатоетапний студійний Film Mode (Three.js + postprocessing із 8 сімействами виглядів і 58 стильовими рецептами), а також окремі маршрути для музичних кліпів, референсних відео й монтажу власних записів. У комплект входить хук-вартівник для Claude Code (guard.py + hook.cjs), система боротьби з AI-кліше, пошук відкритих архівів і шрифтів із журналом ліцензій, дикторське озвучення з акустичною обробкою та комплексний числовий контроль якості (qc.py).",
       "category": "Відео",
+      "subcategory": "AI-скіли для відеопродакшну",
+      "categoryKey": "video",
       "language": "Python",
       "stars": 3367,
       "stacks": [
@@ -513,9 +627,7 @@
         "typography"
       ],
       "featureCount": 8,
-      "analyzedAt": "2026-12-05T22:01:19Z",
-      "subcategory": "AI-скіли для відеопродакшну",
-      "categoryKey": "video"
+      "analyzedAt": "2026-12-05T22:01:19Z"
     },
     {
       "slug": "vincentwei1021-video-shotcraft",
@@ -524,6 +636,8 @@
       "headline": "AI-скіл для Claude Code і Codex для створення кінематографічних промо-відео продуктів на Remotion зі 124 картками кадрів, Motion Workbench та експортом у JianYing",
       "overview": "video-shotcraft — це автономний пакет знань, компонентів та інструментів для AI-агентів (Claude Code і Codex), який перетворює реальний веб- чи десктоп-продукт на повністю редаговане промо-відео 1920×1080 @ 30fps на базі Remotion. Замість генерації пікселів нейромережею кожен кадр будується кодом із 2x-скриншотів реального інтерфейсу, точних координат елементів і вивірених моушн-рецептів. Репозиторій об'єднує 124 картки-рецепти кадрів (150 стилів і демо-реалізацій у 10 категоріях), готовий 36.2-секундний шаблон Ink Press із 9 темами, браузерний багатодоріжковий редактор Motion Workbench, пайплайн біт-синхронізації та пошуку SFX на Freesound, а також експорт у проєкт JianYing (CapCut CN) і публікацію в соцмережі через Upload-Post.",
       "category": "Відео",
+      "subcategory": "AI-скіли для відеопродакшну",
+      "categoryKey": "video",
       "language": "TypeScript",
       "stars": 25100,
       "stacks": [
@@ -550,9 +664,7 @@
         "jianying"
       ],
       "featureCount": 8,
-      "analyzedAt": "2026-12-05T21:53:04Z",
-      "subcategory": "AI-скіли для відеопродакшну",
-      "categoryKey": "video"
+      "analyzedAt": "2026-12-05T21:53:04Z"
     },
     {
       "slug": "openmontageinc-openmontage",
@@ -561,6 +673,8 @@
       "headline": "Агентна система повного циклу відеовиробництва з 12 YAML-пайплайнами, 180+ інструментами, живим сторібордом Backlot, подвійним рендером Remotion/HyperFrames і рушієм Ink Theater",
       "overview": "OpenMontage — відкрита система агентного відеовиробництва (AGPL-3.0), яка перетворює AI-асистента програмування (Claude Code, Cursor, Copilot, Windsurf, Codex) на повноцінну відеостудію без окремого Python-оркестратора та без викликів загальних LLM API у рантаймі: сам кодинг-асистент виступає площиною керування. Агент читає YAML-маніфести 12 виробничих пайплайнів (`pipeline_defs/`), слідує покроковим режисерським інструкціям (`skills/pipelines/`) і 93 зовнішнім технічним навичкам (`.agents/skills/`), викликає автоматично виявлені Python-інструменти (`tools/`), фіксує стан у JSON-чекпоїнтах і проходить гейти затвердження на локальній живій дошці Backlot (FastAPI + SSE). Система працює як із хмарними провайдерами (fal.ai, Kling, Veo, Sora, ElevenLabs, HeyGen, Suno, Atlas Cloud), так і повністю без API-ключів — через локальний Piper TTS, CLIP-пошук реальних архівних кадрів (Archive.org, NASA, Wikimedia), локальні GPU-моделі, Remotion, HyperFrames і детермінований рушій мальованої анімації Ink Theater.",
       "category": "Відео",
+      "subcategory": "Агентні студії та автоматизація відеовиробництва",
+      "categoryKey": "video",
       "language": "Python",
       "stars": 85708,
       "stacks": [
@@ -583,9 +697,7 @@
         "open-source"
       ],
       "featureCount": 6,
-      "analyzedAt": "2026-12-05T21:05:10Z",
-      "subcategory": "Агентні студії та автоматизація відеовиробництва",
-      "categoryKey": "video"
+      "analyzedAt": "2026-12-05T21:05:10Z"
     },
     {
       "slug": "debpalash-voicestudio",
@@ -594,6 +706,8 @@
       "headline": "Відкрита локальна альтернатива ElevenLabs для клонування й дизайну голосу, відеодубляжу, диктування, транскрипції та аудіокниг у 646 мовах",
       "overview": "VoiceStudio — це кросплатформна local-first аудіостудія на базі FastAPI-бекенду (`backend/`), десктопної оболонки Electron + React 19 (`electron/`), нативних мобільних застосунків iOS/Android (`mobile/`) і CLI (`cli/`). За замовчуванням синтез і клонування голосу працюють на OmniVoice (k2-fsa/OmniVoice) із підтримкою понад 20 додаткових локальних TTS-рушіїв (CosyVoice 3, IndexTTS 2.5, KittenTTS, MLX-Audio, VoxCPM2, MOSS-TTS, dots.tts, Confucius4-TTS, Supertonic-3, AudioCPP, нативні GGUF із Vulkan) та 10 ASR-бекендів (WhisperX, Faster-Whisper, MLX Whisper, Parakeet TDT, Moonshine, FunASR, sherpa-onnx). Бекенд надає drop-in сумісні API з ElevenLabs (`/elevenlabs`) та OpenAI (`/v1/audio/*`), MCP-сервер (stdio/SSE), ізольований шлюз телефонії Twilio, систему відеодубляжу з розділенням вокалу (Demucs) і синхронізацією тривалості, генератор аудіокниг M4B із кешуванням сегментів та невидимі водяні знаки синтетичного аудіо.",
       "category": "Аудіо та голос",
+      "subcategory": "Синтез мовлення, клонування голосу й аудіо-ШІ",
+      "categoryKey": "audio",
       "language": "Python",
       "stars": 123423,
       "stacks": [
@@ -629,9 +743,7 @@
         "python"
       ],
       "featureCount": 7,
-      "analyzedAt": "2026-12-05T20:55:00Z",
-      "subcategory": "Синтез мовлення, клонування голосу й аудіо-ШІ",
-      "categoryKey": "audio"
+      "analyzedAt": "2026-12-05T20:55:00Z"
     },
     {
       "slug": "soumatheusgomes-editonny",
@@ -640,6 +752,8 @@
       "headline": "Локальний відеомонтаж через діалог для Claude Code і Codex: нарізка пауз, субтитри, рефреймінг, 145 моушн-сцен і вебгід-конструктор запитів",
       "overview": "editonny — це безкоштовна агентна навичка з відкритим кодом (MIT) для Claude Code (`/editonny`) та Codex (`$editonny`), яка дозволяє монтувати відео звичайною мовою повністю локально на комп'ютері користувача без зовнішнього LLM API-ключа для транскрибації чи рендеру. Навичка інспектує вихідні матеріали, пропонує параметри монтажу на підтвердження, видаляє паузи, вдихи й обмовки за waveform, додає кінетичні субтитри з OCR-перевіркою, рефреймить кадр під популярні співвідношення сторін і перетворює фрагменти мовлення на моушн-сцени з каталогу зі 145 сцен і 79 вбудованих кліпів (на базі HyperFrames і Three.js). Репозиторій також містить монорепозиторій npm (`@editonny/web` на Next.js та `@editonny/design-system`) — локалізований вебгід (EN / PT-BR / ES) для складання промптів і перегляду каталогу без завантаження відео користувача.",
       "category": "Відео",
+      "subcategory": "AI-інструменти та автоматизація відеомонтажу",
+      "categoryKey": "video",
       "language": "Python",
       "stars": 855,
       "stacks": [
@@ -663,9 +777,7 @@
         "python"
       ],
       "featureCount": 7,
-      "analyzedAt": "2026-12-05T20:42:34Z",
-      "subcategory": "AI-інструменти та автоматизація відеомонтажу",
-      "categoryKey": "video"
+      "analyzedAt": "2026-12-05T20:42:34Z"
     },
     {
       "slug": "higgsfield-ai-skills",
@@ -674,6 +786,8 @@
       "headline": "Офіційна бібліотека з 9 самодостатніх агентних навичок і локальних Python/FFmpeg-інструментів для генерації медіа, брендбуків, faceless-відео, сайтів та ігор через Higgsfield CLI",
       "overview": "higgsfield-ai/skills (v0.14.0) — це модульний пакет навичок для AI-агентів програмування (Claude Code, Cursor, Codex та інших клієнтів формату Agent Skills), який перетворює єдиний інтерфейс Higgsfield CLI на 9 спеціалізованих виробничих пайплайнів: генерацію зображень, відео, 3D і звуку на 30+ моделях (разом із Marketing Studio та Virality Predictor), навчання персональних Soul-ідентичностей, предметну фотозйомку, картки маркетплейсів, повні візуальні бренд-системи, faceless-відео, обкладинки YouTube та деплой повностекових сайтів, додатків і браузерних ігор на Cloudflare Workers. Крім компактних інструкцій SKILL.md і довідників у references/, репозиторій містить нетривіальні локальні скрипти на Python, Bash, FFmpeg і Blender CLI для детермінованої збірки PPTX/PDF брендбуків, синхронізації сцен із озвучкою, безшовних PBR-текстур і перенесення 3D-ригів.",
       "category": "AI агенти",
+      "subcategory": "Агентні навички та генеративне виробництво медіа",
+      "categoryKey": "ai-agents",
       "language": "Python",
       "stars": 2142,
       "stacks": [
@@ -696,9 +810,7 @@
         "python"
       ],
       "featureCount": 8,
-      "analyzedAt": "2026-12-05T19:42:59Z",
-      "subcategory": "Агентні навички та генеративне виробництво медіа",
-      "categoryKey": "ai-agents"
+      "analyzedAt": "2026-12-05T19:42:59Z"
     },
     {
       "slug": "getopenscreen-openscreen",
@@ -707,6 +819,8 @@
       "headline": "Кросплатформна студія запису екрана та GPU-відеомонтажу з Rust-композитором, нативними хелперами, локальним Whisper, AI-асистентом і MCP-сервером",
       "overview": "OpenScreen — безкоштовний десктопний застосунок із відкритим кодом (MIT) для Windows, macOS і Linux, який перетворює сирий запис екрана, системного звуку, мікрофона й вебкамери на відполіровані продуктові демо без водяних знаків і підписок. У його основі лежить трипроцесна архітектура Electron + React 18: нативні хелпери захоплення (Swift/ScreenCaptureKit на macOS, C++/WGC на Windows, Rust+C/PipeWire або X11 на Linux), спільний GPU-композитор на Rust (Direct3D 11, Metal, Vulkan/wgpu через napi-rs), який обслуговує і живий прев'ю, і експорт MP4/GIF за єдиною сценою, а також єдиний документ-джерело істини AxcutDocument v9. Проєкт доповнено локальною транскрибацією Whisper із монтажем через текст, BYOK AI-асистентом на LangChain, кастомними WGSL-шейдерами від агентів, headless CLI та вбудованим MCP-сервером (HTTP + stdio) зі скілом openscreen-demo.",
       "category": "Відео",
+      "subcategory": "Запис екрана та відеомонтаж",
+      "categoryKey": "video",
       "language": "TypeScript",
       "stars": 8866,
       "stacks": [
@@ -731,9 +845,7 @@
         "cross-platform"
       ],
       "featureCount": 8,
-      "analyzedAt": "2026-12-05T19:37:01Z",
-      "subcategory": "Запис екрана та відеомонтаж",
-      "categoryKey": "video"
+      "analyzedAt": "2026-12-05T19:37:01Z"
     },
     {
       "slug": "kajisho5-ffmpeg-skill",
@@ -742,6 +854,8 @@
       "headline": "Локальний відео- та аудіоредактор для агентів програмування з 41 інструментом FFmpeg, самогенерованим контрактом SPEC та MCP-сервером",
       "overview": "ffmpeg-skill надає агентам програмування (Claude Code, Cursor, Codex, Gemini CLI та будь-яким MCP-клієнтам) структурований локальний відео- й аудіоредактор на базі стандартної бібліотеки Python і локального FFmpeg 6.1+ без хмарних сервісів, API-ключів чи сторонніх Python-залежностей. Замість генерації довільних shell-рядків агент викликає типізовані скрипти за дисципліною «probe → lossless edit → check → verify → look», де кожна дія повертає структурований JSON і ніколи не перезаписує вихідні файли. Унікальною рисою проєкту є патерн SPEC (Self-Producing Execution Contract): схеми аргументів у машиночитаному контракті та stdio MCP-сервері автоматично зчитуються під час виконання безпосередньо з argparse-парсерів кожного інструмента.",
       "category": "Відео",
+      "subcategory": "AI-інструменти та автоматизація відеомонтажу",
+      "categoryKey": "video",
       "language": "Python",
       "stars": 14466,
       "stacks": [
@@ -763,9 +877,7 @@
         "local-first"
       ],
       "featureCount": 8,
-      "analyzedAt": "2026-12-05T19:25:01Z",
-      "subcategory": "AI-інструменти та автоматизація відеомонтажу",
-      "categoryKey": "video"
+      "analyzedAt": "2026-12-05T19:25:01Z"
     },
     {
       "slug": "mir-ashiq-canvix",
@@ -774,6 +886,8 @@
       "headline": "Відкритий графічний редактор і self-hosted альтернатива Canva на Next.js 16 + Konva з ШІ-дизайн-агентом, MCP-сервером, локальним експортом і спільною роботою",
       "overview": "Canvix (v0.31) — це повнофункціональний браузерний редактор графіки, презентацій, постерів, логотипів і коротких відео на базі Next.js 16, React 19, Konva, Zustand і PostgreSQL (через rust-free Prisma Client). Він поєднує оптимізоване полотно зі структурним спільним доступом, 366 безкоштовних шаблонів, реальну мультикористувацьку колаборацію через SSE + Postgres із детермінованим офлайн-злиттям (HLC LWW), автономний DesignAgent із візуальною самоперевіркою, Magic Layers для розбиття плоских зображень на шари, stateless MCP-сервер (`POST /api/mcp`) із BYO-MCP ключами та пісочницю для сторонніх плагінів. Усі експорти — векторний PDF із сабсетингом TTF, нативний PowerPoint PPTX, відео через WebCodecs/MediaRecorder, анімований GIF та SVG — виконуються повністю локально в браузері без водяних знаків.",
       "category": "Дизайн і графіка",
+      "subcategory": "Графічний дизайн і веб-редактори",
+      "categoryKey": "design",
       "language": "TypeScript",
       "stars": 902,
       "stacks": [
@@ -806,9 +920,7 @@
         "self-hosted"
       ],
       "featureCount": 7,
-      "analyzedAt": "2026-12-05T19:00:00Z",
-      "subcategory": "Графічний дизайн і веб-редактори",
-      "categoryKey": "design"
+      "analyzedAt": "2026-12-05T19:00:00Z"
     },
     {
       "slug": "makevoid-claude-make-an-anime",
@@ -817,6 +929,8 @@
       "headline": "Плагін і поліглотний виробничий конвеєр для Claude Code, що перетворює історію на готове озвучене аніме — від аркушів персонажів до фінального VFX",
       "overview": "Make an Anime — це Claude Code плагін (`make-an-anime`) із єдиною точкою виконання на Ruby (`mv.rb` / `mcp.rb`), який оркеструє повний цикл виробництва аніме від 12-секундної сцени до багатогодинного епізоду. Агент спершу формує виробничий план (`docs/PLAN.md`) із кошторисом і блокує будь-які платні виклики до криптографічно зафіксованого схвалення користувача (`config/approval.json`). Далі конвеєр генерує аркуші персонажів і локацій (GPT Image 2.6 Sunburst), озвучення персонажів (ElevenLabs v4) і музику (ElevenLabs Music v2.5) через Fal Queue API із кешуванням квитанцій за SHA-256, малює ключові кадри, анімує шоти з режисурою камери та ліпсинк-аудіо в MiniMax H3 Max або Seedance 2.5 US, накладає титри й субтитри через headless p5.js/Puppeteer, міксує SFX (ElevenLabs SFX v3) і додає покадровий фінішинг на Swift Core Image. До проєкту також входять автоматичні перевірки правдоподібності руху, локальний аналіз камери/стиків аудіо на Python, хвильове делегування субагентам і 4 повні приклади фільмів.",
       "category": "Відео",
+      "subcategory": "ШІ-відеопродакшн і анімація",
+      "categoryKey": "video",
       "language": "Ruby",
       "stars": 0,
       "stacks": [
@@ -847,9 +961,7 @@
         "ffmpeg"
       ],
       "featureCount": 7,
-      "analyzedAt": "2026-12-05T18:50:00Z",
-      "subcategory": "ШІ-відеопродакшн і анімація",
-      "categoryKey": "video"
+      "analyzedAt": "2026-12-05T18:50:00Z"
     },
     {
       "slug": "openfilm-openfilm",
@@ -858,6 +970,8 @@
       "headline": "Відкритий AI-відеоагент і десктопна студія, що перетворює будь-якого кодинг-агента на відеоредактор поверх детермінованого HTML/CSS-формату фільмів",
       "overview": "OpenFilm — це pnpm-монорепозиторій (`openfilm`, `@openfilm/desktop`, `@openfilm/shared` і набір плагінів `plugins/`), який об'єднує агентний відеопродакшн і повноцінні візуальні редактори над спільними файлами проєкту. Фільм описується як `film.html` (доріжки `<section>` із кліпами `<iframe>`, `<video>`, `<img>`, `<audio>`), а кожен шот-сторінка реалізує чисту функцію часу `window.film.frame(t)` з підтримкою будь-яких браузерних технологій (CSS, SVG, Canvas, WebGL, WebGPU, Three.js, GSAP, Lottie). Ручні правки користувача зберігаються окремо в атрибуті `overrides`, тож агент може переписувати код сцен без втрати правок. Проєкт включає CLI + MCP-сервер, трьохоригінний сервер Studio, десктопний Electron-застосунок із ACP-підключенням до Claude Code, Codex та інших агентів, професійну кольорокорекцію ACES 2 / OCIO CTF, локальні ML-моделі вирізання фону й Whisper ASR, а також експорт у MP4/WebM/ProRes і NLE-таймлайни (Premiere Pro, DaVinci Resolve, Final Cut Pro, Jianying).",
       "category": "Відео",
+      "subcategory": "ШІ-відеопродакшн і відеоредактори",
+      "categoryKey": "video",
       "language": "TypeScript",
       "stars": 10380,
       "stacks": [
@@ -890,9 +1004,7 @@
         "typescript"
       ],
       "featureCount": 7,
-      "analyzedAt": "2026-12-05T18:45:00Z",
-      "subcategory": "ШІ-відеопродакшн і відеоредактори",
-      "categoryKey": "video"
+      "analyzedAt": "2026-12-05T18:45:00Z"
     },
     {
       "slug": "d3voz-openjutsu",
@@ -901,6 +1013,8 @@
       "headline": "Локальний Next.js вебінтерфейс поверх ComfyUI для заміни персонажів, об'єктів і переосвітлення відео на відкритих моделях MiniMax H3, SAM 3.1, Qwen3-VL і FLUX.3 Klein",
       "overview": "Openjutsu — це відкрита локальна альтернатива Higgsfield Genjutsu, реалізована як вебзастосунок на Next.js 16 і React 19 поверх воркфлоу ComfyUI через `@comfyorg/sdk` та `comfy-api-proxy`. Користувач завантажує відео та фото персонажа (або об'єкта), а сервер динамічно обрізає й налаштовує JSON-графи ComfyUI під обраний режим: просту чи багатоосібну заміну персонажів (включно з монтажними роликами), заміну/видалення/додавання об'єктів і фону з ручним малюванням масок, пайплайн From picture із FLUX.3 Klein relighting та SolarRenderer, а також постобробку облич і кольору. Перед кожним запуском виконується перевірка встановлених нод і моделей ComfyUI, а прогрес кліпів і проміжні прев'ю транслюються в реальному часі через Server-Sent Events.",
       "category": "Відео",
+      "subcategory": "Генерація та редагування відео на ШІ",
+      "categoryKey": "video",
       "language": "TypeScript",
       "stars": 2805,
       "stacks": [
@@ -931,9 +1045,7 @@
         "open-weights"
       ],
       "featureCount": 7,
-      "analyzedAt": "2026-12-05T18:35:00Z",
-      "subcategory": "Генерація та редагування відео на ШІ",
-      "categoryKey": "video"
+      "analyzedAt": "2026-12-05T18:35:00Z"
     },
     {
       "slug": "hacksider-deep-live-cam",
@@ -942,6 +1054,8 @@
       "headline": "Десктопний застосунок і CLI для заміни обличчя в реальному часі з вебкамери, на фото та відео за одним зображенням",
       "overview": "Deep-Live-Cam — це локальний Python-інструмент для one-shot заміни обличчя на базі InsightFace (buffalo_l та inswapper_128_fp16) і ONNX Runtime. Він підтримує як інтерактивний режим роботи з вебкамерою через десктопний інтерфейс PySide6, так і пакетну обробку фото й відео через GUI або CLI. У репозиторії реалізовано плагінні підсилювачі деталізації обличчя (GFPGAN, GPEN-BFR 256/512) з CUDA IO Binding, графові оптимізації ONNX під Apple Silicon CoreML, маску рота для збереження міміки, багатоосібне зіставлення облич через K-Means кластеризацію, автозавантаження моделей із Hugging Face та вбудований NSFW-фільтр.",
       "category": "Відео",
+      "subcategory": "Комп'ютерний зір і обробка відео",
+      "categoryKey": "video",
       "language": "Python",
       "stars": 99307,
       "stacks": [
@@ -968,9 +1082,7 @@
         "python"
       ],
       "featureCount": 7,
-      "analyzedAt": "2026-12-05T18:30:00Z",
-      "subcategory": "Комп'ютерний зір і обробка відео",
-      "categoryKey": "video"
+      "analyzedAt": "2026-12-05T18:30:00Z"
     },
     {
       "slug": "heygen-com-hyperframes",
@@ -979,6 +1091,8 @@
       "headline": "Open-source фреймворк та AI-відеоредактор від HeyGen (альтернатива Remotion на Apache 2.0), що перетворює звичайні HTML/CSS/JS-композиції на детерміновані MP4-відео через Chrome BeginFrame + FFmpeg, із ~450 готовими блоками, 9 Agent Skills і хмарним рендером на AWS Lambda та GCP Cloud Run.",
       "overview": "HyperFrames будує відеопродакшен навколо нативного HTML: замість React-компонентів або пропрієтарних таймлайнів кожен ролик описується як `index.html` із `data-*`-атрибутами таймінгу й доріжок і підключає будь-який рушій анімацій (GSAP, CSS, Lottie, Three.js, Anime.js, WAAPI) через адаптери протоколу `window.__hf`. Монорепозиторій на Bun + TypeScript об'єднує ядро компіляції та протоколу (`@hyperframes/core`, `@hyperframes/parsers`), статичний лінтер (`@hyperframes/lint`), рушій покадрового захоплення в headless Chrome (`@hyperframes/engine`), 6-етапний оркестратор рендеру (`@hyperframes/producer`), WebGL-переходи (`@hyperframes/shader-transitions`), вбудовуваний вебкомпонент `<hyperframes-player>`, CLI `hyperframes`, розподілені рендерери для AWS Lambda й GCP Cloud Run та набір агентних навичок для Claude Code, Codex, Cursor і Gemini CLI.",
       "category": "Відео",
+      "subcategory": "AI-відеофреймворк (HTML-to-Video)",
+      "categoryKey": "video",
       "language": "TypeScript",
       "stars": 96123,
       "stacks": [
@@ -1006,9 +1120,7 @@
         "Bun"
       ],
       "featureCount": 8,
-      "analyzedAt": "2026-12-05T16:18:00.000Z",
-      "subcategory": "AI-відеофреймворк (HTML-to-Video)",
-      "categoryKey": "video"
+      "analyzedAt": "2026-12-05T16:18:00.000Z"
     },
     {
       "slug": "acasoq-web-bananav",
@@ -1017,6 +1129,8 @@
       "headline": "Нелінійний відеоредактор у стилі VEGAS Pro, написаний з нуля на Rust (egui + wgpu) із 8-шаровою архітектурою, власними кодеками, ACES 1.3, хостами OpenFX/VST3, 267 GPU-ефектами та вбудованим MCP-сервером.",
       "overview": "BananaV — це повноцінний десктопний відеоредактор (NLE) на Rust Edition 2024 із суворою 8-рівневою модульною архітектурою (~40 крейтів, контрольованих через `cargo xtask layers`, із забороною `unsafe_code` на рівні workspace). Замість покладання на важкі зовнішні фреймворки, проєкт реалізує власний рушій композитингу на CPU та GPU (`wgpu` / WGSL), власний OpenColorIO з ACES 1.3, 51 вбудований аудіоефект, 267 GPU-відеоефектів/переходів/генераторів (Banana Split), власні декодери/енкодери для ProRes, FLAC, WAV, EXR, PSD, DPX, MPEG-2 і DVD-Video, а також нативні хости OpenFX 1.5, VST 3 і VST 2 із 32-бітним мостом. Починаючи з v0.4.0, редактор містить CLI та JSON-RPC MCP-сервер, які дозволяють AI-агентам редагувати проєкти як у headless-режимі, так і наживо у відкритому вікні.",
       "category": "Відео",
+      "subcategory": "Відеоредактор (NLE)",
+      "categoryKey": "video",
       "language": "Rust",
       "stars": 141,
       "stacks": [
@@ -1043,9 +1157,7 @@
         "VEGAS"
       ],
       "featureCount": 8,
-      "analyzedAt": "2026-12-05T16:12:00.000Z",
-      "subcategory": "Відеоредактор (NLE)",
-      "categoryKey": "video"
+      "analyzedAt": "2026-12-05T16:12:00.000Z"
     },
     {
       "slug": "weftcut-weftcut",
@@ -1054,6 +1166,8 @@
       "headline": "Кросплатформний нелінійний відеоредактор на Electron + PixiJS + Rust, який надає зовнішнім AI-агентам (Claude, Codex, Cursor) повне керування таймлайном через MCP, живий diff змін і програмовану моушн-графіку (Motifs).",
       "overview": "WeftCut переосмислює AI-відеомонтаж: замість вбудованого чат-бота чи хмарної генерації він відкриває весь редактор для зовнішнього AI-агента через локальний MCP-сервер. Будь-які дії агента — обрізання, ключові кадри, субтитри, зведення звуку, рендер чи створення анімованих оверлеїв на HTML/CSS/SVG/WebGL (Motifs) — застосовуються прямо на відкритому таймлайні під час відтворення з історією скасування, візуальним diff і прив'язаними до часу коментарями (Tacks). Архітектурно додаток поєднує Electron 44 + React 19, GPU-композитор PixiJS v8 (WebGPU/WebGL) з ідентичним пайплайном для прев'ю й експорту, Rust N-API ядро (`@weftcut/core`), опціональний нативний декодер libav (`@weftcut/native-decode`), спільний WASM-модуль математики `weftcut-eval` і легкий Go-бінарник `weftcut` для stdio MCP.",
       "category": "Відео",
+      "subcategory": "AI-відеоредактор (NLE)",
+      "categoryKey": "video",
       "language": "TypeScript",
       "stars": 523,
       "stacks": [
@@ -1084,9 +1198,7 @@
         "NLE"
       ],
       "featureCount": 8,
-      "analyzedAt": "2026-12-05T14:42:00.000Z",
-      "subcategory": "AI-відеоредактор (NLE)",
-      "categoryKey": "video"
+      "analyzedAt": "2026-12-05T14:42:00.000Z"
     },
     {
       "slug": "zhouxiaoka-autoclip",
@@ -1095,6 +1207,8 @@
       "headline": "Open-source альтернатива OpusClip для локальної AI-нарізки відео, подкастів і стрімів із розумним кадруванням 9:16, 3D-шаблонами, OBS-автозахопленням та MCP-сервером для агентів.",
       "overview": "AutoClip перетворює довгі відеофайли, посилання з YouTube/Bilibili або записи прямих ефірів на готові до публікації вертикальні та горизонтальні кліпи для TikTok, YouTube Shorts, Reels, Bilibili, Douyin і Xiaohongshu. Проєкт побудовано за принципом local-first: нарізка, трекінг облич, сегментація спікера, рендеринг субтитрів і композитинг виконуються на машині користувача через FFmpeg та локальні ONNX-моделі. Доступні три режими запуску: настільна програма на Tauri 2 (macOS/Windows), CLI та MCP-сервер (включно з режимом 0 API-ключів для зовнішніх AI-агентів) і self-hosted веб-стек у Docker із Celery та Redis.",
       "category": "Відео",
+      "subcategory": "AI-відеостудія",
+      "categoryKey": "video",
       "language": "Python",
       "stars": 0,
       "stacks": [
@@ -1121,9 +1235,7 @@
         "Відеомонтаж"
       ],
       "featureCount": 8,
-      "analyzedAt": "2026-12-05T14:35:00.000Z",
-      "subcategory": "AI-відеостудія",
-      "categoryKey": "video"
+      "analyzedAt": "2026-12-05T14:35:00.000Z"
     }
   ]
 }

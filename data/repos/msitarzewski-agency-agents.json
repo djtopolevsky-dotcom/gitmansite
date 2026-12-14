@@ -1,0 +1,369 @@
+{
+  "slug": "msitarzewski-agency-agents",
+  "repo": {
+    "fullName": "msitarzewski/agency-agents",
+    "owner": "msitarzewski",
+    "name": "agency-agents",
+    "url": "https://github.com/msitarzewski/agency-agents",
+    "homepage": "https://agencyagents.app",
+    "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.",
+    "language": "Shell",
+    "license": "MIT",
+    "stars": 175447,
+    "topics": [
+      "ai-agents",
+      "agent-skills",
+      "claude-code",
+      "codex",
+      "cursor",
+      "antigravity",
+      "multi-agent",
+      "prompt-engineering"
+    ],
+    "defaultBranch": "main",
+    "commit": "dca2ec4dfad654e7e0b355786aa79566ecdeb7d1",
+    "pushedAt": "2026-12-03T17:06:38Z",
+    "analyzedAt": "2026-12-14T17:12:00.000Z"
+  },
+  "summary": {
+    "headline": "Каталог із 283 спеціалізованих AI-агентів у 18 дивізіонах із конвертером та інсталятором для 17 агентних середовищ, NEXUS-ранбуками й MCP-пам'яттю",
+    "overview": "The Agency (`msitarzewski/agency-agents`, 175 447 ★, MIT) — структурована бібліотека з 283 вузькоспеціалізованих AI-агентів, розбитих на 18 дивізіонів (`divisions.json`: Engineering, Design, Marketing, Security, Testing, Game Development, GIS, Finance, Healthcare, Paid Media, Product, Project Management, Sales, Support, Academic, Research, Spatial Computing, Specialized). Кожен агент описується за жорстким контрактом Markdown + YAML frontmatter (роль, правила, робочі процеси, приклади результатів і метрики), детерміновано компілюється через `scripts/convert.sh` у нативні формати для 17 AI-інструментів (`tools.json`: Antigravity, Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, OpenCode, Windsurf, Aider, Qwen, ZCode, Kimi, OpenClaw, Osaurus, Hermes, Mistral Vibe, DeepSeek Harness), вибірково встановлюється через `scripts/install.sh` і доповнюється мультиагентними сценаріями NEXUS (`strategy/runbooks.json`) та інтеграцією MCP-пам'яті (`integrations/mcp-memory/`).",
+    "category": "AI агенти",
+    "subcategory": "Каталоги агентів та мультиагентні ролі",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Розробники, які працюють із Antigravity, Claude Code, Cursor, Codex, Gemini CLI чи Copilot",
+      "Продуктові та інженерні команди, що збирають мультиагентні воркфлоу під MVP або enterprise-фічі",
+      "Маркетологи, дизайнери, QA- та DevOps-фахівці, яким потрібні готові рольові промпти з чіткими артефактами",
+      "Творці агентних інструментів, яким потрібен уніфікований формат конвертації персон між 17 платформами"
+    ],
+    "tags": [
+      "ai-agents",
+      "agent-skills",
+      "claude-code",
+      "antigravity",
+      "cursor",
+      "codex",
+      "multi-agent",
+      "shell",
+      "nexus",
+      "mcp-memory"
+    ]
+  },
+  "features": [
+    {
+      "name": "Каталог із 283 рольових агентів у 18 дивізіонах (divisions.json)",
+      "summary": "Структурована бібліотека вузькопрофільних AI-спеціалістів із чіткою ідентичністю, критичними правилами, прикладами коду та метриками успіху.",
+      "howItWorks": "Файл `divisions.json` виступає єдиним джерелом правди для 18 дивізіонів (від 66 інженерних і 59 спеціалізованих агентів до дизайну, маркетингу, геймдеву, GIS, безпеки, фінансів і медицини), прив'язуючи кожен дивізіон до мітки, Lucide-іконки та hex-кольору. Кожен агентний `.md`-файл (наприклад, `engineering/engineering-frontend-developer.md`, `design/design-whimsy-injector.md`, `testing/testing-reality-checker.md`) має YAML-frontmatter (`name`, `description`, `color`, опційно `emoji` та `vibe`) і стандартизовані секції робочих процесів.",
+      "files": [
+        "divisions.json",
+        "engineering/engineering-frontend-developer.md",
+        "engineering/engineering-backend-architect.md",
+        "design/design-whimsy-injector.md",
+        "testing/testing-reality-checker.md",
+        "marketing/marketing-reddit-community-builder.md"
+      ],
+      "highlights": [
+        "283 агенти у 18 дивізіонах: Engineering (66), Specialized (59), Marketing (37), Game Dev (21), GIS (13), Security (12) та інші",
+        "Єдиний JSON-реєстр divisions.json синхронізований із CI-перевіркою check-divisions.sh",
+        "Підтримка i18n-мапінгу та локалізації назв агентів у scripts/i18n/"
+      ]
+    },
+    {
+      "name": "Детермінований конвертер для 17 агентних платформ (tools.json + scripts/convert.sh)",
+      "summary": "Автоматичне перетворення одних і тих самих Markdown-персон у нативні формати 17 AI-інструментів без дублювання вихідних текстів.",
+      "howItWorks": "`tools.json` формалізує контракт кожного з 17 інструментів (`format`, `installKind`: `per-agent` / `roster` / `plugin`, шаблони шляхів для user/project scope). Скрипт `scripts/convert.sh` читає YAML-frontmatter і тіло через `scripts/lib.sh` та генерує артефакти в `integrations/<tool>/`: `SKILL.md` для Antigravity (`~/.gemini/config/skills/agency-<slug>/SKILL.md`), Osaurus і DeepSeek Harness, TOML для Codex і Mistral Vibe, `.mdc` для Cursor, `CONVENTIONS.md` для Aider, `.windsurfrules` для Windsurf, робочі простори `SOUL.md`/`AGENTS.md`/`IDENTITY.md` для OpenClaw і нативні `.md` для Claude Code, Copilot, Gemini CLI, OpenCode, Qwen та ZCode.",
+      "files": [
+        "tools.json",
+        "scripts/convert.sh",
+        "scripts/lib.sh",
+        "integrations/antigravity/README.md",
+        "integrations/claude-code/README.md"
+      ],
+      "highlights": [
+        "17 підтримуваних інструментів із чітким контрактом рендерингу у tools.json",
+        "Підтримка per-agent файлів, об'єднаних roster-індексів і зібраних плагінів",
+        "Детермінований вивід без часових міток та паралельна генерація (--parallel --jobs N)"
+      ]
+    },
+    {
+      "name": "Інтерактивний та вибірковий інсталятор (scripts/install.sh)",
+      "summary": "Автовизначення встановлених AI-інструментів, TUI-майстер і точкова інсталяція лише потрібних дивізіонів, окремих агентів або команд із ранбуків.",
+      "howItWorks": "`scripts/install.sh` (сумісний із Bash 3.2+ на macOS, Linux і Windows Git Bash/WSL) читає перелік дивізіонів напряму з `divisions.json`, автовизначає локальні інструменти та підтримує вибіркове встановлення через `--tool`, `--division`, `--agent`, `--agents-file`, режим симлінків `--link`, `--dry-run`, `--list [tools|teams|agents]` і перевизначення шляхів через змінні середовища (`CLAUDE_CONFIG_DIR`, `CURSOR_RULES_DIR`, `GEMINI_AGENTS_DIR` тощо), а також попереджає про ліміт OpenCode (~119 агентів).",
+      "files": [
+        "scripts/install.sh",
+        "README.md"
+      ],
+      "highlights": [
+        "Вибіркова установка команд: --division, --agent, --agents-file та інтерактивний майстер",
+        "Режим --link (симлінки для автооновлень) і --dry-run для безпечної перевірки плану",
+        "Доступний нативний десктопний застосунок Agency Agents (agencyagents.app / Homebrew cask)"
+      ]
+    },
+    {
+      "name": "NEXUS-оркестрація, стратегічні плейбуки та машиночитні ранбуки (strategy/)",
+      "summary": "Готові багатофазні сценарії координації команд агентів із фіксованими ростерами, циклами Dev↔QA і шаблонами передачі контексту.",
+      "howItWorks": "`strategy/nexus-strategy.md` та плейбуки `phase-0-discovery.md`..`phase-4-hardening.md` визначають методику спільної роботи агентів (режими Full / Sprint / Micro), а `specialized/agents-orchestrator.md` задає автономний пайплайн `PM -> ArchitectUX -> [Dev <-> QA Loop] -> Integration` із лімітом до 3 спроб на задачу. Файл `strategy/runbooks.json` зберігає машиночитні ростери сценаріїв (`startup-mvp`, `enterprise-feature`, `marketing-campaign` тощо) зі слагами агентів, які перевіряються `scripts/check-runbooks.sh` і встановлюються в один клік.",
+      "files": [
+        "strategy/runbooks.json",
+        "strategy/nexus-strategy.md",
+        "strategy/runbooks/scenario-startup-mvp.md",
+        "strategy/runbooks/scenario-enterprise-feature.md",
+        "specialized/agents-orchestrator.md"
+      ],
+      "highlights": [
+        "Машиночитні ростери в strategy/runbooks.json із прив'язкою до фаз активації (always, week 3+, as needed)",
+        "Автономний оркестратор із обов'язковими QA-воротами й ескалацією після 3 невдалих спроб",
+        "CI-перевірка check-runbooks.sh гарантує існування кожного слага в ростерах"
+      ]
+    },
+    {
+      "name": "Lazy-router плагін для Hermes і шаблон інтеграції MCP-пам'яті",
+      "summary": "Компактний Python-плагін маршрутизації для Hermes без перевантаження контексту та стандарт підключення зовнішніх MCP-серверів пам'яті.",
+      "howItWorks": "`scripts/build-hermes-plugin.py` збирає плагін `agency-agents-router`, який зберігає весь ростер агентів у локальному JSON-індексі замість завантаження всіх 283 агентів у стартовий каталог навичок Hermes. Окремо в `integrations/mcp-memory/` (`setup.sh`, `README.md`) описано універсальний патерн підключення MCP-сервера пам'яті з інструментами `remember`, `recall`, `rollback` і `search` для збереження рішень між сесіями.",
+      "files": [
+        "scripts/build-hermes-plugin.py",
+        "integrations/mcp-memory/setup.sh",
+        "integrations/mcp-memory/README.md"
+      ],
+      "highlights": [
+        "Hermes lazy-router плагін уникає роздування стартового списку скілів",
+        "Універсальний патерн підключення MCP-пам'яті (remember / recall / rollback / search)",
+        "Автоматична перевірка наявності mcp.json для Claude, Cursor або проєкту"
+      ]
+    },
+    {
+      "name": "Суворий лінтер агентів, перевірки узгодженості та 20+ автотестів (scripts/lint-agents.sh, CI)",
+      "summary": "Автоматизована валідація frontmatter, закінчень рядків, кольорів, оригінальності, ранбуків і коректності конвертації/установки в GitHub Actions.",
+      "howItWorks": "`scripts/lint-agents.sh` перевіряє LF-закінчення рядків, валідність YAML-frontmatter (`name`, `description`, `color`), заборону folded YAML-блоків (`>`), наявність рекомендованих секцій і коректність назв кольорів із `resolve_opencode_color()`. Супутні гварди `check-divisions.sh`, `check-tools.sh`, `check-runbooks.sh` та набір скриптів `scripts/test-*.sh` і `scripts/test-hermes-plugin.py` запускаються в 6 GitHub Actions workflow, підтримуючи синхронність JSON-реєстрів, скриптів і конвертованих виводів.",
+      "files": [
+        "scripts/lint-agents.sh",
+        "scripts/check-divisions.sh",
+        "scripts/check-tools.sh",
+        "scripts/check-runbooks.sh",
+        "scripts/test-install.sh"
+      ],
+      "highlights": [
+        "Перевірка узгодженості divisions.json, tools.json і strategy/runbooks.json у CI",
+        "Понад 20 тест-скриптів для конвертації, колізій слагів, симлінків і відновлення після збоїв",
+        "Захист від CRLF і непідтримуваного folded YAML у frontmatter агентів"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Репозиторій побудовано за принципом «єдине джерело правди у Markdown + JSON-контракти + детермінована компіляція під цільові харнеси». 283 вихідні файли агентів розміщені в 18 каталогах-дивізіонах, зафіксованих у `divisions.json`; контракти 17 цільових AI-інструментів описано в `tools.json`, а сценарії командної роботи — у `strategy/runbooks.json`. Конвеєр на Bash/Perl (`scripts/convert.sh`, `scripts/lib.sh`) та Python (`scripts/build-hermes-plugin.py`) перетворює ті самі вихідні файли на нативні формати в `integrations/<tool>/`, після чого `scripts/install.sh` доставляє обраний набір агентів у локальні директорії користувача чи проєкту.",
+    "entryPoints": [
+      {
+        "path": "divisions.json",
+        "role": "Єдиний реєстр 18 дивізіонів агентів (мітки, Lucide-іконки, кольори), яким керуються інсталятор, Hermes-білдер і десктопний застосунок."
+      },
+      {
+        "path": "tools.json",
+        "role": "Контракт 17 підтримуваних AI-інструментів (формат рендерингу, installKind, автовизначення директорій і шаблони шляхів призначення)."
+      },
+      {
+        "path": "scripts/convert.sh",
+        "role": "Генератор інтеграційних файлів під усі 17 інструментів у integrations/<tool>/ із підтримкою паралельної збірки."
+      },
+      {
+        "path": "scripts/install.sh",
+        "role": "Інтерактивний і скриптовий CLI-інсталятор із вибором --tool, --division, --agent, --agents-file, --link та --dry-run."
+      },
+      {
+        "path": "strategy/runbooks.json",
+        "role": "Машиночитні ростери мультиагентних команд для сценаріїв NEXUS (startup-mvp, enterprise-feature, marketing-campaign тощо)."
+      },
+      {
+        "path": "scripts/lint-agents.sh",
+        "role": "Валідатор структури, YAML-frontmatter, кольорів та LF-форматування всіх 283 файлів агентів."
+      }
+    ],
+    "components": [
+      {
+        "name": "Бібліотека 283 агентів у 18 дивізіонах",
+        "role": "Модульні рольові специфікації AI-спеціалістів із чіткими обов'язками, артефактами й метриками якості",
+        "files": [
+          "divisions.json",
+          "engineering/engineering-frontend-developer.md",
+          "engineering/engineering-backend-architect.md",
+          "design/design-whimsy-injector.md",
+          "testing/testing-reality-checker.md"
+        ]
+      },
+      {
+        "name": "Конвеєр конвертації під 17 харнесів",
+        "role": "Перетворення єдиних Markdown-файлів на SKILL.md, .mdc, TOML, CONVENTIONS.md, .windsurfrules, OpenClaw та Hermes-плагін",
+        "files": [
+          "tools.json",
+          "scripts/convert.sh",
+          "scripts/lib.sh",
+          "scripts/build-hermes-plugin.py"
+        ]
+      },
+      {
+        "name": "Селективний інсталятор і локалізація",
+        "role": "Інтерактивний TUI-майстер і пакетне встановлення за інструментом, дивізіоном, агентом або ранбуком",
+        "files": [
+          "scripts/install.sh",
+          "scripts/i18n/localize-agents-zh.ps1",
+          "integrations/antigravity/README.md",
+          "integrations/claude-code/README.md"
+        ]
+      },
+      {
+        "name": "NEXUS-оркестрація та сценарії команд",
+        "role": "Багатофазні плейбуки, ростери команд і автономний цикл Dev↔QA через AgentsOrchestrator",
+        "files": [
+          "strategy/runbooks.json",
+          "strategy/nexus-strategy.md",
+          "strategy/runbooks/scenario-startup-mvp.md",
+          "specialized/agents-orchestrator.md"
+        ]
+      },
+      {
+        "name": "MCP-пам'ять агентів",
+        "role": "Інструкції та скрипт перевірки конфігурації для підключення persistent memory через MCP",
+        "files": [
+          "integrations/mcp-memory/setup.sh",
+          "integrations/mcp-memory/README.md"
+        ]
+      },
+      {
+        "name": "Лінтинг, гварди та автотести CI",
+        "role": "Перевірки frontmatter, узгодженості реєстрів, колізій слагів і надійності інсталятора",
+        "files": [
+          "scripts/lint-agents.sh",
+          "scripts/check-divisions.sh",
+          "scripts/check-tools.sh",
+          "scripts/check-runbooks.sh",
+          "scripts/test-install.sh"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Автор створює або оновлює Markdown-файл агента з YAML-frontmatter у відповідному каталозі дивізіону (наприклад, `engineering/` або `marketing/`).",
+      "`scripts/lint-agents.sh` і гварди (`check-divisions.sh`, `check-tools.sh`, `check-runbooks.sh`) перевіряють валідність frontmatter, кольорів, відсутність CRLF і синхронність із JSON-реєстрами.",
+      "`scripts/convert.sh` (і `scripts/build-hermes-plugin.py` для Hermes) парсить усі дивізіони та рендерить нативні формати (`SKILL.md`, `.mdc`, `.toml`, `.md`, `CONVENTIONS.md`, `.windsurfrules`, `SOUL.md`) у `integrations/<tool>/`.",
+      "`scripts/install.sh` (або десктопний застосунок Agency Agents) визначає встановлені інструменти та копіює чи лінкує (`--link`) обрані дивізіони, агентів або ростери з `strategy/runbooks.json` у конфігураційні директорії користувача чи проєкту.",
+      "Під час роботи в AI-інструменті користувач активує потрібного спеціаліста або оркестратора (`agents-orchestrator`) і за потреби підключає MCP-сервер пам'яті (`integrations/mcp-memory/`) для збереження контексту між сесіями."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Повний ростер із 283 агентів, інструкції швидкого старту та матриця інтеграцій"
+    },
+    {
+      "path": "divisions.json",
+      "role": "Канонічний JSON-довідник 18 дивізіонів агентів із мітками, іконками та кольорами"
+    },
+    {
+      "path": "tools.json",
+      "role": "Декларативний контракт форматів рендерингу й шляхів встановлення для 17 AI-інструментів"
+    },
+    {
+      "path": "strategy/runbooks.json",
+      "role": "Машиночитні ростери команд для сценаріїв NEXUS (startup-mvp, enterprise-feature тощо)"
+    },
+    {
+      "path": "strategy/nexus-strategy.md",
+      "role": "Методологія та стратегія багатоагентної координації NEXUS"
+    },
+    {
+      "path": "scripts/convert.sh",
+      "role": "Головний конвертер Markdown-персон у формати всіх 17 підтримуваних інструментів"
+    },
+    {
+      "path": "scripts/install.sh",
+      "role": "Інтерактивний і прапорцевий інсталятор агентів із підтримкою --division, --agent, --link та --dry-run"
+    },
+    {
+      "path": "scripts/lib.sh",
+      "role": "Спільні Bash-утиліти парсингу YAML-frontmatter, слаганізації та TUI-виводу"
+    },
+    {
+      "path": "scripts/lint-agents.sh",
+      "role": "Лінтер frontmatter, кольорів, структури секцій і закінчень рядків агентів"
+    },
+    {
+      "path": "scripts/build-hermes-plugin.py",
+      "role": "Генератор lazy-router плагіна agency-agents-router для Hermes з on-disk JSON-індексом"
+    },
+    {
+      "path": "specialized/agents-orchestrator.md",
+      "role": "Провідний агент-оркестратор повного пайплайна розробки з QA-циклами"
+    },
+    {
+      "path": "integrations/mcp-memory/setup.sh",
+      "role": "Скрипт перевірки та налаштування MCP-пам'яті для міжсесійного контексту агентів"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Markdown + YAML Frontmatter",
+      "Bash (3.2+)",
+      "Python 3",
+      "JSON Schemas / Registries",
+      "PowerShell (i18n)",
+      "GitHub Actions"
+    ],
+    "runtimes": [
+      "Bash 3.2+ (macOS / Linux / Git Bash / WSL)",
+      "Perl (TOML escaping)",
+      "Python 3 (Hermes plugin & tests)"
+    ],
+    "packageManagers": [
+      "Homebrew Cask (desktop app, optional)"
+    ],
+    "services": [
+      "Antigravity",
+      "Claude Code",
+      "Codex",
+      "Gemini CLI",
+      "Cursor",
+      "GitHub Copilot",
+      "OpenCode",
+      "Windsurf",
+      "Aider",
+      "Hermes",
+      "MCP Memory Server (optional)"
+    ],
+    "envVars": [
+      {
+        "name": "CLAUDE_CONFIG_DIR",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "COPILOT_AGENT_DIR",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "CURSOR_RULES_DIR",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "GEMINI_AGENTS_DIR",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "OPENCODE_AGENTS_DIR",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "CODEX_AGENTS_DIR",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "HERMES_PLUGIN_DIR",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

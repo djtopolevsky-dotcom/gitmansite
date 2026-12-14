@@ -1,0 +1,371 @@
+{
+  "slug": "jub0t-concat",
+  "repo": {
+    "fullName": "jub0t/Concat",
+    "owner": "jub0t",
+    "name": "Concat",
+    "url": "https://github.com/jub0t/Concat",
+    "homepage": "https://concatapp.com",
+    "description": "The open-source CapCut alternative (with MCP).",
+    "language": "Rust",
+    "license": "AGPL-3.0",
+    "stars": 27351,
+    "topics": [
+      "ffmpeg",
+      "free-video-editor",
+      "model-context-protocol",
+      "non-linear-editor",
+      "offline-first",
+      "open-source-video-editor",
+      "self-hosted",
+      "video-editing",
+      "video-editing-automation",
+      "video-editing-software",
+      "video-editing-tools",
+      "video-editor",
+      "voice-cloning",
+      "youtube-automation",
+      "youtube-shorts"
+    ],
+    "defaultBranch": "main",
+    "commit": "1fe16cc335555518fa70e2954cc6adb39f2d7833",
+    "pushedAt": "2026-12-13T22:28:40Z",
+    "analyzedAt": "2026-12-14T17:30:00.000Z"
+  },
+  "summary": {
+    "headline": "Нативний офлайн-відеоредактор на Rust (альтернатива CapCut) зі Slint/wgpu-композитором, локальними AI-моделями, вбудованим MCP-сервером і Android-версією",
+    "overview": "Concat (`jub0t/Concat`, v0.2.14, AGPL-3.0, 27 351 ★, Rust 1.95) — повністю локальний кросплатформний нелінійний відеоредактор для macOS, Windows, Linux та Android без водяних знаків, акаунтів і завантаження відео в хмару (підтримує 27 мов, включно з українською). Побудований як односпрямований 23-крейтовий Rust workspace (`src/Cargo.toml`): точні раціональні мітки часу (`concat-core`), напряму злінкований FFmpeg 7+ (`concat-media`), спільний із Slint 1.19 GPU-композитор `wgpu 30` (`concat-render`), 100+ пакетів ефектів із WGSL-шейдерами (`concat-effects`), завантажувані за вимогою SHA-256 верифіковані локальні AI-моделі (Whisper.cpp, Kokoro TTS із клонуванням голосу, ONNX Runtime для видалення фону, ізоляції вокалу й 2K-апскейлу), процес-ізольовані воркери експорту (`concat-worker`), нативний Android-клієнт на Jetpack Compose + UniFFI та вбудований MCP-сервер (`concat --mcp`) із JSON-RPC 2.0 API.",
+    "category": "Відео",
+    "subcategory": "Нативний відеоредактор (NLE) на Rust із MCP",
+    "categoryKey": "video",
+    "audience": [
+      "Креатори TikTok, Reels, YouTube Shorts і подкастів, які шукають безкоштовну офлайн-альтернативу CapCut",
+      "Користувачі AI-агентів (Claude Code / Desktop), що автоматизують відеомонтаж через MCP або JSON-RPC",
+      "Системні Rust-розробники, яких цікавить архітектура нативного NLE на wgpu, Slint, FFmpeg і ONNX Runtime",
+      "Автори контенту на Linux, macOS, Windows та Android із суворими вимогами до приватності медіа"
+    ],
+    "tags": [
+      "video-editor",
+      "capcut-alternative",
+      "rust",
+      "ffmpeg",
+      "wgpu",
+      "slint",
+      "mcp",
+      "offline-ai",
+      "whisper",
+      "voice-cloning",
+      "onnx",
+      "android"
+    ]
+  },
+  "features": [
+    {
+      "name": "Точний покадровий рушій NLE на Rust, wgpu та FFmpeg 7+ (concat-core, concat-media, concat-render)",
+      "summary": "Багатодоріжковий нелінійний монтаж із точними раціональними мітками часу, вбудованими проксі для 4K, GPU-композитингом без копіювання кадрів і програмним fallback.",
+      "howItWorks": "`concat-core` (лише `std`, без зовнішніх залежностей) оперує точним типом часу `Rational` замість `f64` та графом на аренах хендлів, а `serde_json` із `float_roundtrip` гарантує ідентичність таймінгів після збереження й повторного відкриття. `concat-media` лінкує бібліотеки `libav*` (FFmpeg 7+) напряму без виклику зовнішнього `ffmpeg`, `concat-render` використовує спільний із Slint 1.19 GPU-пристрій `wgpu 30` (кадр прев'ю не покидає GPU, а при збої GPU-чипа прев'ю лишається працездатним на CPU), `concat-doc` оформлює кожну правку як валідовану команду з undo/redo, а `concat-export` кодує H.264/HEVC/AV1 до 4K 60 fps 10-bit апаратними енкодерами.",
+      "files": [
+        "src/Cargo.toml",
+        "src/README.md",
+        "src/crates/concat-core/src/lib.rs",
+        "src/crates/concat-media/src/lib.rs",
+        "src/crates/concat-render/src/lib.rs",
+        "src/crates/concat-doc/src/lib.rs",
+        "src/crates/concat-export/src/lib.rs"
+      ],
+      "highlights": [
+        "Точний раціональний час (Rational) замість float — зрізи не зміщуються на кадр",
+        "Пряме лінкування libav* (FFmpeg 7+) без запуску зовнішніх CLI-процесів",
+        "Спільний пристрій wgpu 30 + Slint Skia та автоматичний fallback при відмові GPU"
+      ]
+    },
+    {
+      "name": "100+ пакетів ефектів, WGSL-шейдери, анімації, ключові кадри та Bungee speed ramps",
+      "summary": "Модульний каталог ефектів, фільтрів, переходів, титрів, фігур, масок і кривих швидкості з живим прев'ю в реальному часі.",
+      "howItWorks": "Кожен вбудований ефект у `concat-effects` оформлено як окремий пакет із TOML-маніфестом, WGSL-шейдерами для зображення та шаблонами FFmpeg-фільтрів для звуку; переходи поводяться на таймлайні як звичайні кліпи. `concat-text` багатопотоково рендерить титри, кольорові емодзі, субтитри й пресети для 12+ писемностей, `concat-stretch` інтегрує бібліотеку Bungee для якісного розтягування аудіо під криві швидкості (speed ramps) і реверс, а ключові кадри з редактором кривих керують трансформаціями, масками, гучністю й параметрами ефектів.",
+      "files": [
+        "src/crates/concat-effects/src/lib.rs",
+        "src/crates/concat-text/src/lib.rs",
+        "src/crates/concat-stretch/src/lib.rs"
+      ],
+      "highlights": [
+        "WGSL-шейдери та аудіо-ланцюги FFmpeg у декларативних пакетах concat-effects",
+        "Плавний тайм-стретчинг аудіо через Bungee при зміні швидкості й реверсі",
+        "Багатоядерний рендеринг титрів, стеки масок із ключовими кадрами та хромакей"
+      ]
+    },
+    {
+      "name": "100% локальний AI-стек: автосубтитри, TTS/клонування голосу, вирізання фону, ізоляція вокалу та 2K-апскейл",
+      "summary": "Усі нейромережі завантажуються один раз із перевіркою SHA-256 і працюють повністю офлайн з апаратним прискоренням CoreML, DirectML або NNAPI.",
+      "howItWorks": "Реєстр `models/manifest.toml` (перевіряється `scripts/models.py --check`) фіксує SHA-256 хеші моделей на дзеркалі `models-v1`. Крейт `concat-speech` виконує транскрипцію in-process через `whisper-rs` (`whisper.cpp`) та TTS/клонування голосу Kokoro через `sherpa-onnx`. Крейт `concat-vision` на базі ONNX Runtime (`ort`) запускає `RobustVideoMatting` (`rvm-mobilenetv3.onnx`) і `ISNet` для видалення фону, `SlimSAM` (`slimsam-77`) для інтерактивного пензля виділення, `RealESR` (`realesr-general-x4v3.onnx`) для покращення до 2K і 2-стемний `Spleeter` для розділення голосу та музики.",
+      "files": [
+        "models/manifest.toml",
+        "src/crates/concat-speech/src/lib.rs",
+        "src/crates/concat-vision/src/lib.rs",
+        "scripts/models.py"
+      ],
+      "highlights": [
+        "Жодного завантаження в хмару: Whisper.cpp, Kokoro TTS, RVM, ISNet, SlimSAM, RealESR і Spleeter локально",
+        "Обов'язкова верифікація SHA-256 кожної завантаженої моделі з manifest.toml",
+        "Апаратне прискорення ONNX Runtime через CoreML (macOS), DirectML (Windows) та NNAPI (Android)"
+      ]
+    },
+    {
+      "name": "Ізольовані воркер-процеси в одному бінарнику (concat-worker, concat)",
+      "summary": "Ризиковані операції (експорт, probing апаратних енкодерів, транскрипція та озвучування) ізольовані в окремих підпроцесах того самого виконуваного файлу.",
+      "howItWorks": "Точка входу `src/crates/concat/src/main.rs` диспетчеризує режими єдиного бінарника: Slint GUI, `--mcp`, `ProbeEncoders`, `WhisperCpu`, експорт JSON-схеми API та воркери `concat-worker` (`Export`, `Transcribe`, `Speak`). Якщо системний GPU-драйвер або енкодер падає під час експорту чи перевірки кодеків, завершується лише дочірній воркер — головне вікно редактора й відкритий проєкт лишаються захищеними.",
+      "files": [
+        "src/crates/concat/src/main.rs",
+        "src/crates/concat-host/src/lib.rs",
+        "src/crates/concat-sched/src/lib.rs"
+      ],
+      "highlights": [
+        "Процесна самоізоляція Export / Transcribe / Speak / ProbeEncoders в одному бінарнику",
+        "Падіння драйвера кодека не закриває вікно редактора й не втрачає монтаж",
+        "Релізний бінарник збирається з fat LTO, panic=abort і strip (~22 МБ)"
+      ]
+    },
+    {
+      "name": "Вбудований MCP-сервер (concat --mcp) та JSON-RPC 2.0 API (concat-api, concat-server, concat-cli)",
+      "summary": "Повноцінне керування монтажем з AI-агентів (Claude Code, Claude Desktop) і скриптів через понад 40 інструментів із автогенерованими JSON-схемами.",
+      "howItWorks": "`concat-mcp` (`src/crates/concat-mcp/src/lib.rs`, `docs/MCP.md`) працює як тонкий stdio-адаптер поверх `concat-api`, генеруючи схеми аргументів прямо з Rust-типів через `schemars` (агенти бачать точно ті самі команди й обмеження, що й GUI). Підтримує два режими: `window` (через `automation.json` і токен запущеного вікна) та `headless` (автономний запуск із файловими блокуваннями `concat.lock` і обмеженням каталогів `CONCAT_MCP_ROOTS`), включно з візуальним переглядом кадрів (`preview_frame`, `project_cover`, `clips_bounds`), а `concat-cli serve` віддає той самий JSON-RPC 2.0 по TCP або Unix-сокету.",
+      "files": [
+        "docs/MCP.md",
+        "src/crates/concat-mcp/src/lib.rs",
+        "src/crates/concat-api/src/lib.rs",
+        "src/crates/concat-server/src/lib.rs",
+        "src/crates/concat-cli/src/main.rs"
+      ],
+      "highlights": [
+        "Вбудовано прямо в concat --mcp без сторонніх серверів і додаткових залежностей",
+        "Схеми MCP-інструментів генеруються з Rust-типів через schemars без розбіжностей із GUI",
+        "Режими window / headless, блокування проєктів concat.lock та інспекція кадрів preview_frame"
+      ]
+    },
+    {
+      "name": "Кросплатформна доставка: Slint Desktop, нативний Android (Compose + UniFFI) і 27 мов",
+      "summary": "Єдиний рушій і спільний формат проєктів для Windows, macOS, Linux (включно з Nix flake і Flatpak) та нативного Android-застосунку.",
+      "howItWorks": "Десктопний UI побудований на Slint (Skia renderer) у `src/crates/concat/`, а для Android створено нативний застосунок `android-native/` на Kotlin і Jetpack Compose, який викликає той самий Rust-рушій (`concat-mobile`) через UniFFI (`NativeEngineBridge.kt`) із крос-компільованим FFmpeg (MediaCodec), whisper.cpp і sherpa-onnx. Інтерфейс перекладено на 27 мов включно з українською, а синхронність рядків перевіряє `scripts/locales.py`.",
+      "files": [
+        "src/crates/concat-mobile/src/lib.rs",
+        "android-native/app/src/main/java/app/concat/editor/MainActivity.kt",
+        "android-native/app/src/native/java/app/concat/editor/engine/NativeEngineBridge.kt",
+        "android-native/uniffi-bindgen/Cargo.toml",
+        "scripts/locales.py"
+      ],
+      "highlights": [
+        "Нативний Android-клієнт на Jetpack Compose + UniFFI з апаратним MediaCodec",
+        "Підтримка macOS (Intel + Apple Silicon), Windows, Linux (.deb/.rpm/AppImage/Arch/Nix) і Android",
+        "27 мов інтерфейсу (включно з українською) зі спільними файлами проєктів"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Односпрямований 23-крейтовий Rust-монорепозиторій (`src/Cargo.toml`, Rust 1.95 / Edition 2024) за принципом «потоки замість async для CPU-bound рендеру, без GC і без зовнішнього CLI FFmpeg». Усі клієнти — десктопне вікно Slint (`concat`), нативний Android Compose (`android-native/` через `concat-mobile` + UniFFI), CLI/сокет-сервер (`concat-cli`, `concat-server`) і вбудований MCP-сервер (`concat-mcp`) — працюють через єдиний диспетчер `concat-api` і командну модель проєкту `concat-doc` поверх `concat-host`, `concat-export`, `concat-render`, `concat-media` і `concat-core`.",
+    "entryPoints": [
+      {
+        "path": "src/Cargo.toml",
+        "role": "Кореневий Cargo workspace (23 крейти, профілі quick для швидкої розробки й app із fat LTO/strip для релізів)."
+      },
+      {
+        "path": "src/crates/concat/src/main.rs",
+        "role": "Головний десктопний бінарник: запускає Slint GUI, режим --mcp, ізольовані concat-worker процеси або діагностику енкодерів/Whisper."
+      },
+      {
+        "path": "src/crates/concat-cli/src/main.rs",
+        "role": "CLI-утиліта (probe, render, api over stdio, serve JSON-RPC 2.0 на 127.0.0.1:7420 або Unix-сокеті)."
+      },
+      {
+        "path": "src/crates/concat-mcp/src/lib.rs",
+        "role": "Вбудований MCP-сервер поверх stdio (concat --mcp) із режимами window та headless."
+      },
+      {
+        "path": "android-native/app/src/main/java/app/concat/editor/MainActivity.kt",
+        "role": "Точка входу нативного Android-додатку на Kotlin і Jetpack Compose."
+      },
+      {
+        "path": "models/manifest.toml",
+        "role": "Декларативний реєстр локальних AI-моделей (Whisper, Kokoro, RVM, ISNet, SlimSAM, RealESR, Spleeter) із SHA-256."
+      }
+    ],
+    "components": [
+      {
+        "name": "Базовий рушій, медіа і рендер",
+        "role": "Раціональна модель часу, арена-графи, декодування FFmpeg 7+, GPU-композитор wgpu 30 та фінальний експорт",
+        "files": [
+          "src/crates/concat-core/src/lib.rs",
+          "src/crates/concat-media/src/lib.rs",
+          "src/crates/concat-render/src/lib.rs",
+          "src/crates/concat-export/src/lib.rs",
+          "src/crates/concat-doc/src/lib.rs"
+        ]
+      },
+      {
+        "name": "Ефекти, титри і тайм-стретчинг",
+        "role": "100+ пакетів ефектів із WGSL-шейдерами й FFmpeg-фільтрами, багатоядерний рендер тексту та Bungee time-stretch",
+        "files": [
+          "src/crates/concat-effects/src/lib.rs",
+          "src/crates/concat-text/src/lib.rs",
+          "src/crates/concat-stretch/src/lib.rs"
+        ]
+      },
+      {
+        "name": "Локальні AI-моделі (Speech & Vision)",
+        "role": "Офлайн-транскрипція Whisper.cpp, синтез/клонування голосу Kokoro та ONNX-моделі сегментації, апскейлу й ізоляції вокалу",
+        "files": [
+          "src/crates/concat-speech/src/lib.rs",
+          "src/crates/concat-vision/src/lib.rs",
+          "models/manifest.toml",
+          "scripts/models.py"
+        ]
+      },
+      {
+        "name": "Хост, планувальник і десктопний UI (Slint)",
+        "role": "Управління сесіями, прев'ю, фоновими джобами, воркерами та інтерфейсом редактора на Slint/Skia",
+        "files": [
+          "src/crates/concat/src/main.rs",
+          "src/crates/concat-host/src/lib.rs",
+          "src/crates/concat-sched/src/lib.rs"
+        ]
+      },
+      {
+        "name": "API, JSON-RPC сервер, CLI та MCP",
+        "role": "Єдиний диспетчер команд редагування, автогенеровані схеми та інтерфейси автоматизації для скриптів і AI-агентів",
+        "files": [
+          "src/crates/concat-api/src/lib.rs",
+          "src/crates/concat-server/src/lib.rs",
+          "src/crates/concat-mcp/src/lib.rs",
+          "src/crates/concat-cli/src/main.rs",
+          "docs/MCP.md"
+        ]
+      },
+      {
+        "name": "Нативний Android (Kotlin/Compose + UniFFI)",
+        "role": "Мобільний редактор для смартфонів і планшетів поверх спільного Rust-рушія з MediaCodec",
+        "files": [
+          "src/crates/concat-mobile/src/lib.rs",
+          "android-native/app/src/main/java/app/concat/editor/MainActivity.kt",
+          "android-native/app/src/native/java/app/concat/editor/engine/NativeEngineBridge.kt",
+          "android-native/uniffi-bindgen/Cargo.toml"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Медіафайли імпортуються в проєкт через `concat-host` і декодуються через напряму злінкований FFmpeg 7+ у `concat-media` (із генерацією проксі для плавного скрабінгу 4K).",
+      "Кожна дія користувача в Slint/Android або виклик AI-агента через `concat-mcp` / `concat-server` проходить через `concat-api` і перетворюється на валідовану команду `concat-doc` із точними раціональними мітками часу (`Rational`) та історією undo/redo.",
+      "Для живого прев'ю `concat-render` об'єднує доріжки, маски, WGSL-шейдери (`concat-effects`), титри (`concat-text`) і аудіо-стретчинг (`concat-stretch`) на спільному GPU-пристрої `wgpu 30` + Slint (або CPU fallback).",
+      "За запитом AI-інструменти завантажують верифіковані за SHA-256 моделі з `models/manifest.toml` і виконують транскрипцію (`whisper-rs`), озвучування (`sherpa-onnx` Kokoro), вирізання фону/апскейл/ізоляцію вокалу (`ort` ONNX Runtime) повністю локально.",
+      "Експорт (`concat-export`) та важкі AI-задачі виконуються в ізольованих дочірніх процесах `concat-worker`, кодуючи H.264/HEVC/AV1 до 4K 60 fps 10-bit і транслюючи прогрес у UI, JSON-RPC або MCP (`export_wait`)."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Огляд можливостей Concat, платформ (macOS/Windows/Linux/Android), збірки й локальних AI-інструментів"
+    },
+    {
+      "path": "src/Cargo.toml",
+      "role": "Конфігурація 23-крейтового Rust workspace, спільні залежності (wgpu, ort, schemars) і профілі збірки"
+    },
+    {
+      "path": "src/README.md",
+      "role": "Карта залежностей крейтів рушія, команди запуску, Android-збірка та опис JSON-RPC API"
+    },
+    {
+      "path": "docs/MCP.md",
+      "role": "Документація підключення concat --mcp, режимів window/headless і каталогу MCP-інструментів"
+    },
+    {
+      "path": "models/manifest.toml",
+      "role": "Таблиця офлайн AI-моделей (Whisper, Kokoro, RVM, ISNet, SlimSAM, RealESR, Spleeter) із SHA-256"
+    },
+    {
+      "path": "src/crates/concat/src/main.rs",
+      "role": "Точка входу програми, роутинг GUI, --mcp, ізольованих воркерів і перевірок енкодерів"
+    },
+    {
+      "path": "src/crates/concat-core/src/lib.rs",
+      "role": "Базова модель таймлайну, арени та раціональної арифметики часу без зовнішніх залежностей"
+    },
+    {
+      "path": "src/crates/concat-media/src/lib.rs",
+      "role": "Декодування, кодування та пробінг медіафайлів через напряму злінкований FFmpeg 7+"
+    },
+    {
+      "path": "src/crates/concat-render/src/lib.rs",
+      "role": "GPU/CPU-композитор кадрів таймлайну на wgpu 30"
+    },
+    {
+      "path": "src/crates/concat-effects/src/lib.rs",
+      "role": "Система 100+ пакетів ефектів із WGSL-шейдерами та аудіо-ланцюгами FFmpeg"
+    },
+    {
+      "path": "src/crates/concat-mcp/src/lib.rs",
+      "role": "Stateless/stdio MCP-сервер поверх concat-api зі схемами аргументів із schemars"
+    },
+    {
+      "path": "src/crates/concat-mobile/src/lib.rs",
+      "role": "UniFFI-обгортка рушія й прев'ю для нативного Android-клієнта"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Rust (Edition 2024)",
+      "Slint 1.19 (Skia)",
+      "wgpu 30 / WGSL",
+      "FFmpeg 7+ (libav*)",
+      "Whisper.cpp (whisper-rs)",
+      "ONNX Runtime (ort)",
+      "sherpa-onnx (Kokoro TTS)",
+      "Bungee (Audio Stretch)",
+      "MCP / JSON-RPC 2.0",
+      "Kotlin / Jetpack Compose + UniFFI"
+    ],
+    "runtimes": [
+      "Rust 1.95+",
+      "FFmpeg 7+ shared libs",
+      "Android NDK / JDK 17 (Android build)"
+    ],
+    "packageManagers": [
+      "Cargo",
+      "Gradle (Android)",
+      "Nix Flake (Linux)"
+    ],
+    "services": [
+      "CoreML / DirectML / NNAPI (local AI acceleration)",
+      "GitHub Releases models-v1 mirror (optional first-time download)"
+    ],
+    "envVars": [
+      {
+        "name": "CONCAT_MCP_MODE",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "CONCAT_MCP_ROOTS",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "CONCAT_API_ADDRESS",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "CONCAT_API_TOKEN",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "CONCAT_LOG",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "FFMPEG_DIR",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

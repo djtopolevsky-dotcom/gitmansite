@@ -1,0 +1,381 @@
+{
+  "slug": "twobirdsfly-hentai-park",
+  "repo": {
+    "fullName": "twobirdsfly/Hentai-Park",
+    "owner": "twobirdsfly",
+    "name": "Hentai-Park",
+    "url": "https://github.com/twobirdsfly/Hentai-Park",
+    "homepage": null,
+    "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+    "language": "TypeScript",
+    "license": "AGPL-3.0",
+    "stars": 14695,
+    "topics": [
+      "cross-platform",
+      "rust",
+      "uniffi",
+      "quickjs",
+      "media-aggregator",
+      "self-hosted",
+      "agpl-3.0"
+    ],
+    "defaultBranch": "main",
+    "commit": "9f7ed72c39b10bc5c12a9fad7620d26f188504b9",
+    "pushedAt": "2026-12-14T12:20:21Z",
+    "analyzedAt": "2026-12-14T17:20:00.000Z"
+  },
+  "summary": {
+    "headline": "Кросплатформний медіа-клієнт (18+) зі спільним ядром Rust/UniFFI, вбудованим QuickJS-рантаймом для 102 JS-плагінів джерел, офлайн-експортом і self-hosted Web-режимом",
+    "overview": "`twobirdsfly/Hentai-Park` (v0.17.0, AGPL-3.0, 14 695 ★) — кросплатформний плагінний клієнт-агрегатор медіаресурсів (18+, не хостить контент самостійно), який об'єднує пошук, рейтинги, читання/перегляд, підписки, офлайн-завантаження та засоби приватності у п'яти клієнтських реалізаціях: Android (Jetpack Compose, основна продакшн-платформа), Apple (SwiftUI для iOS/iPadOS/macOS), Windows (WinUI 3), Linux (GTK 4 + WebKitGTK + GStreamer) та self-hosted Web-версії (TypeScript/Node.js у Docker). Архітектура спирається на 9 Rust-крейтів (`Cargo.toml`, біндинги через `uniffi 0.32.2`), ізольований рушій QuickJS (`rquickjs 0.14`) для виконання 102 JS-плагінів з `assets/sources/`, шифровані бекапи `.parkbak`, 8-мовну локалізацію та мережеву ізоляцію запитів.",
+    "category": "UI / Веб",
+    "subcategory": "Кросплатформні медіа-клієнти та плагінні агрегатори",
+    "categoryKey": "ui-web",
+    "audience": [
+      "Інженери кросплатформних клієнтів на Rust + UniFFI (Android/Apple/Windows/Linux/Web)",
+      "Розробники систем із динамічними JS-плагінами у вбудованому QuickJS-рантаймі",
+      "Дорослі користувачі (18+), які шукають self-hosted або локальний агрегатор із контролем приватності",
+      "Розробники офлайн-завантажувачів HLS/CBZ/PDF та захищених систем резервного копіювання"
+    ],
+    "tags": [
+      "rust",
+      "uniffi",
+      "quickjs",
+      "typescript",
+      "cross-platform",
+      "plugin-runtime",
+      "hls",
+      "offline-first",
+      "self-hosted",
+      "privacy"
+    ]
+  },
+  "features": [
+    {
+      "name": "Плагінний JavaScript-рантайм на базі QuickJS і 102 джерела (assets/sources/, park-runtime)",
+      "summary": "Динамічне завантаження, оновлення й виконання 102 незалежних JS-плагінів без перекомпіляції клієнта за єдиним протоколом apiVersion: 2.",
+      "howItWorks": "Кожне джерело в `assets/sources/*.js` реєструється через `Park.register({...})` (`docs/SOURCE_API.md`), а спільний рантайм `assets/runtime/park_runtime.js` виконується в ізольованому `rquickjs 0.14` (`native/park-runtime/src/engine.rs` на Android/Apple з пулом до 6 екземплярів, у дочірніх процесах на Web і в headless WebView2 на Windows). Можливості (`capabilities`) виводяться автоматично з реалізованих методів, а для локальних тестів є Node-раннер `tools/source-runner/host.mjs`. Оновлення плагінів розносяться по 4 каналах (`sources`, `reverse-search`, `metadata`, `tag-translations`) із транзакційним відкатом.",
+      "files": [
+        "docs/SOURCE_API.md",
+        "assets/runtime/park_runtime.js",
+        "assets/sources/index.json",
+        "native/park-runtime/src/engine.rs",
+        "native/park-runtime/src/catalog.rs",
+        "tools/source-runner/host.mjs"
+      ],
+      "highlights": [
+        "102 готові JS-плагіни в assets/sources/ без перезбірки самого застосунку",
+        "Ізоляція доменів, Cookie-партицій, тайм-аутів і токенів скасування (Invocation)",
+        "Чотири канали оновлень (sources, reverse-search, metadata, tag-translations) із перевіркою minAppVersion"
+      ]
+    },
+    {
+      "name": "Спільне ядро Rust + UniFFI для п'яти платформ (Cargo.toml, native/park-ffi)",
+      "summary": "Єдина бізнес-логіка мережі, сховища, медіа, бекапів і каталогу в 9 Rust-крейтах, експортована в нативні клієнти Android, Apple, Windows, Linux і Web.",
+      "howItWorks": "Робочий простір `Cargo.toml` об'єднує `park-domain`, `park-runtime`, `park-net`, `park-storage`, `park-media`, `park-ffi`, `park-daemon`, `tools/park-bindgen` і `clients/linux`. Крейт `native/park-ffi/src/lib.rs` через `uniffi = \"0.32.2\"` експортує контракти та сервіси, а `assets/public-contract.json` + `tools/generate_public_contract.mjs` синхронізують типи між клієнтами: Android (Jetpack Compose + Kotlin), Apple (SwiftUI + XCFramework через `tools/build_apple_core.py`), Windows (WinUI 3 / C#), Linux (GTK 4 + WebKitGTK + GStreamer) і Web (TypeScript + Node.js 24).",
+      "files": [
+        "Cargo.toml",
+        "native/park-ffi/src/lib.rs",
+        "native/park-daemon/src/main.rs",
+        "assets/public-contract.json",
+        "tools/generate_public_contract.mjs",
+        "tools/build_apple_core.py"
+      ],
+      "highlights": [
+        "9 Rust-крейтів у монорепозиторії зі спільною генерацією біндингів через UniFFI 0.32",
+        "5 клієнтів: Android, iOS/iPadOS/macOS, Windows, Linux та self-hosted Web",
+        "Єдиний контракт даних assets/public-contract.json для узгодженості платформ"
+      ]
+    },
+    {
+      "name": "Мережева ізоляція, HLS/fMP4-стрімінг, офлайн-завантаження та експорт CBZ/PDF",
+      "summary": "Потокове відтворення з перемиканням CDN, on-demand інкапсуляція TS у fMP4, багатопотокова черга офлайн-завантажень та експорт у CBZ, PDF і медіаконтейнери.",
+      "howItWorks": "`native/park-net/src/connect.rs` перевіряє DNS-адреси (блокує приватні й loopback-діапазони, пропускаючи лише fake-ip діапазони проксі `198.18.0.0/15` і `2001:2::/48`) зі збереженням SNI та валідації TLS. Підсистема `native/park-media/src/download.rs` і клієнти реалізують керовану паралельність завантажень (сайтів, задач і сторінок), атомарні локальні маніфести (`pending.json` -> `pages.json`, `bundle.json`), перевірку шляхів HLS-сегментів проти path-traversal, реінкапсуляцію довгих TS-потоків у fMP4 (на Android) та експорт у CBZ і PDF.",
+      "files": [
+        "native/park-net/src/connect.rs",
+        "native/park-media/src/download.rs",
+        "docs/DEVELOPMENT.md"
+      ],
+      "highlights": [
+        "Захист DNS/SSRF із підтримкою fake-ip проксі та збереженням TLS SNI",
+        "Атомарні офлайн-маніфести й роздільний контроль конкурентності по сайтах і задачах",
+        "Експорт завершених розділів у CBZ і PDF, а відео/аудіо — у системну галерею або ZIP"
+      ]
+    },
+    {
+      "name": "Агрегований пошук, зворотний пошук за зображенням, фільтрація тегів і 8-мовна локалізація",
+      "summary": "Крос-сайтовий пошук за текстом, посиланням або ID, реверс-пошук зображень, регулярна фільтрація контенту та локальні словники тегів.",
+      "howItWorks": "Агрегатор шукає одночасно по кількох джерелах, підтримує прямий перехід за `linkPatterns` / `idPattern` і реверс-пошук зображень через `reverseSearch(image)` (до 1,8 МБ у пам'яті без метаданих і шляху файлу) із пагінацією `continuation`. Локальна система блокування підтримує `namespace:`, `tag:`, `title:`, маски `*`/`?`, регістронезалежні `regex:` і синоніми без звернення до мережі; інтерфейс перекладено на 8 мов (`assets/i18n/`), а теги спершу резолвляться через локальні словники `assets/tag_translations/`.",
+      "files": [
+        "docs/SOURCE_API.md",
+        "docs/DEVELOPMENT.md",
+        "clients/apple/App/AggregateSearchPage.swift"
+      ],
+      "highlights": [
+        "Гнучкий синтаксис локальної фільтрації: namespace, title, wildcard та regex",
+        "Реверс-пошук зображень у пам'яті (<= 1,8 МБ) із захистом від витоку шляхів",
+        "8 мов інтерфейсу та вбудовані словники тегів без зайвих звернень до перекладача"
+      ]
+    },
+    {
+      "name": "Шифровані резервні копії .parkbak, контроль приватності та безпечна діагностика",
+      "summary": "Парольне й ключове шифрування бекапів колекцій і налаштувань, режим інкогніто, блокування застосунку, розмиття обкладинок і білий список діагностичних логів.",
+      "howItWorks": "Модулі `native/park-storage/src/backup/envelope.rs`, `archive.rs`, `native/park-ffi/src/backup.rs` та `clients/web/apps/api/src/backup-encryption.ts` реалізують експорт/злиття `.parkbak` з обов'язковим шифруванням, якщо архів містить Cookie або облікові дані сайтів. Підтримуються PIN/біометрія (`local_auth`), режим інкогніто, розмиття обкладинок і анти-скріншот; журнали діагностики (`RuntimeJournal.kt`, `diagnostics-log.ts`) фільтруються за суворим білим списком JSONL, виключаючи URL, токени й назви творів.",
+      "files": [
+        "native/park-storage/src/backup/envelope.rs",
+        "native/park-storage/src/backup/archive.rs",
+        "native/park-ffi/src/backup.rs",
+        "clients/web/apps/api/src/backup-encryption.ts",
+        "clients/android/app/src/main/kotlin/com/hentaipark/hentai_park/RuntimeJournal.kt",
+        "clients/web/apps/api/src/diagnostics-log.ts"
+      ],
+      "highlights": [
+        "Обов'язкове шифрування .parkbak при збереженні Cookie чи API-ключів",
+        "Білий список діагностичних полів JSONL без витоку URL, секретів або історії перегляду",
+        "Режим інкогніто, PIN/біометрія, розмиття обкладинок і захист від скріншотів"
+      ]
+    },
+    {
+      "name": "Self-hosted Web-режим у Docker із зовнішнім ключем шифрування",
+      "summary": "Однокористувацький вебсервер на Node.js 24 і TypeScript із QuickJS-воркерами, автентифікацією за AUTH_TOKEN і 32-байтним ключем шифрування даних поза data-томом.",
+      "howItWorks": "`clients/web/` (`package.json`, `apps/api/src/index.ts`, `DEPLOYMENT.md`) розгортається через Docker Compose на порту `8787` від непривілейованого користувача з healthcheck. Сервер перевіряє межі мережі (дозволяє прямий HTTP лише на loopback / RFC 1918 / ULA або вимагає HTTPS через зворотний проксі з `WEB_ALLOWED_ORIGIN`), зберігає 32-байтний ключ шифрування (`WEB_DATA_KEY_FILE` / том `park-keys`) окремо від `/data` та керує дочірніми QuickJS-процесами для виконання плагінів.",
+      "files": [
+        "clients/web/package.json",
+        "clients/web/DEPLOYMENT.md",
+        "clients/web/apps/api/src/index.ts"
+      ],
+      "highlights": [
+        "Розгортання одним Docker Compose файлом на порту 8787 із не-root контейнером",
+        "Винесення 32-байтного ключа шифрування (WEB_DATA_KEY_FILE / park-keys) окремо від даних",
+        "Валідація приватних підмереж для LAN HTTP і підтримка HTTPS-проксі (Caddy)"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "П'ятиплатформний монорепозиторій зі спільним ядром на Rust (`native/` — 7 бібліотечних крейтів + `tools/park-bindgen`), єдиним JSON-контрактом (`assets/public-contract.json`) і динамічною екосистемою зі 102 JavaScript-плагінів (`assets/sources/`). Мобільні та десктопні клієнти (Android Compose, Apple SwiftUI, Windows WinUI 3, Linux GTK 4) підключають Rust-ядро через UniFFI 0.32 та виконують плагіни в ізольованому QuickJS (`rquickjs`) або headless WebView2, а Web-редакція (`clients/web/`) запускає TypeScript API-сервер на Node.js 24 із пулом дочірніх QuickJS-воркерів у Docker.",
+    "entryPoints": [
+      {
+        "path": "Cargo.toml",
+        "role": "Кореневий Rust workspace: 9 крейтів ядра (park-ffi, park-daemon, park-domain, park-runtime, park-net, park-storage, park-media, park-bindgen, clients/linux)."
+      },
+      {
+        "path": "native/park-ffi/src/lib.rs",
+        "role": "Точка входу UniFFI-біндингів, що експортує доменні сервіси, бекапи, офлайн-сховище і рантайм для Android/Apple/Windows."
+      },
+      {
+        "path": "native/park-daemon/src/main.rs",
+        "role": "Фоновий Rust-демон бібліотеки та офлайн-операцій."
+      },
+      {
+        "path": "assets/runtime/park_runtime.js",
+        "role": "Спільний JavaScript-рантайм (Park.register), у якому виконуються всі 102 плагіни джерел."
+      },
+      {
+        "path": "clients/web/apps/api/src/index.ts",
+        "role": "Точка входу self-hosted TypeScript API-сервера Web-клієнта (порт 8787)."
+      },
+      {
+        "path": "clients/linux/src/app.rs",
+        "role": "Нативний Linux-клієнт на Rust + GTK 4 + WebKitGTK + GStreamer."
+      },
+      {
+        "path": "clients/windows/src/Park.App/App.xaml.cs",
+        "role": "Точка входу Windows-клієнта на WinUI 3 / C#."
+      }
+    ],
+    "components": [
+      {
+        "name": "Ядро Rust і UniFFI-міст (native/)",
+        "role": "Спільна логіка мережі, DNS/TLS-ізоляції, медіа-завантажень і нативних FFI-експортів",
+        "files": [
+          "Cargo.toml",
+          "native/park-ffi/src/lib.rs",
+          "native/park-daemon/src/main.rs",
+          "native/park-net/src/connect.rs",
+          "native/park-media/src/download.rs"
+        ]
+      },
+      {
+        "name": "QuickJS-рантайм і 102 JS-плагіни (assets/ + park-runtime)",
+        "role": "Ізольоване виконання JS-адаптерів сайтів, кешування каталогу, оновлення по 4 каналах і Node-раннер",
+        "files": [
+          "assets/runtime/park_runtime.js",
+          "assets/sources/index.json",
+          "native/park-runtime/src/engine.rs",
+          "native/park-runtime/src/catalog.rs",
+          "tools/source-runner/host.mjs"
+        ]
+      },
+      {
+        "name": "Шифровані бекапи .parkbak і діагностика",
+        "role": "Шифрований конверт резервних копій та санітизований JSONL-журнал діагностики",
+        "files": [
+          "native/park-storage/src/backup/envelope.rs",
+          "native/park-storage/src/backup/archive.rs",
+          "native/park-ffi/src/backup.rs",
+          "clients/web/apps/api/src/backup-encryption.ts",
+          "clients/android/app/src/main/kotlin/com/hentaipark/hentai_park/RuntimeJournal.kt"
+        ]
+      },
+      {
+        "name": "Нативні клієнти (Android, Apple, Windows, Linux)",
+        "role": "Платформні UI-оболонки (Compose, SwiftUI, WinUI 3, GTK 4) і скрипти складання під Android та Apple",
+        "files": [
+          "pubspec.yaml",
+          "clients/apple/App/AggregateSearchPage.swift",
+          "clients/windows/src/Park.App/App.xaml.cs",
+          "clients/linux/src/app.rs",
+          "tools/build_apple_core.py"
+        ]
+      },
+      {
+        "name": "Self-hosted Web-клієнт і Docker (clients/web/)",
+        "role": "Вебінтерфейс, Node.js API-сервер із дочірніми QuickJS-процесами й Docker Compose розгортання",
+        "files": [
+          "clients/web/package.json",
+          "clients/web/DEPLOYMENT.md",
+          "clients/web/apps/api/src/index.ts",
+          "clients/web/apps/api/src/diagnostics-log.ts"
+        ]
+      },
+      {
+        "name": "Спільні контракти та інженерна документація",
+        "role": "Генерація спільних контрактів типів, специфікація плагінів і правила розробки",
+        "files": [
+          "assets/public-contract.json",
+          "tools/generate_public_contract.mjs",
+          "docs/DEVELOPMENT.md",
+          "docs/SOURCE_API.md"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Користувач відкриває стрічку, агрегований пошук або зворотний пошук зображень у клієнті (Android, Apple, Windows, Linux чи Web).",
+      "Клієнт звертається через UniFFI (`park-ffi`) або Web API до пулу `park-runtime` (`rquickjs` / headless WebView2), який завантажує відповідний плагін із `assets/sources/*.js` поверх `assets/runtime/park_runtime.js`.",
+      "HTTP- та медіа-запити плагіна проходять через `park-net` із перевіркою DNS/TLS/SNI, ізоляцією Cookie по доменах і контролем тайм-аутів/скасування (`Invocation`).",
+      "Отримані елементи фільтруються локальними правилами тегів/регулярних виразів і локальними словниками (`assets/tag_translations/`), а медіа потоково відтворюються (включно з HLS/fMP4) або ставляться в чергу офлайн-завантажень (`park-media`) з атомарними маніфестами та експортом у CBZ/PDF.",
+      "Колекції, прогрес, підписки та конфігурації зберігаються локально й за запитом експортуються в шифрований архів `.parkbak` (`park-storage`), тоді як діагностичні події проходять через білий список у JSONL-журнал."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Огляд функціональності клієнта, підтримки 6 платформ і правил безпеки та обмежень"
+    },
+    {
+      "path": "Cargo.toml",
+      "role": "Конфігурація Rust workspace із 9 крейтів ядра, UniFFI-залежностей і десктопного профілю збірки"
+    },
+    {
+      "path": "pubspec.yaml",
+      "role": "Оголошення версії застосунку (0.17.0+91), ресурсів і залежностей пакетів"
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "role": "Інженерна документація: збірка всіх платформ, кеш, офлайн-черги, HLS/fMP4 і діагностика"
+    },
+    {
+      "path": "docs/SOURCE_API.md",
+      "role": "Єдина специфікація протоколу JS-плагінів (apiVersion: 2), методів, реверс-пошуку й каналів релізу"
+    },
+    {
+      "path": "assets/public-contract.json",
+      "role": "Спільний міжплатформний контракт моделей даних і переліків"
+    },
+    {
+      "path": "assets/runtime/park_runtime.js",
+      "role": "Спільний JS-рантайм для виконання плагінів джерел у QuickJS та Node-тестовому хості"
+    },
+    {
+      "path": "assets/sources/index.json",
+      "role": "Офіційний маніфест-реєстр 102 плагінів джерел, версій і мінімальних версій застосунку"
+    },
+    {
+      "path": "native/park-ffi/src/lib.rs",
+      "role": "UniFFI-інтерфейс ядра Rust для мобільних і настільних клієнтів"
+    },
+    {
+      "path": "native/park-runtime/src/engine.rs",
+      "role": "QuickJS-рушій із контролем життєвого циклу, тайм-аутів і токенів скасування"
+    },
+    {
+      "path": "native/park-storage/src/backup/envelope.rs",
+      "role": "Криптографічний конверт шифрованих резервних копій .parkbak"
+    },
+    {
+      "path": "clients/web/DEPLOYMENT.md",
+      "role": "Інструкція розгортання self-hosted Web-версії у Docker Compose з окремим ключем шифрування"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Rust",
+      "UniFFI",
+      "QuickJS (rquickjs)",
+      "TypeScript",
+      "JavaScript (Plugins)",
+      "Kotlin / Jetpack Compose",
+      "SwiftUI",
+      "C# / WinUI 3",
+      "GTK 4 / WebKitGTK / GStreamer",
+      "Flutter (assets/version)"
+    ],
+    "runtimes": [
+      "Rust stable",
+      "Node.js 24.22.3 (Web)",
+      "JDK 17 / Android SDK 36 / NDK 28",
+      "QuickJS 0.14"
+    ],
+    "packageManagers": [
+      "Cargo",
+      "pnpm 10.33.2",
+      "Gradle 9.3.1",
+      "Dart/Flutter pub"
+    ],
+    "services": [
+      "Docker / Compose (Web self-hosted)",
+      "Caddy / HTTPS reverse proxy (optional)"
+    ],
+    "envVars": [
+      {
+        "name": "AUTH_TOKEN",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "WEB_DATA_KEY_FILE",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "WEB_SESSION_MODE",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "HOST",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "PORT",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "WEB_PORT",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DATA_DIR",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "WEB_ALLOWED_ORIGIN",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

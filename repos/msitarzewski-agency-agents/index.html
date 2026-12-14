@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>msitarzewski/agency-agents — опис функцій і архітектури</title>
+  <meta name="description" content="Каталог із 283 спеціалізованих AI-агентів у 18 дивізіонах із конвертером та інсталятором для 17 агентних середовищ, NEXUS-ранбуками й MCP-пам&#39;яттю" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="msitarzewski/agency-agents — опис функцій і архітектури" />
+  <meta property="og:description" content="Каталог із 283 спеціалізованих AI-агентів у 18 дивізіонах із конвертером та інсталятором для 17 агентних середовищ, NEXUS-ранбуками й MCP-пам&#39;яттю" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/msitarzewski-agency-agents/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/msitarzewski-agency-agents/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="msitarzewski/agency-agents — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Каталог із 283 спеціалізованих AI-агентів у 18 дивізіонах із конвертером та інсталятором для 17 агентних середовищ, NEXUS-ранбуками й MCP-пам&#39;яттю" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Каталоги агентів та мультиагентні ролі</span></div>
+      <h1>msitarzewski/agency-agents</h1>
+      <p class="lead">Каталог із 283 спеціалізованих AI-агентів у 18 дивізіонах із конвертером та інсталятором для 17 агентних середовищ, NEXUS-ранбуками й MCP-пам&#39;яттю</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Shell</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 175 447</span>
+        <span class="badge">Гілка: main @ dca2ec4</span>
+        <span class="badge">Проаналізовано: 14 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/msitarzewski/agency-agents" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://agencyagents.app" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>The Agency (`msitarzewski/agency-agents`, 175 447 ★, MIT) — структурована бібліотека з 283 вузькоспеціалізованих AI-агентів, розбитих на 18 дивізіонів (`divisions.json`: Engineering, Design, Marketing, Security, Testing, Game Development, GIS, Finance, Healthcare, Paid Media, Product, Project Management, Sales, Support, Academic, Research, Spatial Computing, Specialized). Кожен агент описується за жорстким контрактом Markdown + YAML frontmatter (роль, правила, робочі процеси, приклади результатів і метрики), детерміновано компілюється через `scripts/convert.sh` у нативні формати для 17 AI-інструментів (`tools.json`: Antigravity, Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, OpenCode, Windsurf, Aider, Qwen, ZCode, Kimi, OpenClaw, Osaurus, Hermes, Mistral Vibe, DeepSeek Harness), вибірково встановлюється через `scripts/install.sh` і доповнюється мультиагентними сценаріями NEXUS (`strategy/runbooks.json`) та інтеграцією MCP-пам&#39;яті (`integrations/mcp-memory/`).</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники, які працюють із Antigravity, Claude Code, Cursor, Codex, Gemini CLI чи Copilot</li>
+            <li>Продуктові та інженерні команди, що збирають мультиагентні воркфлоу під MVP або enterprise-фічі</li>
+            <li>Маркетологи, дизайнери, QA- та DevOps-фахівці, яким потрібні готові рольові промпти з чіткими артефактами</li>
+            <li>Творці агентних інструментів, яким потрібен уніфікований формат конвертації персон між 17 платформами</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#ai-agents</span><span class="tag">#agent-skills</span><span class="tag">#claude-code</span><span class="tag">#antigravity</span><span class="tag">#cursor</span><span class="tag">#codex</span><span class="tag">#multi-agent</span><span class="tag">#shell</span><span class="tag">#nexus</span><span class="tag">#mcp-memory</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Каталог із 283 рольових агентів у 18 дивізіонах (divisions.json)</h3>
+              </div>
+              <p>Структурована бібліотека вузькопрофільних AI-спеціалістів із чіткою ідентичністю, критичними правилами, прикладами коду та метриками успіху.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Файл `divisions.json` виступає єдиним джерелом правди для 18 дивізіонів (від 66 інженерних і 59 спеціалізованих агентів до дизайну, маркетингу, геймдеву, GIS, безпеки, фінансів і медицини), прив&#39;язуючи кожен дивізіон до мітки, Lucide-іконки та hex-кольору. Кожен агентний `.md`-файл (наприклад, `engineering/engineering-frontend-developer.md`, `design/design-whimsy-injector.md`, `testing/testing-reality-checker.md`) має YAML-frontmatter (`name`, `description`, `color`, опційно `emoji` та `vibe`) і стандартизовані секції робочих процесів.</div>
+              <ul class="clean-list">
+                <li>283 агенти у 18 дивізіонах: Engineering (66), Specialized (59), Marketing (37), Game Dev (21), GIS (13), Security (12) та інші</li>
+                <li>Єдиний JSON-реєстр divisions.json синхронізований із CI-перевіркою check-divisions.sh</li>
+                <li>Підтримка i18n-мапінгу та локалізації назв агентів у scripts/i18n/</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/divisions.json" target="_blank" rel="noreferrer">divisions.json</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/engineering/engineering-frontend-developer.md" target="_blank" rel="noreferrer">engineering/engineering-frontend-developer.md</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/engineering/engineering-backend-architect.md" target="_blank" rel="noreferrer">engineering/engineering-backend-architect.md</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/design/design-whimsy-injector.md" target="_blank" rel="noreferrer">design/design-whimsy-injector.md</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/testing/testing-reality-checker.md" target="_blank" rel="noreferrer">testing/testing-reality-checker.md</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/marketing/marketing-reddit-community-builder.md" target="_blank" rel="noreferrer">marketing/marketing-reddit-community-builder.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Детермінований конвертер для 17 агентних платформ (tools.json + scripts/convert.sh)</h3>
+              </div>
+              <p>Автоматичне перетворення одних і тих самих Markdown-персон у нативні формати 17 AI-інструментів без дублювання вихідних текстів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `tools.json` формалізує контракт кожного з 17 інструментів (`format`, `installKind`: `per-agent` / `roster` / `plugin`, шаблони шляхів для user/project scope). Скрипт `scripts/convert.sh` читає YAML-frontmatter і тіло через `scripts/lib.sh` та генерує артефакти в `integrations/&lt;tool&gt;/`: `SKILL.md` для Antigravity (`~/.gemini/config/skills/agency-&lt;slug&gt;/SKILL.md`), Osaurus і DeepSeek Harness, TOML для Codex і Mistral Vibe, `.mdc` для Cursor, `CONVENTIONS.md` для Aider, `.windsurfrules` для Windsurf, робочі простори `SOUL.md`/`AGENTS.md`/`IDENTITY.md` для OpenClaw і нативні `.md` для Claude Code, Copilot, Gemini CLI, OpenCode, Qwen та ZCode.</div>
+              <ul class="clean-list">
+                <li>17 підтримуваних інструментів із чітким контрактом рендерингу у tools.json</li>
+                <li>Підтримка per-agent файлів, об&#39;єднаних roster-індексів і зібраних плагінів</li>
+                <li>Детермінований вивід без часових міток та паралельна генерація (--parallel --jobs N)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/tools.json" target="_blank" rel="noreferrer">tools.json</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/convert.sh" target="_blank" rel="noreferrer">scripts/convert.sh</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/lib.sh" target="_blank" rel="noreferrer">scripts/lib.sh</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/integrations/antigravity/README.md" target="_blank" rel="noreferrer">integrations/antigravity/README.md</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/integrations/claude-code/README.md" target="_blank" rel="noreferrer">integrations/claude-code/README.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Інтерактивний та вибірковий інсталятор (scripts/install.sh)</h3>
+              </div>
+              <p>Автовизначення встановлених AI-інструментів, TUI-майстер і точкова інсталяція лише потрібних дивізіонів, окремих агентів або команд із ранбуків.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `scripts/install.sh` (сумісний із Bash 3.2+ на macOS, Linux і Windows Git Bash/WSL) читає перелік дивізіонів напряму з `divisions.json`, автовизначає локальні інструменти та підтримує вибіркове встановлення через `--tool`, `--division`, `--agent`, `--agents-file`, режим симлінків `--link`, `--dry-run`, `--list [tools|teams|agents]` і перевизначення шляхів через змінні середовища (`CLAUDE_CONFIG_DIR`, `CURSOR_RULES_DIR`, `GEMINI_AGENTS_DIR` тощо), а також попереджає про ліміт OpenCode (~119 агентів).</div>
+              <ul class="clean-list">
+                <li>Вибіркова установка команд: --division, --agent, --agents-file та інтерактивний майстер</li>
+                <li>Режим --link (симлінки для автооновлень) і --dry-run для безпечної перевірки плану</li>
+                <li>Доступний нативний десктопний застосунок Agency Agents (agencyagents.app / Homebrew cask)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/install.sh" target="_blank" rel="noreferrer">scripts/install.sh</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/README.md" target="_blank" rel="noreferrer">README.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">NEXUS-оркестрація, стратегічні плейбуки та машиночитні ранбуки (strategy/)</h3>
+              </div>
+              <p>Готові багатофазні сценарії координації команд агентів із фіксованими ростерами, циклами Dev↔QA і шаблонами передачі контексту.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `strategy/nexus-strategy.md` та плейбуки `phase-0-discovery.md`..`phase-4-hardening.md` визначають методику спільної роботи агентів (режими Full / Sprint / Micro), а `specialized/agents-orchestrator.md` задає автономний пайплайн `PM -&gt; ArchitectUX -&gt; [Dev &lt;-&gt; QA Loop] -&gt; Integration` із лімітом до 3 спроб на задачу. Файл `strategy/runbooks.json` зберігає машиночитні ростери сценаріїв (`startup-mvp`, `enterprise-feature`, `marketing-campaign` тощо) зі слагами агентів, які перевіряються `scripts/check-runbooks.sh` і встановлюються в один клік.</div>
+              <ul class="clean-list">
+                <li>Машиночитні ростери в strategy/runbooks.json із прив&#39;язкою до фаз активації (always, week 3+, as needed)</li>
+                <li>Автономний оркестратор із обов&#39;язковими QA-воротами й ескалацією після 3 невдалих спроб</li>
+                <li>CI-перевірка check-runbooks.sh гарантує існування кожного слага в ростерах</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/strategy/runbooks.json" target="_blank" rel="noreferrer">strategy/runbooks.json</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/strategy/nexus-strategy.md" target="_blank" rel="noreferrer">strategy/nexus-strategy.md</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/strategy/runbooks/scenario-startup-mvp.md" target="_blank" rel="noreferrer">strategy/runbooks/scenario-startup-mvp.md</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/strategy/runbooks/scenario-enterprise-feature.md" target="_blank" rel="noreferrer">strategy/runbooks/scenario-enterprise-feature.md</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/specialized/agents-orchestrator.md" target="_blank" rel="noreferrer">specialized/agents-orchestrator.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Lazy-router плагін для Hermes і шаблон інтеграції MCP-пам&#39;яті</h3>
+              </div>
+              <p>Компактний Python-плагін маршрутизації для Hermes без перевантаження контексту та стандарт підключення зовнішніх MCP-серверів пам&#39;яті.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `scripts/build-hermes-plugin.py` збирає плагін `agency-agents-router`, який зберігає весь ростер агентів у локальному JSON-індексі замість завантаження всіх 283 агентів у стартовий каталог навичок Hermes. Окремо в `integrations/mcp-memory/` (`setup.sh`, `README.md`) описано універсальний патерн підключення MCP-сервера пам&#39;яті з інструментами `remember`, `recall`, `rollback` і `search` для збереження рішень між сесіями.</div>
+              <ul class="clean-list">
+                <li>Hermes lazy-router плагін уникає роздування стартового списку скілів</li>
+                <li>Універсальний патерн підключення MCP-пам&#39;яті (remember / recall / rollback / search)</li>
+                <li>Автоматична перевірка наявності mcp.json для Claude, Cursor або проєкту</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/build-hermes-plugin.py" target="_blank" rel="noreferrer">scripts/build-hermes-plugin.py</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/integrations/mcp-memory/setup.sh" target="_blank" rel="noreferrer">integrations/mcp-memory/setup.sh</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/integrations/mcp-memory/README.md" target="_blank" rel="noreferrer">integrations/mcp-memory/README.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Суворий лінтер агентів, перевірки узгодженості та 20+ автотестів (scripts/lint-agents.sh, CI)</h3>
+              </div>
+              <p>Автоматизована валідація frontmatter, закінчень рядків, кольорів, оригінальності, ранбуків і коректності конвертації/установки в GitHub Actions.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `scripts/lint-agents.sh` перевіряє LF-закінчення рядків, валідність YAML-frontmatter (`name`, `description`, `color`), заборону folded YAML-блоків (`&gt;`), наявність рекомендованих секцій і коректність назв кольорів із `resolve_opencode_color()`. Супутні гварди `check-divisions.sh`, `check-tools.sh`, `check-runbooks.sh` та набір скриптів `scripts/test-*.sh` і `scripts/test-hermes-plugin.py` запускаються в 6 GitHub Actions workflow, підтримуючи синхронність JSON-реєстрів, скриптів і конвертованих виводів.</div>
+              <ul class="clean-list">
+                <li>Перевірка узгодженості divisions.json, tools.json і strategy/runbooks.json у CI</li>
+                <li>Понад 20 тест-скриптів для конвертації, колізій слагів, симлінків і відновлення після збоїв</li>
+                <li>Захист від CRLF і непідтримуваного folded YAML у frontmatter агентів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/lint-agents.sh" target="_blank" rel="noreferrer">scripts/lint-agents.sh</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/check-divisions.sh" target="_blank" rel="noreferrer">scripts/check-divisions.sh</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/check-tools.sh" target="_blank" rel="noreferrer">scripts/check-tools.sh</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/check-runbooks.sh" target="_blank" rel="noreferrer">scripts/check-runbooks.sh</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/test-install.sh" target="_blank" rel="noreferrer">scripts/test-install.sh</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Репозиторій побудовано за принципом «єдине джерело правди у Markdown + JSON-контракти + детермінована компіляція під цільові харнеси». 283 вихідні файли агентів розміщені в 18 каталогах-дивізіонах, зафіксованих у `divisions.json`; контракти 17 цільових AI-інструментів описано в `tools.json`, а сценарії командної роботи — у `strategy/runbooks.json`. Конвеєр на Bash/Perl (`scripts/convert.sh`, `scripts/lib.sh`) та Python (`scripts/build-hermes-plugin.py`) перетворює ті самі вихідні файли на нативні формати в `integrations/&lt;tool&gt;/`, після чого `scripts/install.sh` доставляє обраний набір агентів у локальні директорії користувача чи проєкту.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/divisions.json" target="_blank" rel="noreferrer">divisions.json</a></td><td>Єдиний реєстр 18 дивізіонів агентів (мітки, Lucide-іконки, кольори), яким керуються інсталятор, Hermes-білдер і десктопний застосунок.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/tools.json" target="_blank" rel="noreferrer">tools.json</a></td><td>Контракт 17 підтримуваних AI-інструментів (формат рендерингу, installKind, автовизначення директорій і шаблони шляхів призначення).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/convert.sh" target="_blank" rel="noreferrer">scripts/convert.sh</a></td><td>Генератор інтеграційних файлів під усі 17 інструментів у integrations/&lt;tool&gt;/ із підтримкою паралельної збірки.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/install.sh" target="_blank" rel="noreferrer">scripts/install.sh</a></td><td>Інтерактивний і скриптовий CLI-інсталятор із вибором --tool, --division, --agent, --agents-file, --link та --dry-run.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/strategy/runbooks.json" target="_blank" rel="noreferrer">strategy/runbooks.json</a></td><td>Машиночитні ростери мультиагентних команд для сценаріїв NEXUS (startup-mvp, enterprise-feature, marketing-campaign тощо).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/lint-agents.sh" target="_blank" rel="noreferrer">scripts/lint-agents.sh</a></td><td>Валідатор структури, YAML-frontmatter, кольорів та LF-форматування всіх 283 файлів агентів.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Бібліотека 283 агентів у 18 дивізіонах</strong>
+              <p style="margin-top:6px">Модульні рольові специфікації AI-спеціалістів із чіткими обов&#39;язками, артефактами й метриками якості</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/divisions.json" target="_blank" rel="noreferrer">divisions.json</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/engineering/engineering-frontend-developer.md" target="_blank" rel="noreferrer">engineering/engineering-frontend-developer.md</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/engineering/engineering-backend-architect.md" target="_blank" rel="noreferrer">engineering/engineering-backend-architect.md</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/design/design-whimsy-injector.md" target="_blank" rel="noreferrer">design/design-whimsy-injector.md</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/testing/testing-reality-checker.md" target="_blank" rel="noreferrer">testing/testing-reality-checker.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Конвеєр конвертації під 17 харнесів</strong>
+              <p style="margin-top:6px">Перетворення єдиних Markdown-файлів на SKILL.md, .mdc, TOML, CONVENTIONS.md, .windsurfrules, OpenClaw та Hermes-плагін</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/tools.json" target="_blank" rel="noreferrer">tools.json</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/convert.sh" target="_blank" rel="noreferrer">scripts/convert.sh</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/lib.sh" target="_blank" rel="noreferrer">scripts/lib.sh</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/build-hermes-plugin.py" target="_blank" rel="noreferrer">scripts/build-hermes-plugin.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Селективний інсталятор і локалізація</strong>
+              <p style="margin-top:6px">Інтерактивний TUI-майстер і пакетне встановлення за інструментом, дивізіоном, агентом або ранбуком</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/install.sh" target="_blank" rel="noreferrer">scripts/install.sh</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/i18n/localize-agents-zh.ps1" target="_blank" rel="noreferrer">scripts/i18n/localize-agents-zh.ps1</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/integrations/antigravity/README.md" target="_blank" rel="noreferrer">integrations/antigravity/README.md</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/integrations/claude-code/README.md" target="_blank" rel="noreferrer">integrations/claude-code/README.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>NEXUS-оркестрація та сценарії команд</strong>
+              <p style="margin-top:6px">Багатофазні плейбуки, ростери команд і автономний цикл Dev↔QA через AgentsOrchestrator</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/strategy/runbooks.json" target="_blank" rel="noreferrer">strategy/runbooks.json</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/strategy/nexus-strategy.md" target="_blank" rel="noreferrer">strategy/nexus-strategy.md</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/strategy/runbooks/scenario-startup-mvp.md" target="_blank" rel="noreferrer">strategy/runbooks/scenario-startup-mvp.md</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/specialized/agents-orchestrator.md" target="_blank" rel="noreferrer">specialized/agents-orchestrator.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>MCP-пам&#39;ять агентів</strong>
+              <p style="margin-top:6px">Інструкції та скрипт перевірки конфігурації для підключення persistent memory через MCP</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/integrations/mcp-memory/setup.sh" target="_blank" rel="noreferrer">integrations/mcp-memory/setup.sh</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/integrations/mcp-memory/README.md" target="_blank" rel="noreferrer">integrations/mcp-memory/README.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Лінтинг, гварди та автотести CI</strong>
+              <p style="margin-top:6px">Перевірки frontmatter, узгодженості реєстрів, колізій слагів і надійності інсталятора</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/lint-agents.sh" target="_blank" rel="noreferrer">scripts/lint-agents.sh</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/check-divisions.sh" target="_blank" rel="noreferrer">scripts/check-divisions.sh</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/check-tools.sh" target="_blank" rel="noreferrer">scripts/check-tools.sh</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/check-runbooks.sh" target="_blank" rel="noreferrer">scripts/check-runbooks.sh</a><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/test-install.sh" target="_blank" rel="noreferrer">scripts/test-install.sh</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Автор створює або оновлює Markdown-файл агента з YAML-frontmatter у відповідному каталозі дивізіону (наприклад, `engineering/` або `marketing/`).</li>
+            <li>`scripts/lint-agents.sh` і гварди (`check-divisions.sh`, `check-tools.sh`, `check-runbooks.sh`) перевіряють валідність frontmatter, кольорів, відсутність CRLF і синхронність із JSON-реєстрами.</li>
+            <li>`scripts/convert.sh` (і `scripts/build-hermes-plugin.py` для Hermes) парсить усі дивізіони та рендерить нативні формати (`SKILL.md`, `.mdc`, `.toml`, `.md`, `CONVENTIONS.md`, `.windsurfrules`, `SOUL.md`) у `integrations/&lt;tool&gt;/`.</li>
+            <li>`scripts/install.sh` (або десктопний застосунок Agency Agents) визначає встановлені інструменти та копіює чи лінкує (`--link`) обрані дивізіони, агентів або ростери з `strategy/runbooks.json` у конфігураційні директорії користувача чи проєкту.</li>
+            <li>Під час роботи в AI-інструменті користувач активує потрібного спеціаліста або оркестратора (`agents-orchestrator`) і за потреби підключає MCP-сервер пам&#39;яті (`integrations/mcp-memory/`) для збереження контексту між сесіями.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Повний ростер із 283 агентів, інструкції швидкого старту та матриця інтеграцій</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/divisions.json" target="_blank" rel="noreferrer">divisions.json</a></td><td>Канонічний JSON-довідник 18 дивізіонів агентів із мітками, іконками та кольорами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/tools.json" target="_blank" rel="noreferrer">tools.json</a></td><td>Декларативний контракт форматів рендерингу й шляхів встановлення для 17 AI-інструментів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/strategy/runbooks.json" target="_blank" rel="noreferrer">strategy/runbooks.json</a></td><td>Машиночитні ростери команд для сценаріїв NEXUS (startup-mvp, enterprise-feature тощо)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/strategy/nexus-strategy.md" target="_blank" rel="noreferrer">strategy/nexus-strategy.md</a></td><td>Методологія та стратегія багатоагентної координації NEXUS</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/convert.sh" target="_blank" rel="noreferrer">scripts/convert.sh</a></td><td>Головний конвертер Markdown-персон у формати всіх 17 підтримуваних інструментів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/install.sh" target="_blank" rel="noreferrer">scripts/install.sh</a></td><td>Інтерактивний і прапорцевий інсталятор агентів із підтримкою --division, --agent, --link та --dry-run</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/lib.sh" target="_blank" rel="noreferrer">scripts/lib.sh</a></td><td>Спільні Bash-утиліти парсингу YAML-frontmatter, слаганізації та TUI-виводу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/lint-agents.sh" target="_blank" rel="noreferrer">scripts/lint-agents.sh</a></td><td>Лінтер frontmatter, кольорів, структури секцій і закінчень рядків агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/scripts/build-hermes-plugin.py" target="_blank" rel="noreferrer">scripts/build-hermes-plugin.py</a></td><td>Генератор lazy-router плагіна agency-agents-router для Hermes з on-disk JSON-індексом</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/specialized/agents-orchestrator.md" target="_blank" rel="noreferrer">specialized/agents-orchestrator.md</a></td><td>Провідний агент-оркестратор повного пайплайна розробки з QA-циклами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/msitarzewski/agency-agents/blob/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1/integrations/mcp-memory/setup.sh" target="_blank" rel="noreferrer">integrations/mcp-memory/setup.sh</a></td><td>Скрипт перевірки та налаштування MCP-пам&#39;яті для міжсесійного контексту агентів</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Markdown + YAML Frontmatter</span> <span class="badge badge-accent" style="margin:2px">Bash (3.2+)</span> <span class="badge badge-accent" style="margin:2px">Python 3</span> <span class="badge badge-accent" style="margin:2px">JSON Schemas / Registries</span> <span class="badge badge-accent" style="margin:2px">PowerShell (i18n)</span> <span class="badge badge-accent" style="margin:2px">GitHub Actions</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Bash 3.2+ (macOS / Linux / Git Bash / WSL)</code> <code>Perl (TOML escaping)</code> <code>Python 3 (Hermes plugin &amp; tests)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>Homebrew Cask (desktop app, optional)</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Antigravity</span> <span class="badge badge-sky" style="margin:2px">Claude Code</span> <span class="badge badge-sky" style="margin:2px">Codex</span> <span class="badge badge-sky" style="margin:2px">Gemini CLI</span> <span class="badge badge-sky" style="margin:2px">Cursor</span> <span class="badge badge-sky" style="margin:2px">GitHub Copilot</span> <span class="badge badge-sky" style="margin:2px">OpenCode</span> <span class="badge badge-sky" style="margin:2px">Windsurf</span> <span class="badge badge-sky" style="margin:2px">Aider</span> <span class="badge badge-sky" style="margin:2px">Hermes</span> <span class="badge badge-sky" style="margin:2px">MCP Memory Server (optional)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>CLAUDE_CONFIG_DIR</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>COPILOT_AGENT_DIR</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>CURSOR_RULES_DIR</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>GEMINI_AGENTS_DIR</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OPENCODE_AGENTS_DIR</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>CODEX_AGENTS_DIR</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>HERMES_PLUGIN_DIR</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: msitarzewski/agency-agents (main @ dca2ec4)</span>
+      <span>Останній коміт: 3 груд. 2026 р. · Зібрано: 14 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>
