@@ -1,0 +1,412 @@
+{
+  "slug": "purpledoubled-locally-uncensored",
+  "repo": {
+    "fullName": "PurpleDoubleD/locally-uncensored",
+    "owner": "PurpleDoubleD",
+    "name": "locally-uncensored",
+    "url": "https://github.com/PurpleDoubleD/locally-uncensored",
+    "homepage": "https://locallyuncensored.com",
+    "description": "The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required.",
+    "language": "TypeScript",
+    "license": "AGPL-3.0",
+    "stars": 9177,
+    "topics": [
+      "agent",
+      "ai-chat",
+      "ai-studio",
+      "all-in-one",
+      "coding-agent",
+      "desktop-app",
+      "flux",
+      "image-generation",
+      "linux",
+      "llm",
+      "local-ai",
+      "local-llm",
+      "open-source",
+      "privacy",
+      "self-hosted",
+      "stable-diffusion",
+      "uncensored",
+      "uncensored-ai",
+      "video-generation",
+      "windows"
+    ],
+    "defaultBranch": "master",
+    "commit": "b535fbfd5212b80448679696bb3f177ba429bf04",
+    "pushedAt": "2026-12-15T05:42:40Z",
+    "analyzedAt": "2026-12-15T13:15:00.000Z"
+  },
+  "summary": {
+    "headline": "Універсальна локальна AI-студія v3.1.8 (Tauri v2 + Rust + React 19) для Windows, Linux, macOS Apple Silicon (Beta) і мобільних: чат з abliterated і мейнстримними LLM, агент кодування з hunk-рев'ю й `.lurules`, агентний режим із MCP, Watchers і Computer Control (Beta), локальний Voice (Pipecat + Whisper/Parakeet + Pocket TTS), генерація зображень/відео/музики/3D (ComfyUI + MLX) та шифрований віддалений доступ із телефона",
+    "overview": "`PurpleDoubleD/locally-uncensored` (AGPL-3.0, 9 177 ★, v3.1.8, Tauri v2, Rust 1.95+, React 19, Vite 8, Tailwind CSS 4) об'єднує повний набір AI-інструментів в одному десктопному та мобільному додатку без Docker, ручних YAML-конфігів і термінала. Проєкт постачається з власним `LU Engine` (`llama.cpp` під Vulkan/CUDA/Metal та мобільний in-process рушій), а також автоматично виявляє 12 зовнішніх рушіїв (Ollama, LM Studio, Jan, GPT4All, KoboldCpp, llama.cpp, vLLM, LocalAI, text-generation-webui, TabbyAPI, Aphrodite, SGLang) і вміє відкривати OpenAI-сумісний Local API (`:8129`). Інтерфейс складається з чотирьох ключових вкладок — **Chat**, **Create**, **Code**, **Agent** — доповнених локальним **Voice (Beta)**, **Computer control (Beta)**, Windows-пісочницею (Beta), опціональним хмарним перемикачем **LU Labs Cloud** та зашифрованим віддаленим доступом із телефона через LAN або Cloudflare Tunnel.",
+    "category": "AI агенти",
+    "subcategory": "Універсальна локальна AI-студія: чат, агент кодування, генерація медіа, голос і керування ПК",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Користувачі, яким потрібна офлайн AI-студія формату «встановив і працює» на Windows, Linux або macOS без Docker, YAML і налаштування через термінал",
+      "Розробники, що застосовують локального агента кодування з hunk-рев'ю дифу, `.lurules`, MCP та локальним OpenAI-сумісним API (`:8129`)",
+      "Креатори контенту, які генерують зображення (SDXL, FLUX.2, Qwen-Image 2.1), відео (Wan 2.1/2.2, HunyuanVideo, LTX Video 2.3), музику (ACE Step 1.5), 3D і тренують Character LoRA без ручного збирання графів ComfyUI",
+      "Власники смартфонів (Android / iOS), що підключаються до домашнього ПК через QR-спарювання або запускають компактні LLM офлайн на пристрої"
+    ],
+    "tags": [
+      "local-ai",
+      "tauri",
+      "coding-agent",
+      "mcp",
+      "comfyui",
+      "mlx",
+      "voice-ai",
+      "computer-use",
+      "llama-cpp",
+      "ollama",
+      "video-generation",
+      "image-generation"
+    ]
+  },
+  "features": [
+    {
+      "name": "Мультирушійний чат, вбудований `LU Engine`, планування VRAM і локальний OpenAI API",
+      "summary": "Автоматично підключається до 12 локальних LLM-рушіїв або запускає вбудований `LU Engine` з оцінкою VRAM і OpenAI-сумісним API.",
+      "howItWorks": "Модуль `src/lib/backend-detector.ts` знаходить уже встановлені рушії (Ollama, LM Studio, Jan, llama.cpp, vLLM, SGLang тощо), а за їх відсутності розгортає вбудований `LU Engine` (`src-tauri/src/commands/engine.rs` під Vulkan/CUDA/Metal) або мобільний in-process `llama-cpp-2` (`engine_inproc.rs`). Менеджер моделей оцінює помістимість квантів у відеопам'ять (`vram_plan.rs`, `vram_room.rs`), підтримує abliterated-моделі без відмов (`abliterate/mod.rs`), мультимодальний ввід (включно з HEIC), RAG за локальними документами, пам'ять, персони, згортання історії, імпорт чатів із ChatGPT/Claude/Gemini, порівняння та бенчмарк (`benchmark-run.ts`) і експонує локальний OpenAI-сумісний API на порту `8129` (`local_api.rs`).",
+      "files": [
+        "src/lib/backend-detector.ts",
+        "src-tauri/src/commands/engine.rs",
+        "src-tauri/src/commands/engine_inproc.rs",
+        "src-tauri/src/commands/local_api.rs",
+        "src-tauri/src/commands/vram_plan.rs",
+        "src-tauri/src/commands/vram_room.rs",
+        "src-tauri/src/commands/abliterate/mod.rs",
+        "src/lib/benchmark-run.ts"
+      ],
+      "highlights": [
+        "Автодетект 12 локальних LLM-бекендів без дублювання моделей та власний `LU Engine` із коробки",
+        "Планувальник VRAM (`vram_plan.rs`) і підтримка abliterated / Heretic моделей",
+        "Локальний OpenAI-сумісний API на `:8129` із токеном для зовнішніх інструментів кодування"
+      ]
+    },
+    {
+      "name": "Coding Agent із мапою репозиторію, поблоковим diff-рев'ю, `.lurules` і відкатом",
+      "summary": "Будує карту кодової бази, показує diff по ханках перед застосуванням і підтримує інтерактивне перенаправлення та чекпоінти.",
+      "howItWorks": "Оновлений у v3.1.0 агент кодування створює компактну мапу репозиторію (`src-tauri/src/commands/repo_map.rs`), працює в режимах Ask, Plan або Bypass для кожної розмови та дотримується проєктних інструкцій `.lurules`. Перед записом змін користувач бачить diff із рев'ю окремих ханків (`src-tauri/src/commands/agent.rs`), може скоригувати запущену задачу на льоту, запустити тести з аналізом збоїв, скористатися типізованими git-інструментами та відкотити файли й стан діалогу через систему чекпоінтів і запобіжників циклу (`src/lib/agent-core/checkpoints.ts`, `src/lib/agent-loop-guard.ts`, `agent-approval-policy.ts`, `agent-tasks.ts`).",
+      "files": [
+        "src-tauri/src/commands/repo_map.rs",
+        "src-tauri/src/commands/agent.rs",
+        "src/lib/agent-core/checkpoints.ts",
+        "src/lib/agent-loop-guard.ts",
+        "src/lib/agent-approval-policy.ts",
+        "src/lib/agent-tasks.ts"
+      ],
+      "highlights": [
+        "Поблокове hunk-рев'ю коду, проєктні правила `.lurules` і режими Ask / Plan / Bypass",
+        "Чекпоінти для синхронного відкату файлів та історії діалогу (`checkpoints.ts`)",
+        "Мапа репозиторію й захист від нескінченних циклів агента (`agent-loop-guard.ts`)"
+      ]
+    },
+    {
+      "name": "Автономний Agent Mode, MCP, Watchers, Computer Control і Windows Sandbox (Beta)",
+      "summary": "Поєднує інструментальні виклики, stdio MCP-сервери, планувальник завдань Watchers і контрольоване керування екраном ПК.",
+      "howItWorks": "Вкладка Agent надає моделі вебпошук із читанням сторінок і цитуванням джерел (`search.rs`, `web_research.rs`), файлову систему, shell, браузерну автоматизацію (`browser.rs`), інтеграцію сторонніх stdio MCP-серверів (`mcp_stdio.rs`), фонових субагентів, періодичні завдання Watchers (`src-tauri/src/watchers.rs`, `src/lib/watchers/runner.ts`) та бета-пісочницю Windows (`agent_sandbox.rs`, `agent_sandbox_win.rs`). Бета-модуль **Computer control** (`COMPUTER-CONTROL.md`, `src-tauri/src/commands/computer.rs`, `src/lib/computer/screen-data.ts`) дозволяє моделі бачити екран або дерево UI-елементів і діяти мишею/клавіатурою лише після кліку **Allow**, із фіксованою забороною на термінали, менеджери паролів, вікна адміністратора й поля паролів, паузою від руху миші та екстреною зупинкою `Ctrl+Alt+Esc`.",
+      "files": [
+        "COMPUTER-CONTROL.md",
+        "src-tauri/src/commands/computer.rs",
+        "src/lib/computer/screen-data.ts",
+        "src-tauri/src/commands/mcp_stdio.rs",
+        "src-tauri/src/commands/browser.rs",
+        "src-tauri/src/commands/search.rs",
+        "src-tauri/src/commands/web_research.rs",
+        "src-tauri/src/watchers.rs",
+        "src/lib/watchers/runner.ts",
+        "src-tauri/src/agent_approval.rs",
+        "src-tauri/src/agent_sandbox.rs",
+        "src-tauri/src/agent_sandbox_win.rs"
+      ],
+      "highlights": [
+        "Підключення власних stdio MCP-серверів (`mcp_stdio.rs`) і фонових агентів із воротами дозволів (`agent_approval.rs`)",
+        "Планувальник задач Watchers за розкладом (`watchers.rs`) і бета-пісочниця на Windows (`agent_sandbox_win.rs`)",
+        "Computer control із суворим списком недоторканних вікон і захистом паролів (`COMPUTER-CONTROL.md`)"
+      ]
+    },
+    {
+      "name": "Студія Create: зображення, відео, музика, 3D і Character Studio без графів ComfyUI",
+      "summary": "Повний мультимедійний конвеєр поверх автоматично керованого ComfyUI (Windows/Linux) або нативного MLX (macOS).",
+      "howItWorks": "На Windows і Linux додаток сам встановлює, запускає, оновлює та відновлює ComfyUI (`comfy_ws.rs`, `comfy_folders.rs`, `src/lib/built-in-workflows.ts`), а на Apple Silicon macOS використовує нативний бекенд MLX/mflux (`mlx.rs`, `image_mflux.rs`, `mlx_train.rs`). Студія підтримує генерацію та редагування зображень (SDXL, FLUX.2, Qwen-Image 2.1), відео та Scene-to-Video (Wan 2.1/2.2, HunyuanVideo, LTX Video 2.3, FramePack F1 у `video.rs`), музику на ACE Step 1.5 (`music.rs`), 3D-генерацію (`mesh3d.rs`), стек LoRA зі слайдерами сили та **Character Studio** (`trainer.rs`, `src/lib/create/character-lora.ts`) для локального навчання LoRA-персонажів і поєднання 2–3 персонажів в одному кадрі.",
+      "files": [
+        "src-tauri/src/commands/comfy_ws.rs",
+        "src-tauri/src/commands/comfy_folders.rs",
+        "src-tauri/src/commands/video.rs",
+        "src-tauri/src/commands/music.rs",
+        "src-tauri/src/commands/mesh3d.rs",
+        "src-tauri/src/commands/trainer.rs",
+        "src-tauri/src/commands/mlx.rs",
+        "src-tauri/src/commands/image_mflux.rs",
+        "src-tauri/src/commands/mlx_train.rs",
+        "src/lib/built-in-workflows.ts",
+        "src/lib/create/character-lora.ts"
+      ],
+      "highlights": [
+        "Керований ComfyUI на Windows/Linux та нативний MLX на Apple Silicon без ручного збирання вузлів",
+        "Повний спектр медіа: текст-у-зображення, інпейнтинг, Scene-to-Video, музика ACE Step і 3D-моделі",
+        "Character Studio: локальне тренування LoRA на відеокарті та мультиперсональні сцени"
+      ]
+    },
+    {
+      "name": "Локальний Voice (Beta): діалог голосом із перебиванням, Whisper/Parakeet і Pocket TTS",
+      "summary": "Забезпечує офлайн-розмову голосом із вибраною чат-моделлю, підтримкою інструментів і швидким перебиванням.",
+      "howItWorks": "Голосовий контур (`VOICE.md`, `src-tauri/src/commands/voice_loop.rs`, `whisper.rs`, `parakeet.rs`, `tts.rs`, `src/lib/voice/commands.ts`) поєднує Pipecat (`@pipecat-ai/client-js`), приватний керований Python-рантайм із розпізнаванням мовлення faster-whisper та Parakeet і синтез 15 локальними англійськими голосами (Pocket TTS / Piper). Реалізовано перебивання мовлення користувачем (зупинка озвучення за 0.45–0.62 с), 60-секундне буферизування запиту під час завантаження рушія, обмеження довжини блоку мислення та вибір області дії агентних інструментів (`Workspace only` або `Whole computer`).",
+      "files": [
+        "VOICE.md",
+        "src-tauri/src/commands/voice_loop.rs",
+        "src-tauri/src/commands/whisper.rs",
+        "src-tauri/src/commands/parakeet.rs",
+        "src-tauri/src/commands/tts.rs",
+        "src/lib/voice/commands.ts"
+      ],
+      "highlights": [
+        "Повністю локальний цикл STT (faster-whisper / Parakeet) + LLM + TTS (15 голосів Pocket TTS)",
+        "Миттєве перебивання відповіді голосом і буферизація мови під час старту сесії",
+        "Суворе обмеження інструментів голосом до `Workspace only` або `Whole computer` з кліком підтвердження"
+      ]
+    },
+    {
+      "name": "Віддалений доступ (LAN + Cloudflare Tunnel), Noise-шифрування та мобільний додаток",
+      "summary": "Дозволяє керувати домашнім ПК зі смартфона або запускати компактні моделі локально на Android/iOS.",
+      "howItWorks": "Вбудований Axum-сервер (`src-tauri/src/commands/remote.rs`, `remote_sealed.rs`, `remote_voice.rs`) захищає віддалений канал за протоколом Noise (`src-tauri/src/remote_seal.rs` на X25519 + HKDF + ChaCha20-Poly1305) і 6-значним кодом спарювання через QR-код, працюючи напряму в домашній Wi-Fi мережі (`:11435`) або через Cloudflare Tunnel. Мобільний інтерфейс (`src/mobile/MobileRoot.tsx`, `src-tauri/src/android_entry.rs`, Android APK та iOS) підтримує як офлайн-чат із локальним `engine_inproc.rs` та RAG за документами на телефоні, так і підключення до ПК або опціональної хмари LU Cloud.",
+      "files": [
+        "src-tauri/src/commands/remote.rs",
+        "src-tauri/src/commands/remote_sealed.rs",
+        "src-tauri/src/commands/remote_voice.rs",
+        "src-tauri/src/remote_seal.rs",
+        "src-tauri/src/android_entry.rs",
+        "src/mobile/MobileRoot.tsx",
+        "dev-server/index.ts",
+        "dev-server/routes.ts"
+      ],
+      "highlights": [
+        "Шифрований канал `remote_seal.rs` (Noise / X25519 / ChaCha20-Poly1305) із QR-спарюванням і контролем підключених пристроїв",
+        "Автономний мобільний клієнт Android/iOS з офлайн `llama-cpp-2` інференсом на пристрої",
+        "Гібридний режим: безплатна локальна робота плюс опціональний перемикач LU Labs Cloud"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Кросплатформний додаток на Tauri v2, де єдиний Rust-крейт `locally_uncensored_lib` (`src-tauri/`) обслуговує Windows/Linux/macOS десктоп, мобільні таргети Android/iOS (`android_entry.rs`, `engine_inproc.rs`), вебсервер віддаленого доступу на Axum із Noise-шифруванням, OpenAI-сумісний Local API та оркестрацію зовнішніх і приватних рушіїв (`LU Engine`, 12 LLM-бекендів, ComfyUI, MLX, Whisper/Parakeet/Pocket TTS), а інтерфейс на React 19 + TypeScript + Tailwind CSS 4 + Zustand (`src/`) реалізує режими Chat, Create, Code, Agent, Voice і мобільний корінь `MobileRoot`.",
+    "entryPoints": [
+      {
+        "path": "src/main.tsx",
+        "role": "Точка входу React 19 фронтенду та вибору десктопного або мобільного інтерфейсу"
+      },
+      {
+        "path": "src/App.tsx",
+        "role": "Кореневий компонент десктоп-студії (Chat, Create, Code, Agent, Voice, Settings)"
+      },
+      {
+        "path": "src/mobile/MobileRoot.tsx",
+        "role": "Мобільний інтерфейс Android/iOS з офлайн-моделями та підключенням до ПК"
+      },
+      {
+        "path": "src-tauri/src/main.rs",
+        "role": "Десктопний виконуваний файл Tauri v2, що запускає `locally_uncensored_lib`"
+      },
+      {
+        "path": "src-tauri/src/lib.rs",
+        "role": "Ядро бекенду Rust: ініціалізація стану, трей, локальні рушії, команди Tauri й безпека"
+      },
+      {
+        "path": "src-tauri/src/android_entry.rs",
+        "role": "Мобільна точка входу для Android-збірки з внутрішньопроцесним інференсом"
+      },
+      {
+        "path": "dev-server/index.ts",
+        "role": "Локальний сервер розробки для тестування вебклієнта поза оболонкою Tauri"
+      }
+    ],
+    "components": [
+      {
+        "name": "React 19 Frontend & Mobile UI (src/)",
+        "role": "Реалізує робочі поверхні Chat, Create, Code, Agent, Voice, рендеринг формул/коду/3D (KaTeX, Three.js, PDF.js) та мобільний UI",
+        "files": [
+          "package.json",
+          "src/main.tsx",
+          "src/App.tsx",
+          "src/mobile/MobileRoot.tsx",
+          "src/lib/backend-detector.ts",
+          "src/lib/benchmark-run.ts"
+        ]
+      },
+      {
+        "name": "Tauri v2 Rust Core, LLM Engines & Local API",
+        "role": "Виявляє або запускає `LU Engine` / мобільний `llama-cpp-2`, планує VRAM і піднімає OpenAI-сумісний Local API (`:8129`)",
+        "files": [
+          "src-tauri/Cargo.toml",
+          "src-tauri/src/lib.rs",
+          "src-tauri/src/state.rs",
+          "src-tauri/src/commands/engine.rs",
+          "src-tauri/src/commands/engine_inproc.rs",
+          "src-tauri/src/commands/local_api.rs",
+          "src-tauri/src/commands/vram_plan.rs",
+          "src-tauri/src/commands/abliterate/mod.rs"
+        ]
+      },
+      {
+        "name": "Coding Agent, MCP, Watchers & Computer Control",
+        "role": "Забезпечує мапу репозиторію, diff-чекпоінти, stdio MCP, фонові Watchers, Windows-пісочницю й контрольоване керування ПК",
+        "files": [
+          "COMPUTER-CONTROL.md",
+          "src-tauri/src/commands/repo_map.rs",
+          "src-tauri/src/commands/agent.rs",
+          "src-tauri/src/commands/mcp_stdio.rs",
+          "src-tauri/src/commands/computer.rs",
+          "src-tauri/src/commands/browser.rs",
+          "src-tauri/src/commands/search.rs",
+          "src-tauri/src/watchers.rs",
+          "src-tauri/src/agent_approval.rs",
+          "src-tauri/src/agent_sandbox_win.rs",
+          "src/lib/agent-core/checkpoints.ts",
+          "src/lib/agent-loop-guard.ts"
+        ]
+      },
+      {
+        "name": "Create Studio: ComfyUI, MLX, Video, Music, 3D & LoRA Trainer",
+        "role": "Керує вбудованими пайплайнами зображень, відео, музики ACE Step, 3D-мешів і локального тренування LoRA на ComfyUI та MLX",
+        "files": [
+          "src-tauri/src/commands/comfy_ws.rs",
+          "src-tauri/src/commands/comfy_folders.rs",
+          "src-tauri/src/commands/video.rs",
+          "src-tauri/src/commands/music.rs",
+          "src-tauri/src/commands/mesh3d.rs",
+          "src-tauri/src/commands/trainer.rs",
+          "src-tauri/src/commands/mlx.rs",
+          "src-tauri/src/commands/image_mflux.rs",
+          "src-tauri/src/commands/mlx_train.rs",
+          "src/lib/built-in-workflows.ts",
+          "src/lib/create/character-lora.ts"
+        ]
+      },
+      {
+        "name": "Voice Engine & Sealed Remote Access",
+        "role": "Оркеструє локальний Pipecat + Whisper/Parakeet + Pocket TTS голосовий цикл і шифрований Axum/Noise канал для телефона",
+        "files": [
+          "VOICE.md",
+          "src-tauri/src/commands/voice_loop.rs",
+          "src-tauri/src/commands/whisper.rs",
+          "src-tauri/src/commands/parakeet.rs",
+          "src-tauri/src/commands/tts.rs",
+          "src-tauri/src/commands/remote.rs",
+          "src-tauri/src/commands/remote_sealed.rs",
+          "src-tauri/src/remote_seal.rs"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. На старті Tauri v2 (`src-tauri/src/lib.rs`) і React UI (`src/App.tsx`) перевіряють локальне залізо та наявні рушії (`backend-detector.ts`, `vram_plan.rs`), піднімаючи або підключаючи `LU Engine` / Ollama / LM Studio чи мобільний `engine_inproc.rs`.",
+      "2. У режимах **Chat**, **Code** і **Agent** запити проходять через систему дозволів і захисних воріт (`agent_approval.rs`, `agent-loop-guard.ts`, `agent_sandbox_win.rs`), підключаючи за потреби карту репозиторію (`repo_map.rs`), вебпошук (`web_research.rs`), stdio MCP (`mcp_stdio.rs`) або Computer control (`computer.rs`).",
+      "3. У студії **Create** параметри форми й стеку LoRA транслюються у готові пайплайни (`built-in-workflows.ts`) та передаються по WebSocket у керований ComfyUI (`comfy_ws.rs`) або нативний MLX (`mlx.rs`, `image_mflux.rs`), а результати зберігаються в локальній галереї.",
+      "4. У режимі **Voice** (`voice_loop.rs`) мікрофонний потік передається в Pipecat + faster-whisper/Parakeet, відповідь вибраної LLM розбивається на речення без озвучення блоку мислення та синтезується локальним Pocket TTS / Piper із можливістю перебивання.",
+      "5. Для роботи зі смартфона Axum-сервер (`remote.rs`) встановлює сесію за QR-кодом і 6-значним паролем із Noise-шифруванням (`remote_seal.rs`) по домашньому Wi-Fi або Cloudflare Tunnel, синхронізуючи чати, голос і генерацію в `MobileRoot.tsx`."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Огляд можливостей v3.1.8, матриця порівняння, рекомендовані моделі й архітектура локального й мобільного режимів"
+    },
+    {
+      "path": "package.json",
+      "role": "Маніфест фронтенду React 19, Vite 8, Tailwind CSS 4, Pipecat, Three.js, PDF.js та тестів Vitest/Playwright"
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "role": "Конфігурація Rust-ядра Tauri v2 (Axum, Noise/ring, llama-cpp-2 для Android/iOS, системна телеметрія та sandbox-фічі)"
+    },
+    {
+      "path": "src/App.tsx",
+      "role": "Головна оболонка інтерфейсу з перемиканням вкладок Chat, Create, Code, Agent, Voice і хмарного режиму"
+    },
+    {
+      "path": "src/mobile/MobileRoot.tsx",
+      "role": "Кореневий компонент мобільного додатка для локального інференсу та віддаленого керування ПК"
+    },
+    {
+      "path": "src-tauri/src/lib.rs",
+      "role": "Центральна ініціалізація Rust-бекенду, команд Tauri, системного трею й життєвого циклу сервісів"
+    },
+    {
+      "path": "src-tauri/src/commands/engine.rs",
+      "role": "Керування вбудованим `LU Engine` (`llama.cpp`) і локальними LLM-моделями"
+    },
+    {
+      "path": "src-tauri/src/commands/local_api.rs",
+      "role": "OpenAI-сумісний Local API сервер (`:8129`) з токен-автентифікацією для сторонніх інструментів"
+    },
+    {
+      "path": "src-tauri/src/commands/agent.rs",
+      "role": "Виконання агентного й coding-циклу з контролем дозволів, інструментів та дифу"
+    },
+    {
+      "path": "src-tauri/src/commands/mcp_stdio.rs",
+      "role": "Клієнт зовнішніх stdio MCP-серверів для розширення інструментів агента"
+    },
+    {
+      "path": "src-tauri/src/commands/comfy_ws.rs",
+      "role": "WebSocket-міст до автоматично керованого ComfyUI для генерації зображень, відео й музики"
+    },
+    {
+      "path": "src-tauri/src/commands/trainer.rs",
+      "role": "Пайплайн локального тренування LoRA персонажів (Character Studio)"
+    },
+    {
+      "path": "src-tauri/src/commands/voice_loop.rs",
+      "role": "Оркестратор локального голосового циклу (STT, turn-taking, перебивання та TTS)"
+    },
+    {
+      "path": "src-tauri/src/remote_seal.rs",
+      "role": "Наскрізне шифрування каналу віддаленого доступу на протоколі Noise (X25519 + ChaCha20-Poly1305)"
+    },
+    {
+      "path": "VOICE.md",
+      "role": "Детальний опис архітектури, обмежень безпеки та бенчмарків голосового режиму"
+    },
+    {
+      "path": "COMPUTER-CONTROL.md",
+      "role": "Специфікація бета-режиму Computer control із правилами підтвердження дій і списком заблокованих програм"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Tauri v2 + Rust (1.95+, Axum, Tokio, Noise/ring, llama-cpp-2 для мобільних)",
+      "React 19 + TypeScript 5.9 + Tailwind CSS 4 + Vite 8 + Zustand",
+      "Three.js + React Three Fiber + MediaPipe (3D-інструменти та візуальні задачі)",
+      "ComfyUI (Windows/Linux) та Apple MLX / mflux (macOS Apple Silicon)",
+      "Pipecat + faster-whisper + Parakeet + Piper / Pocket TTS (офлайн голос)",
+      "MCP (stdio), OpenAI-сумісний Local API, Cloudflare Tunnel"
+    ],
+    "runtimes": [
+      "Node.js >=22",
+      "Rust 1.95+",
+      "Python (керований приватний venv для ComfyUI / MLX / Voice)"
+    ],
+    "packageManagers": [
+      "npm",
+      "Cargo"
+    ],
+    "services": [
+      "LU Engine (`llama.cpp` Vulkan/CUDA/Metal) або 12 зовнішніх рушіїв (Ollama, LM Studio, vLLM тощо)",
+      "ComfyUI (автоматично керований локально)",
+      "Cloudflare Tunnel (опційно)",
+      "LU Labs Cloud (опційно)"
+    ],
+    "envVars": [
+      {
+        "name": "VITE_LU_BUILD_TARGET",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "LU_LOG_FORMAT",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

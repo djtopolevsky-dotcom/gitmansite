@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RinDig/icm-architect — опис функцій і архітектури</title>
+  <meta name="description" content="Agent Skill за методологією ICM (Interpretable Context Methodology): перетворює процес, ідею чи наявну теку/репозиторій на робочий простір, де структура папок і markdown-контракти замінюють код оркестрації мультиагентних фреймворків." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="RinDig/icm-architect — опис функцій і архітектури" />
+  <meta property="og:description" content="Agent Skill за методологією ICM (Interpretable Context Methodology): перетворює процес, ідею чи наявну теку/репозиторій на робочий простір, де структура папок і markdown-контракти замінюють код оркестрації мультиагентних фреймворків." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/rindig-icm-architect/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/rindig-icm-architect/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RinDig/icm-architect — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Agent Skill за методологією ICM (Interpretable Context Methodology): перетворює процес, ідею чи наявну теку/репозиторій на робочий простір, де структура папок і markdown-контракти замінюють код оркестрації мультиагентних фреймворків." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Скіл архітектури робочих просторів для агентів (folder structure as agent architecture)</span></div>
+      <h1>RinDig/icm-architect</h1>
+      <p class="lead">Agent Skill за методологією ICM (Interpretable Context Methodology): перетворює процес, ідею чи наявну теку/репозиторій на робочий простір, де структура папок і markdown-контракти замінюють код оркестрації мультиагентних фреймворків.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 12 565</span>
+        <span class="badge">Гілка: main @ 8bc2f56</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/RinDig/icm-architect" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>RinDig/icm-architect — скіл у відкритому форматі Agent Skills (`SKILL.md`), що працює в Codex, Gemini CLI, Hermes Agent, Claude Code, Cursor, GitHub Copilot та будь-якій моделі, яка читає файли. Він реалізує ICM (Van Clief &amp; McDermott, arXiv:2603.16021): нумеровані теки задають послідовність, ієрархія — область контексту, а прості markdown-файли — стан, тож один агент, читаючи потрібні файли в потрібний момент, виконує роботу мультиагентної системи. Скіл має два режими — Build (витягує стадії й перевірки з опису роботи) та Restructure (аудит, класифікація файлів, карта міграції з погодженням), п&#39;ять форм робочих просторів, шаблони та чотири необов&#39;язкові Python-скрипти на стандартній бібліотеці для перевірки посилань, індексації, візуалізації графа й верифікації цитат.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Користувачі AI-агентів кодингу (Claude Code, Codex, Gemini CLI, Cursor, Copilot), які хочуть структурувати повторювану роботу</li>
+            <li>Команди, що будують «другий мозок», командну базу знань або контекстну карту організації</li>
+            <li>Автори лекцій, сценаріїв і документації, які збирають матеріал із транскриптів та досліджень</li>
+            <li>Інженери, яким потрібно провести аудит і реструктуризацію хаотичного репозиторію чи Obsidian-сховища</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#agent-skills</span><span class="tag">#icm</span><span class="tag">#context-engineering</span><span class="tag">#workspace-architecture</span><span class="tag">#markdown</span><span class="tag">#claude-code</span><span class="tag">#codex</span><span class="tag">#gemini-cli</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Десять інваріантів ICM: структура папок як архітектура агента</h3>
+              </div>
+              <p>Набір правил за замовчуванням, які перетворюють теку на самодокументовану систему без коду оркестрації.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `SKILL.md` фіксує десять інваріантів: одна тека — одна задача; маленький стабільний `AGENTS.md` (до ~60 рядків, лише маршрутизація); нумерація `01_`, `02_` задає порядок; кожна робоча тека має контракт `CONTEXT.md` (входи, процес, виходи, перевірка); розділення «фабрики» (стабільні правила, схеми, шаблони) і «продукту» (артефакти кожного запуску); кожен крок завершується перевіркою з файлом `check.md` (`pass` або `fail: &lt;why&gt;`); крок читає лише потрібне (до ~8 000 токенів); markdown + YAML frontmatter з відносними посиланнями; статус живе на диску; нова робота — копія шаблону з `_templates/`. Порушувати інваріант можна свідомо, записавши причину в найближчий `CONTEXT.md` або `AGENTS.md`.</div>
+              <ul class="clean-list">
+                <li>Один агент, що читає правильні файли в правильний момент, замінює мультиагентний фреймворк</li>
+                <li>Обмеження контексту кроку ~8 000 токенів: «запобігати, а не стискати»</li>
+                <li>Вендор-незалежність: `AGENTS.md` як вхідний файл, для інших клієнтів — однорядковий вказівник замість копії</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/references/core.md" target="_blank" rel="noreferrer">references/core.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/entry.md" target="_blank" rel="noreferrer">assets/templates/entry.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/stage-CONTEXT.md" target="_blank" rel="noreferrer">assets/templates/stage-CONTEXT.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/CONTEXT.md" target="_blank" rel="noreferrer">assets/templates/CONTEXT.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Режим Build: витягування структури з діалогу</h3>
+              </div>
+              <p>Скіл ставить уточнювальні питання про повторювану одиницю роботи, зупинки й перевірки та будує найменший робочий простір, що її несе.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Агент питає: яка повторювана одиниця роботи (епізод, клієнт, звіт), як проходить один запуск від початку до кінця, де людина зупиняється на перевірку, що лишається незмінним щоразу (голос, правила, бренд, схема), а що нове, і як виглядає «готово». Паузи стають межами стадій, «я завжди перевіряю X перед Y» — перевірками, «має звучати як Z» — довідковими матеріалами фабрики. Далі за `references/forms.md` обирається форма, з `assets/templates/` копіюються стартові файли, пишуться контракти та виконується walk test. Скіл прямо застерігає від надлишкової структури: якщо задача вміщується в один збережений промпт, робочий простір не будується.</div>
+              <ul class="clean-list">
+                <li>Структура виявляється з того, як людина описує свою роботу, а не нав&#39;язується</li>
+                <li>Три реальні стадії краще за сім уявних: без порожніх «misc» тек і спекулятивної глибини</li>
+                <li>Драбина ускладнення: чат → збережений промпт/скіл → теки й один агент</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/references/forms.md" target="_blank" rel="noreferrer">references/forms.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/entry.md" target="_blank" rel="noreferrer">assets/templates/entry.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/questionnaire.md" target="_blank" rel="noreferrer">assets/templates/questionnaire.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/stage-CONTEXT.md" target="_blank" rel="noreferrer">assets/templates/stage-CONTEXT.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Режим Restructure: аудит, класифікація та безпечна міграція</h3>
+              </div>
+              <p>Перетворення наявної теки, репозиторію чи сховища на ICM-структуру через інвентаризацію, класифікацію ролей файлів і погоджену карту міграції.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Спершу дерево інвентаризується без жодних переміщень. Кожен файл класифікується в одну з п&#39;яти ролей: Catalog (маршрутизація, стає `AGENTS.md` чи індексом), Contract (стає `CONTEXT.md`), Factory (стабільні довідки в `_shared/`), Product (артефакти запусків) або Dead (пропонується в `_archive/`, ніколи не видаляється). Перед будь-яким переміщенням шукаються всі посилання на файл — у теці, через `../`, симлінки та зовнішніх споживачів, про яких питають власника. Міграція йде за схемою «копіювати → перевірити паритет (кількість файлів і хеш вмісту) → видалити», з перевіркою колізій регістру імен на Windows і macOS (наприклад, `context.md` проти `CONTEXT.md`).</div>
+              <ul class="clean-list">
+                <li>П&#39;ять ролей файлів: catalog / contract / factory / product / dead</li>
+                <li>Обов&#39;язкове погодження цільового дерева й карти міграції перед будь-якими змінами</li>
+                <li>Захист від тихого перезапису через колізії регістру на нечутливих до регістру файлових системах</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/references/core.md" target="_blank" rel="noreferrer">references/core.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/references/system-map.md" target="_blank" rel="noreferrer">references/system-map.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/scripts/links.py" target="_blank" rel="noreferrer">scripts/links.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Три примітиви та п&#39;ять форм робочих просторів</h3>
+              </div>
+              <p>Будь-який ICM складається з послідовності, полиці та каталогу; форми — це рецепти над ними, що вкладаються одна в одну.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Примітиви: Sequence (нумеровані теки, де `output/` кроку є входом наступного), Shelf (тека однотипних файлів з одного шаблону) і Catalog (маленький файл, що вказує вниз і не зберігає вмісту). Форми: Pipeline (ті самі кроки повторюються з результатом щоразу), Record library (записи з рядком статусу — людина, клієнт, сесія), Knowledge bundle (пов&#39;язані нотатки; варіант із джерел будується з транскриптів і досліджень), Context map (команди, процеси й дані організації, пов&#39;язані через `consumes:` / `produces:`) і System map (іменники й дієслова дерева плюс індекс впливу для подальших правок агентами). Для кожної форми є шаблони: `context-map-node.md`, `context-map-schema.md`, `object.md`, `process.md`, `concept.md`, `source.md`, `claim.md`, `plan.md`, `bundle-schema.md`.</div>
+              <ul class="clean-list">
+                <li>Форми вільно вкладаються; Umbrella — один каталог над кількома пайплайнами зі спільною полицею</li>
+                <li>System map відповідає на питання «що зачепить ця зміна» через індекс впливу</li>
+                <li>Якщо жодна форма не підходить — збирати з трьох примітивів і назвати рецепт у вхідному файлі</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/references/forms.md" target="_blank" rel="noreferrer">references/forms.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/references/system-map.md" target="_blank" rel="noreferrer">references/system-map.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/references/bundle-from-sources.md" target="_blank" rel="noreferrer">references/bundle-from-sources.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/context-map-node.md" target="_blank" rel="noreferrer">assets/templates/context-map-node.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/context-map-schema.md" target="_blank" rel="noreferrer">assets/templates/context-map-schema.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/object.md" target="_blank" rel="noreferrer">assets/templates/object.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/process.md" target="_blank" rel="noreferrer">assets/templates/process.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/concept.md" target="_blank" rel="noreferrer">assets/templates/concept.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/source.md" target="_blank" rel="noreferrer">assets/templates/source.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/claim.md" target="_blank" rel="noreferrer">assets/templates/claim.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/plan.md" target="_blank" rel="noreferrer">assets/templates/plan.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/bundle-schema.md" target="_blank" rel="noreferrer">assets/templates/bundle-schema.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Перевірка цитат за джерелами та keep-out список</h3>
+              </div>
+              <p>Для бази знань із транскриптів і документів кожна цитата звіряється дослівно з першоджерелом, а заборонені фрази не потрапляють у результат.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `scripts/quotes.py` розбирає цитати формату `&quot;дослівний рядок&quot; (key position)`, де `key` — файл у `sources/raw/` (або коротке ім&#39;я з `_meta/sources.txt`), а позиція — таймкод транскрипту (`12:30`, `1:02:15`, діапазон) чи сторінка документа (`p2`, `pp 4-5`). Скрипт перевіряє, що текст є в джерелі з допуском в один абзац від таймкоду, що кожен пункт під заголовком «In their words» є цитатою з посиланням, і що скорочення `...` не викидає заперечень (never, not, no, without тощо). Фрази з `_meta/keep-out.txt` (шаблон `assets/templates/keep-out.txt`) призводять до помилки поза сирими джерелами, зокрема у frontmatter.</div>
+              <ul class="clean-list">
+                <li>Виявлення скорочень, що змінюють зміст цитати через пропущене заперечення</li>
+                <li>Підтримка транскриптів із таймкодами `[12:30]` та посторінкових документів</li>
+                <li>Опція `--show-cuts` показує, що саме відкидає кожне скорочення</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/scripts/quotes.py" target="_blank" rel="noreferrer">scripts/quotes.py</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/references/bundle-from-sources.md" target="_blank" rel="noreferrer">references/bundle-from-sources.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/keep-out.txt" target="_blank" rel="noreferrer">assets/templates/keep-out.txt</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/source.md" target="_blank" rel="noreferrer">assets/templates/source.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/claim.md" target="_blank" rel="noreferrer">assets/templates/claim.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Walk test і інструменти _tools/: посилання, індекси, граф</h3>
+              </div>
+              <p>Перевірка робочого простору «агентом без пам&#39;яті» та три Python-скрипти на стандартній бібліотеці для валідації посилань, генерації індексів і інтерактивної візуалізації.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Walk test перевіряє, чи може агент без пам&#39;яті зорієнтуватися за вхідним файлом і щонайбільше двома читаннями, чи кожен контракт називає точні шляхи входів, задачу, вихід і перевірку, чи можна визначити статус лише з диска та чи жоден факт не зберігається двічі. `scripts/links.py` знаходить нерозв&#39;язані відносні посилання, шляхи `consumes:` / `produces:`, імпорти `@AGENTS.md` і шляхи під заголовком Inputs (довідкові входи мають існувати) та завершується кодом 1 при помилках; з `--graph` пише граф у JSONL. `scripts/viz.py` малює один чи кілька графів у `viz.html` (Cytoscape і marked із jsDelivr, кольори за типом із frontmatter). `scripts/index.py` генерує `_index.md` для теки з рядком на нотатку (назва, опис, статус).</div>
+              <ul class="clean-list">
+                <li>Усі скрипти — стандартна бібліотека Python 3, запуск `python -I _tools/&lt;script&gt;.py`; агент без shell може їх пропустити</li>
+                <li>Кілька графів можна намалювати разом — посилання між робочими просторами стають ребрами</li>
+                <li>Згенеровані індекси ніколи не редагуються вручну, лише перебудовуються скриптом</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/scripts/links.py" target="_blank" rel="noreferrer">scripts/links.py</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/scripts/viz.py" target="_blank" rel="noreferrer">scripts/viz.py</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/scripts/index.py" target="_blank" rel="noreferrer">scripts/index.py</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Репозиторій — це сам скіл у форматі Agent Skills: `SKILL.md` є точкою входу з методом і маршрутизацією, `references/` містить детальні правила, що читаються лише за потреби, `assets/templates/` — порожні стартові файли, які копіюються в новий робочий простір, а `scripts/` — необов&#39;язкові Python-утиліти, що копіюються в `_tools/` створеного простору. Сам скіл не має залежностей і не виконує коду під час роботи агента, якщо той не запускає скрипти.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a></td><td>Головний файл скіла: frontmatter із назвою й тригерами, десять інваріантів, режими Build і Restructure, walk test, обмеження та маршрутизація до довідок.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Опис методології ICM, двох режимів, примітивів і форм та таблиця встановлення для Codex, Gemini CLI, Hermes Agent, Claude Code, Claude apps, Cursor і Copilot.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/scripts/links.py" target="_blank" rel="noreferrer">scripts/links.py</a></td><td>Основний валідатор робочого простору, що використовується у walk test і після реструктуризації.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Метод і маршрутизація</strong>
+              <p style="margin-top:6px">Інваріанти, вибір режиму, примітиви, процедури Build/Restructure та walk test.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/README.md" target="_blank" rel="noreferrer">README.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Довідки (читаються за потреби)</strong>
+              <p style="margin-top:6px">П&#39;ятирівнева ієрархія контексту, формат контрактів і правила іменування; детальні форми; конвеєр аудиту для System map; побудова Knowledge bundle з джерел.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/references/core.md" target="_blank" rel="noreferrer">references/core.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/references/forms.md" target="_blank" rel="noreferrer">references/forms.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/references/system-map.md" target="_blank" rel="noreferrer">references/system-map.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/references/bundle-from-sources.md" target="_blank" rel="noreferrer">references/bundle-from-sources.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Шаблони робочого простору</strong>
+              <p style="margin-top:6px">Стартові файли для будь-якої форми та спеціалізовані шаблони для Context map, System map і Knowledge bundle.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/entry.md" target="_blank" rel="noreferrer">assets/templates/entry.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/CONTEXT.md" target="_blank" rel="noreferrer">assets/templates/CONTEXT.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/stage-CONTEXT.md" target="_blank" rel="noreferrer">assets/templates/stage-CONTEXT.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/questionnaire.md" target="_blank" rel="noreferrer">assets/templates/questionnaire.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/context-map-node.md" target="_blank" rel="noreferrer">assets/templates/context-map-node.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/object.md" target="_blank" rel="noreferrer">assets/templates/object.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/concept.md" target="_blank" rel="noreferrer">assets/templates/concept.md</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/keep-out.txt" target="_blank" rel="noreferrer">assets/templates/keep-out.txt</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Інструменти _tools/</strong>
+              <p style="margin-top:6px">Валідація посилань і входів, генерація індексів, інтерактивна візуалізація графа та перевірка цитат.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/scripts/links.py" target="_blank" rel="noreferrer">scripts/links.py</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/scripts/index.py" target="_blank" rel="noreferrer">scripts/index.py</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/scripts/viz.py" target="_blank" rel="noreferrer">scripts/viz.py</a><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/scripts/quotes.py" target="_blank" rel="noreferrer">scripts/quotes.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач просить агента «ICM this», «structure this for agents» або «build me a workspace for X»; агент завантажує `SKILL.md`.</li>
+            <li>2. Агент обирає режим: Build (діалог про одиницю роботи, стадії, перевірки, фабрику й продукт) або Restructure (інвентаризація, класифікація ролей, пошук посилань).</li>
+            <li>3. За `references/forms.md` обирається форма (Pipeline, Record library, Knowledge bundle, Context map або System map) — за потреби з відповідною довідкою.</li>
+            <li>4. Із `assets/templates/` копіюються стартові файли (`entry.md` → кореневий `AGENTS.md`, `CONTEXT.md`, `stage-CONTEXT.md`), а потрібні скрипти зі `scripts/` — у `_tools/`; пишуться контракти з точними шляхами входів.</li>
+            <li>5. Для Restructure власник погоджує карту міграції; файли копіюються, перевіряється паритет, оригінали видаляються з залишеним посиланням.</li>
+            <li>6. Робочий простір валідується walk test і `python -I _tools/links.py` (для бази з джерел — ще й `quotes.py`); за потреби `index.py` будує `_index.md`, а `links.py --graph` + `viz.py` — інтерактивний граф.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a></td><td>Повний метод ICM Architect: інваріанти, режими, примітиви, форми, walk test і обмеження.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд методології, посилання на статтю arXiv:2603.16021 і таблиця встановлення для різних агентів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/references/core.md" target="_blank" rel="noreferrer">references/core.md</a></td><td>Ієрархія контексту, формат контрактів, правила іменування й однорядкових вказівників для різних агентів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/references/forms.md" target="_blank" rel="noreferrer">references/forms.md</a></td><td>Детальний опис п&#39;яти форм: скелети, прийоми, типові помилки.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/references/bundle-from-sources.md" target="_blank" rel="noreferrer">references/bundle-from-sources.md</a></td><td>Побудова Knowledge bundle з транскриптів, інтерв&#39;ю та досліджень із перевіркою кожної цитати.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/references/system-map.md" target="_blank" rel="noreferrer">references/system-map.md</a></td><td>Конвеєр аудиту для форми System map з індексом впливу змін.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/stage-CONTEXT.md" target="_blank" rel="noreferrer">assets/templates/stage-CONTEXT.md</a></td><td>Шаблон контракту стадії: входи, процес, виходи, перевірка.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/assets/templates/entry.md" target="_blank" rel="noreferrer">assets/templates/entry.md</a></td><td>Шаблон кореневого `AGENTS.md`: ідентичність і таблиця маршрутизації.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/scripts/links.py" target="_blank" rel="noreferrer">scripts/links.py</a></td><td>Перевірка всіх відносних посилань і шляхів входів; експорт графа в JSONL.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/scripts/quotes.py" target="_blank" rel="noreferrer">scripts/quotes.py</a></td><td>Дослівна звірка цитат із сирими джерелами та контроль keep-out фраз.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/scripts/viz.py" target="_blank" rel="noreferrer">scripts/viz.py</a></td><td>Генерація інтерактивного `viz.html` з одного чи кількох графів робочих просторів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/scripts/index.py" target="_blank" rel="noreferrer">scripts/index.py</a></td><td>Генерація `_index.md` для тек із нотатками та записами.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Agent Skills (SKILL.md)</span> <span class="badge badge-accent" style="margin:2px">Markdown + YAML frontmatter</span> <span class="badge badge-accent" style="margin:2px">Python 3 (лише стандартна бібліотека)</span> <span class="badge badge-accent" style="margin:2px">Cytoscape.js і marked (у згенерованому viz.html через jsDelivr)</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python 3 (необов&#39;язково, лише для скриптів _tools/)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td>—</td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">AI-агенти з підтримкою Agent Skills (Codex, Gemini CLI, Hermes Agent, Claude Code, Claude apps, Cursor, GitHub Copilot)</span> <span class="badge badge-sky" style="margin:2px">jsDelivr CDN (для перегляду viz.html)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: RinDig/icm-architect (main @ 8bc2f56)</span>
+      <span>Останній коміт: 24 жовт. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

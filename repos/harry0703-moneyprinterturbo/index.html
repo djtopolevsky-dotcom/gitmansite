@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>harry0703/MoneyPrinterTurbo — опис функцій і архітектури</title>
+  <meta name="description" content="Універсальна AI-платформа (Python / FastAPI / Streamlit / Tauri) для автоматичної генерації HD-відео 9:16, 16:9 та 1:1 за темою або ключовим словом — від сценарію LLM й відеоряду до озвучення, субтитрів і автопублікації." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="harry0703/MoneyPrinterTurbo — опис функцій і архітектури" />
+  <meta property="og:description" content="Універсальна AI-платформа (Python / FastAPI / Streamlit / Tauri) для автоматичної генерації HD-відео 9:16, 16:9 та 1:1 за темою або ключовим словом — від сценарію LLM й відеоряду до озвучення, субтитрів і автопублікації." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/harry0703-moneyprinterturbo/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/harry0703-moneyprinterturbo/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="harry0703/MoneyPrinterTurbo — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Універсальна AI-платформа (Python / FastAPI / Streamlit / Tauri) для автоматичної генерації HD-відео 9:16, 16:9 та 1:1 за темою або ключовим словом — від сценарію LLM й відеоряду до озвучення, субтитрів і автопублікації." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="video">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Відео</span><span class="eyebrow" style="margin:0">Автоматизований AI-конвеєр генерації коротких відео (Shorts / Reels / TikTok)</span></div>
+      <h1>harry0703/MoneyPrinterTurbo</h1>
+      <p class="lead">Універсальна AI-платформа (Python / FastAPI / Streamlit / Tauri) для автоматичної генерації HD-відео 9:16, 16:9 та 1:1 за темою або ключовим словом — від сценарію LLM й відеоряду до озвучення, субтитрів і автопублікації.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 149 251</span>
+        <span class="badge">Гілка: main @ 7d1759d</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (11)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>harry0703/MoneyPrinterTurbo будує повний конвеєр виробництва коротких відео (YouTube Shorts, TikTok, Instagram Reels): генерація сценарію й пошукових тегів через LLM, добір стокових відео або AI-генерація кадрів, синтез мовлення (TTS та клонування голосу), таймкодовані субтитри на базі Edge або локального faster-whisper і фінальний монтаж через MoviePy/FFmpeg із фоновою музикою. Проєкт доступний у чотирьох режимах — Streamlit WebUI (з 14 мовами інтерфейсу), FastAPI REST API, headless CLI з пакетним запуском (`--batch-file`) та AI Agent Skill — і постачається як офіційний PyPI-пакет `mpt` v1.3.13, Docker-образи та десктопна обгортка на Tauri.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Творці коротких вертикальних відео (YouTube Shorts, TikTok, Instagram Reels)</li>
+            <li>Контент-маркетологи та медіакоманди для масового виробництва роликів</li>
+            <li>Інженери автоматизації мультимедійних пайплайнів через REST API і CLI</li>
+            <li>Розробники AI-агентів, які інтегрують генерацію відео як Skill</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#ai-video-generator</span><span class="tag">#short-video</span><span class="tag">#python</span><span class="tag">#ffmpeg</span><span class="tag">#moviepy</span><span class="tag">#fastapi</span><span class="tag">#streamlit</span><span class="tag">#faster-whisper</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Чотири інтерфейси керування, PyPI-пакет mpt та десктопний клієнт Tauri</h3>
+              </div>
+              <p>Єдине ядро працює через Streamlit WebUI, FastAPI REST API, пакетний CLI та AI Agent Skill, а також у форматі настільного застосунку на базі Tauri.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Команда запуску `mpt` (`app/launcher.py`, `pyproject.toml`) керує стартом Streamlit WebUI (`webui/Main.py` із локалізаціями `webui/i18n/en.json`, `zh.json` та ін.), REST-сервера FastAPI/Uvicorn (`main.py`, `app/asgi.py`, `app/controllers/v1/video.py`) або CLI (`cli.py`) з підтримкою `--batch-file` до 100 задач і перевикористання кешованих локальних відеопроєктів (`app/services/video_project.py`). Для AI-агентів передбачено `docs/skill/SKILL.md` і `docs/skill/mpt_agent.py`, а настільні збірки під Windows/macOS/Linux обгортають локальний бекенд (`desktop/backend.py`) у Tauri/Rust (`desktop/src-tauri/src/main.rs`).</div>
+              <ul class="clean-list">
+                <li>Офіційний PyPI-пакет `mpt` v1.3.13 із збереженням конфігів у `MPT_HOME` та `config.example.toml`</li>
+                <li>Batch CLI (`--batch-file`) з попередньою валідацією параметрів і JSON-звітом по всій черзі</li>
+                <li>Готові нативні збірки Tauri для macOS ARM64, Windows x64 та Ubuntu x64</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/pyproject.toml" target="_blank" rel="noreferrer">pyproject.toml</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/launcher.py" target="_blank" rel="noreferrer">app/launcher.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/main.py" target="_blank" rel="noreferrer">main.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/cli.py" target="_blank" rel="noreferrer">cli.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/webui/Main.py" target="_blank" rel="noreferrer">webui/Main.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/webui/i18n/en.json" target="_blank" rel="noreferrer">webui/i18n/en.json</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/webui/i18n/zh.json" target="_blank" rel="noreferrer">webui/i18n/zh.json</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/asgi.py" target="_blank" rel="noreferrer">app/asgi.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/controllers/v1/video.py" target="_blank" rel="noreferrer">app/controllers/v1/video.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/video_project.py" target="_blank" rel="noreferrer">app/services/video_project.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/docs/skill/SKILL.md" target="_blank" rel="noreferrer">docs/skill/SKILL.md</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/docs/skill/mpt_agent.py" target="_blank" rel="noreferrer">docs/skill/mpt_agent.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/desktop/backend.py" target="_blank" rel="noreferrer">desktop/backend.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/desktop/src-tauri/src/main.rs" target="_blank" rel="noreferrer">desktop/src-tauri/src/main.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Модульна LLM-архітектура для сценаріїв і ключових слів (60+ провайдерів та OAuth)</h3>
+              </div>
+              <p>Уніфікований шар LLM-адаптерів генерує багатомовні сценарії та пошукові запити для відеоряду через комерційні API, агрегатори, OAuth-підписки й локальний Ollama.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Специфікація провайдерів в `app/providers/llm/spec.py` поєднується з адаптерами (`openai.py`, `gemini.py`, `qwen.py`, `litellm.py`, `claude_code.py`) і декларативними описами понад 60 сервісів (OpenAI, Anthropic, Gemini, DeepSeek, Kimi/Moonshot, Qwen, Volcengine, Azure, OpenRouter, Groq, Ollama тощо). Окремі сервіси `chatgpt_oauth.py`, `codex_oauth.py` і `kimi_code_oauth.py` дають змогу використовувати власні OAuth-сесії підписок, а `app/services/llm.py` формує сценарій та ключові слова для кожного кліпу.</div>
+              <ul class="clean-list">
+                <li>Підтримка 60+ прямих провайдерів, агрегаторів (LiteLLM, OpenRouter, OneAPI) і локального Ollama</li>
+                <li>OAuth-авторизація для ChatGPT, OpenAI Codex та Kimi Code без окремого API-білінгу</li>
+                <li>Можливість переписування сценарію або передачі власного тексту на будь-якому етапі</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/llm/spec.py" target="_blank" rel="noreferrer">app/providers/llm/spec.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/llm/adapters/openai.py" target="_blank" rel="noreferrer">app/providers/llm/adapters/openai.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/llm/adapters/gemini.py" target="_blank" rel="noreferrer">app/providers/llm/adapters/gemini.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/llm/adapters/litellm.py" target="_blank" rel="noreferrer">app/providers/llm/adapters/litellm.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/llm/adapters/qwen.py" target="_blank" rel="noreferrer">app/providers/llm/adapters/qwen.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/llm/adapters/claude_code.py" target="_blank" rel="noreferrer">app/providers/llm/adapters/claude_code.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/llm.py" target="_blank" rel="noreferrer">app/services/llm.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/controllers/v1/llm.py" target="_blank" rel="noreferrer">app/controllers/v1/llm.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/chatgpt_oauth.py" target="_blank" rel="noreferrer">app/services/chatgpt_oauth.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/codex_oauth.py" target="_blank" rel="noreferrer">app/services/codex_oauth.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/kimi_code_oauth.py" target="_blank" rel="noreferrer">app/services/kimi_code_oauth.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Гібридний добір стоків та AI-генерація відео й зображень</h3>
+              </div>
+              <p>Автоматичне комплектування відеоряду з безкоштовних стоків, власних медіафайлів, хмарних відеомоделей і локального SDXL-сервера.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Реєстр матеріалів (`app/providers/material/registry.py`, `app/services/material.py`) завантажує відео з Pexels, Pixabay і Coverr, приймає локальні завантаження (`app/services/material_upload.py`) з кешуванням тривалості та файлів (`app/services/material_cache.py`), або генерує оригінальні ролики й кадри через `wavespeed.py`, Volcengine Seedance (`volcengine_seedance.py`), MiniMax H3 (`metaso_minimax.py`), LoomLoom (`loomloom.py`), UseAPI (Veo 3.1 / Kling / Dreamina в `useapi.py`), OFox (`ofox.py`), HiAPI (`hiapi_video.py`), MuAPI (`muapi.py`), Codex Image (`codex_image.py`) і локальний SDXL (`docs/local-image-server/server.py`). Опціональна інтеграція `twelvelabs.py` дозволяє переранжувати пошукові запити за змістом відео.</div>
+              <ul class="clean-list">
+                <li>Безкоштовний старт через Pexels, Pixabay та Coverr або генерація унікальних сцен через Seedance/Veo/MiniMax H3/Kling</li>
+                <li>Підтримка локального SDXL-сервера зображень із повільним масштабуванням у відео</li>
+                <li>Кешування матеріалів і опціональне семантичне переранжування TwelveLabs</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/material/registry.py" target="_blank" rel="noreferrer">app/providers/material/registry.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/material/pexels.py" target="_blank" rel="noreferrer">app/providers/material/pexels.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/material/pixabay.py" target="_blank" rel="noreferrer">app/providers/material/pixabay.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/material/coverr.py" target="_blank" rel="noreferrer">app/providers/material/coverr.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/material/wavespeed.py" target="_blank" rel="noreferrer">app/providers/material/wavespeed.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/material.py" target="_blank" rel="noreferrer">app/services/material.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/material_cache.py" target="_blank" rel="noreferrer">app/services/material_cache.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/material_upload.py" target="_blank" rel="noreferrer">app/services/material_upload.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/volcengine_seedance.py" target="_blank" rel="noreferrer">app/services/volcengine_seedance.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/metaso_minimax.py" target="_blank" rel="noreferrer">app/services/metaso_minimax.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/loomloom.py" target="_blank" rel="noreferrer">app/services/loomloom.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/useapi.py" target="_blank" rel="noreferrer">app/services/useapi.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/ofox.py" target="_blank" rel="noreferrer">app/services/ofox.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/hiapi_video.py" target="_blank" rel="noreferrer">app/services/hiapi_video.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/muapi.py" target="_blank" rel="noreferrer">app/services/muapi.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/codex_image.py" target="_blank" rel="noreferrer">app/services/codex_image.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/twelvelabs.py" target="_blank" rel="noreferrer">app/services/twelvelabs.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/docs/local-image-server/server.py" target="_blank" rel="noreferrer">docs/local-image-server/server.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Озвучення TTS, клонування голосу VoxCPM, субтитри Whisper та AI-музика</h3>
+              </div>
+              <p>Повний аудіо- та текстовий супровід: десятки голосів (включно з безкоштовним Edge TTS і клонуванням тембру), точні субтитри з шейпінгом і фонова музика.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `app/providers/tts/registry.py` і `app/services/voice.py` об&#39;єднують безкоштовний Edge TTS (із підтримкою тегів пауз `[pause: 2s]`), Azure Speech, ElevenLabs, Google Gemini TTS, SiliconFlow, Fish Audio, MiniMax, self-hosted Chatterbox/Kokoro (`self_hosted.py`) і `ModelBest VoxCPM` (`voxcpm.py`) для клонування голосу за референсним аудіо (до 20 MiB). Субтитри формуються в `app/services/subtitle.py` з таймкодів TTS або локального `faster-whisper` (з урахуванням арабського тексту через `khatt` у `subtitle_shaping.py`), а фоновий трек добирається або генерується через `bgm.py`, `sonilo.py` чи `elevenlabs_music.py`.</div>
+              <ul class="clean-list">
+                <li>Edge TTS працює одразу без API-ключа; VoxCPM клонує голос і емоцію з короткого зразка</li>
+                <li>Локальна транскрипція `faster-whisper` (`large-v3` / `large-v3-turbo`) та підтримка шрифтів HarfBuzz/FreeType (`khatt`)</li>
+                <li>Вбудований генератор фонової музики через Sonilo та ElevenLabs Video-to-Music</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/tts/registry.py" target="_blank" rel="noreferrer">app/providers/tts/registry.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/tts/azure.py" target="_blank" rel="noreferrer">app/providers/tts/azure.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/tts/elevenlabs.py" target="_blank" rel="noreferrer">app/providers/tts/elevenlabs.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/tts/voxcpm.py" target="_blank" rel="noreferrer">app/providers/tts/voxcpm.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/tts/self_hosted.py" target="_blank" rel="noreferrer">app/providers/tts/self_hosted.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/voice.py" target="_blank" rel="noreferrer">app/services/voice.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/subtitle.py" target="_blank" rel="noreferrer">app/services/subtitle.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/utils/subtitle_shaping.py" target="_blank" rel="noreferrer">app/services/utils/subtitle_shaping.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/bgm.py" target="_blank" rel="noreferrer">app/services/bgm.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/sonilo.py" target="_blank" rel="noreferrer">app/services/sonilo.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/elevenlabs_music.py" target="_blank" rel="noreferrer">app/services/elevenlabs_music.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Монтаж MoviePy/FFmpeg, черги задач Memory/Redis та автопублікація у соцмережі</h3>
+              </div>
+              <p>Багатопотокова композиція роликів 9:16, 16:9 та 1:1 з чергами виконання та автоматичним вивантаженням у TikTok, Instagram і YouTube Shorts.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Запити з API/WebUI проходять через `memory_manager.py` або `redis_manager.py` і оркеструються в `app/services/task.py` із збереженням артефактів (`task_artifacts.py`). Відеомодуль (`app/services/video.py`, `render_backend.py`, `video_effects.py`) склеює кліпи в обраній орієнтації (`1080×1920`, `1920×1080`, `1080×1080`) із налаштуванням швидкості, переходів і стилю субтитрів (включаючи пословну анімацію), після чого `upload_post.py` може автоматично завантажити результат у соцмережі з LLM-заголовками й тегами.</div>
+              <ul class="clean-list">
+                <li>Підтримка як одиночних локальних запусків (Memory), так і масштабованих черг через Redis</li>
+                <li>Налаштування кадрування/відступів, переходів, тривалості кліпів, швидкості відтворення та анімованих субтитрів</li>
+                <li>Пряма автопублікація на TikTok, Instagram та YouTube Shorts</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/controllers/manager/memory_manager.py" target="_blank" rel="noreferrer">app/controllers/manager/memory_manager.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/controllers/manager/redis_manager.py" target="_blank" rel="noreferrer">app/controllers/manager/redis_manager.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/task.py" target="_blank" rel="noreferrer">app/services/task.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/task_artifacts.py" target="_blank" rel="noreferrer">app/services/task_artifacts.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/video.py" target="_blank" rel="noreferrer">app/services/video.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/render_backend.py" target="_blank" rel="noreferrer">app/services/render_backend.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/utils/video_effects.py" target="_blank" rel="noreferrer">app/services/utils/video_effects.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/upload_post.py" target="_blank" rel="noreferrer">app/services/upload_post.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Детерміноване розгортання через uv, Docker/GPU, Colab та жорсткий CI</h3>
+              </div>
+              <p>Відтворюване оточення на Python 3.11+ із lock-файлом `uv.lock`, Docker-контейнерами, Google Colab-ноутбуком і автоматизованими перевірками якості.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Головні залежності зафіксовані в `pyproject.toml` (з `override-dependencies` для безпечного `pillow&gt;=13.0.0,&lt;14` поверх обмежень `moviepy` та сумісності `requirements.txt`). Контейнерна інфраструктура включає CPU/GPU `Dockerfile` (`Dockerfile`, `Dockerfile.gpu`), `docker-compose.yml` та релізний `docker-compose.release.yml` з GHCR. У `.github/workflows/ci.yml` проганяються `ruff`, `compileall`, unit- і нативні FFmpeg-тести на Python 3.11/3.13, Playwright-тести WebUI та обов&#39;язковий поріг branch coverage `fail_under = 70`.</div>
+              <ul class="clean-list">
+                <li>Швидке розгортання через `uv sync --frozen` або готовий образ `ghcr.io/harry0703/moneyprinterturbo:latest`</li>
+                <li>Повноцінний блокнот Google Colab для тестування без локальної інсталяції</li>
+                <li>Гілкове покриття тестами &gt;= 70%, перевірка нативного FFmpeg та браузерне тестування WebUI в CI</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/pyproject.toml" target="_blank" rel="noreferrer">pyproject.toml</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/requirements.txt" target="_blank" rel="noreferrer">requirements.txt</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/config.example.toml" target="_blank" rel="noreferrer">config.example.toml</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/Dockerfile.gpu" target="_blank" rel="noreferrer">Dockerfile.gpu</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/docker-compose.release.yml" target="_blank" rel="noreferrer">docker-compose.release.yml</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/docs/MoneyPrinterTurbo.ipynb" target="_blank" rel="noreferrer">docs/MoneyPrinterTurbo.ipynb</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/.github/workflows/ci.yml" target="_blank" rel="noreferrer">.github/workflows/ci.yml</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>MoneyPrinterTurbo організовано у вигляді багаторівневого Python-додатку: точки входу (`app/launcher.py`, `webui/Main.py`, `main.py`, `cli.py`, `desktop/backend.py`) приймають завдання `VideoParams`, маршрутизують їх через менеджер черг (`memory_manager` або `redis_manager`) у сервісний шар `app/services/task.py`, де послідовно відпрацьовують провайдери LLM, озвучення TTS, субтитрів, відеоматеріалів і фінального рендеру MoviePy/FFmpeg.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/launcher.py" target="_blank" rel="noreferrer">app/launcher.py</a></td><td>Уніфікований CLI-диспетчер пакета `mpt` для запуску WebUI, API-сервера та консольного рендерингу.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/webui/Main.py" target="_blank" rel="noreferrer">webui/Main.py</a></td><td>Багатомовний Streamlit-інтерфейс для налаштування провайдерів, генерації сценарію, запуску черг і перегляду артефактів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/main.py" target="_blank" rel="noreferrer">main.py</a></td><td>Запуск HTTP/ASGI REST API на базі FastAPI/Uvicorn (`app/asgi.py`, `app/router.py`).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/cli.py" target="_blank" rel="noreferrer">cli.py</a></td><td>Headless CLI для генерації одного відео чи пакетної обробки маніфестів `--batch-file`.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>API, черги задач та конфігурація</strong>
+              <p style="margin-top:6px">Валідація схем (`app/models/schema.py`), парсинг `config.example.toml`/`config.toml`, маршрутизація FastAPI та управління станами в пам&#39;яті або Redis.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/asgi.py" target="_blank" rel="noreferrer">app/asgi.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/router.py" target="_blank" rel="noreferrer">app/router.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/config/config.py" target="_blank" rel="noreferrer">app/config/config.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/models/schema.py" target="_blank" rel="noreferrer">app/models/schema.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/controllers/v1/video.py" target="_blank" rel="noreferrer">app/controllers/v1/video.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/controllers/v1/llm.py" target="_blank" rel="noreferrer">app/controllers/v1/llm.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/controllers/manager/memory_manager.py" target="_blank" rel="noreferrer">app/controllers/manager/memory_manager.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/controllers/manager/redis_manager.py" target="_blank" rel="noreferrer">app/controllers/manager/redis_manager.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Шар провайдерів (LLM, TTS, медіа-стоки й AI-відео)</strong>
+              <p style="margin-top:6px">Адаптери та реєстри зовнішніх і локальних моделей генерації тексту, голосу, зображень та відео.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/llm/spec.py" target="_blank" rel="noreferrer">app/providers/llm/spec.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/llm/adapters/openai.py" target="_blank" rel="noreferrer">app/providers/llm/adapters/openai.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/llm/adapters/gemini.py" target="_blank" rel="noreferrer">app/providers/llm/adapters/gemini.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/llm/adapters/litellm.py" target="_blank" rel="noreferrer">app/providers/llm/adapters/litellm.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/material/registry.py" target="_blank" rel="noreferrer">app/providers/material/registry.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/material/pexels.py" target="_blank" rel="noreferrer">app/providers/material/pexels.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/material/wavespeed.py" target="_blank" rel="noreferrer">app/providers/material/wavespeed.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/tts/registry.py" target="_blank" rel="noreferrer">app/providers/tts/registry.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/tts/voxcpm.py" target="_blank" rel="noreferrer">app/providers/tts/voxcpm.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Пайплайн генерації та монтажу</strong>
+              <p style="margin-top:6px">Оркестрація кроків задачі, генерація субтитрів Whisper/Edge, зведення аудіо та відеокомпозитинг через MoviePy/FFmpeg.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/task.py" target="_blank" rel="noreferrer">app/services/task.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/llm.py" target="_blank" rel="noreferrer">app/services/llm.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/voice.py" target="_blank" rel="noreferrer">app/services/voice.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/subtitle.py" target="_blank" rel="noreferrer">app/services/subtitle.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/material.py" target="_blank" rel="noreferrer">app/services/material.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/bgm.py" target="_blank" rel="noreferrer">app/services/bgm.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/video.py" target="_blank" rel="noreferrer">app/services/video.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/render_backend.py" target="_blank" rel="noreferrer">app/services/render_backend.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/upload_post.py" target="_blank" rel="noreferrer">app/services/upload_post.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>WebUI, Desktop (Tauri) та Agent Skill</strong>
+              <p style="margin-top:6px">Користувацькі інтерфейси Streamlit, настільний клієнт Tauri/Rust, локальний SDXL-сервер і скіл-агент для AI-кодерів.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/webui/Main.py" target="_blank" rel="noreferrer">webui/Main.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/desktop/backend.py" target="_blank" rel="noreferrer">desktop/backend.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/desktop/src-tauri/src/main.rs" target="_blank" rel="noreferrer">desktop/src-tauri/src/main.rs</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/docs/skill/SKILL.md" target="_blank" rel="noreferrer">docs/skill/SKILL.md</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/docs/skill/mpt_agent.py" target="_blank" rel="noreferrer">docs/skill/mpt_agent.py</a><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/docs/local-image-server/server.py" target="_blank" rel="noreferrer">docs/local-image-server/server.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач задає тему відео, параметри формату (9:16, 16:9, 1:1), голос, шрифти та провайдери в WebUI (`webui/Main.py`), API (`app/controllers/v1/video.py`) або CLI (`cli.py`).</li>
+            <li>2. Запит ставиться у чергу (`memory_manager.py` або `redis_manager.py`) та запускається конвеєр `app/services/task.py`.</li>
+            <li>3. `app/services/llm.py` формує текст сценарію та набір пошукових ключових слів/промптів для відеоряду.</li>
+            <li>4. `app/services/voice.py` синтезує озвучення через обраний TTS-провайдер (або клонує тембр через VoxCPM), а `app/services/subtitle.py` генерує `.srt` таймкоди через Edge або локальний `faster-whisper`.</li>
+            <li>5. `app/services/material.py` підбирає та кешує релевантні кліпи зі стоків (Pexels, Pixabay, Coverr) або генерує нові ролики/зображення через Seedance, MiniMax H3, Veo, WaveSpeed чи локальний SDXL.</li>
+            <li>6. `app/services/video.py` і `render_backend.py` монтують доріжки, субтитри та фонову музику (`bgm.py`) засобами MoviePy/FFmpeg у фінальний `.mp4`, який зберігається в `task_artifacts.py` та за потреби публікується через `upload_post.py`.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Основна документація проєкту, перелік провайдерів, системні вимоги та сценарії швидкого старту (WebUI, API, CLI, Docker, Desktop, Colab).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/README-en.md" target="_blank" rel="noreferrer">README-en.md</a></td><td>Англомовна документація можливостей та інструкцій зі встановлення.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/pyproject.toml" target="_blank" rel="noreferrer">pyproject.toml</a></td><td>Опис пакета `mpt` v1.3.13, залежностей, налаштувань Ruff/Pytest/Coverage (fail_under=70%) та збірки wheel/sdist через hatchling.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/launcher.py" target="_blank" rel="noreferrer">app/launcher.py</a></td><td>Головна точка входу встановленого пакета `mpt`, що запускає `webui`, `api` або `cli`.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/cli.py" target="_blank" rel="noreferrer">cli.py</a></td><td>Повноцінний консольний інтерфейс із підтримкою пакетної генерації (`--batch-file`) та локальних відеопроєктів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/webui/Main.py" target="_blank" rel="noreferrer">webui/Main.py</a></td><td>Вхідний скрипт Streamlit WebUI з оркестрацією панелей сценарію, аудіо, матеріалів, субтитрів, історії задач і налаштувань.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/task.py" target="_blank" rel="noreferrer">app/services/task.py</a></td><td>Центральний оркестратор життєвого циклу генерації відео від сценарію до збереження готового файлу.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/services/video.py" target="_blank" rel="noreferrer">app/services/video.py</a></td><td>Модуль склеювання кліпів, застосування переходів/ефектів та накладення субтитрів і музики.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/config.example.toml" target="_blank" rel="noreferrer">config.example.toml</a></td><td>Шаблон конфігурації ключів API, налаштувань FFmpeg/Whisper, провайдерів та портів сервісів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a></td><td>Контейнерна збірка на Python 3.11 з `uv`, FFmpeg, системними залежностями й запуском Streamlit WebUI.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/.github/workflows/ci.yml" target="_blank" rel="noreferrer">.github/workflows/ci.yml</a></td><td>Матриця CI для Python 3.11/3.13, Redis-сервісу, нативних тестів FFmpeg, Playwright-перевірок WebUI і контролю покриття.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">FastAPI</span> <span class="badge badge-accent" style="margin:2px">Uvicorn</span> <span class="badge badge-accent" style="margin:2px">Streamlit</span> <span class="badge badge-accent" style="margin:2px">MoviePy</span> <span class="badge badge-accent" style="margin:2px">FFmpeg</span> <span class="badge badge-accent" style="margin:2px">faster-whisper</span> <span class="badge badge-accent" style="margin:2px">Edge TTS</span> <span class="badge badge-accent" style="margin:2px">LiteLLM</span> <span class="badge badge-accent" style="margin:2px">PyDub</span> <span class="badge badge-accent" style="margin:2px">Khatt (HarfBuzz/FreeType)</span> <span class="badge badge-accent" style="margin:2px">Tauri (Rust)</span> <span class="badge badge-accent" style="margin:2px">Docker</span> <span class="badge badge-accent" style="margin:2px">Playwright</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python &gt;= 3.11 (рекомендовано 3.11 / 3.13)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>uv</code> <code>pip</code> <code>hatchling</code> <code>Cargo (для desktop/src-tauri)</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">FFmpeg (рендеринг і композитинг відео)</span> <span class="badge badge-sky" style="margin:2px">Redis (опціональна черга задач)</span> <span class="badge badge-sky" style="margin:2px">LLM API (OpenAI, Claude, Gemini, DeepSeek, Kimi, Ollama та ін.)</span> <span class="badge badge-sky" style="margin:2px">Стоки та AI-відео API (Pexels, Pixabay, Coverr, Seedance, MiniMax H3, WaveSpeed та ін.)</span> <span class="badge badge-sky" style="margin:2px">TTS API (Edge TTS, Azure Speech, ElevenLabs, VoxCPM та ін.)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>MPT_HOME</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>MPT_WEBUI_HOST</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>CORS_ALLOWED_ORIGINS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>IMAGEIO_FFMPEG_EXE</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: harry0703/MoneyPrinterTurbo (main @ 7d1759d)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

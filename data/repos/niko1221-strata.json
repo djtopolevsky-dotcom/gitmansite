@@ -1,0 +1,378 @@
+{
+  "slug": "niko1221-strata",
+  "repo": {
+    "fullName": "Niko1221/Strata",
+    "owner": "Niko1221",
+    "name": "Strata",
+    "url": "https://github.com/Niko1221/Strata",
+    "homepage": null,
+    "description": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
+    "language": "C++",
+    "license": "MIT",
+    "stars": 63868,
+    "topics": [],
+    "defaultBranch": "main",
+    "commit": "a88dd186889428aff77f9c1d2ad24974d06e2957",
+    "pushedAt": "2026-12-14T21:24:52Z",
+    "analyzedAt": "2026-12-15T12:35:00.000Z"
+  },
+  "summary": {
+    "headline": "Гібридний C++20 GPU+CPU+SSD MoE інференс-рушій (NVIDIA CUDA, AMD HIP, Intel Arc SYCL, Apple Metal), OpenAI/Anthropic-сумісний API-сервер, подвійна інтеграція MCP та десктоп-додаток Tauri 2 + Node.js із вбудованим агентом DeepSeek Harness, когнітивною пам'яттю й візуальним браузером",
+    "overview": "`Niko1221/Strata` (MIT, 63 868 ★, App v0.2.31, Engine v0.1.80 у `engine/CMakeLists.txt`) дозволяє запускати великі MoE-моделі (зокрема Qwen3.8-Flash-Next із 24 576 експертами, де на токен активні 10; Qwen4-35B-A3B; Tencent Hy4-Flash; Qwen3.6-35B-A3B / Ornith-1.5-35B-A3B; Inkling 2 Mini) на споживчих GPU із 4–24 GiB VRAM. Архітектура поєднує трирівневе розміщення пам'яті (VRAM для attention/DeltaNet-міксерів, роутерів, KV-кешу та адаптивного гарячого кешу експертів ~700 експертів/ГБ; RAM для всіх закріплених експертів із обчисленням промахів на CPU паралельно з GPU; SSD для 28.8 ГБ n-gram таблиці), спекулятивне декодування MTP і prompt-lookup, OpenAI/Anthropic-сумісний API-сервер для підключення Claude Code, Codex CLI, OpenCode, Hermes Agent чи OpenClaw, двосторонній MCP та кросплатформний десктоп-інтерфейс на Tauri 2 + React 19 + Node.js ≥24.",
+    "category": "AI агенти",
+    "subcategory": "Локальний інференс-рушій MoE LLM і десктоп-платформа для AI-агентів",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Розробники, які підключають локальні моделі до coding-агентів Claude Code, Codex CLI, OpenCode, oh-my-pi, Hermes Agent та OpenClaw",
+      "Власники споживчих GPU NVIDIA (CUDA), AMD (ROCm/HIP), Intel Arc (SYCL) та Apple Silicon (Metal) з 4–24 GiB VRAM",
+      "Інженери та дослідники локального MoE-інференсу, спекулятивного декодування й гібридного GPU+CPU+SSD виконання",
+      "Користувачі, яким потрібен автономний one-click десктоп-додаток з AI-чатом, агентним браузером, когнітивною пам'яттю та TimeSkip"
+    ],
+    "tags": [
+      "llm-inference",
+      "moe",
+      "cuda",
+      "rocm-hip",
+      "sycl",
+      "metal",
+      "speculative-decoding",
+      "mcp",
+      "anthropic-api",
+      "openai-api",
+      "tauri",
+      "ai-agents"
+    ]
+  },
+  "features": [
+    {
+      "name": "Гібридний GPU + CPU + SSD інференс великих MoE-моделей на споживчому залізі",
+      "summary": "Розподіляє ваги, KV-кеш, гарячі експерти й n-gram таблиці між VRAM, оперативною пам'яттю та SSD на всіх чотирьох апаратних бекендах.",
+      "howItWorks": "У VRAM тримаються attention/DeltaNet-міксери, роутери, спільні експерти, KV-кеш, MTP draft-шар і адаптивний гарячий кеш експертів (~700 експертів на ГБ); системна RAM зберігає всі закріплені експерти та обчислює кеш-промахи на CPU (AVX-512, AVX2, NEON, ggml) паралельно з GPU (`engine/src/core/concurrent_main.cpp`), а SSD стримить 28.8 ГБ n-gram таблицю через кеш ОС (`docs/HOW_IT_WORKS.md`). Єдина система збірки CMake (`engine/CMakeLists.txt`, `engine/CMakePresets.json`) охоплює NVIDIA CUDA (`sm_80+`), AMD HIP (RDNA2/3/4 wave32, сумісність із `gfx906` wave64 та Strix Halo), Intel Arc SYCL (`engine/sycl/CMakeLists.txt`, `engine/sycl/serve/server_intel.py`), Apple Metal (`engine/metal/CMakeLists.txt`) та multi-GPU expert-parallel топології (`engine/src/mgpu/topo_main.cpp`).",
+      "files": [
+        "docs/HOW_IT_WORKS.md",
+        "engine/CMakeLists.txt",
+        "engine/CMakePresets.json",
+        "engine/src/core/concurrent_main.cpp",
+        "engine/src/mgpu/topo_main.cpp",
+        "engine/metal/CMakeLists.txt",
+        "engine/sycl/CMakeLists.txt",
+        "engine/sycl/serve/server_intel.py"
+      ],
+      "highlights": [
+        "Адаптивний гарячий кеш експертів (~700 експертів/ГБ VRAM) і паралельне обчислення промахів на CPU",
+        "Кросапаратна підтримка: NVIDIA CUDA, AMD ROCm/HIP, Intel Arc SYCL та Apple Metal з єдиної бази коду",
+        "Підтримка multi-GPU expert-parallel запуску (`engine/src/mgpu/topo_main.cpp`)"
+      ]
+    },
+    {
+      "name": "Спекулятивне декодування (MTP + Prompt Lookup) і швидкий prefill довгого контексту",
+      "summary": "Поєднує вбудовану MTP draft-голову та адаптивний пошук по префіксу/суфіксу для прискорення генерації й обробки довгих промптів.",
+      "howItWorks": "За стратегією «Guess, then check» (`docs/HOW_IT_WORKS.md`) вбудований MTP draft-шар передбачає до 3 токенів наперед (у середньому 2.4–3.2 токена за прохід, прискорення 1.6–1.8×), а адаптивний модуль prompt lookup (`engine/src/spec/draft_policy.cpp`, `engine/src/spec/suffix_drafter.cpp`) для задач редагування коду пропонує до 5 токенів (+6–11% до швидкості), які перевіряються за один прохід моделі. Довгий контекст під час prefill розбивається на чанки до 8 192 токенів зі швидкістю понад 1 000 tok/s та одночасним PCIe-стримінгом експертів наступного шару.",
+      "files": [
+        "docs/HOW_IT_WORKS.md",
+        "engine/src/spec/draft_policy.cpp",
+        "engine/src/spec/suffix_drafter.cpp",
+        "engine/src/core/concurrent_main.cpp"
+      ],
+      "highlights": [
+        "MTP draft-передбачення до 3 токенів (2.4–3.2 токена/прохід, 1.6–1.8× прискорення)",
+        "Адаптивний prompt-lookup (`suffix_drafter.cpp`) до 5 токенів на сценаріях редагування коду",
+        "Chunked prefill до 8 192 токенів зі швидкістю >1 000 tok/s і конвеєрним PCIe-стримінгом"
+      ]
+    },
+    {
+      "name": "OpenAI- та Anthropic-сумісний API-сервер і CLI `strata launch` / `strata connect`",
+      "summary": "Експонує локальні моделі за стандартами OpenAI та Anthropic API для безшовного підключення зовнішніх coding-агентів і термінального керування.",
+      "howItWorks": "Python-сервер (`terminal/serve/server.py`) із модулями підтримки Anthropic Messages API (`terminal/serve/server_parts/anthropic_api.py`), вебінтерфейсу (`terminal/serve/frontend.py`) та телеметрії теплоти експертів (`terminal/serve/expert_heat.py`) приймає запити від Claude Code, Codex CLI, OpenCode, oh-my-pi, pi.dev, Hermes Agent та OpenClaw. Термінальний клієнт (`terminal/strata.py`, `terminal/strata_cli/cli.py`, `terminal/strata_cli/monitor.py`, `terminal/strata_cli/connections.py`) забезпечує запуск (`strata launch`), моніторинг у реальному часі та налаштування інтеграцій (`strata connect`).",
+      "files": [
+        "terminal/strata.py",
+        "terminal/setup.py",
+        "terminal/strata_cli/cli.py",
+        "terminal/strata_cli/monitor.py",
+        "terminal/strata_cli/connections.py",
+        "terminal/serve/server.py",
+        "terminal/serve/server_parts/anthropic_api.py",
+        "terminal/serve/frontend.py",
+        "terminal/serve/expert_heat.py"
+      ],
+      "highlights": [
+        "Повна сумісність із протоколами OpenAI та Anthropic API для Claude Code, Codex CLI й OpenCode",
+        "Живий моніторинг активності та «теплоти» кешу експертів (`expert_heat.py`, `monitor.py`)",
+        "Швидке підключення агентів командами `strata launch` і `strata connect`"
+      ]
+    },
+    {
+      "name": "Десктоп-додаток Tauri 2 + Node.js хост із DeepSeek Harness, когнітивною пам'яттю й візуальним браузером",
+      "summary": "Поєднує нативну оболонку Tauri 2, zero-dependency Node.js ≥24 бекенд та React 19 UI із вбудованим агентним середовищем і TimeSkip.",
+      "howItWorks": "Тонкий Rust-процес Tauri 2 (`app/desktop/src-tauri/Cargo.toml`, `app/desktop/src-tauri/src/main.rs`, `app/desktop/src-tauri/src/updater.rs`) гарантує single-instance запуск, коректне завершення дочірніх процесів на Windows через Job Object (kill-on-close), роботу в треї та автооновлення. Він піднімає бекенд на чистому Node.js ≥24 (`app/host/package.json`, `app/host/server/index.mjs`) та інтерфейс React 19 / Vite 6 (`app/host/src/app/App.tsx`). Усередині хоста працюють агентний цикл DeepSeek Harness (`app/host/server/agent/agent-bridge.mjs`, `app/host/server/agent/harness-runtime.mjs`), довготривала когнітивна пам'ять (`app/host/server/cognitive-memory.mjs`, `app/host/server/agent/strata-memory-mcp.mjs`), візуальний браузер (`app/host/server/visual-browser.mjs`, `app/host/server/agent/visual-browser-mcp.mjs`), розгалуження й порівняння діалогів TimeSkip, скіли та генерація зображень.",
+      "files": [
+        "app/desktop/src-tauri/Cargo.toml",
+        "app/desktop/src-tauri/src/main.rs",
+        "app/desktop/src-tauri/src/updater.rs",
+        "app/host/package.json",
+        "app/host/server/index.mjs",
+        "app/host/server/agent/agent-bridge.mjs",
+        "app/host/server/agent/harness-runtime.mjs",
+        "app/host/server/agent/strata-memory-mcp.mjs",
+        "app/host/server/agent/visual-browser-mcp.mjs",
+        "app/host/server/cognitive-memory.mjs",
+        "app/host/server/visual-browser.mjs",
+        "app/host/src/app/App.tsx"
+      ],
+      "highlights": [
+        "Захищений життєвий цикл у Tauri 2 (single-instance, Windows Job Object kill-on-close, системний трей)",
+        "Вбудований агент DeepSeek Harness із когнітивною пам'яттю та візуальним браузером через MCP",
+        "Zero-runtime-dependency Node.js ≥24 сервер та інтерфейс React 19 з KaTeX, PrismJS, PDF.js і TimeSkip"
+      ]
+    },
+    {
+      "name": "Подвійна архітектура MCP: керування Strata ззовні та виклик зовнішніх MCP-інструментів із чату",
+      "summary": "Працює одночасно як MCP-сервер для зовнішніх AI-асистентів і як MCP-клієнт для локальних моделей у власному чаті.",
+      "howItWorks": "Модуль `terminal/tools/strata_mcp.py` реалізує stdio MCP-сервер на стандартній бібліотеці Python (`docs/MCP_SERVER.md`), через який зовнішні клієнти (Claude Code, Cursor, Codex, VS Code) можуть встановлювати компоненти, запускати, зупиняти, перевіряти стан та бенчмаркати Strata. У зворотному напрямку `terminal/serve/mcp.py` інтегрує зовнішні MCP-сервери в локальний сервер інференсу, дозволяючи чату Strata викликати зовнішні інструменти.",
+      "files": [
+        "docs/MCP_SERVER.md",
+        "terminal/tools/strata_mcp.py",
+        "terminal/serve/mcp.py"
+      ],
+      "highlights": [
+        "Stdio MCP-сервер без сторонніх Python-залежностей для керування сервером Strata",
+        "Підтримка виклику зовнішніх MCP-інструментів локальними моделями (`terminal/serve/mcp.py`)",
+        "Швидка інтеграція з Claude Code, Cursor, Codex та VS Code за гайдом `docs/MCP_SERVER.md`"
+      ]
+    },
+    {
+      "name": "Автотюнінг заліза, діагностика, вимір енергоспоживання, Docker і широка підтримка моделей",
+      "summary": "Автоматично підлаштовує кеш експертів під наявні VRAM і RAM, моніторить енергію, відкриває тунелі Cloudflare і пакується в Docker.",
+      "howItWorks": "Підсистема керування (`terminal/strata_control/autotune.py`, `doctor.py`, `components.py`) та нативний автотюнер хоста (`app/host/server/native-autotune.mjs`) профілюють залізо й обирають оптимальний баланс кешованих експертів; `app/host/server/energy-meter.mjs` відстежує енергоспоживання, а `app/host/server/cloudflare.mjs` забезпечує тунельований доступ. Документація й інсталяційні контури (`docs/INSTALL.md`, `docs/MODELS.md`, `docs/AMD_HIP.md`, `docs/INTEL_ARC.md`, `docs/MAC.md`, `docs/DOCKER.md`, `tools/docker/Dockerfile`) охоплюють Windows, Linux, macOS та моделі Qwen3.8-Flash-Next, Qwen4-35B-A3B, Tencent Hy4-Flash, Qwen3.6-35B-A3B / Ornith-1.5-35B-A3B та Inkling 2 Mini.",
+      "files": [
+        "terminal/strata_control/autotune.py",
+        "terminal/strata_control/doctor.py",
+        "terminal/strata_control/components.py",
+        "app/host/server/native-autotune.mjs",
+        "app/host/server/energy-meter.mjs",
+        "app/host/server/cloudflare.mjs",
+        "docs/MODELS.md",
+        "docs/INSTALL.md",
+        "docs/AMD_HIP.md",
+        "docs/INTEL_ARC.md",
+        "docs/MAC.md",
+        "docs/DOCKER.md",
+        "tools/docker/Dockerfile"
+      ],
+      "highlights": [
+        "Автоматичний підбір конфігурації під VRAM/RAM (`autotune.py`, `native-autotune.mjs`) та діагностика (`doctor.py`)",
+        "Вбудований лічильник енергоспоживання та опціональні Cloudflare-тунелі у десктоп-хості",
+        "Готові гайди й Dockerfile для кросплатформного та серверного розгортання"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Багатошарова платформа з нативного C++20/CMake MoE-рушія (`engine/`) із бекендами CUDA, HIP, SYCL і Metal, Python-шару CLI/керування/API/MCP (`terminal/`), та десктоп-контейнера на Tauri 2 (Rust) + Node.js ≥24 + React 19 (`app/`), які разом перетворюють споживчий ПК на локальний сервер для LLM- та coding-агентів.",
+    "entryPoints": [
+      {
+        "path": "engine/src/core/concurrent_main.cpp",
+        "role": "Основна точка входу нативного C++20 MoE-рушія з гібридним GPU+CPU+SSD виконанням"
+      },
+      {
+        "path": "engine/src/mgpu/topo_main.cpp",
+        "role": "Точка входу multi-GPU рушія з expert-parallel топологією"
+      },
+      {
+        "path": "terminal/strata.py",
+        "role": "Головний термінальний запуск (`strata launch` / `strata connect`) і оркестрація компонентів"
+      },
+      {
+        "path": "terminal/serve/server.py",
+        "role": "Локальний HTTP-сервер інференсу з OpenAI та Anthropic API, вебінтерфейсом і телеметрією"
+      },
+      {
+        "path": "terminal/tools/strata_mcp.py",
+        "role": "Stdio MCP-сервер на Python stdlib для керування Strata із зовнішніх агентів"
+      },
+      {
+        "path": "app/desktop/src-tauri/src/main.rs",
+        "role": "Нативний Rust-раннер Tauri 2 з треєм, автооновленням і запуском Node-хоста"
+      },
+      {
+        "path": "app/host/server/index.mjs",
+        "role": "Сервер-хост на Node.js ≥24 з агентним циклом DeepSeek Harness, пам'яттю й тунелями"
+      },
+      {
+        "path": "app/host/src/app/App.tsx",
+        "role": "Кореневий компонент React 19 UI для чату, TimeSkip, пам'яті та браузерного агента"
+      }
+    ],
+    "components": [
+      {
+        "name": "C++20 MoE Engine & Multi-Backend (engine/)",
+        "role": "Виконує attention/DeltaNet, маршрутизацію експертів, гібридний кеш VRAM/RAM/SSD і апаратні ядра CUDA, HIP, SYCL та Metal",
+        "files": [
+          "engine/CMakeLists.txt",
+          "engine/CMakePresets.json",
+          "engine/src/core/concurrent_main.cpp",
+          "engine/metal/CMakeLists.txt",
+          "engine/sycl/CMakeLists.txt",
+          "engine/sycl/serve/server_intel.py"
+        ]
+      },
+      {
+        "name": "Speculative Decoding & Multi-GPU (engine/src/spec, engine/src/mgpu)",
+        "role": "Прискорює генерацію через MTP-голову та prompt-lookup і масштабує експертів на кілька GPU",
+        "files": [
+          "docs/HOW_IT_WORKS.md",
+          "engine/src/spec/draft_policy.cpp",
+          "engine/src/spec/suffix_drafter.cpp",
+          "engine/src/mgpu/topo_main.cpp"
+        ]
+      },
+      {
+        "name": "Terminal CLI, Control & Dual-Protocol API Server (terminal/)",
+        "role": "Керує встановленням, автотюнінгом, діагностикою та експонує OpenAI/Anthropic-сумісний API і моніторинг",
+        "files": [
+          "terminal/strata.py",
+          "terminal/setup.py",
+          "terminal/strata_cli/cli.py",
+          "terminal/strata_cli/monitor.py",
+          "terminal/strata_cli/connections.py",
+          "terminal/strata_control/autotune.py",
+          "terminal/strata_control/doctor.py",
+          "terminal/strata_control/components.py",
+          "terminal/serve/server.py",
+          "terminal/serve/server_parts/anthropic_api.py",
+          "terminal/serve/frontend.py",
+          "terminal/serve/expert_heat.py"
+        ]
+      },
+      {
+        "name": "Tauri 2 Desktop & Node.js Agent Host (app/)",
+        "role": "Надає one-click десктоп-інтерфейс, DeepSeek Harness агента, когнітивну пам'ять, візуальний браузер, автотюнінг і енергометрію",
+        "files": [
+          "app/desktop/src-tauri/Cargo.toml",
+          "app/desktop/src-tauri/src/main.rs",
+          "app/desktop/src-tauri/src/updater.rs",
+          "app/host/package.json",
+          "app/host/server/index.mjs",
+          "app/host/server/agent/agent-bridge.mjs",
+          "app/host/server/agent/harness-runtime.mjs",
+          "app/host/server/cognitive-memory.mjs",
+          "app/host/server/visual-browser.mjs",
+          "app/host/server/native-autotune.mjs",
+          "app/host/server/energy-meter.mjs",
+          "app/host/src/app/App.tsx"
+        ]
+      },
+      {
+        "name": "Dual MCP & Deployment/Docker",
+        "role": "Забезпечує двосторонній обмін інструментами через MCP та контейнеризоване розгортання",
+        "files": [
+          "docs/MCP_SERVER.md",
+          "terminal/tools/strata_mcp.py",
+          "terminal/serve/mcp.py",
+          "docs/DOCKER.md",
+          "tools/docker/Dockerfile"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач запускає сервіс через термінал (`terminal/strata.py` / `strata launch`) або десктоп-додаток Tauri 2 (`app/desktop/src-tauri/src/main.rs`), після чого автотюнер (`autotune.py` або `native-autotune.mjs`) визначає доступний обсяг VRAM, RAM і розподіл кешу експертів.",
+      "2. Зовнішній coding-агент (Claude Code, Codex CLI, OpenCode тощо) або інтерфейс `App.tsx` надсилає запит на OpenAI/Anthropic-сумісний сервер (`terminal/serve/server.py`, `anthropic_api.py`) або через Node-хост (`app/host/server/index.mjs`).",
+      "3. Нативний C++20 рушій (`concurrent_main.cpp`) виконує chunked prefill до 8 192 токенів зі стримінгом експертів по PCIe, а потім декодує токени: гарячі експерти й KV-кеш обслуговуються у VRAM, промахи рахуються на CPU в RAM, а n-gram таблиця підвантажується з SSD.",
+      "4. Паралельно спекулятивні модулі (`draft_policy.cpp`, `suffix_drafter.cpp`) генерують до 3 MTP-токенів або до 5 prompt-lookup токенів, які модель верифікує за один прохід.",
+      "5. За потреби агентний цикл (`agent-bridge.mjs`, `harness-runtime.mjs`) підключає когнітивну пам'ять (`strata-memory-mcp.mjs`), візуальний браузер (`visual-browser-mcp.mjs`) і зовнішні MCP-сервери (`terminal/serve/mcp.py`), стрімячи фінальну відповідь у клієнт разом із телеметрією теплоти експертів та енергоспоживання."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Загальний огляд проєкту, підтримуваних моделей, CLI-команд та архітектури інсталяції"
+    },
+    {
+      "path": "AGENTS.md",
+      "role": "Інструкції з розробки та структури компонентів репозиторію для AI-агентів"
+    },
+    {
+      "path": "docs/HOW_IT_WORKS.md",
+      "role": "Детальний технічний розбір гібридного GPU+CPU+SSD MoE інференсу та спекулятивного декодування"
+    },
+    {
+      "path": "docs/MCP_SERVER.md",
+      "role": "Посібник із підключення stdio MCP-сервера Strata до Claude Code, Cursor, Codex та VS Code"
+    },
+    {
+      "path": "engine/CMakeLists.txt",
+      "role": "Головна конфігурація збірки C++20 рушія (v0.1.80) для CUDA, HIP і супутніх цілей"
+    },
+    {
+      "path": "engine/src/core/concurrent_main.cpp",
+      "role": "Ядро конкурентного виконання GPU+CPU+SSD інференсу MoE-моделей"
+    },
+    {
+      "path": "engine/src/spec/draft_policy.cpp",
+      "role": "Політика вибору й комбінування стратегій спекулятивного декодування (MTP і prompt-lookup)"
+    },
+    {
+      "path": "engine/src/spec/suffix_drafter.cpp",
+      "role": "Реалізація суфіксного / prompt-lookup драфтера для прискорення редагування коду"
+    },
+    {
+      "path": "engine/src/mgpu/topo_main.cpp",
+      "role": "Точка входу для multi-GPU розподіленого MoE-інференсу"
+    },
+    {
+      "path": "terminal/strata.py",
+      "role": "Головний CLI-інтерфейс запуску й інтеграції (`strata launch`, `strata connect`)"
+    },
+    {
+      "path": "terminal/serve/server.py",
+      "role": "HTTP API-сервер інференсу з підтримкою OpenAI, Anthropic API, фронтенду й MCP-інструментів"
+    },
+    {
+      "path": "terminal/tools/strata_mcp.py",
+      "role": "Stdio MCP-сервер на стандартній бібліотеці Python для зовнішнього керування Strata"
+    },
+    {
+      "path": "app/desktop/src-tauri/src/main.rs",
+      "role": "Нативний Rust-носій Tauri 2 (single-instance, трей, Job Object на Windows, запуск хоста)"
+    },
+    {
+      "path": "app/host/server/index.mjs",
+      "role": "Zero-dependency Node.js ≥24 бекенд десктоп-додатка з DeepSeek Harness, пам'яттю й браузером"
+    },
+    {
+      "path": "app/host/src/app/App.tsx",
+      "role": "Фронтенд на React 19 / Vite 6 із рендерингом коду, формул, PDF і TimeSkip"
+    },
+    {
+      "path": "tools/docker/Dockerfile",
+      "role": "Конфігурація Docker-образу для відтворюваного серверного розгортання"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "C++20 (CMake, ggml, CUDA, AMD ROCm/HIP, Intel SYCL, Apple Metal)",
+      "Python 3 (CLI, API-сервер OpenAI/Anthropic, stdlib MCP)",
+      "Rust + Tauri 2 (нативна десктоп-оболонка)",
+      "Node.js ≥24 ESM (zero-dependency агентний хост)",
+      "React 19 + Vite 6 + TypeScript (KaTeX, PrismJS, PDF.js)",
+      "Docker"
+    ],
+    "runtimes": [
+      "C++20 native binaries",
+      "Python 3",
+      "Node.js >=24",
+      "Rust / Tauri 2"
+    ],
+    "packageManagers": [
+      "CMake / Ninja",
+      "pip",
+      "npm",
+      "Cargo"
+    ],
+    "services": [
+      "NVIDIA CUDA / AMD ROCm (HIP) / Intel Arc (SYCL) / Apple Metal",
+      "Cloudflare Tunnel (опційно)",
+      "Docker (опційно)"
+    ],
+    "envVars": []
+  }
+}

@@ -1,0 +1,433 @@
+{
+  "slug": "jamiepine-voicebox",
+  "repo": {
+    "fullName": "jamiepine/voicebox",
+    "owner": "jamiepine",
+    "name": "voicebox",
+    "url": "https://github.com/jamiepine/voicebox",
+    "homepage": "https://voicebox.sh",
+    "description": "The open-source AI voice studio. Clone, dictate, create.",
+    "language": "Python",
+    "license": "MIT",
+    "stars": 62896,
+    "topics": [
+      "ai",
+      "cuda",
+      "mlx",
+      "qwen3-tts",
+      "qwen3-tts-ui",
+      "voice-ai",
+      "voice-clone",
+      "whisper"
+    ],
+    "defaultBranch": "main",
+    "commit": "86bfe46b311c7f88c10aa835c112569a4d06e0de",
+    "pushedAt": "2026-12-15T01:06:34Z",
+    "analyzedAt": "2026-12-15T13:32:00.000Z"
+  },
+  "summary": {
+    "headline": "Локальна open-source голосова AI-студія v0.7.1 (Tauri + Rust + React + FastAPI) — альтернатива ElevenLabs і WisprFlow в одному додатку: 9 TTS-рушіїв (Qwen3-TTS / CustomVoice / VoiceDesign, LuxTTS, Chatterbox Multilingual / Turbo, HumeAI TADA, Kokoro, OmniVoice), 23 мови, глобальне диктування через Whisper/Parakeet, локальні голосові персони (Qwen3 LLM), 8 аудіоефектів `pedalboard`, редактор Stories/аудіокниг M4B, дубляж, OpenAI-сумісний `/v1/audio/speech` API та вбудований MCP-сервер для AI-агентів",
+    "overview": "`jamiepine/voicebox` (MIT для вихідного коду, 62 896 ★, v0.7.1, Tauri/Rust, React/TypeScript/Tailwind CSS 4, FastAPI/Python 3.12, SQLite; бінарні дистрибутиви включають GPL-3.0 залежності `pedalboard` і `espeak-ng`) об'єднує обидві половини голосового циклу введення-виведення на локальному комп'ютері з повною приватністю. На вихід працюють 9 перемиканих TTS-рушіїв для zero-shot клонування, пресетних голосів і Voice Design за текстовим описом, паралінгвістичні теги (`[laugh]`, `[sigh]`), безлімітне розбиття тексту до 50 000 символів із кросфейдом та 8 аудіоефектів Spotify `pedalboard`. На вхід працює глобальний хоткей диктування (Whisper і NVIDIA Parakeet TDT 0.6B v3) із автопідстановкою на macOS, журналом записів Captures і очищенням мови або перетворенням через вбудовану Qwen3 LLM (чи зовнішній OpenAI-сумісний чат-ендпоінт). Додаток також має мультитрековий редактор Stories з експортом M4B/MP3, дубляж, OpenAI-сумісний `/v1/audio/speech` API та вбудований FastMCP-сервер (`voicebox_speak`, `voicebox_transcribe`, `voicebox_list_captures`, `voicebox_list_profiles`) для Claude Code, Cursor, Windsurf і Cline.",
+    "category": "Аудіо та голос",
+    "subcategory": "Локальна AI-голосова студія: клонування голосу, 9 TTS-рушіїв, диктування, дубляж та MCP",
+    "categoryKey": "audio",
+    "audience": [
+      "Творці подкастів, аудіокниг і відео, яким потрібні клонування голосу, дизайн голосу з тексту, мультитрековий монтаж Stories, дубляж та аудіоефекти `pedalboard` локально",
+      "Розробники AI-агентів Claude Code, Cursor, Windsurf або Cline, які дають агентам власні клоновані голоси через MCP (`voicebox_speak`) або REST `/speak` і `/v1/audio/speech`",
+      "Користувачі, що шукають приватну заміну WisprFlow для глобального системного диктування через Whisper і Parakeet із LLM-редагуванням",
+      "Інженери й ентузіасти локального AI на Apple Silicon (MLX/Metal), Windows (CUDA) та Linux (CUDA або ROCm)"
+    ],
+    "tags": [
+      "voice-cloning",
+      "tts",
+      "stt",
+      "qwen3-tts",
+      "whisper",
+      "parakeet",
+      "chatterbox",
+      "kokoro",
+      "mcp",
+      "tauri",
+      "mlx",
+      "audio-effects"
+    ]
+  },
+  "features": [
+    {
+      "name": "9 перемиканих TTS-рушіїв, Voice Design, паралінгвістичні теги та безлімітна генерація",
+      "summary": "Об'єднує дев'ять моделей синтезу й клонування мовлення за єдиним протоколом із серійною чергою й автокросфейдом до 50 000 символів.",
+      "howItWorks": "Уніфікований базовий клас бекендів (`backend/backends/base.py`) дозволяє перемикати рушій під кожну генерацію: Qwen3-TTS 0.6B/1.7B (`mlx_backend.py`, `pytorch_backend.py`), Qwen CustomVoice із керуванням інтонацією природною мовою (`qwen_custom_voice_backend.py`), Qwen VoiceDesign для створення голосу з текстового опису (`qwen_voice_design_backend.py`, `backend/services/voice_design.py`), швидкий LuxTTS 48 кГц (`luxtts_backend.py`), Chatterbox Multilingual на 23 мови та Chatterbox Turbo з інлайн-тегами `[laugh]`, `[sigh]`, `[whispering]` (`chatterbox_backend.py`, `chatterbox_turbo_backend.py`), HumeAI TADA 1B/3B (`hume_backend.py`), Kokoro 82M (`kokoro_backend.py`) та opt-in OmniVoice на 24 мови (`omnivoice_backend.py`, CC-BY-NC). Серійна черга (`backend/services/task_queue.py`, `generation.py`) автоматично розбиває довгі тексти до 50 000 символів, склеює з кросфейдом 0–200 мс, зберігає версії й транслює прогрес по SSE.",
+      "files": [
+        "backend/backends/base.py",
+        "backend/backends/mlx_backend.py",
+        "backend/backends/pytorch_backend.py",
+        "backend/backends/qwen_custom_voice_backend.py",
+        "backend/backends/qwen_voice_design_backend.py",
+        "backend/backends/luxtts_backend.py",
+        "backend/backends/chatterbox_backend.py",
+        "backend/backends/chatterbox_turbo_backend.py",
+        "backend/backends/hume_backend.py",
+        "backend/backends/kokoro_backend.py",
+        "backend/backends/omnivoice_backend.py",
+        "backend/services/generation.py",
+        "backend/services/task_queue.py",
+        "backend/services/voice_design.py",
+        ".agents/skills/add-tts-engine/SKILL.md"
+      ],
+      "highlights": [
+        "9 TTS-рушіїв: від крихітного CPU-дружнього Kokoro 82M і LuxTTS до Qwen3 VoiceDesign і Chatterbox Turbo",
+        "Паралінгвістичні теги через `/` у Chatterbox Turbo (`[laugh]`, `[sigh]`, `[gasp]`) і керування подачею у Qwen",
+        "Вбудований скіл `.agents/skills/add-tts-engine/SKILL.md` для автономного додавання нових рушіїв AI-агентами"
+      ]
+    },
+    {
+      "name": "Глобальне диктування, STT (Whisper + Parakeet TDT) і Captures",
+      "summary": "Реалізує push-to-talk і toggle-диктування в будь-яке текстове поле на ОС та архів записів Captures з повторною транскрипцією.",
+      "howItWorks": "Нативний Rust-шар Tauri (`tauri/src-tauri/src/hotkey_monitor.rs`, `accessibility.rs`, `clipboard.rs`, `mic_capture.rs`, `audio_capture/mod.rs`) відстежує глобальні комбінації клавіш (утримання push-to-talk + `Space` перемикає в toggle без розриву аудіо), веде користувача через дозволи Accessibility/Input Monitoring на macOS і вставляє розпізнаний текст із відновленням буфера обміну поверх оверлею `CapturePill.tsx` і `DictateWindow.tsx`. Розпізнавання (`backend/backends/stt_router.py`, `parakeet_backend.py`, `backend/routes/transcription.py`) працює на OpenAI Whisper Base–Large/Turbo (~99 мов) або NVIDIA Parakeet TDT 0.6B v3 (25 європейських мов на MLX/ONNX), а кожен запис зберігається в Captures (`backend/routes/captures.py`, `app/src/components/CapturesTab/CapturesTab.tsx`), де його можна перезапустити іншим STT, очистити локальною LLM або перетворити на семпл голосового профілю.",
+      "files": [
+        "tauri/src-tauri/src/hotkey_monitor.rs",
+        "tauri/src-tauri/src/accessibility.rs",
+        "tauri/src-tauri/src/clipboard.rs",
+        "tauri/src-tauri/src/mic_capture.rs",
+        "tauri/src-tauri/src/audio_capture/mod.rs",
+        "backend/backends/stt_router.py",
+        "backend/backends/parakeet_backend.py",
+        "backend/routes/transcription.py",
+        "backend/routes/captures.py",
+        "app/src/components/CapturePill/CapturePill.tsx",
+        "app/src/components/DictateWindow/DictateWindow.tsx",
+        "app/src/components/CapturesTab/CapturesTab.tsx"
+      ],
+      "highlights": [
+        "Два STT-рушії на вибір: Whisper (включно з Turbo) та швидкий Parakeet TDT 0.6B v3 з таймінгами слів",
+        "Спільний нативний оверлей `CapturePill` для станів `recording`, `transcribing`, `refining` і `speaking`",
+        "Вкладка Captures зберігає оригінал аудіо + транскрипт для миттєвої повторної озвучки або клонування"
+      ]
+    },
+    {
+      "name": "MCP-сервер для AI-агентів, голосові персони (Qwen3 / BYO LLM) та OpenAI-сумісний API",
+      "summary": "Дає будь-якому MCP-агенту власний голос із прив'язкою профілю до клієнта та надає `/v1/audio/speech` API.",
+      "howItWorks": "Вбудований FastMCP-сервер (`backend/mcp_server/server.py`, `tools.py`, `agent_tools.py`, `dub_tools.py`) на `/mcp` (Streamable HTTP) та бінарна stdio-проксі `voicebox-mcp` надають Claude Code, Cursor, Windsurf, Cline і VS Code чотири інструменти (`voicebox_speak`, `voicebox_transcribe`, `voicebox_list_captures`, `voicebox_list_profiles`). У **Settings → MCP** (`backend/routes/mcp_bindings.py`, `app/src/components/ServerTab/MCPPage.tsx`) можна прив'язати окремий голос до кожного клієнта (`X-Voicebox-Client-Id`), причому `tauri/src-tauri/src/speak_monitor.rs` гарантує видимість оверлею під час кожного озвучення агентом. Вбудована Qwen3 LLM 0.6B/1.7B/4B (`qwen_llm_backend.py`) або зовнішній OpenAI-сумісний чат-ендпоінт (`openai_compat_backend.py`) очищує диктування (`refinement.py`) і переписує текст у стилі персони (`personality.py`), а `backend/routes/openai_compat.py` (`/v1/audio/speech`, `/v1/models`) і `speak.py` (`POST /speak`) обслуговують REST-клієнтів.",
+      "files": [
+        "backend/mcp_server/server.py",
+        "backend/mcp_server/tools.py",
+        "backend/mcp_server/agent_tools.py",
+        "backend/mcp_server/dub_tools.py",
+        "backend/routes/mcp_bindings.py",
+        "backend/routes/speak.py",
+        "backend/routes/openai_compat.py",
+        "backend/backends/qwen_llm_backend.py",
+        "backend/backends/openai_compat_backend.py",
+        "backend/services/personality.py",
+        "backend/services/refinement.py",
+        "tauri/src-tauri/src/speak_monitor.rs",
+        "app/src/components/ServerTab/MCPPage.tsx",
+        ".mcp.json"
+      ],
+      "highlights": [
+        "Офіційний HTTP MCP `/mcp` і stdio `voicebox-mcp` із прив'язкою окремого голосу до кожного AI-агента",
+        "Голосові персони (Compose / Speak in character і `personality: true` у `voicebox_speak`) на локальній Qwen3 або BYO LLM",
+        "OpenAI-сумісний `POST /v1/audio/speech` + `GET /v1/models` для сумісних SDK і скриптів"
+      ]
+    },
+    {
+      "name": "Постобробка `pedalboard`, редактор Stories, експорт аудіокниг M4B і дубляж",
+      "summary": "Доповнює синтез мовлення ланцюжками аудіоефектів, мультитрековим монтажем аудіокниг M4B і автоматизованим дубляжем відео.",
+      "howItWorks": "Модуль ефектів на Spotify `pedalboard` (`backend/services/effects.py`, `backend/routes/effects.py`, `app/src/components/Effects/EffectsChainEditor.tsx`) підтримує 8 обробок (Pitch Shift ±12 півтонів, Reverb, Delay, Chorus/Flanger, Compressor, Gain, High/Low-Pass фільтри) з 4 вбудованими пресетами та збереженням на рівень профілю без затирання оригіналу (версіонування Takes/Effects). Мультитрековий редактор Stories (`backend/services/stories.py`, `backend/routes/stories.py`, `app/src/components/StoriesTab/StoriesTab.tsx`, `StoryTrackEditor.tsx`) дозволяє збирати подкасти й діалоги з обрізкою кліпів і експортом у главовані M4B-аудіокниги чи MP3, а конвеєр дубляжу (`backend/routes/dub.py`, `backend/services/dub/pipeline.py`, `separate.py`, `mix.py`, `app/src/components/DubbingTab/DubbingTab.tsx`) автоматизує сепарацію, переклад, синхронізацію і зведення.",
+      "files": [
+        "backend/services/effects.py",
+        "backend/routes/effects.py",
+        "app/src/components/Effects/EffectsChainEditor.tsx",
+        "backend/services/stories.py",
+        "backend/routes/stories.py",
+        "app/src/components/StoriesTab/StoriesTab.tsx",
+        "app/src/components/StoriesTab/StoryTrackEditor.tsx",
+        "backend/routes/dub.py",
+        "backend/services/dub/pipeline.py",
+        "backend/services/dub/separate.py",
+        "backend/services/dub/mix.py",
+        "app/src/components/DubbingTab/DubbingTab.tsx"
+      ],
+      "highlights": [
+        "8 аудіоефектів Spotify `pedalboard` із живим прев'ю та відстеженням походження версій генерації",
+        "Мультитрековий редактор Stories з експортом у главовані аудіокниги M4B та MP3",
+        "Вбудована вкладка дубляжу (`DubbingTab`) із розділенням аудіодоріжок і мікшуванням"
+      ]
+    },
+    {
+      "name": "Керування голосовими профілями, ліцензійними бейджами та GPU-прискоренням",
+      "summary": "Організує профілі голосів із мультисемплами та контролює завантаження/вивантаження моделей під MLX, CUDA, ROCm і CPU.",
+      "howItWorks": "Сховище профілів (`backend/routes/profiles.py`, `backend/database/models.py`, `backend/config.py`) зберігає множинні опорні аудіосемпли, записи з мікрофона чи системного аудіо, мовні теги, персони й дефолтні ефекти, підтримуючи імпорт та експорт. Рушії автоматично обирають прискорення під платформу: MLX/Metal на Apple Silicon (у 4–5× швидше), нативні завантажувані бекенди CUDA для Windows/Linux та ROCm для Linux AMD (із автоналаштуванням `HSA_OVERRIDE_GFX_VERSION`), а також дозволяють вивантажувати окремі моделі з VRAM, переносити теку кешу (`VOICEBOX_MODELS_DIR`) і відображати ліцензії ваг кожної моделі прямо в інтерфейсі.",
+      "files": [
+        "backend/routes/profiles.py",
+        "backend/routes/generations.py",
+        "backend/database/models.py",
+        "backend/config.py",
+        "README.md"
+      ],
+      "highlights": [
+        "Мультисемплові голосові профілі з імпортом/експортом і записом системного чи мікрофонного звуку",
+        "Нативні бінарники GPU для Windows CUDA, Linux CUDA/ROCm та Apple Silicon MLX",
+        "Помодельне вивантаження для економії VRAM і прозора індикація ліцензій ваг"
+      ]
+    },
+    {
+      "name": "Кросплатформний монорепозиторій: Tauri + Web + Docker (CUDA/ROCm) та `just` автоматизація",
+      "summary": "Ділить спільний React/TS фронтенд між нативним Tauri-додатком і браузерною збіркою, автоматизуючи білди через `just` і Docker.",
+      "howItWorks": "Репозиторій об'єднує спільний UI на React/TypeScript/Tailwind CSS 4 у `app/` (`app/src/main.tsx`, `app/src/App.tsx`), десктоп-оболонку Tauri (`tauri/src-tauri/Cargo.toml`, `main.rs`, `lib.rs`) і веб-таргет (`web/src/main.tsx`). Усі команди розгортання Python 3.12 оточення, бінарної збірки сервера (`PyInstaller` + FFmpeg) і компіляції під Tauri оркеструються через `justfile` і `package.json` (`bun`), а для серверного запуску з GPU підготовлено `Dockerfile`, `docker-compose.yml` та `docker-compose.rocm.yml`.",
+      "files": [
+        "package.json",
+        "justfile",
+        "backend/pyproject.toml",
+        "tauri/src-tauri/Cargo.toml",
+        "tauri/src-tauri/src/main.rs",
+        "tauri/src-tauri/src/lib.rs",
+        "app/src/main.tsx",
+        "app/src/App.tsx",
+        "web/src/main.tsx",
+        "Dockerfile",
+        "docker-compose.yml",
+        "docker-compose.rocm.yml"
+      ],
+      "highlights": [
+        "Нативна продуктивність Tauri (Rust) без Electron і спільний інтерфейс із вебверсією",
+        "Відтворюваний `just setup` / `just dev` / `just build` і захист від DNS rebinding у локальному API",
+        "Готові Docker Compose конфіги для NVIDIA CUDA та AMD ROCm"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Гібридний кросплатформний стек із трьох узгоджених шарів: нативна оболонка Tauri на Rust (`tauri/src-tauri/`) для системних хоткеїв, захоплення мікрофона/системного аудіо, вставки в активні поля та оверлеїв; спільний фронтенд React/TypeScript/Zustand/React Query (`app/` і `web/`); та локальний FastAPI/SQLite бекенд на Python 3.12 (`backend/`), який керує 9 TTS-рушіями, STT (Whisper/Parakeet), Qwen3 LLM, `pedalboard`, дубляжем, OpenAI-сумісним API й FastMCP-сервером.",
+    "entryPoints": [
+      {
+        "path": "tauri/src-tauri/src/main.rs",
+        "role": "Точка входу десктоп-додатка Tauri (Rust), що ініціалізує нативний рантайм"
+      },
+      {
+        "path": "tauri/src-tauri/src/lib.rs",
+        "role": "Ядро Tauri-оболонки з глобальними хоткеями, автопастою, аудіозахопленням і запуском FastAPI-сайдкара"
+      },
+      {
+        "path": "app/src/main.tsx",
+        "role": "Точка входу спільного React-інтерфейсу Voicebox"
+      },
+      {
+        "path": "app/src/App.tsx",
+        "role": "Кореневий компонент робочих вкладок (Voices, Stories, Captures, Effects, Dubbing, Server/MCP)"
+      },
+      {
+        "path": "web/src/main.tsx",
+        "role": "Браузерна точка входу UI із веб-адаптерами платформи"
+      },
+      {
+        "path": "backend/main.py",
+        "role": "Точка входу FastAPI-сервера (`:17493`) із REST API, SSE та MCP"
+      },
+      {
+        "path": "backend/app.py",
+        "role": "Ініціалізація додатку, маршрутів, конфігурації AMD ROCm і життєвого циклу сервісів"
+      },
+      {
+        "path": "backend/mcp_server/server.py",
+        "role": "FastMCP-сервер на `/mcp` (Streamable HTTP) та базова обв'язка для `voicebox-mcp` stdio"
+      }
+    ],
+    "components": [
+      {
+        "name": "Tauri Native Desktop Shell & OS Input/Overlay Shim",
+        "role": "Перехоплює глобальні хоткеї, захоплює мікрофон і системний звук, перевіряє права Accessibility та вставляє текст у фокус",
+        "files": [
+          "tauri/src-tauri/Cargo.toml",
+          "tauri/src-tauri/src/main.rs",
+          "tauri/src-tauri/src/lib.rs",
+          "tauri/src-tauri/src/hotkey_monitor.rs",
+          "tauri/src-tauri/src/accessibility.rs",
+          "tauri/src-tauri/src/clipboard.rs",
+          "tauri/src-tauri/src/speak_monitor.rs",
+          "tauri/src-tauri/src/mic_capture.rs",
+          "tauri/src-tauri/src/audio_capture/mod.rs"
+        ]
+      },
+      {
+        "name": "Shared React/TypeScript UI & Web Target (app/, web/)",
+        "role": "Забезпечує студійний інтерфейс профілів, мультиканального редактора Stories, Captures, ефектів, дубляжу та налаштувань MCP",
+        "files": [
+          "package.json",
+          "app/src/main.tsx",
+          "app/src/App.tsx",
+          "app/src/components/CapturePill/CapturePill.tsx",
+          "app/src/components/CapturesTab/CapturesTab.tsx",
+          "app/src/components/StoriesTab/StoriesTab.tsx",
+          "app/src/components/Effects/EffectsChainEditor.tsx",
+          "app/src/components/DubbingTab/DubbingTab.tsx",
+          "app/src/components/ServerTab/MCPPage.tsx",
+          "web/src/main.tsx"
+        ]
+      },
+      {
+        "name": "FastAPI Backend, SQLite & Async Task Queue",
+        "role": "Надає REST API, OpenAI-сумісні маршрути, SSE-прогрес, керування профілями й серійну чергу задач без блокування UI",
+        "files": [
+          "backend/pyproject.toml",
+          "backend/main.py",
+          "backend/app.py",
+          "backend/config.py",
+          "backend/database/models.py",
+          "backend/routes/generations.py",
+          "backend/routes/profiles.py",
+          "backend/routes/openai_compat.py",
+          "backend/services/generation.py",
+          "backend/services/task_queue.py"
+        ]
+      },
+      {
+        "name": "Multi-Engine TTS, STT & Local LLM Runtime",
+        "role": "Виконує 9 TTS-рушіїв, Whisper/Parakeet STT та Qwen3 LLM (чи зовнішній OpenAI API) поверх MLX, CUDA, ROCm або CPU",
+        "files": [
+          "backend/backends/base.py",
+          "backend/backends/mlx_backend.py",
+          "backend/backends/pytorch_backend.py",
+          "backend/backends/qwen_custom_voice_backend.py",
+          "backend/backends/qwen_voice_design_backend.py",
+          "backend/backends/chatterbox_turbo_backend.py",
+          "backend/backends/kokoro_backend.py",
+          "backend/backends/parakeet_backend.py",
+          "backend/backends/stt_router.py",
+          "backend/backends/qwen_llm_backend.py"
+        ]
+      },
+      {
+        "name": "Effects, Stories, Dubbing & FastMCP Agent Server",
+        "role": "Обробляє звук через `pedalboard`, експортує M4B/MP3, дублює відео й надає агентам інструменти `voicebox_speak` та ін.",
+        "files": [
+          "backend/services/effects.py",
+          "backend/services/stories.py",
+          "backend/services/personality.py",
+          "backend/services/refinement.py",
+          "backend/services/dub/pipeline.py",
+          "backend/mcp_server/server.py",
+          "backend/mcp_server/tools.py",
+          "backend/mcp_server/agent_tools.py",
+          "backend/mcp_server/dub_tools.py"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Десктоп-оболонка Tauri (`tauri/src-tauri/src/lib.rs`) запускає локальний FastAPI-сервер (`backend/main.py` на `:17493`) і підключає фронтенд `app/src/App.tsx`.",
+      "2. Під час глобального диктування `hotkey_monitor.rs` і `mic_capture.rs` записують аудіо, `stt_router.py` транскрибує його через Whisper або Parakeet TDT, опціональна LLM (`refinement.py`) прибирає паузи, запис зберігається в Captures, а `clipboard.rs` / `accessibility.rs` вставляє текст у фокус.",
+      "3. При генерації мовлення (з UI, `POST /v1/audio/speech` або від AI-агента через `backend/mcp_server/server.py` / `POST /speak`) `personality.py` за потреби перефразує текст у стилі профілю, а `task_queue.py` розбиває довгі тексти до 50K символів із кросфейдом.",
+      "4. Обраний із 9 бекендів (`base.py` → MLX на Apple Silicon або PyTorch CUDA/ROCm/CPU) синтезує мовлення й зберігає оригінал і метадані походження в SQLite (`models.py`).",
+      "5. Далі аудіо може пройти крізь ланцюжок ефектів `pedalboard` (`services/effects.py`), потрапити на доріжки редактора Stories/M4B чи конвеєра дубляжу (`dub/pipeline.py`) або відтворитися з появою оверлею `CapturePill` (`speak_monitor.rs`)."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Документація v0.7: таблиця 9 TTS-рушіїв, STT, MCP, REST API, GPU-матриця та ліцензії ваг моделей"
+    },
+    {
+      "path": "package.json",
+      "role": "Кореневий маніфест воркспейсів Bun (`app`, `tauri`, `web`) зі скриптами білду, Biome та typecheck"
+    },
+    {
+      "path": "justfile",
+      "role": "Автоматизація налаштування Python 3.12 оточення з автодетектом CUDA/ROCm/MLX, розробки та релізної збірки"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "role": "Конфігурація Python 3.12 бекенду `voicebox-backend`, лінтера Ruff і тестів pytest"
+    },
+    {
+      "path": "backend/main.py",
+      "role": "Точка входу FastAPI-сервера із REST/OpenAI API, SSE та вмонтованим FastMCP"
+    },
+    {
+      "path": "backend/backends/base.py",
+      "role": "Абстрактний протокол підключення незалежних TTS- і STT-рушіїв"
+    },
+    {
+      "path": "backend/services/task_queue.py",
+      "role": "Серійна черга генерації без блокування UI із SSE-прогресом і відновленням завислих задач"
+    },
+    {
+      "path": "backend/services/effects.py",
+      "role": "Конвеєр 8 аудіоефектів на Spotify `pedalboard` із пресетами"
+    },
+    {
+      "path": "backend/services/dub/pipeline.py",
+      "role": "Конвеєр дубляжу відео: сепарація, транскрипція, переклад, синхронізація та зведення"
+    },
+    {
+      "path": "backend/mcp_server/server.py",
+      "role": "Вбудований FastMCP-сервер із інструментами `voicebox_speak`, `voicebox_transcribe`, `voicebox_list_captures` і `voicebox_list_profiles`"
+    },
+    {
+      "path": "backend/routes/openai_compat.py",
+      "role": "OpenAI-сумісні ендпоінти `POST /v1/audio/speech` та `GET /v1/models`"
+    },
+    {
+      "path": "tauri/src-tauri/src/lib.rs",
+      "role": "Rust-бекенд Tauri: сайдкар-сервер, системні хоткеї, захоплення аудіо, монітор мовлення й автопаста"
+    },
+    {
+      "path": "app/src/App.tsx",
+      "role": "Кореневий компонент спільного React/TypeScript інтерфейсу студії"
+    },
+    {
+      "path": "app/src/components/CapturePill/CapturePill.tsx",
+      "role": "Двонаправлений плаваючий оверлей для диктування й озвучення AI-агентами"
+    },
+    {
+      "path": "app/src/components/StoriesTab/StoriesTab.tsx",
+      "role": "Мультитрековий редактор історій, подкастів і аудіокниг (M4B/MP3)"
+    },
+    {
+      "path": "docker-compose.yml",
+      "role": "Конфігурація Docker Compose для розгортання сервера Voicebox"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python 3.12 + FastAPI + SQLite (API, 9 TTS-рушіїв, STT, дубляж)",
+      "Tauri + Rust (нативний десктоп, глобальні хоткеї, Accessibility/clipboard, системний захват аудіо)",
+      "React + TypeScript + Tailwind CSS 4 + Zustand + React Query + WaveSurfer.js",
+      "MLX (Apple Silicon Metal) та PyTorch (CUDA / ROCm / XPU / CPU)",
+      "Spotify Pedalboard + librosa + FFmpeg (ефекти, M4B/MP3, дубляж)",
+      "FastMCP (Streamable HTTP `/mcp` + stdio `voicebox-mcp`)",
+      "Docker / Docker Compose (CUDA та ROCm)"
+    ],
+    "runtimes": [
+      "Python 3.12 (>=3.12,<3.13)",
+      "Rust (Tauri)",
+      "Bun >=1.0"
+    ],
+    "packageManagers": [
+      "pip",
+      "Bun",
+      "Cargo",
+      "just"
+    ],
+    "services": [
+      "Локальні MLX / PyTorch (CUDA, ROCm, CPU) та ONNX Runtime",
+      "SQLite (локальна БД профілів, генерацій, Captures, Stories)",
+      "Зовнішній OpenAI-сумісний LLM-ендпоінт (опційно BYO LLM)"
+    ],
+    "envVars": [
+      {
+        "name": "VOICEBOX_MODELS_DIR",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "VOICEBOX_CLIENT_ID",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "VOICEBOX_ROCM_VERSION",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

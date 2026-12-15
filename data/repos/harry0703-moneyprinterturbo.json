@@ -1,0 +1,391 @@
+{
+  "slug": "harry0703-moneyprinterturbo",
+  "repo": {
+    "fullName": "harry0703/MoneyPrinterTurbo",
+    "owner": "harry0703",
+    "name": "MoneyPrinterTurbo",
+    "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+    "homepage": null,
+    "description": "利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+    "language": "Python",
+    "license": "MIT",
+    "stars": 149251,
+    "topics": [
+      "ai-video-generator",
+      "content-creation",
+      "ffmpeg",
+      "instagram-reels",
+      "llm",
+      "python",
+      "short-video",
+      "subtitles",
+      "text-to-speech",
+      "tiktok",
+      "video-automation",
+      "video-workflow",
+      "workflow-automation",
+      "youtube-shorts"
+    ],
+    "defaultBranch": "main",
+    "commit": "7d1759dade5bf68473be3c5f03d3980e24cbd26b",
+    "pushedAt": "2026-12-15T08:32:11Z",
+    "analyzedAt": "2026-12-15T14:05:00Z"
+  },
+  "summary": {
+    "headline": "Універсальна AI-платформа (Python / FastAPI / Streamlit / Tauri) для автоматичної генерації HD-відео 9:16, 16:9 та 1:1 за темою або ключовим словом — від сценарію LLM й відеоряду до озвучення, субтитрів і автопублікації.",
+    "overview": "harry0703/MoneyPrinterTurbo будує повний конвеєр виробництва коротких відео (YouTube Shorts, TikTok, Instagram Reels): генерація сценарію й пошукових тегів через LLM, добір стокових відео або AI-генерація кадрів, синтез мовлення (TTS та клонування голосу), таймкодовані субтитри на базі Edge або локального faster-whisper і фінальний монтаж через MoviePy/FFmpeg із фоновою музикою. Проєкт доступний у чотирьох режимах — Streamlit WebUI (з 14 мовами інтерфейсу), FastAPI REST API, headless CLI з пакетним запуском (`--batch-file`) та AI Agent Skill — і постачається як офіційний PyPI-пакет `mpt` v1.3.13, Docker-образи та десктопна обгортка на Tauri.",
+    "category": "Відео",
+    "subcategory": "Автоматизований AI-конвеєр генерації коротких відео (Shorts / Reels / TikTok)",
+    "categoryKey": "video",
+    "audience": [
+      "Творці коротких вертикальних відео (YouTube Shorts, TikTok, Instagram Reels)",
+      "Контент-маркетологи та медіакоманди для масового виробництва роликів",
+      "Інженери автоматизації мультимедійних пайплайнів через REST API і CLI",
+      "Розробники AI-агентів, які інтегрують генерацію відео як Skill"
+    ],
+    "tags": [
+      "ai-video-generator",
+      "short-video",
+      "python",
+      "ffmpeg",
+      "moviepy",
+      "fastapi",
+      "streamlit",
+      "faster-whisper"
+    ]
+  },
+  "features": [
+    {
+      "name": "Чотири інтерфейси керування, PyPI-пакет mpt та десктопний клієнт Tauri",
+      "summary": "Єдине ядро працює через Streamlit WebUI, FastAPI REST API, пакетний CLI та AI Agent Skill, а також у форматі настільного застосунку на базі Tauri.",
+      "howItWorks": "Команда запуску `mpt` (`app/launcher.py`, `pyproject.toml`) керує стартом Streamlit WebUI (`webui/Main.py` із локалізаціями `webui/i18n/en.json`, `zh.json` та ін.), REST-сервера FastAPI/Uvicorn (`main.py`, `app/asgi.py`, `app/controllers/v1/video.py`) або CLI (`cli.py`) з підтримкою `--batch-file` до 100 задач і перевикористання кешованих локальних відеопроєктів (`app/services/video_project.py`). Для AI-агентів передбачено `docs/skill/SKILL.md` і `docs/skill/mpt_agent.py`, а настільні збірки під Windows/macOS/Linux обгортають локальний бекенд (`desktop/backend.py`) у Tauri/Rust (`desktop/src-tauri/src/main.rs`).",
+      "files": [
+        "pyproject.toml",
+        "app/launcher.py",
+        "main.py",
+        "cli.py",
+        "webui/Main.py",
+        "webui/i18n/en.json",
+        "webui/i18n/zh.json",
+        "app/asgi.py",
+        "app/controllers/v1/video.py",
+        "app/services/video_project.py",
+        "docs/skill/SKILL.md",
+        "docs/skill/mpt_agent.py",
+        "desktop/backend.py",
+        "desktop/src-tauri/src/main.rs"
+      ],
+      "highlights": [
+        "Офіційний PyPI-пакет `mpt` v1.3.13 із збереженням конфігів у `MPT_HOME` та `config.example.toml`",
+        "Batch CLI (`--batch-file`) з попередньою валідацією параметрів і JSON-звітом по всій черзі",
+        "Готові нативні збірки Tauri для macOS ARM64, Windows x64 та Ubuntu x64"
+      ]
+    },
+    {
+      "name": "Модульна LLM-архітектура для сценаріїв і ключових слів (60+ провайдерів та OAuth)",
+      "summary": "Уніфікований шар LLM-адаптерів генерує багатомовні сценарії та пошукові запити для відеоряду через комерційні API, агрегатори, OAuth-підписки й локальний Ollama.",
+      "howItWorks": "Специфікація провайдерів в `app/providers/llm/spec.py` поєднується з адаптерами (`openai.py`, `gemini.py`, `qwen.py`, `litellm.py`, `claude_code.py`) і декларативними описами понад 60 сервісів (OpenAI, Anthropic, Gemini, DeepSeek, Kimi/Moonshot, Qwen, Volcengine, Azure, OpenRouter, Groq, Ollama тощо). Окремі сервіси `chatgpt_oauth.py`, `codex_oauth.py` і `kimi_code_oauth.py` дають змогу використовувати власні OAuth-сесії підписок, а `app/services/llm.py` формує сценарій та ключові слова для кожного кліпу.",
+      "files": [
+        "app/providers/llm/spec.py",
+        "app/providers/llm/adapters/openai.py",
+        "app/providers/llm/adapters/gemini.py",
+        "app/providers/llm/adapters/litellm.py",
+        "app/providers/llm/adapters/qwen.py",
+        "app/providers/llm/adapters/claude_code.py",
+        "app/services/llm.py",
+        "app/controllers/v1/llm.py",
+        "app/services/chatgpt_oauth.py",
+        "app/services/codex_oauth.py",
+        "app/services/kimi_code_oauth.py"
+      ],
+      "highlights": [
+        "Підтримка 60+ прямих провайдерів, агрегаторів (LiteLLM, OpenRouter, OneAPI) і локального Ollama",
+        "OAuth-авторизація для ChatGPT, OpenAI Codex та Kimi Code без окремого API-білінгу",
+        "Можливість переписування сценарію або передачі власного тексту на будь-якому етапі"
+      ]
+    },
+    {
+      "name": "Гібридний добір стоків та AI-генерація відео й зображень",
+      "summary": "Автоматичне комплектування відеоряду з безкоштовних стоків, власних медіафайлів, хмарних відеомоделей і локального SDXL-сервера.",
+      "howItWorks": "Реєстр матеріалів (`app/providers/material/registry.py`, `app/services/material.py`) завантажує відео з Pexels, Pixabay і Coverr, приймає локальні завантаження (`app/services/material_upload.py`) з кешуванням тривалості та файлів (`app/services/material_cache.py`), або генерує оригінальні ролики й кадри через `wavespeed.py`, Volcengine Seedance (`volcengine_seedance.py`), MiniMax H3 (`metaso_minimax.py`), LoomLoom (`loomloom.py`), UseAPI (Veo 3.1 / Kling / Dreamina в `useapi.py`), OFox (`ofox.py`), HiAPI (`hiapi_video.py`), MuAPI (`muapi.py`), Codex Image (`codex_image.py`) і локальний SDXL (`docs/local-image-server/server.py`). Опціональна інтеграція `twelvelabs.py` дозволяє переранжувати пошукові запити за змістом відео.",
+      "files": [
+        "app/providers/material/registry.py",
+        "app/providers/material/pexels.py",
+        "app/providers/material/pixabay.py",
+        "app/providers/material/coverr.py",
+        "app/providers/material/wavespeed.py",
+        "app/services/material.py",
+        "app/services/material_cache.py",
+        "app/services/material_upload.py",
+        "app/services/volcengine_seedance.py",
+        "app/services/metaso_minimax.py",
+        "app/services/loomloom.py",
+        "app/services/useapi.py",
+        "app/services/ofox.py",
+        "app/services/hiapi_video.py",
+        "app/services/muapi.py",
+        "app/services/codex_image.py",
+        "app/services/twelvelabs.py",
+        "docs/local-image-server/server.py"
+      ],
+      "highlights": [
+        "Безкоштовний старт через Pexels, Pixabay та Coverr або генерація унікальних сцен через Seedance/Veo/MiniMax H3/Kling",
+        "Підтримка локального SDXL-сервера зображень із повільним масштабуванням у відео",
+        "Кешування матеріалів і опціональне семантичне переранжування TwelveLabs"
+      ]
+    },
+    {
+      "name": "Озвучення TTS, клонування голосу VoxCPM, субтитри Whisper та AI-музика",
+      "summary": "Повний аудіо- та текстовий супровід: десятки голосів (включно з безкоштовним Edge TTS і клонуванням тембру), точні субтитри з шейпінгом і фонова музика.",
+      "howItWorks": "`app/providers/tts/registry.py` і `app/services/voice.py` об'єднують безкоштовний Edge TTS (із підтримкою тегів пауз `[pause: 2s]`), Azure Speech, ElevenLabs, Google Gemini TTS, SiliconFlow, Fish Audio, MiniMax, self-hosted Chatterbox/Kokoro (`self_hosted.py`) і `ModelBest VoxCPM` (`voxcpm.py`) для клонування голосу за референсним аудіо (до 20 MiB). Субтитри формуються в `app/services/subtitle.py` з таймкодів TTS або локального `faster-whisper` (з урахуванням арабського тексту через `khatt` у `subtitle_shaping.py`), а фоновий трек добирається або генерується через `bgm.py`, `sonilo.py` чи `elevenlabs_music.py`.",
+      "files": [
+        "app/providers/tts/registry.py",
+        "app/providers/tts/azure.py",
+        "app/providers/tts/elevenlabs.py",
+        "app/providers/tts/voxcpm.py",
+        "app/providers/tts/self_hosted.py",
+        "app/services/voice.py",
+        "app/services/subtitle.py",
+        "app/services/utils/subtitle_shaping.py",
+        "app/services/bgm.py",
+        "app/services/sonilo.py",
+        "app/services/elevenlabs_music.py"
+      ],
+      "highlights": [
+        "Edge TTS працює одразу без API-ключа; VoxCPM клонує голос і емоцію з короткого зразка",
+        "Локальна транскрипція `faster-whisper` (`large-v3` / `large-v3-turbo`) та підтримка шрифтів HarfBuzz/FreeType (`khatt`)",
+        "Вбудований генератор фонової музики через Sonilo та ElevenLabs Video-to-Music"
+      ]
+    },
+    {
+      "name": "Монтаж MoviePy/FFmpeg, черги задач Memory/Redis та автопублікація у соцмережі",
+      "summary": "Багатопотокова композиція роликів 9:16, 16:9 та 1:1 з чергами виконання та автоматичним вивантаженням у TikTok, Instagram і YouTube Shorts.",
+      "howItWorks": "Запити з API/WebUI проходять через `memory_manager.py` або `redis_manager.py` і оркеструються в `app/services/task.py` із збереженням артефактів (`task_artifacts.py`). Відеомодуль (`app/services/video.py`, `render_backend.py`, `video_effects.py`) склеює кліпи в обраній орієнтації (`1080×1920`, `1920×1080`, `1080×1080`) із налаштуванням швидкості, переходів і стилю субтитрів (включаючи пословну анімацію), після чого `upload_post.py` може автоматично завантажити результат у соцмережі з LLM-заголовками й тегами.",
+      "files": [
+        "app/controllers/manager/memory_manager.py",
+        "app/controllers/manager/redis_manager.py",
+        "app/services/task.py",
+        "app/services/task_artifacts.py",
+        "app/services/video.py",
+        "app/services/render_backend.py",
+        "app/services/utils/video_effects.py",
+        "app/services/upload_post.py"
+      ],
+      "highlights": [
+        "Підтримка як одиночних локальних запусків (Memory), так і масштабованих черг через Redis",
+        "Налаштування кадрування/відступів, переходів, тривалості кліпів, швидкості відтворення та анімованих субтитрів",
+        "Пряма автопублікація на TikTok, Instagram та YouTube Shorts"
+      ]
+    },
+    {
+      "name": "Детерміноване розгортання через uv, Docker/GPU, Colab та жорсткий CI",
+      "summary": "Відтворюване оточення на Python 3.11+ із lock-файлом `uv.lock`, Docker-контейнерами, Google Colab-ноутбуком і автоматизованими перевірками якості.",
+      "howItWorks": "Головні залежності зафіксовані в `pyproject.toml` (з `override-dependencies` для безпечного `pillow>=13.0.0,<14` поверх обмежень `moviepy` та сумісності `requirements.txt`). Контейнерна інфраструктура включає CPU/GPU `Dockerfile` (`Dockerfile`, `Dockerfile.gpu`), `docker-compose.yml` та релізний `docker-compose.release.yml` з GHCR. У `.github/workflows/ci.yml` проганяються `ruff`, `compileall`, unit- і нативні FFmpeg-тести на Python 3.11/3.13, Playwright-тести WebUI та обов'язковий поріг branch coverage `fail_under = 70`.",
+      "files": [
+        "pyproject.toml",
+        "requirements.txt",
+        "config.example.toml",
+        "Dockerfile",
+        "Dockerfile.gpu",
+        "docker-compose.yml",
+        "docker-compose.release.yml",
+        "docs/MoneyPrinterTurbo.ipynb",
+        ".github/workflows/ci.yml"
+      ],
+      "highlights": [
+        "Швидке розгортання через `uv sync --frozen` або готовий образ `ghcr.io/harry0703/moneyprinterturbo:latest`",
+        "Повноцінний блокнот Google Colab для тестування без локальної інсталяції",
+        "Гілкове покриття тестами >= 70%, перевірка нативного FFmpeg та браузерне тестування WebUI в CI"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "MoneyPrinterTurbo організовано у вигляді багаторівневого Python-додатку: точки входу (`app/launcher.py`, `webui/Main.py`, `main.py`, `cli.py`, `desktop/backend.py`) приймають завдання `VideoParams`, маршрутизують їх через менеджер черг (`memory_manager` або `redis_manager`) у сервісний шар `app/services/task.py`, де послідовно відпрацьовують провайдери LLM, озвучення TTS, субтитрів, відеоматеріалів і фінального рендеру MoviePy/FFmpeg.",
+    "entryPoints": [
+      {
+        "path": "app/launcher.py",
+        "role": "Уніфікований CLI-диспетчер пакета `mpt` для запуску WebUI, API-сервера та консольного рендерингу."
+      },
+      {
+        "path": "webui/Main.py",
+        "role": "Багатомовний Streamlit-інтерфейс для налаштування провайдерів, генерації сценарію, запуску черг і перегляду артефактів."
+      },
+      {
+        "path": "main.py",
+        "role": "Запуск HTTP/ASGI REST API на базі FastAPI/Uvicorn (`app/asgi.py`, `app/router.py`)."
+      },
+      {
+        "path": "cli.py",
+        "role": "Headless CLI для генерації одного відео чи пакетної обробки маніфестів `--batch-file`."
+      }
+    ],
+    "components": [
+      {
+        "name": "API, черги задач та конфігурація",
+        "role": "Валідація схем (`app/models/schema.py`), парсинг `config.example.toml`/`config.toml`, маршрутизація FastAPI та управління станами в пам'яті або Redis.",
+        "files": [
+          "app/asgi.py",
+          "app/router.py",
+          "app/config/config.py",
+          "app/models/schema.py",
+          "app/controllers/v1/video.py",
+          "app/controllers/v1/llm.py",
+          "app/controllers/manager/memory_manager.py",
+          "app/controllers/manager/redis_manager.py"
+        ]
+      },
+      {
+        "name": "Шар провайдерів (LLM, TTS, медіа-стоки й AI-відео)",
+        "role": "Адаптери та реєстри зовнішніх і локальних моделей генерації тексту, голосу, зображень та відео.",
+        "files": [
+          "app/providers/llm/spec.py",
+          "app/providers/llm/adapters/openai.py",
+          "app/providers/llm/adapters/gemini.py",
+          "app/providers/llm/adapters/litellm.py",
+          "app/providers/material/registry.py",
+          "app/providers/material/pexels.py",
+          "app/providers/material/wavespeed.py",
+          "app/providers/tts/registry.py",
+          "app/providers/tts/voxcpm.py"
+        ]
+      },
+      {
+        "name": "Пайплайн генерації та монтажу",
+        "role": "Оркестрація кроків задачі, генерація субтитрів Whisper/Edge, зведення аудіо та відеокомпозитинг через MoviePy/FFmpeg.",
+        "files": [
+          "app/services/task.py",
+          "app/services/llm.py",
+          "app/services/voice.py",
+          "app/services/subtitle.py",
+          "app/services/material.py",
+          "app/services/bgm.py",
+          "app/services/video.py",
+          "app/services/render_backend.py",
+          "app/services/upload_post.py"
+        ]
+      },
+      {
+        "name": "WebUI, Desktop (Tauri) та Agent Skill",
+        "role": "Користувацькі інтерфейси Streamlit, настільний клієнт Tauri/Rust, локальний SDXL-сервер і скіл-агент для AI-кодерів.",
+        "files": [
+          "webui/Main.py",
+          "desktop/backend.py",
+          "desktop/src-tauri/src/main.rs",
+          "docs/skill/SKILL.md",
+          "docs/skill/mpt_agent.py",
+          "docs/local-image-server/server.py"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач задає тему відео, параметри формату (9:16, 16:9, 1:1), голос, шрифти та провайдери в WebUI (`webui/Main.py`), API (`app/controllers/v1/video.py`) або CLI (`cli.py`).",
+      "2. Запит ставиться у чергу (`memory_manager.py` або `redis_manager.py`) та запускається конвеєр `app/services/task.py`.",
+      "3. `app/services/llm.py` формує текст сценарію та набір пошукових ключових слів/промптів для відеоряду.",
+      "4. `app/services/voice.py` синтезує озвучення через обраний TTS-провайдер (або клонує тембр через VoxCPM), а `app/services/subtitle.py` генерує `.srt` таймкоди через Edge або локальний `faster-whisper`.",
+      "5. `app/services/material.py` підбирає та кешує релевантні кліпи зі стоків (Pexels, Pixabay, Coverr) або генерує нові ролики/зображення через Seedance, MiniMax H3, Veo, WaveSpeed чи локальний SDXL.",
+      "6. `app/services/video.py` і `render_backend.py` монтують доріжки, субтитри та фонову музику (`bgm.py`) засобами MoviePy/FFmpeg у фінальний `.mp4`, який зберігається в `task_artifacts.py` та за потреби публікується через `upload_post.py`."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Основна документація проєкту, перелік провайдерів, системні вимоги та сценарії швидкого старту (WebUI, API, CLI, Docker, Desktop, Colab)."
+    },
+    {
+      "path": "README-en.md",
+      "role": "Англомовна документація можливостей та інструкцій зі встановлення."
+    },
+    {
+      "path": "pyproject.toml",
+      "role": "Опис пакета `mpt` v1.3.13, залежностей, налаштувань Ruff/Pytest/Coverage (fail_under=70%) та збірки wheel/sdist через hatchling."
+    },
+    {
+      "path": "app/launcher.py",
+      "role": "Головна точка входу встановленого пакета `mpt`, що запускає `webui`, `api` або `cli`."
+    },
+    {
+      "path": "cli.py",
+      "role": "Повноцінний консольний інтерфейс із підтримкою пакетної генерації (`--batch-file`) та локальних відеопроєктів."
+    },
+    {
+      "path": "webui/Main.py",
+      "role": "Вхідний скрипт Streamlit WebUI з оркестрацією панелей сценарію, аудіо, матеріалів, субтитрів, історії задач і налаштувань."
+    },
+    {
+      "path": "app/services/task.py",
+      "role": "Центральний оркестратор життєвого циклу генерації відео від сценарію до збереження готового файлу."
+    },
+    {
+      "path": "app/services/video.py",
+      "role": "Модуль склеювання кліпів, застосування переходів/ефектів та накладення субтитрів і музики."
+    },
+    {
+      "path": "config.example.toml",
+      "role": "Шаблон конфігурації ключів API, налаштувань FFmpeg/Whisper, провайдерів та портів сервісів."
+    },
+    {
+      "path": "Dockerfile",
+      "role": "Контейнерна збірка на Python 3.11 з `uv`, FFmpeg, системними залежностями й запуском Streamlit WebUI."
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "role": "Матриця CI для Python 3.11/3.13, Redis-сервісу, нативних тестів FFmpeg, Playwright-перевірок WebUI і контролю покриття."
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python",
+      "FastAPI",
+      "Uvicorn",
+      "Streamlit",
+      "MoviePy",
+      "FFmpeg",
+      "faster-whisper",
+      "Edge TTS",
+      "LiteLLM",
+      "PyDub",
+      "Khatt (HarfBuzz/FreeType)",
+      "Tauri (Rust)",
+      "Docker",
+      "Playwright"
+    ],
+    "runtimes": [
+      "Python >= 3.11 (рекомендовано 3.11 / 3.13)"
+    ],
+    "packageManagers": [
+      "uv",
+      "pip",
+      "hatchling",
+      "Cargo (для desktop/src-tauri)"
+    ],
+    "services": [
+      "FFmpeg (рендеринг і композитинг відео)",
+      "Redis (опціональна черга задач)",
+      "LLM API (OpenAI, Claude, Gemini, DeepSeek, Kimi, Ollama та ін.)",
+      "Стоки та AI-відео API (Pexels, Pixabay, Coverr, Seedance, MiniMax H3, WaveSpeed та ін.)",
+      "TTS API (Edge TTS, Azure Speech, ElevenLabs, VoxCPM та ін.)"
+    ],
+    "envVars": [
+      {
+        "name": "MPT_HOME",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "MPT_WEBUI_HOST",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "CORS_ALLOWED_ORIGINS",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "IMAGEIO_FFMPEG_EXE",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

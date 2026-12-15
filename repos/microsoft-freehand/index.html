@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>microsoft/FreeHand — опис функцій і архітектури</title>
+  <meta name="description" content="Мінімалістичний агентний харнес Microsoft Research (`freehand-ai` v0.1.5, серія AgentOpt, arXiv:2612.02442): ~200-слівний описовий системний промпт, один інструмент `bash`, самокерований через `transcript.json` контекст, лічильник вартості/часу та інтерфейси TUI, браузерний Workbench і ACP v1" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="microsoft/FreeHand — опис функцій і архітектури" />
+  <meta property="og:description" content="Мінімалістичний агентний харнес Microsoft Research (`freehand-ai` v0.1.5, серія AgentOpt, arXiv:2612.02442): ~200-слівний описовий системний промпт, один інструмент `bash`, самокерований через `transcript.json` контекст, лічильник вартості/часу та інтерфейси TUI, браузерний Workbench і ACP v1" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/microsoft-freehand/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/microsoft-freehand/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="microsoft/FreeHand — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Мінімалістичний агентний харнес Microsoft Research (`freehand-ai` v0.1.5, серія AgentOpt, arXiv:2612.02442): ~200-слівний описовий системний промпт, один інструмент `bash`, самокерований через `transcript.json` контекст, лічильник вартості/часу та інтерфейси TUI, браузерний Workbench і ACP v1" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Мінімалістичний агентний харнес (1 bash-інструмент + самокерований контекст) для frontier LLM</span></div>
+      <h1>microsoft/FreeHand</h1>
+      <p class="lead">Мінімалістичний агентний харнес Microsoft Research (`freehand-ai` v0.1.5, серія AgentOpt, arXiv:2612.02442): ~200-слівний описовий системний промпт, один інструмент `bash`, самокерований через `transcript.json` контекст, лічильник вартості/часу та інтерфейси TUI, браузерний Workbench і ACP v1</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time, and leaves the rest to the model.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 12 049</span>
+        <span class="badge">Гілка: main @ a5e3ebe</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/microsoft/FreeHand" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://microsoft.github.io/FreeHand/" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (16)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>`microsoft/FreeHand` (MIT, 12 049 ★, `freehand-ai` v0.1.5, Python ≥3.10 зі stdlib-only рантаймом Python 3.9+ для контейнерів, Electron 45 для desktop beta; macOS, Linux, WSL2) переносить «Bitter Lesson» на архітектуру агентних харнесів. Замість жорстких правил, десятків спеціалізованих інструментів і примусової компакції на фіксованому порозі, frontier-модель отримує ~0.35K токенів опису в `src/freehand/prompt.md`, один інструмент `bash` із модельно заданими таймаутами, прямий доступ до редагування свого `transcript.json` (із захисним відкатом) та лічильник (`meter`) з контекстом, токенами, ціною й часом після кожного ходу. На 5 бенчмарках (Terminal-Bench 4, Terminal-Bench Science, Agents&#39; Last Exam, OSWorld 2.1, AutomationBench) із GPT-6-astra, Claude Opus 5.5 і Gemini 4 Carbon Freehand перевершив фірмові харнеси на +5.1 п.п. за на 45% меншої вартості (хоча на слабших моделях традиційні харнеси ефективніші). Для користувача ж харнес надає повноцінний TUI, браузер `freehand web`, Electron-воркбенч і протокол ACP v1 без вбудованої пісочниці (для недовіреного коду передбачено запуск у контейнері чи VM).</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Інженери, які працюють із frontier-моделями (GPT-6-astra, Claude Opus 5.5, Gemini 4 Carbon) і хочуть знизити вартість токенів та час виконання без жорстких промпт-рамok</li>
+            <li>Дослідники агентних систем і бенчмарків серії AgentOpt (Terminal-Bench, OSWorld, Agents&#39; Last Exam, AutomationBench)</li>
+            <li>Розробники, яким потрібен єдиний агент із спільними сесіями в терміналі (TUI), браузері (`freehand web`), десктоп-воркбенчі або IDE через ACP v1</li>
+            <li>Платформні команди, що вбудовують легкий stdlib-only Python-агент у Docker-контейнери та CI/Harbor середовища</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#agent-harness</span><span class="tag">#coding-agent</span><span class="tag">#bitter-lesson</span><span class="tag">#acp</span><span class="tag">#mcp</span><span class="tag">#terminal-agent</span><span class="tag">#python</span><span class="tag">#electron</span><span class="tag">#context-management</span><span class="tag">#benchmarks</span><span class="tag">#openai</span><span class="tag">#anthropic</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Мінімалістичний ReAct-рантайм (stdlib-only): ~200 слів, 1 `bash` і самокерований `transcript.json`</h3>
+              </div>
+              <p>Залишає моделі лише системний опис на ~200 слів, єдиний інструмент `bash` та право самій редагувати історію свого контексту.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Ядро `src/freehand/runtime/agent.py` не має зовнішніх залежностей і сумісне з Python 3.9+, щоб без встановлення пакетів копіюватися й працювати всередині контейнерів (`src/freehand/runtime/run.sh`, `docs/container.md`). Описовий промпт `src/freehand/prompt.md` (~0.35K токенів) не нав&#39;язує правил: модель сама виставляє таймаути для `bash`, запускає фонові процеси, додає картинки (`{image_part}`) і може редагувати чи скорочувати `transcript.json` на диску (з резервним `transcript.last_good.json`, якщо API відхилить структуру). Окремий `calltrace.py` веде незмінний журнал викликів поза досяжністю моделі, а `compaction.py` (адаптований із `pi`) надає опціональну автокомпакцію або аварійне стискання в межах вікна (`docs/config.md`).</div>
+              <ul class="clean-list">
+                <li>~200 слів системного промпту без жорстких інструкцій та 1 інструмент `bash` замість 20+ фіксованих тулів</li>
+                <li>Пряме саморедагування контексту у `transcript.json` з автоматичним відкатом до `transcript.last_good.json`</li>
+                <li>Stdlib-only `runtime/` сумісний із Python 3.9+ для ізольованого запуску всередині таск-контейнерів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/prompt.md" target="_blank" rel="noreferrer">src/freehand/prompt.md</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/agent.py" target="_blank" rel="noreferrer">src/freehand/runtime/agent.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/compaction.py" target="_blank" rel="noreferrer">src/freehand/runtime/compaction.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/calltrace.py" target="_blank" rel="noreferrer">src/freehand/runtime/calltrace.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/run.sh" target="_blank" rel="noreferrer">src/freehand/runtime/run.sh</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/docs/container.md" target="_blank" rel="noreferrer">docs/container.md</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/docs/config.md" target="_blank" rel="noreferrer">docs/config.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Вбудований лічильник контексту, вартості й часу (`meter`) та покрокові снепшоти (`undo`)</h3>
+              </div>
+              <p>Повідомляє моделі поточні витрати токенів, грошей і часу після кожного ходу та дає людині покроковий відкат змін.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Наприкінці кожного ходу фреймворк додає рядок стану (`src/freehand/meter.py`, `limits.py`): номер ходу, розмір контексту, витрачені токени з часткою кешування, оцінену вартість за таблицею тарифів і витрачений час — це дає моделі зворотний зв&#39;язок для оптимізації контексту. Система `src/freehand/snapshots.py` та `session.py` забезпечує відновлення сесій (`freehand -c`), покрокове скасування змін (`undo`), переривання/перенаправлення ходу й експорт транскрипту у HTML (`export.py`, `docs/usage.md`).</div>
+              <ul class="clean-list">
+                <li>Прозорий облік вхідних, кешованих, вихідних токенів, вартості в USD та часу виконання</li>
+                <li>Незалежний від саморедагування аудит у `calltrace.py` та збережені стани сесій (`freehand -c`)</li>
+                <li>Покроковий відкат (`undo`) і експорт завершених або перерваних сесій у HTML</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/meter.py" target="_blank" rel="noreferrer">src/freehand/meter.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/limits.py" target="_blank" rel="noreferrer">src/freehand/limits.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/snapshots.py" target="_blank" rel="noreferrer">src/freehand/snapshots.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/session.py" target="_blank" rel="noreferrer">src/freehand/session.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/export.py" target="_blank" rel="noreferrer">src/freehand/export.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/docs/usage.md" target="_blank" rel="noreferrer">docs/usage.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Мультипровайдерність: OpenAI/ChatGPT, Anthropic, Bedrock, Azure, Vertex AI, Copilot та шлюзи</h3>
+              </div>
+              <p>Працює з провідними провайдерами через підписку ChatGPT, API-ключі, корпоративні хмари або уніфіковані шлюзи.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Шар транспортів (`src/freehand/runtime/providers.py`, `auth.py`, `copilot.py`, `src/freehand/copilot_bridge.py`) підтримує вхід через ChatGPT Plus/Pro (`freehand login`) і API-ключі OpenAI, Anthropic, експериментальний GitHub Copilot SDK (`docs/copilot.md`), Amazon Bedrock (`bedrock` / `bedrock-openai`), Azure OpenAI й Claude у Microsoft Foundry, Google Vertex AI (Gemini / Claude), довільний OpenAI Chat Completions ендпоінт та шлюзи на зразок LiteLLM (`docs/gateway.md`). Команда `/model` перемикає модель і провайдера без перезапуску сесії.</div>
+              <ul class="clean-list">
+                <li>Підтримка ChatGPT Plus/Pro, OpenAI, Anthropic, Bedrock, Azure, Vertex AI, Copilot SDK і OpenAI-сумісних API</li>
+                <li>Миттєве перемикання провайдера й моделі командою `/model` у процесі роботи</li>
+                <li>Адаптивні профілі тарифів у `config.json` та стрімінгові SSE-клієнти без зайвих залежностей</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/providers.py" target="_blank" rel="noreferrer">src/freehand/runtime/providers.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/auth.py" target="_blank" rel="noreferrer">src/freehand/runtime/auth.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/copilot.py" target="_blank" rel="noreferrer">src/freehand/runtime/copilot.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/copilot_bridge.py" target="_blank" rel="noreferrer">src/freehand/copilot_bridge.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/docs/copilot.md" target="_blank" rel="noreferrer">docs/copilot.md</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/docs/gateway.md" target="_blank" rel="noreferrer">docs/gateway.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Повний спектр інтерфейсів: TUI, браузерний `freehand web` і Electron Desktop Workbench (Beta)</h3>
+              </div>
+              <p>Поєднує мінімалізм для моделі з багатим робочим середовищем для людини, включно з редактором, дифами й терміналом.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Для роботи з людиною Freehand має три синхронізовані клієнти, що ділять одні сесії й налаштування: термінальний TUI на `prompt_toolkit` і `rich` (`src/freehand/cli.py`, `tui.py`, `ui.py`), вебсервер і браузерний Workbench `freehand web` (`src/freehand/server.py`, `daemon.py`, `workbench.py`, `workbench_state.py`, `terminals.py`, `gitflow.py`, `src/freehand/web/index.html`, `app.js`, `workbench.js`, `terminal.js`) з деревом файлів, Git-дифами й терміналом, а також бета-додаток Electron 45 для macOS і Linux (`desktop/package.json`, `desktop/main.js`, `preload.js`, `updates.js`, `recovery.js`, `docs/web-ui.md`, `docs/workbench.md`).</div>
+              <ul class="clean-list">
+                <li>Безшовне продовження тієї самої сесії між терміналом, браузером (`freehand web`) і Electron-додатком</li>
+                <li>Вбудований Workbench із файлами, Git-переглядом, терміналом і стрімінговим Markdown</li>
+                <li>Автооновлення та відновлення десктоп-додатка (`desktop/updates.js`, `recovery.js`)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/cli.py" target="_blank" rel="noreferrer">src/freehand/cli.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/tui.py" target="_blank" rel="noreferrer">src/freehand/tui.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/server.py" target="_blank" rel="noreferrer">src/freehand/server.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/daemon.py" target="_blank" rel="noreferrer">src/freehand/daemon.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/workbench.py" target="_blank" rel="noreferrer">src/freehand/workbench.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/terminals.py" target="_blank" rel="noreferrer">src/freehand/terminals.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/gitflow.py" target="_blank" rel="noreferrer">src/freehand/gitflow.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/web/index.html" target="_blank" rel="noreferrer">src/freehand/web/index.html</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/web/app.js" target="_blank" rel="noreferrer">src/freehand/web/app.js</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/web/workbench.js" target="_blank" rel="noreferrer">src/freehand/web/workbench.js</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/web/terminal.js" target="_blank" rel="noreferrer">src/freehand/web/terminal.js</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/desktop/package.json" target="_blank" rel="noreferrer">desktop/package.json</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/desktop/main.js" target="_blank" rel="noreferrer">desktop/main.js</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/desktop/updates.js" target="_blank" rel="noreferrer">desktop/updates.js</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/docs/web-ui.md" target="_blank" rel="noreferrer">docs/web-ui.md</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/docs/workbench.md" target="_blank" rel="noreferrer">docs/workbench.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Підтримка ACP v1 для IDE (Zed, JetBrains) та інтеграція MCP і хуків</h3>
+              </div>
+              <p>Підключає Freehand до зовнішніх редакторів і клієнтів через Agent Client Protocol v1 та дозволяє передавати MCP-інструменти.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Підкоманда `freehand acp` (`src/freehand/acp.py`, `acp_mcp.py`, `docs/acp.md`) піднімає newline-delimited JSON-RPC сервер поверх stdin/stdout за специфікацією ACP v1, що інтегрується в Zed (`agent_servers`), JetBrains AI Assistant (`acp.json`) та браузерні/локальні хости з підтримкою передачі `mcpServers` у `session/new` або `session/load`. Окремі модулі `src/freehand/mcp.py` і `hooks.py` додають підтримку зовнішніх MCP-серверів і хуків у локальних сесіях.</div>
+              <ul class="clean-list">
+                <li>Стандартний stdio ACP v1 інтерфейс для Zed, JetBrains AI Assistant та інших сумісних IDE</li>
+                <li>Прокидання клієнтських `mcpServers` у сесії ACP (`acp_mcp.py`) і локальне керування MCP (`mcp.py`)</li>
+                <li>Спільні облікові дані, конфіги провайдерів і збережені сесії з CLI</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/acp.py" target="_blank" rel="noreferrer">src/freehand/acp.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/acp_mcp.py" target="_blank" rel="noreferrer">src/freehand/acp_mcp.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/mcp.py" target="_blank" rel="noreferrer">src/freehand/mcp.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/hooks.py" target="_blank" rel="noreferrer">src/freehand/hooks.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/docs/acp.md" target="_blank" rel="noreferrer">docs/acp.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Відтворювані бенчмарки (Harbor), наукова методологія AgentOpt та прозора модель безпеки</h3>
+              </div>
+              <p>Містить адаптер для незалежних бенчмарків і чітко окреслює межі довіри та ізоляції без прихованої пісочниці.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Як частина серії Microsoft Research **AgentOpt** (arXiv:2612.02442), проєкт надає інтеграцію `src/freehand/integrations/harbor.py` і документацію `docs/benchmarks.md` для відтворення результатів на Terminal-Bench 4, Terminal-Bench Science, Agents&#39; Last Exam, OSWorld 2.1 та AutomationBench (усі порівняння показують перевагу Freehand саме на frontier-моделях). Документ `docs/security.md` фіксує відсутність вбудованого sandbox або підтверджень перед запуском `bash`, обмеження завантаження `AGENTS.md` і проєктних скілів лише довіреними теками, відсутність телеметрії та гайд щодо запуску в контейнері (`docs/container.md`, `install.sh`).</div>
+              <ul class="clean-list">
+                <li>Найвищий бал (+5.1 п.п.) і -45% вартості проти фірмових харнесів на 5 бенчмарках із frontier-моделями</li>
+                <li>Інтеграція з Harbor (`integrations/harbor.py`) для відтворюваних прогонів</li>
+                <li>Прозора модель довіри: без прихованих sandbox-ілюзій, нуль телеметрії, довіра на рівні тек</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/integrations/harbor.py" target="_blank" rel="noreferrer">src/freehand/integrations/harbor.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/docs/benchmarks.md" target="_blank" rel="noreferrer">docs/benchmarks.md</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/docs/security.md" target="_blank" rel="noreferrer">docs/security.md</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/README.md" target="_blank" rel="noreferrer">README.md</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/install.sh" target="_blank" rel="noreferrer">install.sh</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Чітко розділена на два шари архітектура на Python та Electron: ультракомпактний stdlib-only ReAct-рантайм (`src/freehand/runtime/`) зі ~200-слівним промптом, одним `bash`-інструментом і самокерованим `transcript.json`, та повнофункціональний хост-шар (`src/freehand/`) із керуванням сесіями/снепшотами, мультипровайдерною авторизацією, TUI (`prompt_toolkit`/`rich`), локальним вебсервером Workbench (`src/freehand/web/`), ACP v1 сервером для IDE й опціональним Electron-додатком (`desktop/`).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/cli.py" target="_blank" rel="noreferrer">src/freehand/cli.py</a></td><td>Головна точка входу CLI (`freehand`, `freehand -p`, `freehand web`, `freehand acp`, `freehand login`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/agent.py" target="_blank" rel="noreferrer">src/freehand/runtime/agent.py</a></td><td>Автономний stdlib-only ReAct-цикл агента, що працює як у хості, так і всередині таск-контейнерів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/server.py" target="_blank" rel="noreferrer">src/freehand/server.py</a></td><td>Локальний HTTP/WebSocket-сервер для браузерного інтерфейсу та Workbench</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/acp.py" target="_blank" rel="noreferrer">src/freehand/acp.py</a></td><td>ACP v1 JSON-RPC точка входу поверх stdin/stdout для Zed, JetBrains та зовнішніх хостів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/web/index.html" target="_blank" rel="noreferrer">src/freehand/web/index.html</a></td><td>Точка входу браузерного веб-інтерфейсу й Workbench</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/desktop/main.js" target="_blank" rel="noreferrer">desktop/main.js</a></td><td>Головний процес Electron-додатка (`desktop/`), що обгортає CLI та веб-воркбенч</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/install.sh" target="_blank" rel="noreferrer">install.sh</a></td><td>Кросплатформний інсталятор CLI для macOS і Linux через `uv` та Python 3.12</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Minimal Stdlib ReAct Runtime (src/freehand/runtime/)</strong>
+              <p style="margin-top:6px">Виконує цикл запит → `bash` → `transcript.json` без зовнішніх бібліотек, зберігаючи `calltrace` та аварійну компакцію</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/prompt.md" target="_blank" rel="noreferrer">src/freehand/prompt.md</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/agent.py" target="_blank" rel="noreferrer">src/freehand/runtime/agent.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/compaction.py" target="_blank" rel="noreferrer">src/freehand/runtime/compaction.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/calltrace.py" target="_blank" rel="noreferrer">src/freehand/runtime/calltrace.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/run.sh" target="_blank" rel="noreferrer">src/freehand/runtime/run.sh</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Session, Meter, Snapshots &amp; Providers</strong>
+              <p style="margin-top:6px">Підтримує мультипровайдерну автентифікацію, підрахунок токенів/вартості, покрокові снепшоти `undo` й експорт сесій</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/providers.py" target="_blank" rel="noreferrer">src/freehand/runtime/providers.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/auth.py" target="_blank" rel="noreferrer">src/freehand/runtime/auth.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/copilot.py" target="_blank" rel="noreferrer">src/freehand/runtime/copilot.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/meter.py" target="_blank" rel="noreferrer">src/freehand/meter.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/limits.py" target="_blank" rel="noreferrer">src/freehand/limits.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/session.py" target="_blank" rel="noreferrer">src/freehand/session.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/snapshots.py" target="_blank" rel="noreferrer">src/freehand/snapshots.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/export.py" target="_blank" rel="noreferrer">src/freehand/export.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Terminal TUI &amp; Browser Workbench (src/freehand/web/)</strong>
+              <p style="margin-top:6px">Надає TUI на Rich/prompt_toolkit та веб-інтерфейс із редактором, дифами, Git-панеллю і терміналами</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/cli.py" target="_blank" rel="noreferrer">src/freehand/cli.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/tui.py" target="_blank" rel="noreferrer">src/freehand/tui.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/ui.py" target="_blank" rel="noreferrer">src/freehand/ui.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/server.py" target="_blank" rel="noreferrer">src/freehand/server.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/daemon.py" target="_blank" rel="noreferrer">src/freehand/daemon.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/workbench.py" target="_blank" rel="noreferrer">src/freehand/workbench.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/terminals.py" target="_blank" rel="noreferrer">src/freehand/terminals.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/gitflow.py" target="_blank" rel="noreferrer">src/freehand/gitflow.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/web/index.html" target="_blank" rel="noreferrer">src/freehand/web/index.html</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/web/app.js" target="_blank" rel="noreferrer">src/freehand/web/app.js</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/web/workbench.js" target="_blank" rel="noreferrer">src/freehand/web/workbench.js</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/web/terminal.js" target="_blank" rel="noreferrer">src/freehand/web/terminal.js</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>ACP v1, MCP &amp; Benchmark Integrations</strong>
+              <p style="margin-top:6px">Експонує агента в IDE по ACP v1, підключає MCP-сервери/хуки й забезпечує прогони бенчмарків Harbor</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/acp.py" target="_blank" rel="noreferrer">src/freehand/acp.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/acp_mcp.py" target="_blank" rel="noreferrer">src/freehand/acp_mcp.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/mcp.py" target="_blank" rel="noreferrer">src/freehand/mcp.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/hooks.py" target="_blank" rel="noreferrer">src/freehand/hooks.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/integrations/harbor.py" target="_blank" rel="noreferrer">src/freehand/integrations/harbor.py</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/docs/acp.md" target="_blank" rel="noreferrer">docs/acp.md</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/docs/benchmarks.md" target="_blank" rel="noreferrer">docs/benchmarks.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Optional Electron Desktop App (desktop/)</strong>
+              <p style="margin-top:6px">Пакує локальний CLI і вебінтерфейс у нативні збірки macOS/Linux з автооновленням і відновленням</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/desktop/package.json" target="_blank" rel="noreferrer">desktop/package.json</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/desktop/README.md" target="_blank" rel="noreferrer">desktop/README.md</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/desktop/main.js" target="_blank" rel="noreferrer">desktop/main.js</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/desktop/preload.js" target="_blank" rel="noreferrer">desktop/preload.js</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/desktop/updates.js" target="_blank" rel="noreferrer">desktop/updates.js</a><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/desktop/recovery.js" target="_blank" rel="noreferrer">desktop/recovery.js</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач запускає `freehand` (TUI), `freehand -p` (headless), `freehand web` (`server.py` + `web/`), `freehand acp` (`acp.py`) або Electron-додаток (`desktop/main.js`).</li>
+            <li>2. Рантайм `src/freehand/runtime/agent.py` завантажує ~200-слівний `prompt.md`, `config.json` і поточний `transcript.json` у теці сесії (`$FREEHAND_SESSION`), викликаючи API вибраного провайдера (`providers.py`).</li>
+            <li>3. Модель викликає єдиний інструмент `bash` із довільними командами, самостійно задаючи таймаут або запускаючи фонові завдання; перед або після ходу вона може скоротити чи перебудувати свій `transcript.json`.</li>
+            <li>4. Після кожного кроку `meter.py` дописує рядок із номером ходу, розміром контексту, витраченими/кешованими токенами, вартістю в USD та часом, тоді як `calltrace.py` веде незалежний аудит-лог, а `snapshots.py` фіксує стан файлів для `undo`.</li>
+            <li>5. Проміжні думки, вивід команд і фінальний підсумок стрімляться в TUI, веб-воркбенч (`workbench.js`) або зовнішній редактор через ACP v1.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Маніфест підходу «Bitter Lesson», результати на 5 бенчмарках проти Codex/Claude Code/Gemini CLI, матриця провайдерів і безпеки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/pyproject.toml" target="_blank" rel="noreferrer">pyproject.toml</a></td><td>Опис Python-пакета `freehand-ai` (CLI, залежності, опціональні інтеграції Copilot/Vertex)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/prompt.md" target="_blank" rel="noreferrer">src/freehand/prompt.md</a></td><td>Системний промпт на ~200 слів без жорстких правил, що описує `bash` і редагування `{transcript_path}`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/agent.py" target="_blank" rel="noreferrer">src/freehand/runtime/agent.py</a></td><td>Stdlib-only ReAct-рушій із самокерованим `transcript.json`, таблицею тарифів і захисним відкатом</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/providers.py" target="_blank" rel="noreferrer">src/freehand/runtime/providers.py</a></td><td>Стрімінгові HTTP-адаптери OpenAI, Anthropic, Bedrock, Azure, Vertex AI та OpenAI-сумісних шлюзів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/compaction.py" target="_blank" rel="noreferrer">src/freehand/runtime/compaction.py</a></td><td>Опціональне автостискання та аварійний фолбек при переповненні контекстного вікна</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/runtime/calltrace.py" target="_blank" rel="noreferrer">src/freehand/runtime/calltrace.py</a></td><td>Незалежне логування всіх API-запитів і редагувань контексту за межами робочої теки моделі</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/meter.py" target="_blank" rel="noreferrer">src/freehand/meter.py</a></td><td>Обчислення й відображення метрик контексту, токенів, вартості та часу виконання</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/snapshots.py" target="_blank" rel="noreferrer">src/freehand/snapshots.py</a></td><td>Покрокове збереження знімків робочої теки для команди `undo`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/cli.py" target="_blank" rel="noreferrer">src/freehand/cli.py</a></td><td>CLI-оркестратор команд `login`, `web`, `acp`, `update` та інтерактивних сесій</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/server.py" target="_blank" rel="noreferrer">src/freehand/server.py</a></td><td>Вебсервер для браузерного інтерфейсу та Workbench</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/acp.py" target="_blank" rel="noreferrer">src/freehand/acp.py</a></td><td>Реалізація Agent Client Protocol v1 по stdin/stdout для інтеграції в IDE</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/src/freehand/integrations/harbor.py" target="_blank" rel="noreferrer">src/freehand/integrations/harbor.py</a></td><td>Інтеграція з фреймворком бенчмарків Harbor</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/desktop/package.json" target="_blank" rel="noreferrer">desktop/package.json</a></td><td>Конфігурація бета-додатка Electron 45 для macOS і Linux</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/desktop/main.js" target="_blank" rel="noreferrer">desktop/main.js</a></td><td>Головний процес Electron, що керує вікном Workbench, оновленнями й вбудованим Freehand CLI</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/FreeHand/blob/a5e3ebefb17393649549ff855551e4fd74bccadc/docs/security.md" target="_blank" rel="noreferrer">docs/security.md</a></td><td>Специфікація моделі загроз, довірених тек і правил безпечного запуску без пісочниці</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python &gt;=3.10 (CLI, TUI, Web/ACP server; stdlib-only Python 3.9+ runtime для контейнерів)</span> <span class="badge badge-accent" style="margin:2px">prompt_toolkit + Rich (термінальний інтерфейс)</span> <span class="badge badge-accent" style="margin:2px">Vanilla HTML / CSS / JavaScript (браузерний Workbench у `src/freehand/web/`)</span> <span class="badge badge-accent" style="margin:2px">Electron 45 + Node.js &gt;=22.12 (опціональний десктоп-додаток у `desktop/`)</span> <span class="badge badge-accent" style="margin:2px">Agent Client Protocol (ACP v1) та Model Context Protocol (MCP)</span> <span class="badge badge-accent" style="margin:2px">Anthropic / OpenAI / Amazon Bedrock / Azure OpenAI / Google Vertex AI / Copilot SDK</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python &gt;=3.10 (runtime сумісний із 3.9+)</code> <code>Node.js &gt;=22.12 (опційно для `desktop/`)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>uv</code> <code>pip</code> <code>npm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">OpenAI / ChatGPT Plus &amp; Pro / Anthropic / Amazon Bedrock / Azure OpenAI / Google Vertex AI / GitHub Copilot / LiteLLM</span> <span class="badge badge-sky" style="margin:2px">Контейнер або VM (рекомендовано для ізоляції недовіреного коду)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>FREEHAND_SESSION</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: microsoft/FreeHand (main @ a5e3ebe)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,378 @@
+{
+  "slug": "aaryan1524-visualize",
+  "repo": {
+    "fullName": "Aaryan1524/Visualize",
+    "owner": "Aaryan1524",
+    "name": "Visualize",
+    "url": "https://github.com/Aaryan1524/Visualize",
+    "homepage": "https://aaryan1524.github.io/Visualize/",
+    "description": "An Agent Skill that turns a one-line request into a step-through visual explanation: a figure checked against a running model, a voice that explains it, and a reader who predicts and practises.",
+    "language": "HTML",
+    "license": "MIT",
+    "stars": 2039,
+    "topics": [
+      "3d",
+      "agent-skill",
+      "agent-skills",
+      "algorithms",
+      "animation",
+      "claude-code",
+      "claude-skills",
+      "codex",
+      "data-structures",
+      "education",
+      "explainer",
+      "explorable-explanations",
+      "interactive-learning",
+      "svg",
+      "text-to-speech",
+      "threejs",
+      "visualization"
+    ],
+    "defaultBranch": "main",
+    "commit": "b4811cfd3c1b7ebb3907979a22be6879c86052d2",
+    "pushedAt": "2026-12-14T17:35:41Z",
+    "analyzedAt": "2026-12-15T10:23:00.000Z"
+  },
+  "summary": {
+    "headline": "Агентний скіл (v4.0, Agent Skills для Claude Code, Codex і Antigravity), що перетворює однорядковий запит на автономний офлайн HTML-урок із 3D CAD WebGL (Engine A) або 2D тактильними діаграмами (Engine C), локальною озвучкою Kokoro TTS, перевіркою доказів та MCP-сервером",
+    "overview": "`Aaryan1524/Visualize` (v4.0.0, MIT, 2 039 ★, Node.js ≥24, pnpm 11, Three.js 0.187, KaTeX, Kokoro TTS, Puppeteer) — відкритий Agent Skill і компілятор інтерактивних візуальних пояснень («explorable explanations»), де сам репозиторій є папкою скілу (`SKILL.md`). Кожен урок компілюється в один автономний офлайн HTML-файл, що підтримує миттєве перемикання між режимом **Interactive** (живі слайдери, варіанти й завдання «Now You Try» на базі виконуваної симуляційної моделі `simModel`) та **Studio** (покроковий тур із камерою, субтитрами та вбудованою озвучкою). Детермінований маршрутизатор `src/studio/router.mjs` обирає між **Engine A** (3D Physical CAD Studio на Three.js + GLSL для фізичних механізмів: турбореактивні й ракетні двигуни, годинники, ASML EUV, чорні діри) та **Engine C** (2D Tactile Conceptual Studio у стилі Braun/Rams для алгоритмів, мереж і мультиагентних систем). Якість контролюється через панель **Evidence**, незалежні доменні тести (`domains/`), автоматичний візуальний QA у Headless Chrome (`scripts/check-studio.mjs`), криптографічні підписи рев'юерів (`trust/`) та read-only stdio MCP-сервер (`src/mcp/server.mjs`).",
+    "category": "AI агенти",
+    "subcategory": "Агентний скіл для інтерактивних 3D/2D візуальних пояснень",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Користувачі Claude Code, Codex і Antigravity, які хочуть отримувати інтерактивні пояснення складних систем із одного промпту",
+      "Інженери, науковці й викладачі, що створюють офлайн-симуляції фізичних механізмів, алгоритмів та інженерних явищ",
+      "Автори технічної документації, яким потрібна перевірка числових тверджень, припущень і посилань у моделі",
+      "Розробники AI-агентів, які інтегрують каталог уроків, перевірку доказів і маршрутизацію тем через MCP або Node SDK"
+    ],
+    "tags": [
+      "agent-skills",
+      "visualization",
+      "threejs",
+      "webgl",
+      "svg",
+      "explorable-explanations",
+      "kokoro-tts",
+      "mcp",
+      "claude-code",
+      "codex",
+      "antigravity",
+      "interactive-learning"
+    ]
+  },
+  "features": [
+    {
+      "name": "Дворушійний маршрутизатор тем: Engine A (3D CAD) та Engine C (2D тактильні інструменти)",
+      "summary": "Детермінований вибір між фотореалістичним 3D CAD WebGL-рушієм для фізичних об'єктів і тактильною 2D-інструментальною панеллю для алгоритмів і систем.",
+      "howItWorks": "Модуль `src/studio/router.mjs` направляє кожну тему або на **Engine A** (`src/studio/engine-a.ts`, `src/engines/spatial/`) — KeyShot-подібний 3D-рендерер на Three.js 0.187 із GTAO-тінями, процедурними PBR-матеріалами (`materials.ts`), об'ємними GLSL-шейдерами потоків і полум'я (`air.ts`, `rotors.ts`, `cutawayCylinder`, `airVolume`, `jetPlume`), або на **Engine C** (`src/studio/engine-c.ts`, `src/engines/diagram/`) — 2D-діаграми в стилі Braun/Rams (`stage.ts`, `routing.ts`, `strips.ts`, `tracks.ts`) із суворим обмеженням кількості підписів на крок.",
+      "files": [
+        "src/studio/router.mjs",
+        "src/studio/engine-a.ts",
+        "src/studio/engine-c.ts",
+        "src/engines/spatial/stage.ts",
+        "src/engines/spatial/materials.ts",
+        "src/engines/spatial/rotors.ts",
+        "src/engines/spatial/air.ts",
+        "src/engines/diagram/stage.ts",
+        "src/engines/diagram/routing.ts",
+        "src/engines/diagram/strips.ts",
+        "src/engines/diagram/tracks.ts"
+      ],
+      "highlights": [
+        "Engine A: 28 готових 3D-примітивів (`cutawayCylinder`, `bladeRing`, `combustorRing`, `mistCone`, `jetPlume` тощо)",
+        "Engine C: нейтральна інструментальна палітра з акцентами на активних потоках і пакетах",
+        "Режим `inferred: true` у Engine A робить припущені вузли напівпрозорими"
+      ]
+    },
+    {
+      "name": "Компілятор автономного офлайн HTML-уроку та подвійний режим Interactive ↔ Studio",
+      "summary": "Кожен урок збирається в єдиний автономний HTML-файл без інтернету з миттєвим перемиканням між вільним дослідженням і керованим туром.",
+      "howItWorks": "Компілятор `src/compiler/studio-page.mjs` запаковує симуляційну модель `simModel`, сцену, кроки, вбудовані шрифти Manrope та IBM Plex Mono (base64 `.woff2`), формули KaTeX, докази й аудіо в єдиний HTML-документ (`src/contracts/embedded.mjs`, `presentation.mjs`). Плеєр (`src/runtime/director.mjs`, `src/studio/director.mjs`, `director.css`) дозволяє перемикатися між **Interactive** (слайдери, перемикачі варіантів і практика «Now You Try») та **Studio** (керовані кроки з камерою та субтитрами) зі збереженням поточного стану.",
+      "files": [
+        "src/compiler/studio-page.mjs",
+        "src/runtime/director.mjs",
+        "src/studio/director.mjs",
+        "src/studio/director.css",
+        "src/contracts/embedded.mjs",
+        "src/contracts/presentation.mjs"
+      ],
+      "highlights": [
+        "Повністю офлайн HTML-артефакт із вбудованими шрифтами `.woff2`, KaTeX та стилями",
+        "Безшовне перемикання Interactive ↔ Studio зі збереженням введених параметрів і камери",
+        "Підтримка URL-хешів (`#mode=studio&step=2`) для прямого переходу на потрібний крок"
+      ]
+    },
+    {
+      "name": "100% офлайн-озвучка через Kokoro TTS (studio-voice.mjs)",
+      "summary": "Локальний синтез голосового супроводу для кожного кроку й варіанта уроку без зовнішніх TTS API.",
+      "howItWorks": "Скрипт `scripts/studio-voice.mjs` витягує `STUDIO_CONFIG` із JSON або вже зібраного HTML (`extractStudioConfigFromHtml`), нормалізує технічні абревіатури й одиниці виміру для природного озвучування (залишаючи точні субтитри), синтезує мовлення локально через `kokoro-js` (модель ~90 МБ завантажується один раз), кодує доріжки в компактний AAC m4a (із fallback на WAV) та зберігає `voice.json`, який інлайниться в HTML під час збірки (`examples/turbofan-studio/build.mjs`, `examples/lru-studio/build.mjs`).",
+      "files": [
+        "scripts/studio-voice.mjs",
+        "examples/turbofan-studio/build.mjs",
+        "examples/lru-studio/build.mjs"
+      ],
+      "highlights": [
+        "100% офлайн-генерація через `kokoro-js` після одноразового завантаження ваг",
+        "Окремі словники нормалізації вимови для TTS при збереженні точних технічних субтитрів",
+        "Синтез під кожен варіант сцени та пакування в AAC m4a або WAV"
+      ]
+    },
+    {
+      "name": "Evidence V2, доменні еталони та Headless Chrome Visual QA (check-studio.mjs)",
+      "summary": "Сувора перевірка коректності моделі, джерел, візуальної верстки та підписів незалежних рев'юерів.",
+      "howItWorks": "Панель **Evidence** (`src/runtime/evidence-view.mjs`) показує джерела, припущення й обмеження кожного кроку (`src/evidence/validate.mjs`, `source-proof.mjs`). Скрипт `scripts/check-studio.mjs` на `puppeteer-core` відкриває HTML у Headless Chrome, проганяє інваріанти `simModel` і контролерів (`src/validation/evidence-check.mjs`), перевіряє відсутність перекриття виносок та HUD (`src/validation/studio.mjs`), звіряє моделі з еталонами у `domains/` (`schwarzschild`, `turbofan-split`, `lru-trace`) і перевіряє криптографічні підписи двох рев'юерів (`src/review/attestation.mjs`, `trust/reviewers.json`).",
+      "files": [
+        "scripts/check-studio.mjs",
+        "src/validation/studio.mjs",
+        "src/validation/evidence-check.mjs",
+        "src/evidence/validate.mjs",
+        "src/evidence/source-proof.mjs",
+        "src/runtime/evidence-view.mjs",
+        "src/review/attestation.mjs",
+        "src/review/benchmarks.mjs",
+        "domains/README.md",
+        "domains/schwarzschild/cases.mjs",
+        "domains/turbofan-split/cases.mjs",
+        "domains/lru-trace/cases.mjs",
+        "trust/README.md",
+        "trust/reviewers.json"
+      ],
+      "highlights": [
+        "Автоматичний рендер-аудит у Chrome/Chromium (`--evidence`, `--shots`, `--software` / `--gpu`)",
+        "Незалежні еталонні кейси в `domains/` для перевірки фізики й алгоритмів поза рендерером",
+        "Механізм атестації двох зареєстрованих рев'юерів (`trust/reviewers.json`) на конкретний HTML"
+      ]
+    },
+    {
+      "name": "Read-only stdio MCP-сервер і локальний Node SDK (src/mcp/, src/sdk/)",
+      "summary": "Безпечний програмний доступ для AI-агентів до каталогу уроків, перевірки доказів і маршрутизації тем без запуску чужого коду.",
+      "howItWorks": "`scripts/mcp-server.mjs` і `src/mcp/server.mjs` реалізують JSON-RPC 2.0 MCP-сервер поверх stdio (підтримка версій протоколу `2024-11-05` – `2025-11-25`) із 5 інструментами (`list_lessons`, `get_lesson`, `inspect_evidence`, `route_topic`, `open_lesson` у `src/mcp/tools.mjs`), ресурсами та промптами. Разом із Node SDK (`src/sdk/index.mjs`, `src/sdk/catalog.mjs`) і CLI `scripts/inspect-lesson.mjs` вони витягують структуровані дані й статус рев'ю зі статичного JSON без виконання логіки уроку.",
+      "files": [
+        "docs/MCP.md",
+        "scripts/mcp-server.mjs",
+        "src/mcp/server.mjs",
+        "src/mcp/tools.mjs",
+        "src/mcp/catalog.mjs",
+        "src/sdk/index.mjs",
+        "src/sdk/catalog.mjs",
+        "scripts/inspect-lesson.mjs"
+      ],
+      "highlights": [
+        "5 MCP-інструментів для пошуку уроків, трасування доказів і вибору рушія (`route_topic`)",
+        "Read-only читання вбудованого конфігу без виконання JS/TS моделі уроку",
+        "Локальні чернетки захищені явним opt-in доступом"
+      ]
+    },
+    {
+      "name": "Відкритий стандарт Agent Skills, скаффолдер проєктів і галерея готових уроків",
+      "summary": "Миттєве встановлення як скіл у Claude Code, Codex і Antigravity плюс набір генераторів і 20+ еталонних уроків.",
+      "howItWorks": "Корінь репозиторію відповідає стандарту Agent Skills (`SKILL.md`, `AGENTS.md`) та активується через `/visualize` або `$visualize`. Скаффолдер `scripts/new-studio.mjs` створює заготовки нових уроків у `examples/studio/`, `scripts/build-site.mjs` формує інтерактивну вебгалерею `gallery/` (`aaryan1524.github.io/Visualize/`), а `examples/` містить понад 20 прикладів — від двигунів Raptor, Turbofan і V6 та літографії ASML EUV до чорної діри Шварцшильда, LRU-кешу й мультиагентної оркестрації.",
+      "files": [
+        "SKILL.md",
+        "AGENTS.md",
+        "scripts/new-studio.mjs",
+        "scripts/studio-review.mjs",
+        "scripts/build-site.mjs",
+        "examples/schwarzschild/model.mjs",
+        "docs/FOUNDATION.md"
+      ],
+      "highlights": [
+        "Готова установка однією командою для Claude Code, Codex, Antigravity CLI та Antigravity App",
+        "Скаффолдер `new-studio.mjs` і статичний білдер галереї `build-site.mjs`",
+        "Багата колекція готових прикладів: Turbofan, Raptor, ASML EUV, Mechazilla, Schwarzschild, LRU"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Модульний проєкт на Node.js 24+ (native TypeScript type stripping, ESM), який поєднує стандарт Agent Skill (`SKILL.md`), два незалежні рушії рендерингу (`src/engines/spatial/` на Three.js/GLSL і `src/engines/diagram/` на 2D SVG), компілятор автономних HTML-уроків (`src/compiler/studio-page.mjs`), конвеєр офлайн-озвучки (`kokoro-js`), автоматизований QA-гейт у Headless Chrome (`puppeteer-core`) та read-only stdio MCP-сервер і Node SDK (`src/mcp/`, `src/sdk/`).",
+    "entryPoints": [
+      {
+        "path": "SKILL.md",
+        "role": "Головна інструкція Agent Skill v4.0 для Claude Code, Codex і Antigravity"
+      },
+      {
+        "path": "src/studio/router.mjs",
+        "role": "Детермінований маршрутизатор тем між Engine A (3D CAD) та Engine C (2D тактильні діаграми)"
+      },
+      {
+        "path": "src/compiler/studio-page.mjs",
+        "role": "Компілятор, що пакує модель, сцену, шрифти, KaTeX, докази й аудіо в єдиний офлайн HTML"
+      },
+      {
+        "path": "scripts/new-studio.mjs",
+        "role": "Скаффолдер для створення нового уроку з потрібним рушієм та шаблонами"
+      },
+      {
+        "path": "scripts/studio-voice.mjs",
+        "role": "Офлайн-синтезатор голосового супроводу через Kokoro TTS (kokoro-js)"
+      },
+      {
+        "path": "scripts/check-studio.mjs",
+        "role": "Автоматизований візуальний і семантичний QA-раннер у Headless Chrome"
+      },
+      {
+        "path": "scripts/mcp-server.mjs",
+        "role": "Точка входу read-only stdio MCP-сервера для зовнішніх агентів"
+      },
+      {
+        "path": "src/sdk/index.mjs",
+        "role": "Публічний Node.js SDK для інспектування уроків та інтеграції з інструментами"
+      }
+    ],
+    "components": [
+      {
+        "name": "Маршрутизатор і рендер-рушії (Engine A / Engine C)",
+        "role": "Обирає рушій за темою та надає бібліотеки 3D CAD-примітивів/шейдерів (Three.js) і тактильних 2D-діаграм (SVG)",
+        "files": [
+          "src/studio/router.mjs",
+          "src/studio/engine-a.ts",
+          "src/studio/engine-c.ts",
+          "src/engines/spatial/stage.ts",
+          "src/engines/diagram/stage.ts"
+        ]
+      },
+      {
+        "name": "Компілятор і браузерний плеєр (src/compiler + src/runtime)",
+        "role": "Генерує автономний HTML-файл і керує режимами Interactive / Studio, камерою, кроками й субтитрами",
+        "files": [
+          "src/compiler/studio-page.mjs",
+          "src/runtime/director.mjs",
+          "src/studio/director.mjs",
+          "src/contracts/embedded.mjs",
+          "src/contracts/presentation.mjs"
+        ]
+      },
+      {
+        "name": "Верифікація, Evidence V2 та доменні кейси",
+        "role": "Перевіряє формули моделей за еталонами `domains/`, джерела доказів, геометрію виносок у Chrome і підписи рев'юерів",
+        "files": [
+          "scripts/check-studio.mjs",
+          "src/validation/studio.mjs",
+          "src/validation/evidence-check.mjs",
+          "src/evidence/validate.mjs",
+          "src/review/attestation.mjs",
+          "domains/schwarzschild/cases.mjs",
+          "trust/reviewers.json"
+        ]
+      },
+      {
+        "name": "Офлайн-озвучка Kokoro TTS і CLI-інструменти (scripts/)",
+        "role": "Синтезує аудіодоріжки, інспектує зібрані уроки та генерує статичну вебгалерею",
+        "files": [
+          "scripts/studio-voice.mjs",
+          "scripts/new-studio.mjs",
+          "scripts/studio-review.mjs",
+          "scripts/inspect-lesson.mjs",
+          "scripts/build-site.mjs"
+        ]
+      },
+      {
+        "name": "Read-only MCP-сервер і Node SDK (src/mcp + src/sdk)",
+        "role": "Надає агентам пошук по каталогу уроків, читання доказів і маршрутизацію тем без виконання коду уроку",
+        "files": [
+          "docs/MCP.md",
+          "scripts/mcp-server.mjs",
+          "src/mcp/server.mjs",
+          "src/mcp/tools.mjs",
+          "src/mcp/catalog.mjs",
+          "src/sdk/index.mjs"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач запускає `/visualize <запит>`; агент перевіряє існуючий каталог або маршрутизує тему через `src/studio/router.mjs` (або MCP `route_topic`) в Engine A (3D CAD) чи Engine C (2D діаграма).",
+      "2. Через `scripts/new-studio.mjs` розгортається проєкт уроку, де описується детермінована симуляційна модель (`simModel`), сцена, інтерактивні слайдери та структуровані джерела доказів.",
+      "3. За потреби озвучки `scripts/studio-voice.mjs` нормалізує текст кроків і генерує локальні аудіодоріжки через Kokoro TTS (`kokoro-js`) у `voice.json`.",
+      "4. `src/compiler/studio-page.mjs` компілює модель, сцену, вбудовані шрифти, KaTeX, Evidence та аудіо в єдиний автономний HTML-файл.",
+      "5. `scripts/check-studio.mjs` запускає фінальний HTML у Headless Chrome, перевіряє перекриття підписів, реакцію контролерів, доменні тести `domains/` та формує звіт для незалежного рев'ю."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Опис архітектури v4, вітрина готових 3D/2D уроків, команди швидкого старту та вимоги"
+    },
+    {
+      "path": "SKILL.md",
+      "role": "Специфікація скілу Visualize v4.0 для агентів (режими Interactive/Studio, правила верстки й перевірки)"
+    },
+    {
+      "path": "AGENTS.md",
+      "role": "Регламент розробки для агентів із базовими командами тестування та межами модулів"
+    },
+    {
+      "path": "package.json",
+      "role": "Маніфест Node.js ≥24 зі скриптами тестування, typecheck, QA у Chrome (`check:studio`) та MCP"
+    },
+    {
+      "path": "docs/FOUNDATION.md",
+      "role": "Інженерна документація щодо Node SDK, сумісності версій і візуального порівняння збірок"
+    },
+    {
+      "path": "docs/MCP.md",
+      "role": "Опис read-only MCP-сервера, його 5 інструментів, ресурсів та політики безпеки"
+    },
+    {
+      "path": "src/studio/router.mjs",
+      "role": "Маршрутизатор тем між 3D Physical CAD Studio (Engine A) та 2D Tactile Conceptual Studio (Engine C)"
+    },
+    {
+      "path": "src/studio/engine-a.ts",
+      "role": "Публічний інтерфейс та бібліотека компонентів Engine A поверх Three.js і GLSL"
+    },
+    {
+      "path": "src/studio/engine-c.ts",
+      "role": "Публічний інтерфейс Engine C для покрокових тактильних діаграм і алгоритмів"
+    },
+    {
+      "path": "src/compiler/studio-page.mjs",
+      "role": "Однофайловий HTML-компілятор уроків із інлайном шрифтів, KaTeX, моделі та голосу"
+    },
+    {
+      "path": "src/runtime/director.mjs",
+      "role": "Браузерний рантайм плеєра для перемикання режимів, камери, кроків і практики"
+    },
+    {
+      "path": "scripts/check-studio.mjs",
+      "role": "Комплексний QA-скрипт на Puppeteer для візуальної, модельної та доказової верифікації HTML"
+    },
+    {
+      "path": "scripts/studio-voice.mjs",
+      "role": "Офлайн-генератор озвучки Kokoro TTS із нормалізацією технічних термінів"
+    },
+    {
+      "path": "src/mcp/server.mjs",
+      "role": "Реалізація stdio JSON-RPC MCP-сервера для інтеграції з Claude Code, Codex та іншими агентами"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Node.js 24+ (native TypeScript type stripping, ESM)",
+      "Three.js 0.187 + WebGL / GLSL (Engine A)",
+      "SVG + HTML/CSS (Engine C)",
+      "KaTeX (рендеринг формул)",
+      "Kokoro TTS (kokoro-js, офлайн-озвучка)",
+      "Puppeteer Core (Headless Chrome Visual QA)",
+      "esbuild (бандлінг автономних сторінок)",
+      "React 19 (вбудовуваний компонент Figure)",
+      "MCP (stdio JSON-RPC 2.0)"
+    ],
+    "runtimes": [
+      "Node.js >=24"
+    ],
+    "packageManagers": [
+      "pnpm"
+    ],
+    "services": [
+      "Chrome / Chromium (для візуального та runtime QA)"
+    ],
+    "envVars": [
+      {
+        "name": "CHROME_PATH",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

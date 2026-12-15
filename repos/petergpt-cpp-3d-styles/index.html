@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>petergpt/cpp-3d-styles — опис функцій і архітектури</title>
+  <meta name="description" content="Бібліотека із 630 стилів 3D-анімації на C++20, 15 повних короткометражних фільмів із процедурним рендерингом та аудіосинтезом, офлайн-в&#39;ювером і скілом code-to-video-cpp для AI-агентів" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="petergpt/cpp-3d-styles — опис функцій і архітектури" />
+  <meta property="og:description" content="Бібліотека із 630 стилів 3D-анімації на C++20, 15 повних короткометражних фільмів із процедурним рендерингом та аудіосинтезом, офлайн-в&#39;ювером і скілом code-to-video-cpp для AI-агентів" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/petergpt-cpp-3d-styles/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/petergpt-cpp-3d-styles/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="petergpt/cpp-3d-styles — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Бібліотека із 630 стилів 3D-анімації на C++20, 15 повних короткометражних фільмів із процедурним рендерингом та аудіосинтезом, офлайн-в&#39;ювером і скілом code-to-video-cpp для AI-агентів" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="video">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Відео</span><span class="eyebrow" style="margin:0">Бібліотека 3D-стилів, фільмів і code-to-video на C++20</span></div>
+      <h1>petergpt/cpp-3d-styles</h1>
+      <p class="lead">Бібліотека із 630 стилів 3D-анімації на C++20, 15 повних короткометражних фільмів із процедурним рендерингом та аудіосинтезом, офлайн-в&#39;ювером і скілом code-to-video-cpp для AI-агентів</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Explore 630 animation styles and 15 longer films. Find a look, study a shot and adapt the C++ to a new scene.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">C++</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 1 811</span>
+        <span class="badge">Гілка: main @ 839fc73</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/petergpt/cpp-3d-styles" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://cpp-3d-styles.petergostev.chatgpt.site/" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (14)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>`petergpt/cpp-3d-styles` (MIT, 1 811 ★, 6 584 файли, C++20 / Python 3.9+ / SQLite / Metal / FFmpeg) — інженерна бібліотека й агентний воркфлоу для створення 3D-фільмів повністю кодом: геометрія, освітлення, анімація, фінальний грейдинг і синтезований стереосаундтрек. Репозиторій поєднує три рівні: (1) бібліотеку 630 шестисекундних стилів (1024×576 @ 24 fps) із JSON-рецептами, 16 альтернативними адаптаціями під інший сюжет (`library/second`), індексом SQLite (`library/index.sqlite`) і CLI-інструментом `styles.py` без зовнішніх Python-залежностей; (2) 15 довших фільмів у `films/` — цикл **Night Shift** (13 короткометражок, 23 хв 44 с, 291 шот, 24 fps, стерео), **Twelve Steps from the Sea** (20 шотів, 2:02.75, Metal ray tracing + C++ синтез піаніно й дощу) та **Parkour** (5-шотова реконструкція WWDC24 у 4K 3840×2160 з переходом у глиняний та архітектурний breakdown); (3) автономний офлайн-в&#39;ювер `viewer/` (Atlas) та повний скіл `skills/code-to-video-cpp/` із 13 виробничими довідниками.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>AI-агенти й інженери code-to-video, які генерують і адаптують 3D-сцени через скіл code-to-video-cpp</li>
+            <li>C++20 графічні програмісти, які вивчають процедурні растеризатори, рейтрейсинг, шейдери та оптичний фінішинг</li>
+            <li>Незалежні режисери та технічні директори процедурної анімації, які будують фільми без готових 3D-асетів і семплів</li>
+            <li>Розробники офлайн-рендер-пайплайнів на FFmpeg, Python stdlib і Apple Metal</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#cpp20</span><span class="tag">#3d-animation</span><span class="tag">#code-to-video</span><span class="tag">#procedural-rendering</span><span class="tag">#ray-tracing</span><span class="tag">#metal</span><span class="tag">#ffmpeg</span><span class="tag">#sqlite</span><span class="tag">#agent-skills</span><span class="tag">#audio-synthesis</span><span class="tag">#short-films</span><span class="tag">#offline-viewer</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Пошуковий CLI та екстрактор styles.py поверх 630 стилів і SQLite-індексу</h3>
+              </div>
+              <p>Миттєвий пошук візуальних стилів за описом, фасетами або ID, перегляд рецептів та витягування готової до збірки C++20-копії без зовнішніх Python-пакетів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Кореневий `styles.py` делегує роботу в `skills/code-to-video-cpp/scripts/styles.py`, який працює поверх компактного read-only SQLite-індексу `skills/code-to-video-cpp/library/index.sqlite` (таблиці `look`, `lookup`, `phrase`, `token`, `vocab`, `alias`, `focus`, `adapt`, перезбирається через `tools/index.py` зі спільним словником синонімів із `viewer/matching.js`). Підтримує команди `find`, `show`, `related`, `code`, `sample`, `extract` і `facets`, IDF-ранжування, нечіткий пошук за однією правкою (`one_edit`), фасетні прапорці (`--collection`, `--family`, `--mood`, `--scale`, `--camera`, `--light`, `--movement`, `--colour`, `--classics`, `--simple`, `--new-subject`) та точкові вказівки адаптації `start`/`main`/`keep`/`change` із JSON-рецептів (`recipes/503.json`).</div>
+              <ul class="clean-list">
+                <li>Нуль зовнішніх Python-залежностей (чистий Python 3.9+ stdlib і immutable SQLite)</li>
+                <li>Синхронізований словник синонімів між браузерним в&#39;ювером (`viewer/matching.js`) і CLI (`tools/index.py`)</li>
+                <li>Команда `extract &lt;id&gt; &lt;dir&gt;` розпаковує ізольований C++ проєкт із `run.sh`, готовий до `--preview` та повного MP4</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/styles.py" target="_blank" rel="noreferrer">styles.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/scripts/styles.py" target="_blank" rel="noreferrer">skills/code-to-video-cpp/scripts/styles.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/library/index.sqlite" target="_blank" rel="noreferrer">skills/code-to-video-cpp/library/index.sqlite</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/library/recipes/503.json" target="_blank" rel="noreferrer">skills/code-to-video-cpp/library/recipes/503.json</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tools/index.py" target="_blank" rel="noreferrer">tools/index.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Скіл code-to-video-cpp і 13 виробничих гайдів із незалежним рев&#39;ю</h3>
+              </div>
+              <p>Повний регламент для AI-агентів від вибору референсного стилю до режисури, анімації тіла/обличчя, звуку й холодного аудиту фінального ролика.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `AGENTS.md` та `skills/code-to-video-cpp/SKILL.md` задають покроковий протокол для агентів, деталізований у 13 довідниках (`filmmaking.md`, `atlas.md`, `direction.md`, `motion.md`, `performance.md`, `photography.md`, `rendering.md`, `printing.md`, `sound.md`, `screening.md` тощо). Гайди забороняють пласких 2D-персонажів поверх 3D-сцен, вимагають тестування найскладнішого кадру в русі до повного рендеру, включають C++-перевірку кісток (`check_bones.cpp`), Python-звірку аудіодоріжок (`compare_tracks.py`) та обов&#39;язковий етап сліпого перегляду й перевірки картинки/звуку незалежним рев&#39;юером.</div>
+              <ul class="clean-list">
+                <li>13 спеціалізованих довідників з режисури, оптики, міміки, звукового дизайну та сліпого рев&#39;ю</li>
+                <li>Інструменти діагностики скелетів (`check_bones.cpp`) та звірки доріжок (`compare_tracks.py`)</li>
+                <li>Явне розділення `keep` / `change` / `shared` у кожному рецепті для точного перенесення стилю</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/AGENTS.md" target="_blank" rel="noreferrer">AGENTS.md</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/SKILL.md" target="_blank" rel="noreferrer">skills/code-to-video-cpp/SKILL.md</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/references/filmmaking.md" target="_blank" rel="noreferrer">skills/code-to-video-cpp/references/filmmaking.md</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/references/atlas.md" target="_blank" rel="noreferrer">skills/code-to-video-cpp/references/atlas.md</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/scripts/check_bones.cpp" target="_blank" rel="noreferrer">skills/code-to-video-cpp/scripts/check_bones.cpp</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/scripts/compare_tracks.py" target="_blank" rel="noreferrer">skills/code-to-video-cpp/scripts/compare_tracks.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Антологія Night Shift — 13 короткометражних фільмів на C++ (23:44, 291 шот)</h3>
+              </div>
+              <p>Повна серія із 13 авторських короткометражок (24 fps, стерео), де кожен шот, камера, партитура й оптичний фінішинг реалізовані у вихідному коді.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Кожен із 13 фільмів (`film01`–`film21`) описує монтаж у `cut.json` і містить модульні C++/`.hx`-сцени та окремий аудіосинтез. Єдиний оркестратор `films/night-shift/tools/studio.py` керує лістингом (`--list`), прев&#39;ю окремих шотів або кадрів (`--preview`) і паралельною збіркою MP4 через `ffmpeg`/`ffprobe` із перевіркою параметрів потоку й SHA-256, `tools/proof.py` збирає камери та тестує аудіо без повного рендеру, а `common/print.cpp` додає налаштовуваний оптичний фінішинг: експозицію, контраст, віньєтування, дворівневий Gaussian bloom/flare, плівкове зерно й м&#39;яке обрізання світів.</div>
+              <ul class="clean-list">
+                <li>13 завершених фільмів сумарною тривалістю 23 хв 44 с і 291 шотом під ліцензією MIT</li>
+                <li>Спільний C++ оптичний прохід `common/print.cpp` (flare, віньєтка, зерно, теплі світи, fade)</li>
+                <li>Швидкий перегляд будь-якого шоту або кадру через `python3 tools/studio.py 08 --preview 07`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/night-shift/README.md" target="_blank" rel="noreferrer">films/night-shift/README.md</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/night-shift/tools/studio.py" target="_blank" rel="noreferrer">films/night-shift/tools/studio.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/night-shift/tools/proof.py" target="_blank" rel="noreferrer">films/night-shift/tools/proof.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/night-shift/common/print.cpp" target="_blank" rel="noreferrer">films/night-shift/common/print.cpp</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/night-shift/film08/cut.json" target="_blank" rel="noreferrer">films/night-shift/film08/cut.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Повнометражні технічні етюди: Twelve Steps from the Sea (Metal) і Parkour (4K CPU breakdown)</h3>
+              </div>
+              <p>Два самостійні виробничі проєкти, що демонструють рейтрейсинг на Apple Metal із синтезованим піаніно та 4K CPU-реконструкцію з переходом у глину й креслення.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `Twelve Steps from the Sea` (20 шотів, 2 946 кадрів, 24 fps, 2:02.75, стерео) поєднує C++20, Metal ray tracing, CoreText/CoreGraphics і процедурний синтез дощу та фортепіано (5 шотів збираються й на Linux через `tools/preview.py`). `Parkour` (554 кадри, 30000/1001 fps, 3840×2160) відтворює 5-шотову сцену WWDC24 на CPU без референсного відео: з 478 відстеженими орієнтирами обличчя, анатомічним солвером, блочним кешованим рендером (`tools/print.py`), фінальною камерою (`src/print.cpp`), режимами clay/architectural breakdown та інструментом пофреймового порівняння (`reveal/compare.py`).</div>
+              <ul class="clean-list">
+                <li>Повний 20-шотовий фільм на Metal + процедурна музика з кросплатформним прев&#39;ю окремих сцен</li>
+                <li>4K UHD (3840×2160) CPU-рендер у `Parkour` із плавним переходом у глину й архітектурні лінії</li>
+                <li>Блочний кешований рендеринг у `films/parkour/tools/print.py` для відновлення довгих прорахунків</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/README.md" target="_blank" rel="noreferrer">films/README.md</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/twelve-steps-from-the-sea/README.md" target="_blank" rel="noreferrer">films/twelve-steps-from-the-sea/README.md</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/twelve-steps-from-the-sea/cut.json" target="_blank" rel="noreferrer">films/twelve-steps-from-the-sea/cut.json</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/twelve-steps-from-the-sea/tools/preview.py" target="_blank" rel="noreferrer">films/twelve-steps-from-the-sea/tools/preview.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/parkour/README.md" target="_blank" rel="noreferrer">films/parkour/README.md</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/parkour/tools/print.py" target="_blank" rel="noreferrer">films/parkour/tools/print.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/parkour/src/print.cpp" target="_blank" rel="noreferrer">films/parkour/src/print.cpp</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/parkour/reveal/compare.py" target="_blank" rel="noreferrer">films/parkour/reveal/compare.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Суворий локальний принтер print_film.py і верифікація Rec. 709 / EBU R128 / SHA-256</h3>
+              </div>
+              <p>Надійний збирач фінального відео з `cut.json`, який перевіряє кожен байт нестисненого потоку, часові мітки, чорні/завислі кадри й гучність звуку.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `skills/code-to-video-cpp/scripts/print_film.py` читає `cut.json`, запускає компіляцію та виконання C++ шотів (паралельно через `ThreadPoolExecutor` із параметром `--jobs`), перекачує необроблені RGB-кадри у `ffmpeg` через функцію `pump` із суворим контролем точної кількості байтів, кодує H.264 `yuv420p` (limited-range Rec. 709) і стерео AAC 48 кГц. Режим `--verify` звіряє кожен packet PTS через `ffprobe`, проганяє фільтри `blackdetect`, `freezedetect`, `ebur128` і перевіряє моносумісність та SHA-256.</div>
+              <ul class="clean-list">
+                <li>Точний побайтовий контроль сирого RGB-потоку від C++ рендерера до `ffmpeg` (`pump`)</li>
+                <li>Автоматична перевірка Rec. 709, PTS кожного кадру, чорних/завислих фрагментів і рівня EBU R128</li>
+                <li>Діагностика падіння гучності при зведенні стерео в моно (-10 dB поріг попередження)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/scripts/print_film.py" target="_blank" rel="noreferrer">skills/code-to-video-cpp/scripts/print_film.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/references/printing.md" target="_blank" rel="noreferrer">skills/code-to-video-cpp/references/printing.md</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/references/sound.md" target="_blank" rel="noreferrer">skills/code-to-video-cpp/references/sound.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Офлайн-в&#39;ювер Atlas, автономний приклад Wet Enamel і набір unit-тестів</h3>
+              </div>
+              <p>Статичний браузерний каталог усіх 630 стилів без сервера, самодостатній C++20-приклад сигнальної лампи та тести цілісності всієї бібліотеки.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `tools/build_viewer.py` збирає `viewer/Atlas.template.html`, стилі/скрипти пошуку (`viewer/matching.js`, `viewer/explore.js`), JSON-дані та медіа-конверти в єдиний локальний `index.html`, що працює прямо з диска, а `tools/package.py` формує релізний ZIP-архів. Приклад `examples/wet-enamel/` (`main.cpp`, `enamel.hpp`, `lamp.hpp`) показує автономну C++20 фізику оптики, емалі та крапель на заслінці без залежностей. 4 набори `unittest` (`tests/test_library.py`, `test_night_shift.py`, `test_twelve_steps.py`, `test_parkour.py`) тестують SQLite-пошук, кожен із 630 рецептів, екстракцію, номери рядків у `start`/`main` і структуру всіх фільмів.</div>
+              <ul class="clean-list">
+                <li>Автономний `index.html` в&#39;ювера Atlas із закладками в `localStorage` та без бекенду</li>
+                <li>Повністю самодостатній C++20 приклад `examples/wet-enamel/` для швидкого старту</li>
+                <li>Покриття `unittest` усіх 630 рецептів, точок входу в коді, екстракції та монтажу фільмів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/viewer/Atlas.template.html" target="_blank" rel="noreferrer">viewer/Atlas.template.html</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/viewer/matching.js" target="_blank" rel="noreferrer">viewer/matching.js</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/viewer/explore.js" target="_blank" rel="noreferrer">viewer/explore.js</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tools/build_viewer.py" target="_blank" rel="noreferrer">tools/build_viewer.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tools/package.py" target="_blank" rel="noreferrer">tools/package.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/examples/wet-enamel/main.cpp" target="_blank" rel="noreferrer">examples/wet-enamel/main.cpp</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/examples/wet-enamel/enamel.hpp" target="_blank" rel="noreferrer">examples/wet-enamel/enamel.hpp</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/examples/wet-enamel/lamp.hpp" target="_blank" rel="noreferrer">examples/wet-enamel/lamp.hpp</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tests/test_library.py" target="_blank" rel="noreferrer">tests/test_library.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tests/test_night_shift.py" target="_blank" rel="noreferrer">tests/test_night_shift.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tests/test_twelve_steps.py" target="_blank" rel="noreferrer">tests/test_twelve_steps.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tests/test_parkour.py" target="_blank" rel="noreferrer">tests/test_parkour.py</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Модульний монорепозиторій процедурної 3D-кінематографії на C++20 і Python (stdlib) без зовнішніх пакетних менеджерів, поділений на чотири взаємопов&#39;язані підсистеми: (1) агентний скіл і бібліотека 630 стилів (`skills/code-to-video-cpp/`, кореневий `styles.py`) із read-only SQLite-індексом; (2) 15 довших виробничих фільмів у `films/` із декларативними `cut.json`, C++/Metal-рендерерами, процедурним звуком і спільним оптичним фінішингом; (3) генератор офлайн-в&#39;ювера Atlas та релізних пакетів (`viewer/`, `tools/`); (4) автономний C++20-приклад (`examples/wet-enamel/`) і 4 набори тестів `unittest` (`tests/`).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/styles.py" target="_blank" rel="noreferrer">styles.py</a></td><td>Коренева CLI-обгортка, що запускає пошук, перегляд рецептів та екстракцію стилів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/scripts/styles.py" target="_blank" rel="noreferrer">skills/code-to-video-cpp/scripts/styles.py</a></td><td>Основна реалізація CLI-інструмента `find`/`show`/`related`/`code`/`sample`/`extract`/`facets` поверх SQLite</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/scripts/print_film.py" target="_blank" rel="noreferrer">skills/code-to-video-cpp/scripts/print_film.py</a></td><td>Автономний збирач і верифікатор MP4 з `cut.json` через `ffmpeg` та `ffprobe`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/night-shift/tools/studio.py" target="_blank" rel="noreferrer">films/night-shift/tools/studio.py</a></td><td>Оркестратор перегляду шотів, рендеру й верифікації 13 фільмів циклу Night Shift</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tools/index.py" target="_blank" rel="noreferrer">tools/index.py</a></td><td>Генератор read-only SQLite-індексу `library/index.sqlite` з JSON-рецептів і синонімів в&#39;ювера</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tools/build_viewer.py" target="_blank" rel="noreferrer">tools/build_viewer.py</a></td><td>Збирач автономного HTML-в&#39;ювера Atlas із шаблонів `viewer/` і бібліотеки стилів</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>CLI-пошук та екстрактор стилів</strong>
+              <p style="margin-top:6px">Індексує 630 рецептів і надає детермінований пошук за описом, фасетами та вказаними точками входу</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/styles.py" target="_blank" rel="noreferrer">styles.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/scripts/styles.py" target="_blank" rel="noreferrer">skills/code-to-video-cpp/scripts/styles.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/library/index.sqlite" target="_blank" rel="noreferrer">skills/code-to-video-cpp/library/index.sqlite</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tools/index.py" target="_blank" rel="noreferrer">tools/index.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tools/trace_lookup.py" target="_blank" rel="noreferrer">tools/trace_lookup.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Бібліотека 630 стилів і скіл code-to-video-cpp</strong>
+              <p style="margin-top:6px">Зберігає JSON-рецепти, C++-джерела, альтернативні адаптації, 13 виробничих гайдів та інструменти перевірки</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/AGENTS.md" target="_blank" rel="noreferrer">AGENTS.md</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/SKILL.md" target="_blank" rel="noreferrer">skills/code-to-video-cpp/SKILL.md</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/library/recipes/503.json" target="_blank" rel="noreferrer">skills/code-to-video-cpp/library/recipes/503.json</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/references/filmmaking.md" target="_blank" rel="noreferrer">skills/code-to-video-cpp/references/filmmaking.md</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/scripts/print_film.py" target="_blank" rel="noreferrer">skills/code-to-video-cpp/scripts/print_film.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/scripts/check_bones.cpp" target="_blank" rel="noreferrer">skills/code-to-video-cpp/scripts/check_bones.cpp</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Виробничі фільми на C++ (films/)</strong>
+              <p style="margin-top:6px">Містить повні вихідні коди, монтажні листи `cut.json`, аудіосинтез і фінішинг для Night Shift, Twelve Steps from the Sea та Parkour</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/README.md" target="_blank" rel="noreferrer">films/README.md</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/night-shift/README.md" target="_blank" rel="noreferrer">films/night-shift/README.md</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/night-shift/tools/studio.py" target="_blank" rel="noreferrer">films/night-shift/tools/studio.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/night-shift/common/print.cpp" target="_blank" rel="noreferrer">films/night-shift/common/print.cpp</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/twelve-steps-from-the-sea/tools/preview.py" target="_blank" rel="noreferrer">films/twelve-steps-from-the-sea/tools/preview.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/parkour/tools/print.py" target="_blank" rel="noreferrer">films/parkour/tools/print.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Офлайн-в&#39;ювер та інструменти збірки (viewer/ та tools/)</strong>
+              <p style="margin-top:6px">Формує локальний інтерфейс перегляду 630 стилів і пакує дистрибутивні релізні архіви</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/viewer/Atlas.template.html" target="_blank" rel="noreferrer">viewer/Atlas.template.html</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/viewer/matching.js" target="_blank" rel="noreferrer">viewer/matching.js</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/viewer/explore.js" target="_blank" rel="noreferrer">viewer/explore.js</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/viewer/data/metadata.json" target="_blank" rel="noreferrer">viewer/data/metadata.json</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tools/build_viewer.py" target="_blank" rel="noreferrer">tools/build_viewer.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tools/package.py" target="_blank" rel="noreferrer">tools/package.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Автономний приклад і верифікація (examples/ та tests/)</strong>
+              <p style="margin-top:6px">Демонструє самодостатній C++20-рендеринг та тестує цілісність рецептів, екстракції й монтажу фільмів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/examples/wet-enamel/main.cpp" target="_blank" rel="noreferrer">examples/wet-enamel/main.cpp</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/examples/wet-enamel/enamel.hpp" target="_blank" rel="noreferrer">examples/wet-enamel/enamel.hpp</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/examples/wet-enamel/lamp.hpp" target="_blank" rel="noreferrer">examples/wet-enamel/lamp.hpp</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tests/test_library.py" target="_blank" rel="noreferrer">tests/test_library.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tests/test_night_shift.py" target="_blank" rel="noreferrer">tests/test_night_shift.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tests/test_twelve_steps.py" target="_blank" rel="noreferrer">tests/test_twelve_steps.py</a><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tests/test_parkour.py" target="_blank" rel="noreferrer">tests/test_parkour.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Пошук образу: агент або розробник викликає `python3 styles.py find &quot;&lt;запит&gt;&quot;` або `show &lt;номер&gt;` / `code &lt;номер&gt;`, отримуючи рецепт і точні координати функцій у C++ (`start`, `main`, `keep`, `change`).</li>
+            <li>2. Витягування збірки: `python3 styles.py extract &lt;номер&gt; ./study` копіює потрібні заголовки, `.cpp`-файли, `run.sh` і `reference.webp` в ізольовану робочу директорію.</li>
+            <li>3. Адаптація та прев&#39;ю кадру: автор змінює геометрію/рух/освітлення у C++20 під новий сюжет і перевіряє складний момент на одному кадрі або короткому прогоні (`bash run.sh --preview 76` або `studio.py --preview`).</li>
+            <li>4. Рендер і оптичний фінішинг: скомпільований C++ рендерер генерує потік нестиснених RGB-кадрів (і за потреби стереоаудіо), опційно пропускаючи картинку через `common/print.cpp` для грейдингу, flare та зерна.</li>
+            <li>5. Кодування та аудит якості: `print_film.py` або `studio.py` пакує відео у H.264 `yuv420p` Rec. 709 + AAC 48 кГц і перевіряє PTS, чорні/завислі кадри, гучність EBU R128 та SHA-256.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд 630 стилів, 15 фільмів, приклади промптів для AI-агентів та посилання на офлайн-бібліотеку</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/AGENTS.md" target="_blank" rel="noreferrer">AGENTS.md</a></td><td>Коротка маршрутизація команд для агентів по Night Shift, Twelve Steps, Parkour та стилях</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/styles.py" target="_blank" rel="noreferrer">styles.py</a></td><td>Коренева точка входу Python CLI для роботи з бібліотекою стилів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/SKILL.md" target="_blank" rel="noreferrer">skills/code-to-video-cpp/SKILL.md</a></td><td>Опис агентного скілу `code-to-video-cpp` для пошуку, адаптації C++ та виробництва фільмів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/scripts/styles.py" target="_blank" rel="noreferrer">skills/code-to-video-cpp/scripts/styles.py</a></td><td>Рушій пошуку по SQLite, інспекції коду та екстракції автономних C++-проєктів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/scripts/print_film.py" target="_blank" rel="noreferrer">skills/code-to-video-cpp/scripts/print_film.py</a></td><td>Пайп-принтер `cut.json` → RGB/стерео → H.264/AAC із перевіркою Rec. 709, EBU R128 та SHA-256</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/library/index.sqlite" target="_blank" rel="noreferrer">skills/code-to-video-cpp/library/index.sqlite</a></td><td>Read-only SQLite-індекс усіх 630 стилів із токенами, фразами, синонімами та фасетами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/skills/code-to-video-cpp/library/recipes/503.json" target="_blank" rel="noreferrer">skills/code-to-video-cpp/library/recipes/503.json</a></td><td>Еталонний JSON-рецепт стилю (#503 Wet streets at night) із оптикою, таймінгом і точками адаптації</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tools/index.py" target="_blank" rel="noreferrer">tools/index.py</a></td><td>Скрипт перезбірки `index.sqlite` з рецептів і таблиці синонімів `viewer/matching.js`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tools/build_viewer.py" target="_blank" rel="noreferrer">tools/build_viewer.py</a></td><td>Збирач автономного однофайлового HTML-в&#39;ювера Atlas із шаблонів `viewer/`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/night-shift/tools/studio.py" target="_blank" rel="noreferrer">films/night-shift/tools/studio.py</a></td><td>CLI-оркестратор рендеру, прев&#39;ю та перевірки всіх 13 фільмів серії Night Shift</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/films/night-shift/common/print.cpp" target="_blank" rel="noreferrer">films/night-shift/common/print.cpp</a></td><td>Загальний C++ постобробник оптичного друку (експозиція, віньєтка, bloom, зерно, roll-off)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/examples/wet-enamel/main.cpp" target="_blank" rel="noreferrer">examples/wet-enamel/main.cpp</a></td><td>Автономний C++20 приклад рендерингу сигнальної лампи з латунню, емаллю та краплями води</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/petergpt/cpp-3d-styles/blob/839fc738a85513fc7bd14fb36076029e3d6ac89f/tests/test_library.py" target="_blank" rel="noreferrer">tests/test_library.py</a></td><td>Автотести пошукового CLI, цілісності індексу, витягування й перевірки рядків у всіх 630 стилях</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">C++20 (процедурний 3D-рендеринг і аудіосинтез)</span> <span class="badge badge-accent" style="margin:2px">Python 3.9+ (stdlib CLI та оркестрація)</span> <span class="badge badge-accent" style="margin:2px">SQLite (read-only пошуковий індекс)</span> <span class="badge badge-accent" style="margin:2px">Shell scripts (build.sh / run.sh)</span> <span class="badge badge-accent" style="margin:2px">HTML / CSS / Vanilla JS (офлайн-в&#39;ювер Atlas)</span> <span class="badge badge-accent" style="margin:2px">Apple Metal / CoreText / CoreGraphics (опційно на macOS)</span></td></tr>
+                <tr><th>Рантайми</th><td><code>C++20 (clang++ / g++)</code> <code>Python 3.9+</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td>—</td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">FFmpeg (libx264 / libx265 / AAC / EBU R128) + ffprobe</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: petergpt/cpp-3d-styles (main @ 839fc73)</span>
+      <span>Останній коміт: 13 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

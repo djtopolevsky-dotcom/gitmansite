@@ -1,0 +1,245 @@
+{
+  "slug": "yihui-dev-awesome-opus5-5-videos",
+  "repo": {
+    "fullName": "yihui-dev/awesome-opus5-5-videos",
+    "owner": "yihui-dev",
+    "name": "awesome-opus5-5-videos",
+    "url": "https://github.com/yihui-dev/awesome-opus5-5-videos",
+    "homepage": "https://skillry.dev/ai-videos/opus-5-5",
+    "description": "A growing collection of viral videos made with Claude Opus 5.5 and the prompts behind them. Watch each original next to a live remake on Skillry. Updated regularly.",
+    "language": null,
+    "license": "MIT",
+    "stars": 17851,
+    "topics": [
+      "ai-video",
+      "awesome",
+      "awesome-list",
+      "claude",
+      "claude-opus",
+      "creative-coding",
+      "motion-graphics",
+      "prompts",
+      "threejs"
+    ],
+    "defaultBranch": "main",
+    "commit": "92aee2f586ac0715cb3cbcb6384834f98a33383d",
+    "pushedAt": "2026-10-13T14:46:44Z",
+    "analyzedAt": "2026-12-15T08:55:00.000Z"
+  },
+  "summary": {
+    "headline": "Курована колекція із 703 вірусних відеопромптів для Claude Opus 5.5 (анімації кодом на HTML, Canvas, SVG, Three.js, GLSL і GSAP) із 418 живими ремейками на Skillry та структурованим датасетом data/videos.json",
+    "overview": "`yihui-dev/awesome-opus5-5-videos` (MIT, 17 851 ★) — курована база прикладів та промптів для створення відео, анімацій, експлейнерів, 3D-сцен і мініігор за допомогою коду в Claude Opus 5.5. Репозиторій містить 703 файли промптів від 616 унікальних авторів у каталозі `prompts/` та їхній повний машинний індекс у `data/videos.json` (813 КБ, 13 полів на запис). Із 703 записів 418 мають інтерактивний живий ремейк на `skillry.dev/ai-videos/opus-5-5` (для порівняння оригіналу й ремейку поруч), а ще 285 новіших записів містять промпт, постер і посилання на оригінальний пост; 496 промптів є повними, а 207 позначені як часткові (`prompt_partial: true`). Колекція охоплює 4 жанри (`Motion graphics` — 369, `3D scenes` — 117, `Explainers` — 116, `Games & interactive` — 101) і наповнювалася п'ятьма хвилями оновлень із 26 вересня до 12 жовтня 2026 року.",
+    "category": "Відео",
+    "subcategory": "Курована колекція відеопромптів і code-to-video прикладів",
+    "categoryKey": "video",
+    "audience": [
+      "Моушн-дизайнери та creative coders, які досліджують генерацію анімації, шейдерів і 3D-графіки через HTML/JS/Three.js",
+      "Користувачі Claude Opus 5.5, Claude Code та інших AI-агентів для створення відеороликів і презентацій кодом",
+      "Розробники промпт-бібліотек і датасетів, яким потрібен розмічений JSON-корпус із жанрами й технологічними тегами",
+      "Маркетологи та автори освітніх експлейнерів, які шукають готові референси структури й таймінгу відеопромптів"
+    ],
+    "tags": [
+      "ai-video",
+      "claude-opus",
+      "prompts",
+      "motion-graphics",
+      "creative-coding",
+      "threejs",
+      "glsl",
+      "canvas",
+      "svg",
+      "gsap",
+      "awesome-list",
+      "dataset"
+    ]
+  },
+  "features": [
+    {
+      "name": "Візуальна вітрина 100 відібраних відео та 30 найновіших промптів (README.md)",
+      "summary": "Головна сторінка репозиторію оформлена як структурований каталог із прев'ю-анімаціями WebP та прямими посиланнями на перегляд ремейків, пости авторів і файли промптів.",
+      "howItWorks": "`README.md` містить 3-колонкові HTML-таблиці з WebP-прев'ю на `media.skillry.dev`, згруповані за 4 розділами (`Motion graphics` — 58 карток, `Explainers` — 16, `3D scenes` — 14, `Games & interactive` — 12) та секцією `Latest prompts` (30 найсвіжіших робіт із 285 додаткових промптів). Кожна клітинка об'єднує посилання на порівняння на Skillry, оригінальну публікацію на X, локальний Markdown-файл у `prompts/` та перелік вебтехнологій ремейку.",
+      "files": [
+        "README.md"
+      ],
+      "highlights": [
+        "100 ремейків із підписаним стеком (`Canvas`, `SVG`, `GSAP`, `Three.js`, `GLSL`, `Web Audio`) у 4 тематичних таблицях",
+        "Секція `Latest prompts` із 30 найновішими постерами та заголовками робіт",
+        "Вбудована інструкція `How to use a prompt` і навігаційний зміст із точними лічильниками"
+      ]
+    },
+    {
+      "name": "703 стандартизовані картки промптів від 616 авторів (prompts/*.md)",
+      "summary": "Кожен ролик має власний Markdown-файл із метаданими автора, категорією, стеком відтворення та текстом промпту для повторного запуску.",
+      "howItWorks": "Файли названо за схемою `<author>-<6-digit-id>.md`. Усі 703 документи мають секцію `## Prompt` із кодовим блоком ` ```text ` і посилання на оригінальний пост; 418 карток із ремейками містять поля `Category`, `Remake built with`, `Author` і кнопку запуску порівняння на Skillry, а 285 новіших карток — заголовок роботи, `Category` та `Author`. Діапазон промптів охоплює як лаконічні 15-секундні шоуріли без сторонніх аудіофайлів (`prasenx-693512.md`), так і детальні багатоетапні сценарії на кшталт реконструкції Сан-Франциско 1906 року (`alexalbert-274839.md`) чи музичного кліпу (`anabology-491441.md`).",
+      "files": [
+        "prompts/anabology-491441.md",
+        "prompts/prasenx-693512.md",
+        "prompts/alexalbert-274839.md",
+        "prompts/0xchuckstock-879327.md",
+        "prompts/adrianduta96-992248.md",
+        "prompts/ror-fly-880547.md"
+      ],
+      "highlights": [
+        "703 окремі Markdown-файли від 616 унікальних авторів у єдиному форматі",
+        "418 карток з анотованим технологічним стеком ремейку та 285 карток зі структурованими заголовками",
+        "Збережені як короткі одноабзацні бриф-промпти, так і багатоабзацні продакшн-ТЗ"
+      ]
+    },
+    {
+      "name": "Машинозчитуваний каталог data/videos.json (703 записи, 813 КБ)",
+      "summary": "Повна JSON-база колекції дозволяє програмно фільтрувати, аналізувати та перевикористовувати промпти без парсингу Markdown.",
+      "howItWorks": "`data/videos.json` зберігає масив із 703 об'єктів, кожен із яких описується 13 полями: `slug`, `author`, `author_url`, `post_url`, `category` (`motion`, `3d`, `explainer`, `interactive`), `tech_tags`, `prompt`, `prompt_partial` (496 повних і 207 часткових), `poster_url`, `skillry_url`, `added` (5 дат поповнення від `2026-09-26` до `2026-10-12`), `has_remake` (`true` у 418 записах, `false` у 285) та `title` (наявне у 285 новіших записах).",
+      "files": [
+        "data/videos.json"
+      ],
+      "highlights": [
+        "100% синхронність із 703 файлами у `prompts/` в межах єдиного JSON-масиву",
+        "Явне маркування `prompt_partial` (496 повних vs 207 часткових) і `has_remake` (418 vs 285)",
+        "Хронологія поповнень у полі `added`: 2026-09-26 (204), 2026-09-28 (102), 2026-09-29 (69), 2026-10-08 (33), 2026-10-12 (295)"
+      ]
+    },
+    {
+      "name": "Таксономія 4 жанрів і 13 вебтехнологій рендерингу",
+      "summary": "Колекція класифікує code-to-video роботи за типом візуального контенту та конкретним стеком браузерного рендерингу.",
+      "howItWorks": "Усі 703 роботи розбито на 4 категорії: `Motion graphics` (`motion` — 369), `3D scenes` (`3d` — 117), `Explainers` (`explainer` — 116) та `Games & interactive` (`interactive` — 101). Для 418 робіт із ремейками проставлено 13 технологічних тегів у метаданих: `Canvas` (267), `SVG` (183), `Three.js` (131), `GLSL` (92), `GSAP` (86), `CSS` (57), `Web Audio` (39), `Playable` (22), `Particles` (17), `Pixel art` (15), `Physics` (9), `WebGL` (9) та `AI image` (6).",
+      "files": [
+        "README.md",
+        "data/videos.json",
+        "prompts/prasenx-693512.md",
+        "prompts/0xchuckstock-879327.md",
+        "prompts/alexalbert-274839.md"
+      ],
+      "highlights": [
+        "Чітка жанрова сегментація: Motion graphics (369), 3D scenes (117), Explainers (116), Games & interactive (101)",
+        "Точні частоти вебтехнологій у ремейках на чолі з Canvas (267), SVG (183), Three.js (131) і GLSL (92)",
+        "Охоплення синтезованого звуку (Web Audio у 39 роботах) та ігрових інтерактивів (Playable — 22)"
+      ]
+    },
+    {
+      "name": "Відтворюваний цикл «промпт → HTML-анімація → MP4» та порівняння на Skillry",
+      "summary": "Документований робочий процес перетворює текстові промпти з репозиторію на автономні веб-анімації та відеофайли з можливістю звірятися з еталонними ремейками.",
+      "howItWorks": "Розділ `How to use a prompt` у `README.md` задає 3-кроковий цикл: скопіювати блок `Prompt` з будь-якого файлу в `prompts/`, передати його в Claude Opus 5.5 (Claude Code, застосунок Claude або інший агент) із вимогою зрендерити результат як єдиний HTML-файл, а потім записати сторінку у відео (або одразу попросити агента зібрати MP4, як у `adrianduta96-992248.md`). Для 418 робіт посилання на `skillry.dev/ai-videos/opus-5-5/<slug>` відкриває side-by-side перегляд оригінального ролика та живого браузерного ремейку.",
+      "files": [
+        "README.md",
+        "prompts/adrianduta96-992248.md",
+        "prompts/anabology-491441.md"
+      ],
+      "highlights": [
+        "Готовий алгоритм відтворення відео через один автономний HTML-файл без складної збірки",
+        "418 інтерактивних side-by-side ремейків на Skillry для перевірки візуальної якості",
+        "Включено приклади з точним таймкодом аудіо-візуальної синхронізації та рендером у MP4"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Статичний репозиторій-датасет без серверного коду й білд-залежностей, що поєднує три узгоджені представлення однієї бази знань: візуальний індекс (`README.md`), 703 індивідуальні Markdown-документи (`prompts/<slug>.md`) і єдиний JSON-файл (`data/videos.json`). Медіапрев'ю (`media.skillry.dev`), інтерактивні живі ремейки (`skillry.dev/ai-videos/opus-5-5`) та першоджерела на X підключені за зовнішніми URL-посиланнями, завдяки чому сам репозиторій залишається легким (834 КБ).",
+    "entryPoints": [
+      {
+        "path": "README.md",
+        "role": "Головна вітрина репозиторію зі змістом, 100 вибраними ремейками, 30 новими промптами та інструкцією запуску"
+      },
+      {
+        "path": "data/videos.json",
+        "role": "Машинозчитуваний JSON-датасет усіх 703 відеопромптів із метаданими, тегами та датами додавання"
+      },
+      {
+        "path": "prompts/ror-fly-880547.md",
+        "role": "Типова картка окремого промпту з метаданими категорії, стеку, автора та кодовим блоком запиту"
+      }
+    ],
+    "components": [
+      {
+        "name": "Візуальна вітрина та навігація (README.md)",
+        "role": "Представляє добірку у вигляді 5 HTML-таблиць із прев'ю-картинками, посиланнями на Skillry, X та картки промптів",
+        "files": [
+          "README.md"
+        ]
+      },
+      {
+        "name": "Структурований датасет (data/videos.json)",
+        "role": "Центральне сховище метаданих усіх 703 записів (категорії, техтеги, прапорці `has_remake` і `prompt_partial`, URL-и)",
+        "files": [
+          "data/videos.json"
+        ]
+      },
+      {
+        "name": "Бібліотека карток промптів (prompts/*.md)",
+        "role": "Набір із 703 автономних Markdown-документів у форматі `<author>-<id>.md` для швидкого копіювання промпту людиною або агентом",
+        "files": [
+          "prompts/anabology-491441.md",
+          "prompts/prasenx-693512.md",
+          "prompts/alexalbert-274839.md",
+          "prompts/0xchuckstock-879327.md",
+          "prompts/adrianduta96-992248.md",
+          "prompts/ror-fly-880547.md"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач або агент обирає референсну анімацію у візуальних таблицях `README.md` або фільтрує повний індекс у `data/videos.json` за `category`, `tech_tags`, `has_remake` чи `prompt_partial`.",
+      "2. За ідентифікатором `slug` відкривається відповідна картка `prompts/<slug>.md` (та за наявності — сторінка на Skillry для порівняння оригінального відео й живого веб-ремейку).",
+      "3. Текст із секції `## Prompt` передається в Claude Opus 5.5 (Claude Code, Claude app або іншого агента) із завданням згенерувати анімацію у вигляді єдиного HTML-файлу (Canvas, SVG, Three.js, GLSL, GSAP, Web Audio).",
+      "4. Отримана HTML-сцена відтворюється в браузері або захоплюється / рендериться у фінальне відео (MP4)."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Головний індекс колекції: опис, 100 вибраних ремейків у 4 категоріях, 30 нових промптів та інструкція використання"
+    },
+    {
+      "path": "data/videos.json",
+      "role": "Єдиний JSON-каталог усіх 703 промптів (813 КБ) із категоріями, технологіями, датами та статусом ремейків"
+    },
+    {
+      "path": "prompts/ror-fly-880547.md",
+      "role": "Приклад картки експлейнер-промпту на Canvas із живим ремейком на Skillry"
+    },
+    {
+      "path": "prompts/prasenx-693512.md",
+      "role": "Приклад лаконічного моушн-промпту (GLSL, Canvas, Web Audio) із синтезованим у коді саундтреком та експортом 1080p 60fps"
+    },
+    {
+      "path": "prompts/alexalbert-274839.md",
+      "role": "Приклад історичного 3D-промпту (Market Street, Сан-Франциско 1906 року, Blender Python / Three.js / GLSL)"
+    },
+    {
+      "path": "prompts/0xchuckstock-879327.md",
+      "role": "Приклад інтерактивного ігрового промпту (3D мультиплеєр на Three.js / GLSL)"
+    },
+    {
+      "path": "prompts/anabology-491441.md",
+      "role": "Приклад розгорнутого мультимодального брифу для музичного відео з JS-анімаціями поверх AI-відеогенерації"
+    },
+    {
+      "path": "prompts/adrianduta96-992248.md",
+      "role": "Приклад новішого промпту без окремого ремейку — 20-секундний синхронізований зі звуком MP4-ролик"
+    },
+    {
+      "path": "LICENSE",
+      "role": "Текст ліцензії MIT (Copyright 2026 yihui-dev)"
+    },
+    {
+      "path": ".gitignore",
+      "role": "Ігнорування службових файлів macOS (`.DS_Store`)"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Markdown / HTML-таблиці",
+      "JSON-датасет",
+      "HTML5 Canvas",
+      "SVG / CSS",
+      "Three.js / WebGL / GLSL",
+      "GSAP",
+      "Web Audio API"
+    ],
+    "runtimes": [],
+    "packageManagers": [],
+    "services": [
+      "Skillry (skillry.dev / media.skillry.dev)",
+      "X / Twitter (посилання на оригінальні публікації)"
+    ],
+    "envVars": []
+  }
+}

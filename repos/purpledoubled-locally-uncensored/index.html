@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PurpleDoubleD/locally-uncensored — опис функцій і архітектури</title>
+  <meta name="description" content="Універсальна локальна AI-студія v3.1.8 (Tauri v2 + Rust + React 19) для Windows, Linux, macOS Apple Silicon (Beta) і мобільних: чат з abliterated і мейнстримними LLM, агент кодування з hunk-рев&#39;ю й `.lurules`, агентний режим із MCP, Watchers і Computer Control (Beta), локальний Voice (Pipecat + Whisper/Parakeet + Pocket TTS), генерація зображень/відео/музики/3D (ComfyUI + MLX) та шифрований віддалений доступ із телефона" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="PurpleDoubleD/locally-uncensored — опис функцій і архітектури" />
+  <meta property="og:description" content="Універсальна локальна AI-студія v3.1.8 (Tauri v2 + Rust + React 19) для Windows, Linux, macOS Apple Silicon (Beta) і мобільних: чат з abliterated і мейнстримними LLM, агент кодування з hunk-рев&#39;ю й `.lurules`, агентний режим із MCP, Watchers і Computer Control (Beta), локальний Voice (Pipecat + Whisper/Parakeet + Pocket TTS), генерація зображень/відео/музики/3D (ComfyUI + MLX) та шифрований віддалений доступ із телефона" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/purpledoubled-locally-uncensored/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/purpledoubled-locally-uncensored/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PurpleDoubleD/locally-uncensored — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Універсальна локальна AI-студія v3.1.8 (Tauri v2 + Rust + React 19) для Windows, Linux, macOS Apple Silicon (Beta) і мобільних: чат з abliterated і мейнстримними LLM, агент кодування з hunk-рев&#39;ю й `.lurules`, агентний режим із MCP, Watchers і Computer Control (Beta), локальний Voice (Pipecat + Whisper/Parakeet + Pocket TTS), генерація зображень/відео/музики/3D (ComfyUI + MLX) та шифрований віддалений доступ із телефона" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Універсальна локальна AI-студія: чат, агент кодування, генерація медіа, голос і керування ПК</span></div>
+      <h1>PurpleDoubleD/locally-uncensored</h1>
+      <p class="lead">Універсальна локальна AI-студія v3.1.8 (Tauri v2 + Rust + React 19) для Windows, Linux, macOS Apple Silicon (Beta) і мобільних: чат з abliterated і мейнстримними LLM, агент кодування з hunk-рев&#39;ю й `.lurules`, агентний режим із MCP, Watchers і Computer Control (Beta), локальний Voice (Pipecat + Whisper/Parakeet + Pocket TTS), генерація зображень/відео/музики/3D (ComfyUI + MLX) та шифрований віддалений доступ із телефона</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: AGPL-3.0</span>
+        <span class="badge">★ 9 177</span>
+        <span class="badge">Гілка: master @ b535fbf</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/PurpleDoubleD/locally-uncensored" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://locallyuncensored.com" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (16)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>`PurpleDoubleD/locally-uncensored` (AGPL-3.0, 9 177 ★, v3.1.8, Tauri v2, Rust 1.95+, React 19, Vite 8, Tailwind CSS 4) об&#39;єднує повний набір AI-інструментів в одному десктопному та мобільному додатку без Docker, ручних YAML-конфігів і термінала. Проєкт постачається з власним `LU Engine` (`llama.cpp` під Vulkan/CUDA/Metal та мобільний in-process рушій), а також автоматично виявляє 12 зовнішніх рушіїв (Ollama, LM Studio, Jan, GPT4All, KoboldCpp, llama.cpp, vLLM, LocalAI, text-generation-webui, TabbyAPI, Aphrodite, SGLang) і вміє відкривати OpenAI-сумісний Local API (`:8129`). Інтерфейс складається з чотирьох ключових вкладок — **Chat**, **Create**, **Code**, **Agent** — доповнених локальним **Voice (Beta)**, **Computer control (Beta)**, Windows-пісочницею (Beta), опціональним хмарним перемикачем **LU Labs Cloud** та зашифрованим віддаленим доступом із телефона через LAN або Cloudflare Tunnel.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Користувачі, яким потрібна офлайн AI-студія формату «встановив і працює» на Windows, Linux або macOS без Docker, YAML і налаштування через термінал</li>
+            <li>Розробники, що застосовують локального агента кодування з hunk-рев&#39;ю дифу, `.lurules`, MCP та локальним OpenAI-сумісним API (`:8129`)</li>
+            <li>Креатори контенту, які генерують зображення (SDXL, FLUX.2, Qwen-Image 2.1), відео (Wan 2.1/2.2, HunyuanVideo, LTX Video 2.3), музику (ACE Step 1.5), 3D і тренують Character LoRA без ручного збирання графів ComfyUI</li>
+            <li>Власники смартфонів (Android / iOS), що підключаються до домашнього ПК через QR-спарювання або запускають компактні LLM офлайн на пристрої</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#local-ai</span><span class="tag">#tauri</span><span class="tag">#coding-agent</span><span class="tag">#mcp</span><span class="tag">#comfyui</span><span class="tag">#mlx</span><span class="tag">#voice-ai</span><span class="tag">#computer-use</span><span class="tag">#llama-cpp</span><span class="tag">#ollama</span><span class="tag">#video-generation</span><span class="tag">#image-generation</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Мультирушійний чат, вбудований `LU Engine`, планування VRAM і локальний OpenAI API</h3>
+              </div>
+              <p>Автоматично підключається до 12 локальних LLM-рушіїв або запускає вбудований `LU Engine` з оцінкою VRAM і OpenAI-сумісним API.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль `src/lib/backend-detector.ts` знаходить уже встановлені рушії (Ollama, LM Studio, Jan, llama.cpp, vLLM, SGLang тощо), а за їх відсутності розгортає вбудований `LU Engine` (`src-tauri/src/commands/engine.rs` під Vulkan/CUDA/Metal) або мобільний in-process `llama-cpp-2` (`engine_inproc.rs`). Менеджер моделей оцінює помістимість квантів у відеопам&#39;ять (`vram_plan.rs`, `vram_room.rs`), підтримує abliterated-моделі без відмов (`abliterate/mod.rs`), мультимодальний ввід (включно з HEIC), RAG за локальними документами, пам&#39;ять, персони, згортання історії, імпорт чатів із ChatGPT/Claude/Gemini, порівняння та бенчмарк (`benchmark-run.ts`) і експонує локальний OpenAI-сумісний API на порту `8129` (`local_api.rs`).</div>
+              <ul class="clean-list">
+                <li>Автодетект 12 локальних LLM-бекендів без дублювання моделей та власний `LU Engine` із коробки</li>
+                <li>Планувальник VRAM (`vram_plan.rs`) і підтримка abliterated / Heretic моделей</li>
+                <li>Локальний OpenAI-сумісний API на `:8129` із токеном для зовнішніх інструментів кодування</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/lib/backend-detector.ts" target="_blank" rel="noreferrer">src/lib/backend-detector.ts</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/engine.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/engine.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/engine_inproc.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/engine_inproc.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/local_api.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/local_api.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/vram_plan.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/vram_plan.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/vram_room.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/vram_room.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/abliterate/mod.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/abliterate/mod.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/lib/benchmark-run.ts" target="_blank" rel="noreferrer">src/lib/benchmark-run.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Coding Agent із мапою репозиторію, поблоковим diff-рев&#39;ю, `.lurules` і відкатом</h3>
+              </div>
+              <p>Будує карту кодової бази, показує diff по ханках перед застосуванням і підтримує інтерактивне перенаправлення та чекпоінти.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Оновлений у v3.1.0 агент кодування створює компактну мапу репозиторію (`src-tauri/src/commands/repo_map.rs`), працює в режимах Ask, Plan або Bypass для кожної розмови та дотримується проєктних інструкцій `.lurules`. Перед записом змін користувач бачить diff із рев&#39;ю окремих ханків (`src-tauri/src/commands/agent.rs`), може скоригувати запущену задачу на льоту, запустити тести з аналізом збоїв, скористатися типізованими git-інструментами та відкотити файли й стан діалогу через систему чекпоінтів і запобіжників циклу (`src/lib/agent-core/checkpoints.ts`, `src/lib/agent-loop-guard.ts`, `agent-approval-policy.ts`, `agent-tasks.ts`).</div>
+              <ul class="clean-list">
+                <li>Поблокове hunk-рев&#39;ю коду, проєктні правила `.lurules` і режими Ask / Plan / Bypass</li>
+                <li>Чекпоінти для синхронного відкату файлів та історії діалогу (`checkpoints.ts`)</li>
+                <li>Мапа репозиторію й захист від нескінченних циклів агента (`agent-loop-guard.ts`)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/repo_map.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/repo_map.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/agent.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/agent.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/lib/agent-core/checkpoints.ts" target="_blank" rel="noreferrer">src/lib/agent-core/checkpoints.ts</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/lib/agent-loop-guard.ts" target="_blank" rel="noreferrer">src/lib/agent-loop-guard.ts</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/lib/agent-approval-policy.ts" target="_blank" rel="noreferrer">src/lib/agent-approval-policy.ts</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/lib/agent-tasks.ts" target="_blank" rel="noreferrer">src/lib/agent-tasks.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Автономний Agent Mode, MCP, Watchers, Computer Control і Windows Sandbox (Beta)</h3>
+              </div>
+              <p>Поєднує інструментальні виклики, stdio MCP-сервери, планувальник завдань Watchers і контрольоване керування екраном ПК.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Вкладка Agent надає моделі вебпошук із читанням сторінок і цитуванням джерел (`search.rs`, `web_research.rs`), файлову систему, shell, браузерну автоматизацію (`browser.rs`), інтеграцію сторонніх stdio MCP-серверів (`mcp_stdio.rs`), фонових субагентів, періодичні завдання Watchers (`src-tauri/src/watchers.rs`, `src/lib/watchers/runner.ts`) та бета-пісочницю Windows (`agent_sandbox.rs`, `agent_sandbox_win.rs`). Бета-модуль **Computer control** (`COMPUTER-CONTROL.md`, `src-tauri/src/commands/computer.rs`, `src/lib/computer/screen-data.ts`) дозволяє моделі бачити екран або дерево UI-елементів і діяти мишею/клавіатурою лише після кліку **Allow**, із фіксованою забороною на термінали, менеджери паролів, вікна адміністратора й поля паролів, паузою від руху миші та екстреною зупинкою `Ctrl+Alt+Esc`.</div>
+              <ul class="clean-list">
+                <li>Підключення власних stdio MCP-серверів (`mcp_stdio.rs`) і фонових агентів із воротами дозволів (`agent_approval.rs`)</li>
+                <li>Планувальник задач Watchers за розкладом (`watchers.rs`) і бета-пісочниця на Windows (`agent_sandbox_win.rs`)</li>
+                <li>Computer control із суворим списком недоторканних вікон і захистом паролів (`COMPUTER-CONTROL.md`)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/COMPUTER-CONTROL.md" target="_blank" rel="noreferrer">COMPUTER-CONTROL.md</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/computer.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/computer.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/lib/computer/screen-data.ts" target="_blank" rel="noreferrer">src/lib/computer/screen-data.ts</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/mcp_stdio.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/mcp_stdio.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/browser.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/browser.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/search.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/search.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/web_research.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/web_research.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/watchers.rs" target="_blank" rel="noreferrer">src-tauri/src/watchers.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/lib/watchers/runner.ts" target="_blank" rel="noreferrer">src/lib/watchers/runner.ts</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/agent_approval.rs" target="_blank" rel="noreferrer">src-tauri/src/agent_approval.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/agent_sandbox.rs" target="_blank" rel="noreferrer">src-tauri/src/agent_sandbox.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/agent_sandbox_win.rs" target="_blank" rel="noreferrer">src-tauri/src/agent_sandbox_win.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Студія Create: зображення, відео, музика, 3D і Character Studio без графів ComfyUI</h3>
+              </div>
+              <p>Повний мультимедійний конвеєр поверх автоматично керованого ComfyUI (Windows/Linux) або нативного MLX (macOS).</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> На Windows і Linux додаток сам встановлює, запускає, оновлює та відновлює ComfyUI (`comfy_ws.rs`, `comfy_folders.rs`, `src/lib/built-in-workflows.ts`), а на Apple Silicon macOS використовує нативний бекенд MLX/mflux (`mlx.rs`, `image_mflux.rs`, `mlx_train.rs`). Студія підтримує генерацію та редагування зображень (SDXL, FLUX.2, Qwen-Image 2.1), відео та Scene-to-Video (Wan 2.1/2.2, HunyuanVideo, LTX Video 2.3, FramePack F1 у `video.rs`), музику на ACE Step 1.5 (`music.rs`), 3D-генерацію (`mesh3d.rs`), стек LoRA зі слайдерами сили та **Character Studio** (`trainer.rs`, `src/lib/create/character-lora.ts`) для локального навчання LoRA-персонажів і поєднання 2–3 персонажів в одному кадрі.</div>
+              <ul class="clean-list">
+                <li>Керований ComfyUI на Windows/Linux та нативний MLX на Apple Silicon без ручного збирання вузлів</li>
+                <li>Повний спектр медіа: текст-у-зображення, інпейнтинг, Scene-to-Video, музика ACE Step і 3D-моделі</li>
+                <li>Character Studio: локальне тренування LoRA на відеокарті та мультиперсональні сцени</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/comfy_ws.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/comfy_ws.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/comfy_folders.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/comfy_folders.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/video.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/video.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/music.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/music.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/mesh3d.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/mesh3d.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/trainer.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/trainer.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/mlx.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/mlx.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/image_mflux.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/image_mflux.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/mlx_train.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/mlx_train.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/lib/built-in-workflows.ts" target="_blank" rel="noreferrer">src/lib/built-in-workflows.ts</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/lib/create/character-lora.ts" target="_blank" rel="noreferrer">src/lib/create/character-lora.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Локальний Voice (Beta): діалог голосом із перебиванням, Whisper/Parakeet і Pocket TTS</h3>
+              </div>
+              <p>Забезпечує офлайн-розмову голосом із вибраною чат-моделлю, підтримкою інструментів і швидким перебиванням.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Голосовий контур (`VOICE.md`, `src-tauri/src/commands/voice_loop.rs`, `whisper.rs`, `parakeet.rs`, `tts.rs`, `src/lib/voice/commands.ts`) поєднує Pipecat (`@pipecat-ai/client-js`), приватний керований Python-рантайм із розпізнаванням мовлення faster-whisper та Parakeet і синтез 15 локальними англійськими голосами (Pocket TTS / Piper). Реалізовано перебивання мовлення користувачем (зупинка озвучення за 0.45–0.62 с), 60-секундне буферизування запиту під час завантаження рушія, обмеження довжини блоку мислення та вибір області дії агентних інструментів (`Workspace only` або `Whole computer`).</div>
+              <ul class="clean-list">
+                <li>Повністю локальний цикл STT (faster-whisper / Parakeet) + LLM + TTS (15 голосів Pocket TTS)</li>
+                <li>Миттєве перебивання відповіді голосом і буферизація мови під час старту сесії</li>
+                <li>Суворе обмеження інструментів голосом до `Workspace only` або `Whole computer` з кліком підтвердження</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/VOICE.md" target="_blank" rel="noreferrer">VOICE.md</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/voice_loop.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/voice_loop.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/whisper.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/whisper.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/parakeet.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/parakeet.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/tts.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/tts.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/lib/voice/commands.ts" target="_blank" rel="noreferrer">src/lib/voice/commands.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Віддалений доступ (LAN + Cloudflare Tunnel), Noise-шифрування та мобільний додаток</h3>
+              </div>
+              <p>Дозволяє керувати домашнім ПК зі смартфона або запускати компактні моделі локально на Android/iOS.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Вбудований Axum-сервер (`src-tauri/src/commands/remote.rs`, `remote_sealed.rs`, `remote_voice.rs`) захищає віддалений канал за протоколом Noise (`src-tauri/src/remote_seal.rs` на X25519 + HKDF + ChaCha20-Poly1305) і 6-значним кодом спарювання через QR-код, працюючи напряму в домашній Wi-Fi мережі (`:11435`) або через Cloudflare Tunnel. Мобільний інтерфейс (`src/mobile/MobileRoot.tsx`, `src-tauri/src/android_entry.rs`, Android APK та iOS) підтримує як офлайн-чат із локальним `engine_inproc.rs` та RAG за документами на телефоні, так і підключення до ПК або опціональної хмари LU Cloud.</div>
+              <ul class="clean-list">
+                <li>Шифрований канал `remote_seal.rs` (Noise / X25519 / ChaCha20-Poly1305) із QR-спарюванням і контролем підключених пристроїв</li>
+                <li>Автономний мобільний клієнт Android/iOS з офлайн `llama-cpp-2` інференсом на пристрої</li>
+                <li>Гібридний режим: безплатна локальна робота плюс опціональний перемикач LU Labs Cloud</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/remote.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/remote.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/remote_sealed.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/remote_sealed.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/remote_voice.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/remote_voice.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/remote_seal.rs" target="_blank" rel="noreferrer">src-tauri/src/remote_seal.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/android_entry.rs" target="_blank" rel="noreferrer">src-tauri/src/android_entry.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/mobile/MobileRoot.tsx" target="_blank" rel="noreferrer">src/mobile/MobileRoot.tsx</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/dev-server/index.ts" target="_blank" rel="noreferrer">dev-server/index.ts</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/dev-server/routes.ts" target="_blank" rel="noreferrer">dev-server/routes.ts</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Кросплатформний додаток на Tauri v2, де єдиний Rust-крейт `locally_uncensored_lib` (`src-tauri/`) обслуговує Windows/Linux/macOS десктоп, мобільні таргети Android/iOS (`android_entry.rs`, `engine_inproc.rs`), вебсервер віддаленого доступу на Axum із Noise-шифруванням, OpenAI-сумісний Local API та оркестрацію зовнішніх і приватних рушіїв (`LU Engine`, 12 LLM-бекендів, ComfyUI, MLX, Whisper/Parakeet/Pocket TTS), а інтерфейс на React 19 + TypeScript + Tailwind CSS 4 + Zustand (`src/`) реалізує режими Chat, Create, Code, Agent, Voice і мобільний корінь `MobileRoot`.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/main.tsx" target="_blank" rel="noreferrer">src/main.tsx</a></td><td>Точка входу React 19 фронтенду та вибору десктопного або мобільного інтерфейсу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/App.tsx" target="_blank" rel="noreferrer">src/App.tsx</a></td><td>Кореневий компонент десктоп-студії (Chat, Create, Code, Agent, Voice, Settings)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/mobile/MobileRoot.tsx" target="_blank" rel="noreferrer">src/mobile/MobileRoot.tsx</a></td><td>Мобільний інтерфейс Android/iOS з офлайн-моделями та підключенням до ПК</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/main.rs" target="_blank" rel="noreferrer">src-tauri/src/main.rs</a></td><td>Десктопний виконуваний файл Tauri v2, що запускає `locally_uncensored_lib`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/lib.rs" target="_blank" rel="noreferrer">src-tauri/src/lib.rs</a></td><td>Ядро бекенду Rust: ініціалізація стану, трей, локальні рушії, команди Tauri й безпека</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/android_entry.rs" target="_blank" rel="noreferrer">src-tauri/src/android_entry.rs</a></td><td>Мобільна точка входу для Android-збірки з внутрішньопроцесним інференсом</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/dev-server/index.ts" target="_blank" rel="noreferrer">dev-server/index.ts</a></td><td>Локальний сервер розробки для тестування вебклієнта поза оболонкою Tauri</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>React 19 Frontend &amp; Mobile UI (src/)</strong>
+              <p style="margin-top:6px">Реалізує робочі поверхні Chat, Create, Code, Agent, Voice, рендеринг формул/коду/3D (KaTeX, Three.js, PDF.js) та мобільний UI</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/package.json" target="_blank" rel="noreferrer">package.json</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/main.tsx" target="_blank" rel="noreferrer">src/main.tsx</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/App.tsx" target="_blank" rel="noreferrer">src/App.tsx</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/mobile/MobileRoot.tsx" target="_blank" rel="noreferrer">src/mobile/MobileRoot.tsx</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/lib/backend-detector.ts" target="_blank" rel="noreferrer">src/lib/backend-detector.ts</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/lib/benchmark-run.ts" target="_blank" rel="noreferrer">src/lib/benchmark-run.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Tauri v2 Rust Core, LLM Engines &amp; Local API</strong>
+              <p style="margin-top:6px">Виявляє або запускає `LU Engine` / мобільний `llama-cpp-2`, планує VRAM і піднімає OpenAI-сумісний Local API (`:8129`)</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/Cargo.toml" target="_blank" rel="noreferrer">src-tauri/Cargo.toml</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/lib.rs" target="_blank" rel="noreferrer">src-tauri/src/lib.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/state.rs" target="_blank" rel="noreferrer">src-tauri/src/state.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/engine.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/engine.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/engine_inproc.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/engine_inproc.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/local_api.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/local_api.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/vram_plan.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/vram_plan.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/abliterate/mod.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/abliterate/mod.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Coding Agent, MCP, Watchers &amp; Computer Control</strong>
+              <p style="margin-top:6px">Забезпечує мапу репозиторію, diff-чекпоінти, stdio MCP, фонові Watchers, Windows-пісочницю й контрольоване керування ПК</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/COMPUTER-CONTROL.md" target="_blank" rel="noreferrer">COMPUTER-CONTROL.md</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/repo_map.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/repo_map.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/agent.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/agent.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/mcp_stdio.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/mcp_stdio.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/computer.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/computer.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/browser.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/browser.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/search.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/search.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/watchers.rs" target="_blank" rel="noreferrer">src-tauri/src/watchers.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/agent_approval.rs" target="_blank" rel="noreferrer">src-tauri/src/agent_approval.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/agent_sandbox_win.rs" target="_blank" rel="noreferrer">src-tauri/src/agent_sandbox_win.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/lib/agent-core/checkpoints.ts" target="_blank" rel="noreferrer">src/lib/agent-core/checkpoints.ts</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/lib/agent-loop-guard.ts" target="_blank" rel="noreferrer">src/lib/agent-loop-guard.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Create Studio: ComfyUI, MLX, Video, Music, 3D &amp; LoRA Trainer</strong>
+              <p style="margin-top:6px">Керує вбудованими пайплайнами зображень, відео, музики ACE Step, 3D-мешів і локального тренування LoRA на ComfyUI та MLX</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/comfy_ws.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/comfy_ws.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/comfy_folders.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/comfy_folders.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/video.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/video.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/music.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/music.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/mesh3d.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/mesh3d.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/trainer.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/trainer.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/mlx.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/mlx.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/image_mflux.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/image_mflux.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/mlx_train.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/mlx_train.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/lib/built-in-workflows.ts" target="_blank" rel="noreferrer">src/lib/built-in-workflows.ts</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/lib/create/character-lora.ts" target="_blank" rel="noreferrer">src/lib/create/character-lora.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Voice Engine &amp; Sealed Remote Access</strong>
+              <p style="margin-top:6px">Оркеструє локальний Pipecat + Whisper/Parakeet + Pocket TTS голосовий цикл і шифрований Axum/Noise канал для телефона</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/VOICE.md" target="_blank" rel="noreferrer">VOICE.md</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/voice_loop.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/voice_loop.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/whisper.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/whisper.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/parakeet.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/parakeet.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/tts.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/tts.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/remote.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/remote.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/remote_sealed.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/remote_sealed.rs</a><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/remote_seal.rs" target="_blank" rel="noreferrer">src-tauri/src/remote_seal.rs</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. На старті Tauri v2 (`src-tauri/src/lib.rs`) і React UI (`src/App.tsx`) перевіряють локальне залізо та наявні рушії (`backend-detector.ts`, `vram_plan.rs`), піднімаючи або підключаючи `LU Engine` / Ollama / LM Studio чи мобільний `engine_inproc.rs`.</li>
+            <li>2. У режимах **Chat**, **Code** і **Agent** запити проходять через систему дозволів і захисних воріт (`agent_approval.rs`, `agent-loop-guard.ts`, `agent_sandbox_win.rs`), підключаючи за потреби карту репозиторію (`repo_map.rs`), вебпошук (`web_research.rs`), stdio MCP (`mcp_stdio.rs`) або Computer control (`computer.rs`).</li>
+            <li>3. У студії **Create** параметри форми й стеку LoRA транслюються у готові пайплайни (`built-in-workflows.ts`) та передаються по WebSocket у керований ComfyUI (`comfy_ws.rs`) або нативний MLX (`mlx.rs`, `image_mflux.rs`), а результати зберігаються в локальній галереї.</li>
+            <li>4. У режимі **Voice** (`voice_loop.rs`) мікрофонний потік передається в Pipecat + faster-whisper/Parakeet, відповідь вибраної LLM розбивається на речення без озвучення блоку мислення та синтезується локальним Pocket TTS / Piper із можливістю перебивання.</li>
+            <li>5. Для роботи зі смартфона Axum-сервер (`remote.rs`) встановлює сесію за QR-кодом і 6-значним паролем із Noise-шифруванням (`remote_seal.rs`) по домашньому Wi-Fi або Cloudflare Tunnel, синхронізуючи чати, голос і генерацію в `MobileRoot.tsx`.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд можливостей v3.1.8, матриця порівняння, рекомендовані моделі й архітектура локального й мобільного режимів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Маніфест фронтенду React 19, Vite 8, Tailwind CSS 4, Pipecat, Three.js, PDF.js та тестів Vitest/Playwright</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/Cargo.toml" target="_blank" rel="noreferrer">src-tauri/Cargo.toml</a></td><td>Конфігурація Rust-ядра Tauri v2 (Axum, Noise/ring, llama-cpp-2 для Android/iOS, системна телеметрія та sandbox-фічі)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/App.tsx" target="_blank" rel="noreferrer">src/App.tsx</a></td><td>Головна оболонка інтерфейсу з перемиканням вкладок Chat, Create, Code, Agent, Voice і хмарного режиму</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src/mobile/MobileRoot.tsx" target="_blank" rel="noreferrer">src/mobile/MobileRoot.tsx</a></td><td>Кореневий компонент мобільного додатка для локального інференсу та віддаленого керування ПК</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/lib.rs" target="_blank" rel="noreferrer">src-tauri/src/lib.rs</a></td><td>Центральна ініціалізація Rust-бекенду, команд Tauri, системного трею й життєвого циклу сервісів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/engine.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/engine.rs</a></td><td>Керування вбудованим `LU Engine` (`llama.cpp`) і локальними LLM-моделями</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/local_api.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/local_api.rs</a></td><td>OpenAI-сумісний Local API сервер (`:8129`) з токен-автентифікацією для сторонніх інструментів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/agent.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/agent.rs</a></td><td>Виконання агентного й coding-циклу з контролем дозволів, інструментів та дифу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/mcp_stdio.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/mcp_stdio.rs</a></td><td>Клієнт зовнішніх stdio MCP-серверів для розширення інструментів агента</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/comfy_ws.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/comfy_ws.rs</a></td><td>WebSocket-міст до автоматично керованого ComfyUI для генерації зображень, відео й музики</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/trainer.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/trainer.rs</a></td><td>Пайплайн локального тренування LoRA персонажів (Character Studio)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/commands/voice_loop.rs" target="_blank" rel="noreferrer">src-tauri/src/commands/voice_loop.rs</a></td><td>Оркестратор локального голосового циклу (STT, turn-taking, перебивання та TTS)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/src-tauri/src/remote_seal.rs" target="_blank" rel="noreferrer">src-tauri/src/remote_seal.rs</a></td><td>Наскрізне шифрування каналу віддаленого доступу на протоколі Noise (X25519 + ChaCha20-Poly1305)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/VOICE.md" target="_blank" rel="noreferrer">VOICE.md</a></td><td>Детальний опис архітектури, обмежень безпеки та бенчмарків голосового режиму</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/PurpleDoubleD/locally-uncensored/blob/b535fbfd5212b80448679696bb3f177ba429bf04/COMPUTER-CONTROL.md" target="_blank" rel="noreferrer">COMPUTER-CONTROL.md</a></td><td>Специфікація бета-режиму Computer control із правилами підтвердження дій і списком заблокованих програм</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Tauri v2 + Rust (1.95+, Axum, Tokio, Noise/ring, llama-cpp-2 для мобільних)</span> <span class="badge badge-accent" style="margin:2px">React 19 + TypeScript 5.9 + Tailwind CSS 4 + Vite 8 + Zustand</span> <span class="badge badge-accent" style="margin:2px">Three.js + React Three Fiber + MediaPipe (3D-інструменти та візуальні задачі)</span> <span class="badge badge-accent" style="margin:2px">ComfyUI (Windows/Linux) та Apple MLX / mflux (macOS Apple Silicon)</span> <span class="badge badge-accent" style="margin:2px">Pipecat + faster-whisper + Parakeet + Piper / Pocket TTS (офлайн голос)</span> <span class="badge badge-accent" style="margin:2px">MCP (stdio), OpenAI-сумісний Local API, Cloudflare Tunnel</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js &gt;=22</code> <code>Rust 1.95+</code> <code>Python (керований приватний venv для ComfyUI / MLX / Voice)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm</code> <code>Cargo</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">LU Engine (`llama.cpp` Vulkan/CUDA/Metal) або 12 зовнішніх рушіїв (Ollama, LM Studio, vLLM тощо)</span> <span class="badge badge-sky" style="margin:2px">ComfyUI (автоматично керований локально)</span> <span class="badge badge-sky" style="margin:2px">Cloudflare Tunnel (опційно)</span> <span class="badge badge-sky" style="margin:2px">LU Labs Cloud (опційно)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>VITE_LU_BUILD_TARGET</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>LU_LOG_FORMAT</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: PurpleDoubleD/locally-uncensored (master @ b535fbf)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

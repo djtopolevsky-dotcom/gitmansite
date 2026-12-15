@@ -1,0 +1,378 @@
+{
+  "slug": "ace-music-ace-music-v1-flash",
+  "repo": {
+    "fullName": "ACE-Music/ACE-Music-V1-Flash",
+    "owner": "ACE-Music",
+    "name": "ACE-Music-V1-Flash",
+    "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+    "homepage": "https://acemusic.ai",
+    "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
+    "language": "Python",
+    "license": "Apache-2.0",
+    "stars": 2538,
+    "topics": [
+      "llama-cpp",
+      "local-ai",
+      "looped-transformer",
+      "mlx",
+      "music-generation",
+      "song-generation",
+      "text-to-audio",
+      "text-to-music",
+      "vllm"
+    ],
+    "defaultBranch": "main",
+    "commit": "5ea44b700136fdbc12cf75cfc3f2048c5efa942f",
+    "pushedAt": "2026-12-15T07:36:17Z",
+    "analyzedAt": "2026-12-15T09:56:00.000Z"
+  },
+  "summary": {
+    "headline": "Локальна open-source студія генерації цілих пісень (48 кГц стерео до 10 хв, 30 мов) швидше за реальний час на базі Looped 2B LM (Qwen3.5), DSpark, 2B DiT і 3 бекендів (MLX, PyTorch/vLLM/nanovllm, C++/llama.cpp) із Rust-сервісом, Tauri-десктопом і агентним скілом",
+    "overview": "`ACE-Music/ACE-Music-V1-Flash` (v0.2.1, Apache-2.0 для коду, 2 538 ★, Python ≥3.12 + Rust + C++/CMake + Tauri 2) — повністю локальна система text-to-music, яка стрімить цілі пісні швидше за відтворення на споживчому залізі від 8 ГБ VRAM (перший звук за 4.4 с на RTX 5090 і 10.7 с на M5 Max; 3 хв 40 с пісні генеруються за 55 с; індекс 83.28 на WildSongBench, 6.582 SongBench, 4.791 Q3O). Архітектура поєднує три послідовні моделі: зациклену 2B-мовну модель на базі Qwen3.5 (24 фізичні шари → 24/32/40 логічних шарів при 1/2/3 проходах рекурентного блоку 8–15, 3:1 Gated Linear Attention до Full Attention) зі спекулятивним драфтером DSpark, 2B Flow-Matching DiT (16 кроків, 128-канальний латент при 25 fps) та згортковий декодер + iSTFT у 48 кГц стерео. Окрім Flash, єдиний інтерфейс підтримує моделі **YuE2**, **ACE-Step 1.5** і **ACE-Step 1.0**, нотне планування в **ABC-нотації**, кавери через **SheetSage2**, ретейк із довільної секунди (`retake --at`), Rust CLI/демон (`axum`/`tokio`) із вебінтерфейсом (`:23765`), Tauri 2 десктоп-застосунок і скіл `skills/acemusic/SKILL.md`.",
+    "category": "Аудіо та голос",
+    "subcategory": "Локальна AI-генерація пісень і музики (Looped LM + DiT)",
+    "categoryKey": "audio",
+    "audience": [
+      "Музиканти, саунд-продюсери та креатори, які локально створюють, аранжують і переспівують пісні з текстом чи інструментали",
+      "Користувачі Apple Silicon, NVIDIA, AMD (ROCm) і Vulkan ПК, яким потрібен швидкий офлайн-генератор музики без хмарних підписок",
+      "ML-інженери, яких цікавить практична реалізація Looped Transformer, спекулятивного драфтера DSpark та мультибекендного інференсу",
+      "Розробники AI-агентів для автоматичної генерації музики через CLI (`--json`), локальний HTTP API та скіл `acemusic`"
+    ],
+    "tags": [
+      "music-generation",
+      "text-to-music",
+      "looped-transformer",
+      "dit",
+      "mlx",
+      "vllm",
+      "llama-cpp",
+      "rust",
+      "tauri",
+      "abc-notation",
+      "local-ai",
+      "agent-skills"
+    ]
+  },
+  "features": [
+    {
+      "name": "Looped 2B Transformer (Qwen3.5) + DSpark спекулятивне декодування",
+      "summary": "Зациклена 2B-мовна модель забезпечує глибину 24/32/40 логічних шарів без роздування ваг, плануючи пісню, опційну партитуру та музичні токени.",
+      "howItWorks": "Модель розбита на `prelude (шари 0–7) → recurrent core (шари 8–15, 1/2/3 проходи за замовчуванням 2) → coda (шари 16–23)` (`acemusic/lm/flash_loop.py`, `loop_config.py`). Співвідношення 3:1 Gated Linear Attention (фіксований стан) до Full Attention дозволяє дешево генерувати довгі треки до 10 хв, а ортогональна ін'єкція уточнює стан на кожному проході. Модулі `acemusic/lm/stages.py` ізолюють допустимий словник по стадіях (`plan → ABC score → 25 music tokens/s` із vocab 32 768), а драфтер DSpark пропонує кілька токенів за крок (на M5 Max C++ прискорив генерацію з 81 до 166 tok/s).",
+      "files": [
+        "docs/HOW_IT_WORKS.md",
+        "acemusic/lm/flash_loop.py",
+        "acemusic/lm/loop_config.py",
+        "acemusic/lm/stages.py"
+      ],
+      "highlights": [
+        "Вибір глибини 1, 2 або 3 проходів (`ACEMUSIC_LOOP_DEPTH`) без дублювання ваг у пам'яті",
+        "Ізоляція словників по стадіях виключає дрейф між текстом, ABC-нотами й аудіотокенами",
+        "Спекулятивне декодування DSpark із підтримкою на MLX, vLLM та llama.cpp (GGUF)"
+      ]
+    },
+    {
+      "name": "Стрімінговий синтез 2B DiT + згортковий аудіодекодер (48 кГц стерео) з BS.1770 мастерингом",
+      "summary": "Пісня починає грати в реальному часі ще під час роботи мовної моделі завдяки перекривним 30.72-секундним вікнам рендерингу.",
+      "howItWorks": "Щойно мовна модель напрацює перші 768 кадрів токенів (30.72 с при 25 fps), 2B Flow-Matching DiT (16 кроків midpoint solver) синтезує 128-канальний аудіолатент, а згортковий декодер + iSTFT перетворюють його на 48 кГц стерео PCM (`acemusic/pipeline.py`, `session.py`, `timeline.py`). Кожне наступне вікно відступає на 256 кадрів назад для безшовного продовження й додає 512 нових кадрів. На експорті у FLAC/MP3/WAV `acemusic/audio_output.py` застосовує BS.1770 нормалізацію (−16 LUFS) і 4× oversampled soft-clipper.",
+      "files": [
+        "acemusic/pipeline.py",
+        "acemusic/session.py",
+        "acemusic/timeline.py",
+        "acemusic/audio_output.py",
+        "acemusic/engine.py"
+      ],
+      "highlights": [
+        "Перший звук за 4.4 с (RTX 5090) або 10.7 с (M5 Max) із безшовним перекриттям 256 кадрів",
+        "Потокове відтворення сирого float32 PCM та BS.1770 (−16 LUFS) мастеринг при експорті",
+        "Чекпойнти обчислень (`compute-*.npz`) і режим `--whole-song` для суцільного проходу"
+      ]
+    },
+    {
+      "name": "Три апаратні бекенди (MLX, PyTorch/vLLM/nanovllm, C++/llama.cpp) + 4 сімейства моделей",
+      "summary": "Працює на Apple Silicon, NVIDIA CUDA, AMD ROCm (включно з Windows), Moore Threads MUSA, Vulkan і CPU через єдиний координатор.",
+      "howItWorks": "`acemusic/engine.py` запускає два резидентні воркери (LM і DiT/Decoder) на потрібному бекенді: **MLX** для Apple Silicon (`acemusic/backend/mlx/` — підтримує Flash, YuE2, ACE-Step 1.5 та 1.0 з однієї бази ваг), **PyTorch** (`acemusic/backend/pytorch/` — vLLM для Linux/Windows CUDA, переносний Transformers baseline і `lm_nanovllm.py` із захопленням у єдиний HIP-граф для AMD ROCm на Windows, а також перенаправлення CUDA→MUSA в `acemusic/host/accelerator.py`), та **C++** (`src/cpp/` на патченому `llama.cpp` + `ggml` з конвертером `convert_lm.py` у GGUF для Metal/CUDA/HIP/Vulkan/CPU).",
+      "files": [
+        "acemusic/backend/README.md",
+        "acemusic/backend/mlx/lm.py",
+        "acemusic/backend/mlx/dit.py",
+        "acemusic/backend/pytorch/lm.py",
+        "acemusic/backend/pytorch/lm_nanovllm.py",
+        "acemusic/backend/pytorch/nanovllm/runner.py",
+        "acemusic/backend/cpp/engine.py",
+        "acemusic/backend/step15/pipeline.py",
+        "acemusic/backend/yue2/mlx.py",
+        "acemusic/host/accelerator.py",
+        "src/cpp/CMakeLists.txt",
+        "src/cpp/llama.patch",
+        "src/cpp/tools/acemusic-lm.cpp",
+        "src/cpp/tools/acemusic-audio.cpp",
+        "src/cpp/convert/convert_lm.py"
+      ],
+      "highlights": [
+        "Підтримка 4 сімейств моделей в одному UI/CLI: Flash, YuE2, ACE-Step 1.5 та ACE-Step 1.0",
+        "Власний captured HIP-graph рантайм (`nanovllm`) для відеокарт AMD на Windows без C++/GGUF",
+        "Автономний C++/ggml бекенд (`acemusic-lm`, `acemusic-audio`) з підтримкою Vulkan і Blackwell"
+      ]
+    },
+    {
+      "name": "Нотне планування (ABC/MIDI/MusicXML), кавери через SheetSage2, Plan·JSON і Retake",
+      "summary": "Повний контроль над композицією: редагування плану й нотної партитури до/після генерації, переспів чужих треків та частковий перепис із довільної секунди.",
+      "howItWorks": "Прапорець `--abc` змушує модель спершу написати мелодію й гармонію в ABC-нотації (рендериться в браузері через `src/web/score.js` і може експортуватися у `.abc`, MIDI або MusicXML). Команда `acemusic plan` формує редагований план (темп, тональність, розмір, тривалість). Режим `--cover` передає вхідне аудіо у `SheetSage2` (`acemusic/cover/sheetsage2_runner.py`), щоб витягти мелодію й акорди та зберегти їх у новому стилі/голосі. Команда `retake --at <sec>` зберігає перші N секунд і переписує решту композиції.",
+      "files": [
+        "docs/COVER.md",
+        "acemusic/cover/sheetsage2_runner.py",
+        "src/web/score.js",
+        "acemusic/generate.py"
+      ],
+      "highlights": [
+        "Генерація та редагування партитури в ABC-нотації перед синтезом звуку + експорт MIDI/MusicXML",
+        "Створення каверів із будь-якого аудіозапису або пісні з бібліотеки за допомогою SheetSage2",
+        "Недеструктивний `retake --at` і збереження відтворюваних вхідних даних у Plan·JSON"
+      ]
+    },
+    {
+      "name": "Rust CLI + фоновий HTTP-демон (axum/tokio), вебстудія та Tauri 2 десктоп",
+      "summary": "Швидкий нативний інтерфейс керування моделями, чергою й бібліотекою без зовнішньої СУБД — у терміналі, браузері та десктопному застосунку.",
+      "howItWorks": "Rust-бінарник `acemusic` (`src/crates/acemusic/src/main.rs`) піднімає HTTP-сервіс на `axum` + `tokio` (`:23765`, `daemon/api.rs`), веде бібліотеку в JSON/JSONL (`daemon/library.rs`) і керує Python-екзекутором `acemusic.engine` через JSON Lines (`daemon/engine.rs`, `docs/ENGINE_PROTOCOL.md`). Статичний вебклієнт (`src/web/index.html`, `app.js`, `player.js`, `worklet.js`) показує партитуру, історію версій і грає потік через AudioWorklet, а `src/desktop/src-tauri/` пакує все у кросплатформний десктоп-інсталятор на Tauri 2.",
+      "files": [
+        "src/crates/acemusic/Cargo.toml",
+        "src/crates/acemusic/src/main.rs",
+        "src/crates/acemusic/src/daemon/api.rs",
+        "src/crates/acemusic/src/daemon/engine.rs",
+        "src/crates/acemusic/src/daemon/library.rs",
+        "src/desktop/src-tauri/Cargo.toml",
+        "src/desktop/src-tauri/src/main.rs",
+        "src/web/index.html",
+        "src/web/app.js",
+        "src/web/player.js",
+        "src/web/worklet.js",
+        "docs/ENGINE_PROTOCOL.md"
+      ],
+      "highlights": [
+        "Архітектура як у Ollama: резидентний демон тримає моделі завантаженими в пам'яті між запитами",
+        "Вебінтерфейс на Web AudioWorklet і `abcjs` відтворює аудіо та партитуру в реальному часі",
+        "Готові Tauri 2 дистрибутиви для macOS (.dmg), Windows (.exe/.msi) і Linux (.deb/.rpm/.AppImage)"
+      ]
+    },
+    {
+      "name": "Агентний скіл (skills/acemusic), 200 прикладів у 30 мовах і бенчмарк (acemusic profile)",
+      "summary": "Готова інтеграція для кодинг-агентів із машинозчитуваним `--json`-виводом, офлайн-бібліотекою промптів і вбудованим профілювальником заліза.",
+      "howItWorks": "Пакет `skills/acemusic/SKILL.md` і плагін `.claude-plugin/plugin.json` описують повний життєвий цикл команд (`run`, `plan`, `retake`, `cover`, `score`, `export`, `ps`, `pause`/`resume`/`stop`) для Claude Code, Codex і Gemini. Вбудована команда `acemusic examples` надає 200 готових промптів у 30 мовах із фільтрами за стилем і мовою. Підсистема `acemusic/profile/runner.py` проганяє стандартизовані набори тестів (`--full`) та порівнює швидкість і якість заліза проти еталонної машини (M5 Max).",
+      "files": [
+        "skills/acemusic/SKILL.md",
+        ".claude-plugin/plugin.json",
+        "acemusic/profile/runner.py",
+        "docs/API.md"
+      ],
+      "highlights": [
+        "Офіційний Agent Skill + плагін Claude Code зі структурованими JSON-відповідями та кодами виходу",
+        "200 вбудованих прикладів промптів 30 мовами + збереження власних пресетів (`prompt save`)",
+        "Вбудований бенчмарк `acemusic profile --compare` для оцінки бекендів, точності й батчингу"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Трирівнева багатомовна архітектура з чітким розмежуванням відповідальності: (1) інтерфейсний і сервісний шар на **Rust** (`src/crates/acemusic/` на `axum`/`tokio`/`clap` + десктоп-оболонка **Tauri 2** `src/desktop/src-tauri/` + вебстудія `src/web/` з AudioWorklet), який володіє HTTP API, чергою, бібліотекою пісень у JSON/JSONL без СУБД і життєвим циклом процесу; (2) координатор інференсу на **Python** (`acemusic/engine.py`, `pipeline.py`, `session.py`), що спілкується з Rust по JSON Lines (протокол v1) та керує таймлайном токенів, вікнами стрімінгу і чекпойнтами `.npz`; (3) два резидентні модельні воркери (LM + DiT/Decoder) на одному з трьох бекендів (**MLX**, **PyTorch/vLLM/nanovllm** або **C++/llama.cpp/ggml** у `src/cpp/`).",
+    "entryPoints": [
+      {
+        "path": "src/crates/acemusic/src/main.rs",
+        "role": "Нативний Rust CLI (`acemusic run`, `serve`, `ps`, `profile`) і точка запуску фонового демона"
+      },
+      {
+        "path": "src/desktop/src-tauri/src/main.rs",
+        "role": "Точка входу нативного Tauri 2 десктоп-застосунку з треєм, оновленнями та вбудованим сервісом"
+      },
+      {
+        "path": "acemusic/engine.py",
+        "role": "Локальний Python-екзекутор для Rust-сервісу за протоколом v1 JSON Lines"
+      },
+      {
+        "path": "acemusic/generate.py",
+        "role": "Автономний Python CLI для прямого запуску бекендів (MLX, PyTorch, C++) без демона"
+      },
+      {
+        "path": "src/web/index.html",
+        "role": "Вебстудія на `:23765` для створення, прослуховування стріму, перегляду ABC-партитури й керування бібліотекою"
+      },
+      {
+        "path": "src/cpp/tools/acemusic-lm.cpp",
+        "role": "Точка входу C++ воркера мовної моделі на базі патченого llama.cpp"
+      }
+    ],
+    "components": [
+      {
+        "name": "Rust CLI та фоновий HTTP-демон (src/crates/acemusic)",
+        "role": "Обслуговує CLI, HTTP API (`axum`), чергу завдань, бібліотеку пісень (JSON/JSONL) та життєвий цикл Python-процесу",
+        "files": [
+          "src/crates/acemusic/Cargo.toml",
+          "src/crates/acemusic/src/main.rs",
+          "src/crates/acemusic/src/daemon/api.rs",
+          "src/crates/acemusic/src/daemon/engine.rs",
+          "src/crates/acemusic/src/daemon/library.rs"
+        ]
+      },
+      {
+        "name": "Вебстудія та Tauri 2 десктоп (src/web + src/desktop)",
+        "role": "Надає інтерфейс Compose, реалтайм AudioWorklet-плеєр, нотний рендерер `abcjs` і нативні інсталятори",
+        "files": [
+          "src/desktop/src-tauri/Cargo.toml",
+          "src/desktop/src-tauri/src/main.rs",
+          "src/web/index.html",
+          "src/web/app.js",
+          "src/web/player.js",
+          "src/web/score.js",
+          "src/web/worklet.js"
+        ]
+      },
+      {
+        "name": "Python-координатор, Looped LM та стрімінг (acemusic/)",
+        "role": "Керує стадіями Looped Transformer (Qwen3.5 + DSpark), вікнами DiT, чекпойнтами й мастерингом аудіо",
+        "files": [
+          "acemusic/engine.py",
+          "acemusic/pipeline.py",
+          "acemusic/session.py",
+          "acemusic/timeline.py",
+          "acemusic/audio_output.py",
+          "acemusic/lm/flash_loop.py",
+          "acemusic/lm/stages.py"
+        ]
+      },
+      {
+        "name": "Мультибекенди: MLX, PyTorch/vLLM/nanovllm та C++/ggml",
+        "role": "Ізольовані воркери інференсу для Apple Silicon, NVIDIA CUDA, AMD ROCm, MUSA, Vulkan і CPU + підтримка YuE2 та ACE-Step",
+        "files": [
+          "acemusic/backend/README.md",
+          "acemusic/backend/mlx/lm.py",
+          "acemusic/backend/pytorch/lm.py",
+          "acemusic/backend/pytorch/lm_nanovllm.py",
+          "acemusic/backend/cpp/engine.py",
+          "acemusic/backend/step15/pipeline.py",
+          "acemusic/backend/yue2/mlx.py",
+          "src/cpp/CMakeLists.txt",
+          "src/cpp/llama.patch",
+          "src/cpp/tools/acemusic-audio.cpp"
+        ]
+      },
+      {
+        "name": "Кавери, профілювання та агентний скіл",
+        "role": "Транскрипція аудіо в партитури через SheetSage2, стандартизовані бенчмарки і скіл для AI-агентів",
+        "files": [
+          "acemusic/cover/sheetsage2_runner.py",
+          "acemusic/profile/runner.py",
+          "skills/acemusic/SKILL.md",
+          ".claude-plugin/plugin.json"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач або агент надсилає запит із описом, лірикою (чи `--cover`/`--plan`) через Rust CLI, вебінтерфейс, Tauri-застосунок або HTTP API.",
+      "2. Rust-демон (`daemon/api.rs`) ставить задачу в чергу, за потреби запускає Python-екзекутор `acemusic/engine.py` і передає параметри через JSON Lines (протокол v1).",
+      "3. Воркер мовної моделі (MLX / vLLM / nanovllm / transformers / llama.cpp) зі спільно з DSpark генерує план (`tempo`, `key`, `meter`), опційну ABC-партитуру та потік із 25 музичних токенів/с.",
+      "4. Щойно зібрано перші 768 кадрів (30.72 с) токенів, 2B DiT (16 кроків flow matching) і згортковий декодер + iSTFT синтезують перекривні вікна 48 кГц стерео, стрімлячи PCM у браузер через AudioWorklet.",
+      "5. Після завершення сесії сире 48 кГц аудіо зберігається в бібліотеці, а при експорті у FLAC/MP3/WAV (`audio_output.py`) нормалізується до −16 LUFS (BS.1770) із 4× soft-clipping."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Огляд можливостей ACE Music V1 Flash, бенчмарків WildSongBench/ASB, інсталяції та архітектури"
+    },
+    {
+      "path": "pyproject.toml",
+      "role": "Python-залежності, опціональні екстри (`mlx`, `pytorch`, `vllm`, `yue2`, `step15`, `encoder-quant`) і конфіг uv/ruff/pytest"
+    },
+    {
+      "path": "Cargo.toml",
+      "role": "Rust workspace маніфест для CLI/сервісу (`src/crates/acemusic`) із відділенням Tauri-збірки"
+    },
+    {
+      "path": "docs/HOW_IT_WORKS.md",
+      "role": "Детальне пояснення конвеєра LM → DiT → Decoder, Looped Transformer, DSpark і віконного стрімінгу"
+    },
+    {
+      "path": "acemusic/engine.py",
+      "role": "Координатор обчислень і чекпойнтів, що зв'язує Rust-сервіс із модельними воркерами по JSON Lines"
+    },
+    {
+      "path": "acemusic/lm/flash_loop.py",
+      "role": "Реалізація зацикленого трансформера Qwen3.5 (8+8×N+8 шарів з ортогональною ін'єкцією і контролем голови)"
+    },
+    {
+      "path": "acemusic/pipeline.py",
+      "role": "Керування послідовними стадіями генерації, перекривними вікнами DiT, ретейками та каверами"
+    },
+    {
+      "path": "acemusic/backend/README.md",
+      "role": "Технічна документація з MLX, PyTorch, vLLM, nanovllm (ROCm), MUSA та C++/GGUF бекендів"
+    },
+    {
+      "path": "acemusic/backend/pytorch/nanovllm/runner.py",
+      "role": "Високопродуктивний runner із захопленням у HIP/CUDA граф для AMD GPU на Windows"
+    },
+    {
+      "path": "src/crates/acemusic/src/main.rs",
+      "role": "CLI-клієнт і диспетчер команд `run`, `serve`, `retake`, `cover`, `score`, `profile`"
+    },
+    {
+      "path": "src/crates/acemusic/src/daemon/api.rs",
+      "role": "HTTP API та стрімінг подій і аудіо на базі Rust `axum`"
+    },
+    {
+      "path": "src/desktop/src-tauri/Cargo.toml",
+      "role": "Конфігурація Tauri 2 десктоп-клієнта (`acemusic-desktop`) із системним треєм та автооновленням"
+    },
+    {
+      "path": "src/cpp/CMakeLists.txt",
+      "role": "Збірка нативного C++ бекенду (`acemusic-lm`, `acemusic-audio`) поверх патченого `llama.cpp` і `ggml`"
+    },
+    {
+      "path": "skills/acemusic/SKILL.md",
+      "role": "Офіційний скіл для AI-агентів (Claude Code, Codex, Gemini) з контрактом CLI та воркфлоу"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python >=3.12 (PyTorch, Transformers, NumPy, SciPy)",
+      "Rust (axum, tokio, clap) — CLI та демон",
+      "Tauri 2 (нативний десктоп)",
+      "C++ / CMake (llama.cpp + ggml + GGUF)",
+      "Apple MLX (mlx, mlx-lm, mlx-dspark)",
+      "vLLM + nanovllm (captured HIP graph) + Flash Linear Attention",
+      "Web UI (Vanilla JS, Web AudioWorklet, abcjs)"
+    ],
+    "runtimes": [
+      "Python >=3.12",
+      "Rust stable (1.89+)"
+    ],
+    "packageManagers": [
+      "uv",
+      "Cargo"
+    ],
+    "services": [
+      "Локальний HTTP-демон acemusic (:23765)",
+      "SheetSage2 (опційно для каверів)"
+    ],
+    "envVars": [
+      {
+        "name": "ACEMUSIC_HOST",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "ACEMUSIC_LOOP_DEPTH",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "ACEMUSIC_PYTHON",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "ACEMUSIC_COMPILE",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "slug": "voltagent-awesome-design-md",
+  "repo": {
+    "fullName": "VoltAgent/awesome-design-md",
+    "owner": "VoltAgent",
+    "name": "awesome-design-md",
+    "url": "https://github.com/VoltAgent/awesome-design-md",
+    "homepage": "https://getdesign.md/design-md-pro",
+    "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+    "language": null,
+    "license": "MIT",
+    "stars": 140720,
+    "topics": [
+      "awesome-list",
+      "design-md",
+      "design-system",
+      "design-tokens",
+      "figma",
+      "landing-page",
+      "vibe-coding",
+      "vibe-design",
+      "vibecoding"
+    ],
+    "defaultBranch": "main",
+    "commit": "f263c872e7ca1d41581cfee762df0017ce9018cc",
+    "pushedAt": "2026-12-11T11:18:58Z",
+    "analyzedAt": "2026-12-15T14:05:00Z"
+  },
+  "summary": {
+    "headline": "Кураторська бібліотека зі 134 файлів DESIGN.md із детальним розбором дизайн-систем популярних брендів для консистентної генерації інтерфейсів AI-агентами та Google Stitch.",
+    "overview": "VoltAgent/awesome-design-md перетворює візуальні мови відомих продуктів на звичайний Markdown-файл DESIGN.md — візуальний аналог AGENTS.md без залежностей, JSON-схем і Figma-експортів. Кожен файл поєднує машиночитаний YAML frontmatter токенів (кольори, типографіка, радіуси, відступи, рецепти компонентів) та правила композиції й адаптивності у 11 галузевих категоріях — від AI-платформ і DevTools до автопрому та ретро-вебу 1996/2001 років. Візуальні HTML-прев'ю, dark-mode приклади та сервіс запитів підтримуються через супровідний портал getdesign.md.",
+    "category": "Дизайн і графіка",
+    "subcategory": "Колекція DESIGN.md дизайн-систем брендів для AI-агентів і генерації UI",
+    "categoryKey": "design",
+    "audience": [
+      "Розробники, які генерують UI за допомогою AI-агентів (vibe-coding)",
+      "Продакт- і UI/UX-дизайнери для швидкого прототипування та референсів",
+      "Автори лендінгів і SaaS-інтерфейсів",
+      "Команди, що документують дизайн-системи у форматі Markdown"
+    ],
+    "tags": [
+      "design-md",
+      "design-system",
+      "design-tokens",
+      "vibe-coding",
+      "ai-ui",
+      "google-stitch",
+      "markdown",
+      "awesome-list"
+    ]
+  },
+  "features": [
+    {
+      "name": "Стандартизований формат DESIGN.md (YAML frontmatter + секції специфікації)",
+      "summary": "Кожен документ дизайн-системи поєднує структурований YAML-блок дизайн-токенів і розгорнуту Markdown-інструкцію для LLM та дизайнерів.",
+      "howItWorks": "На початку файла міститься YAML frontmatter із метаданими (`version`, `name`, `description`) та токенами `colors`, `typography`, `rounded`, `spacing`, `components` з посиланнями на кшталт `{colors.canvas}`, `{typography.body}`, `{rounded.lg}`. Нижче йдуть розділи `Overview`, `Colors`, `Typography`, специфікації компонентів, `Do's and Don'ts`, `Responsive Behavior`, `Iteration Guide` (з командою перевірки `npx @google/design.md lint DESIGN.md`) і `Known Gaps`. Новіші випуски (наприклад, `design-md/anthropic/DESIGN.md`) використовують формат `\"DESIGN.md Pro\"` із полями `analyzedBy: getdesign.md` і `license`.",
+      "files": [
+        "README.md",
+        "design-md/linear.app/DESIGN.md",
+        "design-md/anthropic/DESIGN.md",
+        "design-md/vercel/DESIGN.md",
+        "design-md/stripe/DESIGN.md"
+      ],
+      "highlights": [
+        "Поєднує точні hex/px-токени в YAML з поясненням візуальної ієрархії для LLM",
+        "Окремі секції Do's and Don'ts і Known Gaps запобігають типовим помилкам AI-генерації",
+        "Підтримка опціонального лінтера `npx @google/design.md lint DESIGN.md`"
+      ]
+    },
+    {
+      "name": "Кураторський каталог 134 брендів у 11 галузевих секціях",
+      "summary": "Єдиний індекс у README.md групує 134 файли `DESIGN.md` за індустріями та стилістичними напрямками з коротким описом візуального характеру кожного бренду.",
+      "howItWorks": "Колекція охоплює 11 категорій: AI & LLM Platforms (`anthropic`, `vercel` v0, `voltagent` тощо), Developer Tools & IDEs (`linear.app`, `figma` суміжні інструменти, Dev-сервіси), Backend/Database/DevOps (`supabase`), Productivity & SaaS, Design & Creative Tools (`figma`), Fintech & Crypto (`stripe`), E-commerce & Retail, Media & Consumer Tech (`apple`), Enterprise & Consulting, Automotive (`tesla`) і Retro Web. Кожен запис у каталозі веде на окремий файл `design-md/<brand>/DESIGN.md` або вебсторінку на `getdesign.md`.",
+      "files": [
+        "README.md",
+        "design-md/voltagent/DESIGN.md",
+        "design-md/figma/DESIGN.md",
+        "design-md/supabase/DESIGN.md",
+        "design-md/apple/DESIGN.md",
+        "design-md/tesla/DESIGN.md"
+      ],
+      "highlights": [
+        "134 готових дизайн-системи, індексовані в README.md за 11 тематичними рубриками",
+        "Охоплення як мінімалістичних темних/світлих інтерфейсів, так і брендових систем із виразними градієнтами",
+        "Швидкий підбір візуальної естетики за коротким описом у каталозі"
+      ]
+    },
+    {
+      "name": "Серія «Retro Web · DESIGN.md Nostalgia» для вінтажних UI",
+      "summary": "Спеціалізована рубрика з реконструкцією дизайн-систем культових вебсайтів 1990-х та епохи Y2K у форматі DESIGN.md.",
+      "howItWorks": "Файли на зразок `design-md/dell-1996/DESIGN.md` і `design-md/nintendo-2001/DESIGN.md` фіксують характерні прийоми вебдизайну минулих десятиліть: скошені металеві панелі «console chrome», піксельні й табличні рамки, первінклову та неонову палітри, `Arial Black` заголовки поверх текстурних фонів і жорсткі сіткові обмеження — щоб AI-агент міг точно відтворити історичний інтерфейс.",
+      "files": [
+        "README.md",
+        "design-md/dell-1996/DESIGN.md",
+        "design-md/nintendo-2001/DESIGN.md",
+        "design-md/nintendo-2001/README.md"
+      ],
+      "highlights": [
+        "Точне документування ретро-палітр (наприклад, periwinkle `#7a8aba` та Nintendo Red `#e60012`)",
+        "Готові правила для стилізації під корпоративний веб 1996 року та Y2K-ігрові портали 2001 року"
+      ]
+    },
+    {
+      "name": "Zero-config інтеграція з AI-агентами та Google Stitch",
+      "summary": "Використання `DESIGN.md` як єдиного текстового артефакту в корені проєкту без інсталяції пакетів, парсерів чи доступу до Figma.",
+      "howItWorks": "За аналогією з `AGENTS.md`, що задає правила розробки, копіювання вибраного `DESIGN.md` у корінь проєкту дозволяє AI-агентам кодингу або Google Stitch напряму читати кольорові ролі, типографічну шкалу, брейкпойнти та правила станів компонентів (hover/focus/disabled) у нативному для LLM Markdown-форматі.",
+      "files": [
+        "README.md",
+        "design-md/linear.app/DESIGN.md",
+        "design-md/vercel/DESIGN.md"
+      ],
+      "highlights": [
+        "Не потребує JSON-схем, build-скриптів чи Figma API",
+        "Пряма сумісність із будь-яким LLM-агентом та Google Stitch",
+        "Включає touch targets, стратегію згортання сіток і правила масштабування на мобільних"
+      ]
+    },
+    {
+      "name": "Інтеграція з порталом getdesign.md та керований прийом запитів",
+      "summary": "Супровідний вебпортал для візуальних прев'ю, форма замовлення нових розборів через GitHub Issues і суворі правила контрибуції.",
+      "howItWorks": "83 директорії брендів містять супровідний `README.md` (`design-md/<brand>/README.md`), який перенаправляє до онлайн-перегляду, прикладів темного режиму та завантажень на `getdesign.md` (тоді як у самому Git-репозиторії на цьому коміті зберігаються безпосередньо файли `DESIGN.md`). Нові запити оформлюються через GitHub Issue Form `.github/ISSUE_TEMPLATE/design-md-request.yml`, а `CONTRIBUTING.md` обмежує PR виправленням токенів, hex-значень і описів в існуючих файлах.",
+      "files": [
+        "CONTRIBUTING.md",
+        ".github/ISSUE_TEMPLATE/design-md-request.yml",
+        ".github/FUNDING.yml",
+        "design-md/linear.app/README.md",
+        "design-md/vercel/README.md",
+        "design-md/stripe/README.md",
+        "design-md/figma/README.md"
+      ],
+      "highlights": [
+        "Розділення: чистий текст `DESIGN.md` у Git + візуальні preview на getdesign.md",
+        "Валідована GitHub Issue-форма для заявок на нові вебсайти (включно з опцією пріоритетної доставки)",
+        "Жорсткий контроль якості колекції через заборону сторонніх PR на додавання нових брендів"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Репозиторій є статичною, суто документаційною моноколекцією без виконуваного коду чи залежностей. Кореневий README.md виступає головним навігаційним індексом за 11 категоріями, папка design-md/<brand>/ зберігає канонічні специфікації DESIGN.md (та опціональні README.md з посиланнями на getdesign.md), а .github/ і CONTRIBUTING.md регламентують супровід і запити на розширення бази.",
+    "entryPoints": [
+      {
+        "path": "README.md",
+        "role": "Головна точка входу: пояснення формату DESIGN.md, таблиця порівняння з AGENTS.md і структурований каталог 134 брендів за 11 категоріями."
+      },
+      {
+        "path": "design-md/linear.app/DESIGN.md",
+        "role": "Типовий приклад деталізованого DESIGN.md із YAML-токенами та секціями компонентів, адаптивності й Do's/Don'ts."
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "role": "Правила внесення виправлень до існуючих DESIGN.md і перевірки значень проти живих сайтів."
+      }
+    ],
+    "components": [
+      {
+        "name": "Головний індекс і документація формату",
+        "role": "Класифікація 134 брендів, опис 9-секційної структури Stitch DESIGN.md та швидка інструкція з підключення до проєкту.",
+        "files": [
+          "README.md",
+          "LICENSE"
+        ]
+      },
+      {
+        "name": "Колекція специфікацій брендів (design-md/*/DESIGN.md)",
+        "role": "134 файли візуальних систем із YAML-токенами (`colors`, `typography`, `rounded`, `spacing`, `components`) та правилами композиції для AI-агентів.",
+        "files": [
+          "design-md/anthropic/DESIGN.md",
+          "design-md/linear.app/DESIGN.md",
+          "design-md/vercel/DESIGN.md",
+          "design-md/stripe/DESIGN.md",
+          "design-md/figma/DESIGN.md",
+          "design-md/supabase/DESIGN.md",
+          "design-md/apple/DESIGN.md",
+          "design-md/tesla/DESIGN.md",
+          "design-md/voltagent/DESIGN.md"
+        ]
+      },
+      {
+        "name": "Ретро-архів вебдизайну (Nostalgia)",
+        "role": "Історичні DESIGN.md для відтворення естетики 1996–2001 років.",
+        "files": [
+          "design-md/dell-1996/DESIGN.md",
+          "design-md/nintendo-2001/DESIGN.md",
+          "design-md/nintendo-2001/README.md"
+        ]
+      },
+      {
+        "name": "Супровідні мости на getdesign.md та GitHub-шаблони",
+        "role": "83 брендові README-посилання на портал getdesign.md, шаблон заявки на новий DESIGN.md, політика PR та спонсорство.",
+        "files": [
+          "CONTRIBUTING.md",
+          ".github/ISSUE_TEMPLATE/design-md-request.yml",
+          ".github/FUNDING.yml",
+          "design-md/linear.app/README.md",
+          "design-md/vercel/README.md",
+          "design-md/stripe/README.md",
+          "design-md/figma/README.md"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Розробник відкриває `README.md` і вибирає релевантний бренд або естетику з однієї з 11 категорій (або вивчає прев'ю на `getdesign.md` за посиланням із `design-md/<brand>/README.md`).",
+      "2. Вибраний файл `design-md/<brand>/DESIGN.md` копіюється в корінь цільового проєкту без додаткового налаштування чи конвертації.",
+      "3. AI-агент кодингу або Google Stitch зчитує YAML frontmatter (палітру, шкалу шрифтів, радіуси, відступи, токени компонентів) та секції `Do's and Don'ts` / `Responsive Behavior`.",
+      "4. На основі цих правил агент генерує узгоджений UI-код; за потреби формату перед комітом може запускатися `npx @google/design.md lint DESIGN.md`.",
+      "5. Запит на аналіз нового сайту подається через `.github/ISSUE_TEMPLATE/design-md-request.yml`, а уточнення існуючих токенів — через issue або виправляльний PR за `CONTRIBUTING.md`."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Центральний каталог усіх 134 брендів, опис концепції DESIGN.md vs AGENTS.md та структура секцій."
+    },
+    {
+      "path": "design-md/linear.app/DESIGN.md",
+      "role": "Зразкова специфікація темної інженерної дизайн-системи з YAML-токенами, матрицею брейкпойнтів і Iteration Guide."
+    },
+    {
+      "path": "design-md/anthropic/DESIGN.md",
+      "role": "Приклад розширеного формату `version: \"DESIGN.md Pro\"` з редакційною палітрою, парой Sans/Serif та ліцензійними заголовками getdesign.md."
+    },
+    {
+      "path": "design-md/vercel/DESIGN.md",
+      "role": "Документація монохромної платформи розробника з градієнтними токенами та Geist-типографікою."
+    },
+    {
+      "path": "design-md/nintendo-2001/DESIGN.md",
+      "role": "Представник серії Retro Web з детальним описом Y2K-естетики «console chrome»."
+    },
+    {
+      "path": "design-md/linear.app/README.md",
+      "role": "Типовий файл-посилання на інтерактивні прев'ю та dark-mode приклади на порталі getdesign.md."
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "role": "Інструкція з валідації токенів, hex-кодів і правил подання правок до існуючих систем."
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/design-md-request.yml",
+      "role": "GitHub Issue Form для замовлення генерації DESIGN.md за URL сайту."
+    },
+    {
+      "path": "LICENSE",
+      "role": "Ліцензія MIT на колекцію файлів репозиторію."
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Markdown",
+      "YAML Frontmatter",
+      "Google Stitch DESIGN.md Specification",
+      "Design Tokens",
+      "GitHub Issue Forms"
+    ],
+    "runtimes": [],
+    "packageManagers": [],
+    "services": [
+      "getdesign.md (прев'ю, dark-mode приклади та запити DESIGN.md)",
+      "Google Stitch / AI Coding Agents (споживачі DESIGN.md)",
+      "npx @google/design.md lint (опціональна валідація формату)"
+    ],
+    "envVars": []
+  }
+}

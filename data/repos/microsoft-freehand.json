@@ -1,0 +1,379 @@
+{
+  "slug": "microsoft-freehand",
+  "repo": {
+    "fullName": "microsoft/FreeHand",
+    "owner": "microsoft",
+    "name": "FreeHand",
+    "url": "https://github.com/microsoft/FreeHand",
+    "homepage": "https://microsoft.github.io/FreeHand/",
+    "description": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time, and leaves the rest to the model.",
+    "language": "Python",
+    "license": "MIT",
+    "stars": 12049,
+    "topics": [
+      "agent-harness",
+      "agentopt",
+      "ai-agents",
+      "cli",
+      "coding-agent",
+      "llm-agents",
+      "terminal-agent"
+    ],
+    "defaultBranch": "main",
+    "commit": "a5e3ebefb17393649549ff855551e4fd74bccadc",
+    "pushedAt": "2026-12-15T07:57:56Z",
+    "analyzedAt": "2026-12-15T13:37:00.000Z"
+  },
+  "summary": {
+    "headline": "Мінімалістичний агентний харнес Microsoft Research (`freehand-ai` v0.1.5, серія AgentOpt, arXiv:2612.02442): ~200-слівний описовий системний промпт, один інструмент `bash`, самокерований через `transcript.json` контекст, лічильник вартості/часу та інтерфейси TUI, браузерний Workbench і ACP v1",
+    "overview": "`microsoft/FreeHand` (MIT, 12 049 ★, `freehand-ai` v0.1.5, Python ≥3.10 зі stdlib-only рантаймом Python 3.9+ для контейнерів, Electron 45 для desktop beta; macOS, Linux, WSL2) переносить «Bitter Lesson» на архітектуру агентних харнесів. Замість жорстких правил, десятків спеціалізованих інструментів і примусової компакції на фіксованому порозі, frontier-модель отримує ~0.35K токенів опису в `src/freehand/prompt.md`, один інструмент `bash` із модельно заданими таймаутами, прямий доступ до редагування свого `transcript.json` (із захисним відкатом) та лічильник (`meter`) з контекстом, токенами, ціною й часом після кожного ходу. На 5 бенчмарках (Terminal-Bench 4, Terminal-Bench Science, Agents' Last Exam, OSWorld 2.1, AutomationBench) із GPT-6-astra, Claude Opus 5.5 і Gemini 4 Carbon Freehand перевершив фірмові харнеси на +5.1 п.п. за на 45% меншої вартості (хоча на слабших моделях традиційні харнеси ефективніші). Для користувача ж харнес надає повноцінний TUI, браузер `freehand web`, Electron-воркбенч і протокол ACP v1 без вбудованої пісочниці (для недовіреного коду передбачено запуск у контейнері чи VM).",
+    "category": "AI агенти",
+    "subcategory": "Мінімалістичний агентний харнес (1 bash-інструмент + самокерований контекст) для frontier LLM",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Інженери, які працюють із frontier-моделями (GPT-6-astra, Claude Opus 5.5, Gemini 4 Carbon) і хочуть знизити вартість токенів та час виконання без жорстких промпт-рамok",
+      "Дослідники агентних систем і бенчмарків серії AgentOpt (Terminal-Bench, OSWorld, Agents' Last Exam, AutomationBench)",
+      "Розробники, яким потрібен єдиний агент із спільними сесіями в терміналі (TUI), браузері (`freehand web`), десктоп-воркбенчі або IDE через ACP v1",
+      "Платформні команди, що вбудовують легкий stdlib-only Python-агент у Docker-контейнери та CI/Harbor середовища"
+    ],
+    "tags": [
+      "agent-harness",
+      "coding-agent",
+      "bitter-lesson",
+      "acp",
+      "mcp",
+      "terminal-agent",
+      "python",
+      "electron",
+      "context-management",
+      "benchmarks",
+      "openai",
+      "anthropic"
+    ]
+  },
+  "features": [
+    {
+      "name": "Мінімалістичний ReAct-рантайм (stdlib-only): ~200 слів, 1 `bash` і самокерований `transcript.json`",
+      "summary": "Залишає моделі лише системний опис на ~200 слів, єдиний інструмент `bash` та право самій редагувати історію свого контексту.",
+      "howItWorks": "Ядро `src/freehand/runtime/agent.py` не має зовнішніх залежностей і сумісне з Python 3.9+, щоб без встановлення пакетів копіюватися й працювати всередині контейнерів (`src/freehand/runtime/run.sh`, `docs/container.md`). Описовий промпт `src/freehand/prompt.md` (~0.35K токенів) не нав'язує правил: модель сама виставляє таймаути для `bash`, запускає фонові процеси, додає картинки (`{image_part}`) і може редагувати чи скорочувати `transcript.json` на диску (з резервним `transcript.last_good.json`, якщо API відхилить структуру). Окремий `calltrace.py` веде незмінний журнал викликів поза досяжністю моделі, а `compaction.py` (адаптований із `pi`) надає опціональну автокомпакцію або аварійне стискання в межах вікна (`docs/config.md`).",
+      "files": [
+        "src/freehand/prompt.md",
+        "src/freehand/runtime/agent.py",
+        "src/freehand/runtime/compaction.py",
+        "src/freehand/runtime/calltrace.py",
+        "src/freehand/runtime/run.sh",
+        "docs/container.md",
+        "docs/config.md"
+      ],
+      "highlights": [
+        "~200 слів системного промпту без жорстких інструкцій та 1 інструмент `bash` замість 20+ фіксованих тулів",
+        "Пряме саморедагування контексту у `transcript.json` з автоматичним відкатом до `transcript.last_good.json`",
+        "Stdlib-only `runtime/` сумісний із Python 3.9+ для ізольованого запуску всередині таск-контейнерів"
+      ]
+    },
+    {
+      "name": "Вбудований лічильник контексту, вартості й часу (`meter`) та покрокові снепшоти (`undo`)",
+      "summary": "Повідомляє моделі поточні витрати токенів, грошей і часу після кожного ходу та дає людині покроковий відкат змін.",
+      "howItWorks": "Наприкінці кожного ходу фреймворк додає рядок стану (`src/freehand/meter.py`, `limits.py`): номер ходу, розмір контексту, витрачені токени з часткою кешування, оцінену вартість за таблицею тарифів і витрачений час — це дає моделі зворотний зв'язок для оптимізації контексту. Система `src/freehand/snapshots.py` та `session.py` забезпечує відновлення сесій (`freehand -c`), покрокове скасування змін (`undo`), переривання/перенаправлення ходу й експорт транскрипту у HTML (`export.py`, `docs/usage.md`).",
+      "files": [
+        "src/freehand/meter.py",
+        "src/freehand/limits.py",
+        "src/freehand/snapshots.py",
+        "src/freehand/session.py",
+        "src/freehand/export.py",
+        "docs/usage.md"
+      ],
+      "highlights": [
+        "Прозорий облік вхідних, кешованих, вихідних токенів, вартості в USD та часу виконання",
+        "Незалежний від саморедагування аудит у `calltrace.py` та збережені стани сесій (`freehand -c`)",
+        "Покроковий відкат (`undo`) і експорт завершених або перерваних сесій у HTML"
+      ]
+    },
+    {
+      "name": "Мультипровайдерність: OpenAI/ChatGPT, Anthropic, Bedrock, Azure, Vertex AI, Copilot та шлюзи",
+      "summary": "Працює з провідними провайдерами через підписку ChatGPT, API-ключі, корпоративні хмари або уніфіковані шлюзи.",
+      "howItWorks": "Шар транспортів (`src/freehand/runtime/providers.py`, `auth.py`, `copilot.py`, `src/freehand/copilot_bridge.py`) підтримує вхід через ChatGPT Plus/Pro (`freehand login`) і API-ключі OpenAI, Anthropic, експериментальний GitHub Copilot SDK (`docs/copilot.md`), Amazon Bedrock (`bedrock` / `bedrock-openai`), Azure OpenAI й Claude у Microsoft Foundry, Google Vertex AI (Gemini / Claude), довільний OpenAI Chat Completions ендпоінт та шлюзи на зразок LiteLLM (`docs/gateway.md`). Команда `/model` перемикає модель і провайдера без перезапуску сесії.",
+      "files": [
+        "src/freehand/runtime/providers.py",
+        "src/freehand/runtime/auth.py",
+        "src/freehand/runtime/copilot.py",
+        "src/freehand/copilot_bridge.py",
+        "docs/copilot.md",
+        "docs/gateway.md"
+      ],
+      "highlights": [
+        "Підтримка ChatGPT Plus/Pro, OpenAI, Anthropic, Bedrock, Azure, Vertex AI, Copilot SDK і OpenAI-сумісних API",
+        "Миттєве перемикання провайдера й моделі командою `/model` у процесі роботи",
+        "Адаптивні профілі тарифів у `config.json` та стрімінгові SSE-клієнти без зайвих залежностей"
+      ]
+    },
+    {
+      "name": "Повний спектр інтерфейсів: TUI, браузерний `freehand web` і Electron Desktop Workbench (Beta)",
+      "summary": "Поєднує мінімалізм для моделі з багатим робочим середовищем для людини, включно з редактором, дифами й терміналом.",
+      "howItWorks": "Для роботи з людиною Freehand має три синхронізовані клієнти, що ділять одні сесії й налаштування: термінальний TUI на `prompt_toolkit` і `rich` (`src/freehand/cli.py`, `tui.py`, `ui.py`), вебсервер і браузерний Workbench `freehand web` (`src/freehand/server.py`, `daemon.py`, `workbench.py`, `workbench_state.py`, `terminals.py`, `gitflow.py`, `src/freehand/web/index.html`, `app.js`, `workbench.js`, `terminal.js`) з деревом файлів, Git-дифами й терміналом, а також бета-додаток Electron 45 для macOS і Linux (`desktop/package.json`, `desktop/main.js`, `preload.js`, `updates.js`, `recovery.js`, `docs/web-ui.md`, `docs/workbench.md`).",
+      "files": [
+        "src/freehand/cli.py",
+        "src/freehand/tui.py",
+        "src/freehand/server.py",
+        "src/freehand/daemon.py",
+        "src/freehand/workbench.py",
+        "src/freehand/terminals.py",
+        "src/freehand/gitflow.py",
+        "src/freehand/web/index.html",
+        "src/freehand/web/app.js",
+        "src/freehand/web/workbench.js",
+        "src/freehand/web/terminal.js",
+        "desktop/package.json",
+        "desktop/main.js",
+        "desktop/updates.js",
+        "docs/web-ui.md",
+        "docs/workbench.md"
+      ],
+      "highlights": [
+        "Безшовне продовження тієї самої сесії між терміналом, браузером (`freehand web`) і Electron-додатком",
+        "Вбудований Workbench із файлами, Git-переглядом, терміналом і стрімінговим Markdown",
+        "Автооновлення та відновлення десктоп-додатка (`desktop/updates.js`, `recovery.js`)"
+      ]
+    },
+    {
+      "name": "Підтримка ACP v1 для IDE (Zed, JetBrains) та інтеграція MCP і хуків",
+      "summary": "Підключає Freehand до зовнішніх редакторів і клієнтів через Agent Client Protocol v1 та дозволяє передавати MCP-інструменти.",
+      "howItWorks": "Підкоманда `freehand acp` (`src/freehand/acp.py`, `acp_mcp.py`, `docs/acp.md`) піднімає newline-delimited JSON-RPC сервер поверх stdin/stdout за специфікацією ACP v1, що інтегрується в Zed (`agent_servers`), JetBrains AI Assistant (`acp.json`) та браузерні/локальні хости з підтримкою передачі `mcpServers` у `session/new` або `session/load`. Окремі модулі `src/freehand/mcp.py` і `hooks.py` додають підтримку зовнішніх MCP-серверів і хуків у локальних сесіях.",
+      "files": [
+        "src/freehand/acp.py",
+        "src/freehand/acp_mcp.py",
+        "src/freehand/mcp.py",
+        "src/freehand/hooks.py",
+        "docs/acp.md"
+      ],
+      "highlights": [
+        "Стандартний stdio ACP v1 інтерфейс для Zed, JetBrains AI Assistant та інших сумісних IDE",
+        "Прокидання клієнтських `mcpServers` у сесії ACP (`acp_mcp.py`) і локальне керування MCP (`mcp.py`)",
+        "Спільні облікові дані, конфіги провайдерів і збережені сесії з CLI"
+      ]
+    },
+    {
+      "name": "Відтворювані бенчмарки (Harbor), наукова методологія AgentOpt та прозора модель безпеки",
+      "summary": "Містить адаптер для незалежних бенчмарків і чітко окреслює межі довіри та ізоляції без прихованої пісочниці.",
+      "howItWorks": "Як частина серії Microsoft Research **AgentOpt** (arXiv:2612.02442), проєкт надає інтеграцію `src/freehand/integrations/harbor.py` і документацію `docs/benchmarks.md` для відтворення результатів на Terminal-Bench 4, Terminal-Bench Science, Agents' Last Exam, OSWorld 2.1 та AutomationBench (усі порівняння показують перевагу Freehand саме на frontier-моделях). Документ `docs/security.md` фіксує відсутність вбудованого sandbox або підтверджень перед запуском `bash`, обмеження завантаження `AGENTS.md` і проєктних скілів лише довіреними теками, відсутність телеметрії та гайд щодо запуску в контейнері (`docs/container.md`, `install.sh`).",
+      "files": [
+        "src/freehand/integrations/harbor.py",
+        "docs/benchmarks.md",
+        "docs/security.md",
+        "README.md",
+        "install.sh"
+      ],
+      "highlights": [
+        "Найвищий бал (+5.1 п.п.) і -45% вартості проти фірмових харнесів на 5 бенчмарках із frontier-моделями",
+        "Інтеграція з Harbor (`integrations/harbor.py`) для відтворюваних прогонів",
+        "Прозора модель довіри: без прихованих sandbox-ілюзій, нуль телеметрії, довіра на рівні тек"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Чітко розділена на два шари архітектура на Python та Electron: ультракомпактний stdlib-only ReAct-рантайм (`src/freehand/runtime/`) зі ~200-слівним промптом, одним `bash`-інструментом і самокерованим `transcript.json`, та повнофункціональний хост-шар (`src/freehand/`) із керуванням сесіями/снепшотами, мультипровайдерною авторизацією, TUI (`prompt_toolkit`/`rich`), локальним вебсервером Workbench (`src/freehand/web/`), ACP v1 сервером для IDE й опціональним Electron-додатком (`desktop/`).",
+    "entryPoints": [
+      {
+        "path": "src/freehand/cli.py",
+        "role": "Головна точка входу CLI (`freehand`, `freehand -p`, `freehand web`, `freehand acp`, `freehand login`)"
+      },
+      {
+        "path": "src/freehand/runtime/agent.py",
+        "role": "Автономний stdlib-only ReAct-цикл агента, що працює як у хості, так і всередині таск-контейнерів"
+      },
+      {
+        "path": "src/freehand/server.py",
+        "role": "Локальний HTTP/WebSocket-сервер для браузерного інтерфейсу та Workbench"
+      },
+      {
+        "path": "src/freehand/acp.py",
+        "role": "ACP v1 JSON-RPC точка входу поверх stdin/stdout для Zed, JetBrains та зовнішніх хостів"
+      },
+      {
+        "path": "src/freehand/web/index.html",
+        "role": "Точка входу браузерного веб-інтерфейсу й Workbench"
+      },
+      {
+        "path": "desktop/main.js",
+        "role": "Головний процес Electron-додатка (`desktop/`), що обгортає CLI та веб-воркбенч"
+      },
+      {
+        "path": "install.sh",
+        "role": "Кросплатформний інсталятор CLI для macOS і Linux через `uv` та Python 3.12"
+      }
+    ],
+    "components": [
+      {
+        "name": "Minimal Stdlib ReAct Runtime (src/freehand/runtime/)",
+        "role": "Виконує цикл запит → `bash` → `transcript.json` без зовнішніх бібліотек, зберігаючи `calltrace` та аварійну компакцію",
+        "files": [
+          "src/freehand/prompt.md",
+          "src/freehand/runtime/agent.py",
+          "src/freehand/runtime/compaction.py",
+          "src/freehand/runtime/calltrace.py",
+          "src/freehand/runtime/run.sh"
+        ]
+      },
+      {
+        "name": "Session, Meter, Snapshots & Providers",
+        "role": "Підтримує мультипровайдерну автентифікацію, підрахунок токенів/вартості, покрокові снепшоти `undo` й експорт сесій",
+        "files": [
+          "src/freehand/runtime/providers.py",
+          "src/freehand/runtime/auth.py",
+          "src/freehand/runtime/copilot.py",
+          "src/freehand/meter.py",
+          "src/freehand/limits.py",
+          "src/freehand/session.py",
+          "src/freehand/snapshots.py",
+          "src/freehand/export.py"
+        ]
+      },
+      {
+        "name": "Terminal TUI & Browser Workbench (src/freehand/web/)",
+        "role": "Надає TUI на Rich/prompt_toolkit та веб-інтерфейс із редактором, дифами, Git-панеллю і терміналами",
+        "files": [
+          "src/freehand/cli.py",
+          "src/freehand/tui.py",
+          "src/freehand/ui.py",
+          "src/freehand/server.py",
+          "src/freehand/daemon.py",
+          "src/freehand/workbench.py",
+          "src/freehand/terminals.py",
+          "src/freehand/gitflow.py",
+          "src/freehand/web/index.html",
+          "src/freehand/web/app.js",
+          "src/freehand/web/workbench.js",
+          "src/freehand/web/terminal.js"
+        ]
+      },
+      {
+        "name": "ACP v1, MCP & Benchmark Integrations",
+        "role": "Експонує агента в IDE по ACP v1, підключає MCP-сервери/хуки й забезпечує прогони бенчмарків Harbor",
+        "files": [
+          "src/freehand/acp.py",
+          "src/freehand/acp_mcp.py",
+          "src/freehand/mcp.py",
+          "src/freehand/hooks.py",
+          "src/freehand/integrations/harbor.py",
+          "docs/acp.md",
+          "docs/benchmarks.md"
+        ]
+      },
+      {
+        "name": "Optional Electron Desktop App (desktop/)",
+        "role": "Пакує локальний CLI і вебінтерфейс у нативні збірки macOS/Linux з автооновленням і відновленням",
+        "files": [
+          "desktop/package.json",
+          "desktop/README.md",
+          "desktop/main.js",
+          "desktop/preload.js",
+          "desktop/updates.js",
+          "desktop/recovery.js"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач запускає `freehand` (TUI), `freehand -p` (headless), `freehand web` (`server.py` + `web/`), `freehand acp` (`acp.py`) або Electron-додаток (`desktop/main.js`).",
+      "2. Рантайм `src/freehand/runtime/agent.py` завантажує ~200-слівний `prompt.md`, `config.json` і поточний `transcript.json` у теці сесії (`$FREEHAND_SESSION`), викликаючи API вибраного провайдера (`providers.py`).",
+      "3. Модель викликає єдиний інструмент `bash` із довільними командами, самостійно задаючи таймаут або запускаючи фонові завдання; перед або після ходу вона може скоротити чи перебудувати свій `transcript.json`.",
+      "4. Після кожного кроку `meter.py` дописує рядок із номером ходу, розміром контексту, витраченими/кешованими токенами, вартістю в USD та часом, тоді як `calltrace.py` веде незалежний аудит-лог, а `snapshots.py` фіксує стан файлів для `undo`.",
+      "5. Проміжні думки, вивід команд і фінальний підсумок стрімляться в TUI, веб-воркбенч (`workbench.js`) або зовнішній редактор через ACP v1."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Маніфест підходу «Bitter Lesson», результати на 5 бенчмарках проти Codex/Claude Code/Gemini CLI, матриця провайдерів і безпеки"
+    },
+    {
+      "path": "pyproject.toml",
+      "role": "Опис Python-пакета `freehand-ai` (CLI, залежності, опціональні інтеграції Copilot/Vertex)"
+    },
+    {
+      "path": "src/freehand/prompt.md",
+      "role": "Системний промпт на ~200 слів без жорстких правил, що описує `bash` і редагування `{transcript_path}`"
+    },
+    {
+      "path": "src/freehand/runtime/agent.py",
+      "role": "Stdlib-only ReAct-рушій із самокерованим `transcript.json`, таблицею тарифів і захисним відкатом"
+    },
+    {
+      "path": "src/freehand/runtime/providers.py",
+      "role": "Стрімінгові HTTP-адаптери OpenAI, Anthropic, Bedrock, Azure, Vertex AI та OpenAI-сумісних шлюзів"
+    },
+    {
+      "path": "src/freehand/runtime/compaction.py",
+      "role": "Опціональне автостискання та аварійний фолбек при переповненні контекстного вікна"
+    },
+    {
+      "path": "src/freehand/runtime/calltrace.py",
+      "role": "Незалежне логування всіх API-запитів і редагувань контексту за межами робочої теки моделі"
+    },
+    {
+      "path": "src/freehand/meter.py",
+      "role": "Обчислення й відображення метрик контексту, токенів, вартості та часу виконання"
+    },
+    {
+      "path": "src/freehand/snapshots.py",
+      "role": "Покрокове збереження знімків робочої теки для команди `undo`"
+    },
+    {
+      "path": "src/freehand/cli.py",
+      "role": "CLI-оркестратор команд `login`, `web`, `acp`, `update` та інтерактивних сесій"
+    },
+    {
+      "path": "src/freehand/server.py",
+      "role": "Вебсервер для браузерного інтерфейсу та Workbench"
+    },
+    {
+      "path": "src/freehand/acp.py",
+      "role": "Реалізація Agent Client Protocol v1 по stdin/stdout для інтеграції в IDE"
+    },
+    {
+      "path": "src/freehand/integrations/harbor.py",
+      "role": "Інтеграція з фреймворком бенчмарків Harbor"
+    },
+    {
+      "path": "desktop/package.json",
+      "role": "Конфігурація бета-додатка Electron 45 для macOS і Linux"
+    },
+    {
+      "path": "desktop/main.js",
+      "role": "Головний процес Electron, що керує вікном Workbench, оновленнями й вбудованим Freehand CLI"
+    },
+    {
+      "path": "docs/security.md",
+      "role": "Специфікація моделі загроз, довірених тек і правил безпечного запуску без пісочниці"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python >=3.10 (CLI, TUI, Web/ACP server; stdlib-only Python 3.9+ runtime для контейнерів)",
+      "prompt_toolkit + Rich (термінальний інтерфейс)",
+      "Vanilla HTML / CSS / JavaScript (браузерний Workbench у `src/freehand/web/`)",
+      "Electron 45 + Node.js >=22.12 (опціональний десктоп-додаток у `desktop/`)",
+      "Agent Client Protocol (ACP v1) та Model Context Protocol (MCP)",
+      "Anthropic / OpenAI / Amazon Bedrock / Azure OpenAI / Google Vertex AI / Copilot SDK"
+    ],
+    "runtimes": [
+      "Python >=3.10 (runtime сумісний із 3.9+)",
+      "Node.js >=22.12 (опційно для `desktop/`)"
+    ],
+    "packageManagers": [
+      "uv",
+      "pip",
+      "npm"
+    ],
+    "services": [
+      "OpenAI / ChatGPT Plus & Pro / Anthropic / Amazon Bedrock / Azure OpenAI / Google Vertex AI / GitHub Copilot / LiteLLM",
+      "Контейнер або VM (рекомендовано для ізоляції недовіреного коду)"
+    ],
+    "envVars": [
+      {
+        "name": "FREEHAND_SESSION",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

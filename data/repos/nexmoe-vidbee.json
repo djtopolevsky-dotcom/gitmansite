@@ -1,0 +1,410 @@
+{
+  "slug": "nexmoe-vidbee",
+  "repo": {
+    "fullName": "nexmoe/VidBee",
+    "owner": "nexmoe",
+    "name": "VidBee",
+    "url": "https://github.com/nexmoe/VidBee",
+    "homepage": "https://vidbee.org",
+    "description": "Download video and audio from 1000+ sites, transcribe locally with speaker labels, and summarize, translate, or chat with your media using your preferred AI provider.",
+    "language": "TypeScript",
+    "license": "MIT",
+    "stars": 11337,
+    "topics": [
+      "ai-summary",
+      "audio-downloader",
+      "audio-transcription",
+      "cross-platform",
+      "downloader",
+      "electron",
+      "facebook",
+      "media-library",
+      "rss",
+      "speaker-diarization",
+      "speech-to-text",
+      "subtitles",
+      "tiktok",
+      "transcription",
+      "twitter",
+      "video-downloader",
+      "video-transcription",
+      "whisper",
+      "youtube",
+      "yt-dlp"
+    ],
+    "defaultBranch": "main",
+    "commit": "11d7515ecf28e5eabdf9959a8ddfe17a4df93191",
+    "pushedAt": "2026-12-14T01:58:58Z",
+    "analyzedAt": "2026-12-15T09:20:00.000Z"
+  },
+  "summary": {
+    "headline": "Кросплатформна медіаплатформа (Electron, Web/Docker, CLI, розширення для браузера) для завантаження відео й аудіо з 1000+ сайтів через yt-dlp, локальної транскрипції з діаризацією спікерів, AI-чату й вбудованого MCP-сервера",
+    "overview": "`nexmoe/VidBee` (v2.7.0, MIT, 11 337 ★, TypeScript pnpm-монорепозиторій на Node.js 22) — універсальна відкрита екосистема для завантаження, індексації, локальної розшифровки та AI-аналізу відео й аудіо. Поєднує 5 клієнтсько-серверних застосунків: десктоп на Electron 43 + React 19 + Vite 8 (`apps/desktop`), self-hosted вебстек на Fastify 5 + oRPC + SSE (`apps/api`) і TanStack Start (`apps/web`) у Docker, автономний CLI (`apps/cli`, `@vidbee/cli`) та браузерне розширення на WXT (`apps/extension`, Chrome/Firefox). Усі поверхні спираються на спільні пакети (`@vidbee/downloader-core`, `@vidbee/task-queue`, `@vidbee/transcription` на `sherpa-onnx-node`, `@vidbee/subscriptions-core`, `@vidbee/db` на SQLite/Drizzle ORM) та єдину базу `vidbee.db`, підтримують 14 мов інтерфейсу (`packages/i18n`), локальний агентний рантайм (`pi-agent-core` + `SKILL.md`) і вбудований MCP-сервер (`@modelcontextprotocol/sdk`).",
+    "category": "Відео",
+    "subcategory": "Медіазавантажувач, локальна транскрипція та AI-бібліотека відео",
+    "categoryKey": "video",
+    "audience": [
+      "Творці контенту, журналісти й подкастери для локальної розшифровки з діаризацією спікерів та пошуку цитат",
+      "Дослідники та студенти для перекладу, конспектування й діалогу з лекціями та YouTube-відео",
+      "Self-hosted користувачі Docker і NAS, яким потрібен єдиний вебінтерфейс поверх yt-dlp і RSS-підписок",
+      "Користувачі AI-агентів для автоматизації медіачерг, транскрипції й експорту через MCP і CLI"
+    ],
+    "tags": [
+      "video-downloader",
+      "yt-dlp",
+      "ffmpeg",
+      "whisper",
+      "sherpa-onnx",
+      "speaker-diarization",
+      "electron",
+      "mcp",
+      "rss",
+      "ai-agent",
+      "self-hosted",
+      "docker"
+    ]
+  },
+  "features": [
+    {
+      "name": "Завантаження відео, аудіо й плейлистів із 1000+ сайтів та спільна черга задач",
+      "summary": "Потокове й пакетне завантаження медіа з YouTube, TikTok, X, Facebook та 1000+ платформ із керуванням форматами, контейнерами, метаданими, дубляжем і субтитрами.",
+      "howItWorks": "Ядро `@vidbee/downloader-core` (`packages/downloader-core/src/downloader-core.ts`) формує конфігурацію для `yt-dlp-wrap-plus` і FFmpeg із підтримкою вибору контейнерів (Auto MP4/MKV, MP4, MKV, WebM, Original), обкладинок, глав і субтитрів. Скінченний автомат черги `@vidbee/task-queue` (`packages/task-queue/src/index.ts`, `fsm/index.ts`) зберігає стан у SQLite (`@vidbee/db`) з паузою, відновленням і повтором задач, а `apps/desktop` керує завантажувачем та постобробкою (`download-facade.ts`, `ytdlp-manager.ts`, `ffmpeg-manager.ts`, `export-video-subtitles.ts`, `video-dubbing.ts`).",
+      "files": [
+        "packages/downloader-core/src/downloader-core.ts",
+        "packages/task-queue/src/index.ts",
+        "packages/task-queue/src/fsm/index.ts",
+        "apps/desktop/src/main/lib/download-facade.ts",
+        "apps/desktop/src/main/lib/ytdlp-manager.ts",
+        "apps/desktop/src/main/lib/ffmpeg-manager.ts",
+        "apps/desktop/src/main/lib/export-video-subtitles.ts",
+        "apps/desktop/src/main/lib/video-dubbing.ts"
+      ],
+      "highlights": [
+        "Спільне ядро `@vidbee/downloader-core` та FSM-черга для Desktop, Web/API і CLI",
+        "Підтримка вбудовування обкладинок, глав, м'яких/впечених субтитрів і відеодубляжу",
+        "Керування cookies браузерів, плейлистами, каналами та шаблонами імен файлів"
+      ]
+    },
+    {
+      "name": "Локальна транскрипція з діаризацією спікерів (Whisper, SenseVoice, Parakeet, Qwen3-ASR)",
+      "summary": "Автономне розпізнавання мовлення без хмарних сервісів із автоматичним підбором моделі під залізо, визначенням спікерів і таймкод-плеєром.",
+      "howItWorks": "Пакет `@vidbee/transcription` (`packages/transcription/src/index.ts`, `asr-recognizer.ts`) на базі `sherpa-onnx-node` запускає локальний ASR у фоновому воркері (`local-speech-runtime.ts`, `transcript-host.ts`). Модуль `asr-recommend.ts` аналізує ОС, CPU/GPU та Apple Silicon для рекомендації оптимального тиру Whisper, SenseVoice, Parakeet або Qwen3-ASR. Інтерфейс `Transcript.tsx` підтримує автоматичну чи фіксовану діаризацію спікерів, перейменування учасників, імпорт субтитрів (SRT/VTT/ASS), пошук по вимовленому тексту, клік по таймкоду та експорт у текст або Markdown.",
+      "files": [
+        "packages/transcription/src/index.ts",
+        "packages/transcription/src/asr-recognizer.ts",
+        "packages/transcription/src/asr-recommend.ts",
+        "apps/desktop/src/main/lib/local-speech-runtime.ts",
+        "apps/desktop/src/main/lib/transcript-host.ts",
+        "apps/desktop/src/renderer/src/pages/Transcript.tsx"
+      ],
+      "highlights": [
+        "4 сімейства локальних ASR-моделей (Whisper, SenseVoice, Parakeet, Qwen3-ASR) через sherpa-onnx-node",
+        "Автоматична рекомендація моделі під характеристики GPU/CPU та мову запису",
+        "Синхронізоване відтворення з пошуком по тексту й діаризацією спікерів"
+      ]
+    },
+    {
+      "name": "Вбудований AI-агент, скіли SKILL.md і мультипровайдерний чат із медіа",
+      "summary": "Інтерактивний аналіз, резюмування, переклад, генерація FAQ, mind-map і діаграм поверх транскриптів через будь-якого локального або хмарного LLM-провайдера.",
+      "howItWorks": "Агентний рантайм у `apps/desktop/src/main/lib/agent-chat-runner.ts` побудований на `@earendil-works/pi-agent-core`, `pi-ai`, `pi-durable` та `@gotgenes/pi-permission-system`. Користувач може підключати OpenAI, Anthropic, Google, DeepSeek, Groq, Azure, Hugging Face, OpenRouter, xAI, локальні Ollama / LM Studio або власний OpenAI-сумісний endpoint (`ai-prompt-runner.ts`), імпортувати та запускати зовнішні `SKILL.md`-скіли (`agent-skills.ts`, `agent-tools.ts`) і переглядати інтерактивні картки, код та Mermaid-діаграми у `Chat.tsx`.",
+      "files": [
+        "apps/desktop/src/main/lib/agent-chat-runner.ts",
+        "apps/desktop/src/main/lib/agent-skills.ts",
+        "apps/desktop/src/main/lib/agent-tools.ts",
+        "apps/desktop/src/main/lib/ai-prompt-runner.ts",
+        "apps/desktop/src/renderer/src/pages/Chat.tsx"
+      ],
+      "highlights": [
+        "Підтримка 11+ провайдерів включно з локальними Ollama й LM Studio без прив'язки до одного API",
+        "Довговічні сесії (`pi-durable`), система дозволів і підтримка імпорту скілів `SKILL.md`",
+        "Вбудовані промпти для резюме, FAQ, статистики, перекладу, редагування тексту й Mermaid-схем"
+      ]
+    },
+    {
+      "name": "Вбудований MCP-сервер і локальний API автоматизації",
+      "summary": "Відкриває керування завантаженнями, підписками, транскриптами, AI-діалогами та експортом зовнішнім AI-агентам через Model Context Protocol.",
+      "howItWorks": "`apps/desktop/src/main/mcp/server.ts` на базі `@modelcontextprotocol/sdk` реєструє 6 груп інструментів (`application`, `tasks`, `subscriptions`, `transcripts`, `ai`, `exports`), 5 статичних ресурсів (`vidbee://status`, `settings`, `tasks`, `subscriptions`, `ai`), 3 URI-шаблони (`vidbee://tasks/{id}`, `transcripts/{downloadId}`, `agents/{threadId}`) та 3 готові промпти (`summarize_media`, `download_and_transcribe`, `diagnose_task`). Транспорт обслуговується через `mcp/http.ts` та локальний loopback HTTP-сервер `local-api.ts` із перевіркою походження та ротацією токенів автоматизації.",
+      "files": [
+        "apps/desktop/src/main/mcp/server.ts",
+        "apps/desktop/src/main/mcp/http.ts",
+        "apps/desktop/src/main/mcp/task-tools.ts",
+        "apps/desktop/src/main/mcp/transcript-tools.ts",
+        "apps/desktop/src/main/mcp/ai-tools.ts",
+        "apps/desktop/src/main/local-api.ts"
+      ],
+      "highlights": [
+        "Повноцінний MCP-інвентар: інструменти, ресурси, URI-шаблони й промпти в одному сервері",
+        "Локальний loopback HTTP-шлюз із захищеними токенами для CLI та браузерного розширення",
+        "Програмний доступ до історії, транскриптів із таймкодами й запуску AI-підсумків"
+      ]
+    },
+    {
+      "name": "RSS-підписки з планувальником і автоматичними правилами завантаження",
+      "summary": "Автоматичне відстеження нових випусків каналів і подкастів із фільтрацією за ключовими словами, автотегами та індивідуальними правилами збереження.",
+      "howItWorks": "Пакет `@vidbee/subscriptions-core` (`packages/subscriptions-core/src/scheduler.ts`, `feed-parser.ts`) періодично опитує RSS-стрічки, парсить нові елементи, фільтрує їх за ключовими словами, підтримує режим «лише останній елемент» для пропуску старого беклогу та додає знайдене до черги `@vidbee/task-queue` з окремою папкою та шаблоном імені для кожної підписки. Уся історія й метадані зберігаються в SQLite-схемах `@vidbee/db` (`task-queue.ts`, `transcripts.ts`).",
+      "files": [
+        "packages/subscriptions-core/src/scheduler.ts",
+        "packages/subscriptions-core/src/feed-parser.ts",
+        "packages/db/src/task-queue.ts",
+        "packages/db/src/transcripts.ts"
+      ],
+      "highlights": [
+        "Автоматичне або ручне додавання нових релізів із RSS у чергу завантажень",
+        "Фільтри за ключовими словами, автотеги й режим «лише останній випуск»",
+        "Окремі директорії призначення та шаблони іменування файлів для кожної стрічки"
+      ]
+    },
+    {
+      "name": "Екосистема клієнтів: Self-hosted Web + API (Docker), CLI (@vidbee/cli) та браузерне розширення (WXT)",
+      "summary": "Гнучке розгортання поза десктопом: серверний Docker-стек із вебінтерфейсом, автономний CLI-інструмент і розширення для Chrome/Firefox.",
+      "howItWorks": "`apps/api` (`server.ts`, `rpc-router.ts`, `sse.ts`) на Fastify 5 + oRPC + OpenAPI + SSE працює у зв'язці з вебклієнтом `apps/web` на TanStack Start через `docker-compose.yml` і спільну базу `vidbee.db` (із SSRF-фільтрацією проксі зображень). Пакет `@vidbee/cli` (`apps/cli/src/bin.ts`, `runtime.ts`, `transport/connect.ts`) підтримує роботу з локальним Desktop через дескриптор/автозапуск, віддаленим API або in-process у CI/агентних пайплайнах. Розширення `apps/extension` на WXT 0.20 (`background.ts`, `popup/App.tsx`) передає cookies і запускає чат/транскрипцію зі сторінки браузера.",
+      "files": [
+        "apps/api/src/server.ts",
+        "apps/api/src/lib/rpc-router.ts",
+        "apps/api/src/lib/sse.ts",
+        "apps/api/Dockerfile",
+        "apps/web/package.json",
+        "docker-compose.yml",
+        "apps/cli/src/bin.ts",
+        "apps/cli/src/runtime.ts",
+        "apps/cli/src/transport/connect.ts",
+        "apps/extension/entrypoints/background.ts",
+        "apps/extension/entrypoints/popup/App.tsx"
+      ],
+      "highlights": [
+        "Готовий Docker Compose (`vidbee-api` + `vidbee-web`) зі спільною SQLite-схемою з Desktop",
+        "Універсальний CLI (`@vidbee/cli`): локальний Desktop IPC, віддалений API або in-process режим",
+        "Браузерне розширення для Chrome/Firefox із передачею cookies та швидким викликом транскриптів/AI"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "pnpm-монорепозиторій на TypeScript (Node.js 22), де вся предметна логіка винесена в незалежні workspace-пакети (`packages/downloader-core`, `task-queue`, `transcription`, `subscriptions-core`, `db`, `i18n`, `ui`, `core`, `logger`), а поверх них працюють 5 клієнтсько-серверних застосунків: Electron-десктоп (`apps/desktop` із main/preload/renderer, локальним HTTP API, MCP-сервером і AI-агентом), Fastify/oRPC бекенд (`apps/api`), TanStack Start вебклієнт (`apps/web`), автономний CLI (`apps/cli`) та розширення WXT (`apps/extension`). Усі режими використовують єдиний формат SQLite-бази `vidbee.db` через Drizzle ORM.",
+    "entryPoints": [
+      {
+        "path": "apps/desktop/src/main/index.ts",
+        "role": "Головний процес Electron: життєвий цикл вікон, системний трей, ініціалізація черги, транскрипції, локального API та MCP"
+      },
+      {
+        "path": "apps/desktop/src/renderer/src/App.tsx",
+        "role": "Кореневий React 19 інтерфейс десктопного застосунку (маршрутизація TanStack Router, Jotai, локалізація)"
+      },
+      {
+        "path": "apps/api/src/index.ts",
+        "role": "Точка входу self-hosted Fastify + oRPC API-сервера для Web-версії та Docker"
+      },
+      {
+        "path": "apps/cli/src/bin.ts",
+        "role": "CLI-бінарник `vidbee` для автоматизації завантажень у терміналі, CI та AI-агентах"
+      },
+      {
+        "path": "apps/extension/entrypoints/background.ts",
+        "role": "Фоновий service worker браузерного розширення WXT для зв'язку з локальним API Desktop"
+      }
+    ],
+    "components": [
+      {
+        "name": "Ядро завантаження, черги та БД (packages/)",
+        "role": "Уніфікована логіка конфігурації yt-dlp/FFmpeg, FSM-черги задач, RSS-підписок, 14 локалей і SQLite-персистенції",
+        "files": [
+          "packages/downloader-core/src/downloader-core.ts",
+          "packages/task-queue/src/index.ts",
+          "packages/task-queue/src/fsm/index.ts",
+          "packages/subscriptions-core/src/scheduler.ts",
+          "packages/db/src/task-queue.ts",
+          "packages/i18n/src/languages.ts"
+        ]
+      },
+      {
+        "name": "Локальне розпізнавання мовлення (@vidbee/transcription)",
+        "role": "Офлайн ASR-рушій на sherpa-onnx-node, рекомендація моделей під GPU/CPU, витяг аудіо, діаризація та парсинг субтитрів",
+        "files": [
+          "packages/transcription/src/index.ts",
+          "packages/transcription/src/asr-recognizer.ts",
+          "packages/transcription/src/asr-recommend.ts",
+          "apps/desktop/src/main/lib/local-speech-runtime.ts",
+          "apps/desktop/src/main/lib/transcript-host.ts"
+        ]
+      },
+      {
+        "name": "Десктоп Electron, AI-агент і MCP-сервер (apps/desktop)",
+        "role": "Настільний застосунок із IPC-сервісами, агентним чатом (pi-agent-core + SKILL.md), MCP-сервером і локальним API",
+        "files": [
+          "apps/desktop/src/main/index.ts",
+          "apps/desktop/src/main/local-api.ts",
+          "apps/desktop/src/main/mcp/server.ts",
+          "apps/desktop/src/main/lib/agent-chat-runner.ts",
+          "apps/desktop/src/renderer/src/pages/Transcript.tsx",
+          "apps/desktop/src/renderer/src/pages/Chat.tsx"
+        ]
+      },
+      {
+        "name": "Self-hosted API та Вебклієнт (apps/api + apps/web)",
+        "role": "Docker-готовий серверний та вебстек на Fastify 5, oRPC OpenAPI, SSE та TanStack Start",
+        "files": [
+          "apps/api/src/server.ts",
+          "apps/api/src/lib/rpc-router.ts",
+          "apps/api/src/lib/sse.ts",
+          "apps/api/Dockerfile",
+          "apps/web/package.json",
+          "docker-compose.yml"
+        ]
+      },
+      {
+        "name": "CLI та браузерне розширення (apps/cli + apps/extension)",
+        "role": "Зовнішні точки інтеграції: термінальний клієнт для скриптів/CI та WXT-розширення для Chrome/Firefox",
+        "files": [
+          "apps/cli/src/bin.ts",
+          "apps/cli/src/index.ts",
+          "apps/cli/src/runtime.ts",
+          "apps/cli/src/transport/connect.ts",
+          "apps/extension/entrypoints/background.ts",
+          "apps/extension/entrypoints/popup/App.tsx"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач або зовнішній інструмент передає посилання, плейлист, RSS-стрічку чи локальний медіафайл через Electron UI, Web UI, CLI (`vidbee`), браузерне розширення або MCP-сервер.",
+      "2. Завдання реєструється у `@vidbee/task-queue` та записується в SQLite-базу `vidbee.db` (`@vidbee/db`), а оновлення прогресу транслюються в інтерфейс через IPC або SSE.",
+      "3. `@vidbee/downloader-core` збирає аргументи для керованого `yt-dlp` і FFmpeg, завантажує відео/аудіо, обкладинку, глави та наявні субтитри у вибраний контейнер.",
+      "4. За увімкненої авто- чи ручної транскрипції воркер `@vidbee/transcription` (`sherpa-onnx-node`) витягує моно-WAV і виконує локальне розпізнавання мовлення з діаризацією спікерів.",
+      "5. Отриманий транскрипт індексується для пошуку й передається в агентний чат (`agent-chat-runner.ts`), налаштовані AI-промпти, зовнішні `SKILL.md` або MCP-інструменти (`summarize_media`, `get_transcript`)."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Огляд можливостей VidBee, підтримуваних ASR/LLM-провайдерів, CLI та розгортання Web + API у Docker"
+    },
+    {
+      "path": "package.json",
+      "role": "Кореневий маніфест pnpm-монорепозиторію зі скриптами перевірки, збірки Desktop, API, Web і Extension"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "role": "Конфігурація робочих просторів `apps/*` і `packages/*`"
+    },
+    {
+      "path": "docker-compose.yml",
+      "role": "Оркестрація self-hosted контейнерів `api` і `web` зі спільними томами `/data/downloads` і `/data/vidbee`"
+    },
+    {
+      "path": "apps/desktop/package.json",
+      "role": "Залежності та білд-скрипти Electron 43, React 19, Vite 8, sherpa-onnx-node і pi-agent-core"
+    },
+    {
+      "path": "apps/desktop/src/main/index.ts",
+      "role": "Точка входу головного процесу Electron із запуском усіх хостів (черга, підписки, ASR, local-api, трей)"
+    },
+    {
+      "path": "apps/desktop/src/main/local-api.ts",
+      "role": "Локальний loopback HTTP-сервер для розширення браузера, CLI-автоматизації та MCP HTTP-транспорту"
+    },
+    {
+      "path": "apps/desktop/src/main/mcp/server.ts",
+      "role": "Реєстрація MCP-інструментів, ресурсів, URI-шаблонів і промптів на `@modelcontextprotocol/sdk`"
+    },
+    {
+      "path": "apps/desktop/src/main/lib/agent-chat-runner.ts",
+      "role": "Ядро виконання AI-агента, потокових відповідей, інструментів, скілів і бюджету контексту"
+    },
+    {
+      "path": "apps/api/src/server.ts",
+      "role": "Fastify 5 сервер з oRPC, OpenAPI, SSE та захищеним проксі зображень"
+    },
+    {
+      "path": "apps/cli/src/index.ts",
+      "role": "Публічний API та транспортні адаптери автономного пакету `@vidbee/cli`"
+    },
+    {
+      "path": "packages/downloader-core/src/downloader-core.ts",
+      "role": "Спільна бібліотека конфігурації завантажень, форматів, обкладинок і субтитрів поверх yt-dlp"
+    },
+    {
+      "path": "packages/task-queue/src/index.ts",
+      "role": "Спільна черга задач зі скінченним автоматом (FSM), подіями та персистенцією"
+    },
+    {
+      "path": "packages/transcription/src/index.ts",
+      "role": "Публічний інтерфейс локальної транскрипції, підбору моделей та обробки субтитрів"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "Electron 43",
+      "React 19 + Vite 8",
+      "TanStack Router / Start",
+      "Fastify 5 + oRPC + SSE",
+      "SQLite (better-sqlite3) + Drizzle ORM",
+      "yt-dlp + FFmpeg",
+      "sherpa-onnx-node (Whisper / SenseVoice / Parakeet / Qwen3-ASR)",
+      "MCP SDK (@modelcontextprotocol/sdk)",
+      "pi-agent-core (AI-агент і SKILL.md)",
+      "WXT (Chrome / Firefox розширення)",
+      "Tailwind CSS 4 + Radix UI + Jotai"
+    ],
+    "runtimes": [
+      "Node.js 22.22.3"
+    ],
+    "packageManagers": [
+      "pnpm"
+    ],
+    "services": [
+      "Docker / Docker Compose (api + web)",
+      "Ollama / LM Studio або хмарні LLM-провайдери (опційно)"
+    ],
+    "envVars": [
+      {
+        "name": "VITE_GLITCHTIP_DSN",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "VITE_GLITCHTIP_ENVIRONMENT",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "SENTRY_URL",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "SENTRY_ORG",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "SENTRY_PROJECT",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "SENTRY_AUTH_TOKEN",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "VIDBEE_API_PORT",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "VIDBEE_WEB_PORT",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "VIDBEE_DOWNLOAD_DIR_HOST",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "VIDBEE_ALLOWED_HOSTS",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

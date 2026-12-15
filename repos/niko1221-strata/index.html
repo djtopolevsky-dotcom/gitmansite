@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Niko1221/Strata — опис функцій і архітектури</title>
+  <meta name="description" content="Гібридний C++20 GPU+CPU+SSD MoE інференс-рушій (NVIDIA CUDA, AMD HIP, Intel Arc SYCL, Apple Metal), OpenAI/Anthropic-сумісний API-сервер, подвійна інтеграція MCP та десктоп-додаток Tauri 2 + Node.js із вбудованим агентом DeepSeek Harness, когнітивною пам&#39;яттю й візуальним браузером" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="Niko1221/Strata — опис функцій і архітектури" />
+  <meta property="og:description" content="Гібридний C++20 GPU+CPU+SSD MoE інференс-рушій (NVIDIA CUDA, AMD HIP, Intel Arc SYCL, Apple Metal), OpenAI/Anthropic-сумісний API-сервер, подвійна інтеграція MCP та десктоп-додаток Tauri 2 + Node.js із вбудованим агентом DeepSeek Harness, когнітивною пам&#39;яттю й візуальним браузером" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/niko1221-strata/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/niko1221-strata/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Niko1221/Strata — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Гібридний C++20 GPU+CPU+SSD MoE інференс-рушій (NVIDIA CUDA, AMD HIP, Intel Arc SYCL, Apple Metal), OpenAI/Anthropic-сумісний API-сервер, подвійна інтеграція MCP та десктоп-додаток Tauri 2 + Node.js із вбудованим агентом DeepSeek Harness, когнітивною пам&#39;яттю й візуальним браузером" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Локальний інференс-рушій MoE LLM і десктоп-платформа для AI-агентів</span></div>
+      <h1>Niko1221/Strata</h1>
+      <p class="lead">Гібридний C++20 GPU+CPU+SSD MoE інференс-рушій (NVIDIA CUDA, AMD HIP, Intel Arc SYCL, Apple Metal), OpenAI/Anthropic-сумісний API-сервер, подвійна інтеграція MCP та десктоп-додаток Tauri 2 + Node.js із вбудованим агентом DeepSeek Harness, когнітивною пам&#39;яттю й візуальним браузером</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">C++</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 63 868</span>
+        <span class="badge">Гілка: main @ a88dd18</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/Niko1221/Strata" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (16)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>`Niko1221/Strata` (MIT, 63 868 ★, App v0.2.31, Engine v0.1.80 у `engine/CMakeLists.txt`) дозволяє запускати великі MoE-моделі (зокрема Qwen3.8-Flash-Next із 24 576 експертами, де на токен активні 10; Qwen4-35B-A3B; Tencent Hy4-Flash; Qwen3.6-35B-A3B / Ornith-1.5-35B-A3B; Inkling 2 Mini) на споживчих GPU із 4–24 GiB VRAM. Архітектура поєднує трирівневе розміщення пам&#39;яті (VRAM для attention/DeltaNet-міксерів, роутерів, KV-кешу та адаптивного гарячого кешу експертів ~700 експертів/ГБ; RAM для всіх закріплених експертів із обчисленням промахів на CPU паралельно з GPU; SSD для 28.8 ГБ n-gram таблиці), спекулятивне декодування MTP і prompt-lookup, OpenAI/Anthropic-сумісний API-сервер для підключення Claude Code, Codex CLI, OpenCode, Hermes Agent чи OpenClaw, двосторонній MCP та кросплатформний десктоп-інтерфейс на Tauri 2 + React 19 + Node.js ≥24.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники, які підключають локальні моделі до coding-агентів Claude Code, Codex CLI, OpenCode, oh-my-pi, Hermes Agent та OpenClaw</li>
+            <li>Власники споживчих GPU NVIDIA (CUDA), AMD (ROCm/HIP), Intel Arc (SYCL) та Apple Silicon (Metal) з 4–24 GiB VRAM</li>
+            <li>Інженери та дослідники локального MoE-інференсу, спекулятивного декодування й гібридного GPU+CPU+SSD виконання</li>
+            <li>Користувачі, яким потрібен автономний one-click десктоп-додаток з AI-чатом, агентним браузером, когнітивною пам&#39;яттю та TimeSkip</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#llm-inference</span><span class="tag">#moe</span><span class="tag">#cuda</span><span class="tag">#rocm-hip</span><span class="tag">#sycl</span><span class="tag">#metal</span><span class="tag">#speculative-decoding</span><span class="tag">#mcp</span><span class="tag">#anthropic-api</span><span class="tag">#openai-api</span><span class="tag">#tauri</span><span class="tag">#ai-agents</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Гібридний GPU + CPU + SSD інференс великих MoE-моделей на споживчому залізі</h3>
+              </div>
+              <p>Розподіляє ваги, KV-кеш, гарячі експерти й n-gram таблиці між VRAM, оперативною пам&#39;яттю та SSD на всіх чотирьох апаратних бекендах.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> У VRAM тримаються attention/DeltaNet-міксери, роутери, спільні експерти, KV-кеш, MTP draft-шар і адаптивний гарячий кеш експертів (~700 експертів на ГБ); системна RAM зберігає всі закріплені експерти та обчислює кеш-промахи на CPU (AVX-512, AVX2, NEON, ggml) паралельно з GPU (`engine/src/core/concurrent_main.cpp`), а SSD стримить 28.8 ГБ n-gram таблицю через кеш ОС (`docs/HOW_IT_WORKS.md`). Єдина система збірки CMake (`engine/CMakeLists.txt`, `engine/CMakePresets.json`) охоплює NVIDIA CUDA (`sm_80+`), AMD HIP (RDNA2/3/4 wave32, сумісність із `gfx906` wave64 та Strix Halo), Intel Arc SYCL (`engine/sycl/CMakeLists.txt`, `engine/sycl/serve/server_intel.py`), Apple Metal (`engine/metal/CMakeLists.txt`) та multi-GPU expert-parallel топології (`engine/src/mgpu/topo_main.cpp`).</div>
+              <ul class="clean-list">
+                <li>Адаптивний гарячий кеш експертів (~700 експертів/ГБ VRAM) і паралельне обчислення промахів на CPU</li>
+                <li>Кросапаратна підтримка: NVIDIA CUDA, AMD ROCm/HIP, Intel Arc SYCL та Apple Metal з єдиної бази коду</li>
+                <li>Підтримка multi-GPU expert-parallel запуску (`engine/src/mgpu/topo_main.cpp`)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/docs/HOW_IT_WORKS.md" target="_blank" rel="noreferrer">docs/HOW_IT_WORKS.md</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/CMakeLists.txt" target="_blank" rel="noreferrer">engine/CMakeLists.txt</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/CMakePresets.json" target="_blank" rel="noreferrer">engine/CMakePresets.json</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/src/core/concurrent_main.cpp" target="_blank" rel="noreferrer">engine/src/core/concurrent_main.cpp</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/src/mgpu/topo_main.cpp" target="_blank" rel="noreferrer">engine/src/mgpu/topo_main.cpp</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/metal/CMakeLists.txt" target="_blank" rel="noreferrer">engine/metal/CMakeLists.txt</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/sycl/CMakeLists.txt" target="_blank" rel="noreferrer">engine/sycl/CMakeLists.txt</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/sycl/serve/server_intel.py" target="_blank" rel="noreferrer">engine/sycl/serve/server_intel.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Спекулятивне декодування (MTP + Prompt Lookup) і швидкий prefill довгого контексту</h3>
+              </div>
+              <p>Поєднує вбудовану MTP draft-голову та адаптивний пошук по префіксу/суфіксу для прискорення генерації й обробки довгих промптів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> За стратегією «Guess, then check» (`docs/HOW_IT_WORKS.md`) вбудований MTP draft-шар передбачає до 3 токенів наперед (у середньому 2.4–3.2 токена за прохід, прискорення 1.6–1.8×), а адаптивний модуль prompt lookup (`engine/src/spec/draft_policy.cpp`, `engine/src/spec/suffix_drafter.cpp`) для задач редагування коду пропонує до 5 токенів (+6–11% до швидкості), які перевіряються за один прохід моделі. Довгий контекст під час prefill розбивається на чанки до 8 192 токенів зі швидкістю понад 1 000 tok/s та одночасним PCIe-стримінгом експертів наступного шару.</div>
+              <ul class="clean-list">
+                <li>MTP draft-передбачення до 3 токенів (2.4–3.2 токена/прохід, 1.6–1.8× прискорення)</li>
+                <li>Адаптивний prompt-lookup (`suffix_drafter.cpp`) до 5 токенів на сценаріях редагування коду</li>
+                <li>Chunked prefill до 8 192 токенів зі швидкістю &gt;1 000 tok/s і конвеєрним PCIe-стримінгом</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/docs/HOW_IT_WORKS.md" target="_blank" rel="noreferrer">docs/HOW_IT_WORKS.md</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/src/spec/draft_policy.cpp" target="_blank" rel="noreferrer">engine/src/spec/draft_policy.cpp</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/src/spec/suffix_drafter.cpp" target="_blank" rel="noreferrer">engine/src/spec/suffix_drafter.cpp</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/src/core/concurrent_main.cpp" target="_blank" rel="noreferrer">engine/src/core/concurrent_main.cpp</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">OpenAI- та Anthropic-сумісний API-сервер і CLI `strata launch` / `strata connect`</h3>
+              </div>
+              <p>Експонує локальні моделі за стандартами OpenAI та Anthropic API для безшовного підключення зовнішніх coding-агентів і термінального керування.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Python-сервер (`terminal/serve/server.py`) із модулями підтримки Anthropic Messages API (`terminal/serve/server_parts/anthropic_api.py`), вебінтерфейсу (`terminal/serve/frontend.py`) та телеметрії теплоти експертів (`terminal/serve/expert_heat.py`) приймає запити від Claude Code, Codex CLI, OpenCode, oh-my-pi, pi.dev, Hermes Agent та OpenClaw. Термінальний клієнт (`terminal/strata.py`, `terminal/strata_cli/cli.py`, `terminal/strata_cli/monitor.py`, `terminal/strata_cli/connections.py`) забезпечує запуск (`strata launch`), моніторинг у реальному часі та налаштування інтеграцій (`strata connect`).</div>
+              <ul class="clean-list">
+                <li>Повна сумісність із протоколами OpenAI та Anthropic API для Claude Code, Codex CLI й OpenCode</li>
+                <li>Живий моніторинг активності та «теплоти» кешу експертів (`expert_heat.py`, `monitor.py`)</li>
+                <li>Швидке підключення агентів командами `strata launch` і `strata connect`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/strata.py" target="_blank" rel="noreferrer">terminal/strata.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/setup.py" target="_blank" rel="noreferrer">terminal/setup.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/strata_cli/cli.py" target="_blank" rel="noreferrer">terminal/strata_cli/cli.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/strata_cli/monitor.py" target="_blank" rel="noreferrer">terminal/strata_cli/monitor.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/strata_cli/connections.py" target="_blank" rel="noreferrer">terminal/strata_cli/connections.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/serve/server.py" target="_blank" rel="noreferrer">terminal/serve/server.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/serve/server_parts/anthropic_api.py" target="_blank" rel="noreferrer">terminal/serve/server_parts/anthropic_api.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/serve/frontend.py" target="_blank" rel="noreferrer">terminal/serve/frontend.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/serve/expert_heat.py" target="_blank" rel="noreferrer">terminal/serve/expert_heat.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Десктоп-додаток Tauri 2 + Node.js хост із DeepSeek Harness, когнітивною пам&#39;яттю й візуальним браузером</h3>
+              </div>
+              <p>Поєднує нативну оболонку Tauri 2, zero-dependency Node.js ≥24 бекенд та React 19 UI із вбудованим агентним середовищем і TimeSkip.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Тонкий Rust-процес Tauri 2 (`app/desktop/src-tauri/Cargo.toml`, `app/desktop/src-tauri/src/main.rs`, `app/desktop/src-tauri/src/updater.rs`) гарантує single-instance запуск, коректне завершення дочірніх процесів на Windows через Job Object (kill-on-close), роботу в треї та автооновлення. Він піднімає бекенд на чистому Node.js ≥24 (`app/host/package.json`, `app/host/server/index.mjs`) та інтерфейс React 19 / Vite 6 (`app/host/src/app/App.tsx`). Усередині хоста працюють агентний цикл DeepSeek Harness (`app/host/server/agent/agent-bridge.mjs`, `app/host/server/agent/harness-runtime.mjs`), довготривала когнітивна пам&#39;ять (`app/host/server/cognitive-memory.mjs`, `app/host/server/agent/strata-memory-mcp.mjs`), візуальний браузер (`app/host/server/visual-browser.mjs`, `app/host/server/agent/visual-browser-mcp.mjs`), розгалуження й порівняння діалогів TimeSkip, скіли та генерація зображень.</div>
+              <ul class="clean-list">
+                <li>Захищений життєвий цикл у Tauri 2 (single-instance, Windows Job Object kill-on-close, системний трей)</li>
+                <li>Вбудований агент DeepSeek Harness із когнітивною пам&#39;яттю та візуальним браузером через MCP</li>
+                <li>Zero-runtime-dependency Node.js ≥24 сервер та інтерфейс React 19 з KaTeX, PrismJS, PDF.js і TimeSkip</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/desktop/src-tauri/Cargo.toml" target="_blank" rel="noreferrer">app/desktop/src-tauri/Cargo.toml</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/desktop/src-tauri/src/main.rs" target="_blank" rel="noreferrer">app/desktop/src-tauri/src/main.rs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/desktop/src-tauri/src/updater.rs" target="_blank" rel="noreferrer">app/desktop/src-tauri/src/updater.rs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/package.json" target="_blank" rel="noreferrer">app/host/package.json</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/index.mjs" target="_blank" rel="noreferrer">app/host/server/index.mjs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/agent/agent-bridge.mjs" target="_blank" rel="noreferrer">app/host/server/agent/agent-bridge.mjs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/agent/harness-runtime.mjs" target="_blank" rel="noreferrer">app/host/server/agent/harness-runtime.mjs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/agent/strata-memory-mcp.mjs" target="_blank" rel="noreferrer">app/host/server/agent/strata-memory-mcp.mjs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/agent/visual-browser-mcp.mjs" target="_blank" rel="noreferrer">app/host/server/agent/visual-browser-mcp.mjs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/cognitive-memory.mjs" target="_blank" rel="noreferrer">app/host/server/cognitive-memory.mjs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/visual-browser.mjs" target="_blank" rel="noreferrer">app/host/server/visual-browser.mjs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/src/app/App.tsx" target="_blank" rel="noreferrer">app/host/src/app/App.tsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Подвійна архітектура MCP: керування Strata ззовні та виклик зовнішніх MCP-інструментів із чату</h3>
+              </div>
+              <p>Працює одночасно як MCP-сервер для зовнішніх AI-асистентів і як MCP-клієнт для локальних моделей у власному чаті.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль `terminal/tools/strata_mcp.py` реалізує stdio MCP-сервер на стандартній бібліотеці Python (`docs/MCP_SERVER.md`), через який зовнішні клієнти (Claude Code, Cursor, Codex, VS Code) можуть встановлювати компоненти, запускати, зупиняти, перевіряти стан та бенчмаркати Strata. У зворотному напрямку `terminal/serve/mcp.py` інтегрує зовнішні MCP-сервери в локальний сервер інференсу, дозволяючи чату Strata викликати зовнішні інструменти.</div>
+              <ul class="clean-list">
+                <li>Stdio MCP-сервер без сторонніх Python-залежностей для керування сервером Strata</li>
+                <li>Підтримка виклику зовнішніх MCP-інструментів локальними моделями (`terminal/serve/mcp.py`)</li>
+                <li>Швидка інтеграція з Claude Code, Cursor, Codex та VS Code за гайдом `docs/MCP_SERVER.md`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/docs/MCP_SERVER.md" target="_blank" rel="noreferrer">docs/MCP_SERVER.md</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/tools/strata_mcp.py" target="_blank" rel="noreferrer">terminal/tools/strata_mcp.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/serve/mcp.py" target="_blank" rel="noreferrer">terminal/serve/mcp.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Автотюнінг заліза, діагностика, вимір енергоспоживання, Docker і широка підтримка моделей</h3>
+              </div>
+              <p>Автоматично підлаштовує кеш експертів під наявні VRAM і RAM, моніторить енергію, відкриває тунелі Cloudflare і пакується в Docker.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Підсистема керування (`terminal/strata_control/autotune.py`, `doctor.py`, `components.py`) та нативний автотюнер хоста (`app/host/server/native-autotune.mjs`) профілюють залізо й обирають оптимальний баланс кешованих експертів; `app/host/server/energy-meter.mjs` відстежує енергоспоживання, а `app/host/server/cloudflare.mjs` забезпечує тунельований доступ. Документація й інсталяційні контури (`docs/INSTALL.md`, `docs/MODELS.md`, `docs/AMD_HIP.md`, `docs/INTEL_ARC.md`, `docs/MAC.md`, `docs/DOCKER.md`, `tools/docker/Dockerfile`) охоплюють Windows, Linux, macOS та моделі Qwen3.8-Flash-Next, Qwen4-35B-A3B, Tencent Hy4-Flash, Qwen3.6-35B-A3B / Ornith-1.5-35B-A3B та Inkling 2 Mini.</div>
+              <ul class="clean-list">
+                <li>Автоматичний підбір конфігурації під VRAM/RAM (`autotune.py`, `native-autotune.mjs`) та діагностика (`doctor.py`)</li>
+                <li>Вбудований лічильник енергоспоживання та опціональні Cloudflare-тунелі у десктоп-хості</li>
+                <li>Готові гайди й Dockerfile для кросплатформного та серверного розгортання</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/strata_control/autotune.py" target="_blank" rel="noreferrer">terminal/strata_control/autotune.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/strata_control/doctor.py" target="_blank" rel="noreferrer">terminal/strata_control/doctor.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/strata_control/components.py" target="_blank" rel="noreferrer">terminal/strata_control/components.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/native-autotune.mjs" target="_blank" rel="noreferrer">app/host/server/native-autotune.mjs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/energy-meter.mjs" target="_blank" rel="noreferrer">app/host/server/energy-meter.mjs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/cloudflare.mjs" target="_blank" rel="noreferrer">app/host/server/cloudflare.mjs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/docs/MODELS.md" target="_blank" rel="noreferrer">docs/MODELS.md</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/docs/INSTALL.md" target="_blank" rel="noreferrer">docs/INSTALL.md</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/docs/AMD_HIP.md" target="_blank" rel="noreferrer">docs/AMD_HIP.md</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/docs/INTEL_ARC.md" target="_blank" rel="noreferrer">docs/INTEL_ARC.md</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/docs/MAC.md" target="_blank" rel="noreferrer">docs/MAC.md</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/docs/DOCKER.md" target="_blank" rel="noreferrer">docs/DOCKER.md</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/tools/docker/Dockerfile" target="_blank" rel="noreferrer">tools/docker/Dockerfile</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Багатошарова платформа з нативного C++20/CMake MoE-рушія (`engine/`) із бекендами CUDA, HIP, SYCL і Metal, Python-шару CLI/керування/API/MCP (`terminal/`), та десктоп-контейнера на Tauri 2 (Rust) + Node.js ≥24 + React 19 (`app/`), які разом перетворюють споживчий ПК на локальний сервер для LLM- та coding-агентів.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/src/core/concurrent_main.cpp" target="_blank" rel="noreferrer">engine/src/core/concurrent_main.cpp</a></td><td>Основна точка входу нативного C++20 MoE-рушія з гібридним GPU+CPU+SSD виконанням</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/src/mgpu/topo_main.cpp" target="_blank" rel="noreferrer">engine/src/mgpu/topo_main.cpp</a></td><td>Точка входу multi-GPU рушія з expert-parallel топологією</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/strata.py" target="_blank" rel="noreferrer">terminal/strata.py</a></td><td>Головний термінальний запуск (`strata launch` / `strata connect`) і оркестрація компонентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/serve/server.py" target="_blank" rel="noreferrer">terminal/serve/server.py</a></td><td>Локальний HTTP-сервер інференсу з OpenAI та Anthropic API, вебінтерфейсом і телеметрією</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/tools/strata_mcp.py" target="_blank" rel="noreferrer">terminal/tools/strata_mcp.py</a></td><td>Stdio MCP-сервер на Python stdlib для керування Strata із зовнішніх агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/desktop/src-tauri/src/main.rs" target="_blank" rel="noreferrer">app/desktop/src-tauri/src/main.rs</a></td><td>Нативний Rust-раннер Tauri 2 з треєм, автооновленням і запуском Node-хоста</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/index.mjs" target="_blank" rel="noreferrer">app/host/server/index.mjs</a></td><td>Сервер-хост на Node.js ≥24 з агентним циклом DeepSeek Harness, пам&#39;яттю й тунелями</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/src/app/App.tsx" target="_blank" rel="noreferrer">app/host/src/app/App.tsx</a></td><td>Кореневий компонент React 19 UI для чату, TimeSkip, пам&#39;яті та браузерного агента</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>C++20 MoE Engine &amp; Multi-Backend (engine/)</strong>
+              <p style="margin-top:6px">Виконує attention/DeltaNet, маршрутизацію експертів, гібридний кеш VRAM/RAM/SSD і апаратні ядра CUDA, HIP, SYCL та Metal</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/CMakeLists.txt" target="_blank" rel="noreferrer">engine/CMakeLists.txt</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/CMakePresets.json" target="_blank" rel="noreferrer">engine/CMakePresets.json</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/src/core/concurrent_main.cpp" target="_blank" rel="noreferrer">engine/src/core/concurrent_main.cpp</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/metal/CMakeLists.txt" target="_blank" rel="noreferrer">engine/metal/CMakeLists.txt</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/sycl/CMakeLists.txt" target="_blank" rel="noreferrer">engine/sycl/CMakeLists.txt</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/sycl/serve/server_intel.py" target="_blank" rel="noreferrer">engine/sycl/serve/server_intel.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Speculative Decoding &amp; Multi-GPU (engine/src/spec, engine/src/mgpu)</strong>
+              <p style="margin-top:6px">Прискорює генерацію через MTP-голову та prompt-lookup і масштабує експертів на кілька GPU</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/docs/HOW_IT_WORKS.md" target="_blank" rel="noreferrer">docs/HOW_IT_WORKS.md</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/src/spec/draft_policy.cpp" target="_blank" rel="noreferrer">engine/src/spec/draft_policy.cpp</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/src/spec/suffix_drafter.cpp" target="_blank" rel="noreferrer">engine/src/spec/suffix_drafter.cpp</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/src/mgpu/topo_main.cpp" target="_blank" rel="noreferrer">engine/src/mgpu/topo_main.cpp</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Terminal CLI, Control &amp; Dual-Protocol API Server (terminal/)</strong>
+              <p style="margin-top:6px">Керує встановленням, автотюнінгом, діагностикою та експонує OpenAI/Anthropic-сумісний API і моніторинг</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/strata.py" target="_blank" rel="noreferrer">terminal/strata.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/setup.py" target="_blank" rel="noreferrer">terminal/setup.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/strata_cli/cli.py" target="_blank" rel="noreferrer">terminal/strata_cli/cli.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/strata_cli/monitor.py" target="_blank" rel="noreferrer">terminal/strata_cli/monitor.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/strata_cli/connections.py" target="_blank" rel="noreferrer">terminal/strata_cli/connections.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/strata_control/autotune.py" target="_blank" rel="noreferrer">terminal/strata_control/autotune.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/strata_control/doctor.py" target="_blank" rel="noreferrer">terminal/strata_control/doctor.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/strata_control/components.py" target="_blank" rel="noreferrer">terminal/strata_control/components.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/serve/server.py" target="_blank" rel="noreferrer">terminal/serve/server.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/serve/server_parts/anthropic_api.py" target="_blank" rel="noreferrer">terminal/serve/server_parts/anthropic_api.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/serve/frontend.py" target="_blank" rel="noreferrer">terminal/serve/frontend.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/serve/expert_heat.py" target="_blank" rel="noreferrer">terminal/serve/expert_heat.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Tauri 2 Desktop &amp; Node.js Agent Host (app/)</strong>
+              <p style="margin-top:6px">Надає one-click десктоп-інтерфейс, DeepSeek Harness агента, когнітивну пам&#39;ять, візуальний браузер, автотюнінг і енергометрію</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/desktop/src-tauri/Cargo.toml" target="_blank" rel="noreferrer">app/desktop/src-tauri/Cargo.toml</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/desktop/src-tauri/src/main.rs" target="_blank" rel="noreferrer">app/desktop/src-tauri/src/main.rs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/desktop/src-tauri/src/updater.rs" target="_blank" rel="noreferrer">app/desktop/src-tauri/src/updater.rs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/package.json" target="_blank" rel="noreferrer">app/host/package.json</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/index.mjs" target="_blank" rel="noreferrer">app/host/server/index.mjs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/agent/agent-bridge.mjs" target="_blank" rel="noreferrer">app/host/server/agent/agent-bridge.mjs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/agent/harness-runtime.mjs" target="_blank" rel="noreferrer">app/host/server/agent/harness-runtime.mjs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/cognitive-memory.mjs" target="_blank" rel="noreferrer">app/host/server/cognitive-memory.mjs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/visual-browser.mjs" target="_blank" rel="noreferrer">app/host/server/visual-browser.mjs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/native-autotune.mjs" target="_blank" rel="noreferrer">app/host/server/native-autotune.mjs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/energy-meter.mjs" target="_blank" rel="noreferrer">app/host/server/energy-meter.mjs</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/src/app/App.tsx" target="_blank" rel="noreferrer">app/host/src/app/App.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Dual MCP &amp; Deployment/Docker</strong>
+              <p style="margin-top:6px">Забезпечує двосторонній обмін інструментами через MCP та контейнеризоване розгортання</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/docs/MCP_SERVER.md" target="_blank" rel="noreferrer">docs/MCP_SERVER.md</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/tools/strata_mcp.py" target="_blank" rel="noreferrer">terminal/tools/strata_mcp.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/serve/mcp.py" target="_blank" rel="noreferrer">terminal/serve/mcp.py</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/docs/DOCKER.md" target="_blank" rel="noreferrer">docs/DOCKER.md</a><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/tools/docker/Dockerfile" target="_blank" rel="noreferrer">tools/docker/Dockerfile</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач запускає сервіс через термінал (`terminal/strata.py` / `strata launch`) або десктоп-додаток Tauri 2 (`app/desktop/src-tauri/src/main.rs`), після чого автотюнер (`autotune.py` або `native-autotune.mjs`) визначає доступний обсяг VRAM, RAM і розподіл кешу експертів.</li>
+            <li>2. Зовнішній coding-агент (Claude Code, Codex CLI, OpenCode тощо) або інтерфейс `App.tsx` надсилає запит на OpenAI/Anthropic-сумісний сервер (`terminal/serve/server.py`, `anthropic_api.py`) або через Node-хост (`app/host/server/index.mjs`).</li>
+            <li>3. Нативний C++20 рушій (`concurrent_main.cpp`) виконує chunked prefill до 8 192 токенів зі стримінгом експертів по PCIe, а потім декодує токени: гарячі експерти й KV-кеш обслуговуються у VRAM, промахи рахуються на CPU в RAM, а n-gram таблиця підвантажується з SSD.</li>
+            <li>4. Паралельно спекулятивні модулі (`draft_policy.cpp`, `suffix_drafter.cpp`) генерують до 3 MTP-токенів або до 5 prompt-lookup токенів, які модель верифікує за один прохід.</li>
+            <li>5. За потреби агентний цикл (`agent-bridge.mjs`, `harness-runtime.mjs`) підключає когнітивну пам&#39;ять (`strata-memory-mcp.mjs`), візуальний браузер (`visual-browser-mcp.mjs`) і зовнішні MCP-сервери (`terminal/serve/mcp.py`), стрімячи фінальну відповідь у клієнт разом із телеметрією теплоти експертів та енергоспоживання.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Загальний огляд проєкту, підтримуваних моделей, CLI-команд та архітектури інсталяції</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/AGENTS.md" target="_blank" rel="noreferrer">AGENTS.md</a></td><td>Інструкції з розробки та структури компонентів репозиторію для AI-агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/docs/HOW_IT_WORKS.md" target="_blank" rel="noreferrer">docs/HOW_IT_WORKS.md</a></td><td>Детальний технічний розбір гібридного GPU+CPU+SSD MoE інференсу та спекулятивного декодування</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/docs/MCP_SERVER.md" target="_blank" rel="noreferrer">docs/MCP_SERVER.md</a></td><td>Посібник із підключення stdio MCP-сервера Strata до Claude Code, Cursor, Codex та VS Code</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/CMakeLists.txt" target="_blank" rel="noreferrer">engine/CMakeLists.txt</a></td><td>Головна конфігурація збірки C++20 рушія (v0.1.80) для CUDA, HIP і супутніх цілей</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/src/core/concurrent_main.cpp" target="_blank" rel="noreferrer">engine/src/core/concurrent_main.cpp</a></td><td>Ядро конкурентного виконання GPU+CPU+SSD інференсу MoE-моделей</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/src/spec/draft_policy.cpp" target="_blank" rel="noreferrer">engine/src/spec/draft_policy.cpp</a></td><td>Політика вибору й комбінування стратегій спекулятивного декодування (MTP і prompt-lookup)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/src/spec/suffix_drafter.cpp" target="_blank" rel="noreferrer">engine/src/spec/suffix_drafter.cpp</a></td><td>Реалізація суфіксного / prompt-lookup драфтера для прискорення редагування коду</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/engine/src/mgpu/topo_main.cpp" target="_blank" rel="noreferrer">engine/src/mgpu/topo_main.cpp</a></td><td>Точка входу для multi-GPU розподіленого MoE-інференсу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/strata.py" target="_blank" rel="noreferrer">terminal/strata.py</a></td><td>Головний CLI-інтерфейс запуску й інтеграції (`strata launch`, `strata connect`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/serve/server.py" target="_blank" rel="noreferrer">terminal/serve/server.py</a></td><td>HTTP API-сервер інференсу з підтримкою OpenAI, Anthropic API, фронтенду й MCP-інструментів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/terminal/tools/strata_mcp.py" target="_blank" rel="noreferrer">terminal/tools/strata_mcp.py</a></td><td>Stdio MCP-сервер на стандартній бібліотеці Python для зовнішнього керування Strata</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/desktop/src-tauri/src/main.rs" target="_blank" rel="noreferrer">app/desktop/src-tauri/src/main.rs</a></td><td>Нативний Rust-носій Tauri 2 (single-instance, трей, Job Object на Windows, запуск хоста)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/server/index.mjs" target="_blank" rel="noreferrer">app/host/server/index.mjs</a></td><td>Zero-dependency Node.js ≥24 бекенд десктоп-додатка з DeepSeek Harness, пам&#39;яттю й браузером</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/app/host/src/app/App.tsx" target="_blank" rel="noreferrer">app/host/src/app/App.tsx</a></td><td>Фронтенд на React 19 / Vite 6 із рендерингом коду, формул, PDF і TimeSkip</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Niko1221/Strata/blob/a88dd186889428aff77f9c1d2ad24974d06e2957/tools/docker/Dockerfile" target="_blank" rel="noreferrer">tools/docker/Dockerfile</a></td><td>Конфігурація Docker-образу для відтворюваного серверного розгортання</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">C++20 (CMake, ggml, CUDA, AMD ROCm/HIP, Intel SYCL, Apple Metal)</span> <span class="badge badge-accent" style="margin:2px">Python 3 (CLI, API-сервер OpenAI/Anthropic, stdlib MCP)</span> <span class="badge badge-accent" style="margin:2px">Rust + Tauri 2 (нативна десктоп-оболонка)</span> <span class="badge badge-accent" style="margin:2px">Node.js ≥24 ESM (zero-dependency агентний хост)</span> <span class="badge badge-accent" style="margin:2px">React 19 + Vite 6 + TypeScript (KaTeX, PrismJS, PDF.js)</span> <span class="badge badge-accent" style="margin:2px">Docker</span></td></tr>
+                <tr><th>Рантайми</th><td><code>C++20 native binaries</code> <code>Python 3</code> <code>Node.js &gt;=24</code> <code>Rust / Tauri 2</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>CMake / Ninja</code> <code>pip</code> <code>npm</code> <code>Cargo</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">NVIDIA CUDA / AMD ROCm (HIP) / Intel Arc (SYCL) / Apple Metal</span> <span class="badge badge-sky" style="margin:2px">Cloudflare Tunnel (опційно)</span> <span class="badge badge-sky" style="margin:2px">Docker (опційно)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: Niko1221/Strata (main @ a88dd18)</span>
+      <span>Останній коміт: 14 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

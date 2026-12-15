@@ -1,0 +1,419 @@
+{
+  "slug": "asymptote-labs-agent-beacon",
+  "repo": {
+    "fullName": "Asymptote-Labs/agent-beacon",
+    "owner": "Asymptote-Labs",
+    "name": "agent-beacon",
+    "url": "https://github.com/Asymptote-Labs/agent-beacon",
+    "homepage": "https://beacon.sh",
+    "description": "The cross-harness, self-improving memory layer for AI agents. Join our community: https://discord.com/invite/zdNChS2fBu",
+    "language": "Go",
+    "license": "MIT",
+    "stars": 4492,
+    "topics": [
+      "agent-ai-cli",
+      "agent-harnesses",
+      "agent-security",
+      "browser-extension",
+      "ci",
+      "claude-code",
+      "cloud",
+      "codex",
+      "cursor",
+      "detection-engineering",
+      "jev",
+      "knowledge-base",
+      "memory",
+      "mobile-device-management",
+      "observability",
+      "security",
+      "security-information-and-event-management",
+      "security-tools",
+      "telemetry",
+      "traces"
+    ],
+    "defaultBranch": "main",
+    "commit": "f2b198d6314609e859c5e032df4ae4fda6b84621",
+    "pushedAt": "2026-12-15T11:11:55Z",
+    "analyzedAt": "2026-12-15T13:42:00.000Z"
+  },
+  "summary": {
+    "headline": "Кросхарнесний local-first шар пам'яті, OpenTelemetry-трасування та безпеки на Go і TypeScript (`beacon`): захоплює сесії 30+ локальних AI-агентів (Claude Code, Cursor, Codex, OpenCode, Cline, Antigravity CLI, Gemini CLI, Copilot CLI, Devin, Pi, Zed), браузерних чатів, CI, SDK і шлюзів, дистилює знання для майбутніх агентів через MCP та Agent Skills і форвардить події в SIEM",
+    "overview": "`Asymptote-Labs/agent-beacon` (MIT, 4 492 ★, Go 1.27, TypeScript / Node.js 22, SQLite `modernc.org/sqlite`, Bubble Tea TUI, OpenTelemetry Collector) реалізує ідею, що проблема, вирішена одним AI-агентом, не повинна вивчатися наступним з нуля. Beacon працює поверх 30+ агентних харнесів, фіксуючи промпти, відповіді, інструменти, команди, правки файлів, погодження, MCP-запити й токени у спільну OTel/JSONL схему (`~/.beacon/endpoint/logs/runtime.jsonl`). Історія досліджується локально через термінальний TUI `beacon traces`, захищений токеном дашборд `beacon endpoint dashboard` та пісочничні однофайлові HTML-лінзи трас (**Lenses**), а потім перетворюється на переносиму проєктну пам'ять (`beacon memory`, офлайн MCP `beacon mcp serve`, керований OAuth MCP `beacon mcp connect` і пакет Beacon Skills). Екосистема також охоплює браузерне розширення Chrome/Firefox, мережевий проксі `beacon-netd`, адаптер шлюзів `beacon-gateway`, `@asymptote/sdk` для JS/TS, кастомний OTel Collector із форвардингом у 10+ SIEM (Splunk, Sentinel, Datadog, Elastic, Wazuh, LogScale) і правила Detection Engineering (`rules/`).",
+    "category": "AI агенти",
+    "subcategory": "Кросхарнесний шар пам'яті, OpenTelemetry-трасування й безпеки для 30+ AI-агентів",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Розробники, які працюють одразу в кількох AI-інструментах (Claude Code, Cursor, Codex, OpenCode, Cline, Antigravity) і хочуть переносиму проєктну пам'ять без прив'язки до одного харнесу",
+      "Тімліди та інженери, що аналізують витрати токенів, дифи файлів і таймлайни підтверджень через TUI `beacon traces` і HTML-лінзи",
+      "Команди безпеки й Detection Engineering, яким потрібен аудит поведінки агентів, YAML-правила виявлення атак і експорт у Splunk / Sentinel / CrowdStrike LogScale / Datadog / Elastic / Wazuh",
+      "Платформні й DevOps-інженери, які інструментують CI-раннери (`beacon ci exec`), хмарних агентів, LLM-шлюзи LiteLLM/Envoy та JS/TS SDK"
+    ],
+    "tags": [
+      "agent-memory",
+      "observability",
+      "opentelemetry",
+      "mcp",
+      "agent-skills",
+      "go",
+      "siem",
+      "security",
+      "claude-code",
+      "cursor",
+      "codex",
+      "browser-extension"
+    ]
+  },
+  "features": [
+    {
+      "name": "Кросхарнесне захоплення 30+ локальних агентів, CI та хмарних агентів в одну OTel/JSONL модель",
+      "summary": "Збирає й нормалізує події виконання агентів незалежно від того, чи запущені вони локально в IDE/CLI, у CI чи в хмарі.",
+      "howItWorks": "Головний Go CLI (`cli/beacon/main.go`, `cmd/root.go`, `cmd/endpoint.go`, `endpoint_claude.go`, `endpoint_codex.go`, `endpoint_antigravity.go`, `ci.go`, `cloud.go`) та спеціалізований утилітарний раннер хуків `cli/beacon-hooks/` (`main.go`, `cmd/claude_transcripts.go`, `approval.go`) знімають сесії, промпти, відповіді, виклики інструментів, shell-команди, файлову активність, погодження, MCP-запити й споживання токенів із 30+ локальних харнесів (через OTLP, хуки, розширення або polling), CI-пайплайнів (`beacon ci exec`, GitHub Action `action.yml`) і хмарних агентів (Claude Code Cloud, Cursor Cloud, Devin Cloud) у єдиний потік JSONL.",
+      "files": [
+        "cli/beacon/main.go",
+        "cli/beacon/cmd/root.go",
+        "cli/beacon/cmd/endpoint.go",
+        "cli/beacon/cmd/endpoint_claude.go",
+        "cli/beacon/cmd/endpoint_codex.go",
+        "cli/beacon/cmd/endpoint_antigravity.go",
+        "cli/beacon/cmd/ci.go",
+        "cli/beacon/cmd/cloud.go",
+        "cli/beacon-hooks/main.go",
+        "cli/beacon-hooks/cmd/claude_transcripts.go",
+        "cli/beacon-hooks/cmd/approval.go",
+        "action.yml"
+      ],
+      "highlights": [
+        "Підтримка 30+ харнесів: Claude Code, Codex, Cursor, OpenCode, Cline, Gemini CLI, Copilot CLI, Antigravity CLI, Devin, Pi, Zed та ін.",
+        "Єдиний формат подій для локальних машин, GitHub Actions (`action.yml`) і хмарних середовищ",
+        "Зберігання сирого потоку у `~/.beacon/endpoint/logs/runtime.jsonl` без прив'язки до пропрієтарних форматів"
+      ]
+    },
+    {
+      "name": "Самовдосконалювана кросхарнесна пам'ять, локальний/хмарний MCP та Beacon Skills",
+      "summary": "Перетворює вдалі воркфлоу, виправлення та налагоджувальні маршрути зі старих сесій на переносимі знання для всіх агентів.",
+      "howItWorks": "Механізм навчання (`Run -> Capture -> Evaluate -> Extract -> Review -> Reuse`) реалізовано у модулях пам'яті (`cli/beacon/cmd/memory.go`, `memory_findings.go`, `memory_inject.go`), двома режимами MCP (`cli/beacon/cmd/mcp.go`, `mcp_connect.go`, `mcp_audit.go` — повністю локальним `beacon mcp serve` та хмарним OAuth `beacon-managed` без збереження токенів) та кросплатформним каталогом скілів `agent-skills/` (`beacon-memory-recall`, `beacon-memory-distill`, `beacon-memory-promote`, `beacon-session-handoff`, `beacon-lens-create`), що встановлюється як плагін або пакет для Claude Code, Codex, Cursor, Gemini CLI, Kimi, Kiro та Pi.",
+      "files": [
+        "cli/beacon/cmd/memory.go",
+        "cli/beacon/cmd/memory_findings.go",
+        "cli/beacon/cmd/memory_inject.go",
+        "cli/beacon/cmd/mcp.go",
+        "cli/beacon/cmd/mcp_connect.go",
+        "cli/beacon/cmd/mcp_audit.go",
+        "agent-skills/README.md",
+        "agent-skills/.claude-plugin/plugin.json",
+        "agent-skills/.codex-plugin/plugin.json",
+        "agent-skills/.cursor-plugin/plugin.json",
+        "agent-skills/skills/beacon-memory-recall/SKILL.md",
+        "agent-skills/skills/beacon-memory-distill/SKILL.md",
+        "agent-skills/skills/beacon-memory-promote/SKILL.md",
+        "agent-skills/skills/beacon-session-handoff/SKILL.md"
+      ],
+      "highlights": [
+        "Знання, здобуті в Claude Code чи Cursor, одразу доступні у Codex або OpenCode через MCP та Agent Skills",
+        "Окремі офлайн (`beacon mcp serve`) і хмарний OAuth (`beacon mcp connect`) сервери з реверсивним `disconnect`",
+        "Готові скіли для дистиляції уроків, промоції знань, стендапів і передачі сесій між агентами"
+      ]
+    },
+    {
+      "name": "Термінальний оглядач `beacon traces`, локальний дашборд та ізольовані HTML-лінзи трас",
+      "summary": "Візуалізує повні траси сесій у терміналі або браузері та дозволяє будувати кастомні пісочничні HTML-лінзи.",
+      "howItWorks": "Команда `beacon traces` (`cli/beacon/cmd/endpoint_traces.go`) на `Bubble Tea` надає локальний TUI-браузер сесій, подій, токенів і збереженого контенту, а `beacon endpoint dashboard` (`endpoint_dashboard_access.go`) піднімає локальний read-only вебдашборд із сесійним секретом у URL, щоб сусідні акаунти на спільній машині не мали доступу. Сторінки сесій підтримують **Lenses** (`cli/beacon/cmd/lenses.go`, `agent-skills/skills/beacon-lens-create/SKILL.md`) — однофайлові HTML-віджети (дифи змін, деталізація вартості токенів, безпековий огляд, таймлайн підтверджень), що відкриваються в ізольованому iframe без доступу до API Beacon і мережі.",
+      "files": [
+        "cli/beacon/cmd/endpoint_traces.go",
+        "cli/beacon/cmd/endpoint_dashboard_access.go",
+        "cli/beacon/cmd/lenses.go",
+        "agent-skills/skills/beacon-lens-create/SKILL.md"
+      ],
+      "highlights": [
+        "Повністю локальний TUI `beacon traces` на Bubble Tea та захищений токеном read-only вебдашборд",
+        "Пісочничні однофайлові HTML-лінзи (`beacon lenses spec/lint/preview/add`), які можуть писати самі агенти",
+        "Можливість системного вимкнення дашборду адміністраторами (`BEACON_DASHBOARD=disabled`)"
+      ]
+    },
+    {
+      "name": "Захоплення вебчатів, десктопних чатів, LLM-шлюзів та JS/TS SDK",
+      "summary": "Покриває агентні й LLM-взаємодії поза IDE: вебінтерфейси у браузері, десктоп-клієнти, API-шлюзи та програмні SDK.",
+      "howItWorks": "Кросбраузерне розширення Chrome і Firefox (`browser-extension/package.json`, `src/manifest.json`, `src/adapters/chatgpt.ts`, `claude.ts`, `gemini.ts`, `perplexity.ts`, `src/background/sw.ts`, `src/shared/otlp.ts`) перехоплює діалоги у Claude.ai, ChatGPT, Perplexity й Gemini та надсилає їх у локальний OTLP. Мережевий проксі `beacon-netd` (`netproxy/README.md`, `adapter/chatgpt/chatgpt.go`, `claude/claude.go`, `granola/granola.go`) фіксує трафік десктопних додатків на macOS і Windows; адаптер `beacon-gateway` (`gateway/README.md`, `cmd/beacon-gateway/main.go`, `deploy/litellm.yaml`, `deploy/envoy/envoy.yaml`) інтегрується з LiteLLM, Envoy/Istio та Portkey, а пакет `@asymptote/sdk` (`packages/asymptote-sdk-js/src/index.ts`) інструментує Anthropic, OpenAI, Claude Agent SDK і Vercel AI SDK.",
+      "files": [
+        "browser-extension/package.json",
+        "browser-extension/src/manifest.json",
+        "browser-extension/src/adapters/chatgpt.ts",
+        "browser-extension/src/adapters/claude.ts",
+        "browser-extension/src/adapters/gemini.ts",
+        "browser-extension/src/adapters/perplexity.ts",
+        "browser-extension/src/background/sw.ts",
+        "browser-extension/src/shared/otlp.ts",
+        "netproxy/README.md",
+        "netproxy/adapter/chatgpt/chatgpt.go",
+        "netproxy/adapter/claude/claude.go",
+        "netproxy/adapter/granola/granola.go",
+        "gateway/README.md",
+        "gateway/cmd/beacon-gateway/main.go",
+        "gateway/deploy/litellm.yaml",
+        "gateway/deploy/envoy/envoy.yaml",
+        "packages/asymptote-sdk-js/package.json",
+        "packages/asymptote-sdk-js/src/index.ts"
+      ],
+      "highlights": [
+        "Розширення Chrome/Firefox (esbuild + Playwright) для Claude.ai, ChatGPT, Gemini й Perplexity з ретрансляцією у локальний OTLP",
+        "Проксі `beacon-netd` для десктоп-клієнтів (включно з Granola) та `beacon-gateway` для LiteLLM / Envoy / Portkey",
+        "JS/TS SDK `@asymptote/sdk` з обгорткою `Observe.wrapClaudeAgentQuery()` і OpenLLMetry для Anthropic/OpenAI/Vercel AI SDK"
+      ]
+    },
+    {
+      "name": "Кастомний OpenTelemetry Collector, форвардинг у SIEM/хмару та правила Detection Engineering",
+      "summary": "Перетворює агентну телеметрію на корпоративний потік безпеки для провідних SIEM і перевіряє поведінку за YAML-правилами.",
+      "howItWorks": "Кастомна збірка OpenTelemetry Collector (`collector-builder/builder.yaml`, `exporter/beaconjsonexporter/exporter.go`, `falconhecexporter/exporter.go`) приймає OTLP, записує нормалізований локальний JSONL і підтримує експорт у Splunk HEC, CrowdStrike Falcon LogScale, Microsoft Sentinel, Rapid7 InsightIDR, Sumo Logic, Wazuh, AWS CloudWatch, Datadog, Elastic, S3, GCS або Beacon Cloud. Каталог `rules/` (`rules/agent-control/sandbox-escape-attempt.rule.yaml`, `rules/approval-abuse/approval-denied-command-executed-anyway.rule.yaml`) формалізує правила виявлення втечі з пісочниці, виконання відхилених команд, витоків секретів і несанкціонованої передачі облікових даних іншому агенту.",
+      "files": [
+        "collector-builder/builder.yaml",
+        "collector-builder/exporter/beaconjsonexporter/exporter.go",
+        "collector-builder/exporter/beaconjsonexporter/falconhecexporter/exporter.go",
+        "rules/agent-control/sandbox-escape-attempt.rule.yaml",
+        "rules/approval-abuse/approval-denied-command-executed-anyway.rule.yaml"
+      ],
+      "highlights": [
+        "Власні експортери OTel Collector (`beaconjsonexporter`, `falconhecexporter`) і готові контент-паки для 10+ SIEM",
+        "Декларативні YAML-правила виявлення атак на агентів, зловживання погодженнями й доступу до секретів",
+        "Гнучкі режими приватності хмарного форвардингу (Standard або Metadata-only)"
+      ]
+    },
+    {
+      "name": "Пісочнична верифікація `beacon-sandbox` та підписані пакети для macOS, Linux і Windows (MDM)",
+      "summary": "Автоматично тестує сценарії встановлення, хуків і безпеки у ізольованих середовищах та постачає підписані корпоративні інсталятори.",
+      "howItWorks": "Окремий Go-інструмент `beacon-sandbox/` (`cmd/beacon-sandbox/main.go`) перевіряє на реальних YAML-сценаріях установку, роботу сервісів, перехоплення хуків, відмови інструментів та отруєні MCP-сервери й коректність видалення. Постачання охоплює Homebrew на macOS, `.deb`/`.rpm` через `packaging/linux/install.sh` із GPG-підписом `checksums.txt.sig` і перевіркою provenance (`gh attestation verify`), Windows MSI (`BeaconEndpointAgent`) та неінтерактивні MDM- і CI-сценарії без примусового створення акаунту.",
+      "files": [
+        "beacon-sandbox/cmd/beacon-sandbox/main.go",
+        "packaging/linux/install.sh",
+        "docs/architecture/architecture.mdx",
+        "README.md"
+      ],
+      "highlights": [
+        "Вбудована інфраструктура верифікації `beacon-sandbox` для сценаріїв встановника, хуків і отруєних MCP",
+        "Криптографічно підписані релізи Linux (`checksums.txt.sig`) і GitHub build provenance attestation",
+        "Підтримка неінтерактивного MDM-розгортання на macOS, Linux і Windows"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Модульна платформа спостережуваності й пам'яті агентів із Go-монорепо (`cli/beacon`, `cli/beacon-hooks`, `netproxy`, `gateway`, `collector-builder`, `beacon-sandbox`), TypeScript-компонентів (`browser-extension`, `@asymptote/sdk`), бібліотеки YAML-правил безпеки (`rules/`) та пакета переносимих скілів (`agent-skills/`). Усі вхідні потоки збігаються в єдину нормалізовану OpenTelemetry/JSONL схему на кінцевій точці, з якої будуються TUI/веб-траси, HTML-лінзи, спільна пам'ять MCP і вихід у корпоративні SIEM.",
+    "entryPoints": [
+      {
+        "path": "cli/beacon/main.go",
+        "role": "Головна точка входу CLI `beacon` (endpoint, traces, dashboard, lenses, memory, mcp, ci)"
+      },
+      {
+        "path": "cli/beacon-hooks/main.go",
+        "role": "Швидкий Go-раннер хуків життєвого циклу для захоплення подій агентних CLI в реальному часі"
+      },
+      {
+        "path": "gateway/cmd/beacon-gateway/main.go",
+        "role": "Адаптер LLM-шлюзів (LiteLLM, Envoy, Istio, Portkey) для запису промптів, відповідей і токенів"
+      },
+      {
+        "path": "browser-extension/src/background/sw.ts",
+        "role": "Service worker розширення Chrome/Firefox для збору та передачі вебчатів у локальний OTLP"
+      },
+      {
+        "path": "packages/asymptote-sdk-js/src/index.ts",
+        "role": "Точка входу npm-пакета `@asymptote/sdk` для інструментації Anthropic, OpenAI, Claude Agent SDK і Vercel AI SDK"
+      },
+      {
+        "path": "beacon-sandbox/cmd/beacon-sandbox/main.go",
+        "role": "Раннер ізольованих пісочничних тестів інсталяції, хуків і стійкості Beacon"
+      },
+      {
+        "path": "action.yml",
+        "role": "GitHub Action для інструментації агентних завдань у CI (`beacon ci exec`)"
+      }
+    ],
+    "components": [
+      {
+        "name": "Beacon CLI, Traces TUI, Dashboard, Lenses & Local MCP",
+        "role": "Керує локальним агентом телеметрії, TUI на Bubble Tea, захищеним дашбордом, HTML-лінзами й MCP-сервером",
+        "files": [
+          "cli/beacon/go.mod",
+          "cli/beacon/main.go",
+          "cli/beacon/cmd/root.go",
+          "cli/beacon/cmd/endpoint.go",
+          "cli/beacon/cmd/endpoint_traces.go",
+          "cli/beacon/cmd/endpoint_dashboard_access.go",
+          "cli/beacon/cmd/lenses.go",
+          "cli/beacon/cmd/mcp.go"
+        ]
+      },
+      {
+        "name": "Cross-Harness Hooks, Browser Extension & Network Proxy",
+        "role": "Збирає активність із 30+ термінальних/IDE харнесів, вебчатів (Claude/ChatGPT/Gemini/Perplexity) і десктоп-клієнтів",
+        "files": [
+          "cli/beacon-hooks/main.go",
+          "cli/beacon-hooks/cmd/claude_transcripts.go",
+          "cli/beacon-hooks/cmd/approval.go",
+          "browser-extension/package.json",
+          "browser-extension/src/adapters/chatgpt.ts",
+          "browser-extension/src/adapters/claude.ts",
+          "netproxy/README.md",
+          "netproxy/adapter/claude/claude.go"
+        ]
+      },
+      {
+        "name": "Custom OTel Collector, Gateway & JS/TS SDK",
+        "role": "Приймає OTLP, інструментує LLM-шлюзи та SDK, записує JSONL і форвардить у SIEM та хмарні сховища",
+        "files": [
+          "collector-builder/builder.yaml",
+          "collector-builder/exporter/beaconjsonexporter/exporter.go",
+          "collector-builder/exporter/beaconjsonexporter/falconhecexporter/exporter.go",
+          "gateway/cmd/beacon-gateway/main.go",
+          "gateway/deploy/litellm.yaml",
+          "packages/asymptote-sdk-js/package.json",
+          "packages/asymptote-sdk-js/src/index.ts"
+        ]
+      },
+      {
+        "name": "Agent Skills & Cross-Harness Memory Loop",
+        "role": "Витягує уроки з трас, зберігає й інжектує спільну пам'ять між різними AI-харнесами",
+        "files": [
+          "cli/beacon/cmd/memory.go",
+          "cli/beacon/cmd/memory_findings.go",
+          "cli/beacon/cmd/memory_inject.go",
+          "agent-skills/README.md",
+          "agent-skills/skills/beacon-memory-recall/SKILL.md",
+          "agent-skills/skills/beacon-memory-distill/SKILL.md",
+          "agent-skills/skills/beacon-memory-promote/SKILL.md",
+          "agent-skills/skills/beacon-session-handoff/SKILL.md"
+        ]
+      },
+      {
+        "name": "Detection Engineering Rules, Sandbox Verifier & Packaging",
+        "role": "Описує YAML-правила безпеки агентів, проганяє E2E у `beacon-sandbox` та збирає підписані інсталятори",
+        "files": [
+          "rules/agent-control/sandbox-escape-attempt.rule.yaml",
+          "rules/approval-abuse/approval-denied-command-executed-anyway.rule.yaml",
+          "beacon-sandbox/cmd/beacon-sandbox/main.go",
+          "packaging/linux/install.sh",
+          "docs/architecture/architecture.mdx"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Джерела подій (хуки `cli/beacon-hooks`, OTLP від CLI/IDE-агентів, `browser-extension`, проксі `netproxy`, шлюз `beacon-gateway`, `@asymptote/sdk` або `beacon ci exec`) надсилають телеметрію виконання на локальний колектор.",
+      "2. Кастомний OpenTelemetry Collector (`collector-builder/`) із плагінами `beaconjsonexporter` нормалізує події сесій, інструментів, файлів, погоджень і токенів у єдину схему та пише в `~/.beacon/endpoint/logs/runtime.jsonl`.",
+      "3. Користувач або команда аналізує локальні траси в TUI (`beacon traces`), у read-only вебдашборді (`beacon endpoint dashboard`) чи крізь ізольовані HTML-лінзи (`lenses.go`), тоді як YAML-правила `rules/` виявляють аномалії безпеки.",
+      "4. Воркфлоу пам'яті (`beacon memory` і скіли `beacon-memory-distill` / `beacon-memory-promote`) оцінюють успішні патерни та виправлення помилок, роблячи їх доступними для майбутніх сесій у будь-якому харнесі через `beacon mcp serve`, `beacon mcp connect` або `beacon-memory-recall`.",
+      "5. За потреби корпоративної централізації потік паралельно або вибірково експортується у Splunk, Microsoft Sentinel, CrowdStrike LogScale, Datadog, Elastic, Wazuh, S3, GCS чи Beacon Cloud."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Повний опис платформи, матриця підтримки 30+ локальних/хмарних/браузерних агентів, SIEM-призначень та інсталяції"
+    },
+    {
+      "path": "cli/beacon/go.mod",
+      "role": "Конфігурація головного Go 1.27 модуля (Cobra CLI, Bubble Tea TUI, modernc.org/sqlite, cel-go)"
+    },
+    {
+      "path": "cli/beacon/main.go",
+      "role": "Точка входу основного CLI-бінарника `beacon`"
+    },
+    {
+      "path": "cli/beacon/cmd/endpoint.go",
+      "role": "Керування локальною кінцевою точкою збору, дашбордом і підключенням харнесів"
+    },
+    {
+      "path": "cli/beacon/cmd/endpoint_traces.go",
+      "role": "Інтерактивний термінальний оглядач трас `beacon traces` із часовою шкалою та витратами токенів"
+    },
+    {
+      "path": "cli/beacon/cmd/lenses.go",
+      "role": "Керування пісочничними однофайловими HTML-лінзами для візуалізації окремих трас"
+    },
+    {
+      "path": "cli/beacon/cmd/memory.go",
+      "role": "Команди екстракції, рев'ю та інжекції кросхарнесної пам'яті (`beacon memory`)"
+    },
+    {
+      "path": "cli/beacon/cmd/mcp.go",
+      "role": "Локальний та підключений MCP-сервери (`beacon mcp serve`, `beacon mcp connect`, аудит)"
+    },
+    {
+      "path": "cli/beacon-hooks/main.go",
+      "role": "Go-утиліта перехоплення хуків і транскриптів для CLI-агентів"
+    },
+    {
+      "path": "agent-skills/README.md",
+      "role": "Опис плагіна й набору переносимих скілів `Beacon Skills` для Claude Code, Codex, Cursor, Gemini, Kimi й Pi"
+    },
+    {
+      "path": "browser-extension/src/manifest.json",
+      "role": "Маніфест розширення Chrome/Firefox для локального OTLP-збору вебчатів"
+    },
+    {
+      "path": "netproxy/README.md",
+      "role": "Опис мережевого проксі `beacon-netd` для перехоплення десктопних AI-клієнтів на macOS і Windows"
+    },
+    {
+      "path": "gateway/cmd/beacon-gateway/main.go",
+      "role": "Шлюз телеметрії для LiteLLM, Envoy/Istio та Portkey"
+    },
+    {
+      "path": "packages/asymptote-sdk-js/src/index.ts",
+      "role": "TypeScript SDK `@asymptote/sdk` для інструментації викликів Anthropic, OpenAI, Claude Agent SDK та Vercel AI SDK"
+    },
+    {
+      "path": "collector-builder/exporter/beaconjsonexporter/exporter.go",
+      "role": "Кастомний експортер OpenTelemetry Collector для запису нормалізованих Beacon JSONL подій"
+    },
+    {
+      "path": "beacon-sandbox/cmd/beacon-sandbox/main.go",
+      "role": "Пісочничний тестовий раннер перевірки інсталятора, хуків, пересилання та безпеки"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Go 1.27 (Cobra CLI, Bubble Tea TUI, `modernc.org/sqlite`, OpenTelemetry Collector, `beacon-hooks`, `beacon-netd`, `beacon-gateway`)",
+      "TypeScript + Node.js 22 + esbuild (розширення Chrome/Firefox та `@asymptote/sdk`)",
+      "OpenTelemetry (OTLP) + JSONL + YAML Detection Engineering Rules",
+      "MCP (локальний `beacon mcp serve` та хмарний OAuth `beacon-managed`) + Agent Skills",
+      "Playwright + Vitest (тестування браузерного розширення)",
+      "GitHub Actions / Homebrew / `.deb` / `.rpm` / Windows MSI / Vector"
+    ],
+    "runtimes": [
+      "Go 1.27",
+      "Node.js >=22"
+    ],
+    "packageManagers": [
+      "Go modules",
+      "npm",
+      "Homebrew",
+      "apt / dnf"
+    ],
+    "services": [
+      "Локальний OpenTelemetry Collector + JSONL + SQLite (автономно за замовчуванням)",
+      "SIEM і сховища логів (Splunk, Sentinel, Datadog, Elastic, Wazuh, LogScale, S3, GCS — опційно)",
+      "Beacon Cloud (опційно)"
+    ],
+    "envVars": [
+      {
+        "name": "BEACON_TELEMETRY",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DO_NOT_TRACK",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "BEACON_DASHBOARD",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "BEACON_VERSION",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

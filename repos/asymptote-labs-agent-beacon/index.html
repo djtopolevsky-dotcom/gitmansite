@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Asymptote-Labs/agent-beacon — опис функцій і архітектури</title>
+  <meta name="description" content="Кросхарнесний local-first шар пам&#39;яті, OpenTelemetry-трасування та безпеки на Go і TypeScript (`beacon`): захоплює сесії 30+ локальних AI-агентів (Claude Code, Cursor, Codex, OpenCode, Cline, Antigravity CLI, Gemini CLI, Copilot CLI, Devin, Pi, Zed), браузерних чатів, CI, SDK і шлюзів, дистилює знання для майбутніх агентів через MCP та Agent Skills і форвардить події в SIEM" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="Asymptote-Labs/agent-beacon — опис функцій і архітектури" />
+  <meta property="og:description" content="Кросхарнесний local-first шар пам&#39;яті, OpenTelemetry-трасування та безпеки на Go і TypeScript (`beacon`): захоплює сесії 30+ локальних AI-агентів (Claude Code, Cursor, Codex, OpenCode, Cline, Antigravity CLI, Gemini CLI, Copilot CLI, Devin, Pi, Zed), браузерних чатів, CI, SDK і шлюзів, дистилює знання для майбутніх агентів через MCP та Agent Skills і форвардить події в SIEM" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/asymptote-labs-agent-beacon/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/asymptote-labs-agent-beacon/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Asymptote-Labs/agent-beacon — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Кросхарнесний local-first шар пам&#39;яті, OpenTelemetry-трасування та безпеки на Go і TypeScript (`beacon`): захоплює сесії 30+ локальних AI-агентів (Claude Code, Cursor, Codex, OpenCode, Cline, Antigravity CLI, Gemini CLI, Copilot CLI, Devin, Pi, Zed), браузерних чатів, CI, SDK і шлюзів, дистилює знання для майбутніх агентів через MCP та Agent Skills і форвардить події в SIEM" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Кросхарнесний шар пам&#39;яті, OpenTelemetry-трасування й безпеки для 30+ AI-агентів</span></div>
+      <h1>Asymptote-Labs/agent-beacon</h1>
+      <p class="lead">Кросхарнесний local-first шар пам&#39;яті, OpenTelemetry-трасування та безпеки на Go і TypeScript (`beacon`): захоплює сесії 30+ локальних AI-агентів (Claude Code, Cursor, Codex, OpenCode, Cline, Antigravity CLI, Gemini CLI, Copilot CLI, Devin, Pi, Zed), браузерних чатів, CI, SDK і шлюзів, дистилює знання для майбутніх агентів через MCP та Agent Skills і форвардить події в SIEM</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: The cross-harness, self-improving memory layer for AI agents. Join our community: https://discord.com/invite/zdNChS2fBu</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Go</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 4 492</span>
+        <span class="badge">Гілка: main @ f2b198d</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/Asymptote-Labs/agent-beacon" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://beacon.sh" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (16)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>`Asymptote-Labs/agent-beacon` (MIT, 4 492 ★, Go 1.27, TypeScript / Node.js 22, SQLite `modernc.org/sqlite`, Bubble Tea TUI, OpenTelemetry Collector) реалізує ідею, що проблема, вирішена одним AI-агентом, не повинна вивчатися наступним з нуля. Beacon працює поверх 30+ агентних харнесів, фіксуючи промпти, відповіді, інструменти, команди, правки файлів, погодження, MCP-запити й токени у спільну OTel/JSONL схему (`~/.beacon/endpoint/logs/runtime.jsonl`). Історія досліджується локально через термінальний TUI `beacon traces`, захищений токеном дашборд `beacon endpoint dashboard` та пісочничні однофайлові HTML-лінзи трас (**Lenses**), а потім перетворюється на переносиму проєктну пам&#39;ять (`beacon memory`, офлайн MCP `beacon mcp serve`, керований OAuth MCP `beacon mcp connect` і пакет Beacon Skills). Екосистема також охоплює браузерне розширення Chrome/Firefox, мережевий проксі `beacon-netd`, адаптер шлюзів `beacon-gateway`, `@asymptote/sdk` для JS/TS, кастомний OTel Collector із форвардингом у 10+ SIEM (Splunk, Sentinel, Datadog, Elastic, Wazuh, LogScale) і правила Detection Engineering (`rules/`).</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники, які працюють одразу в кількох AI-інструментах (Claude Code, Cursor, Codex, OpenCode, Cline, Antigravity) і хочуть переносиму проєктну пам&#39;ять без прив&#39;язки до одного харнесу</li>
+            <li>Тімліди та інженери, що аналізують витрати токенів, дифи файлів і таймлайни підтверджень через TUI `beacon traces` і HTML-лінзи</li>
+            <li>Команди безпеки й Detection Engineering, яким потрібен аудит поведінки агентів, YAML-правила виявлення атак і експорт у Splunk / Sentinel / CrowdStrike LogScale / Datadog / Elastic / Wazuh</li>
+            <li>Платформні й DevOps-інженери, які інструментують CI-раннери (`beacon ci exec`), хмарних агентів, LLM-шлюзи LiteLLM/Envoy та JS/TS SDK</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#agent-memory</span><span class="tag">#observability</span><span class="tag">#opentelemetry</span><span class="tag">#mcp</span><span class="tag">#agent-skills</span><span class="tag">#go</span><span class="tag">#siem</span><span class="tag">#security</span><span class="tag">#claude-code</span><span class="tag">#cursor</span><span class="tag">#codex</span><span class="tag">#browser-extension</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Кросхарнесне захоплення 30+ локальних агентів, CI та хмарних агентів в одну OTel/JSONL модель</h3>
+              </div>
+              <p>Збирає й нормалізує події виконання агентів незалежно від того, чи запущені вони локально в IDE/CLI, у CI чи в хмарі.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Головний Go CLI (`cli/beacon/main.go`, `cmd/root.go`, `cmd/endpoint.go`, `endpoint_claude.go`, `endpoint_codex.go`, `endpoint_antigravity.go`, `ci.go`, `cloud.go`) та спеціалізований утилітарний раннер хуків `cli/beacon-hooks/` (`main.go`, `cmd/claude_transcripts.go`, `approval.go`) знімають сесії, промпти, відповіді, виклики інструментів, shell-команди, файлову активність, погодження, MCP-запити й споживання токенів із 30+ локальних харнесів (через OTLP, хуки, розширення або polling), CI-пайплайнів (`beacon ci exec`, GitHub Action `action.yml`) і хмарних агентів (Claude Code Cloud, Cursor Cloud, Devin Cloud) у єдиний потік JSONL.</div>
+              <ul class="clean-list">
+                <li>Підтримка 30+ харнесів: Claude Code, Codex, Cursor, OpenCode, Cline, Gemini CLI, Copilot CLI, Antigravity CLI, Devin, Pi, Zed та ін.</li>
+                <li>Єдиний формат подій для локальних машин, GitHub Actions (`action.yml`) і хмарних середовищ</li>
+                <li>Зберігання сирого потоку у `~/.beacon/endpoint/logs/runtime.jsonl` без прив&#39;язки до пропрієтарних форматів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/main.go" target="_blank" rel="noreferrer">cli/beacon/main.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/root.go" target="_blank" rel="noreferrer">cli/beacon/cmd/root.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/endpoint.go" target="_blank" rel="noreferrer">cli/beacon/cmd/endpoint.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/endpoint_claude.go" target="_blank" rel="noreferrer">cli/beacon/cmd/endpoint_claude.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/endpoint_codex.go" target="_blank" rel="noreferrer">cli/beacon/cmd/endpoint_codex.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/endpoint_antigravity.go" target="_blank" rel="noreferrer">cli/beacon/cmd/endpoint_antigravity.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/ci.go" target="_blank" rel="noreferrer">cli/beacon/cmd/ci.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/cloud.go" target="_blank" rel="noreferrer">cli/beacon/cmd/cloud.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon-hooks/main.go" target="_blank" rel="noreferrer">cli/beacon-hooks/main.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon-hooks/cmd/claude_transcripts.go" target="_blank" rel="noreferrer">cli/beacon-hooks/cmd/claude_transcripts.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon-hooks/cmd/approval.go" target="_blank" rel="noreferrer">cli/beacon-hooks/cmd/approval.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/action.yml" target="_blank" rel="noreferrer">action.yml</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Самовдосконалювана кросхарнесна пам&#39;ять, локальний/хмарний MCP та Beacon Skills</h3>
+              </div>
+              <p>Перетворює вдалі воркфлоу, виправлення та налагоджувальні маршрути зі старих сесій на переносимі знання для всіх агентів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Механізм навчання (`Run -&gt; Capture -&gt; Evaluate -&gt; Extract -&gt; Review -&gt; Reuse`) реалізовано у модулях пам&#39;яті (`cli/beacon/cmd/memory.go`, `memory_findings.go`, `memory_inject.go`), двома режимами MCP (`cli/beacon/cmd/mcp.go`, `mcp_connect.go`, `mcp_audit.go` — повністю локальним `beacon mcp serve` та хмарним OAuth `beacon-managed` без збереження токенів) та кросплатформним каталогом скілів `agent-skills/` (`beacon-memory-recall`, `beacon-memory-distill`, `beacon-memory-promote`, `beacon-session-handoff`, `beacon-lens-create`), що встановлюється як плагін або пакет для Claude Code, Codex, Cursor, Gemini CLI, Kimi, Kiro та Pi.</div>
+              <ul class="clean-list">
+                <li>Знання, здобуті в Claude Code чи Cursor, одразу доступні у Codex або OpenCode через MCP та Agent Skills</li>
+                <li>Окремі офлайн (`beacon mcp serve`) і хмарний OAuth (`beacon mcp connect`) сервери з реверсивним `disconnect`</li>
+                <li>Готові скіли для дистиляції уроків, промоції знань, стендапів і передачі сесій між агентами</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/memory.go" target="_blank" rel="noreferrer">cli/beacon/cmd/memory.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/memory_findings.go" target="_blank" rel="noreferrer">cli/beacon/cmd/memory_findings.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/memory_inject.go" target="_blank" rel="noreferrer">cli/beacon/cmd/memory_inject.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/mcp.go" target="_blank" rel="noreferrer">cli/beacon/cmd/mcp.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/mcp_connect.go" target="_blank" rel="noreferrer">cli/beacon/cmd/mcp_connect.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/mcp_audit.go" target="_blank" rel="noreferrer">cli/beacon/cmd/mcp_audit.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/agent-skills/README.md" target="_blank" rel="noreferrer">agent-skills/README.md</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/agent-skills/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">agent-skills/.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/agent-skills/.codex-plugin/plugin.json" target="_blank" rel="noreferrer">agent-skills/.codex-plugin/plugin.json</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/agent-skills/.cursor-plugin/plugin.json" target="_blank" rel="noreferrer">agent-skills/.cursor-plugin/plugin.json</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/agent-skills/skills/beacon-memory-recall/SKILL.md" target="_blank" rel="noreferrer">agent-skills/skills/beacon-memory-recall/SKILL.md</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/agent-skills/skills/beacon-memory-distill/SKILL.md" target="_blank" rel="noreferrer">agent-skills/skills/beacon-memory-distill/SKILL.md</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/agent-skills/skills/beacon-memory-promote/SKILL.md" target="_blank" rel="noreferrer">agent-skills/skills/beacon-memory-promote/SKILL.md</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/agent-skills/skills/beacon-session-handoff/SKILL.md" target="_blank" rel="noreferrer">agent-skills/skills/beacon-session-handoff/SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Термінальний оглядач `beacon traces`, локальний дашборд та ізольовані HTML-лінзи трас</h3>
+              </div>
+              <p>Візуалізує повні траси сесій у терміналі або браузері та дозволяє будувати кастомні пісочничні HTML-лінзи.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Команда `beacon traces` (`cli/beacon/cmd/endpoint_traces.go`) на `Bubble Tea` надає локальний TUI-браузер сесій, подій, токенів і збереженого контенту, а `beacon endpoint dashboard` (`endpoint_dashboard_access.go`) піднімає локальний read-only вебдашборд із сесійним секретом у URL, щоб сусідні акаунти на спільній машині не мали доступу. Сторінки сесій підтримують **Lenses** (`cli/beacon/cmd/lenses.go`, `agent-skills/skills/beacon-lens-create/SKILL.md`) — однофайлові HTML-віджети (дифи змін, деталізація вартості токенів, безпековий огляд, таймлайн підтверджень), що відкриваються в ізольованому iframe без доступу до API Beacon і мережі.</div>
+              <ul class="clean-list">
+                <li>Повністю локальний TUI `beacon traces` на Bubble Tea та захищений токеном read-only вебдашборд</li>
+                <li>Пісочничні однофайлові HTML-лінзи (`beacon lenses spec/lint/preview/add`), які можуть писати самі агенти</li>
+                <li>Можливість системного вимкнення дашборду адміністраторами (`BEACON_DASHBOARD=disabled`)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/endpoint_traces.go" target="_blank" rel="noreferrer">cli/beacon/cmd/endpoint_traces.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/endpoint_dashboard_access.go" target="_blank" rel="noreferrer">cli/beacon/cmd/endpoint_dashboard_access.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/lenses.go" target="_blank" rel="noreferrer">cli/beacon/cmd/lenses.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/agent-skills/skills/beacon-lens-create/SKILL.md" target="_blank" rel="noreferrer">agent-skills/skills/beacon-lens-create/SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Захоплення вебчатів, десктопних чатів, LLM-шлюзів та JS/TS SDK</h3>
+              </div>
+              <p>Покриває агентні й LLM-взаємодії поза IDE: вебінтерфейси у браузері, десктоп-клієнти, API-шлюзи та програмні SDK.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Кросбраузерне розширення Chrome і Firefox (`browser-extension/package.json`, `src/manifest.json`, `src/adapters/chatgpt.ts`, `claude.ts`, `gemini.ts`, `perplexity.ts`, `src/background/sw.ts`, `src/shared/otlp.ts`) перехоплює діалоги у Claude.ai, ChatGPT, Perplexity й Gemini та надсилає їх у локальний OTLP. Мережевий проксі `beacon-netd` (`netproxy/README.md`, `adapter/chatgpt/chatgpt.go`, `claude/claude.go`, `granola/granola.go`) фіксує трафік десктопних додатків на macOS і Windows; адаптер `beacon-gateway` (`gateway/README.md`, `cmd/beacon-gateway/main.go`, `deploy/litellm.yaml`, `deploy/envoy/envoy.yaml`) інтегрується з LiteLLM, Envoy/Istio та Portkey, а пакет `@asymptote/sdk` (`packages/asymptote-sdk-js/src/index.ts`) інструментує Anthropic, OpenAI, Claude Agent SDK і Vercel AI SDK.</div>
+              <ul class="clean-list">
+                <li>Розширення Chrome/Firefox (esbuild + Playwright) для Claude.ai, ChatGPT, Gemini й Perplexity з ретрансляцією у локальний OTLP</li>
+                <li>Проксі `beacon-netd` для десктоп-клієнтів (включно з Granola) та `beacon-gateway` для LiteLLM / Envoy / Portkey</li>
+                <li>JS/TS SDK `@asymptote/sdk` з обгорткою `Observe.wrapClaudeAgentQuery()` і OpenLLMetry для Anthropic/OpenAI/Vercel AI SDK</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/browser-extension/package.json" target="_blank" rel="noreferrer">browser-extension/package.json</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/browser-extension/src/manifest.json" target="_blank" rel="noreferrer">browser-extension/src/manifest.json</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/browser-extension/src/adapters/chatgpt.ts" target="_blank" rel="noreferrer">browser-extension/src/adapters/chatgpt.ts</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/browser-extension/src/adapters/claude.ts" target="_blank" rel="noreferrer">browser-extension/src/adapters/claude.ts</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/browser-extension/src/adapters/gemini.ts" target="_blank" rel="noreferrer">browser-extension/src/adapters/gemini.ts</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/browser-extension/src/adapters/perplexity.ts" target="_blank" rel="noreferrer">browser-extension/src/adapters/perplexity.ts</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/browser-extension/src/background/sw.ts" target="_blank" rel="noreferrer">browser-extension/src/background/sw.ts</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/browser-extension/src/shared/otlp.ts" target="_blank" rel="noreferrer">browser-extension/src/shared/otlp.ts</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/netproxy/README.md" target="_blank" rel="noreferrer">netproxy/README.md</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/netproxy/adapter/chatgpt/chatgpt.go" target="_blank" rel="noreferrer">netproxy/adapter/chatgpt/chatgpt.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/netproxy/adapter/claude/claude.go" target="_blank" rel="noreferrer">netproxy/adapter/claude/claude.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/netproxy/adapter/granola/granola.go" target="_blank" rel="noreferrer">netproxy/adapter/granola/granola.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/gateway/README.md" target="_blank" rel="noreferrer">gateway/README.md</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/gateway/cmd/beacon-gateway/main.go" target="_blank" rel="noreferrer">gateway/cmd/beacon-gateway/main.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/gateway/deploy/litellm.yaml" target="_blank" rel="noreferrer">gateway/deploy/litellm.yaml</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/gateway/deploy/envoy/envoy.yaml" target="_blank" rel="noreferrer">gateway/deploy/envoy/envoy.yaml</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/packages/asymptote-sdk-js/package.json" target="_blank" rel="noreferrer">packages/asymptote-sdk-js/package.json</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/packages/asymptote-sdk-js/src/index.ts" target="_blank" rel="noreferrer">packages/asymptote-sdk-js/src/index.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Кастомний OpenTelemetry Collector, форвардинг у SIEM/хмару та правила Detection Engineering</h3>
+              </div>
+              <p>Перетворює агентну телеметрію на корпоративний потік безпеки для провідних SIEM і перевіряє поведінку за YAML-правилами.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Кастомна збірка OpenTelemetry Collector (`collector-builder/builder.yaml`, `exporter/beaconjsonexporter/exporter.go`, `falconhecexporter/exporter.go`) приймає OTLP, записує нормалізований локальний JSONL і підтримує експорт у Splunk HEC, CrowdStrike Falcon LogScale, Microsoft Sentinel, Rapid7 InsightIDR, Sumo Logic, Wazuh, AWS CloudWatch, Datadog, Elastic, S3, GCS або Beacon Cloud. Каталог `rules/` (`rules/agent-control/sandbox-escape-attempt.rule.yaml`, `rules/approval-abuse/approval-denied-command-executed-anyway.rule.yaml`) формалізує правила виявлення втечі з пісочниці, виконання відхилених команд, витоків секретів і несанкціонованої передачі облікових даних іншому агенту.</div>
+              <ul class="clean-list">
+                <li>Власні експортери OTel Collector (`beaconjsonexporter`, `falconhecexporter`) і готові контент-паки для 10+ SIEM</li>
+                <li>Декларативні YAML-правила виявлення атак на агентів, зловживання погодженнями й доступу до секретів</li>
+                <li>Гнучкі режими приватності хмарного форвардингу (Standard або Metadata-only)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/collector-builder/builder.yaml" target="_blank" rel="noreferrer">collector-builder/builder.yaml</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/collector-builder/exporter/beaconjsonexporter/exporter.go" target="_blank" rel="noreferrer">collector-builder/exporter/beaconjsonexporter/exporter.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/collector-builder/exporter/beaconjsonexporter/falconhecexporter/exporter.go" target="_blank" rel="noreferrer">collector-builder/exporter/beaconjsonexporter/falconhecexporter/exporter.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/rules/agent-control/sandbox-escape-attempt.rule.yaml" target="_blank" rel="noreferrer">rules/agent-control/sandbox-escape-attempt.rule.yaml</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/rules/approval-abuse/approval-denied-command-executed-anyway.rule.yaml" target="_blank" rel="noreferrer">rules/approval-abuse/approval-denied-command-executed-anyway.rule.yaml</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Пісочнична верифікація `beacon-sandbox` та підписані пакети для macOS, Linux і Windows (MDM)</h3>
+              </div>
+              <p>Автоматично тестує сценарії встановлення, хуків і безпеки у ізольованих середовищах та постачає підписані корпоративні інсталятори.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Окремий Go-інструмент `beacon-sandbox/` (`cmd/beacon-sandbox/main.go`) перевіряє на реальних YAML-сценаріях установку, роботу сервісів, перехоплення хуків, відмови інструментів та отруєні MCP-сервери й коректність видалення. Постачання охоплює Homebrew на macOS, `.deb`/`.rpm` через `packaging/linux/install.sh` із GPG-підписом `checksums.txt.sig` і перевіркою provenance (`gh attestation verify`), Windows MSI (`BeaconEndpointAgent`) та неінтерактивні MDM- і CI-сценарії без примусового створення акаунту.</div>
+              <ul class="clean-list">
+                <li>Вбудована інфраструктура верифікації `beacon-sandbox` для сценаріїв встановника, хуків і отруєних MCP</li>
+                <li>Криптографічно підписані релізи Linux (`checksums.txt.sig`) і GitHub build provenance attestation</li>
+                <li>Підтримка неінтерактивного MDM-розгортання на macOS, Linux і Windows</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/beacon-sandbox/cmd/beacon-sandbox/main.go" target="_blank" rel="noreferrer">beacon-sandbox/cmd/beacon-sandbox/main.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/packaging/linux/install.sh" target="_blank" rel="noreferrer">packaging/linux/install.sh</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/docs/architecture/architecture.mdx" target="_blank" rel="noreferrer">docs/architecture/architecture.mdx</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/README.md" target="_blank" rel="noreferrer">README.md</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Модульна платформа спостережуваності й пам&#39;яті агентів із Go-монорепо (`cli/beacon`, `cli/beacon-hooks`, `netproxy`, `gateway`, `collector-builder`, `beacon-sandbox`), TypeScript-компонентів (`browser-extension`, `@asymptote/sdk`), бібліотеки YAML-правил безпеки (`rules/`) та пакета переносимих скілів (`agent-skills/`). Усі вхідні потоки збігаються в єдину нормалізовану OpenTelemetry/JSONL схему на кінцевій точці, з якої будуються TUI/веб-траси, HTML-лінзи, спільна пам&#39;ять MCP і вихід у корпоративні SIEM.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/main.go" target="_blank" rel="noreferrer">cli/beacon/main.go</a></td><td>Головна точка входу CLI `beacon` (endpoint, traces, dashboard, lenses, memory, mcp, ci)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon-hooks/main.go" target="_blank" rel="noreferrer">cli/beacon-hooks/main.go</a></td><td>Швидкий Go-раннер хуків життєвого циклу для захоплення подій агентних CLI в реальному часі</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/gateway/cmd/beacon-gateway/main.go" target="_blank" rel="noreferrer">gateway/cmd/beacon-gateway/main.go</a></td><td>Адаптер LLM-шлюзів (LiteLLM, Envoy, Istio, Portkey) для запису промптів, відповідей і токенів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/browser-extension/src/background/sw.ts" target="_blank" rel="noreferrer">browser-extension/src/background/sw.ts</a></td><td>Service worker розширення Chrome/Firefox для збору та передачі вебчатів у локальний OTLP</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/packages/asymptote-sdk-js/src/index.ts" target="_blank" rel="noreferrer">packages/asymptote-sdk-js/src/index.ts</a></td><td>Точка входу npm-пакета `@asymptote/sdk` для інструментації Anthropic, OpenAI, Claude Agent SDK і Vercel AI SDK</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/beacon-sandbox/cmd/beacon-sandbox/main.go" target="_blank" rel="noreferrer">beacon-sandbox/cmd/beacon-sandbox/main.go</a></td><td>Раннер ізольованих пісочничних тестів інсталяції, хуків і стійкості Beacon</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/action.yml" target="_blank" rel="noreferrer">action.yml</a></td><td>GitHub Action для інструментації агентних завдань у CI (`beacon ci exec`)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Beacon CLI, Traces TUI, Dashboard, Lenses &amp; Local MCP</strong>
+              <p style="margin-top:6px">Керує локальним агентом телеметрії, TUI на Bubble Tea, захищеним дашбордом, HTML-лінзами й MCP-сервером</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/go.mod" target="_blank" rel="noreferrer">cli/beacon/go.mod</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/main.go" target="_blank" rel="noreferrer">cli/beacon/main.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/root.go" target="_blank" rel="noreferrer">cli/beacon/cmd/root.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/endpoint.go" target="_blank" rel="noreferrer">cli/beacon/cmd/endpoint.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/endpoint_traces.go" target="_blank" rel="noreferrer">cli/beacon/cmd/endpoint_traces.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/endpoint_dashboard_access.go" target="_blank" rel="noreferrer">cli/beacon/cmd/endpoint_dashboard_access.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/lenses.go" target="_blank" rel="noreferrer">cli/beacon/cmd/lenses.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/mcp.go" target="_blank" rel="noreferrer">cli/beacon/cmd/mcp.go</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Cross-Harness Hooks, Browser Extension &amp; Network Proxy</strong>
+              <p style="margin-top:6px">Збирає активність із 30+ термінальних/IDE харнесів, вебчатів (Claude/ChatGPT/Gemini/Perplexity) і десктоп-клієнтів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon-hooks/main.go" target="_blank" rel="noreferrer">cli/beacon-hooks/main.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon-hooks/cmd/claude_transcripts.go" target="_blank" rel="noreferrer">cli/beacon-hooks/cmd/claude_transcripts.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon-hooks/cmd/approval.go" target="_blank" rel="noreferrer">cli/beacon-hooks/cmd/approval.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/browser-extension/package.json" target="_blank" rel="noreferrer">browser-extension/package.json</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/browser-extension/src/adapters/chatgpt.ts" target="_blank" rel="noreferrer">browser-extension/src/adapters/chatgpt.ts</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/browser-extension/src/adapters/claude.ts" target="_blank" rel="noreferrer">browser-extension/src/adapters/claude.ts</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/netproxy/README.md" target="_blank" rel="noreferrer">netproxy/README.md</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/netproxy/adapter/claude/claude.go" target="_blank" rel="noreferrer">netproxy/adapter/claude/claude.go</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Custom OTel Collector, Gateway &amp; JS/TS SDK</strong>
+              <p style="margin-top:6px">Приймає OTLP, інструментує LLM-шлюзи та SDK, записує JSONL і форвардить у SIEM та хмарні сховища</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/collector-builder/builder.yaml" target="_blank" rel="noreferrer">collector-builder/builder.yaml</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/collector-builder/exporter/beaconjsonexporter/exporter.go" target="_blank" rel="noreferrer">collector-builder/exporter/beaconjsonexporter/exporter.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/collector-builder/exporter/beaconjsonexporter/falconhecexporter/exporter.go" target="_blank" rel="noreferrer">collector-builder/exporter/beaconjsonexporter/falconhecexporter/exporter.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/gateway/cmd/beacon-gateway/main.go" target="_blank" rel="noreferrer">gateway/cmd/beacon-gateway/main.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/gateway/deploy/litellm.yaml" target="_blank" rel="noreferrer">gateway/deploy/litellm.yaml</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/packages/asymptote-sdk-js/package.json" target="_blank" rel="noreferrer">packages/asymptote-sdk-js/package.json</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/packages/asymptote-sdk-js/src/index.ts" target="_blank" rel="noreferrer">packages/asymptote-sdk-js/src/index.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Agent Skills &amp; Cross-Harness Memory Loop</strong>
+              <p style="margin-top:6px">Витягує уроки з трас, зберігає й інжектує спільну пам&#39;ять між різними AI-харнесами</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/memory.go" target="_blank" rel="noreferrer">cli/beacon/cmd/memory.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/memory_findings.go" target="_blank" rel="noreferrer">cli/beacon/cmd/memory_findings.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/memory_inject.go" target="_blank" rel="noreferrer">cli/beacon/cmd/memory_inject.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/agent-skills/README.md" target="_blank" rel="noreferrer">agent-skills/README.md</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/agent-skills/skills/beacon-memory-recall/SKILL.md" target="_blank" rel="noreferrer">agent-skills/skills/beacon-memory-recall/SKILL.md</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/agent-skills/skills/beacon-memory-distill/SKILL.md" target="_blank" rel="noreferrer">agent-skills/skills/beacon-memory-distill/SKILL.md</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/agent-skills/skills/beacon-memory-promote/SKILL.md" target="_blank" rel="noreferrer">agent-skills/skills/beacon-memory-promote/SKILL.md</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/agent-skills/skills/beacon-session-handoff/SKILL.md" target="_blank" rel="noreferrer">agent-skills/skills/beacon-session-handoff/SKILL.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Detection Engineering Rules, Sandbox Verifier &amp; Packaging</strong>
+              <p style="margin-top:6px">Описує YAML-правила безпеки агентів, проганяє E2E у `beacon-sandbox` та збирає підписані інсталятори</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/rules/agent-control/sandbox-escape-attempt.rule.yaml" target="_blank" rel="noreferrer">rules/agent-control/sandbox-escape-attempt.rule.yaml</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/rules/approval-abuse/approval-denied-command-executed-anyway.rule.yaml" target="_blank" rel="noreferrer">rules/approval-abuse/approval-denied-command-executed-anyway.rule.yaml</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/beacon-sandbox/cmd/beacon-sandbox/main.go" target="_blank" rel="noreferrer">beacon-sandbox/cmd/beacon-sandbox/main.go</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/packaging/linux/install.sh" target="_blank" rel="noreferrer">packaging/linux/install.sh</a><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/docs/architecture/architecture.mdx" target="_blank" rel="noreferrer">docs/architecture/architecture.mdx</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Джерела подій (хуки `cli/beacon-hooks`, OTLP від CLI/IDE-агентів, `browser-extension`, проксі `netproxy`, шлюз `beacon-gateway`, `@asymptote/sdk` або `beacon ci exec`) надсилають телеметрію виконання на локальний колектор.</li>
+            <li>2. Кастомний OpenTelemetry Collector (`collector-builder/`) із плагінами `beaconjsonexporter` нормалізує події сесій, інструментів, файлів, погоджень і токенів у єдину схему та пише в `~/.beacon/endpoint/logs/runtime.jsonl`.</li>
+            <li>3. Користувач або команда аналізує локальні траси в TUI (`beacon traces`), у read-only вебдашборді (`beacon endpoint dashboard`) чи крізь ізольовані HTML-лінзи (`lenses.go`), тоді як YAML-правила `rules/` виявляють аномалії безпеки.</li>
+            <li>4. Воркфлоу пам&#39;яті (`beacon memory` і скіли `beacon-memory-distill` / `beacon-memory-promote`) оцінюють успішні патерни та виправлення помилок, роблячи їх доступними для майбутніх сесій у будь-якому харнесі через `beacon mcp serve`, `beacon mcp connect` або `beacon-memory-recall`.</li>
+            <li>5. За потреби корпоративної централізації потік паралельно або вибірково експортується у Splunk, Microsoft Sentinel, CrowdStrike LogScale, Datadog, Elastic, Wazuh, S3, GCS чи Beacon Cloud.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Повний опис платформи, матриця підтримки 30+ локальних/хмарних/браузерних агентів, SIEM-призначень та інсталяції</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/go.mod" target="_blank" rel="noreferrer">cli/beacon/go.mod</a></td><td>Конфігурація головного Go 1.27 модуля (Cobra CLI, Bubble Tea TUI, modernc.org/sqlite, cel-go)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/main.go" target="_blank" rel="noreferrer">cli/beacon/main.go</a></td><td>Точка входу основного CLI-бінарника `beacon`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/endpoint.go" target="_blank" rel="noreferrer">cli/beacon/cmd/endpoint.go</a></td><td>Керування локальною кінцевою точкою збору, дашбордом і підключенням харнесів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/endpoint_traces.go" target="_blank" rel="noreferrer">cli/beacon/cmd/endpoint_traces.go</a></td><td>Інтерактивний термінальний оглядач трас `beacon traces` із часовою шкалою та витратами токенів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/lenses.go" target="_blank" rel="noreferrer">cli/beacon/cmd/lenses.go</a></td><td>Керування пісочничними однофайловими HTML-лінзами для візуалізації окремих трас</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/memory.go" target="_blank" rel="noreferrer">cli/beacon/cmd/memory.go</a></td><td>Команди екстракції, рев&#39;ю та інжекції кросхарнесної пам&#39;яті (`beacon memory`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon/cmd/mcp.go" target="_blank" rel="noreferrer">cli/beacon/cmd/mcp.go</a></td><td>Локальний та підключений MCP-сервери (`beacon mcp serve`, `beacon mcp connect`, аудит)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/cli/beacon-hooks/main.go" target="_blank" rel="noreferrer">cli/beacon-hooks/main.go</a></td><td>Go-утиліта перехоплення хуків і транскриптів для CLI-агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/agent-skills/README.md" target="_blank" rel="noreferrer">agent-skills/README.md</a></td><td>Опис плагіна й набору переносимих скілів `Beacon Skills` для Claude Code, Codex, Cursor, Gemini, Kimi й Pi</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/browser-extension/src/manifest.json" target="_blank" rel="noreferrer">browser-extension/src/manifest.json</a></td><td>Маніфест розширення Chrome/Firefox для локального OTLP-збору вебчатів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/netproxy/README.md" target="_blank" rel="noreferrer">netproxy/README.md</a></td><td>Опис мережевого проксі `beacon-netd` для перехоплення десктопних AI-клієнтів на macOS і Windows</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/gateway/cmd/beacon-gateway/main.go" target="_blank" rel="noreferrer">gateway/cmd/beacon-gateway/main.go</a></td><td>Шлюз телеметрії для LiteLLM, Envoy/Istio та Portkey</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/packages/asymptote-sdk-js/src/index.ts" target="_blank" rel="noreferrer">packages/asymptote-sdk-js/src/index.ts</a></td><td>TypeScript SDK `@asymptote/sdk` для інструментації викликів Anthropic, OpenAI, Claude Agent SDK та Vercel AI SDK</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/collector-builder/exporter/beaconjsonexporter/exporter.go" target="_blank" rel="noreferrer">collector-builder/exporter/beaconjsonexporter/exporter.go</a></td><td>Кастомний експортер OpenTelemetry Collector для запису нормалізованих Beacon JSONL подій</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Asymptote-Labs/agent-beacon/blob/f2b198d6314609e859c5e032df4ae4fda6b84621/beacon-sandbox/cmd/beacon-sandbox/main.go" target="_blank" rel="noreferrer">beacon-sandbox/cmd/beacon-sandbox/main.go</a></td><td>Пісочничний тестовий раннер перевірки інсталятора, хуків, пересилання та безпеки</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Go 1.27 (Cobra CLI, Bubble Tea TUI, `modernc.org/sqlite`, OpenTelemetry Collector, `beacon-hooks`, `beacon-netd`, `beacon-gateway`)</span> <span class="badge badge-accent" style="margin:2px">TypeScript + Node.js 22 + esbuild (розширення Chrome/Firefox та `@asymptote/sdk`)</span> <span class="badge badge-accent" style="margin:2px">OpenTelemetry (OTLP) + JSONL + YAML Detection Engineering Rules</span> <span class="badge badge-accent" style="margin:2px">MCP (локальний `beacon mcp serve` та хмарний OAuth `beacon-managed`) + Agent Skills</span> <span class="badge badge-accent" style="margin:2px">Playwright + Vitest (тестування браузерного розширення)</span> <span class="badge badge-accent" style="margin:2px">GitHub Actions / Homebrew / `.deb` / `.rpm` / Windows MSI / Vector</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Go 1.27</code> <code>Node.js &gt;=22</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>Go modules</code> <code>npm</code> <code>Homebrew</code> <code>apt / dnf</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Локальний OpenTelemetry Collector + JSONL + SQLite (автономно за замовчуванням)</span> <span class="badge badge-sky" style="margin:2px">SIEM і сховища логів (Splunk, Sentinel, Datadog, Elastic, Wazuh, LogScale, S3, GCS — опційно)</span> <span class="badge badge-sky" style="margin:2px">Beacon Cloud (опційно)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>BEACON_TELEMETRY</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DO_NOT_TRACK</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>BEACON_DASHBOARD</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>BEACON_VERSION</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: Asymptote-Labs/agent-beacon (main @ f2b198d)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

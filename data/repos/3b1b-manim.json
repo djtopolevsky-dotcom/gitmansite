@@ -1,0 +1,348 @@
+{
+  "slug": "3b1b-manim",
+  "repo": {
+    "fullName": "3b1b/manim",
+    "owner": "3b1b",
+    "name": "manim",
+    "url": "https://github.com/3b1b/manim",
+    "homepage": null,
+    "description": "Animation engine for explanatory math videos",
+    "language": "Python",
+    "license": "MIT",
+    "stars": 97766,
+    "topics": [
+      "3b1b-videos",
+      "animation",
+      "explanatory-math-videos",
+      "python"
+    ],
+    "defaultBranch": "master",
+    "commit": "fafa083a4fb274bba9cabde0b6e2f50ba6da0622",
+    "pushedAt": "2026-09-09T16:23:48Z",
+    "analyzedAt": "2026-12-15T14:00:00Z"
+  },
+  "summary": {
+    "headline": "Оригінальний Python-рушій Гранта Сандерсона (3Blue1Brown) для програмування пояснювальних математичних відео з WebGPU/WGSL-рендерингом та інтерактивним IPython-середовищем.",
+    "overview": "ManimGL (v1.7.2) поєднує декларативний Python API для математичних сцен, Mobject-геометрії та анімацій із сучасним GPU-конвеєром на базі wgpu і WGSL-шейдерів, що замінив старіший OpenGL-стек. Користувач може рендерити відео напряму через FFmpeg у MP4/PNG, експортувати векторні об'єкти у SVG або працювати наживо у вікні GLFW/RenderCanvas із вбудованою IPython-консоллю (self.embed()) та прямим маніпулюванням об'єктами в InteractiveScene. Репозиторій є авторською гілкою 3Blue1Brown, окремою від спільнотного форку Manim Community Edition.",
+    "category": "Відео",
+    "subcategory": "Програмний GPU-рушій математичних анімацій та пояснювальних відео (ManimGL)",
+    "categoryKey": "video",
+    "audience": [
+      "Викладачі математики, фізики та інформатики",
+      "Автори науково-популярних відео у стилі 3Blue1Brown",
+      "Інженери візуалізації даних та 3D-математичних моделей",
+      "Дослідники, що створюють відтворювані ілюстрації й презентації"
+    ],
+    "tags": [
+      "manimgl",
+      "python",
+      "webgpu",
+      "wgsl",
+      "math-animation",
+      "latex",
+      "3d-visualization",
+      "ffmpeg"
+    ]
+  },
+  "features": [
+    {
+      "name": "WebGPU (wgpu) та WGSL-рендерер із батчингом і Render Bundles",
+      "summary": "Апаратно-прискорений конвеєр рендерингу на базі wgpu і WGSL-шейдерів із групуванням сумісних викликів малювання та кешуванням команд у GPU Render Bundle.",
+      "howItWorks": "Renderer розділяє кожен кадр на два проходи: спершу записує буфери й уніформи всіх Mobject у SharedBuffer, а потім виконує команди через Gpu і RenderPass. Сусідні об'єкти одного типу об'єднуються у спільні draw-run-и (camera.draw_together), а незмінна послідовність команд через FRAMES_BEFORE_BUNDLING = 2 кадри компілюється в один Render Bundle (Bundling).",
+      "files": [
+        "manimlib/renderer/gpu.py",
+        "manimlib/renderer/renderer.py",
+        "manimlib/renderer/pipeline.py",
+        "manimlib/renderer/drawing.py",
+        "manimlib/renderer/material.py",
+        "manimlib/renderer/shader_source.py",
+        "manimlib/shaders/fill.wgsl",
+        "manimlib/shaders/stroke.wgsl",
+        "manimlib/shaders/surface.wgsl",
+        "manimlib/shaders/textured_surface.wgsl"
+      ],
+      "highlights": [
+        "Використовує WebGPU API (wgpu) і WGSL замість застарілого OpenGL",
+        "Батчинг однотипних об'єктів: сторінка суцільного тексту малюється одним run",
+        "Автоматичне перевикористання Render Bundle при русі камери чи зсувах об'єктів"
+      ]
+    },
+    {
+      "name": "Інтерактивна розробка сцен (InteractiveSceneEmbed + InteractiveScene)",
+      "summary": "Поєднання живого вікна перегляду з вбудованою IPython-консоллю self.embed() і візуальним редагуванням об'єктів мишею та гарячими клавішами прямо на сцені.",
+      "howItWorks": "InteractiveSceneEmbed відкриває IPython-сесію в локальному контексті сцени й підключає pt_inputhooks для фонового перемальовування вікна GLFW/RenderCanvas зі збереженням FPS. У InteractiveScene події клавіатури й миші через EventDispatcher дозволяють виділяти об'єкти (Ctrl), перетягувати їх (g/h/v), змінювати розмір (t) і вставляти LaTeX/Text через буфер обміну (pyperclip), а reload перезавантажує сцену через KillEmbedded.",
+      "files": [
+        "manimlib/scene/scene_embed.py",
+        "manimlib/scene/interactive_scene.py",
+        "manimlib/window.py",
+        "manimlib/event_handler/event_dispatcher.py",
+        "manimlib/module_loader.py"
+      ],
+      "highlights": [
+        "Вбудовані шорткати в IPython: play, wait, add, remove, save_state, undo, redo, checkpoint_paste, reload",
+        "Асинхронне автоперезавантаження модуля сцени без перезапуску вікна",
+        "Кросплатформне вікно на rendercanvas.glfw.RenderCanvas із мапінгом браузерних клавіш"
+      ]
+    },
+    {
+      "name": "Математична та візуальна система Mobject (2D, 3D, фрактали, поля)",
+      "summary": "Багаторівнева ієрархія об'єктів сцени для векторних кривих Безьє, 3D-поверхонь, хмар точок, координатних систем, векторних полів і GPU-фракталів.",
+      "howItWorks": "Базовий Mobject керує ієрархією нащадків, трансформаціями та точковими даними; VMobject працює з кубічними/квадратичними кривими Безьє та підтримує булеві операції через skia-pathops. Для 3D використовуються параметричні поверхні Surface, ізоповерхні (isosurfaces) та меші (trimesh, pywavefront), а фрактали Мандельброта й Ньютона обчислюються безпосередньо у WGSL-шейдерах.",
+      "files": [
+        "manimlib/mobject/mobject.py",
+        "manimlib/mobject/types/vectorized_mobject.py",
+        "manimlib/mobject/types/surface.py",
+        "manimlib/mobject/types/dot_cloud.py",
+        "manimlib/mobject/three_dimensions.py",
+        "manimlib/mobject/coordinate_systems.py",
+        "manimlib/mobject/vector_field.py",
+        "manimlib/mobject/boolean_ops.py",
+        "manimlib/mobject/fractals.py",
+        "manimlib/mobject/interactive.py",
+        "manimlib/mobject/value_tracker.py",
+        "manimlib/utils/bezier.py",
+        "manimlib/shaders/mandelbrot_fractal.wgsl",
+        "manimlib/shaders/newton_fractal.wgsl"
+      ],
+      "highlights": [
+        "Точні векторні булеві операції (об'єднання, перетин, різниця) на базі Skia PathOps",
+        "Шейдерні фрактали Мандельброта й Ньютона в реальному часі",
+        "ValueTracker і інтерактивні віджети для параметричної прив'язки графіків"
+      ]
+    },
+    {
+      "name": "Типографіка LaTeX, Pango, SVG та медіа-об'єкти",
+      "summary": "Компіляція математичних формул у векторні шляхи, системний рендеринг тексту через Pango, імпорт/експорт SVG і підтримка растрових зображень та відео.",
+      "howItWorks": "Tex компілює шаблони з tex_templates.yml за допомогою LaTeX і dvisvgm у SVG із дисковим кешуванням (diskcache), після чого svgelements перетворює контури на VMobject. Text використовує manimpango для багатого текстового форматування, ImageMobject і VideoMobject декодують медіа через Pillow і PyAV у WGSL-текстури, а vmobject_to_svg експортує сцени назад у валідний SVG.",
+      "files": [
+        "manimlib/mobject/svg/tex_mobject.py",
+        "manimlib/mobject/svg/text_mobject.py",
+        "manimlib/mobject/svg/svg_mobject.py",
+        "manimlib/utils/tex_file_writing.py",
+        "manimlib/tex_templates.yml",
+        "manimlib/utils/svg_export.py",
+        "manimlib/mobject/types/image_mobject.py",
+        "manimlib/mobject/types/video_mobject.py",
+        "manimlib/shaders/video.wgsl"
+      ],
+      "highlights": [
+        "Кешування скомпільованих LaTeX-формул скорочує час повторних запусків",
+        "Підтримка ізольованих підрядків у формулах для посимвольного морфінгу",
+        "Двосторонній векторний потік: імпорт SVG-контурів і експорт через vmobject_to_svg"
+      ]
+    },
+    {
+      "name": "Декларативний рушій анімацій, морфінгу та updater-ів",
+      "summary": "Уніфікована система інтерполяції станів об'єктів у часі з підтримкою структурного зіставлення частин формул, груп анімацій і покадрових updater-ів.",
+      "howItWorks": "Кожен виклик scene.play() ініціалізує цикл Animation.interpolate(alpha), де параметр прогресу перетворюється через криві темпу (rate_functions). Модулі transform та transform_matching_parts порівнюють піддерева або окремі символи LaTeX для плавного перетікання, AnimationGroup/Succession керують таймінгом, а updater-и оновлюють залежні об'єкти на кожному кадрі.",
+      "files": [
+        "manimlib/animation/animation.py",
+        "manimlib/animation/transform.py",
+        "manimlib/animation/transform_matching_parts.py",
+        "manimlib/animation/creation.py",
+        "manimlib/animation/composition.py",
+        "manimlib/animation/update.py",
+        "manimlib/utils/rate_functions.py"
+      ],
+      "highlights": [
+        "TransformMatchingTex та TransformMatchingShapes для наочних алгебраїчних перетворень",
+        "Гнучка композиція послідовних, паралельних і зсунутих у часі (LaggedStart) анімацій",
+        "Неперервні updater-и для зв'язування графіків, дотичних і числових міток"
+      ]
+    },
+    {
+      "name": "Конвеєр запису відео, аудіо та візуального тестування",
+      "summary": "Експорт відрендерених кадрів у MP4/PNG через FFmpeg, мікшування звукової доріжки, ієрархічне налаштування YAML і регресійна перевірка рендеру.",
+      "howItWorks": "Camera та CameraFrame формують матрицю проєкції й передають FrameStream до SceneFileWriter, який подає піксельні буфери у процес ffmpeg (за замовчуванням libx264, yuv420p з налаштуваннями crf, saturation, gamma) і додає звукові фрагменти через pydub. Параметри конфігурації наслідуються з default_config.yml, а tests/render_compare.py звіряє еталонні сцени з tests/scenes.py.",
+      "files": [
+        "manimlib/scene/scene_file_writer.py",
+        "manimlib/camera/camera.py",
+        "manimlib/camera/camera_frame.py",
+        "manimlib/config.py",
+        "manimlib/default_config.yml",
+        "tests/render_compare.py",
+        "tests/scenes.py"
+      ],
+      "highlights": [
+        "Прямий стрімінг кадрів із GPU у FFmpeg без проміжних файлів зображень",
+        "Опція subdivide_output для окремого рендеру фрагментів відео за кожним play()",
+        "Вбудоване порівняння рендерів у tests/ для контролю якості змін у шейдерах"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Архітектура ManimGL побудована навколо життєвого циклу Scene, яка утримує список Mobject-об'єктів, оновлює їх через Animation та updater-и на кожному тіку кадру і передає на Camera. Camera проєктує стан через CameraFrame і викликає Renderer: той синхронізує геометричні та матеріал-дані в SharedBuffer і виконує WGSL-шейдери на GPU через wgpu. Залежно від CLI-прапорців, результат виводиться в реальному часі у вікно GLFW (RenderCanvas) з опційною IPython-оболонкою InteractiveSceneEmbed або стрімиться через SceneFileWriter у FFmpeg.",
+    "entryPoints": [
+      {
+        "path": "manimlib/__main__.py",
+        "role": "Головна CLI-точка входу (команди manimgl і manim-render): парсинг аргументів, очищення кешу, створення Window та цикл перезапуску run_scenes()."
+      },
+      {
+        "path": "manimlib/extract_scene.py",
+        "role": "Динамічний імпорт файлу користувача, пошук підкласів Scene та інтерактивний вибір сцени, якщо їх декілька."
+      },
+      {
+        "path": "example_scenes.py",
+        "role": "Готовий набір демонстраційних сцен (OpeningManimExample, TexTransformExample, SurfaceExample тощо) для швидкого старту."
+      }
+    ],
+    "components": [
+      {
+        "name": "CLI, конфігурація та завантаження модулів",
+        "role": "Парсинг аргументів командного рядка, злиття default_config.yml з custom_config.yml, завантаження й перезавантаження сцен користувача.",
+        "files": [
+          "manimlib/__main__.py",
+          "manimlib/config.py",
+          "manimlib/default_config.yml",
+          "manimlib/extract_scene.py",
+          "manimlib/module_loader.py"
+        ]
+      },
+      {
+        "name": "Сцени, вікно та інтерактивність",
+        "role": "Управління таймлайном анімацій, подіями клавіатури/миші, вбудованою IPython-консоллю та записом відеофайлів.",
+        "files": [
+          "manimlib/scene/scene.py",
+          "manimlib/scene/interactive_scene.py",
+          "manimlib/scene/scene_embed.py",
+          "manimlib/scene/scene_file_writer.py",
+          "manimlib/window.py",
+          "manimlib/event_handler/event_dispatcher.py"
+        ]
+      },
+      {
+        "name": "Математичні об'єкти та типографіка (Mobject)",
+        "role": "Побудова та перетворення векторних кривих Безьє, 3D-поверхонь, хмар точок, координатних осей, фракталів, формул LaTeX, тексту та медіа.",
+        "files": [
+          "manimlib/mobject/mobject.py",
+          "manimlib/mobject/types/vectorized_mobject.py",
+          "manimlib/mobject/types/surface.py",
+          "manimlib/mobject/three_dimensions.py",
+          "manimlib/mobject/svg/tex_mobject.py",
+          "manimlib/mobject/svg/text_mobject.py",
+          "manimlib/mobject/fractals.py"
+        ]
+      },
+      {
+        "name": "Анімації та математичні утиліти",
+        "role": "Інтерполяція властивостей і геометрії Mobject, групування переходів, updater-и, криві Безьє та темпові функції.",
+        "files": [
+          "manimlib/animation/animation.py",
+          "manimlib/animation/transform.py",
+          "manimlib/animation/transform_matching_parts.py",
+          "manimlib/animation/composition.py",
+          "manimlib/animation/update.py",
+          "manimlib/utils/bezier.py",
+          "manimlib/utils/rate_functions.py"
+        ]
+      },
+      {
+        "name": "Камера, WebGPU-рендерер і WGSL-шейдери",
+        "role": "Проєктування сцени, групування draw-викликів у Render Bundle, керування текстурами й буферами на wgpu та виконання WGSL-шейдерів.",
+        "files": [
+          "manimlib/camera/camera.py",
+          "manimlib/camera/camera_frame.py",
+          "manimlib/renderer/renderer.py",
+          "manimlib/renderer/gpu.py",
+          "manimlib/renderer/pipeline.py",
+          "manimlib/renderer/material.py",
+          "manimlib/renderer/shader_source.py",
+          "manimlib/shaders/fill.wgsl",
+          "manimlib/shaders/stroke.wgsl",
+          "manimlib/shaders/surface.wgsl"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач запускає `manimgl <file.py> <SceneName>`; `manimlib/__main__.py` зчитує `default_config.yml`, CLI-прапорці та відкриває вікно `Window` (за потреби).",
+      "2. `extract_scene.py` імпортує модуль і створює екземпляр `Scene` (або `InteractiveScene`), який у `construct()` будує дерево `Mobject` і викликає `play()`, `wait()` або `embed()`.",
+      "3. Для текстових і математичних об'єктів `Tex`/`Text` компілюють LaTeX через `dvisvgm` або Pango у векторні шляхи Безьє `VMobject` із кешуванням на диску.",
+      "4. На кожному кроці анімації `Scene` просуває `Animation.interpolate(alpha)` і updater-и, оновлюючи точки, кольори та 3D-атрибути об'єктів у пам'яті NumPy.",
+      "5. `Camera` передає список видимих `Mobject` до `Renderer.draw()`, який формує батчі (`Drawing`), записує вершини й уніформи у `SharedBuffer` та запускає WGSL-пайплайни (або реплеїть `RenderBundle`) на `Gpu` (`wgpu`).",
+      "6. Зображення виводиться у вікно `RenderCanvas`/`GLFW` для живого перегляду та IPython-інтерактиву або читається через `FrameStream` і кодується `SceneFileWriter` у відеофайл через `ffmpeg`."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Офіційний опис ManimGL, інструкції зі встановлення залежностей (FFmpeg, LaTeX, dvisvgm), приклади CLI-команд і розмежування з ManimCE."
+    },
+    {
+      "path": "setup.cfg",
+      "role": "Метадані пакета `manimgl` v1.7.2, вимоги Python >= 3.10, перелік залежностей і CLI entry points (`manimgl`, `manim-render`)."
+    },
+    {
+      "path": "manimlib/__main__.py",
+      "role": "CLI-диспетчер запуску сцен, керування вікном та автоматичного перезапуску при `reload_scene()` з IPython."
+    },
+    {
+      "path": "manimlib/default_config.yml",
+      "role": "Базова YAML-конфігурація директорій, кешу, параметрів вікна, камери (FPS, роздільна здатність, `bundle_draws`, `draw_together`) і FFmpeg."
+    },
+    {
+      "path": "manimlib/scene/scene.py",
+      "role": "Ядро `Scene`: таймлайн, відтворення анімацій, керування станами (`save_state`, `undo`, `redo`) та генерація кадрів."
+    },
+    {
+      "path": "manimlib/scene/interactive_scene.py",
+      "role": "Розширена сцена для виділення, переміщення, масштабування й копіювання Mobject прямо на полотні."
+    },
+    {
+      "path": "manimlib/scene/scene_embed.py",
+      "role": "Інтеграція інтерактивної консолі `IPython` (`self.embed()`) із неблокуючим оновленням вікна та перезапуском сцен."
+    },
+    {
+      "path": "manimlib/renderer/gpu.py",
+      "role": "Низькорівнева обгортка над WebGPU (`wgpu`): `Gpu`, `RenderPass`, блок кадрових уніформів, індексоване й неіндексоване малювання."
+    },
+    {
+      "path": "manimlib/renderer/renderer.py",
+      "role": "Двопрохідний `Renderer` із механізмом `Bundling` і злиттям послідовних сумісних об'єктів у спільні draw-run-и."
+    },
+    {
+      "path": "manimlib/scene/scene_file_writer.py",
+      "role": "Запис анімацій у відео через `ffmpeg`, збереження окремих PNG-кадрів і мікшування аудіодоріжок через `pydub`."
+    },
+    {
+      "path": "manimlib/mobject/types/vectorized_mobject.py",
+      "role": "Реалізація `VMobject` на базі кривих Безьє — основа більшості 2D-фігур, графіків, тексту та формул у Manim."
+    },
+    {
+      "path": "tests/render_compare.py",
+      "role": "Інструмент порівняння рендеру еталонних сцен для виявлення візуальних регресій."
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python",
+      "WebGPU (wgpu)",
+      "WGSL",
+      "GLFW",
+      "RenderCanvas",
+      "NumPy",
+      "SciPy",
+      "SymPy",
+      "IPython",
+      "ManimPango",
+      "Skia PathOps",
+      "Trimesh",
+      "Pillow",
+      "PyAV",
+      "PyDub",
+      "YAML"
+    ],
+    "runtimes": [
+      "Python >= 3.10 (3.10–3.13)"
+    ],
+    "packageManagers": [
+      "pip",
+      "setuptools"
+    ],
+    "services": [
+      "FFmpeg (кодування відео та експорт MP4)",
+      "LaTeX / dvisvgm (локальна компіляція математичних формул)",
+      "WebGPU GPU-драйвер (Vulkan / Direct3D 12 / Metal)"
+    ],
+    "envVars": []
+  }
+}

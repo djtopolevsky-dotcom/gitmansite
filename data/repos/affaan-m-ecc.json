@@ -1,0 +1,465 @@
+{
+  "slug": "affaan-m-ecc",
+  "repo": {
+    "fullName": "affaan-m/ECC",
+    "owner": "affaan-m",
+    "name": "ECC",
+    "url": "https://github.com/affaan-m/ECC",
+    "homepage": "https://ecc.tools",
+    "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+    "language": "JavaScript",
+    "license": "MIT",
+    "stars": 323108,
+    "topics": [
+      "ai-agents",
+      "anthropic",
+      "claude",
+      "claude-code",
+      "developer-tools",
+      "llm",
+      "mcp",
+      "productivity"
+    ],
+    "defaultBranch": "main",
+    "commit": "a8cc9a017bef66c82b3780b2fc45c3360eda8c33",
+    "pushedAt": "2026-12-15T10:33:58Z",
+    "analyzedAt": "2026-12-15T12:48:00.000Z"
+  },
+  "summary": {
+    "headline": "Операційна система оптимізації агентних харнесів (`ecc-universal` v2.2.3 / плагін `ecc@ecc`) із 72 спеціалізованими субагентами, 328 скілами, 99 командами, детермінованими хуками, Continuous Learning v2.1 (інстинкти), кросхарнесним Memory Vault + stdio MCP, Plan Canvas, AgentShield і Rust-панеллю `ecc2`",
+    "overview": "`affaan-m/ECC` (MIT, 323 108 ★, v2.2.3, Node.js ≥18, Python 3.12, Rust у `ecc2/`) перетворює окремий AI-асистент на скоординовану інженерну систему з циклом `plan -> test -> implement -> review -> verify -> remember -> improve` під принципом «Optimize the context window. Persist everything else». Архітектура розмежовує ролі: **Skills** (328 робочих процесів, підвантажуються за потребою), **Agents** (72 ізольовані субагенти для планування, архітектури, TDD, рев'ю та безпеки), **Rules** (селективні постійно активні стандарти за мовами), **Hooks** (детермінована автоматизація поза контекстом моделі) та **Instincts** (Continuous Learning v2.1). Система підтримує Claude Code як основний харнес, нативні плагіни для Codex і Qoder, а також адаптери для Cursor, OpenCode, Antigravity, Kimi Code, Gemini, Zed і GitHub Copilot. Єдиний CLI `scripts/ecc.js` об'єднує інсталяцію, `doctor`, `repair`, `consult`, профілі контексту, кросхарнесний `ecc memory` і `control-pane`, а ключові патерни розкрито в трьох посібниках: `the-shortform-guide.md`, `the-longform-guide.md` та `the-security-guide.md`.",
+    "category": "AI агенти",
+    "subcategory": "Операційна система оптимізації AI-агентів: скіли, хуки, пам'ять, безпека й мультихарнес-оркестрація",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Розробники, які працюють у Claude Code, Codex, Cursor, OpenCode, Antigravity або Kimi Code та хочуть системний інженерний воркфлоу замість одноразових промптів",
+      "Команди, яким потрібні обов'язковий TDD, code review зі свіжого контексту й переносимий Memory Vault між різними AI-харнесами",
+      "Інженери з безпеки AI-систем, які захищають хуки, конфіги MCP, дозволи агентів та залежності від prompt injection і supply-chain атак",
+      "Архітектори мультиагентної оркестрації, паралельних git-worktrees та детермінованих eval-харнесів"
+    ],
+    "tags": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "opencode",
+      "antigravity",
+      "agent-skills",
+      "hooks",
+      "memory-vault",
+      "mcp",
+      "continuous-learning",
+      "agentshield",
+      "tdd"
+    ]
+  },
+  "features": [
+    {
+      "name": "Каталог із 72 спеціалізованих агентів, 328 скілів, 99 команд і селективних правил",
+      "summary": "Чітко розділяє обов'язки між скілами, ізольованими субагентами, командами й селективними правилами, не засмічуючи контекстне вікно.",
+      "howItWorks": "Кореневий каталог є єдиним джерелом правди (`README.md`, `COMMANDS-QUICK-REF.md`): `skills/` містять вузькоспеціалізовані воркфлоу (`skills/tdd-workflow/SKILL.md`, `skills/verification-loop/SKILL.md`), що завантажуються за вимогою; `agents/` ізолюють планування, проєктування архітектури, TDD, рев'ю та безпековий аудит у власному контексті (`agents/planner.md`, `agents/architect.md`, `agents/tdd-guide.md`, `agents/code-reviewer.md`, `agents/security-reviewer.md`); `rules/common/` (`coding-style.md`, `testing.md`, `security.md`) і мовні пакети (`typescript`, `python`, `golang`, `swift`, `php`, `arkts`) копіюються вибірково (`rules/README.md`). Порадник `scripts/consult.js` (`ecc consult`) підбирає компоненти за текстовим запитом, а `manifests/install-profiles.json`, `manifests/context-profiles/lean@1.json` і `full@1.json` обмежують розмір завантаженого контексту.",
+      "files": [
+        "README.md",
+        "COMMANDS-QUICK-REF.md",
+        "agents/planner.md",
+        "agents/architect.md",
+        "agents/tdd-guide.md",
+        "agents/code-reviewer.md",
+        "agents/security-reviewer.md",
+        "skills/tdd-workflow/SKILL.md",
+        "skills/verification-loop/SKILL.md",
+        "rules/README.md",
+        "rules/common/coding-style.md",
+        "rules/common/testing.md",
+        "manifests/install-profiles.json",
+        "manifests/context-profiles/lean@1.json",
+        "scripts/consult.js"
+      ],
+      "highlights": [
+        "Розділення ролей: Skills (on-demand), Agents (ізольований контекст), Rules (селективні постійні), Commands (сумісність)",
+        "Селективні профілі контексту (`lean@1`, `full@1`) та природномовний підбір через `ecc consult`",
+        "Повний цикл розробки від архітектурного плану й RED/GREEN TDD до рев'ю зі свіжого контексту"
+      ]
+    },
+    {
+      "name": "Детермінований Hook Runtime та контроль контекстного вікна",
+      "summary": "Виконує обов'язкові перевірки, фільтрацію команд, захист конфігів і стратегічну компакцію на подіях інструментів поза моделлю.",
+      "howItWorks": "`hooks/hooks.json` та набір кросплатформних Node.js-скриптів (`scripts/hooks/run-with-flags.js`, `pre-bash-dispatcher.js`, `session-start.js`, `session-end.js`, `pre-compact.js`, `suggest-compact.js`, `context-gate.js`, `config-protection.js`, `mcp-health-check.js`, `gateguard-fact-force.js`) перехоплюють події життєвого циклу (`PreToolUse`, `UserPromptSubmit`, `PreCompact`, `SessionStart`) за профілями суворості `minimal`, `standard` і `strict` (`ECC_HOOK_PROFILE`, `ECC_DISABLED_HOOKS`). Вони підказують момент для компакції, перевіряють стан MCP, захищають конфігурацію та можуть вмикати checkpoint-гейт на 90% контексту. Поведінка адаптується під Cursor (`.cursor/hooks/adapter.js`), Codex (`hooks/codex-hooks.json`), Antigravity (`hooks/antigravity-hooks.json`) і Qoder (`hooks/qoder-hooks.json`).",
+      "files": [
+        "hooks/hooks.json",
+        "hooks/README.md",
+        "hooks/codex-hooks.json",
+        "hooks/antigravity-hooks.json",
+        "hooks/qoder-hooks.json",
+        ".cursor/hooks/adapter.js",
+        "scripts/hooks/run-with-flags.js",
+        "scripts/hooks/pre-bash-dispatcher.js",
+        "scripts/hooks/session-start.js",
+        "scripts/hooks/session-end.js",
+        "scripts/hooks/pre-compact.js",
+        "scripts/hooks/suggest-compact.js",
+        "scripts/hooks/context-gate.js",
+        "scripts/hooks/config-protection.js",
+        "scripts/hooks/mcp-health-check.js",
+        "scripts/hooks/gateguard-fact-force.js"
+      ],
+      "highlights": [
+        "Профілі суворості хуків (`minimal`, `standard`, `strict`) і вибіркове вимкнення через `ECC_DISABLED_HOOKS`",
+        "Автоматичне збереження контексту на `PreCompact` / `SessionEnd` та оптимізація заповнення контекстного вікна",
+        "Кросхарнесні адаптери хуків для Claude Code, Cursor, Codex, Antigravity й Qoder"
+      ]
+    },
+    {
+      "name": "Кросхарнесний ECC Memory Vault (Markdown + CLI + stdio MCP) і Continuous Learning v2.1",
+      "summary": "Об'єднує довготривалу пам'ять між різними AI-харнесами у вигляді Markdown-файлів і витягує атомарні інстинкти із сесій.",
+      "howItWorks": "ECC Memory Vault (`docs/design/ecc-memory-vault.md`, `skills/unified-memory/SKILL.md`, `scripts/memory.js`, `scripts/lib/memory-vault.js`) зберігає документи формату `ecc.memory.v1` у `.ecc/memory/` (project/team) і `~/.ecc/memory/` (user) лише у режимі create-only із fail-closed `.gitignore`, блокуванням відомих шаблонів секретів і суворим розмежуванням «дані, не інструкція». Опціональний stdio MCP-сервер `scripts/memory-mcp.mjs` (`ecc-memory-mcp`) відкриває 4 операції (`memory_save`, `memory_search`, `memory_read`, `memory_doctor`) із прив'язкою ідентифікатора `ECC_MEMORY_HARNESS`. Окремо Continuous Learning v2.1 (`docs/continuous-learning-v2-spec.md`, `skills/continuous-learning-v2/SKILL.md`, `instinct-cli.py`, `observe.sh`, `scripts/hooks/evaluate-session.js`) фіксує спостереження сесій у проєктно-ізольованих «інстинктах» із вагою впевненості 0.3–0.9 та об'єднує їх у скіли.",
+      "files": [
+        "docs/design/ecc-memory-vault.md",
+        "skills/unified-memory/SKILL.md",
+        "scripts/memory.js",
+        "scripts/memory-mcp.mjs",
+        "scripts/lib/memory-vault.js",
+        "docs/continuous-learning-v2-spec.md",
+        "skills/continuous-learning-v2/SKILL.md",
+        "skills/continuous-learning-v2/scripts/instinct-cli.py",
+        "skills/continuous-learning-v2/hooks/observe.sh",
+        "scripts/hooks/evaluate-session.js"
+      ],
+      "highlights": [
+        "Переносимі Markdown-передачі контексту (`ecc memory handoff`) між Claude, Codex, Hermes, OpenCode і Kimi",
+        "Stdio MCP-сервер `ecc-memory-mcp` із захистом від symlink-витоків, секретів і спуфінгу харнесу",
+        "Проєктно-ізольовані інстинкти Continuous Learning v2.1 з оцінкою впевненості 0.3–0.9 і промоцією в глобальні"
+      ]
+    },
+    {
+      "name": "Мультихарнесний керований інсталятор, плагіни та життєвий цикл `doctor` / `repair` / `uninstall`",
+      "summary": "Керує розгортанням у десятках агентних середовищ з preflight-перевіркою, обліком стану встановлення та відновленням файлів.",
+      "howItWorks": "Універсальний CLI `scripts/ecc.js` (`npx ecc-universal@2.2.3 setup` та `install --guided`) підтримує нативні плагінні канали для Claude Code (`.claude-plugin/plugin.json`, `marketplace.json`), Codex (`.codex-plugin/plugin.json`) та Antigravity (`.antigravity-plugin/plugin.json`, `hooks.json`), а також керовані адаптери для Kimi Code, Cursor, OpenCode, Qoder, Copilot, Gemini, Zed, Hermes і OpenClaw. Модулі `scripts/setup.js`, `install-guided.js`, `install-plan.js`, `install-apply.js`, `profile.js` і нативні скрипти `install.sh` / `install.ps1` перевіряють колізії перед першим записом (`--dry-run`), а `doctor.js`, `repair.js` і `uninstall.js` виявляють дрейф конфігів, відновлюють керовані файли й безпечно видаляють лише власний стан.",
+      "files": [
+        "scripts/ecc.js",
+        "scripts/setup.js",
+        "scripts/install-guided.js",
+        "scripts/install-plan.js",
+        "scripts/install-apply.js",
+        "scripts/profile.js",
+        "scripts/doctor.js",
+        "scripts/repair.js",
+        "scripts/uninstall.js",
+        "install.sh",
+        "install.ps1",
+        ".claude-plugin/plugin.json",
+        ".claude-plugin/marketplace.json",
+        ".codex-plugin/plugin.json",
+        ".antigravity-plugin/plugin.json"
+      ],
+      "highlights": [
+        "Guided-майстер `ecc install --guided` з preflight-перевіркою перед записом і підтримкою `--dry-run`",
+        "Керований install-state із командами `list-installed`, `doctor`, `repair` і `uninstall`",
+        "Нативні плагіни Claude Code (`ecc@ecc`), Codex, Antigravity та адаптери для 10+ харнесів"
+      ]
+    },
+    {
+      "name": "Безпека харнесів: AgentShield, аудит supply-chain IOC, політика MCP та посібник із безпеки",
+      "summary": "Захищає саму конфігурацію агента — промпти, хуки, `.mcp.json`, залежності й дозволи — як критичну поверхню атаки.",
+      "howItWorks": "Посібник `the-security-guide.md` та обов'язкові правила `rules/common/security.md` фіксують загрози рівня конфігурації (підміна `ANTHROPIC_BASE_URL`, зловмисні repo-хуки, отруєння контексту MCP й пам'яті). Практичний контур включає скіл `skills/security-scan/SKILL.md` (інтеграція з `ecc-agentshield`), сканер індикаторів компрометації ланцюга постачання (`scripts/ci/scan-supply-chain-iocs.js`), аудит харнесів (`scripts/harness-audit.js`) та сувору політику `docs/MCP-CONNECTOR-POLICY.md`, яка скоротила стандартну конфігурацію `.mcp.json` і `mcp-configs/mcp-servers.json` до одного дефолтного конектора (`chrome-devtools`), перенісши решту в opt-in або CLI-скіли.",
+      "files": [
+        "the-security-guide.md",
+        "skills/security-scan/SKILL.md",
+        "rules/common/security.md",
+        "scripts/ci/scan-supply-chain-iocs.js",
+        "scripts/harness-audit.js",
+        "docs/MCP-CONNECTOR-POLICY.md",
+        "mcp-configs/mcp-servers.json",
+        ".mcp.json"
+      ],
+      "highlights": [
+        "Інтеграція з AgentShield (`skills/security-scan/SKILL.md`) для аудиту хуків, дозволів і секретів",
+        "Supply-chain IOC-сканер (`ecc security-ioc-scan`) і аудит відповідності харнесів",
+        "Політика мінімальних MCP-конекторів і санітизація записів у Memory Vault"
+      ]
+    },
+    {
+      "name": "Операторська панель ECC 2.0 (Rust TUI + Control Pane), Plan Canvas, Eval Harness і Worktree-оркестрація",
+      "summary": "Надає мультисесійний контроль над агентами, браузерне рев'ю планів і детерміноване оцінювання конфігурацій харнесів.",
+      "howItWorks": "Для координації кількох агентних сесій у `ecc2/` розвивається альфа-рушій на Rust (`ecc2/Cargo.toml`, `ecc2/src/main.rs`, `session/manager.rs`, `session/store.rs`, `worktree/mod.rs`, `tui/app.rs`, `tui/dashboard.rs`, `harness_eval.rs`) на Ratatui + Tokio + rusqlite + libgit2, що керує демоном, worktree-сесіями й детермінованим реєстром оцінювання (`harness-eval`). У Node.js-екосистемі працюють локальний веб-сервер операторської панелі (`scripts/control-pane.js`, `scripts/lib/control-pane/server.js`), інтерактивний рев'ю-інтерфейс планів і HTML-артефактів у браузері (`scripts/plan-canvas.js`, `scripts/ui-canvas.js`, `skills/plan-canvas/SKILL.md`), Tkinter-дашборд `ecc_dashboard.py`, веб-дашборд `scripts/dashboard-web.js` та оркестратор git-worktrees (`scripts/orchestrate-worktrees.js`, `scripts/eval-harness.js`).",
+      "files": [
+        "ecc2/Cargo.toml",
+        "ecc2/README.md",
+        "ecc2/src/main.rs",
+        "ecc2/src/session/manager.rs",
+        "ecc2/src/session/store.rs",
+        "ecc2/src/worktree/mod.rs",
+        "ecc2/src/tui/app.rs",
+        "ecc2/src/harness_eval.rs",
+        "scripts/control-pane.js",
+        "scripts/lib/control-pane/server.js",
+        "scripts/plan-canvas.js",
+        "scripts/ui-canvas.js",
+        "scripts/orchestrate-worktrees.js",
+        "scripts/eval-harness.js",
+        "ecc_dashboard.py",
+        "scripts/dashboard-web.js"
+      ],
+      "highlights": [
+        "Rust TUI `ecc2/` на Ratatui + SQLite + git2 для мультисесійного нагляду та аудит-трейлу `harness-eval`",
+        "Браузерний `Plan Canvas` (`ecc-plan-canvas`) для блокуючого рев'ю та узгодження планів агента людиною",
+        "Веб-панель `control-pane`, Tkinter/Web дашборди та оркестрація паралельних git worktrees"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Багатошарова платформа на Node.js, Python і Rust, побудована навколо єдиного канонічного каталогу (`agents/`, `skills/`, `commands/`, `rules/`, `hooks/`), з якого маніфести та CLI `scripts/ecc.js` проєктують конфігурації на цільові AI-харнеси (Claude Code, Codex, Antigravity, Cursor, OpenCode, Kimi тощо). Поверх цього працюють шари збереження контексту (`ecc memory` / `ecc-memory-mcp` і Continuous Learning v2.1), безпекового аудиту та операторського управління (`control-pane`, `plan-canvas`, Rust TUI `ecc2/`).",
+    "entryPoints": [
+      {
+        "path": "scripts/ecc.js",
+        "role": "Головний CLI-роутер (`ecc` / `ecc-universal`) для setup, install, consult, memory, doctor, repair і control-pane"
+      },
+      {
+        "path": "scripts/install-guided.js",
+        "role": "Інтерактивний мультихарнесний майстер встановлення з preflight-перевіркою"
+      },
+      {
+        "path": "hooks/hooks.json",
+        "role": "Декларативний маніфест runtime-хуків для подій PreToolUse, UserPromptSubmit, PreCompact і SessionStart"
+      },
+      {
+        "path": "scripts/memory-mcp.mjs",
+        "role": "Stdio JSON-RPC 2.0 MCP-сервер (`ecc-memory-mcp`) для читання, пошуку й збереження в ECC Memory Vault"
+      },
+      {
+        "path": "scripts/control-pane.js",
+        "role": "Точка входу локальної веб-панелі оператора ECC2"
+      },
+      {
+        "path": "scripts/plan-canvas.js",
+        "role": "CLI локального браузерного інтерфейсу рев'ю планів і HTML-артефактів (`open` / `await`)"
+      },
+      {
+        "path": "ecc2/src/main.rs",
+        "role": "Точка входу Rust CLI / TUI / Daemon (`ecc2`) для керування агентними сесіями й worktrees"
+      },
+      {
+        "path": "ecc_dashboard.py",
+        "role": "Десктопний Tkinter GUI-дашборд для огляду агентів, скілів, команд і правил"
+      }
+    ],
+    "components": [
+      {
+        "name": "Canonical Catalog: Agents, Skills, Commands & Rules",
+        "role": "Зберігає 72 спеціалізовані субагенти, 328 скілів, 99 команд і селективні мовні правила",
+        "files": [
+          "README.md",
+          "COMMANDS-QUICK-REF.md",
+          "agents/planner.md",
+          "agents/architect.md",
+          "agents/tdd-guide.md",
+          "agents/code-reviewer.md",
+          "agents/security-reviewer.md",
+          "skills/tdd-workflow/SKILL.md",
+          "rules/README.md",
+          "rules/common/coding-style.md",
+          "rules/common/security.md"
+        ]
+      },
+      {
+        "name": "Hook Runtime & Multi-Harness Adapters",
+        "role": "Виконує детерміновані перевірки на подіях інструментів, контролює бюджет контексту й адаптує правила під зовнішні IDE/CLI",
+        "files": [
+          "hooks/hooks.json",
+          "hooks/codex-hooks.json",
+          "hooks/antigravity-hooks.json",
+          "hooks/qoder-hooks.json",
+          ".cursor/hooks/adapter.js",
+          "scripts/hooks/run-with-flags.js",
+          "scripts/hooks/pre-bash-dispatcher.js",
+          "scripts/hooks/session-start.js",
+          "scripts/hooks/pre-compact.js",
+          "scripts/hooks/context-gate.js"
+        ]
+      },
+      {
+        "name": "Unified Memory Vault & Continuous Learning v2.1",
+        "role": "Забезпечує портативне сховище `ecc.memory.v1` через CLI та MCP і автоматичне виділення проєктних інстинктів із сесій",
+        "files": [
+          "docs/design/ecc-memory-vault.md",
+          "skills/unified-memory/SKILL.md",
+          "scripts/memory.js",
+          "scripts/memory-mcp.mjs",
+          "scripts/lib/memory-vault.js",
+          "docs/continuous-learning-v2-spec.md",
+          "skills/continuous-learning-v2/SKILL.md",
+          "skills/continuous-learning-v2/scripts/instinct-cli.py",
+          "skills/continuous-learning-v2/hooks/observe.sh",
+          "scripts/hooks/evaluate-session.js"
+        ]
+      },
+      {
+        "name": "Universal CLI, Manifests & Security/Audit Pipeline",
+        "role": "Керує профілями, плагінами, встановленням/діагностикою (`doctor`, `repair`), політикою MCP і перевірками безпеки",
+        "files": [
+          "scripts/ecc.js",
+          "scripts/install-guided.js",
+          "scripts/install-apply.js",
+          "scripts/doctor.js",
+          "scripts/repair.js",
+          "manifests/install-profiles.json",
+          "manifests/context-profiles/lean@1.json",
+          "scripts/ci/scan-supply-chain-iocs.js",
+          "scripts/harness-audit.js",
+          "docs/MCP-CONNECTOR-POLICY.md"
+        ]
+      },
+      {
+        "name": "ECC 2.0 Control Plane, Plan Canvas & Worktree Orchestration",
+        "role": "Надає TUI/веб-панелі спостереження, браузерне погодження планів, git-worktree ізоляцію та реєстр оцінювання конфігів",
+        "files": [
+          "ecc2/Cargo.toml",
+          "ecc2/src/main.rs",
+          "ecc2/src/session/manager.rs",
+          "ecc2/src/session/store.rs",
+          "ecc2/src/worktree/mod.rs",
+          "ecc2/src/harness_eval.rs",
+          "scripts/control-pane.js",
+          "scripts/plan-canvas.js",
+          "scripts/orchestrate-worktrees.js",
+          "scripts/eval-harness.js"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач ініціалізує середовище через `ecc setup` або `ecc install --guided` (`scripts/ecc.js`), де маніфести профілів (`manifests/install-profiles.json`, `context-profiles/lean@1.json`) розгортають потрібні скіли, агенти, правила й хуки у цільовий харнес.",
+      "2. На старті сесії хуки `session-start.js` та адаптери харнесу підвантажують релевантні інстинкти й контекст, а в робочому циклі `plan -> TDD -> implement -> review` план може бути винесений на погодження людині у браузерний `Plan Canvas` (`scripts/plan-canvas.js`).",
+      "3. Під час викликів інструментів `hooks/hooks.json` (`pre-bash-dispatcher.js`, `config-protection.js`, `mcp-health-check.js`, `context-gate.js`) виконують детерміновані перевірки й підказують момент стратегічної компакції контексту.",
+      "4. Спостереження інструментів (`observe.sh`, `evaluate-session.js`) формують проєктні інстинкти в Continuous Learning v2.1, а ключові рішення й handoff-нотатки записуються в `.ecc/memory/` через `ecc memory` або `scripts/memory-mcp.mjs` для наступного харнесу.",
+      "5. Оператор моніторить паралельні worktree-сесії, стан SQLite і результати порівняння конфігів через `scripts/control-pane.js`, `ecc_dashboard.py` або Rust TUI `ecc2/`."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Головна документація системи: каталог компонентів, матриця підтримки харнесів і настанови з інсталяції"
+    },
+    {
+      "path": "package.json",
+      "role": "Маніфест npm-пакета `ecc-universal` v2.2.3 із точками входу бінарників (`ecc`, `ecc-control-pane`, `ecc-memory-mcp`, `ecc-plan-canvas`), валідаторами й тестами"
+    },
+    {
+      "path": "scripts/ecc.js",
+      "role": "Єдина CLI-точка входу для setup, install, consult, profile, memory, doctor, repair і контрольної панелі"
+    },
+    {
+      "path": "hooks/hooks.json",
+      "role": "Головна конфігурація runtime-хуків для автоматичних перевірок, спостереження й керування контекстом"
+    },
+    {
+      "path": "scripts/hooks/run-with-flags.js",
+      "role": "Диспетчер запуску хуків із підтримкою профілів (`minimal`, `standard`, `strict`) і прапорців вимкнення"
+    },
+    {
+      "path": "scripts/memory.js",
+      "role": "CLI-інтерфейс кросхарнесного Memory Vault (`init`, `handoff`, `search`, `read`, `doctor`)"
+    },
+    {
+      "path": "scripts/memory-mcp.mjs",
+      "role": "Локальний stdio JSON-RPC 2.0 MCP-сервер доступу до ECC Memory Vault"
+    },
+    {
+      "path": "docs/design/ecc-memory-vault.md",
+      "role": "Архітектурний контракт і модель загроз ECC Memory Vault"
+    },
+    {
+      "path": "skills/continuous-learning-v2/SKILL.md",
+      "role": "Специфікація Continuous Learning v2.1 із проєктно-ізольованими інстинктами та їх еволюцією"
+    },
+    {
+      "path": "scripts/plan-canvas.js",
+      "role": "Локальний веб-сервер і CLI для інтерактивного перегляду й коментування планів у браузері"
+    },
+    {
+      "path": "scripts/control-pane.js",
+      "role": "Точка входу веб-інтерфейсу операторської панелі ECC 2.0"
+    },
+    {
+      "path": "ecc2/Cargo.toml",
+      "role": "Конфігурація Rust-пакета `ecc-tui` (`ecc2`) на базі Ratatui, Tokio, rusqlite й git2"
+    },
+    {
+      "path": "ecc2/src/main.rs",
+      "role": "Головний виконуваний модуль Rust TUI/Daemon з підтримкою `harness-eval` і керування сесіями"
+    },
+    {
+      "path": "manifests/install-profiles.json",
+      "role": "Декларативні профілі вибіркового встановлення компонентів для економії контекстного вікна"
+    },
+    {
+      "path": "the-longform-guide.md",
+      "role": "Поглиблений посібник з економіки контексту, персистентної пам'яті, evals і паралельних агентів"
+    },
+    {
+      "path": "the-security-guide.md",
+      "role": "Посібник із безпеки AI-агентів: вектори атак на хуки, MCP, пам'ять і захист через AgentShield"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Node.js (CLI, Hook Runtime, Control Pane, Plan Canvas, Memory MCP)",
+      "Python 3.12 (Continuous Learning v2, інспекція здоров'я конфігів, Tkinter Dashboard)",
+      "Rust (ECC 2.0 Alpha TUI на Ratatui, Tokio, rusqlite, git2)",
+      "SQLite (sql.js і rusqlite для стану сесій і метрик)",
+      "JSON Schema / Ajv / Zod / YAML / TOML (маніфести та валідатори)",
+      "MCP (stdio JSON-RPC 2.0)",
+      "Bash / PowerShell (кросплатформні скрипти інсталяції)"
+    ],
+    "runtimes": [
+      "Node.js >=18 (20.19.0)",
+      "Python 3.12",
+      "Rust (edition 2021, опційно для ecc2)"
+    ],
+    "packageManagers": [
+      "Yarn 4",
+      "npm",
+      "pip",
+      "Cargo"
+    ],
+    "services": [
+      "Claude Code / Codex / Cursor / OpenCode / Antigravity / Kimi Code",
+      "SQLite (локальне сховище стану)"
+    ],
+    "envVars": [
+      {
+        "name": "ANTHROPIC_API_KEY",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "GITHUB_TOKEN",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "ECC_HOOK_PROFILE",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "ECC_DISABLED_HOOKS",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "ECC_AGENT_DATA_HOME",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "ECC_DISABLED_MCPS",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "ECC_MEMORY_HARNESS",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

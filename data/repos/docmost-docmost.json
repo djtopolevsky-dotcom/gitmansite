@@ -1,0 +1,416 @@
+{
+  "slug": "docmost-docmost",
+  "repo": {
+    "fullName": "docmost/docmost",
+    "owner": "docmost",
+    "name": "docmost",
+    "url": "https://github.com/docmost/docmost",
+    "homepage": "https://docmost.com",
+    "description": "Docmost is an open-source collaborative wiki and documentation software. It is an open-source alternative to Confluence and Notion.",
+    "language": "TypeScript",
+    "license": "AGPL-3.0",
+    "stars": 22662,
+    "topics": [
+      "ai",
+      "ai-agents",
+      "collaborative",
+      "confluence",
+      "document",
+      "documentation",
+      "documents",
+      "dot",
+      "dots",
+      "drawio",
+      "knowledge-base",
+      "mediawiki",
+      "miro",
+      "notion",
+      "notion-alternative",
+      "open-source",
+      "opensource",
+      "quip",
+      "realtime-collaboration",
+      "wiki"
+    ],
+    "defaultBranch": "main",
+    "commit": "8ff3aca6d09c7616d46f4458a67e02a9bb3eee7c",
+    "pushedAt": "2026-12-14T22:20:49Z",
+    "analyzedAt": "2026-12-15T14:20:00Z"
+  },
+  "summary": {
+    "headline": "Open-source self-hosted вікі та база знань (v0.98.1, TypeScript, React 19 + TipTap/Yjs/Hocuspocus + NestJS/Fastify + PostgreSQL/Redis) із спільним редагуванням у реальному часі, діаграмами, правами CASL, просторами та модульною EE-редакцією (Bases, AI/MCP, SSO/SCIM).",
+    "overview": "docmost/docmost побудований як монорепозиторій на Nx і pnpm (`apps/client`, `apps/server`, `packages/editor-ext`, `packages/base-formula`), що пропонує self-hosted альтернативу Notion і Confluence. Open-source ядро (AGPL-3.0) об'єднує блоковий редактор TipTap 3 із CRDT-синхронізацією Yjs/Hocuspocus, простори, групи, CASL-доступ, коментарі, історію сторінок, Draw.io/Excalidraw/Mermaid, KaTeX, імпорт/експорт (Markdown, HTML, ZIP, Notion, PDF) і 12+ локалізацій включно з `uk-UA`. Опціональна комерційна EE-надбудова (`apps/client/src/ee`, `packages/ee`) додає реляційні бази даних Bases із власним формульним рушієм, AI-чат/MCP-сервер і корпоративні протоколи безпеки (SAML 2.0, OIDC, LDAP, SCIM, MFA).",
+    "category": "UI / Веб",
+    "subcategory": "Open-source вебвікі та корпоративна база знань із real-time редагуванням (альтернатива Notion / Confluence)",
+    "categoryKey": "ui-web",
+    "audience": [
+      "Інженерні та продуктові команди, що розгортають корпоративну базу знань",
+      "Організації, які шукають self-hosted open-source альтернативу Notion або Confluence",
+      "Технічні письменники й редактори документації зі спільною роботою в реальному часі",
+      "DevOps та платформні адміністратори, які впроваджують SSO/SCIM і локальне зберігання даних"
+    ],
+    "tags": [
+      "wiki",
+      "knowledge-base",
+      "notion-alternative",
+      "confluence-alternative",
+      "tiptap",
+      "yjs",
+      "nestjs",
+      "react"
+    ]
+  },
+  "features": [
+    {
+      "name": "Спільне редагування в реальному часі на CRDT (TipTap 3 + Yjs + Hocuspocus)",
+      "summary": "Багатокористувацький real-time колаборативний редактор із курсорами присутності, офлайн-кешем IndexedDB та можливістю виносу Hocuspocus в окремий процес масштабування.",
+      "howItWorks": "Клієнт використовує `@tiptap/react` 3.35, `yjs`, `y-prosemirror`, `y-indexeddb` та `@hocuspocus/provider` (`apps/client/src/features/editor/collab-socket.ts`) разом зі спільними вузлами з `packages/editor-ext/src/index.ts`. На бекенді NestJS-модулі `collaboration.module.ts`, `collaboration.gateway.ts`, `collaboration.handler.ts` та `yjs-page-content.ts` керують CRDT-документами через `@hocuspocus/server`, підтримують запуск виділеного сервера колаборації `pnpm collab` (`apps/server/src/collaboration/main.ts`) і синхронізацію WebSocket через Redis (`apps/server/src/ws/adapter/ws-redis.adapter.ts`).",
+      "files": [
+        "apps/client/src/features/editor/collab-socket.ts",
+        "packages/editor-ext/package.json",
+        "packages/editor-ext/src/index.ts",
+        "apps/server/src/collaboration/main.ts",
+        "apps/server/src/collaboration/collaboration.module.ts",
+        "apps/server/src/collaboration/collaboration.gateway.ts",
+        "apps/server/src/collaboration/collaboration.handler.ts",
+        "apps/server/src/collaboration/yjs-page-content.ts",
+        "apps/server/src/ws/ws.module.ts",
+        "apps/server/src/ws/adapter/ws-redis.adapter.ts"
+      ],
+      "highlights": [
+        "Спільне редагування документів без конфліктів на базі Yjs CRDT",
+        "Виділений процес колаборації (`pnpm collab`) та Redis-адаптер для горизонтального масштабування",
+        "Спільні TipTap-розширення у пакеті `@docmost/editor-ext` між сервером і клієнтом"
+      ]
+    },
+    {
+      "name": "Багатий блоковий редактор: діаграми, математика, трансклюзії та локалізація",
+      "summary": "Потужний редактор контенту з інтерактивними таблицями, вбудованими редакторами діаграм, формулами KaTeX, синхронізованими блоками та підтримкою 12+ мов.",
+      "howItWorks": "Редактор на React 19 і Mantine 9 інтегрує таблиці зі злиттям комірок і змінною шириною колонок, вбудовані діаграми Draw.io (`react-drawio`), Excalidraw (`@excalidraw/excalidraw`) та Mermaid, математичні рівняння KaTeX, блоки коду (`highlight.js`/`lowlight`/CodeMirror), callouts/toggles, `@mentions`, вбудовування зовнішніх сервісів (Airtable, Loom, Miro, YouTube) і синхронізовані блоки (`apps/server/src/core/page/transclusion/transclusion.module.ts`). Інтерфейс локалізовано через `i18next` на 12+ мов, включно з українською (`apps/client/public/locales/uk-UA/translation.json`).",
+      "files": [
+        "apps/client/package.json",
+        "apps/client/src/App.tsx",
+        "apps/client/public/locales/uk-UA/translation.json",
+        "apps/server/src/core/page/transclusion/transclusion.module.ts"
+      ],
+      "highlights": [
+        "Три вбудовані рушії діаграм: Draw.io, Excalidraw та Mermaid",
+        "Синхронізовані блоки (transclusion) для повторного використання контенту між сторінками",
+        "Повна українська локалізація (`uk-UA`) і темна/світла теми інтерфейсу"
+      ]
+    },
+    {
+      "name": "Простори, вкладені сторінки, групи, права CASL, коментарі та пошук",
+      "summary": "Організація командних знань через ієрархічні простори та сторінки з детальною матрицею дозволів, обговореннями й швидким повнотекстовим пошуком.",
+      "howItWorks": "Модульне ядро `apps/server/src/core/core.module.ts` об'єднує керування просторами, вкладеним деревом сторінок з drag-and-drop (`@atlaskit/pragmatic-drag-and-drop`), історією версій і мітками (`page.module.ts`, `label.module.ts`), групами користувачів (`group.module.ts`), авторизацією на базі `@casl/ability` (`auth.module.ts`, `casl.module.ts`), гілками коментарів із вирішенням (`comment.module.ts`), сповіщеннями (`notification.module.ts`), публічним шерингом (`public-space.module.ts`) і пошуком (`search.module.ts` через PostgreSQL `pg-tsquery` / Typesense / pgvector).",
+      "files": [
+        "apps/server/src/core/core.module.ts",
+        "apps/server/src/core/auth/auth.module.ts",
+        "apps/server/src/core/casl/casl.module.ts",
+        "apps/server/src/core/page/page.module.ts",
+        "apps/server/src/core/group/group.module.ts",
+        "apps/server/src/core/comment/comment.module.ts",
+        "apps/server/src/core/label/label.module.ts",
+        "apps/server/src/core/notification/notification.module.ts",
+        "apps/server/src/core/public-space/public-space.module.ts",
+        "apps/server/src/core/search/search.module.ts"
+      ],
+      "highlights": [
+        "Ізометрична рольова авторизація CASL на сервері та в React-клієнті (`@casl/react`)",
+        "Публічний шеринг окремих сторінок і цілих просторів документації",
+        "Історія ревізій сторінок із інтервальним збереженням (`PAGE_HISTORY_INTERVAL`)"
+      ]
+    },
+    {
+      "name": "Імпорт, експорт, сховища вкладень та фонові черги",
+      "summary": "Гнучке збереження медіафайлів (локально, S3, Azure), міграція з Notion/Markdown/HTML та фонова обробка імпорту й експорту через Redis BullMQ.",
+      "howItWorks": "Завантаження та вкладення (`attachment.module.ts`) абстраговані через `apps/server/src/integrations/storage/storage.module.ts` із драйверами для локального диска, AWS S3 (`@aws-sdk/client-s3`) та Azure Blob Storage (`@azure/storage-blob`). Імпорт із Markdown, HTML, ZIP і Notion (`import.module.ts`, а в EE також Confluence/DOCX/PDF через `mammoth` і `@docmost/pdf-inspector`), експорт у Markdown/HTML/PDF (включаючи Gotenberg у `export.module.ts`) та розсилка листів виконуються асинхронно у чергах BullMQ + Redis (`queue.module.ts`).",
+      "files": [
+        "apps/server/src/core/attachment/attachment.module.ts",
+        "apps/server/src/integrations/storage/storage.module.ts",
+        "apps/server/src/integrations/import/import.module.ts",
+        "apps/server/src/integrations/export/export.module.ts",
+        "apps/server/src/integrations/queue/queue.module.ts"
+      ],
+      "highlights": [
+        "Підтримка локального сховища, AWS S3 (та сумісних MinIO/R2) і Azure Blob",
+        "Готовий імпорт з архівів Notion, Markdown, HTML і ZIP",
+        "Інтеграція з Gotenberg для точного експорту сторінок у PDF"
+      ]
+    },
+    {
+      "name": "Enterprise-модулі (EE): реляційні бази Bases, формульний рушій та AI/MCP",
+      "summary": "Опціональна комерційна надбудова додає структуровані бази даних (таблиця, Kanban, календар, таймлайн, форми), AI-помічника, MCP-сервер і корпоративне SSO.",
+      "howItWorks": "`apps/server/src/app.module.ts` динамічно підвантажує модулі Enterprise Edition (`EeModule`), якщо вони присутні. На фронтенді (`apps/client/src/ee/`) і в спільному пакеті `packages/base-formula` реалізовано реляційні бази Bases (`base-page.tsx`) із Kanban-дошкою (`base-kanban.tsx`), календарем (`base-calendar.tsx`), таймлайном (`base-timeline.tsx`), формами (`base-form.tsx`) та вбудовуванням у сторінки (`base-embed-view.tsx`) поверх компілятора формул (`parser.ts`, `eval.ts`). Окремо доступні AI-чат і MCP-сервер (`ai-chat.tsx`, `mcp-settings.tsx` на Vercel AI SDK + `@modelcontextprotocol/server`), SAML/OIDC/LDAP/SCIM/MFA та конектори до Jira, GitHub, GitLab, Linear і Figma.",
+      "files": [
+        "apps/server/src/app.module.ts",
+        "apps/client/src/features/editor/components/base-embed/base-embed-view.tsx",
+        "apps/client/src/ee/base/pages/base-page.tsx",
+        "apps/client/src/ee/base/components/kanban/base-kanban.tsx",
+        "apps/client/src/ee/base/components/calendar/base-calendar.tsx",
+        "apps/client/src/ee/base/components/timeline/base-timeline.tsx",
+        "apps/client/src/ee/base/components/form/base-form.tsx",
+        "apps/client/src/ee/ai-chat/pages/ai-chat.tsx",
+        "apps/client/src/ee/ai/components/mcp-settings.tsx",
+        "packages/base-formula/package.json",
+        "packages/base-formula/src/parser.ts",
+        "packages/base-formula/src/eval.ts",
+        "packages/base-formula/src/index.client.ts",
+        "packages/base-formula/src/index.server.ts"
+      ],
+      "highlights": [
+        "Ізоморфний пакет `@docmost/base-formula` для обчислення табличних формул на клієнті й сервері",
+        "Вбудований MCP-сервер (`@modelcontextprotocol/server`) та підтримка локальних моделей Ollama або хмарних OpenAI/Google",
+        "Чітке ліцензійне розмежування: AGPL-3.0 для ядра та окрема EE-ліцензія для `ee/`"
+      ]
+    },
+    {
+      "name": "Self-hosted Docker-розгортання на Node.js 26, PostgreSQL 18 та Redis 8",
+      "summary": "Готовий стек для самостійного хостингу в контейнерах із багатоступеневою збіркою Nx/pnpm, захищеним Dockerfile і міграціями Kysely.",
+      "howItWorks": "`Dockerfile` та `Dockerfile.hardened` виконують повну збірку робочих просторів через `NX_DAEMON=false pnpm build`, видаляють dev-залежності, npm/corepack та `.d.ts` файли, й запускають `node dist/main` під непривілейованим користувачем `node`. Офіційний `docker-compose.yml` підіймає зв'язку з `postgres:18`, `redis:8` (з `--appendonly yes`) та персистентним volume `/app/data/storage`, а схема БД керується міграціями Kysely (`apps/server/src/database/migrate.ts`).",
+      "files": [
+        "Dockerfile",
+        "Dockerfile.hardened",
+        "docker-compose.yml",
+        ".env.example",
+        "nx.json",
+        "pnpm-workspace.yaml",
+        "apps/server/src/database/database.module.ts",
+        "apps/server/src/database/migrate.ts"
+      ],
+      "highlights": [
+        "Зменшений продакшн-образ Docker із видаленими інструментами збірки та запуском від `USER node`",
+        "Типізовані SQL-запити й міграції через Kysely + `kysely-codegen` замість важкого ORM",
+        "Наявність `Dockerfile.hardened` для посилених вимог безпеки середовищ"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Docmost організовано як Nx/pnpm монорепозиторій: `apps/client` (React 19 + Vite + Mantine 9 + Jotai + TanStack Query + TipTap) спілкується з `apps/server` (NestJS 11 + Fastify + Socket.IO + Hocuspocus) по REST (`/api`) і WebSockets. Дані зберігаються у PostgreSQL 18 (через Kysely), кеш, сесії та фонові черги BullMQ — у Redis 8, а спільні розширення редактора й рушій формул винесені в `packages/editor-ext` та `packages/base-formula`.",
+    "entryPoints": [
+      {
+        "path": "apps/server/src/main.ts",
+        "role": "Точка входу NestJS + Fastify HTTP-сервера, глобальний префікс `/api`, Socket.IO через Redis-адаптер і налаштування безпеки заголовків (CSP/frame-ancestors)."
+      },
+      {
+        "path": "apps/server/src/collaboration/main.ts",
+        "role": "Окрема точка входу для масштабованого WebSocket-сервера Hocuspocus/Yjs (`pnpm collab`)."
+      },
+      {
+        "path": "apps/client/src/App.tsx",
+        "role": "Кореневий компонент React-застосунку клієнта з маршрутизацією, провайдерами тем і стану."
+      },
+      {
+        "path": "package.json",
+        "role": "Кореневий маніфест монорепозиторію Nx/pnpm зі скриптами збірки й запуску клієнта, сервера та процесу колаборації."
+      }
+    ],
+    "components": [
+      {
+        "name": "Бекенд-ядро NestJS та Fastify",
+        "role": "Модулі бізнес-логіки: автентифікація, CASL-доступ, сторінки, простори, групи, коментарі, вкладення, інтеграції, пошук та динамічне підключення EE.",
+        "files": [
+          "apps/server/package.json",
+          "apps/server/src/app.module.ts",
+          "apps/server/src/core/core.module.ts",
+          "apps/server/src/core/page/page.module.ts",
+          "apps/server/src/core/integration/integration.module.ts",
+          "apps/server/src/database/database.module.ts"
+        ]
+      },
+      {
+        "name": "Шар real-time колаборації та WebSockets",
+        "role": "Hocuspocus-сервер, Yjs CRDT-персистенція сторінок та інтеграція з Redis для кластеризації WebSocket.",
+        "files": [
+          "apps/server/src/collaboration/collaboration.module.ts",
+          "apps/server/src/collaboration/collaboration.gateway.ts",
+          "apps/server/src/collaboration/collaboration.handler.ts",
+          "apps/server/src/collaboration/yjs-page-content.ts",
+          "apps/server/src/ws/ws.module.ts",
+          "apps/server/src/ws/adapter/ws-redis.adapter.ts"
+        ]
+      },
+      {
+        "name": "Фронтенд React 19 + TipTap + EE-інтерфейси",
+        "role": "Інтерактивний редактор документів, навігація просторами, локалізація i18next, бази даних Bases та AI-чат.",
+        "files": [
+          "apps/client/package.json",
+          "apps/client/src/App.tsx",
+          "apps/client/src/features/editor/collab-socket.ts",
+          "apps/client/src/ee/base/pages/base-page.tsx",
+          "apps/client/src/ee/ai-chat/pages/ai-chat.tsx"
+        ]
+      },
+      {
+        "name": "Спільні пакети монорепозиторію",
+        "role": "Ізоморфні бібліотеки для розширень редактора TipTap і компіляції/обчислення формул баз даних.",
+        "files": [
+          "packages/editor-ext/package.json",
+          "packages/editor-ext/src/index.ts",
+          "packages/base-formula/package.json",
+          "packages/base-formula/src/index.client.ts",
+          "packages/base-formula/src/index.server.ts"
+        ]
+      },
+      {
+        "name": "Інфраструктурні інтеграції та деплой",
+        "role": "S3/Azure сховища, BullMQ черги, імпорт/експорт (Markdown, Notion, PDF/Gotenberg), Docker та міграції БД.",
+        "files": [
+          "apps/server/src/integrations/storage/storage.module.ts",
+          "apps/server/src/integrations/import/import.module.ts",
+          "apps/server/src/integrations/export/export.module.ts",
+          "apps/server/src/integrations/queue/queue.module.ts",
+          "Dockerfile",
+          "docker-compose.yml"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Клієнт (`apps/client/src/App.tsx`) завантажується через Fastify статику й автентифікує користувача по REST (`/api`) із JWT-кукі та перевіркою прав CASL.",
+      "2. Під час відкриття сторінки редактор TipTap підключається через `@hocuspocus/provider` (`collab-socket.ts`) до WebSocket-шлюзу `collaboration.gateway.ts`.",
+      "3. Hocuspocus синхронізує бінарні CRDT-оновлення Yjs між усіма учасниками сесії та трансформує/зберігає вміст у PostgreSQL через Kysely (`yjs-page-content.ts`, `database.module.ts`).",
+      "4. Ресурсомісткі операції — імпорт Notion/ZIP/Confluence (`import.module.ts`), генерація PDF через Gotenberg (`export.module.ts`), обробка вкладень у S3/Azure (`storage.module.ts`) — ставляться у фонові черги BullMQ поверх Redis (`queue.module.ts`).",
+      "5. Якщо підключено EE-модулі (`app.module.ts`), табличні бази Bases обчислюють формули через `@docmost/base-formula`, а запити до AI-чату та MCP проходять через Vercel AI SDK."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Опис можливостей Docmost (Core vs Paid/EE), скріншоти та посилання на документацію."
+    },
+    {
+      "path": "package.json",
+      "role": "Конфігурація Nx-воркспейсу, спільних залежностей TipTap/Yjs/Hocuspocus та скриптів запуску."
+    },
+    {
+      "path": "apps/server/src/main.ts",
+      "role": "Bootstrap бекенд-сервера NestJS + Fastify, налаштування виключень API-префікса (MCP, docs, share) і WebSocket Redis-адаптера."
+    },
+    {
+      "path": "apps/server/src/app.module.ts",
+      "role": "Кореневий NestJS-модуль, що з'єднує CoreModule, Redis/Keyv, Collaboration, інтеграції та опціональний EeModule."
+    },
+    {
+      "path": "apps/server/src/collaboration/collaboration.module.ts",
+      "role": "Модуль real-time колаборації на Hocuspocus і Yjs із підтримкою запуску в основному або окремому процесі."
+    },
+    {
+      "path": "apps/client/package.json",
+      "role": "Маніфест клієнта на React 19, Vite, Mantine 9, Jotai, Excalidraw, Draw.io, KaTeX і i18next."
+    },
+    {
+      "path": "apps/server/package.json",
+      "role": "Маніфест сервера з NestJS 11, Fastify, Kysely, BullMQ, SAML/OIDC/LDAP/SCIM, AWS S3, Azure і Vercel AI SDK."
+    },
+    {
+      "path": "packages/editor-ext/src/index.ts",
+      "role": "Спільні розширення редактора TipTap для однакового парсингу й серіалізації на клієнті та сервері."
+    },
+    {
+      "path": "packages/base-formula/src/index.server.ts",
+      "role": "Серверна точка входу власного рушія формул для реляційних баз Bases."
+    },
+    {
+      "path": "docker-compose.yml",
+      "role": "Еталонний стек розгортання: Docmost + PostgreSQL 18 + Redis 8."
+    },
+    {
+      "path": "Dockerfile",
+      "role": "Багатоступенева збірка Nx/pnpm на `node:26-slim` із мінімізованим продакшн-контейнером."
+    },
+    {
+      "path": "LICENSE",
+      "role": "Ліцензія AGPL-3.0 для відкритого ядра проєкту."
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "React 19",
+      "Vite",
+      "Mantine 9",
+      "TipTap 3",
+      "Yjs / Hocuspocus",
+      "NestJS 11",
+      "Fastify",
+      "Socket.IO",
+      "Kysely",
+      "PostgreSQL",
+      "Redis / BullMQ",
+      "CASL",
+      "Excalidraw / Draw.io / KaTeX",
+      "Vercel AI SDK / MCP",
+      "Nx"
+    ],
+    "runtimes": [
+      "Node.js (Docker: node:26-slim)"
+    ],
+    "packageManagers": [
+      "pnpm 12"
+    ],
+    "services": [
+      "PostgreSQL 18 (основна БД, повнотекстовий пошук, pgvector)",
+      "Redis 8 (кеш Keyv, черги BullMQ, Socket.IO adapter)",
+      "S3 / Azure Blob / локальне сховище (вкладення)",
+      "SMTP / Postmark (електронна пошта)",
+      "Gotenberg / Draw.io (опціональний PDF-експорт та діаграми)"
+    ],
+    "envVars": [
+      {
+        "name": "APP_URL",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "APP_SECRET",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "DATABASE_URL",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "REDIS_URL",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "PORT",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "STORAGE_DRIVER",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "AWS_S3_ACCESS_KEY_ID",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "AWS_S3_SECRET_ACCESS_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "MAIL_DRIVER",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "GOTENBERG_URL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DRAWIO_URL",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

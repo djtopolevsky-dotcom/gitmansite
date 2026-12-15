@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>affaan-m/ECC — опис функцій і архітектури</title>
+  <meta name="description" content="Операційна система оптимізації агентних харнесів (`ecc-universal` v2.2.3 / плагін `ecc@ecc`) із 72 спеціалізованими субагентами, 328 скілами, 99 командами, детермінованими хуками, Continuous Learning v2.1 (інстинкти), кросхарнесним Memory Vault + stdio MCP, Plan Canvas, AgentShield і Rust-панеллю `ecc2`" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="affaan-m/ECC — опис функцій і архітектури" />
+  <meta property="og:description" content="Операційна система оптимізації агентних харнесів (`ecc-universal` v2.2.3 / плагін `ecc@ecc`) із 72 спеціалізованими субагентами, 328 скілами, 99 командами, детермінованими хуками, Continuous Learning v2.1 (інстинкти), кросхарнесним Memory Vault + stdio MCP, Plan Canvas, AgentShield і Rust-панеллю `ecc2`" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/affaan-m-ecc/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/affaan-m-ecc/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="affaan-m/ECC — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Операційна система оптимізації агентних харнесів (`ecc-universal` v2.2.3 / плагін `ecc@ecc`) із 72 спеціалізованими субагентами, 328 скілами, 99 командами, детермінованими хуками, Continuous Learning v2.1 (інстинкти), кросхарнесним Memory Vault + stdio MCP, Plan Canvas, AgentShield і Rust-панеллю `ecc2`" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Операційна система оптимізації AI-агентів: скіли, хуки, пам&#39;ять, безпека й мультихарнес-оркестрація</span></div>
+      <h1>affaan-m/ECC</h1>
+      <p class="lead">Операційна система оптимізації агентних харнесів (`ecc-universal` v2.2.3 / плагін `ecc@ecc`) із 72 спеціалізованими субагентами, 328 скілами, 99 командами, детермінованими хуками, Continuous Learning v2.1 (інстинкти), кросхарнесним Memory Vault + stdio MCP, Plan Canvas, AgentShield і Rust-панеллю `ecc2`</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">JavaScript</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 323 108</span>
+        <span class="badge">Гілка: main @ a8cc9a0</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/affaan-m/ECC" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://ecc.tools" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (16)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>`affaan-m/ECC` (MIT, 323 108 ★, v2.2.3, Node.js ≥18, Python 3.12, Rust у `ecc2/`) перетворює окремий AI-асистент на скоординовану інженерну систему з циклом `plan -&gt; test -&gt; implement -&gt; review -&gt; verify -&gt; remember -&gt; improve` під принципом «Optimize the context window. Persist everything else». Архітектура розмежовує ролі: **Skills** (328 робочих процесів, підвантажуються за потребою), **Agents** (72 ізольовані субагенти для планування, архітектури, TDD, рев&#39;ю та безпеки), **Rules** (селективні постійно активні стандарти за мовами), **Hooks** (детермінована автоматизація поза контекстом моделі) та **Instincts** (Continuous Learning v2.1). Система підтримує Claude Code як основний харнес, нативні плагіни для Codex і Qoder, а також адаптери для Cursor, OpenCode, Antigravity, Kimi Code, Gemini, Zed і GitHub Copilot. Єдиний CLI `scripts/ecc.js` об&#39;єднує інсталяцію, `doctor`, `repair`, `consult`, профілі контексту, кросхарнесний `ecc memory` і `control-pane`, а ключові патерни розкрито в трьох посібниках: `the-shortform-guide.md`, `the-longform-guide.md` та `the-security-guide.md`.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники, які працюють у Claude Code, Codex, Cursor, OpenCode, Antigravity або Kimi Code та хочуть системний інженерний воркфлоу замість одноразових промптів</li>
+            <li>Команди, яким потрібні обов&#39;язковий TDD, code review зі свіжого контексту й переносимий Memory Vault між різними AI-харнесами</li>
+            <li>Інженери з безпеки AI-систем, які захищають хуки, конфіги MCP, дозволи агентів та залежності від prompt injection і supply-chain атак</li>
+            <li>Архітектори мультиагентної оркестрації, паралельних git-worktrees та детермінованих eval-харнесів</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#claude-code</span><span class="tag">#codex</span><span class="tag">#cursor</span><span class="tag">#opencode</span><span class="tag">#antigravity</span><span class="tag">#agent-skills</span><span class="tag">#hooks</span><span class="tag">#memory-vault</span><span class="tag">#mcp</span><span class="tag">#continuous-learning</span><span class="tag">#agentshield</span><span class="tag">#tdd</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Каталог із 72 спеціалізованих агентів, 328 скілів, 99 команд і селективних правил</h3>
+              </div>
+              <p>Чітко розділяє обов&#39;язки між скілами, ізольованими субагентами, командами й селективними правилами, не засмічуючи контекстне вікно.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Кореневий каталог є єдиним джерелом правди (`README.md`, `COMMANDS-QUICK-REF.md`): `skills/` містять вузькоспеціалізовані воркфлоу (`skills/tdd-workflow/SKILL.md`, `skills/verification-loop/SKILL.md`), що завантажуються за вимогою; `agents/` ізолюють планування, проєктування архітектури, TDD, рев&#39;ю та безпековий аудит у власному контексті (`agents/planner.md`, `agents/architect.md`, `agents/tdd-guide.md`, `agents/code-reviewer.md`, `agents/security-reviewer.md`); `rules/common/` (`coding-style.md`, `testing.md`, `security.md`) і мовні пакети (`typescript`, `python`, `golang`, `swift`, `php`, `arkts`) копіюються вибірково (`rules/README.md`). Порадник `scripts/consult.js` (`ecc consult`) підбирає компоненти за текстовим запитом, а `manifests/install-profiles.json`, `manifests/context-profiles/lean@1.json` і `full@1.json` обмежують розмір завантаженого контексту.</div>
+              <ul class="clean-list">
+                <li>Розділення ролей: Skills (on-demand), Agents (ізольований контекст), Rules (селективні постійні), Commands (сумісність)</li>
+                <li>Селективні профілі контексту (`lean@1`, `full@1`) та природномовний підбір через `ecc consult`</li>
+                <li>Повний цикл розробки від архітектурного плану й RED/GREEN TDD до рев&#39;ю зі свіжого контексту</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/README.md" target="_blank" rel="noreferrer">README.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/COMMANDS-QUICK-REF.md" target="_blank" rel="noreferrer">COMMANDS-QUICK-REF.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/agents/planner.md" target="_blank" rel="noreferrer">agents/planner.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/agents/architect.md" target="_blank" rel="noreferrer">agents/architect.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/agents/tdd-guide.md" target="_blank" rel="noreferrer">agents/tdd-guide.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/agents/code-reviewer.md" target="_blank" rel="noreferrer">agents/code-reviewer.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/agents/security-reviewer.md" target="_blank" rel="noreferrer">agents/security-reviewer.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/skills/tdd-workflow/SKILL.md" target="_blank" rel="noreferrer">skills/tdd-workflow/SKILL.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/skills/verification-loop/SKILL.md" target="_blank" rel="noreferrer">skills/verification-loop/SKILL.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/rules/README.md" target="_blank" rel="noreferrer">rules/README.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/rules/common/coding-style.md" target="_blank" rel="noreferrer">rules/common/coding-style.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/rules/common/testing.md" target="_blank" rel="noreferrer">rules/common/testing.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/manifests/install-profiles.json" target="_blank" rel="noreferrer">manifests/install-profiles.json</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/manifests/context-profiles/lean%401.json" target="_blank" rel="noreferrer">manifests/context-profiles/lean@1.json</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/consult.js" target="_blank" rel="noreferrer">scripts/consult.js</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Детермінований Hook Runtime та контроль контекстного вікна</h3>
+              </div>
+              <p>Виконує обов&#39;язкові перевірки, фільтрацію команд, захист конфігів і стратегічну компакцію на подіях інструментів поза моделлю.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `hooks/hooks.json` та набір кросплатформних Node.js-скриптів (`scripts/hooks/run-with-flags.js`, `pre-bash-dispatcher.js`, `session-start.js`, `session-end.js`, `pre-compact.js`, `suggest-compact.js`, `context-gate.js`, `config-protection.js`, `mcp-health-check.js`, `gateguard-fact-force.js`) перехоплюють події життєвого циклу (`PreToolUse`, `UserPromptSubmit`, `PreCompact`, `SessionStart`) за профілями суворості `minimal`, `standard` і `strict` (`ECC_HOOK_PROFILE`, `ECC_DISABLED_HOOKS`). Вони підказують момент для компакції, перевіряють стан MCP, захищають конфігурацію та можуть вмикати checkpoint-гейт на 90% контексту. Поведінка адаптується під Cursor (`.cursor/hooks/adapter.js`), Codex (`hooks/codex-hooks.json`), Antigravity (`hooks/antigravity-hooks.json`) і Qoder (`hooks/qoder-hooks.json`).</div>
+              <ul class="clean-list">
+                <li>Профілі суворості хуків (`minimal`, `standard`, `strict`) і вибіркове вимкнення через `ECC_DISABLED_HOOKS`</li>
+                <li>Автоматичне збереження контексту на `PreCompact` / `SessionEnd` та оптимізація заповнення контекстного вікна</li>
+                <li>Кросхарнесні адаптери хуків для Claude Code, Cursor, Codex, Antigravity й Qoder</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/hooks/hooks.json" target="_blank" rel="noreferrer">hooks/hooks.json</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/hooks/README.md" target="_blank" rel="noreferrer">hooks/README.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/hooks/codex-hooks.json" target="_blank" rel="noreferrer">hooks/codex-hooks.json</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/hooks/antigravity-hooks.json" target="_blank" rel="noreferrer">hooks/antigravity-hooks.json</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/hooks/qoder-hooks.json" target="_blank" rel="noreferrer">hooks/qoder-hooks.json</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/.cursor/hooks/adapter.js" target="_blank" rel="noreferrer">.cursor/hooks/adapter.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/hooks/run-with-flags.js" target="_blank" rel="noreferrer">scripts/hooks/run-with-flags.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/hooks/pre-bash-dispatcher.js" target="_blank" rel="noreferrer">scripts/hooks/pre-bash-dispatcher.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/hooks/session-start.js" target="_blank" rel="noreferrer">scripts/hooks/session-start.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/hooks/session-end.js" target="_blank" rel="noreferrer">scripts/hooks/session-end.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/hooks/pre-compact.js" target="_blank" rel="noreferrer">scripts/hooks/pre-compact.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/hooks/suggest-compact.js" target="_blank" rel="noreferrer">scripts/hooks/suggest-compact.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/hooks/context-gate.js" target="_blank" rel="noreferrer">scripts/hooks/context-gate.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/hooks/config-protection.js" target="_blank" rel="noreferrer">scripts/hooks/config-protection.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/hooks/mcp-health-check.js" target="_blank" rel="noreferrer">scripts/hooks/mcp-health-check.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/hooks/gateguard-fact-force.js" target="_blank" rel="noreferrer">scripts/hooks/gateguard-fact-force.js</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Кросхарнесний ECC Memory Vault (Markdown + CLI + stdio MCP) і Continuous Learning v2.1</h3>
+              </div>
+              <p>Об&#39;єднує довготривалу пам&#39;ять між різними AI-харнесами у вигляді Markdown-файлів і витягує атомарні інстинкти із сесій.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> ECC Memory Vault (`docs/design/ecc-memory-vault.md`, `skills/unified-memory/SKILL.md`, `scripts/memory.js`, `scripts/lib/memory-vault.js`) зберігає документи формату `ecc.memory.v1` у `.ecc/memory/` (project/team) і `~/.ecc/memory/` (user) лише у режимі create-only із fail-closed `.gitignore`, блокуванням відомих шаблонів секретів і суворим розмежуванням «дані, не інструкція». Опціональний stdio MCP-сервер `scripts/memory-mcp.mjs` (`ecc-memory-mcp`) відкриває 4 операції (`memory_save`, `memory_search`, `memory_read`, `memory_doctor`) із прив&#39;язкою ідентифікатора `ECC_MEMORY_HARNESS`. Окремо Continuous Learning v2.1 (`docs/continuous-learning-v2-spec.md`, `skills/continuous-learning-v2/SKILL.md`, `instinct-cli.py`, `observe.sh`, `scripts/hooks/evaluate-session.js`) фіксує спостереження сесій у проєктно-ізольованих «інстинктах» із вагою впевненості 0.3–0.9 та об&#39;єднує їх у скіли.</div>
+              <ul class="clean-list">
+                <li>Переносимі Markdown-передачі контексту (`ecc memory handoff`) між Claude, Codex, Hermes, OpenCode і Kimi</li>
+                <li>Stdio MCP-сервер `ecc-memory-mcp` із захистом від symlink-витоків, секретів і спуфінгу харнесу</li>
+                <li>Проєктно-ізольовані інстинкти Continuous Learning v2.1 з оцінкою впевненості 0.3–0.9 і промоцією в глобальні</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/docs/design/ecc-memory-vault.md" target="_blank" rel="noreferrer">docs/design/ecc-memory-vault.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/skills/unified-memory/SKILL.md" target="_blank" rel="noreferrer">skills/unified-memory/SKILL.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/memory.js" target="_blank" rel="noreferrer">scripts/memory.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/memory-mcp.mjs" target="_blank" rel="noreferrer">scripts/memory-mcp.mjs</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/lib/memory-vault.js" target="_blank" rel="noreferrer">scripts/lib/memory-vault.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/docs/continuous-learning-v2-spec.md" target="_blank" rel="noreferrer">docs/continuous-learning-v2-spec.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/skills/continuous-learning-v2/SKILL.md" target="_blank" rel="noreferrer">skills/continuous-learning-v2/SKILL.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/skills/continuous-learning-v2/scripts/instinct-cli.py" target="_blank" rel="noreferrer">skills/continuous-learning-v2/scripts/instinct-cli.py</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/skills/continuous-learning-v2/hooks/observe.sh" target="_blank" rel="noreferrer">skills/continuous-learning-v2/hooks/observe.sh</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/hooks/evaluate-session.js" target="_blank" rel="noreferrer">scripts/hooks/evaluate-session.js</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Мультихарнесний керований інсталятор, плагіни та життєвий цикл `doctor` / `repair` / `uninstall`</h3>
+              </div>
+              <p>Керує розгортанням у десятках агентних середовищ з preflight-перевіркою, обліком стану встановлення та відновленням файлів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Універсальний CLI `scripts/ecc.js` (`npx ecc-universal@2.2.3 setup` та `install --guided`) підтримує нативні плагінні канали для Claude Code (`.claude-plugin/plugin.json`, `marketplace.json`), Codex (`.codex-plugin/plugin.json`) та Antigravity (`.antigravity-plugin/plugin.json`, `hooks.json`), а також керовані адаптери для Kimi Code, Cursor, OpenCode, Qoder, Copilot, Gemini, Zed, Hermes і OpenClaw. Модулі `scripts/setup.js`, `install-guided.js`, `install-plan.js`, `install-apply.js`, `profile.js` і нативні скрипти `install.sh` / `install.ps1` перевіряють колізії перед першим записом (`--dry-run`), а `doctor.js`, `repair.js` і `uninstall.js` виявляють дрейф конфігів, відновлюють керовані файли й безпечно видаляють лише власний стан.</div>
+              <ul class="clean-list">
+                <li>Guided-майстер `ecc install --guided` з preflight-перевіркою перед записом і підтримкою `--dry-run`</li>
+                <li>Керований install-state із командами `list-installed`, `doctor`, `repair` і `uninstall`</li>
+                <li>Нативні плагіни Claude Code (`ecc@ecc`), Codex, Antigravity та адаптери для 10+ харнесів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/ecc.js" target="_blank" rel="noreferrer">scripts/ecc.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/setup.js" target="_blank" rel="noreferrer">scripts/setup.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/install-guided.js" target="_blank" rel="noreferrer">scripts/install-guided.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/install-plan.js" target="_blank" rel="noreferrer">scripts/install-plan.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/install-apply.js" target="_blank" rel="noreferrer">scripts/install-apply.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/profile.js" target="_blank" rel="noreferrer">scripts/profile.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/doctor.js" target="_blank" rel="noreferrer">scripts/doctor.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/repair.js" target="_blank" rel="noreferrer">scripts/repair.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/uninstall.js" target="_blank" rel="noreferrer">scripts/uninstall.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/install.sh" target="_blank" rel="noreferrer">install.sh</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/install.ps1" target="_blank" rel="noreferrer">install.ps1</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/.claude-plugin/marketplace.json" target="_blank" rel="noreferrer">.claude-plugin/marketplace.json</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/.codex-plugin/plugin.json" target="_blank" rel="noreferrer">.codex-plugin/plugin.json</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/.antigravity-plugin/plugin.json" target="_blank" rel="noreferrer">.antigravity-plugin/plugin.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Безпека харнесів: AgentShield, аудит supply-chain IOC, політика MCP та посібник із безпеки</h3>
+              </div>
+              <p>Захищає саму конфігурацію агента — промпти, хуки, `.mcp.json`, залежності й дозволи — як критичну поверхню атаки.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Посібник `the-security-guide.md` та обов&#39;язкові правила `rules/common/security.md` фіксують загрози рівня конфігурації (підміна `ANTHROPIC_BASE_URL`, зловмисні repo-хуки, отруєння контексту MCP й пам&#39;яті). Практичний контур включає скіл `skills/security-scan/SKILL.md` (інтеграція з `ecc-agentshield`), сканер індикаторів компрометації ланцюга постачання (`scripts/ci/scan-supply-chain-iocs.js`), аудит харнесів (`scripts/harness-audit.js`) та сувору політику `docs/MCP-CONNECTOR-POLICY.md`, яка скоротила стандартну конфігурацію `.mcp.json` і `mcp-configs/mcp-servers.json` до одного дефолтного конектора (`chrome-devtools`), перенісши решту в opt-in або CLI-скіли.</div>
+              <ul class="clean-list">
+                <li>Інтеграція з AgentShield (`skills/security-scan/SKILL.md`) для аудиту хуків, дозволів і секретів</li>
+                <li>Supply-chain IOC-сканер (`ecc security-ioc-scan`) і аудит відповідності харнесів</li>
+                <li>Політика мінімальних MCP-конекторів і санітизація записів у Memory Vault</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/the-security-guide.md" target="_blank" rel="noreferrer">the-security-guide.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/skills/security-scan/SKILL.md" target="_blank" rel="noreferrer">skills/security-scan/SKILL.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/rules/common/security.md" target="_blank" rel="noreferrer">rules/common/security.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/ci/scan-supply-chain-iocs.js" target="_blank" rel="noreferrer">scripts/ci/scan-supply-chain-iocs.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/harness-audit.js" target="_blank" rel="noreferrer">scripts/harness-audit.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/docs/MCP-CONNECTOR-POLICY.md" target="_blank" rel="noreferrer">docs/MCP-CONNECTOR-POLICY.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/mcp-configs/mcp-servers.json" target="_blank" rel="noreferrer">mcp-configs/mcp-servers.json</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/.mcp.json" target="_blank" rel="noreferrer">.mcp.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Операторська панель ECC 2.0 (Rust TUI + Control Pane), Plan Canvas, Eval Harness і Worktree-оркестрація</h3>
+              </div>
+              <p>Надає мультисесійний контроль над агентами, браузерне рев&#39;ю планів і детерміноване оцінювання конфігурацій харнесів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Для координації кількох агентних сесій у `ecc2/` розвивається альфа-рушій на Rust (`ecc2/Cargo.toml`, `ecc2/src/main.rs`, `session/manager.rs`, `session/store.rs`, `worktree/mod.rs`, `tui/app.rs`, `tui/dashboard.rs`, `harness_eval.rs`) на Ratatui + Tokio + rusqlite + libgit2, що керує демоном, worktree-сесіями й детермінованим реєстром оцінювання (`harness-eval`). У Node.js-екосистемі працюють локальний веб-сервер операторської панелі (`scripts/control-pane.js`, `scripts/lib/control-pane/server.js`), інтерактивний рев&#39;ю-інтерфейс планів і HTML-артефактів у браузері (`scripts/plan-canvas.js`, `scripts/ui-canvas.js`, `skills/plan-canvas/SKILL.md`), Tkinter-дашборд `ecc_dashboard.py`, веб-дашборд `scripts/dashboard-web.js` та оркестратор git-worktrees (`scripts/orchestrate-worktrees.js`, `scripts/eval-harness.js`).</div>
+              <ul class="clean-list">
+                <li>Rust TUI `ecc2/` на Ratatui + SQLite + git2 для мультисесійного нагляду та аудит-трейлу `harness-eval`</li>
+                <li>Браузерний `Plan Canvas` (`ecc-plan-canvas`) для блокуючого рев&#39;ю та узгодження планів агента людиною</li>
+                <li>Веб-панель `control-pane`, Tkinter/Web дашборди та оркестрація паралельних git worktrees</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc2/Cargo.toml" target="_blank" rel="noreferrer">ecc2/Cargo.toml</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc2/README.md" target="_blank" rel="noreferrer">ecc2/README.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc2/src/main.rs" target="_blank" rel="noreferrer">ecc2/src/main.rs</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc2/src/session/manager.rs" target="_blank" rel="noreferrer">ecc2/src/session/manager.rs</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc2/src/session/store.rs" target="_blank" rel="noreferrer">ecc2/src/session/store.rs</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc2/src/worktree/mod.rs" target="_blank" rel="noreferrer">ecc2/src/worktree/mod.rs</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc2/src/tui/app.rs" target="_blank" rel="noreferrer">ecc2/src/tui/app.rs</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc2/src/harness_eval.rs" target="_blank" rel="noreferrer">ecc2/src/harness_eval.rs</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/control-pane.js" target="_blank" rel="noreferrer">scripts/control-pane.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/lib/control-pane/server.js" target="_blank" rel="noreferrer">scripts/lib/control-pane/server.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/plan-canvas.js" target="_blank" rel="noreferrer">scripts/plan-canvas.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/ui-canvas.js" target="_blank" rel="noreferrer">scripts/ui-canvas.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/orchestrate-worktrees.js" target="_blank" rel="noreferrer">scripts/orchestrate-worktrees.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/eval-harness.js" target="_blank" rel="noreferrer">scripts/eval-harness.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc_dashboard.py" target="_blank" rel="noreferrer">ecc_dashboard.py</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/dashboard-web.js" target="_blank" rel="noreferrer">scripts/dashboard-web.js</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Багатошарова платформа на Node.js, Python і Rust, побудована навколо єдиного канонічного каталогу (`agents/`, `skills/`, `commands/`, `rules/`, `hooks/`), з якого маніфести та CLI `scripts/ecc.js` проєктують конфігурації на цільові AI-харнеси (Claude Code, Codex, Antigravity, Cursor, OpenCode, Kimi тощо). Поверх цього працюють шари збереження контексту (`ecc memory` / `ecc-memory-mcp` і Continuous Learning v2.1), безпекового аудиту та операторського управління (`control-pane`, `plan-canvas`, Rust TUI `ecc2/`).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/ecc.js" target="_blank" rel="noreferrer">scripts/ecc.js</a></td><td>Головний CLI-роутер (`ecc` / `ecc-universal`) для setup, install, consult, memory, doctor, repair і control-pane</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/install-guided.js" target="_blank" rel="noreferrer">scripts/install-guided.js</a></td><td>Інтерактивний мультихарнесний майстер встановлення з preflight-перевіркою</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/hooks/hooks.json" target="_blank" rel="noreferrer">hooks/hooks.json</a></td><td>Декларативний маніфест runtime-хуків для подій PreToolUse, UserPromptSubmit, PreCompact і SessionStart</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/memory-mcp.mjs" target="_blank" rel="noreferrer">scripts/memory-mcp.mjs</a></td><td>Stdio JSON-RPC 2.0 MCP-сервер (`ecc-memory-mcp`) для читання, пошуку й збереження в ECC Memory Vault</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/control-pane.js" target="_blank" rel="noreferrer">scripts/control-pane.js</a></td><td>Точка входу локальної веб-панелі оператора ECC2</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/plan-canvas.js" target="_blank" rel="noreferrer">scripts/plan-canvas.js</a></td><td>CLI локального браузерного інтерфейсу рев&#39;ю планів і HTML-артефактів (`open` / `await`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc2/src/main.rs" target="_blank" rel="noreferrer">ecc2/src/main.rs</a></td><td>Точка входу Rust CLI / TUI / Daemon (`ecc2`) для керування агентними сесіями й worktrees</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc_dashboard.py" target="_blank" rel="noreferrer">ecc_dashboard.py</a></td><td>Десктопний Tkinter GUI-дашборд для огляду агентів, скілів, команд і правил</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Canonical Catalog: Agents, Skills, Commands &amp; Rules</strong>
+              <p style="margin-top:6px">Зберігає 72 спеціалізовані субагенти, 328 скілів, 99 команд і селективні мовні правила</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/README.md" target="_blank" rel="noreferrer">README.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/COMMANDS-QUICK-REF.md" target="_blank" rel="noreferrer">COMMANDS-QUICK-REF.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/agents/planner.md" target="_blank" rel="noreferrer">agents/planner.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/agents/architect.md" target="_blank" rel="noreferrer">agents/architect.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/agents/tdd-guide.md" target="_blank" rel="noreferrer">agents/tdd-guide.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/agents/code-reviewer.md" target="_blank" rel="noreferrer">agents/code-reviewer.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/agents/security-reviewer.md" target="_blank" rel="noreferrer">agents/security-reviewer.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/skills/tdd-workflow/SKILL.md" target="_blank" rel="noreferrer">skills/tdd-workflow/SKILL.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/rules/README.md" target="_blank" rel="noreferrer">rules/README.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/rules/common/coding-style.md" target="_blank" rel="noreferrer">rules/common/coding-style.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/rules/common/security.md" target="_blank" rel="noreferrer">rules/common/security.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Hook Runtime &amp; Multi-Harness Adapters</strong>
+              <p style="margin-top:6px">Виконує детерміновані перевірки на подіях інструментів, контролює бюджет контексту й адаптує правила під зовнішні IDE/CLI</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/hooks/hooks.json" target="_blank" rel="noreferrer">hooks/hooks.json</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/hooks/codex-hooks.json" target="_blank" rel="noreferrer">hooks/codex-hooks.json</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/hooks/antigravity-hooks.json" target="_blank" rel="noreferrer">hooks/antigravity-hooks.json</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/hooks/qoder-hooks.json" target="_blank" rel="noreferrer">hooks/qoder-hooks.json</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/.cursor/hooks/adapter.js" target="_blank" rel="noreferrer">.cursor/hooks/adapter.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/hooks/run-with-flags.js" target="_blank" rel="noreferrer">scripts/hooks/run-with-flags.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/hooks/pre-bash-dispatcher.js" target="_blank" rel="noreferrer">scripts/hooks/pre-bash-dispatcher.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/hooks/session-start.js" target="_blank" rel="noreferrer">scripts/hooks/session-start.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/hooks/pre-compact.js" target="_blank" rel="noreferrer">scripts/hooks/pre-compact.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/hooks/context-gate.js" target="_blank" rel="noreferrer">scripts/hooks/context-gate.js</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Unified Memory Vault &amp; Continuous Learning v2.1</strong>
+              <p style="margin-top:6px">Забезпечує портативне сховище `ecc.memory.v1` через CLI та MCP і автоматичне виділення проєктних інстинктів із сесій</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/docs/design/ecc-memory-vault.md" target="_blank" rel="noreferrer">docs/design/ecc-memory-vault.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/skills/unified-memory/SKILL.md" target="_blank" rel="noreferrer">skills/unified-memory/SKILL.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/memory.js" target="_blank" rel="noreferrer">scripts/memory.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/memory-mcp.mjs" target="_blank" rel="noreferrer">scripts/memory-mcp.mjs</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/lib/memory-vault.js" target="_blank" rel="noreferrer">scripts/lib/memory-vault.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/docs/continuous-learning-v2-spec.md" target="_blank" rel="noreferrer">docs/continuous-learning-v2-spec.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/skills/continuous-learning-v2/SKILL.md" target="_blank" rel="noreferrer">skills/continuous-learning-v2/SKILL.md</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/skills/continuous-learning-v2/scripts/instinct-cli.py" target="_blank" rel="noreferrer">skills/continuous-learning-v2/scripts/instinct-cli.py</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/skills/continuous-learning-v2/hooks/observe.sh" target="_blank" rel="noreferrer">skills/continuous-learning-v2/hooks/observe.sh</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/hooks/evaluate-session.js" target="_blank" rel="noreferrer">scripts/hooks/evaluate-session.js</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Universal CLI, Manifests &amp; Security/Audit Pipeline</strong>
+              <p style="margin-top:6px">Керує профілями, плагінами, встановленням/діагностикою (`doctor`, `repair`), політикою MCP і перевірками безпеки</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/ecc.js" target="_blank" rel="noreferrer">scripts/ecc.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/install-guided.js" target="_blank" rel="noreferrer">scripts/install-guided.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/install-apply.js" target="_blank" rel="noreferrer">scripts/install-apply.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/doctor.js" target="_blank" rel="noreferrer">scripts/doctor.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/repair.js" target="_blank" rel="noreferrer">scripts/repair.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/manifests/install-profiles.json" target="_blank" rel="noreferrer">manifests/install-profiles.json</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/manifests/context-profiles/lean%401.json" target="_blank" rel="noreferrer">manifests/context-profiles/lean@1.json</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/ci/scan-supply-chain-iocs.js" target="_blank" rel="noreferrer">scripts/ci/scan-supply-chain-iocs.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/harness-audit.js" target="_blank" rel="noreferrer">scripts/harness-audit.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/docs/MCP-CONNECTOR-POLICY.md" target="_blank" rel="noreferrer">docs/MCP-CONNECTOR-POLICY.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>ECC 2.0 Control Plane, Plan Canvas &amp; Worktree Orchestration</strong>
+              <p style="margin-top:6px">Надає TUI/веб-панелі спостереження, браузерне погодження планів, git-worktree ізоляцію та реєстр оцінювання конфігів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc2/Cargo.toml" target="_blank" rel="noreferrer">ecc2/Cargo.toml</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc2/src/main.rs" target="_blank" rel="noreferrer">ecc2/src/main.rs</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc2/src/session/manager.rs" target="_blank" rel="noreferrer">ecc2/src/session/manager.rs</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc2/src/session/store.rs" target="_blank" rel="noreferrer">ecc2/src/session/store.rs</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc2/src/worktree/mod.rs" target="_blank" rel="noreferrer">ecc2/src/worktree/mod.rs</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc2/src/harness_eval.rs" target="_blank" rel="noreferrer">ecc2/src/harness_eval.rs</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/control-pane.js" target="_blank" rel="noreferrer">scripts/control-pane.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/plan-canvas.js" target="_blank" rel="noreferrer">scripts/plan-canvas.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/orchestrate-worktrees.js" target="_blank" rel="noreferrer">scripts/orchestrate-worktrees.js</a><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/eval-harness.js" target="_blank" rel="noreferrer">scripts/eval-harness.js</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач ініціалізує середовище через `ecc setup` або `ecc install --guided` (`scripts/ecc.js`), де маніфести профілів (`manifests/install-profiles.json`, `context-profiles/lean@1.json`) розгортають потрібні скіли, агенти, правила й хуки у цільовий харнес.</li>
+            <li>2. На старті сесії хуки `session-start.js` та адаптери харнесу підвантажують релевантні інстинкти й контекст, а в робочому циклі `plan -&gt; TDD -&gt; implement -&gt; review` план може бути винесений на погодження людині у браузерний `Plan Canvas` (`scripts/plan-canvas.js`).</li>
+            <li>3. Під час викликів інструментів `hooks/hooks.json` (`pre-bash-dispatcher.js`, `config-protection.js`, `mcp-health-check.js`, `context-gate.js`) виконують детерміновані перевірки й підказують момент стратегічної компакції контексту.</li>
+            <li>4. Спостереження інструментів (`observe.sh`, `evaluate-session.js`) формують проєктні інстинкти в Continuous Learning v2.1, а ключові рішення й handoff-нотатки записуються в `.ecc/memory/` через `ecc memory` або `scripts/memory-mcp.mjs` для наступного харнесу.</li>
+            <li>5. Оператор моніторить паралельні worktree-сесії, стан SQLite і результати порівняння конфігів через `scripts/control-pane.js`, `ecc_dashboard.py` або Rust TUI `ecc2/`.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Головна документація системи: каталог компонентів, матриця підтримки харнесів і настанови з інсталяції</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Маніфест npm-пакета `ecc-universal` v2.2.3 із точками входу бінарників (`ecc`, `ecc-control-pane`, `ecc-memory-mcp`, `ecc-plan-canvas`), валідаторами й тестами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/ecc.js" target="_blank" rel="noreferrer">scripts/ecc.js</a></td><td>Єдина CLI-точка входу для setup, install, consult, profile, memory, doctor, repair і контрольної панелі</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/hooks/hooks.json" target="_blank" rel="noreferrer">hooks/hooks.json</a></td><td>Головна конфігурація runtime-хуків для автоматичних перевірок, спостереження й керування контекстом</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/hooks/run-with-flags.js" target="_blank" rel="noreferrer">scripts/hooks/run-with-flags.js</a></td><td>Диспетчер запуску хуків із підтримкою профілів (`minimal`, `standard`, `strict`) і прапорців вимкнення</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/memory.js" target="_blank" rel="noreferrer">scripts/memory.js</a></td><td>CLI-інтерфейс кросхарнесного Memory Vault (`init`, `handoff`, `search`, `read`, `doctor`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/memory-mcp.mjs" target="_blank" rel="noreferrer">scripts/memory-mcp.mjs</a></td><td>Локальний stdio JSON-RPC 2.0 MCP-сервер доступу до ECC Memory Vault</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/docs/design/ecc-memory-vault.md" target="_blank" rel="noreferrer">docs/design/ecc-memory-vault.md</a></td><td>Архітектурний контракт і модель загроз ECC Memory Vault</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/skills/continuous-learning-v2/SKILL.md" target="_blank" rel="noreferrer">skills/continuous-learning-v2/SKILL.md</a></td><td>Специфікація Continuous Learning v2.1 із проєктно-ізольованими інстинктами та їх еволюцією</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/plan-canvas.js" target="_blank" rel="noreferrer">scripts/plan-canvas.js</a></td><td>Локальний веб-сервер і CLI для інтерактивного перегляду й коментування планів у браузері</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/scripts/control-pane.js" target="_blank" rel="noreferrer">scripts/control-pane.js</a></td><td>Точка входу веб-інтерфейсу операторської панелі ECC 2.0</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc2/Cargo.toml" target="_blank" rel="noreferrer">ecc2/Cargo.toml</a></td><td>Конфігурація Rust-пакета `ecc-tui` (`ecc2`) на базі Ratatui, Tokio, rusqlite й git2</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/ecc2/src/main.rs" target="_blank" rel="noreferrer">ecc2/src/main.rs</a></td><td>Головний виконуваний модуль Rust TUI/Daemon з підтримкою `harness-eval` і керування сесіями</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/manifests/install-profiles.json" target="_blank" rel="noreferrer">manifests/install-profiles.json</a></td><td>Декларативні профілі вибіркового встановлення компонентів для економії контекстного вікна</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/the-longform-guide.md" target="_blank" rel="noreferrer">the-longform-guide.md</a></td><td>Поглиблений посібник з економіки контексту, персистентної пам&#39;яті, evals і паралельних агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/affaan-m/ECC/blob/a8cc9a017bef66c82b3780b2fc45c3360eda8c33/the-security-guide.md" target="_blank" rel="noreferrer">the-security-guide.md</a></td><td>Посібник із безпеки AI-агентів: вектори атак на хуки, MCP, пам&#39;ять і захист через AgentShield</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Node.js (CLI, Hook Runtime, Control Pane, Plan Canvas, Memory MCP)</span> <span class="badge badge-accent" style="margin:2px">Python 3.12 (Continuous Learning v2, інспекція здоров&#39;я конфігів, Tkinter Dashboard)</span> <span class="badge badge-accent" style="margin:2px">Rust (ECC 2.0 Alpha TUI на Ratatui, Tokio, rusqlite, git2)</span> <span class="badge badge-accent" style="margin:2px">SQLite (sql.js і rusqlite для стану сесій і метрик)</span> <span class="badge badge-accent" style="margin:2px">JSON Schema / Ajv / Zod / YAML / TOML (маніфести та валідатори)</span> <span class="badge badge-accent" style="margin:2px">MCP (stdio JSON-RPC 2.0)</span> <span class="badge badge-accent" style="margin:2px">Bash / PowerShell (кросплатформні скрипти інсталяції)</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js &gt;=18 (20.19.0)</code> <code>Python 3.12</code> <code>Rust (edition 2021, опційно для ecc2)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>Yarn 4</code> <code>npm</code> <code>pip</code> <code>Cargo</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Claude Code / Codex / Cursor / OpenCode / Antigravity / Kimi Code</span> <span class="badge badge-sky" style="margin:2px">SQLite (локальне сховище стану)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>ANTHROPIC_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>GITHUB_TOKEN</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>ECC_HOOK_PROFILE</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>ECC_DISABLED_HOOKS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>ECC_AGENT_DATA_HOME</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>ECC_DISABLED_MCPS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>ECC_MEMORY_HARNESS</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: affaan-m/ECC (main @ a8cc9a0)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>nextlevelbuilder/ui-ux-pro-max-skill — опис функцій і архітектури</title>
+  <meta name="description" content="AI-скіл дизайн-інтелекту (v2.15.0) із власним Python BM25-рушієм, 194 галузевими правилами виведення, генератором дизайн-систем (DTCG/CSS токени, MASTER.md, HTML-прев&#39;ю), Next.js галереєю стилів та CLI uipro для 20+ AI-асистентів." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="nextlevelbuilder/ui-ux-pro-max-skill — опис функцій і архітектури" />
+  <meta property="og:description" content="AI-скіл дизайн-інтелекту (v2.15.0) із власним Python BM25-рушієм, 194 галузевими правилами виведення, генератором дизайн-систем (DTCG/CSS токени, MASTER.md, HTML-прев&#39;ю), Next.js галереєю стилів та CLI uipro для 20+ AI-асистентів." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/nextlevelbuilder-ui-ux-pro-max-skill/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/nextlevelbuilder-ui-ux-pro-max-skill/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="nextlevelbuilder/ui-ux-pro-max-skill — опис функцій і архітектури" />
+  <meta name="twitter:description" content="AI-скіл дизайн-інтелекту (v2.15.0) із власним Python BM25-рушієм, 194 галузевими правилами виведення, генератором дизайн-систем (DTCG/CSS токени, MASTER.md, HTML-прев&#39;ю), Next.js галереєю стилів та CLI uipro для 20+ AI-асистентів." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="design">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Дизайн і графіка</span><span class="eyebrow" style="margin:0">AI-скіл, BM25-рушій дизайн-систем і мультиплатформний CLI для UI/UX</span></div>
+      <h1>nextlevelbuilder/ui-ux-pro-max-skill</h1>
+      <p class="lead">AI-скіл дизайн-інтелекту (v2.15.0) із власним Python BM25-рушієм, 194 галузевими правилами виведення, генератором дизайн-систем (DTCG/CSS токени, MASTER.md, HTML-прев&#39;ю), Next.js галереєю стилів та CLI uipro для 20+ AI-асистентів.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 163 964</span>
+        <span class="badge">Гілка: main @ 527fd5e</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://www.uupm.cc/" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>nextlevelbuilder/ui-ux-pro-max-skill надає AI-агентам кодингу (Claude Code, Cursor, Windsurf, Antigravity, Copilot, Codex, Gemini CLI та ін.) структуровану базу знань для проєктування UI/UX: 80 пошукових стилів (51 активний), 194 палітри й типи продуктів, 74 шрифтові пари, 141 UX-гайдлайн, 25 типів графіків і гайдлайни для 22+ стеків (веб, мобільні та нативні десктопні платформи). Окрім офлайн-рушія пошуку BM25 і генератора дизайн-систем із перевіркою WCAG-контрасту, RTL/CJK-режимами й експортом W3C DTCG/CSS, репозиторій включає супутні скіли (`design-system`, `brand`, `design`, `ui-styling`, `slides`, `banner-design`) та вебгалерею на Next.js 14.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники, які будують інтерфейси за допомогою AI-агентів (Claude Code, Cursor, Antigravity тощо)</li>
+            <li>UI/UX-дизайнери та архітектори дизайн-систем</li>
+            <li>Фронтенд-, мобільні та кросплатформні десктопні інженери</li>
+            <li>Творці лендінгів, дашбордів і брендових систем токенів</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#ui-ux</span><span class="tag">#design-system</span><span class="tag">#ai-skills</span><span class="tag">#bm25</span><span class="tag">#design-tokens</span><span class="tag">#tailwindcss</span><span class="tag">#python</span><span class="tag">#cli</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Локальний BM25 пошуковий рушій по 12 доменах і 23 стеках</h3>
+              </div>
+              <p>Повністю автономний Python-пошуковик на стандартній бібліотеці без зовнішніх залежностей, що ранжує стилі, палітри, шрифти, графіки та патерни UX під конкретний запит і технологічний стек.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `src/ui-ux-pro-max/scripts/core.py` та `search.py` індексують 12 CSV-баз (`styles.csv`, `colors.csv`, `products.csv`, `charts.csv`, `landing.csv`, `ux-guidelines.csv`, `typography.csv`, `google-fonts.csv`, `icons.csv`, `motion.csv`, `react-performance.csv`, `app-interface.csv`) і файли стеків (`react.csv`, `nextjs.csv`, `html-tailwind.csv`, `swiftui.csv`, `flutter.csv` тощо — 23 стеки). Підтримується фільтрація за `rtl_level`, автовизначення домену та перенаправлення застарілих назв стилів.</div>
+              <ul class="clean-list">
+                <li>Нуль зовнішніх Python-залежностей: чистий BM25 на stdlib, працює в будь-якому embedded Python середовищі</li>
+                <li>80 пошукових стилів (51 активний, 29 додаткових, 9 deprecated із редиректами) та 141 UX-правило</li>
+                <li>Охоплення 22+ стеків від React/Next.js/Tailwind до SwiftUI, Flutter, WPF, WinUI та Three.js</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/scripts/core.py" target="_blank" rel="noreferrer">src/ui-ux-pro-max/scripts/core.py</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/scripts/search.py" target="_blank" rel="noreferrer">src/ui-ux-pro-max/scripts/search.py</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/data/styles.csv" target="_blank" rel="noreferrer">src/ui-ux-pro-max/data/styles.csv</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/data/colors.csv" target="_blank" rel="noreferrer">src/ui-ux-pro-max/data/colors.csv</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/data/products.csv" target="_blank" rel="noreferrer">src/ui-ux-pro-max/data/products.csv</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/data/typography.csv" target="_blank" rel="noreferrer">src/ui-ux-pro-max/data/typography.csv</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/data/charts.csv" target="_blank" rel="noreferrer">src/ui-ux-pro-max/data/charts.csv</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/data/landing.csv" target="_blank" rel="noreferrer">src/ui-ux-pro-max/data/landing.csv</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/data/ux-guidelines.csv" target="_blank" rel="noreferrer">src/ui-ux-pro-max/data/ux-guidelines.csv</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/data/icons.csv" target="_blank" rel="noreferrer">src/ui-ux-pro-max/data/icons.csv</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/data/stacks/react.csv" target="_blank" rel="noreferrer">src/ui-ux-pro-max/data/stacks/react.csv</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/data/stacks/nextjs.csv" target="_blank" rel="noreferrer">src/ui-ux-pro-max/data/stacks/nextjs.csv</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/data/stacks/html-tailwind.csv" target="_blank" rel="noreferrer">src/ui-ux-pro-max/data/stacks/html-tailwind.csv</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/data/stacks/swiftui.csv" target="_blank" rel="noreferrer">src/ui-ux-pro-max/data/stacks/swiftui.csv</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/data/stacks/flutter.csv" target="_blank" rel="noreferrer">src/ui-ux-pro-max/data/stacks/flutter.csv</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Генератор дизайн-систем: 194 правила виведення, токени та HTML-прев&#39;ю</h3>
+              </div>
+              <p>Оркестратор, що поєднує результати з 5 доменів, застосовує галузеві правила рішень, керує візуальними регуляторами, експортує токени та рендерить офлайн-прев&#39;ю.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `src/ui-ux-pro-max/scripts/design_system.py` та `reasoning_contract.py` проганяють 5 паралельних пошуків (тип продукту, стиль, кольори, структура лендінгу, типографіка) і застосовують JSON-умови зі 194 правил `ui-reasoning.csv` із фільтром антипатернів. Підтримуються регулятори `--variance`, `--motion` (підтягує GSAP із `motion.csv`) та `--density`, експорт `--tokens dtcg|css`, збереження патерном `MASTER.md` + `pages/&lt;page&gt;.md` (`--persist`, `--page`, `--force`) та генерація самодостатньої сторінки `preview.html` (`preview.py`) з WCAG-бейджами контрасту, RTL/LTR та детектом `zh-Hans`/`zh-Hant`.</div>
+              <ul class="clean-list">
+                <li>Три шкали 1–10 (`--variance`, `--motion`, `--density`) для точного керування сміливістю й щільністю UI</li>
+                <li>Експорт готових W3C Design Tokens (JSON) або CSS-змінних `:root` і багаторівнева персистенція `MASTER.md`</li>
+                <li>Офлайн-прев&#39;ю `preview.html` із розрахунком контрастності WCAG та підтримкою RTL/CJK локалей</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/scripts/design_system.py" target="_blank" rel="noreferrer">src/ui-ux-pro-max/scripts/design_system.py</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/scripts/reasoning_contract.py" target="_blank" rel="noreferrer">src/ui-ux-pro-max/scripts/reasoning_contract.py</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/scripts/preview.py" target="_blank" rel="noreferrer">src/ui-ux-pro-max/scripts/preview.py</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/data/ui-reasoning.csv" target="_blank" rel="noreferrer">src/ui-ux-pro-max/data/ui-reasoning.csv</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/data/motion.csv" target="_blank" rel="noreferrer">src/ui-ux-pro-max/data/motion.csv</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Мультиплатформний CLI-інсталятор uipro та підтримка 20+ AI-платформ</h3>
+              </div>
+              <p>Node/TypeScript утиліта `ui-ux-pro-max-cli` (v2.5.0) і плагін-маніфести для встановлення та оновлення скілів у будь-якому популярному AI-асистенті.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Пакет у `cli/` (`cli/src/index.ts`) надає команди `init`, `update`, `uninstall` та `versions`, автоматично розпізнаючи середовище (`cli/src/utils/detect.ts`) і рендерячи шаблони під обраний клієнт (`cli/src/utils/template.ts`, `cli/assets/templates/platforms/*.json` для Claude, Cursor, Windsurf, Antigravity, Copilot, Codex, Gemini CLI, Kiro, Roo Code, Trae, OpenCode тощо). Для маркетплейсів плагінів підтримуються `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` і `skill.json`.</div>
+              <ul class="clean-list">
+                <li>Офлайн-встановлення з бандлованих асетів, `--global`, `--dry-run` і `--token` для GitHub API</li>
+                <li>Скрипт `cli/scripts/sync-assets.mjs` синхронізує дані й скрипти з ядра у пакет CLI</li>
+                <li>Нативна інтеграція як Claude Marketplace plugin і універсальний `.agents` маркетплейс</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/package.json" target="_blank" rel="noreferrer">cli/package.json</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/src/index.ts" target="_blank" rel="noreferrer">cli/src/index.ts</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/src/commands/init.ts" target="_blank" rel="noreferrer">cli/src/commands/init.ts</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/src/commands/update.ts" target="_blank" rel="noreferrer">cli/src/commands/update.ts</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/src/commands/uninstall.ts" target="_blank" rel="noreferrer">cli/src/commands/uninstall.ts</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/src/commands/versions.ts" target="_blank" rel="noreferrer">cli/src/commands/versions.ts</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/src/utils/detect.ts" target="_blank" rel="noreferrer">cli/src/utils/detect.ts</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/src/utils/template.ts" target="_blank" rel="noreferrer">cli/src/utils/template.ts</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/assets/templates/platforms/claude.json" target="_blank" rel="noreferrer">cli/assets/templates/platforms/claude.json</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/assets/templates/platforms/cursor.json" target="_blank" rel="noreferrer">cli/assets/templates/platforms/cursor.json</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/assets/templates/platforms/agent.json" target="_blank" rel="noreferrer">cli/assets/templates/platforms/agent.json</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude-plugin/marketplace.json" target="_blank" rel="noreferrer">.claude-plugin/marketplace.json</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.agents/plugins/marketplace.json" target="_blank" rel="noreferrer">.agents/plugins/marketplace.json</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/skill.json" target="_blank" rel="noreferrer">skill.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Модульна екосистема супутніх дизайн-скілів (.claude/skills/)</h3>
+              </div>
+              <p>Окрім основного скіла `ui-ux-pro-max`, репозиторій містить спеціалізовані скіли для токенів, брендбуків, логотипів, банерів, презентацій і UI-стилізації.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Директорія `.claude/skills/` поділена на 7 модулів: `ui-ux-pro-max` (головний пошуковий та генеративний скіл), `design-system` (скрипти `generate-tokens.cjs`, `validate-tokens.cjs`, `html-token-validator.py`), `brand` (`sync-brand-to-tokens.cjs`), `design` (CIP, іконки й логотипи), `ui-styling` (`shadcn_add.py` та генератор конфігів Tailwind), `slides` і `banner-design`.</div>
+              <ul class="clean-list">
+                <li>Валідація узгодженості HTML та дизайн-токенів за допомогою скриптів перевірки</li>
+                <li>Автоматична інсталяція компонентів shadcn/ui й генерація конфігів Tailwind CSS</li>
+                <li>Синхронізація бренд-гайдлайнів безпосередньо в дизайн-токени проєкту</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/ui-ux-pro-max/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/ui-ux-pro-max/SKILL.md</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/design-system/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/design-system/SKILL.md</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/design-system/scripts/generate-tokens.cjs" target="_blank" rel="noreferrer">.claude/skills/design-system/scripts/generate-tokens.cjs</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/design-system/scripts/validate-tokens.cjs" target="_blank" rel="noreferrer">.claude/skills/design-system/scripts/validate-tokens.cjs</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/design-system/scripts/html-token-validator.py" target="_blank" rel="noreferrer">.claude/skills/design-system/scripts/html-token-validator.py</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/brand/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/brand/SKILL.md</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/brand/scripts/sync-brand-to-tokens.cjs" target="_blank" rel="noreferrer">.claude/skills/brand/scripts/sync-brand-to-tokens.cjs</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/design/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/design/SKILL.md</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/ui-styling/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/ui-styling/SKILL.md</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/ui-styling/scripts/shadcn_add.py" target="_blank" rel="noreferrer">.claude/skills/ui-styling/scripts/shadcn_add.py</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/slides/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/slides/SKILL.md</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/banner-design/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/banner-design/SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Інтерактивна Next.js галерея стилів та демо-шаблони проєктів</h3>
+              </div>
+              <p>Повноцінний вебзастосунок у `gallery/` для перегляду, фільтрації й копіювання стилів каталогу та 3 готові приклади інтерфейсів у `projects/`.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `gallery/` реалізований на Next.js 14, React 18 та Tailwind CSS (`gallery/app/page.tsx`, `StyleCard.tsx`, `StyleDetailModal.tsx`, `FilterBar.tsx`): парсер `parseStyles.ts` завантажує `styles.csv`, `cssGenerator.ts` формує CSS-сніпети, а користувач може шукати й фільтрувати стилі (включно з `Active` / `Supplemental`) і перемикати світлу/темну тему. Папка `projects/` демонструє застосування патернів на готових прикладах дашборду, портфоліо й SaaS-лендінгу.</div>
+              <ul class="clean-list">
+                <li>Живий вебкаталог усіх 80 стилів із модальним переглядом деталей і генератором CSS</li>
+                <li>Окремі модульні тести парсингу й бейджів статусу (`gallery` test script)</li>
+                <li>Три еталонні проєкти на HTML + Tailwind CSS для швидкої перевірки результатів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/gallery/package.json" target="_blank" rel="noreferrer">gallery/package.json</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/gallery/app/page.tsx" target="_blank" rel="noreferrer">gallery/app/page.tsx</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/gallery/components/StyleCard.tsx" target="_blank" rel="noreferrer">gallery/components/StyleCard.tsx</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/gallery/components/StyleDetailModal.tsx" target="_blank" rel="noreferrer">gallery/components/StyleDetailModal.tsx</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/gallery/components/FilterBar.tsx" target="_blank" rel="noreferrer">gallery/components/FilterBar.tsx</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/gallery/lib/parseStyles.ts" target="_blank" rel="noreferrer">gallery/lib/parseStyles.ts</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/gallery/lib/cssGenerator.ts" target="_blank" rel="noreferrer">gallery/lib/cssGenerator.ts</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/projects/healthcare-dashboard/index.html" target="_blank" rel="noreferrer">projects/healthcare-dashboard/index.html</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/projects/portfolio-dark/index.html" target="_blank" rel="noreferrer">projects/portfolio-dark/index.html</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/projects/saas-landing/index.html" target="_blank" rel="noreferrer">projects/saas-landing/index.html</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Контроль якості даних, оцінка релевантності BM25 та E2E-тести</h3>
+              </div>
+              <p>Комплексний набір валідаторів CSV, семантичних контрактів, метрик пошуку, автооновлення каталогів шрифтів/іконок і Playwright-перевірок.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Скрипти `scripts/validate-csv.py`, `.claude/skills/ui-ux-pro-max/scripts/validate_data.py` та `scripts/evaluate-relevance.py` перевіряють цілісність даних і точність BM25-ранжування (calibration і held-out набори), `refresh-google-fonts.py` і `refresh-icon-catalog.py` оновлюють довідники, а Playwright-тести (`cli/tests/e2e/agent-query-contract.spec.ts`, `preview.spec.ts`) та CI (`.github/workflows/tests.yml`) перевіряють CLI, контракти запитів агентів та згенеровані HTML-прев&#39;ю.</div>
+              <ul class="clean-list">
+                <li>Бенчмаркінг релевантності BM25 із порогами якості на контрольному та відкладеному сплітах</li>
+                <li>Окремі тести на RTL, CJK-локалі (`zh-Hans`/`zh-Hant`), IME-композицію та обробку помилок форм</li>
+                <li>Playwright E2E-перевірка інсталяції шаблонів і валідності згенерованих `preview.html`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/scripts/validate-csv.py" target="_blank" rel="noreferrer">scripts/validate-csv.py</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/ui-ux-pro-max/scripts/validate_data.py" target="_blank" rel="noreferrer">.claude/skills/ui-ux-pro-max/scripts/validate_data.py</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/scripts/evaluate-relevance.py" target="_blank" rel="noreferrer">scripts/evaluate-relevance.py</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/scripts/refresh-google-fonts.py" target="_blank" rel="noreferrer">scripts/refresh-google-fonts.py</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/scripts/refresh-icon-catalog.py" target="_blank" rel="noreferrer">scripts/refresh-icon-catalog.py</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/tests/e2e/agent-query-contract.spec.ts" target="_blank" rel="noreferrer">cli/tests/e2e/agent-query-contract.spec.ts</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/tests/e2e/preview.spec.ts" target="_blank" rel="noreferrer">cli/tests/e2e/preview.spec.ts</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.github/workflows/tests.yml" target="_blank" rel="noreferrer">.github/workflows/tests.yml</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Архітектура складається з трьох взаємопов&#39;язаних шарів: 1) ядро знань та Python-рушій (`src/ui-ux-pro-max/`) із 12 CSV-датасетами, 23 стековими довідниками, BM25-пошуком і генератором дизайн-систем; 2) дистрибуційний шар (`cli/` і `.claude/skills/`), який синхронізує асети та доставляє скіл у 20+ AI-платформ через `uipro` або плагін-маркетплейси; 3) презентаційний та валідаційний контур (`gallery/`, `projects/`, `scripts/`), що надає вебкаталог і гарантує якість даних і релевантності.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/scripts/search.py" target="_blank" rel="noreferrer">src/ui-ux-pro-max/scripts/search.py</a></td><td>Основна CLI-точка входу для AI-агентів: пошук за доменами/стеками та генерація дизайн-систем з експортом токенів, `MASTER.md` і `preview.html`.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/src/index.ts" target="_blank" rel="noreferrer">cli/src/index.ts</a></td><td>Точка входу npm CLI `uipro` (`init`, `update`, `uninstall`, `versions`) для інсталяції скіла у проєкти чи глобально.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/ui-ux-pro-max/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/ui-ux-pro-max/SKILL.md</a></td><td>Інструкція-скіл для AI-асистентів, яка визначає протокол викликів `search.py` і правила проєктування UI/UX.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/gallery/app/page.tsx" target="_blank" rel="noreferrer">gallery/app/page.tsx</a></td><td>Головна сторінка Next.js галереї для інтерактивного перегляду й фільтрації стилів.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Ядро пошуку BM25 та генерації дизайн-систем</strong>
+              <p style="margin-top:6px">Читання CSV-баз знань, BM25-ранжування, застосування 194 галузевих правил виведення та рендер автономного HTML-прев&#39;ю з WCAG-перевіркою.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/scripts/core.py" target="_blank" rel="noreferrer">src/ui-ux-pro-max/scripts/core.py</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/scripts/search.py" target="_blank" rel="noreferrer">src/ui-ux-pro-max/scripts/search.py</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/scripts/design_system.py" target="_blank" rel="noreferrer">src/ui-ux-pro-max/scripts/design_system.py</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/scripts/reasoning_contract.py" target="_blank" rel="noreferrer">src/ui-ux-pro-max/scripts/reasoning_contract.py</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/scripts/preview.py" target="_blank" rel="noreferrer">src/ui-ux-pro-max/scripts/preview.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>CLI-інсталятор та платформні шаблони (`uipro`)</strong>
+              <p style="margin-top:6px">Автодетектування AI-клієнтів і генерація конфігураційних файлів/скілів під 20+ редакторів та агентів.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/package.json" target="_blank" rel="noreferrer">cli/package.json</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/src/index.ts" target="_blank" rel="noreferrer">cli/src/index.ts</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/src/commands/init.ts" target="_blank" rel="noreferrer">cli/src/commands/init.ts</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/src/utils/detect.ts" target="_blank" rel="noreferrer">cli/src/utils/detect.ts</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/src/utils/template.ts" target="_blank" rel="noreferrer">cli/src/utils/template.ts</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/scripts/sync-assets.mjs" target="_blank" rel="noreferrer">cli/scripts/sync-assets.mjs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Набір скілів та автоматизацій дизайн-токенів</strong>
+              <p style="margin-top:6px">Синхронізовані модулі скілів (`ui-ux-pro-max`, `design-system`, `brand`, `design`, `ui-styling`, `slides`, `banner-design`) і допоміжні скрипти токенізації.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/ui-ux-pro-max/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/ui-ux-pro-max/SKILL.md</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/design-system/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/design-system/SKILL.md</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/design-system/scripts/generate-tokens.cjs" target="_blank" rel="noreferrer">.claude/skills/design-system/scripts/generate-tokens.cjs</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/brand/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/brand/SKILL.md</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/design/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/design/SKILL.md</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.claude/skills/ui-styling/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/ui-styling/SKILL.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Вебгалерея та валідаційний конвеєр</strong>
+              <p style="margin-top:6px">Next.js UI для каталогу стилів, приклади проєктів, перевірка CSV-схем, оцінка релевантності пошуку та E2E-тести Playwright.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/gallery/package.json" target="_blank" rel="noreferrer">gallery/package.json</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/gallery/components/StyleCard.tsx" target="_blank" rel="noreferrer">gallery/components/StyleCard.tsx</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/gallery/lib/parseStyles.ts" target="_blank" rel="noreferrer">gallery/lib/parseStyles.ts</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/scripts/validate-csv.py" target="_blank" rel="noreferrer">scripts/validate-csv.py</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/scripts/evaluate-relevance.py" target="_blank" rel="noreferrer">scripts/evaluate-relevance.py</a><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/tests/e2e/agent-query-contract.spec.ts" target="_blank" rel="noreferrer">cli/tests/e2e/agent-query-contract.spec.ts</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач інсталює скіл через `uipro init --ai &lt;platform&gt;` (`cli/src/commands/init.ts`) або напряму через плагін-маркетплейс (`.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`).</li>
+            <li>2. Під час UI/UX-завдання AI-агент читає `SKILL.md` і запускає `search.py &quot;&lt;query&gt;&quot; --design-system` (плюс опційно `--stack`, `--tokens`, `--variance`, `--motion`, `--density`, `--persist`, `--preview`).</li>
+            <li>3. `design_system.py` виконує 5 паралельних BM25-пошуків у `core.py` по CSV-датасетах (`products.csv`, `styles.csv`, `colors.csv`, `landing.csv`, `typography.csv`) і застосовує логіку з `ui-reasoning.csv` через `reasoning_contract.py`.</li>
+            <li>4. Результат повертається у форматі структурованої інструкції або записується в `design-system/&lt;slug&gt;/MASTER.md` (і перевизначення `pages/&lt;page&gt;.md`), файли токенів W3C DTCG/CSS та інтерактивний `preview.html` (`preview.py`).</li>
+            <li>5. Перед релізом `cli/scripts/sync-assets.mjs` синхронізує асети між `src/` та `cli/assets/`, а скрипти в `scripts/` і `cli/tests/e2e/` валідують релевантність, контрасти, локалі й контракти агентів.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Оглядова документація, діаграми роботи генератора дизайн-систем, таксономія стилів та інструкції встановлення для 20+ AI-інструментів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/README.uk.md" target="_blank" rel="noreferrer">README.uk.md</a></td><td>Повна україномовна версія документації проєкту.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/skill.json" target="_blank" rel="noreferrer">skill.json</a></td><td>Маніфест скіла `ui-ux-pro-max` v2.15.0 зі списком 20 підтримуваних AI-платформ і командою інсталяції.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/AGENTS.md" target="_blank" rel="noreferrer">AGENTS.md</a></td><td>Інструкції для агентів-контриб&#39;юторів щодо структури даних, перевірок і синхронізації асетів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/CLAUDE.md" target="_blank" rel="noreferrer">CLAUDE.md</a></td><td>Правила роботи для Claude Code при розробці та тестуванні репозиторію.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/scripts/search.py" target="_blank" rel="noreferrer">src/ui-ux-pro-max/scripts/search.py</a></td><td>CLI-інтерфейс пошуку за доменами/стеками та запуску генератора дизайн-систем.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/scripts/core.py" target="_blank" rel="noreferrer">src/ui-ux-pro-max/scripts/core.py</a></td><td>Реалізація локального BM25 пошуку, конфігурація 12 доменів, 23 стеків та рівнів RTL-сумісності.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/scripts/design_system.py" target="_blank" rel="noreferrer">src/ui-ux-pro-max/scripts/design_system.py</a></td><td>Модуль синтезу дизайн-системи, токенів DTCG/CSS, перевірки контрастності та логіки 194 правил виведення.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/src/ui-ux-pro-max/scripts/preview.py" target="_blank" rel="noreferrer">src/ui-ux-pro-max/scripts/preview.py</a></td><td>Генератор самодостатнього HTML-прев&#39;ю дизайн-системи з WCAG-бейджами контрасту та CJK/RTL підтримкою.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/cli/src/index.ts" target="_blank" rel="noreferrer">cli/src/index.ts</a></td><td>Головний файл CLI-утиліти `uipro` (`ui-ux-pro-max-cli` v2.5.0) на базі Commander.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/gallery/app/page.tsx" target="_blank" rel="noreferrer">gallery/app/page.tsx</a></td><td>Кореневий компонент вебгалереї стилів UI/UX Pro Max на Next.js 14.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/527fd5e888f929b0b58473136ae25a95c82d700e/.github/workflows/tests.yml" target="_blank" rel="noreferrer">.github/workflows/tests.yml</a></td><td>CI-конвеєр перевірки CSV, семантики даних, Python-тестів, оцінки релевантності й E2E-тестів.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python (stdlib BM25)</span> <span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Node.js</span> <span class="badge badge-accent" style="margin:2px">Commander.js</span> <span class="badge badge-accent" style="margin:2px">Next.js 14</span> <span class="badge badge-accent" style="margin:2px">React 18</span> <span class="badge badge-accent" style="margin:2px">Tailwind CSS</span> <span class="badge badge-accent" style="margin:2px">W3C DTCG Design Tokens</span> <span class="badge badge-accent" style="margin:2px">GSAP</span> <span class="badge badge-accent" style="margin:2px">Playwright</span> <span class="badge badge-accent" style="margin:2px">CSV Datasets</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python 3.x</code> <code>Node.js &gt;= 20 / Bun</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm</code> <code>bun</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Google Fonts (посилання та оновлення каталогу шрифтів)</span> <span class="badge badge-sky" style="margin:2px">GitHub Releases API (опціонально для завантаження версій через CLI)</span> <span class="badge badge-sky" style="margin:2px">AI Coding Assistants (Claude Code, Cursor, Windsurf, Antigravity, Copilot, Codex, Gemini CLI та ін.)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: nextlevelbuilder/ui-ux-pro-max-skill (main @ 527fd5e)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

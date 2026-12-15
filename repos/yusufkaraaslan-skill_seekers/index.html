@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>yusufkaraaslan/Skill_Seekers — опис функцій і архітектури</title>
+  <meta name="description" content="Шар даних для AI-систем на Python (`skill-seekers` v3.11.0, PyPI), що конвертує 18 типів джерел (вебдокументація, SPA, GitHub, локальний код, PDF/DOCX/EPUB/PPTX, Jupyter, OpenAPI, Confluence, Notion, Slack/Discord, відео з Whisper/OCR) у структуровані `SKILL.md` і RAG-чанки з виявленням конфліктів, експортом у 22 цільові формати, автовстановленням у 19 AI-агентів, 40-інструментним FastMCP-сервером і Seeker HUD Web UI" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="yusufkaraaslan/Skill_Seekers — опис функцій і архітектури" />
+  <meta property="og:description" content="Шар даних для AI-систем на Python (`skill-seekers` v3.11.0, PyPI), що конвертує 18 типів джерел (вебдокументація, SPA, GitHub, локальний код, PDF/DOCX/EPUB/PPTX, Jupyter, OpenAPI, Confluence, Notion, Slack/Discord, відео з Whisper/OCR) у структуровані `SKILL.md` і RAG-чанки з виявленням конфліктів, експортом у 22 цільові формати, автовстановленням у 19 AI-агентів, 40-інструментним FastMCP-сервером і Seeker HUD Web UI" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/yusufkaraaslan-skill_seekers/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/yusufkaraaslan-skill_seekers/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="yusufkaraaslan/Skill_Seekers — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Шар даних для AI-систем на Python (`skill-seekers` v3.11.0, PyPI), що конвертує 18 типів джерел (вебдокументація, SPA, GitHub, локальний код, PDF/DOCX/EPUB/PPTX, Jupyter, OpenAPI, Confluence, Notion, Slack/Discord, відео з Whisper/OCR) у структуровані `SKILL.md` і RAG-чанки з виявленням конфліктів, експортом у 22 цільові формати, автовстановленням у 19 AI-агентів, 40-інструментним FastMCP-сервером і Seeker HUD Web UI" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Генератор AI-скілів і RAG-баз знань із 18 типів джерел у 22 цільові платформи</span></div>
+      <h1>yusufkaraaslan/Skill_Seekers</h1>
+      <p class="lead">Шар даних для AI-систем на Python (`skill-seekers` v3.11.0, PyPI), що конвертує 18 типів джерел (вебдокументація, SPA, GitHub, локальний код, PDF/DOCX/EPUB/PPTX, Jupyter, OpenAPI, Confluence, Notion, Slack/Discord, відео з Whisper/OCR) у структуровані `SKILL.md` і RAG-чанки з виявленням конфліктів, експортом у 22 цільові формати, автовстановленням у 19 AI-агентів, 40-інструментним FastMCP-сервером і Seeker HUD Web UI</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Convert documentation websites, GitHub repositories, and PDFs into Claude AI skills with automatic conflict detection</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 15 509</span>
+        <span class="badge">Гілка: development @ 8287574</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/yusufkaraaslan/Skill_Seekers" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://skillseekersweb.com/" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (16)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>`yusufkaraaslan/Skill_Seekers` (MIT, 15 509 ★, Python ≥3.10, `pyproject.toml` v3.11.0, 3 900+ тестів, 68 пресетів воркфлоу) автоматизує перетворення розрізнених технічних матеріалів на готові бази знань за принципом «підготуй один раз — експортуй у 22 цілі». Із зібраного матеріалу адаптери формують артефакти для 13 LLM-платформ (`claude`, `gemini`, `openai`, `minimax`, `opencode`, `kimi`, `deepseek`, `qwen`, `openrouter`, `requesty`, `together`, `fireworks`, `markdown`), 8 RAG-фреймворків і векторних БД (`langchain`, `llama-index`, `haystack`, `chroma`, `faiss`, `weaviate`, `qdrant`, `pinecone`) та 2 спеціалізованих цілей (`atlas`, `ibm-bob`), а команда `install-agent` розгортає їх одразу у 19 AI coding-агентів (Claude Code, Cursor, VS Code/Copilot, Windsurf, Cline, OpenCode, Roo Code, Aider, Continue, Kimi Code тощо). Платформа поєднує 8 базових модулів — `CLICore`, `Scrapers` (18 джерел), `Adaptors`, `Analysis` (C3.x AST + 10 GoF-детекторів), `Enhancement`, `Packaging`, `MCP` (40 інструментів) і `Sync` — разом із AI-скануванням проєктів (`skill-seekers scan`), опціональним SQLite FTS5 індексом (`--index`) та веб-інтерфейсом Seeker HUD.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники, які працюють у Claude Code, Cursor, Windsurf, Cline, Codex або OpenCode та хочуть швидко будувати точні скіли з документації й репозиторіїв</li>
+            <li>AI- та RAG-інженери, що готують структуровані чанки з кодовими блоками й метаданими для LangChain, LlamaIndex, Haystack, Chroma, Qdrant, Weaviate, FAISS або Pinecone</li>
+            <li>Технічні команди, які зводять документацію, GitHub-репозиторії, Confluence, Notion, PDF і відеоуроки в єдину узгоджену базу знань із перевіркою конфліктів</li>
+            <li>Платформні інженери, що вбудовують автоматичне оновлення скілів і векторних БД у IDE через FastMCP, GitHub Actions, Docker і Kubernetes</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#agent-skills</span><span class="tag">#claude-skills</span><span class="tag">#rag</span><span class="tag">#mcp</span><span class="tag">#web-scraping</span><span class="tag">#ast-analysis</span><span class="tag">#vector-db</span><span class="tag">#langchain</span><span class="tag">#llama-index</span><span class="tag">#python</span><span class="tag">#documentation</span><span class="tag">#ocr</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Збір із 18 типів джерел, SPA/llms.txt-скрапінг і відеоекстракція з Whisper/OCR</h3>
+              </div>
+              <p>Уніфікований пайплайн для вебдокументації, SPA, репозиторіїв, офісних/книжкових форматів, корпоративних вікі, чатів і відео.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Диспетчер `skill-seekers create` (`create_command.py`) автоматично розпізнає тип входу й запускає відповідний екстрактор: тришаровий збір вебсайтів (`sitemap.xml` → `llms.txt` у 10× швидше → рендеринг SPA через `browser_renderer.py` із толерантним фолбеком `html5lib` у `doc_scraper.py`), GitHub (`github_scraper.py`), локальні проєкти (`codebase_scraper.py`), PDF, EPUB, DOCX, PPTX, AsciiDoc, Jupyter, OpenAPI і RSS (`pdf_scraper.py`, `epub_scraper.py`, `jupyter_scraper.py`, `openapi_scraper.py`), корпоративні джерела Confluence, Notion та експорти Slack/Discord (`confluence_scraper.py`, `notion_scraper.py`, `chat_scraper.py`), а також YouTube, Vimeo й локальні відео (`video_scraper.py`, `video_transcript.py`, `video_visual.py`) з трирівневим видобутком тексту (субтитри → API → локальний faster-whisper) та OCR коду прямо з кадрів.</div>
+              <ul class="clean-list">
+                <li>Тришарове виявлення вебдокументації з автоматичним використанням `llms.txt` і рендерингом SPA</li>
+                <li>Відеоекстракція з фолбеком на локальний faster-whisper та OCR коду на екрані (`docs/VIDEO_GUIDE.md`)</li>
+                <li>Повторні спроби при тимчасових 5xx/мережевих збоях та стійкий HTML-парсер для пошкодженої розмітки</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/create_command.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/create_command.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/doc_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/doc_scraper.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/browser_renderer.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/browser_renderer.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/github_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/github_scraper.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/pdf_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/pdf_scraper.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/epub_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/epub_scraper.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/jupyter_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/jupyter_scraper.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/openapi_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/openapi_scraper.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/confluence_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/confluence_scraper.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/notion_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/notion_scraper.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/chat_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/chat_scraper.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/video_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/video_scraper.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/video_transcript.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/video_transcript.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/video_visual.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/video_visual.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/docs/VIDEO_GUIDE.md" target="_blank" rel="noreferrer">docs/VIDEO_GUIDE.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Аналіз кодової бази C3.x, AI-сканування проєкту (`scan`) та виявлення конфліктів</h3>
+              </div>
+              <p>Поєднує AST-аналіз коду, розпізнавання патернів GoF і автоматичне злиття різнорідних джерел із пошуком суперечностей.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Трипотоковий аналізатор (`code_analyzer.py`, `codebase_scraper.py`, `pattern_recognizer.py`, `architectural_pattern_detector.py`, `how_to_guide_builder.py`) об&#39;єднує AST-розбір, 10 детекторів патернів проєктування для 9 мов програмування, вилучення практичних прикладів із тестів і генерацію how-to інструкцій у трьох пресетах глибини (`quick`, `standard`, `comprehensive`). Команда `skill-seekers scan` (`scan_command.py`) сканує маніфести, README, Dockerfile/CI та імпорти, генеруючи окремий конфіг під кожен фреймворк, а уніфікований конвеєр (`unified_scraper.py`, `conflict_detector.py`, `unified_skill_builder.py`) об&#39;єднує документацію, GitHub-код, PDF і відео в єдиний актив знань, фіксуючи розбіжності між документацією та реальним кодом.</div>
+              <ul class="clean-list">
+                <li>C3.x аналіз із 10 детекторами патернів GoF, прикладами з тестів та архітектурними оглядами</li>
+                <li>`skill-seekers scan` автоматично виявляє стек проєкту й генерує готові конфіги скілів</li>
+                <li>Автоматичний `conflict_detector.py` під час об&#39;єднання документації, вихідного коду й PDF</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/scan_command.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/scan_command.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/codebase_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/codebase_scraper.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/code_analyzer.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/code_analyzer.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/pattern_recognizer.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/pattern_recognizer.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/architectural_pattern_detector.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/architectural_pattern_detector.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/how_to_guide_builder.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/how_to_guide_builder.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/unified_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/unified_scraper.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/conflict_detector.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/conflict_detector.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/unified_skill_builder.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/unified_skill_builder.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/docs/features/UNIFIED_SCRAPING.md" target="_blank" rel="noreferrer">docs/features/UNIFIED_SCRAPING.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">AI-покращення (API / Local Agents), 68 воркфлоу-пресетів і вбудований SQLite FTS5 індекс</h3>
+              </div>
+              <p>Перетворює сирі референси на якісні 500+ рядкові `SKILL.md` через хмарні API або локальних CLI-агентів та додає повнотекстовий пошук.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Усі запити на покращення скілу йдуть через єдиний клієнт `agent_client.py` (`ai_enhancer.py`, `enhance_command.py`, `enhancement_workflow.py`) — або в **API-режимі** (Anthropic, Google Gemini, OpenAI, Moonshot/Kimi, MiniMax із реєстром протоколів і vision-можливостей), або в **LOCAL-режимі** через уже встановленого агента (Claude Code, Kimi Code, Codex, Copilot, OpenCode чи довільний `--agent-cmd`) без витрат на API-токени, із керуванням глибиною `--enhance-level 0-3` і 68 YAML-пресетами. Опціональний прапорець `--index` (`skill_indexer.py`, `docs/features/SKILL_SEARCH_INDEX.md`) додає в пакет автономний stdlib-скрипт `scripts/search.py` і SQLite FTS5 індекс для точного пошуку фрагментів перед читанням великих файлів.</div>
+              <ul class="clean-list">
+                <li>Підтримка як хмарних API, так і безплатного LOCAL-режиму через Claude Code / Codex / Kimi Code / OpenCode</li>
+                <li>68 YAML-пресетів воркфлоу і багаторівневе покращення `--enhance-level 0-3`</li>
+                <li>Опціональний SQLite FTS5 індекс (`--index`) усередині згенерованого скілу без сторонніх залежностей</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/agent_client.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/agent_client.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/ai_enhancer.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/ai_enhancer.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/enhance_command.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/enhance_command.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/enhancement_workflow.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/enhancement_workflow.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/skill_indexer.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/skill_indexer.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/docs/features/SKILL_SEARCH_INDEX.md" target="_blank" rel="noreferrer">docs/features/SKILL_SEARCH_INDEX.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">22 цільові адаптери експорту та автовстановлення у 19 AI coding-агентів</h3>
+              </div>
+              <p>Експортує один зібраний корпус знань у формати LLM-скілів, RAG-документів і векторних БД та автоматично розкладає його по IDE.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Платформно-незалежна модель адаптерів побудована навколо абстрактного класу `SkillAdaptor` (`src/skill_seekers/cli/adaptors/base.py`): реалізації охоплюють 13 LLM-платформ (`claude.py`, `gemini.py`, `openai.py` тощо), 8 RAG і векторних систем (`langchain.py`, `llama_index.py`, `chroma.py`, `pinecone_adaptor.py`, `qdrant.py` тощо) і спеціалізовані цілі (`atlas`, `ibm-bob`). Інструменти `package_skill.py`, `upload_skill.py` та `install_agent.py` формують готові ZIP/пакети, завантажують їх у Claude або автоматично встановлюють у локальні чи глобальні директорії 19 агентів (Claude Code, Cursor, Copilot, Windsurf, Cline, Roo Code, OpenCode, Aider, Kimi Code та ін.) із попереднім переглядом `--dry-run`.</div>
+              <ul class="clean-list">
+                <li>Одна підготовка джерел — 22 формати експорту (13 LLM + 8 RAG/векторних БД + 2 додаткові) без повторного скрапінгу</li>
+                <li>Автоматичне встановлення `skill-seekers install-agent` у 19 AI coding-агентів (`--agent all`, `--dry-run`)</li>
+                <li>Упаковка та пряме завантаження скілів у Claude (`--upload`)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/adaptors/base.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/adaptors/base.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/adaptors/claude.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/adaptors/claude.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/adaptors/gemini.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/adaptors/gemini.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/adaptors/openai.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/adaptors/openai.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/adaptors/langchain.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/adaptors/langchain.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/adaptors/llama_index.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/adaptors/llama_index.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/adaptors/chroma.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/adaptors/chroma.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/adaptors/pinecone_adaptor.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/adaptors/pinecone_adaptor.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/adaptors/qdrant.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/adaptors/qdrant.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/package_skill.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/package_skill.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/upload_skill.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/upload_skill.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/install_agent.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/install_agent.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">FastMCP-сервер із 40 інструментами (stdio + HTTP) та дистрибутиви плагінів</h3>
+              </div>
+              <p>Дозволяє AI-асистентам запускати скрапінг, упаковку, векторний експорт і керування воркфлоу безпосередньо з чату чи IDE.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль `src/skill_seekers/mcp/server_fastmcp.py` реалізує MCP-сервер поверх stdio (для Claude Code, VS Code + Cline) та HTTP (`--transport http --port 8765` для Cursor, Windsurf, IntelliJ IDEA) із 40 інструментами, розподіленими за 10 модулями (`scraping_tools.py`, `packaging_tools.py`, `vector_db_tools.py`, `workflow_tools.py` тощо). Проєкт також постачає плагіни для Claude Code (`distribution/claude-plugin/.claude-plugin/plugin.json`) та Codex (`.codex-plugin/plugin.json`), GitHub Action для CI/CD (`distribution/github-action/action.yml`) та окремий контейнер `Dockerfile.mcp`.</div>
+              <ul class="clean-list">
+                <li>40 MCP-інструментів у 10 тематичних модулях для повного циклу створення й публікації скілів</li>
+                <li>Подвійний транспорт (stdio та HTTP SSE) і env-конфігурований CORS для безпечного розгортання</li>
+                <li>Готові плагіни Claude Code / Codex і GitHub Action для регулярної перезбірки скілів у CI</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/mcp/server_fastmcp.py" target="_blank" rel="noreferrer">src/skill_seekers/mcp/server_fastmcp.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/mcp/tools/scraping_tools.py" target="_blank" rel="noreferrer">src/skill_seekers/mcp/tools/scraping_tools.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/mcp/tools/packaging_tools.py" target="_blank" rel="noreferrer">src/skill_seekers/mcp/tools/packaging_tools.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/mcp/tools/vector_db_tools.py" target="_blank" rel="noreferrer">src/skill_seekers/mcp/tools/vector_db_tools.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/mcp/tools/workflow_tools.py" target="_blank" rel="noreferrer">src/skill_seekers/mcp/tools/workflow_tools.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/docs/guides/MCP_SETUP.md" target="_blank" rel="noreferrer">docs/guides/MCP_SETUP.md</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/distribution/claude-plugin/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">distribution/claude-plugin/.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/distribution/github-action/action.yml" target="_blank" rel="noreferrer">distribution/github-action/action.yml</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/.codex-plugin/plugin.json" target="_blank" rel="noreferrer">.codex-plugin/plugin.json</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/Dockerfile.mcp" target="_blank" rel="noreferrer">Dockerfile.mcp</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Контроль якості, синхронізація змін, потоковий інгест, сервер ембедингів і Seeker HUD Web UI</h3>
+              </div>
+              <p>Забезпечує масштабування на 10K–40K+ сторінок, автоматичне відстеження змін документації та візуальне керування через веб-інтерфейс.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Для великих документацій і безперервної підтримки знань реалізовані оцінювання якості з гейтом (`quality_metrics.py`), монітор змін (`src/skill_seekers/sync/detector.py`, `monitor.py`), потокова обробка великих масивів (`streaming_ingest.py`), інкрементальні оновлення (`incremental_updater.py`), діагностика середовища `doctor.py` та інтерактивний майстер `setup_wizard.py`. Окремі сервіси надають сервер генерації ембедингів (`src/skill_seekers/embedding/server.py`, `generator.py`), веб-API (`api/main.py`) і **Seeker HUD** (`src/skill_seekers/web/app.py`, `src/skill_seekers/cli/ui_command.py`, React UI у `ui/src/App.tsx`), а також готові `Dockerfile` і `docker-compose.yml`.</div>
+              <ul class="clean-list">
+                <li>Потоковий інгест для наборів документації на 10 000–40 000+ сторінок та інкрементальне оновлення</li>
+                <li>Контроль якості скілів (`skill-seekers quality --threshold 7`) і автовиявлення змін на сайтах (`sync/`)</li>
+                <li>Вбудований Seeker HUD Web UI на FastAPI + React/Vite і окремий сервер ембедингів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/quality_metrics.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/quality_metrics.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/streaming_ingest.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/streaming_ingest.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/incremental_updater.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/incremental_updater.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/doctor.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/doctor.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/setup_wizard.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/setup_wizard.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/sync/detector.py" target="_blank" rel="noreferrer">src/skill_seekers/sync/detector.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/sync/monitor.py" target="_blank" rel="noreferrer">src/skill_seekers/sync/monitor.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/embedding/server.py" target="_blank" rel="noreferrer">src/skill_seekers/embedding/server.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/embedding/generator.py" target="_blank" rel="noreferrer">src/skill_seekers/embedding/generator.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/web/app.py" target="_blank" rel="noreferrer">src/skill_seekers/web/app.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/ui_command.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/ui_command.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/ui/package.json" target="_blank" rel="noreferrer">ui/package.json</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/ui/src/App.tsx" target="_blank" rel="noreferrer">ui/src/App.tsx</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/api/main.py" target="_blank" rel="noreferrer">api/main.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Модульна Python-архітектура (8 базових підсистем і 5 утилітарних модулів), де єдина точка входу CLI (`src/skill_seekers/cli/main.py`) і 40-інструментний FastMCP-сервер (`src/skill_seekers/mcp/server_fastmcp.py`) керують екстракторами 18 типів джерел, конвеєром C3.x AST-аналізу й виявлення конфліктів, спільним клієнтом AI-покращення (`agent_client.py`), фабрикою з 22 платформних адаптерів (`SkillAdaptor`), а також підсистемами синхронізації, ембедингів і Seeker HUD Web UI (FastAPI + React).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/main.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/main.py</a></td><td>Головний диспетчер CLI команди `skill-seekers` (subcommands create, scan, package, upload, install-agent, doctor)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/create_command.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/create_command.py</a></td><td>Універсальний запуск збору знань з автоматичним визначенням типу з 18 джерел</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/scan_command.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/scan_command.py</a></td><td>AI-сканування локального проєкту для генерації конфігів під кожен виявлений фреймворк</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/mcp/server_fastmcp.py" target="_blank" rel="noreferrer">src/skill_seekers/mcp/server_fastmcp.py</a></td><td>FastMCP-сервер (stdio або HTTP) із 40 інструментами для Claude Code, Cursor, Windsurf та VS Code</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/embedding/server.py" target="_blank" rel="noreferrer">src/skill_seekers/embedding/server.py</a></td><td>HTTP-сервер генерації векторних ембедингів (`skill-seekers-embed`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/web/app.py" target="_blank" rel="noreferrer">src/skill_seekers/web/app.py</a></td><td>FastAPI бекенд веб-інтерфейсу Seeker HUD (`skill-seekers-ui`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/ui/src/App.tsx" target="_blank" rel="noreferrer">ui/src/App.tsx</a></td><td>React/Vite/Tailwind фронтенд Seeker HUD для візуального керування конфігами та скілами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/api/main.py" target="_blank" rel="noreferrer">api/main.py</a></td><td>Веб-API аналізатора конфігів та інтеграційних сервісів</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>CLICore &amp; 18 Multi-Source Scrapers</strong>
+              <p style="margin-top:6px">Диспетчеризує команди та видобуває структурований контент із сайтів, SPA, GitHub, PDF, офісних документів, вікі, чатів і відео</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/main.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/main.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/create_command.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/create_command.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/doc_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/doc_scraper.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/browser_renderer.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/browser_renderer.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/github_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/github_scraper.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/pdf_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/pdf_scraper.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/video_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/video_scraper.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/video_transcript.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/video_transcript.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>C3.x Code Analysis, Project Scan &amp; Conflict Detection</strong>
+              <p style="margin-top:6px">Аналізує код (AST + патерни GoF), сканує стек репозиторіїв та узгоджує суперечності між кількома джерелами</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/scan_command.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/scan_command.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/codebase_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/codebase_scraper.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/code_analyzer.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/code_analyzer.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/pattern_recognizer.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/pattern_recognizer.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/unified_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/unified_scraper.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/conflict_detector.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/conflict_detector.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/unified_skill_builder.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/unified_skill_builder.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>AI Enhancement, Workflows &amp; FTS5 Indexing</strong>
+              <p style="margin-top:6px">Генерує 500+ рядкові `SKILL.md` і how-to гайди через API або локальних CLI-агентів та будує індекс SQLite FTS5</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/agent_client.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/agent_client.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/ai_enhancer.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/ai_enhancer.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/enhance_command.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/enhance_command.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/enhancement_workflow.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/enhancement_workflow.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/how_to_guide_builder.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/how_to_guide_builder.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/skill_indexer.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/skill_indexer.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>22 Platform/RAG Adaptors &amp; 19-Agent Installer</strong>
+              <p style="margin-top:6px">Уніфіковано пакує знання для LLM, LangChain, LlamaIndex та векторних БД і розгортає їх у директоріях 19 IDE-агентів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/adaptors/base.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/adaptors/base.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/adaptors/claude.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/adaptors/claude.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/adaptors/langchain.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/adaptors/langchain.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/adaptors/llama_index.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/adaptors/llama_index.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/adaptors/chroma.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/adaptors/chroma.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/adaptors/qdrant.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/adaptors/qdrant.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/package_skill.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/package_skill.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/upload_skill.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/upload_skill.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/install_agent.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/install_agent.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>FastMCP Server, Sync Monitor, Embeddings &amp; Seeker HUD Web UI</strong>
+              <p style="margin-top:6px">Експонує 40 MCP-інструментів, відстежує оновлення документації, генерує ембединги й надає вебінтерфейс керування</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/mcp/server_fastmcp.py" target="_blank" rel="noreferrer">src/skill_seekers/mcp/server_fastmcp.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/mcp/tools/scraping_tools.py" target="_blank" rel="noreferrer">src/skill_seekers/mcp/tools/scraping_tools.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/mcp/tools/packaging_tools.py" target="_blank" rel="noreferrer">src/skill_seekers/mcp/tools/packaging_tools.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/mcp/tools/vector_db_tools.py" target="_blank" rel="noreferrer">src/skill_seekers/mcp/tools/vector_db_tools.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/sync/detector.py" target="_blank" rel="noreferrer">src/skill_seekers/sync/detector.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/sync/monitor.py" target="_blank" rel="noreferrer">src/skill_seekers/sync/monitor.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/embedding/server.py" target="_blank" rel="noreferrer">src/skill_seekers/embedding/server.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/web/app.py" target="_blank" rel="noreferrer">src/skill_seekers/web/app.py</a><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/ui/src/App.tsx" target="_blank" rel="noreferrer">ui/src/App.tsx</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач або MCP-клієнт запускає `skill-seekers create &lt;джерело&gt;` або `skill-seekers scan &lt;проєкт&gt;` (`main.py`, `create_command.py`, `scan_command.py`) для автоматичної ідентифікації джерела чи стеку фреймворків.</li>
+            <li>2. Відповідний скрапер (веб/`llms.txt`/SPA, GitHub, PDF, відео з Whisper+OCR, Confluence, Notion тощо) і C3.x аналізатор (`code_analyzer.py`, `pattern_recognizer.py`) збирають референси, приклади тестів та архітектурні патерни.</li>
+            <li>3. Для мультиджерельних конфігів `unified_scraper.py` та `conflict_detector.py` зіставляють дані з документації й коду, виявляючи розбіжності й зливаючи їх у цілісну структуру в `unified_skill_builder.py`.</li>
+            <li>4. `ai_enhancer.py` через `agent_client.py` (хмарний API або локальний агент) і 68 воркфлоу-пресетів формує фінальний `SKILL.md`, а `quality_metrics.py` та `skill_indexer.py` перевіряють якість і за потреби будують індекс SQLite FTS5.</li>
+            <li>5. Вибраний адаптер (`adaptors/base.py`) трансформує результат у один із 22 цільових форматів, після чого `package_skill.py`, `upload_skill.py` або `install_agent.py` доставляють пакет у хмарну платформу, векторну БД чи директорії 19 IDE-агентів.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Загальна документація платформи v3.9+, матриця 18 джерел, 22 експортних цілей, 19 агентів і 40 MCP-інструментів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/pyproject.toml" target="_blank" rel="noreferrer">pyproject.toml</a></td><td>Конфігурація Python-пакета `skill-seekers` v3.11.0 із понад 20 CLI-скриптами та опціональними групами залежностей</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/main.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/main.py</a></td><td>Головний CLI-диспетчер команд пакета</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/create_command.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/create_command.py</a></td><td>Універсальна команда створення активу знань із автоматичним визначенням джерела</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/scan_command.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/scan_command.py</a></td><td>AI-сканер локальних проєктів для генерації конфігів під виявлені фреймворки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/doc_scraper.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/doc_scraper.py</a></td><td>Асинхронний скрапер документації з підтримкою `llms.txt`, SPA-рендерингу й толерантного HTML-фолбеку</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/code_analyzer.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/code_analyzer.py</a></td><td>AST-парсер і C3.x аналізатор кодової бази для виділення API та патернів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/conflict_detector.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/conflict_detector.py</a></td><td>Детектор суперечностей між документацією, вихідним кодом і PDF під час уніфікованого збору</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/agent_client.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/agent_client.py</a></td><td>Єдиний транспорт AI-покращення для хмарних LLM API та локальних CLI-агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/adaptors/base.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/adaptors/base.py</a></td><td>Абстрактний базовий клас `SkillAdaptor` для всіх 22 цільових форматів експорту</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/install_agent.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/install_agent.py</a></td><td>Інсталятор скілів одразу в 19 AI coding-агентів із підтримкою `--dry-run`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/cli/skill_indexer.py" target="_blank" rel="noreferrer">src/skill_seekers/cli/skill_indexer.py</a></td><td>Генератор вбудованого SQLite FTS5 пошукового індексу та `scripts/search.py` усередині скілу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/mcp/server_fastmcp.py" target="_blank" rel="noreferrer">src/skill_seekers/mcp/server_fastmcp.py</a></td><td>FastMCP-сервер із 40 інструментами (stdio та HTTP транспорт)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/src/skill_seekers/web/app.py" target="_blank" rel="noreferrer">src/skill_seekers/web/app.py</a></td><td>FastAPI-сервер локального вебінтерфейсу Seeker HUD</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/ui/src/App.tsx" target="_blank" rel="noreferrer">ui/src/App.tsx</a></td><td>React/Vite фронтенд Seeker HUD для керування скрапінгом і конфігураціями</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yusufkaraaslan/Skill_Seekers/blob/828757416924e847e6cb267ca7f38965cc7d82b7/docs/ARCHITECTURE.md" target="_blank" rel="noreferrer">docs/ARCHITECTURE.md</a></td><td>Архітектурний огляд модулів, пайплайну обробки та розширюваних точок системи</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python &gt;=3.10 (CLI, 18 скраперів, AST-аналіз C3.x, 22 адаптери)</span> <span class="badge badge-accent" style="margin:2px">FastMCP / MCP (stdio &amp; HTTP SSE, 40 інструментів)</span> <span class="badge badge-accent" style="margin:2px">FastAPI + Uvicorn + Starlette (Seeker HUD Web API та Embedding Server)</span> <span class="badge badge-accent" style="margin:2px">React + TypeScript + Vite + Tailwind CSS (Seeker HUD UI у `ui/`)</span> <span class="badge badge-accent" style="margin:2px">LangChain / LlamaIndex / Chroma / Weaviate / Qdrant / Pinecone / FAISS</span> <span class="badge badge-accent" style="margin:2px">BeautifulSoup4 / html5lib / httpx / PyMuPDF / faster-whisper / yt-dlp / OpenCV</span> <span class="badge badge-accent" style="margin:2px">Docker / Docker Compose / GitHub Actions</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python &gt;=3.10</code> <code>Node.js (для збірки фронтенду Seeker HUD у `ui/`)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pip</code> <code>uv</code> <code>npm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Anthropic / Google Gemini / OpenAI / Kimi / MiniMax API або локальні CLI-агенти</span> <span class="badge badge-sky" style="margin:2px">Vector DBs (Chroma, Qdrant, Weaviate, Pinecone, FAISS)</span> <span class="badge badge-sky" style="margin:2px">S3 / GCS / Azure Blob Storage (опційне хмарне сховище)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>ANTHROPIC_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>OPENAI_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>GOOGLE_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>MINIMAX_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>GITHUB_TOKEN</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PINECONE_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>MCP_TRANSPORT</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>MCP_PORT</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: yusufkaraaslan/Skill_Seekers (development @ 8287574)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

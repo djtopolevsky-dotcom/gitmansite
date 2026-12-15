@@ -1,0 +1,453 @@
+{
+  "slug": "gelenmedya-rustyfiles",
+  "repo": {
+    "fullName": "gelenmedya/rustyfiles",
+    "owner": "gelenmedya",
+    "name": "rustyfiles",
+    "url": "https://github.com/gelenmedya/rustyfiles",
+    "homepage": "https://rustyfiles.com",
+    "description": "A fast file manager for Windows and macOS that never freezes: tabs, dual panes, archives as folders, Quick Look-style previews. A File Explorer and Finder alternative written in Rust.",
+    "language": "Rust",
+    "license": "MIT",
+    "stars": 11055,
+    "topics": [
+      "archive-manager",
+      "desktop-app",
+      "dual-pane",
+      "explorer-alternative",
+      "file-browser",
+      "file-explorer",
+      "file-manager",
+      "fluent-design",
+      "gpu-accelerated",
+      "gpui",
+      "macos",
+      "mica",
+      "productivity",
+      "quick-look",
+      "rust",
+      "rust-gui",
+      "tabs",
+      "windows",
+      "windows-11",
+      "windows-explorer"
+    ],
+    "defaultBranch": "main",
+    "commit": "8709937daeb51514c9d49c0d7a969feab76511bc",
+    "pushedAt": "2026-12-15T01:40:17Z",
+    "analyzedAt": "2026-12-15T13:07:00.000Z"
+  },
+  "summary": {
+    "headline": "Швидкий GPU-прискорений файловий менеджер на Rust (v1.3.0-beta.1, GPUI для Windows 11 і нативний AppKit для macOS) із вкладками, двома панелями, індексом імен NTFS USN, DirectLook (`Space`), власним рушієм архівів `rarchive`, P2P-передачею Ferry (QUIC/TLS 1.3), медіаконвертером та експериментальним HyperGlass і Dock",
+    "overview": "`gelenmedya/rustyfiles` (MIT, 11 055 ★, Rust edition 2024, workspace з 16 крейтів) — сучасна заміна Windows File Explorer і macOS Finder, написана з нуля на Rust без телеметрії та підписок. Усі операції читання каталогів, іконок, мініатюр, контекстного меню й копіювання винесені за межі потоку інтерфейсу, тому навіть мережеві шари або теки зі 100 000 файлів не заморожують вікно. За вбудованими замірами з `README.md`, тека на 100 000 файлів відкривається за 101 мс у фоні (237 мс з холодного старту проти 1.15 с у File Explorer), 10 000 дрібних файлів копіюються за 1.0 с (17× швидше за Explorer), 20 000 файлів потрапляють у Кошик за 0.02 с, а власний рушій `rarchive` читає RAR до 10–16× швидше за UnRAR. На Windows 11 інтерфейс працює на форку GPUI з безшовним перемиканням GPU/CPU та Mica/HyperGlass, а на macOS спільне Rust-ядро з'єднане через UniFFI з нативним Swift/AppKit-інтерфейсом (49 мов, уключно з `uk-UA.json`).",
+    "category": "UI / Веб",
+    "subcategory": "Нативний GPU-прискорений файловий менеджер і оболонка на Rust (GPUI / AppKit)",
+    "categoryKey": "ui-web",
+    "audience": [
+      "Користувачі Windows 11 і macOS, які шукають швидку альтернативу File Explorer або Finder із вкладками, збереженими сесіями, двома панелями та порівнянням тек",
+      "Розробники й досвідчені користувачі, що працюють із сотнями тисяч файлів, Git-статусами, FTP/SFTP та архівами",
+      "Медіаспеціалісти, яким потрібні миттєві прев'ю DirectLook (`Space`) з апаратним D3D11-декодуванням 4K60 відео і пакетна конвертація форматів",
+      "Ентузіасти кастомізації Windows, які хочуть протестувати HyperGlass, триострівний Dock, HyperIsland і перехоплення системних діалогів Open/Save"
+    ],
+    "tags": [
+      "rust",
+      "gpui",
+      "file-manager",
+      "windows-11",
+      "macos",
+      "dual-pane",
+      "quick-look",
+      "archives",
+      "quic",
+      "d3d11",
+      "fluent-design",
+      "desktop-app"
+    ]
+  },
+  "features": [
+    {
+      "name": "Неблокуючий файловий рушій на Rust, GPUI та індекс імен через NTFS USN",
+      "summary": "Виносить лістинг, копіювання, мініатюри й пошук у фонові потоки, поєднуючи GPU/CPU рендеринг GPUI із миттєвим індексом імен.",
+      "howItWorks": "Операції диска в `crates/rf-win/` (`listing.rs`, `fastcopy.rs`, `fastrecycle.rs`, `ctxmenu.rs`) працюють асинхронно за межами UI-потоку, а форк `gpui-pre-windows` автоматично переключає рендеринг між GPU та CPU без мерехтіння при завантаженні відеокарти іграми чи рендером. Індекс імен (`nameindex.rs`, `usn.rs`) читає журнал змін NTFS без прав адміністратора — оновлення диска C: займає 0.2 с, а пошук по 3.6 млн елементів триває 0.38 с (`Alt+Space` також шукає програми, закладки й налаштування Windows). Інтерфейс у `crates/rf-app/src/` (`workspace.rs`, `folder_view.rs`, `bulk_rename.rs`, `disk_usage.rs`, `disk_dupes.rs`, `command_palette.rs`) підтримує вкладки, двопанельний режим із порівнянням контенту, treemap диска, пошук дублікатів, FTP/SFTP (`ftp.rs`, `sftp.rs`) і 49 мов (`crates/rf-app/locales/uk-UA.json`).",
+      "files": [
+        "crates/rf-app/src/workspace.rs",
+        "crates/rf-app/src/folder_view.rs",
+        "crates/rf-app/src/bulk_rename.rs",
+        "crates/rf-app/src/disk_usage.rs",
+        "crates/rf-app/src/disk_dupes.rs",
+        "crates/rf-app/src/command_palette.rs",
+        "crates/rf-app/locales/uk-UA.json",
+        "crates/rf-win/src/listing.rs",
+        "crates/rf-win/src/fastcopy.rs",
+        "crates/rf-win/src/fastrecycle.rs",
+        "crates/rf-win/src/nameindex.rs",
+        "crates/rf-win/src/usn.rs",
+        "crates/rf-win/src/ftp.rs",
+        "crates/rf-win/src/sftp.rs",
+        "crates/rf-win/examples/copybench.rs"
+      ],
+      "highlights": [
+        "100 000 файлів за 101 мс, 17× швидше копіювання дрібних файлів із паузою/докачуванням і побайтовою перевіркою",
+        "Індекс імен із журналу NTFS USN без прав адміністратора (пошук за 0.38 с) та ізольовані потоки пошуку",
+        "Дві панелі зі змістовним порівнянням (`Shift+F2`), командна палітра, treemap, дедуплікатор і FTP/SFTP у вкладках"
+      ]
+    },
+    {
+      "name": "DirectLook (`Space`) і власний D3D11-відеорушій `rustdecoder`",
+      "summary": "Окремий процес миттєвого перегляду файлів, коду, архівів і відео з апаратним декодуванням D3D11 Video напряму на GPU.",
+      "howItWorks": "Бінарник `directlook` (`crates/rf-app/src/bin/directlook.rs`, `crates/rf-app/src/look/app.rs`, `viewer.rs`, `viewers/archive.rs`, `viewers/compare.rs`) запускається в ізольованому процесі й може переглядати файли навіть у File Explorer чи на робочому столі: підтримуються зображення, синтаксично підсвічений код (`syntect`), вміст архівів, листи `.eml`, аудіо з тегами/текстами та порівняння двох файлів по `Space`. Відеотракт `crates/rf-player/` і власний крейт `crates/rustdecoder/` (`docs/design/rustdecoder.md`, `d3d11.rs`, `decoder.rs`, `av1dec.rs`, `dnxdec.rs`) розбирають контейнери MP4/MOV, MKV/WebM, TS, AVI й MXF і декодують H.264, HEVC Main 10, VP9 та AV1 на GPU через D3D11 Video без копіювання кадрів у системну пам'ять, а DNxHD/DNxHR і ProRes — на CPU.",
+      "files": [
+        "crates/rf-app/src/bin/directlook.rs",
+        "crates/rf-app/src/look/app.rs",
+        "crates/rf-app/src/look/viewer.rs",
+        "crates/rf-app/src/look/viewers/archive.rs",
+        "crates/rf-app/src/look/viewers/compare.rs",
+        "crates/rf-player/src/lib.rs",
+        "crates/rf-player/src/player.rs",
+        "crates/rustdecoder/src/lib.rs",
+        "crates/rustdecoder/src/d3d11.rs",
+        "crates/rustdecoder/src/decoder.rs",
+        "crates/rustdecoder/src/av1dec.rs",
+        "crates/rustdecoder/src/dnxdec.rs",
+        "docs/design/rustdecoder.md"
+      ],
+      "highlights": [
+        "Окремий процес `directlook`: важкі відео не гальмують основне вікно файлового менеджера",
+        "Апаратне GPU-декодування H.264, HEVC 10-bit, VP9 та AV1 через D3D11 Video з точністю до кадру",
+        "Миттєвий перегляд архівів, коду, `.eml`, аудіо та порівняння двох файлів поруч за натисканням `Space`"
+      ]
+    },
+    {
+      "name": "Архіви як папки (`rf-archive` / `rarchive`) і вбудований конвертер (`rf-convert`)",
+      "summary": "Відкриває та редагує архіви нарівні зі звичайними теками і конвертує медіа, документи й таблиці без сторонніх утиліт.",
+      "howItWorks": "Модуль `crates/rf-archive/` (`lib.rs`, `rar.rs`, `edit.rs`, `iso.rs`, `pardeflate.rs`) та UI `crates/rf-app/src/archive_view.rs` дозволяють переглядати ZIP, 7z, RAR (у тому числі зашифровані), tar і ISO як теки, а всередині ZIP, 7z і tar — додавати, видаляти й перейменовувати файли з багатопотоковим пакуванням (`pardeflate.rs`); декодування RAR базується на власному Rust-рушії `rarchive`. Вбудований конвертер `crates/rf-convert/` (`lib.rs`, `audio.rs`, `doc.rs`, `pdf.rs`, `table.rs`) і радіальне меню середнього кліку в `crates/rf-app/src/` (`convert_ring.rs`, `convert_cli.rs`, `convert_video.rs`, `convert_audio.rs`, `convert_documents.rs`, `convert_table.rs`) перетворюють зображення, аудіо, відео, документи й таблиці або викликаються з CLI `rustyfiles convert`.",
+      "files": [
+        "crates/rf-archive/src/lib.rs",
+        "crates/rf-archive/src/rar.rs",
+        "crates/rf-archive/src/edit.rs",
+        "crates/rf-archive/src/iso.rs",
+        "crates/rf-archive/src/pardeflate.rs",
+        "crates/rf-app/src/archive_view.rs",
+        "crates/rf-convert/src/lib.rs",
+        "crates/rf-convert/src/audio.rs",
+        "crates/rf-convert/src/doc.rs",
+        "crates/rf-convert/src/pdf.rs",
+        "crates/rf-convert/src/table.rs",
+        "crates/rf-app/src/convert_ring.rs",
+        "crates/rf-app/src/convert_cli.rs",
+        "crates/rf-app/src/convert_video.rs"
+      ],
+      "highlights": [
+        "Власний чистий Rust-рушій RAR (`rarchive`) до 10–16× швидший за офіційний UnRAR",
+        "Редагування вмісту ZIP, 7z і tar на місці та багатоядерне створення ZIP, 7z і `tar.zst`",
+        "Радіальне кільце конвертації середнім кліком миші (`convert_ring.rs`) і CLI-конвертер для 6 класів файлів"
+      ]
+    },
+    {
+      "name": "Ferry: локальний AirDrop між Windows і macOS поверх QUIC + TLS 1.3",
+      "summary": "Забезпечує шифровану peer-to-peer передачу файлів і тек у локальній мережі без серверів та облікових записів.",
+      "howItWorks": "Платформонезалежний крейт `crates/rf-nearby/` (`docs/nearby-protocol.md`, `discovery.rs`, `tls.rs`, `transfer.rs`, `proto.rs`) оголошує й знаходить вузли через DNS-SD/mDNS (`_rustyfiles._udp.local.`), виконує взаємну автентифікацію TLS 1.3 за 6-значним кодом спарювання поверх QUIC (ALPN `rustyfiles-nearby/1`) і паралельно передає кілька файлів. Прийом ведеться в тимчасові `.ferrying` шляхи з докачуванням від зміщення `resume`, перевіркою цілісності BLAKE3 перед фінальним перейменуванням і вбудованим тестом швидкості каналу між пристроями Windows (`crates/rf-app/src/ferry.rs`) та macOS (`crates/rf-mac/src/ferry.rs`).",
+      "files": [
+        "docs/nearby-protocol.md",
+        "crates/rf-nearby/src/lib.rs",
+        "crates/rf-nearby/src/discovery.rs",
+        "crates/rf-nearby/src/tls.rs",
+        "crates/rf-nearby/src/transfer.rs",
+        "crates/rf-nearby/src/proto.rs",
+        "crates/rf-app/src/ferry.rs",
+        "crates/rf-mac/src/ferry.rs"
+      ],
+      "highlights": [
+        "Zero-server P2P-транспорт: mDNS виявлення + QUIC із взаємним TLS 1.3 і самопідписаними відбитками пристроїв",
+        "Докачування обірваних передач (`resume`) та обов'язкова верифікація кожного файлу через BLAKE3",
+        "Сумісний протокол між Windows 11 і macOS із вбудованим двостороннім бенчмарком швидкості"
+      ]
+    },
+    {
+      "name": "Глибока інтеграція з Windows 11, експериментальний HyperGlass, Dock і заміна оболонки",
+      "summary": "Опціонально замінює системний File Explorer, діалоги Open/Save, панель завдань (Dock) і робочий стіл із заломлюючим склом.",
+      "howItWorks": "Модулі `crates/rf-win/src/default_fm.rs`, `dialog_reg.rs` та `crates/rf-dialog/src/lib.rs` дозволяють перехоплювати `Win+E`, Кошик і системні діалоги Open/Save із закріпленням стартових тек для кожної програми, а `ocr.rs` читає текст зі скріншотів через Windows OCR. Експериментальний контур `crates/rf-glass/` (`engine.rs`, `glass.hlsl`, `crates/rf-app/src/glass.rs`) реалізує оптичне заломлення фону HyperGlass; `crates/rf-app/src/dock/` (`mod.rs`, `control_centre.rs`, `hyperisland/mod.rs`, `docs/design/dock.md`, `desktop.md`) рендерить триострівний Dock, панель Start, спливаючий HyperIsland і центр керування яскравістю зовнішніх моніторів по DDC/CI, а `crates/rf-shellguard/src/main.rs` автоматично повертає Explorer у разі збою режиму оболонки.",
+      "files": [
+        "crates/rf-win/src/default_fm.rs",
+        "crates/rf-win/src/dialog_reg.rs",
+        "crates/rf-win/src/ctxmenu.rs",
+        "crates/rf-win/src/ocr.rs",
+        "crates/rf-dialog/src/lib.rs",
+        "crates/rf-glass/src/lib.rs",
+        "crates/rf-glass/src/engine.rs",
+        "crates/rf-glass/src/glass.hlsl",
+        "crates/rf-app/src/glass.rs",
+        "crates/rf-app/src/dock/mod.rs",
+        "crates/rf-app/src/dock/control_centre.rs",
+        "crates/rf-app/src/dock/hyperisland/mod.rs",
+        "crates/rf-shellguard/src/main.rs",
+        "docs/design/dock.md",
+        "docs/design/desktop.md"
+      ],
+      "highlights": [
+        "Повна заміна `Win+E` і діалогів Open/Save без модифікації системних файлів Windows на диску",
+        "Шейдерний бекдроп HyperGlass (`glass.hlsl`), Dock із HyperIsland і керуванням DDC/CI яскравістю моніторів",
+        "Сторожовий `rf-shellguard` гарантує повернення стандартного Explorer при відмові оболонки"
+      ]
+    },
+    {
+      "name": "Нативний macOS (AppKit + UniFFI), старт Linux-порту й екосистема аддонів",
+      "summary": "Поєднує спільне Rust-ядро з нативним клієнтом macOS і модульною системою перевірених аддонів.",
+      "howItWorks": "Загальні моделі, архівний рушій і Ferry з `crates/rf-core/src/lib.rs` перенесено в нативний Swift/AppKit-додаток macOS (`macos/Package.swift`, `macos/Sources/RustyFiles/AppDelegate.swift`) через UniFFI-біндинги (`crates/rf-mac/src/lib.rs`, `archive.rs`, `ferry.rs`), тоді як `crates/rf-linux/src/lib.rs` закладає порт для Linux. На Windows магазин аддонів (`addons.json`, `crates/rf-app/src/addons.rs`) дає змогу встановлювати з перевіркою SHA-256 супутні MIT-утиліти — зокрема менеджер завантажень **HyperDownload** (`crates/rf-app/src/hyperdownload.rs` із багатопоточним скачуванням, торентами й прев'ю недокачаного відео в DirectLook), **HyperTask** та **inalterm**, а власний лаунчер `crates/rf-launcher/src/main.rs` інтегрує фонові оновлення через Velopack.",
+      "files": [
+        "crates/rf-core/src/lib.rs",
+        "crates/rf-mac/src/lib.rs",
+        "crates/rf-mac/src/archive.rs",
+        "macos/Package.swift",
+        "macos/Sources/RustyFiles/AppDelegate.swift",
+        "crates/rf-linux/src/lib.rs",
+        "addons.json",
+        "crates/rf-app/src/addons.rs",
+        "crates/rf-app/src/hyperdownload.rs",
+        "crates/rf-launcher/src/main.rs"
+      ],
+      "highlights": [
+        "Нативний клієнт macOS на AppKit + Liquid Glass із тим самим Rust-ядром через UniFFI",
+        "Розширюваний каталог аддонів (`addons.json`): HyperDownload, HyperTask, inalterm і кольорові теми",
+        "Власний лаунчер `rf-launcher` замість стандартного Velopack-заглушника для прозорих оновлень і зменшення хибних тривог антивірусів"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Модульний Cargo workspace із 16 крейтів на Rust edition 2024 із чітким розділенням на платформонезалежне ядро (`rf-core`, `rf-archive`, `rf-convert`, `rf-nearby`, `rf-player`, `rustdecoder`), системний Win32/WinRT рушій (`rf-win`, `rf-dialog`, `rf-glass`, `rf-shellguard`, `rf-launcher`), Windows UI на форку GPUI (`rf-app`), окремий процес швидкого перегляду (`directlook`) та UniFFI-міст (`rf-mac`) для нативного Swift/AppKit-додатка на macOS (`macos/`).",
+    "entryPoints": [
+      {
+        "path": "crates/rf-app/src/main.rs",
+        "role": "Головна точка входу Windows-додатка `rustyfiles` (GPUI GUI, CLI-конвертація, керування оболонкою)"
+      },
+      {
+        "path": "crates/rf-app/src/bin/directlook.rs",
+        "role": "Окремий виконуваний процес `directlook` для миттєвого перегляду файлів за `Space`"
+      },
+      {
+        "path": "crates/rf-launcher/src/main.rs",
+        "role": "Легкий лаунчер біля Velopack-інсталяції для запуску й фонових оновлень"
+      },
+      {
+        "path": "crates/rf-shellguard/src/main.rs",
+        "role": "Сторожовий процес, що відновлює стандартний Windows Explorer при запуску rustyfiles як системної оболонки"
+      },
+      {
+        "path": "crates/rf-mac/src/lib.rs",
+        "role": "Rust-бібліотека з UniFFI-інтерфейсом для нативного macOS-додатка"
+      },
+      {
+        "path": "macos/Sources/RustyFiles/AppDelegate.swift",
+        "role": "Точка входу нативного клієнта macOS на Swift та AppKit"
+      },
+      {
+        "path": "scripts/install.ps1",
+        "role": "PowerShell-скрипт локальної збірки та інсталяції з вихідного коду на Windows"
+      }
+    ],
+    "components": [
+      {
+        "name": "Core & Cross-Platform Model (rf-core / rf-mac / rf-linux)",
+        "role": "Спільні моделі локацій, історії, записів файлів і UniFFI-експорт для macOS та Linux",
+        "files": [
+          "Cargo.toml",
+          "crates/rf-core/src/lib.rs",
+          "crates/rf-mac/src/lib.rs",
+          "crates/rf-linux/src/lib.rs",
+          "macos/Package.swift",
+          "macos/Sources/RustyFiles/AppDelegate.swift"
+        ]
+      },
+      {
+        "name": "Windows UI & OS Engine (rf-app / rf-win / rf-dialog)",
+        "role": "GPUI-інтерфейс із гібридним GPU/CPU рендерингом, асинхронний лістинг/копіювання, індекс NTFS USN та інтеграція діалогів",
+        "files": [
+          "crates/rf-app/Cargo.toml",
+          "crates/rf-app/src/workspace.rs",
+          "crates/rf-app/src/folder_view.rs",
+          "crates/rf-win/src/lib.rs",
+          "crates/rf-win/src/listing.rs",
+          "crates/rf-win/src/fastcopy.rs",
+          "crates/rf-win/src/nameindex.rs",
+          "crates/rf-win/src/usn.rs",
+          "crates/rf-dialog/src/lib.rs"
+        ]
+      },
+      {
+        "name": "DirectLook & Video Engine (rf-player / rustdecoder)",
+        "role": "Ізольований переглядач файлів, аудіоплеєр і D3D11 Video декодер H.264/HEVC/VP9/AV1",
+        "files": [
+          "crates/rf-app/src/bin/directlook.rs",
+          "crates/rf-app/src/look/app.rs",
+          "crates/rf-app/src/look/viewer.rs",
+          "crates/rf-player/src/lib.rs",
+          "crates/rf-player/src/player.rs",
+          "crates/rustdecoder/src/lib.rs",
+          "crates/rustdecoder/src/d3d11.rs",
+          "crates/rustdecoder/src/decoder.rs",
+          "docs/design/rustdecoder.md"
+        ]
+      },
+      {
+        "name": "Archives, Converter & Ferry P2P (rf-archive / rf-convert / rf-nearby)",
+        "role": "Віртуальна ФС архівів із `rarchive`, пакетна конвертація медіа/документів і P2P-обмін по QUIC + TLS 1.3",
+        "files": [
+          "crates/rf-archive/src/lib.rs",
+          "crates/rf-archive/src/rar.rs",
+          "crates/rf-archive/src/edit.rs",
+          "crates/rf-convert/src/lib.rs",
+          "crates/rf-convert/src/doc.rs",
+          "crates/rf-nearby/src/lib.rs",
+          "crates/rf-nearby/src/discovery.rs",
+          "crates/rf-nearby/src/transfer.rs",
+          "docs/nearby-protocol.md"
+        ]
+      },
+      {
+        "name": "HyperGlass, Dock & Shell Guard (rf-glass / rf-shellguard / rf-launcher)",
+        "role": "HLSL-скло, альтернативна панель завдань і робочий стіл під наглядом сторожового процесу й лаунчера",
+        "files": [
+          "crates/rf-glass/src/lib.rs",
+          "crates/rf-glass/src/engine.rs",
+          "crates/rf-glass/src/glass.hlsl",
+          "crates/rf-app/src/dock/mod.rs",
+          "crates/rf-app/src/dock/control_centre.rs",
+          "crates/rf-shellguard/src/main.rs",
+          "crates/rf-launcher/src/main.rs"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Запуск відбувається через `rf-launcher` (`crates/rf-launcher/src/main.rs`) у головний процес `rf-app` (`crates/rf-app/src/main.rs`), який паралельно підтягує дельти з журналу NTFS USN (`usn.rs`, `nameindex.rs`) для миттєвого пошуку.",
+      "2. Під час відкриття тек `rf-win` (`listing.rs`) читає записи, іконки й мініатюри у фонових потоках, передаючи легкі моделі у `workspace.rs` та `folder_view.rs`, які рендеряться через GPU або CPU у форку GPUI.",
+      "3. Натискання `Space` передає вибрані файли по IPC в окремий процес `directlook` (`crates/rf-app/src/bin/directlook.rs`), де медіафайли декодуються напряму на GPU через D3D11 Video (`crates/rustdecoder/src/d3d11.rs`, `decoder.rs`).",
+      "4. Операції з архівами, масове копіювання, конвертація та відправка файлів виконуються відповідними фоновими рушіями (`rf-archive`, `fastcopy.rs`, `rf-convert`) без блокування UI-потоку та з підтримкою Undo/Redo.",
+      "5. Для мережевої передачі Ferry (`crates/rf-nearby/`) знаходить сусідній пристрій Windows або macOS через mDNS, встановлює взаємний QUIC/TLS 1.3 канал і приймає файли через `.ferrying`-стейджинг із фінальною перевіркою BLAKE3."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Повний опис функціональності, методології та результатів бенчмарків, інсталяції й модульної структури"
+    },
+    {
+      "path": "Cargo.toml",
+      "role": "Кореневий Cargo workspace (16 крейтів, Rust edition 2024, спільні залежності та профілі)"
+    },
+    {
+      "path": "crates/rf-app/Cargo.toml",
+      "role": "Маніфест головного додатка Windows із бінарниками `rustyfiles` і `directlook` та форком `gpui-pre-windows`"
+    },
+    {
+      "path": "crates/rf-app/src/main.rs",
+      "role": "Точка входу десктоп-клієнта Windows `rustyfiles`"
+    },
+    {
+      "path": "crates/rf-app/src/workspace.rs",
+      "role": "Керування вікном, вкладками, двома панелями, сесіями та переключенням GPU/CPU рендерингу"
+    },
+    {
+      "path": "crates/rf-app/src/folder_view.rs",
+      "role": "Відображення та навігація каталогів у режимах списку, сітки, колонок, карток і Photos"
+    },
+    {
+      "path": "crates/rf-app/src/bin/directlook.rs",
+      "role": "Точка входу ізольованого процесу швидкого перегляду `directlook`"
+    },
+    {
+      "path": "crates/rf-win/src/fastcopy.rs",
+      "role": "Власний рушій копіювання файлів із паузою, вирішенням конфліктів і побайтовою перевіркою"
+    },
+    {
+      "path": "crates/rf-win/src/usn.rs",
+      "role": "Читання журналу змін NTFS USN без прав адміністратора для миттєвого оновлення індексу імен"
+    },
+    {
+      "path": "crates/rf-archive/src/rar.rs",
+      "role": "Чиста Rust-реалізація розпакування RAR-архівів (`rarchive`)"
+    },
+    {
+      "path": "crates/rf-convert/src/lib.rs",
+      "role": "Ядро вбудованого конвертера зображень, аудіо, відео, документів і таблиць"
+    },
+    {
+      "path": "crates/rf-nearby/src/transfer.rs",
+      "role": "Протокол передачі файлів Ferry поверх QUIC із докачуванням і перевіркою BLAKE3"
+    },
+    {
+      "path": "crates/rustdecoder/src/d3d11.rs",
+      "role": "Апаратне декодування відео на GPU через Direct3D 11 Video / DXVA"
+    },
+    {
+      "path": "docs/design/rustdecoder.md",
+      "role": "Архітектурна специфікація та журнал фаз розробки власного відеорушія `rustdecoder`"
+    },
+    {
+      "path": "docs/nearby-protocol.md",
+      "role": "Технічна специфікація мережевого протоколу Ferry (mDNS, TLS 1.3, QUIC, BLAKE3)"
+    },
+    {
+      "path": "macos/Sources/RustyFiles/AppDelegate.swift",
+      "role": "Головний контролер нативного Swift/AppKit-додатка на macOS"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Rust (edition 2024, workspace з 16 крейтів)",
+      "GPUI (форк `gpui-pre-windows` із гібридним GPU/CPU рендерингом) + gpui-kit",
+      "Swift + AppKit + UniFFI (клієнт macOS)",
+      "Win32 / WinRT / Direct3D 11 Video / HLSL (`windows-rs` 0.62)",
+      "QUIC + TLS 1.3 + mDNS + BLAKE3 (протокол Ferry P2P)",
+      "rarchive / zip / sevenz-rust2 / tar / zstd / hadris-iso",
+      "Velopack (інсталяція та фонові оновлення)"
+    ],
+    "runtimes": [
+      "Rust 1.95+ (Windows 11 x64 / ARM64)",
+      "Swift / AppKit (macOS 26 Apple Silicon & Intel)"
+    ],
+    "packageManagers": [
+      "Cargo",
+      "Scoop",
+      "Homebrew",
+      "Velopack"
+    ],
+    "services": [
+      "Direct3D 11 Video / DXVA (апаратне декодування відео)",
+      "NTFS USN Change Journal",
+      "mDNS / DNS-SD (виявлення пристроїв Ferry)",
+      "FTP / SFTP (опційно)"
+    ],
+    "envVars": [
+      {
+        "name": "RUSTYFILES_RENDERER",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "RUSTYFILES_CONFIG_DIR",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "RUSTYFILES_MULTI_INSTANCE",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "RUSTYFILES_FRAME_LOG",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "RUSTYFILES_LOOK_TRACE",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "RUSTYFILES_MUTE",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

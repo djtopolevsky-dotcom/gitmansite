@@ -1,0 +1,356 @@
+{
+  "slug": "nextlevelbuilder-ui-ux-pro-max-skill",
+  "repo": {
+    "fullName": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "owner": "nextlevelbuilder",
+    "name": "ui-ux-pro-max-skill",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "homepage": "https://www.uupm.cc/",
+    "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+    "language": "Python",
+    "license": "MIT",
+    "stars": 163964,
+    "topics": [
+      "ai-skills",
+      "antigravity",
+      "claude",
+      "claude-code",
+      "codex",
+      "command-line",
+      "copilot",
+      "cursor-ai",
+      "html5",
+      "kiro",
+      "landing-page",
+      "mobile-ui",
+      "qoder",
+      "react",
+      "tailwindcss",
+      "trae",
+      "ui-design",
+      "uikit",
+      "windsurf-ai"
+    ],
+    "defaultBranch": "main",
+    "commit": "527fd5e888f929b0b58473136ae25a95c82d700e",
+    "pushedAt": "2026-12-15T10:04:48Z",
+    "analyzedAt": "2026-12-15T14:10:00Z"
+  },
+  "summary": {
+    "headline": "AI-скіл дизайн-інтелекту (v2.15.0) із власним Python BM25-рушієм, 194 галузевими правилами виведення, генератором дизайн-систем (DTCG/CSS токени, MASTER.md, HTML-прев'ю), Next.js галереєю стилів та CLI uipro для 20+ AI-асистентів.",
+    "overview": "nextlevelbuilder/ui-ux-pro-max-skill надає AI-агентам кодингу (Claude Code, Cursor, Windsurf, Antigravity, Copilot, Codex, Gemini CLI та ін.) структуровану базу знань для проєктування UI/UX: 80 пошукових стилів (51 активний), 194 палітри й типи продуктів, 74 шрифтові пари, 141 UX-гайдлайн, 25 типів графіків і гайдлайни для 22+ стеків (веб, мобільні та нативні десктопні платформи). Окрім офлайн-рушія пошуку BM25 і генератора дизайн-систем із перевіркою WCAG-контрасту, RTL/CJK-режимами й експортом W3C DTCG/CSS, репозиторій включає супутні скіли (`design-system`, `brand`, `design`, `ui-styling`, `slides`, `banner-design`) та вебгалерею на Next.js 14.",
+    "category": "Дизайн і графіка",
+    "subcategory": "AI-скіл, BM25-рушій дизайн-систем і мультиплатформний CLI для UI/UX",
+    "categoryKey": "design",
+    "audience": [
+      "Розробники, які будують інтерфейси за допомогою AI-агентів (Claude Code, Cursor, Antigravity тощо)",
+      "UI/UX-дизайнери та архітектори дизайн-систем",
+      "Фронтенд-, мобільні та кросплатформні десктопні інженери",
+      "Творці лендінгів, дашбордів і брендових систем токенів"
+    ],
+    "tags": [
+      "ui-ux",
+      "design-system",
+      "ai-skills",
+      "bm25",
+      "design-tokens",
+      "tailwindcss",
+      "python",
+      "cli"
+    ]
+  },
+  "features": [
+    {
+      "name": "Локальний BM25 пошуковий рушій по 12 доменах і 23 стеках",
+      "summary": "Повністю автономний Python-пошуковик на стандартній бібліотеці без зовнішніх залежностей, що ранжує стилі, палітри, шрифти, графіки та патерни UX під конкретний запит і технологічний стек.",
+      "howItWorks": "`src/ui-ux-pro-max/scripts/core.py` та `search.py` індексують 12 CSV-баз (`styles.csv`, `colors.csv`, `products.csv`, `charts.csv`, `landing.csv`, `ux-guidelines.csv`, `typography.csv`, `google-fonts.csv`, `icons.csv`, `motion.csv`, `react-performance.csv`, `app-interface.csv`) і файли стеків (`react.csv`, `nextjs.csv`, `html-tailwind.csv`, `swiftui.csv`, `flutter.csv` тощо — 23 стеки). Підтримується фільтрація за `rtl_level`, автовизначення домену та перенаправлення застарілих назв стилів.",
+      "files": [
+        "src/ui-ux-pro-max/scripts/core.py",
+        "src/ui-ux-pro-max/scripts/search.py",
+        "src/ui-ux-pro-max/data/styles.csv",
+        "src/ui-ux-pro-max/data/colors.csv",
+        "src/ui-ux-pro-max/data/products.csv",
+        "src/ui-ux-pro-max/data/typography.csv",
+        "src/ui-ux-pro-max/data/charts.csv",
+        "src/ui-ux-pro-max/data/landing.csv",
+        "src/ui-ux-pro-max/data/ux-guidelines.csv",
+        "src/ui-ux-pro-max/data/icons.csv",
+        "src/ui-ux-pro-max/data/stacks/react.csv",
+        "src/ui-ux-pro-max/data/stacks/nextjs.csv",
+        "src/ui-ux-pro-max/data/stacks/html-tailwind.csv",
+        "src/ui-ux-pro-max/data/stacks/swiftui.csv",
+        "src/ui-ux-pro-max/data/stacks/flutter.csv"
+      ],
+      "highlights": [
+        "Нуль зовнішніх Python-залежностей: чистий BM25 на stdlib, працює в будь-якому embedded Python середовищі",
+        "80 пошукових стилів (51 активний, 29 додаткових, 9 deprecated із редиректами) та 141 UX-правило",
+        "Охоплення 22+ стеків від React/Next.js/Tailwind до SwiftUI, Flutter, WPF, WinUI та Three.js"
+      ]
+    },
+    {
+      "name": "Генератор дизайн-систем: 194 правила виведення, токени та HTML-прев'ю",
+      "summary": "Оркестратор, що поєднує результати з 5 доменів, застосовує галузеві правила рішень, керує візуальними регуляторами, експортує токени та рендерить офлайн-прев'ю.",
+      "howItWorks": "`src/ui-ux-pro-max/scripts/design_system.py` та `reasoning_contract.py` проганяють 5 паралельних пошуків (тип продукту, стиль, кольори, структура лендінгу, типографіка) і застосовують JSON-умови зі 194 правил `ui-reasoning.csv` із фільтром антипатернів. Підтримуються регулятори `--variance`, `--motion` (підтягує GSAP із `motion.csv`) та `--density`, експорт `--tokens dtcg|css`, збереження патерном `MASTER.md` + `pages/<page>.md` (`--persist`, `--page`, `--force`) та генерація самодостатньої сторінки `preview.html` (`preview.py`) з WCAG-бейджами контрасту, RTL/LTR та детектом `zh-Hans`/`zh-Hant`.",
+      "files": [
+        "src/ui-ux-pro-max/scripts/design_system.py",
+        "src/ui-ux-pro-max/scripts/reasoning_contract.py",
+        "src/ui-ux-pro-max/scripts/preview.py",
+        "src/ui-ux-pro-max/data/ui-reasoning.csv",
+        "src/ui-ux-pro-max/data/motion.csv"
+      ],
+      "highlights": [
+        "Три шкали 1–10 (`--variance`, `--motion`, `--density`) для точного керування сміливістю й щільністю UI",
+        "Експорт готових W3C Design Tokens (JSON) або CSS-змінних `:root` і багаторівнева персистенція `MASTER.md`",
+        "Офлайн-прев'ю `preview.html` із розрахунком контрастності WCAG та підтримкою RTL/CJK локалей"
+      ]
+    },
+    {
+      "name": "Мультиплатформний CLI-інсталятор uipro та підтримка 20+ AI-платформ",
+      "summary": "Node/TypeScript утиліта `ui-ux-pro-max-cli` (v2.5.0) і плагін-маніфести для встановлення та оновлення скілів у будь-якому популярному AI-асистенті.",
+      "howItWorks": "Пакет у `cli/` (`cli/src/index.ts`) надає команди `init`, `update`, `uninstall` та `versions`, автоматично розпізнаючи середовище (`cli/src/utils/detect.ts`) і рендерячи шаблони під обраний клієнт (`cli/src/utils/template.ts`, `cli/assets/templates/platforms/*.json` для Claude, Cursor, Windsurf, Antigravity, Copilot, Codex, Gemini CLI, Kiro, Roo Code, Trae, OpenCode тощо). Для маркетплейсів плагінів підтримуються `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` і `skill.json`.",
+      "files": [
+        "cli/package.json",
+        "cli/src/index.ts",
+        "cli/src/commands/init.ts",
+        "cli/src/commands/update.ts",
+        "cli/src/commands/uninstall.ts",
+        "cli/src/commands/versions.ts",
+        "cli/src/utils/detect.ts",
+        "cli/src/utils/template.ts",
+        "cli/assets/templates/platforms/claude.json",
+        "cli/assets/templates/platforms/cursor.json",
+        "cli/assets/templates/platforms/agent.json",
+        ".claude-plugin/marketplace.json",
+        ".agents/plugins/marketplace.json",
+        "skill.json"
+      ],
+      "highlights": [
+        "Офлайн-встановлення з бандлованих асетів, `--global`, `--dry-run` і `--token` для GitHub API",
+        "Скрипт `cli/scripts/sync-assets.mjs` синхронізує дані й скрипти з ядра у пакет CLI",
+        "Нативна інтеграція як Claude Marketplace plugin і універсальний `.agents` маркетплейс"
+      ]
+    },
+    {
+      "name": "Модульна екосистема супутніх дизайн-скілів (.claude/skills/)",
+      "summary": "Окрім основного скіла `ui-ux-pro-max`, репозиторій містить спеціалізовані скіли для токенів, брендбуків, логотипів, банерів, презентацій і UI-стилізації.",
+      "howItWorks": "Директорія `.claude/skills/` поділена на 7 модулів: `ui-ux-pro-max` (головний пошуковий та генеративний скіл), `design-system` (скрипти `generate-tokens.cjs`, `validate-tokens.cjs`, `html-token-validator.py`), `brand` (`sync-brand-to-tokens.cjs`), `design` (CIP, іконки й логотипи), `ui-styling` (`shadcn_add.py` та генератор конфігів Tailwind), `slides` і `banner-design`.",
+      "files": [
+        ".claude/skills/ui-ux-pro-max/SKILL.md",
+        ".claude/skills/design-system/SKILL.md",
+        ".claude/skills/design-system/scripts/generate-tokens.cjs",
+        ".claude/skills/design-system/scripts/validate-tokens.cjs",
+        ".claude/skills/design-system/scripts/html-token-validator.py",
+        ".claude/skills/brand/SKILL.md",
+        ".claude/skills/brand/scripts/sync-brand-to-tokens.cjs",
+        ".claude/skills/design/SKILL.md",
+        ".claude/skills/ui-styling/SKILL.md",
+        ".claude/skills/ui-styling/scripts/shadcn_add.py",
+        ".claude/skills/slides/SKILL.md",
+        ".claude/skills/banner-design/SKILL.md"
+      ],
+      "highlights": [
+        "Валідація узгодженості HTML та дизайн-токенів за допомогою скриптів перевірки",
+        "Автоматична інсталяція компонентів shadcn/ui й генерація конфігів Tailwind CSS",
+        "Синхронізація бренд-гайдлайнів безпосередньо в дизайн-токени проєкту"
+      ]
+    },
+    {
+      "name": "Інтерактивна Next.js галерея стилів та демо-шаблони проєктів",
+      "summary": "Повноцінний вебзастосунок у `gallery/` для перегляду, фільтрації й копіювання стилів каталогу та 3 готові приклади інтерфейсів у `projects/`.",
+      "howItWorks": "`gallery/` реалізований на Next.js 14, React 18 та Tailwind CSS (`gallery/app/page.tsx`, `StyleCard.tsx`, `StyleDetailModal.tsx`, `FilterBar.tsx`): парсер `parseStyles.ts` завантажує `styles.csv`, `cssGenerator.ts` формує CSS-сніпети, а користувач може шукати й фільтрувати стилі (включно з `Active` / `Supplemental`) і перемикати світлу/темну тему. Папка `projects/` демонструє застосування патернів на готових прикладах дашборду, портфоліо й SaaS-лендінгу.",
+      "files": [
+        "gallery/package.json",
+        "gallery/app/page.tsx",
+        "gallery/components/StyleCard.tsx",
+        "gallery/components/StyleDetailModal.tsx",
+        "gallery/components/FilterBar.tsx",
+        "gallery/lib/parseStyles.ts",
+        "gallery/lib/cssGenerator.ts",
+        "projects/healthcare-dashboard/index.html",
+        "projects/portfolio-dark/index.html",
+        "projects/saas-landing/index.html"
+      ],
+      "highlights": [
+        "Живий вебкаталог усіх 80 стилів із модальним переглядом деталей і генератором CSS",
+        "Окремі модульні тести парсингу й бейджів статусу (`gallery` test script)",
+        "Три еталонні проєкти на HTML + Tailwind CSS для швидкої перевірки результатів"
+      ]
+    },
+    {
+      "name": "Контроль якості даних, оцінка релевантності BM25 та E2E-тести",
+      "summary": "Комплексний набір валідаторів CSV, семантичних контрактів, метрик пошуку, автооновлення каталогів шрифтів/іконок і Playwright-перевірок.",
+      "howItWorks": "Скрипти `scripts/validate-csv.py`, `.claude/skills/ui-ux-pro-max/scripts/validate_data.py` та `scripts/evaluate-relevance.py` перевіряють цілісність даних і точність BM25-ранжування (calibration і held-out набори), `refresh-google-fonts.py` і `refresh-icon-catalog.py` оновлюють довідники, а Playwright-тести (`cli/tests/e2e/agent-query-contract.spec.ts`, `preview.spec.ts`) та CI (`.github/workflows/tests.yml`) перевіряють CLI, контракти запитів агентів та згенеровані HTML-прев'ю.",
+      "files": [
+        "scripts/validate-csv.py",
+        ".claude/skills/ui-ux-pro-max/scripts/validate_data.py",
+        "scripts/evaluate-relevance.py",
+        "scripts/refresh-google-fonts.py",
+        "scripts/refresh-icon-catalog.py",
+        "cli/tests/e2e/agent-query-contract.spec.ts",
+        "cli/tests/e2e/preview.spec.ts",
+        ".github/workflows/tests.yml"
+      ],
+      "highlights": [
+        "Бенчмаркінг релевантності BM25 із порогами якості на контрольному та відкладеному сплітах",
+        "Окремі тести на RTL, CJK-локалі (`zh-Hans`/`zh-Hant`), IME-композицію та обробку помилок форм",
+        "Playwright E2E-перевірка інсталяції шаблонів і валідності згенерованих `preview.html`"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Архітектура складається з трьох взаємопов'язаних шарів: 1) ядро знань та Python-рушій (`src/ui-ux-pro-max/`) із 12 CSV-датасетами, 23 стековими довідниками, BM25-пошуком і генератором дизайн-систем; 2) дистрибуційний шар (`cli/` і `.claude/skills/`), який синхронізує асети та доставляє скіл у 20+ AI-платформ через `uipro` або плагін-маркетплейси; 3) презентаційний та валідаційний контур (`gallery/`, `projects/`, `scripts/`), що надає вебкаталог і гарантує якість даних і релевантності.",
+    "entryPoints": [
+      {
+        "path": "src/ui-ux-pro-max/scripts/search.py",
+        "role": "Основна CLI-точка входу для AI-агентів: пошук за доменами/стеками та генерація дизайн-систем з експортом токенів, `MASTER.md` і `preview.html`."
+      },
+      {
+        "path": "cli/src/index.ts",
+        "role": "Точка входу npm CLI `uipro` (`init`, `update`, `uninstall`, `versions`) для інсталяції скіла у проєкти чи глобально."
+      },
+      {
+        "path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+        "role": "Інструкція-скіл для AI-асистентів, яка визначає протокол викликів `search.py` і правила проєктування UI/UX."
+      },
+      {
+        "path": "gallery/app/page.tsx",
+        "role": "Головна сторінка Next.js галереї для інтерактивного перегляду й фільтрації стилів."
+      }
+    ],
+    "components": [
+      {
+        "name": "Ядро пошуку BM25 та генерації дизайн-систем",
+        "role": "Читання CSV-баз знань, BM25-ранжування, застосування 194 галузевих правил виведення та рендер автономного HTML-прев'ю з WCAG-перевіркою.",
+        "files": [
+          "src/ui-ux-pro-max/scripts/core.py",
+          "src/ui-ux-pro-max/scripts/search.py",
+          "src/ui-ux-pro-max/scripts/design_system.py",
+          "src/ui-ux-pro-max/scripts/reasoning_contract.py",
+          "src/ui-ux-pro-max/scripts/preview.py"
+        ]
+      },
+      {
+        "name": "CLI-інсталятор та платформні шаблони (`uipro`)",
+        "role": "Автодетектування AI-клієнтів і генерація конфігураційних файлів/скілів під 20+ редакторів та агентів.",
+        "files": [
+          "cli/package.json",
+          "cli/src/index.ts",
+          "cli/src/commands/init.ts",
+          "cli/src/utils/detect.ts",
+          "cli/src/utils/template.ts",
+          "cli/scripts/sync-assets.mjs"
+        ]
+      },
+      {
+        "name": "Набір скілів та автоматизацій дизайн-токенів",
+        "role": "Синхронізовані модулі скілів (`ui-ux-pro-max`, `design-system`, `brand`, `design`, `ui-styling`, `slides`, `banner-design`) і допоміжні скрипти токенізації.",
+        "files": [
+          ".claude/skills/ui-ux-pro-max/SKILL.md",
+          ".claude/skills/design-system/SKILL.md",
+          ".claude/skills/design-system/scripts/generate-tokens.cjs",
+          ".claude/skills/brand/SKILL.md",
+          ".claude/skills/design/SKILL.md",
+          ".claude/skills/ui-styling/SKILL.md"
+        ]
+      },
+      {
+        "name": "Вебгалерея та валідаційний конвеєр",
+        "role": "Next.js UI для каталогу стилів, приклади проєктів, перевірка CSV-схем, оцінка релевантності пошуку та E2E-тести Playwright.",
+        "files": [
+          "gallery/package.json",
+          "gallery/components/StyleCard.tsx",
+          "gallery/lib/parseStyles.ts",
+          "scripts/validate-csv.py",
+          "scripts/evaluate-relevance.py",
+          "cli/tests/e2e/agent-query-contract.spec.ts"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач інсталює скіл через `uipro init --ai <platform>` (`cli/src/commands/init.ts`) або напряму через плагін-маркетплейс (`.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`).",
+      "2. Під час UI/UX-завдання AI-агент читає `SKILL.md` і запускає `search.py \"<query>\" --design-system` (плюс опційно `--stack`, `--tokens`, `--variance`, `--motion`, `--density`, `--persist`, `--preview`).",
+      "3. `design_system.py` виконує 5 паралельних BM25-пошуків у `core.py` по CSV-датасетах (`products.csv`, `styles.csv`, `colors.csv`, `landing.csv`, `typography.csv`) і застосовує логіку з `ui-reasoning.csv` через `reasoning_contract.py`.",
+      "4. Результат повертається у форматі структурованої інструкції або записується в `design-system/<slug>/MASTER.md` (і перевизначення `pages/<page>.md`), файли токенів W3C DTCG/CSS та інтерактивний `preview.html` (`preview.py`).",
+      "5. Перед релізом `cli/scripts/sync-assets.mjs` синхронізує асети між `src/` та `cli/assets/`, а скрипти в `scripts/` і `cli/tests/e2e/` валідують релевантність, контрасти, локалі й контракти агентів."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Оглядова документація, діаграми роботи генератора дизайн-систем, таксономія стилів та інструкції встановлення для 20+ AI-інструментів."
+    },
+    {
+      "path": "README.uk.md",
+      "role": "Повна україномовна версія документації проєкту."
+    },
+    {
+      "path": "skill.json",
+      "role": "Маніфест скіла `ui-ux-pro-max` v2.15.0 зі списком 20 підтримуваних AI-платформ і командою інсталяції."
+    },
+    {
+      "path": "AGENTS.md",
+      "role": "Інструкції для агентів-контриб'юторів щодо структури даних, перевірок і синхронізації асетів."
+    },
+    {
+      "path": "CLAUDE.md",
+      "role": "Правила роботи для Claude Code при розробці та тестуванні репозиторію."
+    },
+    {
+      "path": "src/ui-ux-pro-max/scripts/search.py",
+      "role": "CLI-інтерфейс пошуку за доменами/стеками та запуску генератора дизайн-систем."
+    },
+    {
+      "path": "src/ui-ux-pro-max/scripts/core.py",
+      "role": "Реалізація локального BM25 пошуку, конфігурація 12 доменів, 23 стеків та рівнів RTL-сумісності."
+    },
+    {
+      "path": "src/ui-ux-pro-max/scripts/design_system.py",
+      "role": "Модуль синтезу дизайн-системи, токенів DTCG/CSS, перевірки контрастності та логіки 194 правил виведення."
+    },
+    {
+      "path": "src/ui-ux-pro-max/scripts/preview.py",
+      "role": "Генератор самодостатнього HTML-прев'ю дизайн-системи з WCAG-бейджами контрасту та CJK/RTL підтримкою."
+    },
+    {
+      "path": "cli/src/index.ts",
+      "role": "Головний файл CLI-утиліти `uipro` (`ui-ux-pro-max-cli` v2.5.0) на базі Commander."
+    },
+    {
+      "path": "gallery/app/page.tsx",
+      "role": "Кореневий компонент вебгалереї стилів UI/UX Pro Max на Next.js 14."
+    },
+    {
+      "path": ".github/workflows/tests.yml",
+      "role": "CI-конвеєр перевірки CSV, семантики даних, Python-тестів, оцінки релевантності й E2E-тестів."
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python (stdlib BM25)",
+      "TypeScript",
+      "Node.js",
+      "Commander.js",
+      "Next.js 14",
+      "React 18",
+      "Tailwind CSS",
+      "W3C DTCG Design Tokens",
+      "GSAP",
+      "Playwright",
+      "CSV Datasets"
+    ],
+    "runtimes": [
+      "Python 3.x",
+      "Node.js >= 20 / Bun"
+    ],
+    "packageManagers": [
+      "npm",
+      "bun"
+    ],
+    "services": [
+      "Google Fonts (посилання та оновлення каталогу шрифтів)",
+      "GitHub Releases API (опціонально для завантаження версій через CLI)",
+      "AI Coding Assistants (Claude Code, Cursor, Windsurf, Antigravity, Copilot, Codex, Gemini CLI та ін.)"
+    ],
+    "envVars": []
+  }
+}

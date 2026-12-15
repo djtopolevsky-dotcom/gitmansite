@@ -1,0 +1,456 @@
+{
+  "slug": "yusufkaraaslan-skill_seekers",
+  "repo": {
+    "fullName": "yusufkaraaslan/Skill_Seekers",
+    "owner": "yusufkaraaslan",
+    "name": "Skill_Seekers",
+    "url": "https://github.com/yusufkaraaslan/Skill_Seekers",
+    "homepage": "https://skillseekersweb.com/",
+    "description": "Convert documentation websites, GitHub repositories, and PDFs into Claude AI skills with automatic conflict detection",
+    "language": "Python",
+    "license": "MIT",
+    "stars": 15509,
+    "topics": [
+      "ai-tools",
+      "ast-parser",
+      "automation",
+      "claude-ai",
+      "claude-skills",
+      "code-analysis",
+      "conflict-detection",
+      "documentation",
+      "documentation-generator",
+      "github",
+      "github-scraper",
+      "mcp",
+      "mcp-server",
+      "multi-source",
+      "ocr",
+      "pdf",
+      "python",
+      "web-scraping"
+    ],
+    "defaultBranch": "development",
+    "commit": "828757416924e847e6cb267ca7f38965cc7d82b7",
+    "pushedAt": "2026-12-15T09:05:43Z",
+    "analyzedAt": "2026-12-15T13:20:00.000Z"
+  },
+  "summary": {
+    "headline": "Шар даних для AI-систем на Python (`skill-seekers` v3.11.0, PyPI), що конвертує 18 типів джерел (вебдокументація, SPA, GitHub, локальний код, PDF/DOCX/EPUB/PPTX, Jupyter, OpenAPI, Confluence, Notion, Slack/Discord, відео з Whisper/OCR) у структуровані `SKILL.md` і RAG-чанки з виявленням конфліктів, експортом у 22 цільові формати, автовстановленням у 19 AI-агентів, 40-інструментним FastMCP-сервером і Seeker HUD Web UI",
+    "overview": "`yusufkaraaslan/Skill_Seekers` (MIT, 15 509 ★, Python ≥3.10, `pyproject.toml` v3.11.0, 3 900+ тестів, 68 пресетів воркфлоу) автоматизує перетворення розрізнених технічних матеріалів на готові бази знань за принципом «підготуй один раз — експортуй у 22 цілі». Із зібраного матеріалу адаптери формують артефакти для 13 LLM-платформ (`claude`, `gemini`, `openai`, `minimax`, `opencode`, `kimi`, `deepseek`, `qwen`, `openrouter`, `requesty`, `together`, `fireworks`, `markdown`), 8 RAG-фреймворків і векторних БД (`langchain`, `llama-index`, `haystack`, `chroma`, `faiss`, `weaviate`, `qdrant`, `pinecone`) та 2 спеціалізованих цілей (`atlas`, `ibm-bob`), а команда `install-agent` розгортає їх одразу у 19 AI coding-агентів (Claude Code, Cursor, VS Code/Copilot, Windsurf, Cline, OpenCode, Roo Code, Aider, Continue, Kimi Code тощо). Платформа поєднує 8 базових модулів — `CLICore`, `Scrapers` (18 джерел), `Adaptors`, `Analysis` (C3.x AST + 10 GoF-детекторів), `Enhancement`, `Packaging`, `MCP` (40 інструментів) і `Sync` — разом із AI-скануванням проєктів (`skill-seekers scan`), опціональним SQLite FTS5 індексом (`--index`) та веб-інтерфейсом Seeker HUD.",
+    "category": "AI агенти",
+    "subcategory": "Генератор AI-скілів і RAG-баз знань із 18 типів джерел у 22 цільові платформи",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Розробники, які працюють у Claude Code, Cursor, Windsurf, Cline, Codex або OpenCode та хочуть швидко будувати точні скіли з документації й репозиторіїв",
+      "AI- та RAG-інженери, що готують структуровані чанки з кодовими блоками й метаданими для LangChain, LlamaIndex, Haystack, Chroma, Qdrant, Weaviate, FAISS або Pinecone",
+      "Технічні команди, які зводять документацію, GitHub-репозиторії, Confluence, Notion, PDF і відеоуроки в єдину узгоджену базу знань із перевіркою конфліктів",
+      "Платформні інженери, що вбудовують автоматичне оновлення скілів і векторних БД у IDE через FastMCP, GitHub Actions, Docker і Kubernetes"
+    ],
+    "tags": [
+      "agent-skills",
+      "claude-skills",
+      "rag",
+      "mcp",
+      "web-scraping",
+      "ast-analysis",
+      "vector-db",
+      "langchain",
+      "llama-index",
+      "python",
+      "documentation",
+      "ocr"
+    ]
+  },
+  "features": [
+    {
+      "name": "Збір із 18 типів джерел, SPA/llms.txt-скрапінг і відеоекстракція з Whisper/OCR",
+      "summary": "Уніфікований пайплайн для вебдокументації, SPA, репозиторіїв, офісних/книжкових форматів, корпоративних вікі, чатів і відео.",
+      "howItWorks": "Диспетчер `skill-seekers create` (`create_command.py`) автоматично розпізнає тип входу й запускає відповідний екстрактор: тришаровий збір вебсайтів (`sitemap.xml` → `llms.txt` у 10× швидше → рендеринг SPA через `browser_renderer.py` із толерантним фолбеком `html5lib` у `doc_scraper.py`), GitHub (`github_scraper.py`), локальні проєкти (`codebase_scraper.py`), PDF, EPUB, DOCX, PPTX, AsciiDoc, Jupyter, OpenAPI і RSS (`pdf_scraper.py`, `epub_scraper.py`, `jupyter_scraper.py`, `openapi_scraper.py`), корпоративні джерела Confluence, Notion та експорти Slack/Discord (`confluence_scraper.py`, `notion_scraper.py`, `chat_scraper.py`), а також YouTube, Vimeo й локальні відео (`video_scraper.py`, `video_transcript.py`, `video_visual.py`) з трирівневим видобутком тексту (субтитри → API → локальний faster-whisper) та OCR коду прямо з кадрів.",
+      "files": [
+        "src/skill_seekers/cli/create_command.py",
+        "src/skill_seekers/cli/doc_scraper.py",
+        "src/skill_seekers/cli/browser_renderer.py",
+        "src/skill_seekers/cli/github_scraper.py",
+        "src/skill_seekers/cli/pdf_scraper.py",
+        "src/skill_seekers/cli/epub_scraper.py",
+        "src/skill_seekers/cli/jupyter_scraper.py",
+        "src/skill_seekers/cli/openapi_scraper.py",
+        "src/skill_seekers/cli/confluence_scraper.py",
+        "src/skill_seekers/cli/notion_scraper.py",
+        "src/skill_seekers/cli/chat_scraper.py",
+        "src/skill_seekers/cli/video_scraper.py",
+        "src/skill_seekers/cli/video_transcript.py",
+        "src/skill_seekers/cli/video_visual.py",
+        "docs/VIDEO_GUIDE.md"
+      ],
+      "highlights": [
+        "Тришарове виявлення вебдокументації з автоматичним використанням `llms.txt` і рендерингом SPA",
+        "Відеоекстракція з фолбеком на локальний faster-whisper та OCR коду на екрані (`docs/VIDEO_GUIDE.md`)",
+        "Повторні спроби при тимчасових 5xx/мережевих збоях та стійкий HTML-парсер для пошкодженої розмітки"
+      ]
+    },
+    {
+      "name": "Аналіз кодової бази C3.x, AI-сканування проєкту (`scan`) та виявлення конфліктів",
+      "summary": "Поєднує AST-аналіз коду, розпізнавання патернів GoF і автоматичне злиття різнорідних джерел із пошуком суперечностей.",
+      "howItWorks": "Трипотоковий аналізатор (`code_analyzer.py`, `codebase_scraper.py`, `pattern_recognizer.py`, `architectural_pattern_detector.py`, `how_to_guide_builder.py`) об'єднує AST-розбір, 10 детекторів патернів проєктування для 9 мов програмування, вилучення практичних прикладів із тестів і генерацію how-to інструкцій у трьох пресетах глибини (`quick`, `standard`, `comprehensive`). Команда `skill-seekers scan` (`scan_command.py`) сканує маніфести, README, Dockerfile/CI та імпорти, генеруючи окремий конфіг під кожен фреймворк, а уніфікований конвеєр (`unified_scraper.py`, `conflict_detector.py`, `unified_skill_builder.py`) об'єднує документацію, GitHub-код, PDF і відео в єдиний актив знань, фіксуючи розбіжності між документацією та реальним кодом.",
+      "files": [
+        "src/skill_seekers/cli/scan_command.py",
+        "src/skill_seekers/cli/codebase_scraper.py",
+        "src/skill_seekers/cli/code_analyzer.py",
+        "src/skill_seekers/cli/pattern_recognizer.py",
+        "src/skill_seekers/cli/architectural_pattern_detector.py",
+        "src/skill_seekers/cli/how_to_guide_builder.py",
+        "src/skill_seekers/cli/unified_scraper.py",
+        "src/skill_seekers/cli/conflict_detector.py",
+        "src/skill_seekers/cli/unified_skill_builder.py",
+        "docs/features/UNIFIED_SCRAPING.md"
+      ],
+      "highlights": [
+        "C3.x аналіз із 10 детекторами патернів GoF, прикладами з тестів та архітектурними оглядами",
+        "`skill-seekers scan` автоматично виявляє стек проєкту й генерує готові конфіги скілів",
+        "Автоматичний `conflict_detector.py` під час об'єднання документації, вихідного коду й PDF"
+      ]
+    },
+    {
+      "name": "AI-покращення (API / Local Agents), 68 воркфлоу-пресетів і вбудований SQLite FTS5 індекс",
+      "summary": "Перетворює сирі референси на якісні 500+ рядкові `SKILL.md` через хмарні API або локальних CLI-агентів та додає повнотекстовий пошук.",
+      "howItWorks": "Усі запити на покращення скілу йдуть через єдиний клієнт `agent_client.py` (`ai_enhancer.py`, `enhance_command.py`, `enhancement_workflow.py`) — або в **API-режимі** (Anthropic, Google Gemini, OpenAI, Moonshot/Kimi, MiniMax із реєстром протоколів і vision-можливостей), або в **LOCAL-режимі** через уже встановленого агента (Claude Code, Kimi Code, Codex, Copilot, OpenCode чи довільний `--agent-cmd`) без витрат на API-токени, із керуванням глибиною `--enhance-level 0-3` і 68 YAML-пресетами. Опціональний прапорець `--index` (`skill_indexer.py`, `docs/features/SKILL_SEARCH_INDEX.md`) додає в пакет автономний stdlib-скрипт `scripts/search.py` і SQLite FTS5 індекс для точного пошуку фрагментів перед читанням великих файлів.",
+      "files": [
+        "src/skill_seekers/cli/agent_client.py",
+        "src/skill_seekers/cli/ai_enhancer.py",
+        "src/skill_seekers/cli/enhance_command.py",
+        "src/skill_seekers/cli/enhancement_workflow.py",
+        "src/skill_seekers/cli/skill_indexer.py",
+        "docs/features/SKILL_SEARCH_INDEX.md"
+      ],
+      "highlights": [
+        "Підтримка як хмарних API, так і безплатного LOCAL-режиму через Claude Code / Codex / Kimi Code / OpenCode",
+        "68 YAML-пресетів воркфлоу і багаторівневе покращення `--enhance-level 0-3`",
+        "Опціональний SQLite FTS5 індекс (`--index`) усередині згенерованого скілу без сторонніх залежностей"
+      ]
+    },
+    {
+      "name": "22 цільові адаптери експорту та автовстановлення у 19 AI coding-агентів",
+      "summary": "Експортує один зібраний корпус знань у формати LLM-скілів, RAG-документів і векторних БД та автоматично розкладає його по IDE.",
+      "howItWorks": "Платформно-незалежна модель адаптерів побудована навколо абстрактного класу `SkillAdaptor` (`src/skill_seekers/cli/adaptors/base.py`): реалізації охоплюють 13 LLM-платформ (`claude.py`, `gemini.py`, `openai.py` тощо), 8 RAG і векторних систем (`langchain.py`, `llama_index.py`, `chroma.py`, `pinecone_adaptor.py`, `qdrant.py` тощо) і спеціалізовані цілі (`atlas`, `ibm-bob`). Інструменти `package_skill.py`, `upload_skill.py` та `install_agent.py` формують готові ZIP/пакети, завантажують їх у Claude або автоматично встановлюють у локальні чи глобальні директорії 19 агентів (Claude Code, Cursor, Copilot, Windsurf, Cline, Roo Code, OpenCode, Aider, Kimi Code та ін.) із попереднім переглядом `--dry-run`.",
+      "files": [
+        "src/skill_seekers/cli/adaptors/base.py",
+        "src/skill_seekers/cli/adaptors/claude.py",
+        "src/skill_seekers/cli/adaptors/gemini.py",
+        "src/skill_seekers/cli/adaptors/openai.py",
+        "src/skill_seekers/cli/adaptors/langchain.py",
+        "src/skill_seekers/cli/adaptors/llama_index.py",
+        "src/skill_seekers/cli/adaptors/chroma.py",
+        "src/skill_seekers/cli/adaptors/pinecone_adaptor.py",
+        "src/skill_seekers/cli/adaptors/qdrant.py",
+        "src/skill_seekers/cli/package_skill.py",
+        "src/skill_seekers/cli/upload_skill.py",
+        "src/skill_seekers/cli/install_agent.py"
+      ],
+      "highlights": [
+        "Одна підготовка джерел — 22 формати експорту (13 LLM + 8 RAG/векторних БД + 2 додаткові) без повторного скрапінгу",
+        "Автоматичне встановлення `skill-seekers install-agent` у 19 AI coding-агентів (`--agent all`, `--dry-run`)",
+        "Упаковка та пряме завантаження скілів у Claude (`--upload`)"
+      ]
+    },
+    {
+      "name": "FastMCP-сервер із 40 інструментами (stdio + HTTP) та дистрибутиви плагінів",
+      "summary": "Дозволяє AI-асистентам запускати скрапінг, упаковку, векторний експорт і керування воркфлоу безпосередньо з чату чи IDE.",
+      "howItWorks": "Модуль `src/skill_seekers/mcp/server_fastmcp.py` реалізує MCP-сервер поверх stdio (для Claude Code, VS Code + Cline) та HTTP (`--transport http --port 8765` для Cursor, Windsurf, IntelliJ IDEA) із 40 інструментами, розподіленими за 10 модулями (`scraping_tools.py`, `packaging_tools.py`, `vector_db_tools.py`, `workflow_tools.py` тощо). Проєкт також постачає плагіни для Claude Code (`distribution/claude-plugin/.claude-plugin/plugin.json`) та Codex (`.codex-plugin/plugin.json`), GitHub Action для CI/CD (`distribution/github-action/action.yml`) та окремий контейнер `Dockerfile.mcp`.",
+      "files": [
+        "src/skill_seekers/mcp/server_fastmcp.py",
+        "src/skill_seekers/mcp/tools/scraping_tools.py",
+        "src/skill_seekers/mcp/tools/packaging_tools.py",
+        "src/skill_seekers/mcp/tools/vector_db_tools.py",
+        "src/skill_seekers/mcp/tools/workflow_tools.py",
+        "docs/guides/MCP_SETUP.md",
+        "distribution/claude-plugin/.claude-plugin/plugin.json",
+        "distribution/github-action/action.yml",
+        ".codex-plugin/plugin.json",
+        "Dockerfile.mcp"
+      ],
+      "highlights": [
+        "40 MCP-інструментів у 10 тематичних модулях для повного циклу створення й публікації скілів",
+        "Подвійний транспорт (stdio та HTTP SSE) і env-конфігурований CORS для безпечного розгортання",
+        "Готові плагіни Claude Code / Codex і GitHub Action для регулярної перезбірки скілів у CI"
+      ]
+    },
+    {
+      "name": "Контроль якості, синхронізація змін, потоковий інгест, сервер ембедингів і Seeker HUD Web UI",
+      "summary": "Забезпечує масштабування на 10K–40K+ сторінок, автоматичне відстеження змін документації та візуальне керування через веб-інтерфейс.",
+      "howItWorks": "Для великих документацій і безперервної підтримки знань реалізовані оцінювання якості з гейтом (`quality_metrics.py`), монітор змін (`src/skill_seekers/sync/detector.py`, `monitor.py`), потокова обробка великих масивів (`streaming_ingest.py`), інкрементальні оновлення (`incremental_updater.py`), діагностика середовища `doctor.py` та інтерактивний майстер `setup_wizard.py`. Окремі сервіси надають сервер генерації ембедингів (`src/skill_seekers/embedding/server.py`, `generator.py`), веб-API (`api/main.py`) і **Seeker HUD** (`src/skill_seekers/web/app.py`, `src/skill_seekers/cli/ui_command.py`, React UI у `ui/src/App.tsx`), а також готові `Dockerfile` і `docker-compose.yml`.",
+      "files": [
+        "src/skill_seekers/cli/quality_metrics.py",
+        "src/skill_seekers/cli/streaming_ingest.py",
+        "src/skill_seekers/cli/incremental_updater.py",
+        "src/skill_seekers/cli/doctor.py",
+        "src/skill_seekers/cli/setup_wizard.py",
+        "src/skill_seekers/sync/detector.py",
+        "src/skill_seekers/sync/monitor.py",
+        "src/skill_seekers/embedding/server.py",
+        "src/skill_seekers/embedding/generator.py",
+        "src/skill_seekers/web/app.py",
+        "src/skill_seekers/cli/ui_command.py",
+        "ui/package.json",
+        "ui/src/App.tsx",
+        "api/main.py",
+        "Dockerfile",
+        "docker-compose.yml"
+      ],
+      "highlights": [
+        "Потоковий інгест для наборів документації на 10 000–40 000+ сторінок та інкрементальне оновлення",
+        "Контроль якості скілів (`skill-seekers quality --threshold 7`) і автовиявлення змін на сайтах (`sync/`)",
+        "Вбудований Seeker HUD Web UI на FastAPI + React/Vite і окремий сервер ембедингів"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Модульна Python-архітектура (8 базових підсистем і 5 утилітарних модулів), де єдина точка входу CLI (`src/skill_seekers/cli/main.py`) і 40-інструментний FastMCP-сервер (`src/skill_seekers/mcp/server_fastmcp.py`) керують екстракторами 18 типів джерел, конвеєром C3.x AST-аналізу й виявлення конфліктів, спільним клієнтом AI-покращення (`agent_client.py`), фабрикою з 22 платформних адаптерів (`SkillAdaptor`), а також підсистемами синхронізації, ембедингів і Seeker HUD Web UI (FastAPI + React).",
+    "entryPoints": [
+      {
+        "path": "src/skill_seekers/cli/main.py",
+        "role": "Головний диспетчер CLI команди `skill-seekers` (subcommands create, scan, package, upload, install-agent, doctor)"
+      },
+      {
+        "path": "src/skill_seekers/cli/create_command.py",
+        "role": "Універсальний запуск збору знань з автоматичним визначенням типу з 18 джерел"
+      },
+      {
+        "path": "src/skill_seekers/cli/scan_command.py",
+        "role": "AI-сканування локального проєкту для генерації конфігів під кожен виявлений фреймворк"
+      },
+      {
+        "path": "src/skill_seekers/mcp/server_fastmcp.py",
+        "role": "FastMCP-сервер (stdio або HTTP) із 40 інструментами для Claude Code, Cursor, Windsurf та VS Code"
+      },
+      {
+        "path": "src/skill_seekers/embedding/server.py",
+        "role": "HTTP-сервер генерації векторних ембедингів (`skill-seekers-embed`)"
+      },
+      {
+        "path": "src/skill_seekers/web/app.py",
+        "role": "FastAPI бекенд веб-інтерфейсу Seeker HUD (`skill-seekers-ui`)"
+      },
+      {
+        "path": "ui/src/App.tsx",
+        "role": "React/Vite/Tailwind фронтенд Seeker HUD для візуального керування конфігами та скілами"
+      },
+      {
+        "path": "api/main.py",
+        "role": "Веб-API аналізатора конфігів та інтеграційних сервісів"
+      }
+    ],
+    "components": [
+      {
+        "name": "CLICore & 18 Multi-Source Scrapers",
+        "role": "Диспетчеризує команди та видобуває структурований контент із сайтів, SPA, GitHub, PDF, офісних документів, вікі, чатів і відео",
+        "files": [
+          "src/skill_seekers/cli/main.py",
+          "src/skill_seekers/cli/create_command.py",
+          "src/skill_seekers/cli/doc_scraper.py",
+          "src/skill_seekers/cli/browser_renderer.py",
+          "src/skill_seekers/cli/github_scraper.py",
+          "src/skill_seekers/cli/pdf_scraper.py",
+          "src/skill_seekers/cli/video_scraper.py",
+          "src/skill_seekers/cli/video_transcript.py"
+        ]
+      },
+      {
+        "name": "C3.x Code Analysis, Project Scan & Conflict Detection",
+        "role": "Аналізує код (AST + патерни GoF), сканує стек репозиторіїв та узгоджує суперечності між кількома джерелами",
+        "files": [
+          "src/skill_seekers/cli/scan_command.py",
+          "src/skill_seekers/cli/codebase_scraper.py",
+          "src/skill_seekers/cli/code_analyzer.py",
+          "src/skill_seekers/cli/pattern_recognizer.py",
+          "src/skill_seekers/cli/unified_scraper.py",
+          "src/skill_seekers/cli/conflict_detector.py",
+          "src/skill_seekers/cli/unified_skill_builder.py"
+        ]
+      },
+      {
+        "name": "AI Enhancement, Workflows & FTS5 Indexing",
+        "role": "Генерує 500+ рядкові `SKILL.md` і how-to гайди через API або локальних CLI-агентів та будує індекс SQLite FTS5",
+        "files": [
+          "src/skill_seekers/cli/agent_client.py",
+          "src/skill_seekers/cli/ai_enhancer.py",
+          "src/skill_seekers/cli/enhance_command.py",
+          "src/skill_seekers/cli/enhancement_workflow.py",
+          "src/skill_seekers/cli/how_to_guide_builder.py",
+          "src/skill_seekers/cli/skill_indexer.py"
+        ]
+      },
+      {
+        "name": "22 Platform/RAG Adaptors & 19-Agent Installer",
+        "role": "Уніфіковано пакує знання для LLM, LangChain, LlamaIndex та векторних БД і розгортає їх у директоріях 19 IDE-агентів",
+        "files": [
+          "src/skill_seekers/cli/adaptors/base.py",
+          "src/skill_seekers/cli/adaptors/claude.py",
+          "src/skill_seekers/cli/adaptors/langchain.py",
+          "src/skill_seekers/cli/adaptors/llama_index.py",
+          "src/skill_seekers/cli/adaptors/chroma.py",
+          "src/skill_seekers/cli/adaptors/qdrant.py",
+          "src/skill_seekers/cli/package_skill.py",
+          "src/skill_seekers/cli/upload_skill.py",
+          "src/skill_seekers/cli/install_agent.py"
+        ]
+      },
+      {
+        "name": "FastMCP Server, Sync Monitor, Embeddings & Seeker HUD Web UI",
+        "role": "Експонує 40 MCP-інструментів, відстежує оновлення документації, генерує ембединги й надає вебінтерфейс керування",
+        "files": [
+          "src/skill_seekers/mcp/server_fastmcp.py",
+          "src/skill_seekers/mcp/tools/scraping_tools.py",
+          "src/skill_seekers/mcp/tools/packaging_tools.py",
+          "src/skill_seekers/mcp/tools/vector_db_tools.py",
+          "src/skill_seekers/sync/detector.py",
+          "src/skill_seekers/sync/monitor.py",
+          "src/skill_seekers/embedding/server.py",
+          "src/skill_seekers/web/app.py",
+          "ui/src/App.tsx"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач або MCP-клієнт запускає `skill-seekers create <джерело>` або `skill-seekers scan <проєкт>` (`main.py`, `create_command.py`, `scan_command.py`) для автоматичної ідентифікації джерела чи стеку фреймворків.",
+      "2. Відповідний скрапер (веб/`llms.txt`/SPA, GitHub, PDF, відео з Whisper+OCR, Confluence, Notion тощо) і C3.x аналізатор (`code_analyzer.py`, `pattern_recognizer.py`) збирають референси, приклади тестів та архітектурні патерни.",
+      "3. Для мультиджерельних конфігів `unified_scraper.py` та `conflict_detector.py` зіставляють дані з документації й коду, виявляючи розбіжності й зливаючи їх у цілісну структуру в `unified_skill_builder.py`.",
+      "4. `ai_enhancer.py` через `agent_client.py` (хмарний API або локальний агент) і 68 воркфлоу-пресетів формує фінальний `SKILL.md`, а `quality_metrics.py` та `skill_indexer.py` перевіряють якість і за потреби будують індекс SQLite FTS5.",
+      "5. Вибраний адаптер (`adaptors/base.py`) трансформує результат у один із 22 цільових форматів, після чого `package_skill.py`, `upload_skill.py` або `install_agent.py` доставляють пакет у хмарну платформу, векторну БД чи директорії 19 IDE-агентів."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Загальна документація платформи v3.9+, матриця 18 джерел, 22 експортних цілей, 19 агентів і 40 MCP-інструментів"
+    },
+    {
+      "path": "pyproject.toml",
+      "role": "Конфігурація Python-пакета `skill-seekers` v3.11.0 із понад 20 CLI-скриптами та опціональними групами залежностей"
+    },
+    {
+      "path": "src/skill_seekers/cli/main.py",
+      "role": "Головний CLI-диспетчер команд пакета"
+    },
+    {
+      "path": "src/skill_seekers/cli/create_command.py",
+      "role": "Універсальна команда створення активу знань із автоматичним визначенням джерела"
+    },
+    {
+      "path": "src/skill_seekers/cli/scan_command.py",
+      "role": "AI-сканер локальних проєктів для генерації конфігів під виявлені фреймворки"
+    },
+    {
+      "path": "src/skill_seekers/cli/doc_scraper.py",
+      "role": "Асинхронний скрапер документації з підтримкою `llms.txt`, SPA-рендерингу й толерантного HTML-фолбеку"
+    },
+    {
+      "path": "src/skill_seekers/cli/code_analyzer.py",
+      "role": "AST-парсер і C3.x аналізатор кодової бази для виділення API та патернів"
+    },
+    {
+      "path": "src/skill_seekers/cli/conflict_detector.py",
+      "role": "Детектор суперечностей між документацією, вихідним кодом і PDF під час уніфікованого збору"
+    },
+    {
+      "path": "src/skill_seekers/cli/agent_client.py",
+      "role": "Єдиний транспорт AI-покращення для хмарних LLM API та локальних CLI-агентів"
+    },
+    {
+      "path": "src/skill_seekers/cli/adaptors/base.py",
+      "role": "Абстрактний базовий клас `SkillAdaptor` для всіх 22 цільових форматів експорту"
+    },
+    {
+      "path": "src/skill_seekers/cli/install_agent.py",
+      "role": "Інсталятор скілів одразу в 19 AI coding-агентів із підтримкою `--dry-run`"
+    },
+    {
+      "path": "src/skill_seekers/cli/skill_indexer.py",
+      "role": "Генератор вбудованого SQLite FTS5 пошукового індексу та `scripts/search.py` усередині скілу"
+    },
+    {
+      "path": "src/skill_seekers/mcp/server_fastmcp.py",
+      "role": "FastMCP-сервер із 40 інструментами (stdio та HTTP транспорт)"
+    },
+    {
+      "path": "src/skill_seekers/web/app.py",
+      "role": "FastAPI-сервер локального вебінтерфейсу Seeker HUD"
+    },
+    {
+      "path": "ui/src/App.tsx",
+      "role": "React/Vite фронтенд Seeker HUD для керування скрапінгом і конфігураціями"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "role": "Архітектурний огляд модулів, пайплайну обробки та розширюваних точок системи"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python >=3.10 (CLI, 18 скраперів, AST-аналіз C3.x, 22 адаптери)",
+      "FastMCP / MCP (stdio & HTTP SSE, 40 інструментів)",
+      "FastAPI + Uvicorn + Starlette (Seeker HUD Web API та Embedding Server)",
+      "React + TypeScript + Vite + Tailwind CSS (Seeker HUD UI у `ui/`)",
+      "LangChain / LlamaIndex / Chroma / Weaviate / Qdrant / Pinecone / FAISS",
+      "BeautifulSoup4 / html5lib / httpx / PyMuPDF / faster-whisper / yt-dlp / OpenCV",
+      "Docker / Docker Compose / GitHub Actions"
+    ],
+    "runtimes": [
+      "Python >=3.10",
+      "Node.js (для збірки фронтенду Seeker HUD у `ui/`)"
+    ],
+    "packageManagers": [
+      "pip",
+      "uv",
+      "npm"
+    ],
+    "services": [
+      "Anthropic / Google Gemini / OpenAI / Kimi / MiniMax API або локальні CLI-агенти",
+      "Vector DBs (Chroma, Qdrant, Weaviate, Pinecone, FAISS)",
+      "S3 / GCS / Azure Blob Storage (опційне хмарне сховище)"
+    ],
+    "envVars": [
+      {
+        "name": "ANTHROPIC_API_KEY",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "OPENAI_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "GOOGLE_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "MINIMAX_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "GITHUB_TOKEN",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "PINECONE_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "MCP_TRANSPORT",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "MCP_PORT",
+        "secret": false,
+        "optional": false
+      }
+    ]
+  }
+}

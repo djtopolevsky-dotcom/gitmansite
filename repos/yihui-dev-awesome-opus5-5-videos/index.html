@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>yihui-dev/awesome-opus5-5-videos — опис функцій і архітектури</title>
+  <meta name="description" content="Курована колекція із 703 вірусних відеопромптів для Claude Opus 5.5 (анімації кодом на HTML, Canvas, SVG, Three.js, GLSL і GSAP) із 418 живими ремейками на Skillry та структурованим датасетом data/videos.json" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="yihui-dev/awesome-opus5-5-videos — опис функцій і архітектури" />
+  <meta property="og:description" content="Курована колекція із 703 вірусних відеопромптів для Claude Opus 5.5 (анімації кодом на HTML, Canvas, SVG, Three.js, GLSL і GSAP) із 418 живими ремейками на Skillry та структурованим датасетом data/videos.json" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/yihui-dev-awesome-opus5-5-videos/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/yihui-dev-awesome-opus5-5-videos/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="yihui-dev/awesome-opus5-5-videos — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Курована колекція із 703 вірусних відеопромптів для Claude Opus 5.5 (анімації кодом на HTML, Canvas, SVG, Three.js, GLSL і GSAP) із 418 живими ремейками на Skillry та структурованим датасетом data/videos.json" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="video">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Відео</span><span class="eyebrow" style="margin:0">Курована колекція відеопромптів і code-to-video прикладів</span></div>
+      <h1>yihui-dev/awesome-opus5-5-videos</h1>
+      <p class="lead">Курована колекція із 703 вірусних відеопромптів для Claude Opus 5.5 (анімації кодом на HTML, Canvas, SVG, Three.js, GLSL і GSAP) із 418 живими ремейками на Skillry та структурованим датасетом data/videos.json</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: A growing collection of viral videos made with Claude Opus 5.5 and the prompts behind them. Watch each original next to a live remake on Skillry. Updated regularly.</p>
+      <div class="meta-pills">
+        
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 17 851</span>
+        <span class="badge">Гілка: main @ 92aee2f</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/yihui-dev/awesome-opus5-5-videos" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://skillry.dev/ai-videos/opus-5-5" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (5)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>`yihui-dev/awesome-opus5-5-videos` (MIT, 17 851 ★) — курована база прикладів та промптів для створення відео, анімацій, експлейнерів, 3D-сцен і мініігор за допомогою коду в Claude Opus 5.5. Репозиторій містить 703 файли промптів від 616 унікальних авторів у каталозі `prompts/` та їхній повний машинний індекс у `data/videos.json` (813 КБ, 13 полів на запис). Із 703 записів 418 мають інтерактивний живий ремейк на `skillry.dev/ai-videos/opus-5-5` (для порівняння оригіналу й ремейку поруч), а ще 285 новіших записів містять промпт, постер і посилання на оригінальний пост; 496 промптів є повними, а 207 позначені як часткові (`prompt_partial: true`). Колекція охоплює 4 жанри (`Motion graphics` — 369, `3D scenes` — 117, `Explainers` — 116, `Games &amp; interactive` — 101) і наповнювалася п&#39;ятьма хвилями оновлень із 26 вересня до 12 жовтня 2026 року.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Моушн-дизайнери та creative coders, які досліджують генерацію анімації, шейдерів і 3D-графіки через HTML/JS/Three.js</li>
+            <li>Користувачі Claude Opus 5.5, Claude Code та інших AI-агентів для створення відеороликів і презентацій кодом</li>
+            <li>Розробники промпт-бібліотек і датасетів, яким потрібен розмічений JSON-корпус із жанрами й технологічними тегами</li>
+            <li>Маркетологи та автори освітніх експлейнерів, які шукають готові референси структури й таймінгу відеопромптів</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#ai-video</span><span class="tag">#claude-opus</span><span class="tag">#prompts</span><span class="tag">#motion-graphics</span><span class="tag">#creative-coding</span><span class="tag">#threejs</span><span class="tag">#glsl</span><span class="tag">#canvas</span><span class="tag">#svg</span><span class="tag">#gsap</span><span class="tag">#awesome-list</span><span class="tag">#dataset</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Візуальна вітрина 100 відібраних відео та 30 найновіших промптів (README.md)</h3>
+              </div>
+              <p>Головна сторінка репозиторію оформлена як структурований каталог із прев&#39;ю-анімаціями WebP та прямими посиланнями на перегляд ремейків, пости авторів і файли промптів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `README.md` містить 3-колонкові HTML-таблиці з WebP-прев&#39;ю на `media.skillry.dev`, згруповані за 4 розділами (`Motion graphics` — 58 карток, `Explainers` — 16, `3D scenes` — 14, `Games &amp; interactive` — 12) та секцією `Latest prompts` (30 найсвіжіших робіт із 285 додаткових промптів). Кожна клітинка об&#39;єднує посилання на порівняння на Skillry, оригінальну публікацію на X, локальний Markdown-файл у `prompts/` та перелік вебтехнологій ремейку.</div>
+              <ul class="clean-list">
+                <li>100 ремейків із підписаним стеком (`Canvas`, `SVG`, `GSAP`, `Three.js`, `GLSL`, `Web Audio`) у 4 тематичних таблицях</li>
+                <li>Секція `Latest prompts` із 30 найновішими постерами та заголовками робіт</li>
+                <li>Вбудована інструкція `How to use a prompt` і навігаційний зміст із точними лічильниками</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/README.md" target="_blank" rel="noreferrer">README.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">703 стандартизовані картки промптів від 616 авторів (prompts/*.md)</h3>
+              </div>
+              <p>Кожен ролик має власний Markdown-файл із метаданими автора, категорією, стеком відтворення та текстом промпту для повторного запуску.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Файли названо за схемою `&lt;author&gt;-&lt;6-digit-id&gt;.md`. Усі 703 документи мають секцію `## Prompt` із кодовим блоком ` ```text ` і посилання на оригінальний пост; 418 карток із ремейками містять поля `Category`, `Remake built with`, `Author` і кнопку запуску порівняння на Skillry, а 285 новіших карток — заголовок роботи, `Category` та `Author`. Діапазон промптів охоплює як лаконічні 15-секундні шоуріли без сторонніх аудіофайлів (`prasenx-693512.md`), так і детальні багатоетапні сценарії на кшталт реконструкції Сан-Франциско 1906 року (`alexalbert-274839.md`) чи музичного кліпу (`anabology-491441.md`).</div>
+              <ul class="clean-list">
+                <li>703 окремі Markdown-файли від 616 унікальних авторів у єдиному форматі</li>
+                <li>418 карток з анотованим технологічним стеком ремейку та 285 карток зі структурованими заголовками</li>
+                <li>Збережені як короткі одноабзацні бриф-промпти, так і багатоабзацні продакшн-ТЗ</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/anabology-491441.md" target="_blank" rel="noreferrer">prompts/anabology-491441.md</a><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/prasenx-693512.md" target="_blank" rel="noreferrer">prompts/prasenx-693512.md</a><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/alexalbert-274839.md" target="_blank" rel="noreferrer">prompts/alexalbert-274839.md</a><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/0xchuckstock-879327.md" target="_blank" rel="noreferrer">prompts/0xchuckstock-879327.md</a><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/adrianduta96-992248.md" target="_blank" rel="noreferrer">prompts/adrianduta96-992248.md</a><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/ror-fly-880547.md" target="_blank" rel="noreferrer">prompts/ror-fly-880547.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Машинозчитуваний каталог data/videos.json (703 записи, 813 КБ)</h3>
+              </div>
+              <p>Повна JSON-база колекції дозволяє програмно фільтрувати, аналізувати та перевикористовувати промпти без парсингу Markdown.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `data/videos.json` зберігає масив із 703 об&#39;єктів, кожен із яких описується 13 полями: `slug`, `author`, `author_url`, `post_url`, `category` (`motion`, `3d`, `explainer`, `interactive`), `tech_tags`, `prompt`, `prompt_partial` (496 повних і 207 часткових), `poster_url`, `skillry_url`, `added` (5 дат поповнення від `2026-09-26` до `2026-10-12`), `has_remake` (`true` у 418 записах, `false` у 285) та `title` (наявне у 285 новіших записах).</div>
+              <ul class="clean-list">
+                <li>100% синхронність із 703 файлами у `prompts/` в межах єдиного JSON-масиву</li>
+                <li>Явне маркування `prompt_partial` (496 повних vs 207 часткових) і `has_remake` (418 vs 285)</li>
+                <li>Хронологія поповнень у полі `added`: 2026-09-26 (204), 2026-09-28 (102), 2026-09-29 (69), 2026-10-08 (33), 2026-10-12 (295)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/data/videos.json" target="_blank" rel="noreferrer">data/videos.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Таксономія 4 жанрів і 13 вебтехнологій рендерингу</h3>
+              </div>
+              <p>Колекція класифікує code-to-video роботи за типом візуального контенту та конкретним стеком браузерного рендерингу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Усі 703 роботи розбито на 4 категорії: `Motion graphics` (`motion` — 369), `3D scenes` (`3d` — 117), `Explainers` (`explainer` — 116) та `Games &amp; interactive` (`interactive` — 101). Для 418 робіт із ремейками проставлено 13 технологічних тегів у метаданих: `Canvas` (267), `SVG` (183), `Three.js` (131), `GLSL` (92), `GSAP` (86), `CSS` (57), `Web Audio` (39), `Playable` (22), `Particles` (17), `Pixel art` (15), `Physics` (9), `WebGL` (9) та `AI image` (6).</div>
+              <ul class="clean-list">
+                <li>Чітка жанрова сегментація: Motion graphics (369), 3D scenes (117), Explainers (116), Games &amp; interactive (101)</li>
+                <li>Точні частоти вебтехнологій у ремейках на чолі з Canvas (267), SVG (183), Three.js (131) і GLSL (92)</li>
+                <li>Охоплення синтезованого звуку (Web Audio у 39 роботах) та ігрових інтерактивів (Playable — 22)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/README.md" target="_blank" rel="noreferrer">README.md</a><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/data/videos.json" target="_blank" rel="noreferrer">data/videos.json</a><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/prasenx-693512.md" target="_blank" rel="noreferrer">prompts/prasenx-693512.md</a><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/0xchuckstock-879327.md" target="_blank" rel="noreferrer">prompts/0xchuckstock-879327.md</a><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/alexalbert-274839.md" target="_blank" rel="noreferrer">prompts/alexalbert-274839.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Відтворюваний цикл «промпт → HTML-анімація → MP4» та порівняння на Skillry</h3>
+              </div>
+              <p>Документований робочий процес перетворює текстові промпти з репозиторію на автономні веб-анімації та відеофайли з можливістю звірятися з еталонними ремейками.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Розділ `How to use a prompt` у `README.md` задає 3-кроковий цикл: скопіювати блок `Prompt` з будь-якого файлу в `prompts/`, передати його в Claude Opus 5.5 (Claude Code, застосунок Claude або інший агент) із вимогою зрендерити результат як єдиний HTML-файл, а потім записати сторінку у відео (або одразу попросити агента зібрати MP4, як у `adrianduta96-992248.md`). Для 418 робіт посилання на `skillry.dev/ai-videos/opus-5-5/&lt;slug&gt;` відкриває side-by-side перегляд оригінального ролика та живого браузерного ремейку.</div>
+              <ul class="clean-list">
+                <li>Готовий алгоритм відтворення відео через один автономний HTML-файл без складної збірки</li>
+                <li>418 інтерактивних side-by-side ремейків на Skillry для перевірки візуальної якості</li>
+                <li>Включено приклади з точним таймкодом аудіо-візуальної синхронізації та рендером у MP4</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/README.md" target="_blank" rel="noreferrer">README.md</a><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/adrianduta96-992248.md" target="_blank" rel="noreferrer">prompts/adrianduta96-992248.md</a><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/anabology-491441.md" target="_blank" rel="noreferrer">prompts/anabology-491441.md</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Статичний репозиторій-датасет без серверного коду й білд-залежностей, що поєднує три узгоджені представлення однієї бази знань: візуальний індекс (`README.md`), 703 індивідуальні Markdown-документи (`prompts/&lt;slug&gt;.md`) і єдиний JSON-файл (`data/videos.json`). Медіапрев&#39;ю (`media.skillry.dev`), інтерактивні живі ремейки (`skillry.dev/ai-videos/opus-5-5`) та першоджерела на X підключені за зовнішніми URL-посиланнями, завдяки чому сам репозиторій залишається легким (834 КБ).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Головна вітрина репозиторію зі змістом, 100 вибраними ремейками, 30 новими промптами та інструкцією запуску</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/data/videos.json" target="_blank" rel="noreferrer">data/videos.json</a></td><td>Машинозчитуваний JSON-датасет усіх 703 відеопромптів із метаданими, тегами та датами додавання</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/ror-fly-880547.md" target="_blank" rel="noreferrer">prompts/ror-fly-880547.md</a></td><td>Типова картка окремого промпту з метаданими категорії, стеку, автора та кодовим блоком запиту</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Візуальна вітрина та навігація (README.md)</strong>
+              <p style="margin-top:6px">Представляє добірку у вигляді 5 HTML-таблиць із прев&#39;ю-картинками, посиланнями на Skillry, X та картки промптів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/README.md" target="_blank" rel="noreferrer">README.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Структурований датасет (data/videos.json)</strong>
+              <p style="margin-top:6px">Центральне сховище метаданих усіх 703 записів (категорії, техтеги, прапорці `has_remake` і `prompt_partial`, URL-и)</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/data/videos.json" target="_blank" rel="noreferrer">data/videos.json</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Бібліотека карток промптів (prompts/*.md)</strong>
+              <p style="margin-top:6px">Набір із 703 автономних Markdown-документів у форматі `&lt;author&gt;-&lt;id&gt;.md` для швидкого копіювання промпту людиною або агентом</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/anabology-491441.md" target="_blank" rel="noreferrer">prompts/anabology-491441.md</a><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/prasenx-693512.md" target="_blank" rel="noreferrer">prompts/prasenx-693512.md</a><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/alexalbert-274839.md" target="_blank" rel="noreferrer">prompts/alexalbert-274839.md</a><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/0xchuckstock-879327.md" target="_blank" rel="noreferrer">prompts/0xchuckstock-879327.md</a><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/adrianduta96-992248.md" target="_blank" rel="noreferrer">prompts/adrianduta96-992248.md</a><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/ror-fly-880547.md" target="_blank" rel="noreferrer">prompts/ror-fly-880547.md</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач або агент обирає референсну анімацію у візуальних таблицях `README.md` або фільтрує повний індекс у `data/videos.json` за `category`, `tech_tags`, `has_remake` чи `prompt_partial`.</li>
+            <li>2. За ідентифікатором `slug` відкривається відповідна картка `prompts/&lt;slug&gt;.md` (та за наявності — сторінка на Skillry для порівняння оригінального відео й живого веб-ремейку).</li>
+            <li>3. Текст із секції `## Prompt` передається в Claude Opus 5.5 (Claude Code, Claude app або іншого агента) із завданням згенерувати анімацію у вигляді єдиного HTML-файлу (Canvas, SVG, Three.js, GLSL, GSAP, Web Audio).</li>
+            <li>4. Отримана HTML-сцена відтворюється в браузері або захоплюється / рендериться у фінальне відео (MP4).</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Головний індекс колекції: опис, 100 вибраних ремейків у 4 категоріях, 30 нових промптів та інструкція використання</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/data/videos.json" target="_blank" rel="noreferrer">data/videos.json</a></td><td>Єдиний JSON-каталог усіх 703 промптів (813 КБ) із категоріями, технологіями, датами та статусом ремейків</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/ror-fly-880547.md" target="_blank" rel="noreferrer">prompts/ror-fly-880547.md</a></td><td>Приклад картки експлейнер-промпту на Canvas із живим ремейком на Skillry</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/prasenx-693512.md" target="_blank" rel="noreferrer">prompts/prasenx-693512.md</a></td><td>Приклад лаконічного моушн-промпту (GLSL, Canvas, Web Audio) із синтезованим у коді саундтреком та експортом 1080p 60fps</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/alexalbert-274839.md" target="_blank" rel="noreferrer">prompts/alexalbert-274839.md</a></td><td>Приклад історичного 3D-промпту (Market Street, Сан-Франциско 1906 року, Blender Python / Three.js / GLSL)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/0xchuckstock-879327.md" target="_blank" rel="noreferrer">prompts/0xchuckstock-879327.md</a></td><td>Приклад інтерактивного ігрового промпту (3D мультиплеєр на Three.js / GLSL)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/anabology-491441.md" target="_blank" rel="noreferrer">prompts/anabology-491441.md</a></td><td>Приклад розгорнутого мультимодального брифу для музичного відео з JS-анімаціями поверх AI-відеогенерації</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/adrianduta96-992248.md" target="_blank" rel="noreferrer">prompts/adrianduta96-992248.md</a></td><td>Приклад новішого промпту без окремого ремейку — 20-секундний синхронізований зі звуком MP4-ролик</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/LICENSE" target="_blank" rel="noreferrer">LICENSE</a></td><td>Текст ліцензії MIT (Copyright 2026 yihui-dev)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/.gitignore" target="_blank" rel="noreferrer">.gitignore</a></td><td>Ігнорування службових файлів macOS (`.DS_Store`)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Markdown / HTML-таблиці</span> <span class="badge badge-accent" style="margin:2px">JSON-датасет</span> <span class="badge badge-accent" style="margin:2px">HTML5 Canvas</span> <span class="badge badge-accent" style="margin:2px">SVG / CSS</span> <span class="badge badge-accent" style="margin:2px">Three.js / WebGL / GLSL</span> <span class="badge badge-accent" style="margin:2px">GSAP</span> <span class="badge badge-accent" style="margin:2px">Web Audio API</span></td></tr>
+                <tr><th>Рантайми</th><td>—</td></tr>
+                <tr><th>Пакетні менеджери</th><td>—</td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Skillry (skillry.dev / media.skillry.dev)</span> <span class="badge badge-sky" style="margin:2px">X / Twitter (посилання на оригінальні публікації)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: yihui-dev/awesome-opus5-5-videos (main @ 92aee2f)</span>
+      <span>Останній коміт: 13 жовт. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

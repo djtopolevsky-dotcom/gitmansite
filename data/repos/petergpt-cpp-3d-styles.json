@@ -1,0 +1,334 @@
+{
+  "slug": "petergpt-cpp-3d-styles",
+  "repo": {
+    "fullName": "petergpt/cpp-3d-styles",
+    "owner": "petergpt",
+    "name": "cpp-3d-styles",
+    "url": "https://github.com/petergpt/cpp-3d-styles",
+    "homepage": "https://cpp-3d-styles.petergostev.chatgpt.site/",
+    "description": "Explore 630 animation styles and 15 longer films. Find a look, study a shot and adapt the C++ to a new scene.",
+    "language": "C++",
+    "license": "MIT",
+    "stars": 1811,
+    "topics": [],
+    "defaultBranch": "main",
+    "commit": "839fc738a85513fc7bd14fb36076029e3d6ac89f",
+    "pushedAt": "2026-12-12T23:04:18Z",
+    "analyzedAt": "2026-12-15T09:03:00.000Z"
+  },
+  "summary": {
+    "headline": "Бібліотека із 630 стилів 3D-анімації на C++20, 15 повних короткометражних фільмів із процедурним рендерингом та аудіосинтезом, офлайн-в'ювером і скілом code-to-video-cpp для AI-агентів",
+    "overview": "`petergpt/cpp-3d-styles` (MIT, 1 811 ★, 6 584 файли, C++20 / Python 3.9+ / SQLite / Metal / FFmpeg) — інженерна бібліотека й агентний воркфлоу для створення 3D-фільмів повністю кодом: геометрія, освітлення, анімація, фінальний грейдинг і синтезований стереосаундтрек. Репозиторій поєднує три рівні: (1) бібліотеку 630 шестисекундних стилів (1024×576 @ 24 fps) із JSON-рецептами, 16 альтернативними адаптаціями під інший сюжет (`library/second`), індексом SQLite (`library/index.sqlite`) і CLI-інструментом `styles.py` без зовнішніх Python-залежностей; (2) 15 довших фільмів у `films/` — цикл **Night Shift** (13 короткометражок, 23 хв 44 с, 291 шот, 24 fps, стерео), **Twelve Steps from the Sea** (20 шотів, 2:02.75, Metal ray tracing + C++ синтез піаніно й дощу) та **Parkour** (5-шотова реконструкція WWDC24 у 4K 3840×2160 з переходом у глиняний та архітектурний breakdown); (3) автономний офлайн-в'ювер `viewer/` (Atlas) та повний скіл `skills/code-to-video-cpp/` із 13 виробничими довідниками.",
+    "category": "Відео",
+    "subcategory": "Бібліотека 3D-стилів, фільмів і code-to-video на C++20",
+    "categoryKey": "video",
+    "audience": [
+      "AI-агенти й інженери code-to-video, які генерують і адаптують 3D-сцени через скіл code-to-video-cpp",
+      "C++20 графічні програмісти, які вивчають процедурні растеризатори, рейтрейсинг, шейдери та оптичний фінішинг",
+      "Незалежні режисери та технічні директори процедурної анімації, які будують фільми без готових 3D-асетів і семплів",
+      "Розробники офлайн-рендер-пайплайнів на FFmpeg, Python stdlib і Apple Metal"
+    ],
+    "tags": [
+      "cpp20",
+      "3d-animation",
+      "code-to-video",
+      "procedural-rendering",
+      "ray-tracing",
+      "metal",
+      "ffmpeg",
+      "sqlite",
+      "agent-skills",
+      "audio-synthesis",
+      "short-films",
+      "offline-viewer"
+    ]
+  },
+  "features": [
+    {
+      "name": "Пошуковий CLI та екстрактор styles.py поверх 630 стилів і SQLite-індексу",
+      "summary": "Миттєвий пошук візуальних стилів за описом, фасетами або ID, перегляд рецептів та витягування готової до збірки C++20-копії без зовнішніх Python-пакетів.",
+      "howItWorks": "Кореневий `styles.py` делегує роботу в `skills/code-to-video-cpp/scripts/styles.py`, який працює поверх компактного read-only SQLite-індексу `skills/code-to-video-cpp/library/index.sqlite` (таблиці `look`, `lookup`, `phrase`, `token`, `vocab`, `alias`, `focus`, `adapt`, перезбирається через `tools/index.py` зі спільним словником синонімів із `viewer/matching.js`). Підтримує команди `find`, `show`, `related`, `code`, `sample`, `extract` і `facets`, IDF-ранжування, нечіткий пошук за однією правкою (`one_edit`), фасетні прапорці (`--collection`, `--family`, `--mood`, `--scale`, `--camera`, `--light`, `--movement`, `--colour`, `--classics`, `--simple`, `--new-subject`) та точкові вказівки адаптації `start`/`main`/`keep`/`change` із JSON-рецептів (`recipes/503.json`).",
+      "files": [
+        "styles.py",
+        "skills/code-to-video-cpp/scripts/styles.py",
+        "skills/code-to-video-cpp/library/index.sqlite",
+        "skills/code-to-video-cpp/library/recipes/503.json",
+        "tools/index.py"
+      ],
+      "highlights": [
+        "Нуль зовнішніх Python-залежностей (чистий Python 3.9+ stdlib і immutable SQLite)",
+        "Синхронізований словник синонімів між браузерним в'ювером (`viewer/matching.js`) і CLI (`tools/index.py`)",
+        "Команда `extract <id> <dir>` розпаковує ізольований C++ проєкт із `run.sh`, готовий до `--preview` та повного MP4"
+      ]
+    },
+    {
+      "name": "Скіл code-to-video-cpp і 13 виробничих гайдів із незалежним рев'ю",
+      "summary": "Повний регламент для AI-агентів від вибору референсного стилю до режисури, анімації тіла/обличчя, звуку й холодного аудиту фінального ролика.",
+      "howItWorks": "`AGENTS.md` та `skills/code-to-video-cpp/SKILL.md` задають покроковий протокол для агентів, деталізований у 13 довідниках (`filmmaking.md`, `atlas.md`, `direction.md`, `motion.md`, `performance.md`, `photography.md`, `rendering.md`, `printing.md`, `sound.md`, `screening.md` тощо). Гайди забороняють пласких 2D-персонажів поверх 3D-сцен, вимагають тестування найскладнішого кадру в русі до повного рендеру, включають C++-перевірку кісток (`check_bones.cpp`), Python-звірку аудіодоріжок (`compare_tracks.py`) та обов'язковий етап сліпого перегляду й перевірки картинки/звуку незалежним рев'юером.",
+      "files": [
+        "AGENTS.md",
+        "skills/code-to-video-cpp/SKILL.md",
+        "skills/code-to-video-cpp/references/filmmaking.md",
+        "skills/code-to-video-cpp/references/atlas.md",
+        "skills/code-to-video-cpp/scripts/check_bones.cpp",
+        "skills/code-to-video-cpp/scripts/compare_tracks.py"
+      ],
+      "highlights": [
+        "13 спеціалізованих довідників з режисури, оптики, міміки, звукового дизайну та сліпого рев'ю",
+        "Інструменти діагностики скелетів (`check_bones.cpp`) та звірки доріжок (`compare_tracks.py`)",
+        "Явне розділення `keep` / `change` / `shared` у кожному рецепті для точного перенесення стилю"
+      ]
+    },
+    {
+      "name": "Антологія Night Shift — 13 короткометражних фільмів на C++ (23:44, 291 шот)",
+      "summary": "Повна серія із 13 авторських короткометражок (24 fps, стерео), де кожен шот, камера, партитура й оптичний фінішинг реалізовані у вихідному коді.",
+      "howItWorks": "Кожен із 13 фільмів (`film01`–`film21`) описує монтаж у `cut.json` і містить модульні C++/`.hx`-сцени та окремий аудіосинтез. Єдиний оркестратор `films/night-shift/tools/studio.py` керує лістингом (`--list`), прев'ю окремих шотів або кадрів (`--preview`) і паралельною збіркою MP4 через `ffmpeg`/`ffprobe` із перевіркою параметрів потоку й SHA-256, `tools/proof.py` збирає камери та тестує аудіо без повного рендеру, а `common/print.cpp` додає налаштовуваний оптичний фінішинг: експозицію, контраст, віньєтування, дворівневий Gaussian bloom/flare, плівкове зерно й м'яке обрізання світів.",
+      "files": [
+        "films/night-shift/README.md",
+        "films/night-shift/tools/studio.py",
+        "films/night-shift/tools/proof.py",
+        "films/night-shift/common/print.cpp",
+        "films/night-shift/film08/cut.json"
+      ],
+      "highlights": [
+        "13 завершених фільмів сумарною тривалістю 23 хв 44 с і 291 шотом під ліцензією MIT",
+        "Спільний C++ оптичний прохід `common/print.cpp` (flare, віньєтка, зерно, теплі світи, fade)",
+        "Швидкий перегляд будь-якого шоту або кадру через `python3 tools/studio.py 08 --preview 07`"
+      ]
+    },
+    {
+      "name": "Повнометражні технічні етюди: Twelve Steps from the Sea (Metal) і Parkour (4K CPU breakdown)",
+      "summary": "Два самостійні виробничі проєкти, що демонструють рейтрейсинг на Apple Metal із синтезованим піаніно та 4K CPU-реконструкцію з переходом у глину й креслення.",
+      "howItWorks": "`Twelve Steps from the Sea` (20 шотів, 2 946 кадрів, 24 fps, 2:02.75, стерео) поєднує C++20, Metal ray tracing, CoreText/CoreGraphics і процедурний синтез дощу та фортепіано (5 шотів збираються й на Linux через `tools/preview.py`). `Parkour` (554 кадри, 30000/1001 fps, 3840×2160) відтворює 5-шотову сцену WWDC24 на CPU без референсного відео: з 478 відстеженими орієнтирами обличчя, анатомічним солвером, блочним кешованим рендером (`tools/print.py`), фінальною камерою (`src/print.cpp`), режимами clay/architectural breakdown та інструментом пофреймового порівняння (`reveal/compare.py`).",
+      "files": [
+        "films/README.md",
+        "films/twelve-steps-from-the-sea/README.md",
+        "films/twelve-steps-from-the-sea/cut.json",
+        "films/twelve-steps-from-the-sea/tools/preview.py",
+        "films/parkour/README.md",
+        "films/parkour/tools/print.py",
+        "films/parkour/src/print.cpp",
+        "films/parkour/reveal/compare.py"
+      ],
+      "highlights": [
+        "Повний 20-шотовий фільм на Metal + процедурна музика з кросплатформним прев'ю окремих сцен",
+        "4K UHD (3840×2160) CPU-рендер у `Parkour` із плавним переходом у глину й архітектурні лінії",
+        "Блочний кешований рендеринг у `films/parkour/tools/print.py` для відновлення довгих прорахунків"
+      ]
+    },
+    {
+      "name": "Суворий локальний принтер print_film.py і верифікація Rec. 709 / EBU R128 / SHA-256",
+      "summary": "Надійний збирач фінального відео з `cut.json`, який перевіряє кожен байт нестисненого потоку, часові мітки, чорні/завислі кадри й гучність звуку.",
+      "howItWorks": "`skills/code-to-video-cpp/scripts/print_film.py` читає `cut.json`, запускає компіляцію та виконання C++ шотів (паралельно через `ThreadPoolExecutor` із параметром `--jobs`), перекачує необроблені RGB-кадри у `ffmpeg` через функцію `pump` із суворим контролем точної кількості байтів, кодує H.264 `yuv420p` (limited-range Rec. 709) і стерео AAC 48 кГц. Режим `--verify` звіряє кожен packet PTS через `ffprobe`, проганяє фільтри `blackdetect`, `freezedetect`, `ebur128` і перевіряє моносумісність та SHA-256.",
+      "files": [
+        "skills/code-to-video-cpp/scripts/print_film.py",
+        "skills/code-to-video-cpp/references/printing.md",
+        "skills/code-to-video-cpp/references/sound.md"
+      ],
+      "highlights": [
+        "Точний побайтовий контроль сирого RGB-потоку від C++ рендерера до `ffmpeg` (`pump`)",
+        "Автоматична перевірка Rec. 709, PTS кожного кадру, чорних/завислих фрагментів і рівня EBU R128",
+        "Діагностика падіння гучності при зведенні стерео в моно (-10 dB поріг попередження)"
+      ]
+    },
+    {
+      "name": "Офлайн-в'ювер Atlas, автономний приклад Wet Enamel і набір unit-тестів",
+      "summary": "Статичний браузерний каталог усіх 630 стилів без сервера, самодостатній C++20-приклад сигнальної лампи та тести цілісності всієї бібліотеки.",
+      "howItWorks": "`tools/build_viewer.py` збирає `viewer/Atlas.template.html`, стилі/скрипти пошуку (`viewer/matching.js`, `viewer/explore.js`), JSON-дані та медіа-конверти в єдиний локальний `index.html`, що працює прямо з диска, а `tools/package.py` формує релізний ZIP-архів. Приклад `examples/wet-enamel/` (`main.cpp`, `enamel.hpp`, `lamp.hpp`) показує автономну C++20 фізику оптики, емалі та крапель на заслінці без залежностей. 4 набори `unittest` (`tests/test_library.py`, `test_night_shift.py`, `test_twelve_steps.py`, `test_parkour.py`) тестують SQLite-пошук, кожен із 630 рецептів, екстракцію, номери рядків у `start`/`main` і структуру всіх фільмів.",
+      "files": [
+        "viewer/Atlas.template.html",
+        "viewer/matching.js",
+        "viewer/explore.js",
+        "tools/build_viewer.py",
+        "tools/package.py",
+        "examples/wet-enamel/main.cpp",
+        "examples/wet-enamel/enamel.hpp",
+        "examples/wet-enamel/lamp.hpp",
+        "tests/test_library.py",
+        "tests/test_night_shift.py",
+        "tests/test_twelve_steps.py",
+        "tests/test_parkour.py"
+      ],
+      "highlights": [
+        "Автономний `index.html` в'ювера Atlas із закладками в `localStorage` та без бекенду",
+        "Повністю самодостатній C++20 приклад `examples/wet-enamel/` для швидкого старту",
+        "Покриття `unittest` усіх 630 рецептів, точок входу в коді, екстракції та монтажу фільмів"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Модульний монорепозиторій процедурної 3D-кінематографії на C++20 і Python (stdlib) без зовнішніх пакетних менеджерів, поділений на чотири взаємопов'язані підсистеми: (1) агентний скіл і бібліотека 630 стилів (`skills/code-to-video-cpp/`, кореневий `styles.py`) із read-only SQLite-індексом; (2) 15 довших виробничих фільмів у `films/` із декларативними `cut.json`, C++/Metal-рендерерами, процедурним звуком і спільним оптичним фінішингом; (3) генератор офлайн-в'ювера Atlas та релізних пакетів (`viewer/`, `tools/`); (4) автономний C++20-приклад (`examples/wet-enamel/`) і 4 набори тестів `unittest` (`tests/`).",
+    "entryPoints": [
+      {
+        "path": "styles.py",
+        "role": "Коренева CLI-обгортка, що запускає пошук, перегляд рецептів та екстракцію стилів"
+      },
+      {
+        "path": "skills/code-to-video-cpp/scripts/styles.py",
+        "role": "Основна реалізація CLI-інструмента `find`/`show`/`related`/`code`/`sample`/`extract`/`facets` поверх SQLite"
+      },
+      {
+        "path": "skills/code-to-video-cpp/scripts/print_film.py",
+        "role": "Автономний збирач і верифікатор MP4 з `cut.json` через `ffmpeg` та `ffprobe`"
+      },
+      {
+        "path": "films/night-shift/tools/studio.py",
+        "role": "Оркестратор перегляду шотів, рендеру й верифікації 13 фільмів циклу Night Shift"
+      },
+      {
+        "path": "tools/index.py",
+        "role": "Генератор read-only SQLite-індексу `library/index.sqlite` з JSON-рецептів і синонімів в'ювера"
+      },
+      {
+        "path": "tools/build_viewer.py",
+        "role": "Збирач автономного HTML-в'ювера Atlas із шаблонів `viewer/` і бібліотеки стилів"
+      }
+    ],
+    "components": [
+      {
+        "name": "CLI-пошук та екстрактор стилів",
+        "role": "Індексує 630 рецептів і надає детермінований пошук за описом, фасетами та вказаними точками входу",
+        "files": [
+          "styles.py",
+          "skills/code-to-video-cpp/scripts/styles.py",
+          "skills/code-to-video-cpp/library/index.sqlite",
+          "tools/index.py",
+          "tools/trace_lookup.py"
+        ]
+      },
+      {
+        "name": "Бібліотека 630 стилів і скіл code-to-video-cpp",
+        "role": "Зберігає JSON-рецепти, C++-джерела, альтернативні адаптації, 13 виробничих гайдів та інструменти перевірки",
+        "files": [
+          "AGENTS.md",
+          "skills/code-to-video-cpp/SKILL.md",
+          "skills/code-to-video-cpp/library/recipes/503.json",
+          "skills/code-to-video-cpp/references/filmmaking.md",
+          "skills/code-to-video-cpp/scripts/print_film.py",
+          "skills/code-to-video-cpp/scripts/check_bones.cpp"
+        ]
+      },
+      {
+        "name": "Виробничі фільми на C++ (films/)",
+        "role": "Містить повні вихідні коди, монтажні листи `cut.json`, аудіосинтез і фінішинг для Night Shift, Twelve Steps from the Sea та Parkour",
+        "files": [
+          "films/README.md",
+          "films/night-shift/README.md",
+          "films/night-shift/tools/studio.py",
+          "films/night-shift/common/print.cpp",
+          "films/twelve-steps-from-the-sea/tools/preview.py",
+          "films/parkour/tools/print.py"
+        ]
+      },
+      {
+        "name": "Офлайн-в'ювер та інструменти збірки (viewer/ та tools/)",
+        "role": "Формує локальний інтерфейс перегляду 630 стилів і пакує дистрибутивні релізні архіви",
+        "files": [
+          "viewer/Atlas.template.html",
+          "viewer/matching.js",
+          "viewer/explore.js",
+          "viewer/data/metadata.json",
+          "tools/build_viewer.py",
+          "tools/package.py"
+        ]
+      },
+      {
+        "name": "Автономний приклад і верифікація (examples/ та tests/)",
+        "role": "Демонструє самодостатній C++20-рендеринг та тестує цілісність рецептів, екстракції й монтажу фільмів",
+        "files": [
+          "examples/wet-enamel/main.cpp",
+          "examples/wet-enamel/enamel.hpp",
+          "examples/wet-enamel/lamp.hpp",
+          "tests/test_library.py",
+          "tests/test_night_shift.py",
+          "tests/test_twelve_steps.py",
+          "tests/test_parkour.py"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Пошук образу: агент або розробник викликає `python3 styles.py find \"<запит>\"` або `show <номер>` / `code <номер>`, отримуючи рецепт і точні координати функцій у C++ (`start`, `main`, `keep`, `change`).",
+      "2. Витягування збірки: `python3 styles.py extract <номер> ./study` копіює потрібні заголовки, `.cpp`-файли, `run.sh` і `reference.webp` в ізольовану робочу директорію.",
+      "3. Адаптація та прев'ю кадру: автор змінює геометрію/рух/освітлення у C++20 під новий сюжет і перевіряє складний момент на одному кадрі або короткому прогоні (`bash run.sh --preview 76` або `studio.py --preview`).",
+      "4. Рендер і оптичний фінішинг: скомпільований C++ рендерер генерує потік нестиснених RGB-кадрів (і за потреби стереоаудіо), опційно пропускаючи картинку через `common/print.cpp` для грейдингу, flare та зерна.",
+      "5. Кодування та аудит якості: `print_film.py` або `studio.py` пакує відео у H.264 `yuv420p` Rec. 709 + AAC 48 кГц і перевіряє PTS, чорні/завислі кадри, гучність EBU R128 та SHA-256."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Огляд 630 стилів, 15 фільмів, приклади промптів для AI-агентів та посилання на офлайн-бібліотеку"
+    },
+    {
+      "path": "AGENTS.md",
+      "role": "Коротка маршрутизація команд для агентів по Night Shift, Twelve Steps, Parkour та стилях"
+    },
+    {
+      "path": "styles.py",
+      "role": "Коренева точка входу Python CLI для роботи з бібліотекою стилів"
+    },
+    {
+      "path": "skills/code-to-video-cpp/SKILL.md",
+      "role": "Опис агентного скілу `code-to-video-cpp` для пошуку, адаптації C++ та виробництва фільмів"
+    },
+    {
+      "path": "skills/code-to-video-cpp/scripts/styles.py",
+      "role": "Рушій пошуку по SQLite, інспекції коду та екстракції автономних C++-проєктів"
+    },
+    {
+      "path": "skills/code-to-video-cpp/scripts/print_film.py",
+      "role": "Пайп-принтер `cut.json` → RGB/стерео → H.264/AAC із перевіркою Rec. 709, EBU R128 та SHA-256"
+    },
+    {
+      "path": "skills/code-to-video-cpp/library/index.sqlite",
+      "role": "Read-only SQLite-індекс усіх 630 стилів із токенами, фразами, синонімами та фасетами"
+    },
+    {
+      "path": "skills/code-to-video-cpp/library/recipes/503.json",
+      "role": "Еталонний JSON-рецепт стилю (#503 Wet streets at night) із оптикою, таймінгом і точками адаптації"
+    },
+    {
+      "path": "tools/index.py",
+      "role": "Скрипт перезбірки `index.sqlite` з рецептів і таблиці синонімів `viewer/matching.js`"
+    },
+    {
+      "path": "tools/build_viewer.py",
+      "role": "Збирач автономного однофайлового HTML-в'ювера Atlas із шаблонів `viewer/`"
+    },
+    {
+      "path": "films/night-shift/tools/studio.py",
+      "role": "CLI-оркестратор рендеру, прев'ю та перевірки всіх 13 фільмів серії Night Shift"
+    },
+    {
+      "path": "films/night-shift/common/print.cpp",
+      "role": "Загальний C++ постобробник оптичного друку (експозиція, віньєтка, bloom, зерно, roll-off)"
+    },
+    {
+      "path": "examples/wet-enamel/main.cpp",
+      "role": "Автономний C++20 приклад рендерингу сигнальної лампи з латунню, емаллю та краплями води"
+    },
+    {
+      "path": "tests/test_library.py",
+      "role": "Автотести пошукового CLI, цілісності індексу, витягування й перевірки рядків у всіх 630 стилях"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "C++20 (процедурний 3D-рендеринг і аудіосинтез)",
+      "Python 3.9+ (stdlib CLI та оркестрація)",
+      "SQLite (read-only пошуковий індекс)",
+      "Shell scripts (build.sh / run.sh)",
+      "HTML / CSS / Vanilla JS (офлайн-в'ювер Atlas)",
+      "Apple Metal / CoreText / CoreGraphics (опційно на macOS)"
+    ],
+    "runtimes": [
+      "C++20 (clang++ / g++)",
+      "Python 3.9+"
+    ],
+    "packageManagers": [],
+    "services": [
+      "FFmpeg (libx264 / libx265 / AAC / EBU R128) + ffprobe"
+    ],
+    "envVars": []
+  }
+}

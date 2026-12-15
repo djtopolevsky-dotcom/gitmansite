@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aaryan1524/Visualize — опис функцій і архітектури</title>
+  <meta name="description" content="Агентний скіл (v4.0, Agent Skills для Claude Code, Codex і Antigravity), що перетворює однорядковий запит на автономний офлайн HTML-урок із 3D CAD WebGL (Engine A) або 2D тактильними діаграмами (Engine C), локальною озвучкою Kokoro TTS, перевіркою доказів та MCP-сервером" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="Aaryan1524/Visualize — опис функцій і архітектури" />
+  <meta property="og:description" content="Агентний скіл (v4.0, Agent Skills для Claude Code, Codex і Antigravity), що перетворює однорядковий запит на автономний офлайн HTML-урок із 3D CAD WebGL (Engine A) або 2D тактильними діаграмами (Engine C), локальною озвучкою Kokoro TTS, перевіркою доказів та MCP-сервером" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/aaryan1524-visualize/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/aaryan1524-visualize/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aaryan1524/Visualize — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Агентний скіл (v4.0, Agent Skills для Claude Code, Codex і Antigravity), що перетворює однорядковий запит на автономний офлайн HTML-урок із 3D CAD WebGL (Engine A) або 2D тактильними діаграмами (Engine C), локальною озвучкою Kokoro TTS, перевіркою доказів та MCP-сервером" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Агентний скіл для інтерактивних 3D/2D візуальних пояснень</span></div>
+      <h1>Aaryan1524/Visualize</h1>
+      <p class="lead">Агентний скіл (v4.0, Agent Skills для Claude Code, Codex і Antigravity), що перетворює однорядковий запит на автономний офлайн HTML-урок із 3D CAD WebGL (Engine A) або 2D тактильними діаграмами (Engine C), локальною озвучкою Kokoro TTS, перевіркою доказів та MCP-сервером</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: An Agent Skill that turns a one-line request into a step-through visual explanation: a figure checked against a running model, a voice that explains it, and a reader who predicts and practises.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">HTML</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 2 039</span>
+        <span class="badge">Гілка: main @ b4811cf</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/Aaryan1524/Visualize" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://aaryan1524.github.io/Visualize/" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (14)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>`Aaryan1524/Visualize` (v4.0.0, MIT, 2 039 ★, Node.js ≥24, pnpm 11, Three.js 0.187, KaTeX, Kokoro TTS, Puppeteer) — відкритий Agent Skill і компілятор інтерактивних візуальних пояснень («explorable explanations»), де сам репозиторій є папкою скілу (`SKILL.md`). Кожен урок компілюється в один автономний офлайн HTML-файл, що підтримує миттєве перемикання між режимом **Interactive** (живі слайдери, варіанти й завдання «Now You Try» на базі виконуваної симуляційної моделі `simModel`) та **Studio** (покроковий тур із камерою, субтитрами та вбудованою озвучкою). Детермінований маршрутизатор `src/studio/router.mjs` обирає між **Engine A** (3D Physical CAD Studio на Three.js + GLSL для фізичних механізмів: турбореактивні й ракетні двигуни, годинники, ASML EUV, чорні діри) та **Engine C** (2D Tactile Conceptual Studio у стилі Braun/Rams для алгоритмів, мереж і мультиагентних систем). Якість контролюється через панель **Evidence**, незалежні доменні тести (`domains/`), автоматичний візуальний QA у Headless Chrome (`scripts/check-studio.mjs`), криптографічні підписи рев&#39;юерів (`trust/`) та read-only stdio MCP-сервер (`src/mcp/server.mjs`).</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Користувачі Claude Code, Codex і Antigravity, які хочуть отримувати інтерактивні пояснення складних систем із одного промпту</li>
+            <li>Інженери, науковці й викладачі, що створюють офлайн-симуляції фізичних механізмів, алгоритмів та інженерних явищ</li>
+            <li>Автори технічної документації, яким потрібна перевірка числових тверджень, припущень і посилань у моделі</li>
+            <li>Розробники AI-агентів, які інтегрують каталог уроків, перевірку доказів і маршрутизацію тем через MCP або Node SDK</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#agent-skills</span><span class="tag">#visualization</span><span class="tag">#threejs</span><span class="tag">#webgl</span><span class="tag">#svg</span><span class="tag">#explorable-explanations</span><span class="tag">#kokoro-tts</span><span class="tag">#mcp</span><span class="tag">#claude-code</span><span class="tag">#codex</span><span class="tag">#antigravity</span><span class="tag">#interactive-learning</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Дворушійний маршрутизатор тем: Engine A (3D CAD) та Engine C (2D тактильні інструменти)</h3>
+              </div>
+              <p>Детермінований вибір між фотореалістичним 3D CAD WebGL-рушієм для фізичних об&#39;єктів і тактильною 2D-інструментальною панеллю для алгоритмів і систем.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль `src/studio/router.mjs` направляє кожну тему або на **Engine A** (`src/studio/engine-a.ts`, `src/engines/spatial/`) — KeyShot-подібний 3D-рендерер на Three.js 0.187 із GTAO-тінями, процедурними PBR-матеріалами (`materials.ts`), об&#39;ємними GLSL-шейдерами потоків і полум&#39;я (`air.ts`, `rotors.ts`, `cutawayCylinder`, `airVolume`, `jetPlume`), або на **Engine C** (`src/studio/engine-c.ts`, `src/engines/diagram/`) — 2D-діаграми в стилі Braun/Rams (`stage.ts`, `routing.ts`, `strips.ts`, `tracks.ts`) із суворим обмеженням кількості підписів на крок.</div>
+              <ul class="clean-list">
+                <li>Engine A: 28 готових 3D-примітивів (`cutawayCylinder`, `bladeRing`, `combustorRing`, `mistCone`, `jetPlume` тощо)</li>
+                <li>Engine C: нейтральна інструментальна палітра з акцентами на активних потоках і пакетах</li>
+                <li>Режим `inferred: true` у Engine A робить припущені вузли напівпрозорими</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/studio/router.mjs" target="_blank" rel="noreferrer">src/studio/router.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/studio/engine-a.ts" target="_blank" rel="noreferrer">src/studio/engine-a.ts</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/studio/engine-c.ts" target="_blank" rel="noreferrer">src/studio/engine-c.ts</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/engines/spatial/stage.ts" target="_blank" rel="noreferrer">src/engines/spatial/stage.ts</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/engines/spatial/materials.ts" target="_blank" rel="noreferrer">src/engines/spatial/materials.ts</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/engines/spatial/rotors.ts" target="_blank" rel="noreferrer">src/engines/spatial/rotors.ts</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/engines/spatial/air.ts" target="_blank" rel="noreferrer">src/engines/spatial/air.ts</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/engines/diagram/stage.ts" target="_blank" rel="noreferrer">src/engines/diagram/stage.ts</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/engines/diagram/routing.ts" target="_blank" rel="noreferrer">src/engines/diagram/routing.ts</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/engines/diagram/strips.ts" target="_blank" rel="noreferrer">src/engines/diagram/strips.ts</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/engines/diagram/tracks.ts" target="_blank" rel="noreferrer">src/engines/diagram/tracks.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Компілятор автономного офлайн HTML-уроку та подвійний режим Interactive ↔ Studio</h3>
+              </div>
+              <p>Кожен урок збирається в єдиний автономний HTML-файл без інтернету з миттєвим перемиканням між вільним дослідженням і керованим туром.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Компілятор `src/compiler/studio-page.mjs` запаковує симуляційну модель `simModel`, сцену, кроки, вбудовані шрифти Manrope та IBM Plex Mono (base64 `.woff2`), формули KaTeX, докази й аудіо в єдиний HTML-документ (`src/contracts/embedded.mjs`, `presentation.mjs`). Плеєр (`src/runtime/director.mjs`, `src/studio/director.mjs`, `director.css`) дозволяє перемикатися між **Interactive** (слайдери, перемикачі варіантів і практика «Now You Try») та **Studio** (керовані кроки з камерою та субтитрами) зі збереженням поточного стану.</div>
+              <ul class="clean-list">
+                <li>Повністю офлайн HTML-артефакт із вбудованими шрифтами `.woff2`, KaTeX та стилями</li>
+                <li>Безшовне перемикання Interactive ↔ Studio зі збереженням введених параметрів і камери</li>
+                <li>Підтримка URL-хешів (`#mode=studio&amp;step=2`) для прямого переходу на потрібний крок</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/compiler/studio-page.mjs" target="_blank" rel="noreferrer">src/compiler/studio-page.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/runtime/director.mjs" target="_blank" rel="noreferrer">src/runtime/director.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/studio/director.mjs" target="_blank" rel="noreferrer">src/studio/director.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/studio/director.css" target="_blank" rel="noreferrer">src/studio/director.css</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/contracts/embedded.mjs" target="_blank" rel="noreferrer">src/contracts/embedded.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/contracts/presentation.mjs" target="_blank" rel="noreferrer">src/contracts/presentation.mjs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">100% офлайн-озвучка через Kokoro TTS (studio-voice.mjs)</h3>
+              </div>
+              <p>Локальний синтез голосового супроводу для кожного кроку й варіанта уроку без зовнішніх TTS API.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Скрипт `scripts/studio-voice.mjs` витягує `STUDIO_CONFIG` із JSON або вже зібраного HTML (`extractStudioConfigFromHtml`), нормалізує технічні абревіатури й одиниці виміру для природного озвучування (залишаючи точні субтитри), синтезує мовлення локально через `kokoro-js` (модель ~90 МБ завантажується один раз), кодує доріжки в компактний AAC m4a (із fallback на WAV) та зберігає `voice.json`, який інлайниться в HTML під час збірки (`examples/turbofan-studio/build.mjs`, `examples/lru-studio/build.mjs`).</div>
+              <ul class="clean-list">
+                <li>100% офлайн-генерація через `kokoro-js` після одноразового завантаження ваг</li>
+                <li>Окремі словники нормалізації вимови для TTS при збереженні точних технічних субтитрів</li>
+                <li>Синтез під кожен варіант сцени та пакування в AAC m4a або WAV</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/studio-voice.mjs" target="_blank" rel="noreferrer">scripts/studio-voice.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/examples/turbofan-studio/build.mjs" target="_blank" rel="noreferrer">examples/turbofan-studio/build.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/examples/lru-studio/build.mjs" target="_blank" rel="noreferrer">examples/lru-studio/build.mjs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Evidence V2, доменні еталони та Headless Chrome Visual QA (check-studio.mjs)</h3>
+              </div>
+              <p>Сувора перевірка коректності моделі, джерел, візуальної верстки та підписів незалежних рев&#39;юерів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Панель **Evidence** (`src/runtime/evidence-view.mjs`) показує джерела, припущення й обмеження кожного кроку (`src/evidence/validate.mjs`, `source-proof.mjs`). Скрипт `scripts/check-studio.mjs` на `puppeteer-core` відкриває HTML у Headless Chrome, проганяє інваріанти `simModel` і контролерів (`src/validation/evidence-check.mjs`), перевіряє відсутність перекриття виносок та HUD (`src/validation/studio.mjs`), звіряє моделі з еталонами у `domains/` (`schwarzschild`, `turbofan-split`, `lru-trace`) і перевіряє криптографічні підписи двох рев&#39;юерів (`src/review/attestation.mjs`, `trust/reviewers.json`).</div>
+              <ul class="clean-list">
+                <li>Автоматичний рендер-аудит у Chrome/Chromium (`--evidence`, `--shots`, `--software` / `--gpu`)</li>
+                <li>Незалежні еталонні кейси в `domains/` для перевірки фізики й алгоритмів поза рендерером</li>
+                <li>Механізм атестації двох зареєстрованих рев&#39;юерів (`trust/reviewers.json`) на конкретний HTML</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/check-studio.mjs" target="_blank" rel="noreferrer">scripts/check-studio.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/validation/studio.mjs" target="_blank" rel="noreferrer">src/validation/studio.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/validation/evidence-check.mjs" target="_blank" rel="noreferrer">src/validation/evidence-check.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/evidence/validate.mjs" target="_blank" rel="noreferrer">src/evidence/validate.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/evidence/source-proof.mjs" target="_blank" rel="noreferrer">src/evidence/source-proof.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/runtime/evidence-view.mjs" target="_blank" rel="noreferrer">src/runtime/evidence-view.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/review/attestation.mjs" target="_blank" rel="noreferrer">src/review/attestation.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/review/benchmarks.mjs" target="_blank" rel="noreferrer">src/review/benchmarks.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/domains/README.md" target="_blank" rel="noreferrer">domains/README.md</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/domains/schwarzschild/cases.mjs" target="_blank" rel="noreferrer">domains/schwarzschild/cases.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/domains/turbofan-split/cases.mjs" target="_blank" rel="noreferrer">domains/turbofan-split/cases.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/domains/lru-trace/cases.mjs" target="_blank" rel="noreferrer">domains/lru-trace/cases.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/trust/README.md" target="_blank" rel="noreferrer">trust/README.md</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/trust/reviewers.json" target="_blank" rel="noreferrer">trust/reviewers.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Read-only stdio MCP-сервер і локальний Node SDK (src/mcp/, src/sdk/)</h3>
+              </div>
+              <p>Безпечний програмний доступ для AI-агентів до каталогу уроків, перевірки доказів і маршрутизації тем без запуску чужого коду.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `scripts/mcp-server.mjs` і `src/mcp/server.mjs` реалізують JSON-RPC 2.0 MCP-сервер поверх stdio (підтримка версій протоколу `2024-11-05` – `2025-11-25`) із 5 інструментами (`list_lessons`, `get_lesson`, `inspect_evidence`, `route_topic`, `open_lesson` у `src/mcp/tools.mjs`), ресурсами та промптами. Разом із Node SDK (`src/sdk/index.mjs`, `src/sdk/catalog.mjs`) і CLI `scripts/inspect-lesson.mjs` вони витягують структуровані дані й статус рев&#39;ю зі статичного JSON без виконання логіки уроку.</div>
+              <ul class="clean-list">
+                <li>5 MCP-інструментів для пошуку уроків, трасування доказів і вибору рушія (`route_topic`)</li>
+                <li>Read-only читання вбудованого конфігу без виконання JS/TS моделі уроку</li>
+                <li>Локальні чернетки захищені явним opt-in доступом</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/docs/MCP.md" target="_blank" rel="noreferrer">docs/MCP.md</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/mcp-server.mjs" target="_blank" rel="noreferrer">scripts/mcp-server.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/mcp/server.mjs" target="_blank" rel="noreferrer">src/mcp/server.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/mcp/tools.mjs" target="_blank" rel="noreferrer">src/mcp/tools.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/mcp/catalog.mjs" target="_blank" rel="noreferrer">src/mcp/catalog.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/sdk/index.mjs" target="_blank" rel="noreferrer">src/sdk/index.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/sdk/catalog.mjs" target="_blank" rel="noreferrer">src/sdk/catalog.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/inspect-lesson.mjs" target="_blank" rel="noreferrer">scripts/inspect-lesson.mjs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Відкритий стандарт Agent Skills, скаффолдер проєктів і галерея готових уроків</h3>
+              </div>
+              <p>Миттєве встановлення як скіл у Claude Code, Codex і Antigravity плюс набір генераторів і 20+ еталонних уроків.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Корінь репозиторію відповідає стандарту Agent Skills (`SKILL.md`, `AGENTS.md`) та активується через `/visualize` або `$visualize`. Скаффолдер `scripts/new-studio.mjs` створює заготовки нових уроків у `examples/studio/`, `scripts/build-site.mjs` формує інтерактивну вебгалерею `gallery/` (`aaryan1524.github.io/Visualize/`), а `examples/` містить понад 20 прикладів — від двигунів Raptor, Turbofan і V6 та літографії ASML EUV до чорної діри Шварцшильда, LRU-кешу й мультиагентної оркестрації.</div>
+              <ul class="clean-list">
+                <li>Готова установка однією командою для Claude Code, Codex, Antigravity CLI та Antigravity App</li>
+                <li>Скаффолдер `new-studio.mjs` і статичний білдер галереї `build-site.mjs`</li>
+                <li>Багата колекція готових прикладів: Turbofan, Raptor, ASML EUV, Mechazilla, Schwarzschild, LRU</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/AGENTS.md" target="_blank" rel="noreferrer">AGENTS.md</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/new-studio.mjs" target="_blank" rel="noreferrer">scripts/new-studio.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/studio-review.mjs" target="_blank" rel="noreferrer">scripts/studio-review.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/build-site.mjs" target="_blank" rel="noreferrer">scripts/build-site.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/examples/schwarzschild/model.mjs" target="_blank" rel="noreferrer">examples/schwarzschild/model.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/docs/FOUNDATION.md" target="_blank" rel="noreferrer">docs/FOUNDATION.md</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Модульний проєкт на Node.js 24+ (native TypeScript type stripping, ESM), який поєднує стандарт Agent Skill (`SKILL.md`), два незалежні рушії рендерингу (`src/engines/spatial/` на Three.js/GLSL і `src/engines/diagram/` на 2D SVG), компілятор автономних HTML-уроків (`src/compiler/studio-page.mjs`), конвеєр офлайн-озвучки (`kokoro-js`), автоматизований QA-гейт у Headless Chrome (`puppeteer-core`) та read-only stdio MCP-сервер і Node SDK (`src/mcp/`, `src/sdk/`).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a></td><td>Головна інструкція Agent Skill v4.0 для Claude Code, Codex і Antigravity</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/studio/router.mjs" target="_blank" rel="noreferrer">src/studio/router.mjs</a></td><td>Детермінований маршрутизатор тем між Engine A (3D CAD) та Engine C (2D тактильні діаграми)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/compiler/studio-page.mjs" target="_blank" rel="noreferrer">src/compiler/studio-page.mjs</a></td><td>Компілятор, що пакує модель, сцену, шрифти, KaTeX, докази й аудіо в єдиний офлайн HTML</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/new-studio.mjs" target="_blank" rel="noreferrer">scripts/new-studio.mjs</a></td><td>Скаффолдер для створення нового уроку з потрібним рушієм та шаблонами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/studio-voice.mjs" target="_blank" rel="noreferrer">scripts/studio-voice.mjs</a></td><td>Офлайн-синтезатор голосового супроводу через Kokoro TTS (kokoro-js)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/check-studio.mjs" target="_blank" rel="noreferrer">scripts/check-studio.mjs</a></td><td>Автоматизований візуальний і семантичний QA-раннер у Headless Chrome</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/mcp-server.mjs" target="_blank" rel="noreferrer">scripts/mcp-server.mjs</a></td><td>Точка входу read-only stdio MCP-сервера для зовнішніх агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/sdk/index.mjs" target="_blank" rel="noreferrer">src/sdk/index.mjs</a></td><td>Публічний Node.js SDK для інспектування уроків та інтеграції з інструментами</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Маршрутизатор і рендер-рушії (Engine A / Engine C)</strong>
+              <p style="margin-top:6px">Обирає рушій за темою та надає бібліотеки 3D CAD-примітивів/шейдерів (Three.js) і тактильних 2D-діаграм (SVG)</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/studio/router.mjs" target="_blank" rel="noreferrer">src/studio/router.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/studio/engine-a.ts" target="_blank" rel="noreferrer">src/studio/engine-a.ts</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/studio/engine-c.ts" target="_blank" rel="noreferrer">src/studio/engine-c.ts</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/engines/spatial/stage.ts" target="_blank" rel="noreferrer">src/engines/spatial/stage.ts</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/engines/diagram/stage.ts" target="_blank" rel="noreferrer">src/engines/diagram/stage.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Компілятор і браузерний плеєр (src/compiler + src/runtime)</strong>
+              <p style="margin-top:6px">Генерує автономний HTML-файл і керує режимами Interactive / Studio, камерою, кроками й субтитрами</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/compiler/studio-page.mjs" target="_blank" rel="noreferrer">src/compiler/studio-page.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/runtime/director.mjs" target="_blank" rel="noreferrer">src/runtime/director.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/studio/director.mjs" target="_blank" rel="noreferrer">src/studio/director.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/contracts/embedded.mjs" target="_blank" rel="noreferrer">src/contracts/embedded.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/contracts/presentation.mjs" target="_blank" rel="noreferrer">src/contracts/presentation.mjs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Верифікація, Evidence V2 та доменні кейси</strong>
+              <p style="margin-top:6px">Перевіряє формули моделей за еталонами `domains/`, джерела доказів, геометрію виносок у Chrome і підписи рев&#39;юерів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/check-studio.mjs" target="_blank" rel="noreferrer">scripts/check-studio.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/validation/studio.mjs" target="_blank" rel="noreferrer">src/validation/studio.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/validation/evidence-check.mjs" target="_blank" rel="noreferrer">src/validation/evidence-check.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/evidence/validate.mjs" target="_blank" rel="noreferrer">src/evidence/validate.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/review/attestation.mjs" target="_blank" rel="noreferrer">src/review/attestation.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/domains/schwarzschild/cases.mjs" target="_blank" rel="noreferrer">domains/schwarzschild/cases.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/trust/reviewers.json" target="_blank" rel="noreferrer">trust/reviewers.json</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Офлайн-озвучка Kokoro TTS і CLI-інструменти (scripts/)</strong>
+              <p style="margin-top:6px">Синтезує аудіодоріжки, інспектує зібрані уроки та генерує статичну вебгалерею</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/studio-voice.mjs" target="_blank" rel="noreferrer">scripts/studio-voice.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/new-studio.mjs" target="_blank" rel="noreferrer">scripts/new-studio.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/studio-review.mjs" target="_blank" rel="noreferrer">scripts/studio-review.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/inspect-lesson.mjs" target="_blank" rel="noreferrer">scripts/inspect-lesson.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/build-site.mjs" target="_blank" rel="noreferrer">scripts/build-site.mjs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Read-only MCP-сервер і Node SDK (src/mcp + src/sdk)</strong>
+              <p style="margin-top:6px">Надає агентам пошук по каталогу уроків, читання доказів і маршрутизацію тем без виконання коду уроку</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/docs/MCP.md" target="_blank" rel="noreferrer">docs/MCP.md</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/mcp-server.mjs" target="_blank" rel="noreferrer">scripts/mcp-server.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/mcp/server.mjs" target="_blank" rel="noreferrer">src/mcp/server.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/mcp/tools.mjs" target="_blank" rel="noreferrer">src/mcp/tools.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/mcp/catalog.mjs" target="_blank" rel="noreferrer">src/mcp/catalog.mjs</a><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/sdk/index.mjs" target="_blank" rel="noreferrer">src/sdk/index.mjs</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач запускає `/visualize &lt;запит&gt;`; агент перевіряє існуючий каталог або маршрутизує тему через `src/studio/router.mjs` (або MCP `route_topic`) в Engine A (3D CAD) чи Engine C (2D діаграма).</li>
+            <li>2. Через `scripts/new-studio.mjs` розгортається проєкт уроку, де описується детермінована симуляційна модель (`simModel`), сцена, інтерактивні слайдери та структуровані джерела доказів.</li>
+            <li>3. За потреби озвучки `scripts/studio-voice.mjs` нормалізує текст кроків і генерує локальні аудіодоріжки через Kokoro TTS (`kokoro-js`) у `voice.json`.</li>
+            <li>4. `src/compiler/studio-page.mjs` компілює модель, сцену, вбудовані шрифти, KaTeX, Evidence та аудіо в єдиний автономний HTML-файл.</li>
+            <li>5. `scripts/check-studio.mjs` запускає фінальний HTML у Headless Chrome, перевіряє перекриття підписів, реакцію контролерів, доменні тести `domains/` та формує звіт для незалежного рев&#39;ю.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Опис архітектури v4, вітрина готових 3D/2D уроків, команди швидкого старту та вимоги</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a></td><td>Специфікація скілу Visualize v4.0 для агентів (режими Interactive/Studio, правила верстки й перевірки)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/AGENTS.md" target="_blank" rel="noreferrer">AGENTS.md</a></td><td>Регламент розробки для агентів із базовими командами тестування та межами модулів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Маніфест Node.js ≥24 зі скриптами тестування, typecheck, QA у Chrome (`check:studio`) та MCP</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/docs/FOUNDATION.md" target="_blank" rel="noreferrer">docs/FOUNDATION.md</a></td><td>Інженерна документація щодо Node SDK, сумісності версій і візуального порівняння збірок</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/docs/MCP.md" target="_blank" rel="noreferrer">docs/MCP.md</a></td><td>Опис read-only MCP-сервера, його 5 інструментів, ресурсів та політики безпеки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/studio/router.mjs" target="_blank" rel="noreferrer">src/studio/router.mjs</a></td><td>Маршрутизатор тем між 3D Physical CAD Studio (Engine A) та 2D Tactile Conceptual Studio (Engine C)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/studio/engine-a.ts" target="_blank" rel="noreferrer">src/studio/engine-a.ts</a></td><td>Публічний інтерфейс та бібліотека компонентів Engine A поверх Three.js і GLSL</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/studio/engine-c.ts" target="_blank" rel="noreferrer">src/studio/engine-c.ts</a></td><td>Публічний інтерфейс Engine C для покрокових тактильних діаграм і алгоритмів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/compiler/studio-page.mjs" target="_blank" rel="noreferrer">src/compiler/studio-page.mjs</a></td><td>Однофайловий HTML-компілятор уроків із інлайном шрифтів, KaTeX, моделі та голосу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/runtime/director.mjs" target="_blank" rel="noreferrer">src/runtime/director.mjs</a></td><td>Браузерний рантайм плеєра для перемикання режимів, камери, кроків і практики</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/check-studio.mjs" target="_blank" rel="noreferrer">scripts/check-studio.mjs</a></td><td>Комплексний QA-скрипт на Puppeteer для візуальної, модельної та доказової верифікації HTML</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/scripts/studio-voice.mjs" target="_blank" rel="noreferrer">scripts/studio-voice.mjs</a></td><td>Офлайн-генератор озвучки Kokoro TTS із нормалізацією технічних термінів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Aaryan1524/Visualize/blob/b4811cfd3c1b7ebb3907979a22be6879c86052d2/src/mcp/server.mjs" target="_blank" rel="noreferrer">src/mcp/server.mjs</a></td><td>Реалізація stdio JSON-RPC MCP-сервера для інтеграції з Claude Code, Codex та іншими агентами</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Node.js 24+ (native TypeScript type stripping, ESM)</span> <span class="badge badge-accent" style="margin:2px">Three.js 0.187 + WebGL / GLSL (Engine A)</span> <span class="badge badge-accent" style="margin:2px">SVG + HTML/CSS (Engine C)</span> <span class="badge badge-accent" style="margin:2px">KaTeX (рендеринг формул)</span> <span class="badge badge-accent" style="margin:2px">Kokoro TTS (kokoro-js, офлайн-озвучка)</span> <span class="badge badge-accent" style="margin:2px">Puppeteer Core (Headless Chrome Visual QA)</span> <span class="badge badge-accent" style="margin:2px">esbuild (бандлінг автономних сторінок)</span> <span class="badge badge-accent" style="margin:2px">React 19 (вбудовуваний компонент Figure)</span> <span class="badge badge-accent" style="margin:2px">MCP (stdio JSON-RPC 2.0)</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js &gt;=24</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pnpm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Chrome / Chromium (для візуального та runtime QA)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>CHROME_PATH</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: Aaryan1524/Visualize (main @ b4811cf)</span>
+      <span>Останній коміт: 14 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>jamiepine/voicebox — опис функцій і архітектури</title>
+  <meta name="description" content="Локальна open-source голосова AI-студія v0.7.1 (Tauri + Rust + React + FastAPI) — альтернатива ElevenLabs і WisprFlow в одному додатку: 9 TTS-рушіїв (Qwen3-TTS / CustomVoice / VoiceDesign, LuxTTS, Chatterbox Multilingual / Turbo, HumeAI TADA, Kokoro, OmniVoice), 23 мови, глобальне диктування через Whisper/Parakeet, локальні голосові персони (Qwen3 LLM), 8 аудіоефектів `pedalboard`, редактор Stories/аудіокниг M4B, дубляж, OpenAI-сумісний `/v1/audio/speech` API та вбудований MCP-сервер для AI-агентів" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="jamiepine/voicebox — опис функцій і архітектури" />
+  <meta property="og:description" content="Локальна open-source голосова AI-студія v0.7.1 (Tauri + Rust + React + FastAPI) — альтернатива ElevenLabs і WisprFlow в одному додатку: 9 TTS-рушіїв (Qwen3-TTS / CustomVoice / VoiceDesign, LuxTTS, Chatterbox Multilingual / Turbo, HumeAI TADA, Kokoro, OmniVoice), 23 мови, глобальне диктування через Whisper/Parakeet, локальні голосові персони (Qwen3 LLM), 8 аудіоефектів `pedalboard`, редактор Stories/аудіокниг M4B, дубляж, OpenAI-сумісний `/v1/audio/speech` API та вбудований MCP-сервер для AI-агентів" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/jamiepine-voicebox/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/jamiepine-voicebox/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="jamiepine/voicebox — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Локальна open-source голосова AI-студія v0.7.1 (Tauri + Rust + React + FastAPI) — альтернатива ElevenLabs і WisprFlow в одному додатку: 9 TTS-рушіїв (Qwen3-TTS / CustomVoice / VoiceDesign, LuxTTS, Chatterbox Multilingual / Turbo, HumeAI TADA, Kokoro, OmniVoice), 23 мови, глобальне диктування через Whisper/Parakeet, локальні голосові персони (Qwen3 LLM), 8 аудіоефектів `pedalboard`, редактор Stories/аудіокниг M4B, дубляж, OpenAI-сумісний `/v1/audio/speech` API та вбудований MCP-сервер для AI-агентів" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="audio">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Аудіо та голос</span><span class="eyebrow" style="margin:0">Локальна AI-голосова студія: клонування голосу, 9 TTS-рушіїв, диктування, дубляж та MCP</span></div>
+      <h1>jamiepine/voicebox</h1>
+      <p class="lead">Локальна open-source голосова AI-студія v0.7.1 (Tauri + Rust + React + FastAPI) — альтернатива ElevenLabs і WisprFlow в одному додатку: 9 TTS-рушіїв (Qwen3-TTS / CustomVoice / VoiceDesign, LuxTTS, Chatterbox Multilingual / Turbo, HumeAI TADA, Kokoro, OmniVoice), 23 мови, глобальне диктування через Whisper/Parakeet, локальні голосові персони (Qwen3 LLM), 8 аудіоефектів `pedalboard`, редактор Stories/аудіокниг M4B, дубляж, OpenAI-сумісний `/v1/audio/speech` API та вбудований MCP-сервер для AI-агентів</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: The open-source AI voice studio. Clone, dictate, create.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 62 896</span>
+        <span class="badge">Гілка: main @ 86bfe46</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/jamiepine/voicebox" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://voicebox.sh" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (16)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>`jamiepine/voicebox` (MIT для вихідного коду, 62 896 ★, v0.7.1, Tauri/Rust, React/TypeScript/Tailwind CSS 4, FastAPI/Python 3.12, SQLite; бінарні дистрибутиви включають GPL-3.0 залежності `pedalboard` і `espeak-ng`) об&#39;єднує обидві половини голосового циклу введення-виведення на локальному комп&#39;ютері з повною приватністю. На вихід працюють 9 перемиканих TTS-рушіїв для zero-shot клонування, пресетних голосів і Voice Design за текстовим описом, паралінгвістичні теги (`[laugh]`, `[sigh]`), безлімітне розбиття тексту до 50 000 символів із кросфейдом та 8 аудіоефектів Spotify `pedalboard`. На вхід працює глобальний хоткей диктування (Whisper і NVIDIA Parakeet TDT 0.6B v3) із автопідстановкою на macOS, журналом записів Captures і очищенням мови або перетворенням через вбудовану Qwen3 LLM (чи зовнішній OpenAI-сумісний чат-ендпоінт). Додаток також має мультитрековий редактор Stories з експортом M4B/MP3, дубляж, OpenAI-сумісний `/v1/audio/speech` API та вбудований FastMCP-сервер (`voicebox_speak`, `voicebox_transcribe`, `voicebox_list_captures`, `voicebox_list_profiles`) для Claude Code, Cursor, Windsurf і Cline.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Творці подкастів, аудіокниг і відео, яким потрібні клонування голосу, дизайн голосу з тексту, мультитрековий монтаж Stories, дубляж та аудіоефекти `pedalboard` локально</li>
+            <li>Розробники AI-агентів Claude Code, Cursor, Windsurf або Cline, які дають агентам власні клоновані голоси через MCP (`voicebox_speak`) або REST `/speak` і `/v1/audio/speech`</li>
+            <li>Користувачі, що шукають приватну заміну WisprFlow для глобального системного диктування через Whisper і Parakeet із LLM-редагуванням</li>
+            <li>Інженери й ентузіасти локального AI на Apple Silicon (MLX/Metal), Windows (CUDA) та Linux (CUDA або ROCm)</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#voice-cloning</span><span class="tag">#tts</span><span class="tag">#stt</span><span class="tag">#qwen3-tts</span><span class="tag">#whisper</span><span class="tag">#parakeet</span><span class="tag">#chatterbox</span><span class="tag">#kokoro</span><span class="tag">#mcp</span><span class="tag">#tauri</span><span class="tag">#mlx</span><span class="tag">#audio-effects</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">9 перемиканих TTS-рушіїв, Voice Design, паралінгвістичні теги та безлімітна генерація</h3>
+              </div>
+              <p>Об&#39;єднує дев&#39;ять моделей синтезу й клонування мовлення за єдиним протоколом із серійною чергою й автокросфейдом до 50 000 символів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Уніфікований базовий клас бекендів (`backend/backends/base.py`) дозволяє перемикати рушій під кожну генерацію: Qwen3-TTS 0.6B/1.7B (`mlx_backend.py`, `pytorch_backend.py`), Qwen CustomVoice із керуванням інтонацією природною мовою (`qwen_custom_voice_backend.py`), Qwen VoiceDesign для створення голосу з текстового опису (`qwen_voice_design_backend.py`, `backend/services/voice_design.py`), швидкий LuxTTS 48 кГц (`luxtts_backend.py`), Chatterbox Multilingual на 23 мови та Chatterbox Turbo з інлайн-тегами `[laugh]`, `[sigh]`, `[whispering]` (`chatterbox_backend.py`, `chatterbox_turbo_backend.py`), HumeAI TADA 1B/3B (`hume_backend.py`), Kokoro 82M (`kokoro_backend.py`) та opt-in OmniVoice на 24 мови (`omnivoice_backend.py`, CC-BY-NC). Серійна черга (`backend/services/task_queue.py`, `generation.py`) автоматично розбиває довгі тексти до 50 000 символів, склеює з кросфейдом 0–200 мс, зберігає версії й транслює прогрес по SSE.</div>
+              <ul class="clean-list">
+                <li>9 TTS-рушіїв: від крихітного CPU-дружнього Kokoro 82M і LuxTTS до Qwen3 VoiceDesign і Chatterbox Turbo</li>
+                <li>Паралінгвістичні теги через `/` у Chatterbox Turbo (`[laugh]`, `[sigh]`, `[gasp]`) і керування подачею у Qwen</li>
+                <li>Вбудований скіл `.agents/skills/add-tts-engine/SKILL.md` для автономного додавання нових рушіїв AI-агентами</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/base.py" target="_blank" rel="noreferrer">backend/backends/base.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/mlx_backend.py" target="_blank" rel="noreferrer">backend/backends/mlx_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/pytorch_backend.py" target="_blank" rel="noreferrer">backend/backends/pytorch_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/qwen_custom_voice_backend.py" target="_blank" rel="noreferrer">backend/backends/qwen_custom_voice_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/qwen_voice_design_backend.py" target="_blank" rel="noreferrer">backend/backends/qwen_voice_design_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/luxtts_backend.py" target="_blank" rel="noreferrer">backend/backends/luxtts_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/chatterbox_backend.py" target="_blank" rel="noreferrer">backend/backends/chatterbox_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/chatterbox_turbo_backend.py" target="_blank" rel="noreferrer">backend/backends/chatterbox_turbo_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/hume_backend.py" target="_blank" rel="noreferrer">backend/backends/hume_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/kokoro_backend.py" target="_blank" rel="noreferrer">backend/backends/kokoro_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/omnivoice_backend.py" target="_blank" rel="noreferrer">backend/backends/omnivoice_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/generation.py" target="_blank" rel="noreferrer">backend/services/generation.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/task_queue.py" target="_blank" rel="noreferrer">backend/services/task_queue.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/voice_design.py" target="_blank" rel="noreferrer">backend/services/voice_design.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/.agents/skills/add-tts-engine/SKILL.md" target="_blank" rel="noreferrer">.agents/skills/add-tts-engine/SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Глобальне диктування, STT (Whisper + Parakeet TDT) і Captures</h3>
+              </div>
+              <p>Реалізує push-to-talk і toggle-диктування в будь-яке текстове поле на ОС та архів записів Captures з повторною транскрипцією.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Нативний Rust-шар Tauri (`tauri/src-tauri/src/hotkey_monitor.rs`, `accessibility.rs`, `clipboard.rs`, `mic_capture.rs`, `audio_capture/mod.rs`) відстежує глобальні комбінації клавіш (утримання push-to-talk + `Space` перемикає в toggle без розриву аудіо), веде користувача через дозволи Accessibility/Input Monitoring на macOS і вставляє розпізнаний текст із відновленням буфера обміну поверх оверлею `CapturePill.tsx` і `DictateWindow.tsx`. Розпізнавання (`backend/backends/stt_router.py`, `parakeet_backend.py`, `backend/routes/transcription.py`) працює на OpenAI Whisper Base–Large/Turbo (~99 мов) або NVIDIA Parakeet TDT 0.6B v3 (25 європейських мов на MLX/ONNX), а кожен запис зберігається в Captures (`backend/routes/captures.py`, `app/src/components/CapturesTab/CapturesTab.tsx`), де його можна перезапустити іншим STT, очистити локальною LLM або перетворити на семпл голосового профілю.</div>
+              <ul class="clean-list">
+                <li>Два STT-рушії на вибір: Whisper (включно з Turbo) та швидкий Parakeet TDT 0.6B v3 з таймінгами слів</li>
+                <li>Спільний нативний оверлей `CapturePill` для станів `recording`, `transcribing`, `refining` і `speaking`</li>
+                <li>Вкладка Captures зберігає оригінал аудіо + транскрипт для миттєвої повторної озвучки або клонування</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/hotkey_monitor.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/hotkey_monitor.rs</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/accessibility.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/accessibility.rs</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/clipboard.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/clipboard.rs</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/mic_capture.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/mic_capture.rs</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/audio_capture/mod.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/audio_capture/mod.rs</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/stt_router.py" target="_blank" rel="noreferrer">backend/backends/stt_router.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/parakeet_backend.py" target="_blank" rel="noreferrer">backend/backends/parakeet_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/routes/transcription.py" target="_blank" rel="noreferrer">backend/routes/transcription.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/routes/captures.py" target="_blank" rel="noreferrer">backend/routes/captures.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/components/CapturePill/CapturePill.tsx" target="_blank" rel="noreferrer">app/src/components/CapturePill/CapturePill.tsx</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/components/DictateWindow/DictateWindow.tsx" target="_blank" rel="noreferrer">app/src/components/DictateWindow/DictateWindow.tsx</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/components/CapturesTab/CapturesTab.tsx" target="_blank" rel="noreferrer">app/src/components/CapturesTab/CapturesTab.tsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">MCP-сервер для AI-агентів, голосові персони (Qwen3 / BYO LLM) та OpenAI-сумісний API</h3>
+              </div>
+              <p>Дає будь-якому MCP-агенту власний голос із прив&#39;язкою профілю до клієнта та надає `/v1/audio/speech` API.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Вбудований FastMCP-сервер (`backend/mcp_server/server.py`, `tools.py`, `agent_tools.py`, `dub_tools.py`) на `/mcp` (Streamable HTTP) та бінарна stdio-проксі `voicebox-mcp` надають Claude Code, Cursor, Windsurf, Cline і VS Code чотири інструменти (`voicebox_speak`, `voicebox_transcribe`, `voicebox_list_captures`, `voicebox_list_profiles`). У **Settings → MCP** (`backend/routes/mcp_bindings.py`, `app/src/components/ServerTab/MCPPage.tsx`) можна прив&#39;язати окремий голос до кожного клієнта (`X-Voicebox-Client-Id`), причому `tauri/src-tauri/src/speak_monitor.rs` гарантує видимість оверлею під час кожного озвучення агентом. Вбудована Qwen3 LLM 0.6B/1.7B/4B (`qwen_llm_backend.py`) або зовнішній OpenAI-сумісний чат-ендпоінт (`openai_compat_backend.py`) очищує диктування (`refinement.py`) і переписує текст у стилі персони (`personality.py`), а `backend/routes/openai_compat.py` (`/v1/audio/speech`, `/v1/models`) і `speak.py` (`POST /speak`) обслуговують REST-клієнтів.</div>
+              <ul class="clean-list">
+                <li>Офіційний HTTP MCP `/mcp` і stdio `voicebox-mcp` із прив&#39;язкою окремого голосу до кожного AI-агента</li>
+                <li>Голосові персони (Compose / Speak in character і `personality: true` у `voicebox_speak`) на локальній Qwen3 або BYO LLM</li>
+                <li>OpenAI-сумісний `POST /v1/audio/speech` + `GET /v1/models` для сумісних SDK і скриптів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/mcp_server/server.py" target="_blank" rel="noreferrer">backend/mcp_server/server.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/mcp_server/tools.py" target="_blank" rel="noreferrer">backend/mcp_server/tools.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/mcp_server/agent_tools.py" target="_blank" rel="noreferrer">backend/mcp_server/agent_tools.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/mcp_server/dub_tools.py" target="_blank" rel="noreferrer">backend/mcp_server/dub_tools.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/routes/mcp_bindings.py" target="_blank" rel="noreferrer">backend/routes/mcp_bindings.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/routes/speak.py" target="_blank" rel="noreferrer">backend/routes/speak.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/routes/openai_compat.py" target="_blank" rel="noreferrer">backend/routes/openai_compat.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/qwen_llm_backend.py" target="_blank" rel="noreferrer">backend/backends/qwen_llm_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/openai_compat_backend.py" target="_blank" rel="noreferrer">backend/backends/openai_compat_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/personality.py" target="_blank" rel="noreferrer">backend/services/personality.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/refinement.py" target="_blank" rel="noreferrer">backend/services/refinement.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/speak_monitor.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/speak_monitor.rs</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/components/ServerTab/MCPPage.tsx" target="_blank" rel="noreferrer">app/src/components/ServerTab/MCPPage.tsx</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/.mcp.json" target="_blank" rel="noreferrer">.mcp.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Постобробка `pedalboard`, редактор Stories, експорт аудіокниг M4B і дубляж</h3>
+              </div>
+              <p>Доповнює синтез мовлення ланцюжками аудіоефектів, мультитрековим монтажем аудіокниг M4B і автоматизованим дубляжем відео.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль ефектів на Spotify `pedalboard` (`backend/services/effects.py`, `backend/routes/effects.py`, `app/src/components/Effects/EffectsChainEditor.tsx`) підтримує 8 обробок (Pitch Shift ±12 півтонів, Reverb, Delay, Chorus/Flanger, Compressor, Gain, High/Low-Pass фільтри) з 4 вбудованими пресетами та збереженням на рівень профілю без затирання оригіналу (версіонування Takes/Effects). Мультитрековий редактор Stories (`backend/services/stories.py`, `backend/routes/stories.py`, `app/src/components/StoriesTab/StoriesTab.tsx`, `StoryTrackEditor.tsx`) дозволяє збирати подкасти й діалоги з обрізкою кліпів і експортом у главовані M4B-аудіокниги чи MP3, а конвеєр дубляжу (`backend/routes/dub.py`, `backend/services/dub/pipeline.py`, `separate.py`, `mix.py`, `app/src/components/DubbingTab/DubbingTab.tsx`) автоматизує сепарацію, переклад, синхронізацію і зведення.</div>
+              <ul class="clean-list">
+                <li>8 аудіоефектів Spotify `pedalboard` із живим прев&#39;ю та відстеженням походження версій генерації</li>
+                <li>Мультитрековий редактор Stories з експортом у главовані аудіокниги M4B та MP3</li>
+                <li>Вбудована вкладка дубляжу (`DubbingTab`) із розділенням аудіодоріжок і мікшуванням</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/effects.py" target="_blank" rel="noreferrer">backend/services/effects.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/routes/effects.py" target="_blank" rel="noreferrer">backend/routes/effects.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/components/Effects/EffectsChainEditor.tsx" target="_blank" rel="noreferrer">app/src/components/Effects/EffectsChainEditor.tsx</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/stories.py" target="_blank" rel="noreferrer">backend/services/stories.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/routes/stories.py" target="_blank" rel="noreferrer">backend/routes/stories.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/components/StoriesTab/StoriesTab.tsx" target="_blank" rel="noreferrer">app/src/components/StoriesTab/StoriesTab.tsx</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/components/StoriesTab/StoryTrackEditor.tsx" target="_blank" rel="noreferrer">app/src/components/StoriesTab/StoryTrackEditor.tsx</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/routes/dub.py" target="_blank" rel="noreferrer">backend/routes/dub.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/dub/pipeline.py" target="_blank" rel="noreferrer">backend/services/dub/pipeline.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/dub/separate.py" target="_blank" rel="noreferrer">backend/services/dub/separate.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/dub/mix.py" target="_blank" rel="noreferrer">backend/services/dub/mix.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/components/DubbingTab/DubbingTab.tsx" target="_blank" rel="noreferrer">app/src/components/DubbingTab/DubbingTab.tsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Керування голосовими профілями, ліцензійними бейджами та GPU-прискоренням</h3>
+              </div>
+              <p>Організує профілі голосів із мультисемплами та контролює завантаження/вивантаження моделей під MLX, CUDA, ROCm і CPU.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Сховище профілів (`backend/routes/profiles.py`, `backend/database/models.py`, `backend/config.py`) зберігає множинні опорні аудіосемпли, записи з мікрофона чи системного аудіо, мовні теги, персони й дефолтні ефекти, підтримуючи імпорт та експорт. Рушії автоматично обирають прискорення під платформу: MLX/Metal на Apple Silicon (у 4–5× швидше), нативні завантажувані бекенди CUDA для Windows/Linux та ROCm для Linux AMD (із автоналаштуванням `HSA_OVERRIDE_GFX_VERSION`), а також дозволяють вивантажувати окремі моделі з VRAM, переносити теку кешу (`VOICEBOX_MODELS_DIR`) і відображати ліцензії ваг кожної моделі прямо в інтерфейсі.</div>
+              <ul class="clean-list">
+                <li>Мультисемплові голосові профілі з імпортом/експортом і записом системного чи мікрофонного звуку</li>
+                <li>Нативні бінарники GPU для Windows CUDA, Linux CUDA/ROCm та Apple Silicon MLX</li>
+                <li>Помодельне вивантаження для економії VRAM і прозора індикація ліцензій ваг</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/routes/profiles.py" target="_blank" rel="noreferrer">backend/routes/profiles.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/routes/generations.py" target="_blank" rel="noreferrer">backend/routes/generations.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/database/models.py" target="_blank" rel="noreferrer">backend/database/models.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/config.py" target="_blank" rel="noreferrer">backend/config.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/README.md" target="_blank" rel="noreferrer">README.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Кросплатформний монорепозиторій: Tauri + Web + Docker (CUDA/ROCm) та `just` автоматизація</h3>
+              </div>
+              <p>Ділить спільний React/TS фронтенд між нативним Tauri-додатком і браузерною збіркою, автоматизуючи білди через `just` і Docker.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Репозиторій об&#39;єднує спільний UI на React/TypeScript/Tailwind CSS 4 у `app/` (`app/src/main.tsx`, `app/src/App.tsx`), десктоп-оболонку Tauri (`tauri/src-tauri/Cargo.toml`, `main.rs`, `lib.rs`) і веб-таргет (`web/src/main.tsx`). Усі команди розгортання Python 3.12 оточення, бінарної збірки сервера (`PyInstaller` + FFmpeg) і компіляції під Tauri оркеструються через `justfile` і `package.json` (`bun`), а для серверного запуску з GPU підготовлено `Dockerfile`, `docker-compose.yml` та `docker-compose.rocm.yml`.</div>
+              <ul class="clean-list">
+                <li>Нативна продуктивність Tauri (Rust) без Electron і спільний інтерфейс із вебверсією</li>
+                <li>Відтворюваний `just setup` / `just dev` / `just build` і захист від DNS rebinding у локальному API</li>
+                <li>Готові Docker Compose конфіги для NVIDIA CUDA та AMD ROCm</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/package.json" target="_blank" rel="noreferrer">package.json</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/justfile" target="_blank" rel="noreferrer">justfile</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/pyproject.toml" target="_blank" rel="noreferrer">backend/pyproject.toml</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/Cargo.toml" target="_blank" rel="noreferrer">tauri/src-tauri/Cargo.toml</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/main.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/main.rs</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/lib.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/lib.rs</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/main.tsx" target="_blank" rel="noreferrer">app/src/main.tsx</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/App.tsx" target="_blank" rel="noreferrer">app/src/App.tsx</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/web/src/main.tsx" target="_blank" rel="noreferrer">web/src/main.tsx</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/docker-compose.rocm.yml" target="_blank" rel="noreferrer">docker-compose.rocm.yml</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Гібридний кросплатформний стек із трьох узгоджених шарів: нативна оболонка Tauri на Rust (`tauri/src-tauri/`) для системних хоткеїв, захоплення мікрофона/системного аудіо, вставки в активні поля та оверлеїв; спільний фронтенд React/TypeScript/Zustand/React Query (`app/` і `web/`); та локальний FastAPI/SQLite бекенд на Python 3.12 (`backend/`), який керує 9 TTS-рушіями, STT (Whisper/Parakeet), Qwen3 LLM, `pedalboard`, дубляжем, OpenAI-сумісним API й FastMCP-сервером.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/main.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/main.rs</a></td><td>Точка входу десктоп-додатка Tauri (Rust), що ініціалізує нативний рантайм</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/lib.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/lib.rs</a></td><td>Ядро Tauri-оболонки з глобальними хоткеями, автопастою, аудіозахопленням і запуском FastAPI-сайдкара</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/main.tsx" target="_blank" rel="noreferrer">app/src/main.tsx</a></td><td>Точка входу спільного React-інтерфейсу Voicebox</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/App.tsx" target="_blank" rel="noreferrer">app/src/App.tsx</a></td><td>Кореневий компонент робочих вкладок (Voices, Stories, Captures, Effects, Dubbing, Server/MCP)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/web/src/main.tsx" target="_blank" rel="noreferrer">web/src/main.tsx</a></td><td>Браузерна точка входу UI із веб-адаптерами платформи</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/main.py" target="_blank" rel="noreferrer">backend/main.py</a></td><td>Точка входу FastAPI-сервера (`:17493`) із REST API, SSE та MCP</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/app.py" target="_blank" rel="noreferrer">backend/app.py</a></td><td>Ініціалізація додатку, маршрутів, конфігурації AMD ROCm і життєвого циклу сервісів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/mcp_server/server.py" target="_blank" rel="noreferrer">backend/mcp_server/server.py</a></td><td>FastMCP-сервер на `/mcp` (Streamable HTTP) та базова обв&#39;язка для `voicebox-mcp` stdio</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Tauri Native Desktop Shell &amp; OS Input/Overlay Shim</strong>
+              <p style="margin-top:6px">Перехоплює глобальні хоткеї, захоплює мікрофон і системний звук, перевіряє права Accessibility та вставляє текст у фокус</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/Cargo.toml" target="_blank" rel="noreferrer">tauri/src-tauri/Cargo.toml</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/main.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/main.rs</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/lib.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/lib.rs</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/hotkey_monitor.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/hotkey_monitor.rs</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/accessibility.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/accessibility.rs</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/clipboard.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/clipboard.rs</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/speak_monitor.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/speak_monitor.rs</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/mic_capture.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/mic_capture.rs</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/audio_capture/mod.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/audio_capture/mod.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Shared React/TypeScript UI &amp; Web Target (app/, web/)</strong>
+              <p style="margin-top:6px">Забезпечує студійний інтерфейс профілів, мультиканального редактора Stories, Captures, ефектів, дубляжу та налаштувань MCP</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/package.json" target="_blank" rel="noreferrer">package.json</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/main.tsx" target="_blank" rel="noreferrer">app/src/main.tsx</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/App.tsx" target="_blank" rel="noreferrer">app/src/App.tsx</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/components/CapturePill/CapturePill.tsx" target="_blank" rel="noreferrer">app/src/components/CapturePill/CapturePill.tsx</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/components/CapturesTab/CapturesTab.tsx" target="_blank" rel="noreferrer">app/src/components/CapturesTab/CapturesTab.tsx</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/components/StoriesTab/StoriesTab.tsx" target="_blank" rel="noreferrer">app/src/components/StoriesTab/StoriesTab.tsx</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/components/Effects/EffectsChainEditor.tsx" target="_blank" rel="noreferrer">app/src/components/Effects/EffectsChainEditor.tsx</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/components/DubbingTab/DubbingTab.tsx" target="_blank" rel="noreferrer">app/src/components/DubbingTab/DubbingTab.tsx</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/components/ServerTab/MCPPage.tsx" target="_blank" rel="noreferrer">app/src/components/ServerTab/MCPPage.tsx</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/web/src/main.tsx" target="_blank" rel="noreferrer">web/src/main.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>FastAPI Backend, SQLite &amp; Async Task Queue</strong>
+              <p style="margin-top:6px">Надає REST API, OpenAI-сумісні маршрути, SSE-прогрес, керування профілями й серійну чергу задач без блокування UI</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/pyproject.toml" target="_blank" rel="noreferrer">backend/pyproject.toml</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/main.py" target="_blank" rel="noreferrer">backend/main.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/app.py" target="_blank" rel="noreferrer">backend/app.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/config.py" target="_blank" rel="noreferrer">backend/config.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/database/models.py" target="_blank" rel="noreferrer">backend/database/models.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/routes/generations.py" target="_blank" rel="noreferrer">backend/routes/generations.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/routes/profiles.py" target="_blank" rel="noreferrer">backend/routes/profiles.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/routes/openai_compat.py" target="_blank" rel="noreferrer">backend/routes/openai_compat.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/generation.py" target="_blank" rel="noreferrer">backend/services/generation.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/task_queue.py" target="_blank" rel="noreferrer">backend/services/task_queue.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Multi-Engine TTS, STT &amp; Local LLM Runtime</strong>
+              <p style="margin-top:6px">Виконує 9 TTS-рушіїв, Whisper/Parakeet STT та Qwen3 LLM (чи зовнішній OpenAI API) поверх MLX, CUDA, ROCm або CPU</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/base.py" target="_blank" rel="noreferrer">backend/backends/base.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/mlx_backend.py" target="_blank" rel="noreferrer">backend/backends/mlx_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/pytorch_backend.py" target="_blank" rel="noreferrer">backend/backends/pytorch_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/qwen_custom_voice_backend.py" target="_blank" rel="noreferrer">backend/backends/qwen_custom_voice_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/qwen_voice_design_backend.py" target="_blank" rel="noreferrer">backend/backends/qwen_voice_design_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/chatterbox_turbo_backend.py" target="_blank" rel="noreferrer">backend/backends/chatterbox_turbo_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/kokoro_backend.py" target="_blank" rel="noreferrer">backend/backends/kokoro_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/parakeet_backend.py" target="_blank" rel="noreferrer">backend/backends/parakeet_backend.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/stt_router.py" target="_blank" rel="noreferrer">backend/backends/stt_router.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/qwen_llm_backend.py" target="_blank" rel="noreferrer">backend/backends/qwen_llm_backend.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Effects, Stories, Dubbing &amp; FastMCP Agent Server</strong>
+              <p style="margin-top:6px">Обробляє звук через `pedalboard`, експортує M4B/MP3, дублює відео й надає агентам інструменти `voicebox_speak` та ін.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/effects.py" target="_blank" rel="noreferrer">backend/services/effects.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/stories.py" target="_blank" rel="noreferrer">backend/services/stories.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/personality.py" target="_blank" rel="noreferrer">backend/services/personality.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/refinement.py" target="_blank" rel="noreferrer">backend/services/refinement.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/dub/pipeline.py" target="_blank" rel="noreferrer">backend/services/dub/pipeline.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/mcp_server/server.py" target="_blank" rel="noreferrer">backend/mcp_server/server.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/mcp_server/tools.py" target="_blank" rel="noreferrer">backend/mcp_server/tools.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/mcp_server/agent_tools.py" target="_blank" rel="noreferrer">backend/mcp_server/agent_tools.py</a><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/mcp_server/dub_tools.py" target="_blank" rel="noreferrer">backend/mcp_server/dub_tools.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Десктоп-оболонка Tauri (`tauri/src-tauri/src/lib.rs`) запускає локальний FastAPI-сервер (`backend/main.py` на `:17493`) і підключає фронтенд `app/src/App.tsx`.</li>
+            <li>2. Під час глобального диктування `hotkey_monitor.rs` і `mic_capture.rs` записують аудіо, `stt_router.py` транскрибує його через Whisper або Parakeet TDT, опціональна LLM (`refinement.py`) прибирає паузи, запис зберігається в Captures, а `clipboard.rs` / `accessibility.rs` вставляє текст у фокус.</li>
+            <li>3. При генерації мовлення (з UI, `POST /v1/audio/speech` або від AI-агента через `backend/mcp_server/server.py` / `POST /speak`) `personality.py` за потреби перефразує текст у стилі профілю, а `task_queue.py` розбиває довгі тексти до 50K символів із кросфейдом.</li>
+            <li>4. Обраний із 9 бекендів (`base.py` → MLX на Apple Silicon або PyTorch CUDA/ROCm/CPU) синтезує мовлення й зберігає оригінал і метадані походження в SQLite (`models.py`).</li>
+            <li>5. Далі аудіо може пройти крізь ланцюжок ефектів `pedalboard` (`services/effects.py`), потрапити на доріжки редактора Stories/M4B чи конвеєра дубляжу (`dub/pipeline.py`) або відтворитися з появою оверлею `CapturePill` (`speak_monitor.rs`).</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Документація v0.7: таблиця 9 TTS-рушіїв, STT, MCP, REST API, GPU-матриця та ліцензії ваг моделей</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Кореневий маніфест воркспейсів Bun (`app`, `tauri`, `web`) зі скриптами білду, Biome та typecheck</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/justfile" target="_blank" rel="noreferrer">justfile</a></td><td>Автоматизація налаштування Python 3.12 оточення з автодетектом CUDA/ROCm/MLX, розробки та релізної збірки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/pyproject.toml" target="_blank" rel="noreferrer">backend/pyproject.toml</a></td><td>Конфігурація Python 3.12 бекенду `voicebox-backend`, лінтера Ruff і тестів pytest</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/main.py" target="_blank" rel="noreferrer">backend/main.py</a></td><td>Точка входу FastAPI-сервера із REST/OpenAI API, SSE та вмонтованим FastMCP</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/backends/base.py" target="_blank" rel="noreferrer">backend/backends/base.py</a></td><td>Абстрактний протокол підключення незалежних TTS- і STT-рушіїв</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/task_queue.py" target="_blank" rel="noreferrer">backend/services/task_queue.py</a></td><td>Серійна черга генерації без блокування UI із SSE-прогресом і відновленням завислих задач</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/effects.py" target="_blank" rel="noreferrer">backend/services/effects.py</a></td><td>Конвеєр 8 аудіоефектів на Spotify `pedalboard` із пресетами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/services/dub/pipeline.py" target="_blank" rel="noreferrer">backend/services/dub/pipeline.py</a></td><td>Конвеєр дубляжу відео: сепарація, транскрипція, переклад, синхронізація та зведення</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/mcp_server/server.py" target="_blank" rel="noreferrer">backend/mcp_server/server.py</a></td><td>Вбудований FastMCP-сервер із інструментами `voicebox_speak`, `voicebox_transcribe`, `voicebox_list_captures` і `voicebox_list_profiles`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/backend/routes/openai_compat.py" target="_blank" rel="noreferrer">backend/routes/openai_compat.py</a></td><td>OpenAI-сумісні ендпоінти `POST /v1/audio/speech` та `GET /v1/models`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/tauri/src-tauri/src/lib.rs" target="_blank" rel="noreferrer">tauri/src-tauri/src/lib.rs</a></td><td>Rust-бекенд Tauri: сайдкар-сервер, системні хоткеї, захоплення аудіо, монітор мовлення й автопаста</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/App.tsx" target="_blank" rel="noreferrer">app/src/App.tsx</a></td><td>Кореневий компонент спільного React/TypeScript інтерфейсу студії</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/components/CapturePill/CapturePill.tsx" target="_blank" rel="noreferrer">app/src/components/CapturePill/CapturePill.tsx</a></td><td>Двонаправлений плаваючий оверлей для диктування й озвучення AI-агентами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/app/src/components/StoriesTab/StoriesTab.tsx" target="_blank" rel="noreferrer">app/src/components/StoriesTab/StoriesTab.tsx</a></td><td>Мультитрековий редактор історій, подкастів і аудіокниг (M4B/MP3)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/jamiepine/voicebox/blob/86bfe46b311c7f88c10aa835c112569a4d06e0de/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a></td><td>Конфігурація Docker Compose для розгортання сервера Voicebox</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python 3.12 + FastAPI + SQLite (API, 9 TTS-рушіїв, STT, дубляж)</span> <span class="badge badge-accent" style="margin:2px">Tauri + Rust (нативний десктоп, глобальні хоткеї, Accessibility/clipboard, системний захват аудіо)</span> <span class="badge badge-accent" style="margin:2px">React + TypeScript + Tailwind CSS 4 + Zustand + React Query + WaveSurfer.js</span> <span class="badge badge-accent" style="margin:2px">MLX (Apple Silicon Metal) та PyTorch (CUDA / ROCm / XPU / CPU)</span> <span class="badge badge-accent" style="margin:2px">Spotify Pedalboard + librosa + FFmpeg (ефекти, M4B/MP3, дубляж)</span> <span class="badge badge-accent" style="margin:2px">FastMCP (Streamable HTTP `/mcp` + stdio `voicebox-mcp`)</span> <span class="badge badge-accent" style="margin:2px">Docker / Docker Compose (CUDA та ROCm)</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python 3.12 (&gt;=3.12,&lt;3.13)</code> <code>Rust (Tauri)</code> <code>Bun &gt;=1.0</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pip</code> <code>Bun</code> <code>Cargo</code> <code>just</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Локальні MLX / PyTorch (CUDA, ROCm, CPU) та ONNX Runtime</span> <span class="badge badge-sky" style="margin:2px">SQLite (локальна БД профілів, генерацій, Captures, Stories)</span> <span class="badge badge-sky" style="margin:2px">Зовнішній OpenAI-сумісний LLM-ендпоінт (опційно BYO LLM)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>VOICEBOX_MODELS_DIR</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>VOICEBOX_CLIENT_ID</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>VOICEBOX_ROCM_VERSION</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: jamiepine/voicebox (main @ 86bfe46)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

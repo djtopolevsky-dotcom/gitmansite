@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3b1b/manim — опис функцій і архітектури</title>
+  <meta name="description" content="Оригінальний Python-рушій Гранта Сандерсона (3Blue1Brown) для програмування пояснювальних математичних відео з WebGPU/WGSL-рендерингом та інтерактивним IPython-середовищем." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="3b1b/manim — опис функцій і архітектури" />
+  <meta property="og:description" content="Оригінальний Python-рушій Гранта Сандерсона (3Blue1Brown) для програмування пояснювальних математичних відео з WebGPU/WGSL-рендерингом та інтерактивним IPython-середовищем." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/3b1b-manim/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/3b1b-manim/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="3b1b/manim — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Оригінальний Python-рушій Гранта Сандерсона (3Blue1Brown) для програмування пояснювальних математичних відео з WebGPU/WGSL-рендерингом та інтерактивним IPython-середовищем." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="video">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Відео</span><span class="eyebrow" style="margin:0">Програмний GPU-рушій математичних анімацій та пояснювальних відео (ManimGL)</span></div>
+      <h1>3b1b/manim</h1>
+      <p class="lead">Оригінальний Python-рушій Гранта Сандерсона (3Blue1Brown) для програмування пояснювальних математичних відео з WebGPU/WGSL-рендерингом та інтерактивним IPython-середовищем.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Animation engine for explanatory math videos</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 97 766</span>
+        <span class="badge">Гілка: master @ fafa083</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/3b1b/manim" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>ManimGL (v1.7.2) поєднує декларативний Python API для математичних сцен, Mobject-геометрії та анімацій із сучасним GPU-конвеєром на базі wgpu і WGSL-шейдерів, що замінив старіший OpenGL-стек. Користувач може рендерити відео напряму через FFmpeg у MP4/PNG, експортувати векторні об&#39;єкти у SVG або працювати наживо у вікні GLFW/RenderCanvas із вбудованою IPython-консоллю (self.embed()) та прямим маніпулюванням об&#39;єктами в InteractiveScene. Репозиторій є авторською гілкою 3Blue1Brown, окремою від спільнотного форку Manim Community Edition.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Викладачі математики, фізики та інформатики</li>
+            <li>Автори науково-популярних відео у стилі 3Blue1Brown</li>
+            <li>Інженери візуалізації даних та 3D-математичних моделей</li>
+            <li>Дослідники, що створюють відтворювані ілюстрації й презентації</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#manimgl</span><span class="tag">#python</span><span class="tag">#webgpu</span><span class="tag">#wgsl</span><span class="tag">#math-animation</span><span class="tag">#latex</span><span class="tag">#3d-visualization</span><span class="tag">#ffmpeg</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">WebGPU (wgpu) та WGSL-рендерер із батчингом і Render Bundles</h3>
+              </div>
+              <p>Апаратно-прискорений конвеєр рендерингу на базі wgpu і WGSL-шейдерів із групуванням сумісних викликів малювання та кешуванням команд у GPU Render Bundle.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Renderer розділяє кожен кадр на два проходи: спершу записує буфери й уніформи всіх Mobject у SharedBuffer, а потім виконує команди через Gpu і RenderPass. Сусідні об&#39;єкти одного типу об&#39;єднуються у спільні draw-run-и (camera.draw_together), а незмінна послідовність команд через FRAMES_BEFORE_BUNDLING = 2 кадри компілюється в один Render Bundle (Bundling).</div>
+              <ul class="clean-list">
+                <li>Використовує WebGPU API (wgpu) і WGSL замість застарілого OpenGL</li>
+                <li>Батчинг однотипних об&#39;єктів: сторінка суцільного тексту малюється одним run</li>
+                <li>Автоматичне перевикористання Render Bundle при русі камери чи зсувах об&#39;єктів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/renderer/gpu.py" target="_blank" rel="noreferrer">manimlib/renderer/gpu.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/renderer/renderer.py" target="_blank" rel="noreferrer">manimlib/renderer/renderer.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/renderer/pipeline.py" target="_blank" rel="noreferrer">manimlib/renderer/pipeline.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/renderer/drawing.py" target="_blank" rel="noreferrer">manimlib/renderer/drawing.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/renderer/material.py" target="_blank" rel="noreferrer">manimlib/renderer/material.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/renderer/shader_source.py" target="_blank" rel="noreferrer">manimlib/renderer/shader_source.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/shaders/fill.wgsl" target="_blank" rel="noreferrer">manimlib/shaders/fill.wgsl</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/shaders/stroke.wgsl" target="_blank" rel="noreferrer">manimlib/shaders/stroke.wgsl</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/shaders/surface.wgsl" target="_blank" rel="noreferrer">manimlib/shaders/surface.wgsl</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/shaders/textured_surface.wgsl" target="_blank" rel="noreferrer">manimlib/shaders/textured_surface.wgsl</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Інтерактивна розробка сцен (InteractiveSceneEmbed + InteractiveScene)</h3>
+              </div>
+              <p>Поєднання живого вікна перегляду з вбудованою IPython-консоллю self.embed() і візуальним редагуванням об&#39;єктів мишею та гарячими клавішами прямо на сцені.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> InteractiveSceneEmbed відкриває IPython-сесію в локальному контексті сцени й підключає pt_inputhooks для фонового перемальовування вікна GLFW/RenderCanvas зі збереженням FPS. У InteractiveScene події клавіатури й миші через EventDispatcher дозволяють виділяти об&#39;єкти (Ctrl), перетягувати їх (g/h/v), змінювати розмір (t) і вставляти LaTeX/Text через буфер обміну (pyperclip), а reload перезавантажує сцену через KillEmbedded.</div>
+              <ul class="clean-list">
+                <li>Вбудовані шорткати в IPython: play, wait, add, remove, save_state, undo, redo, checkpoint_paste, reload</li>
+                <li>Асинхронне автоперезавантаження модуля сцени без перезапуску вікна</li>
+                <li>Кросплатформне вікно на rendercanvas.glfw.RenderCanvas із мапінгом браузерних клавіш</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/scene/scene_embed.py" target="_blank" rel="noreferrer">manimlib/scene/scene_embed.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/scene/interactive_scene.py" target="_blank" rel="noreferrer">manimlib/scene/interactive_scene.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/window.py" target="_blank" rel="noreferrer">manimlib/window.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/event_handler/event_dispatcher.py" target="_blank" rel="noreferrer">manimlib/event_handler/event_dispatcher.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/module_loader.py" target="_blank" rel="noreferrer">manimlib/module_loader.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Математична та візуальна система Mobject (2D, 3D, фрактали, поля)</h3>
+              </div>
+              <p>Багаторівнева ієрархія об&#39;єктів сцени для векторних кривих Безьє, 3D-поверхонь, хмар точок, координатних систем, векторних полів і GPU-фракталів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Базовий Mobject керує ієрархією нащадків, трансформаціями та точковими даними; VMobject працює з кубічними/квадратичними кривими Безьє та підтримує булеві операції через skia-pathops. Для 3D використовуються параметричні поверхні Surface, ізоповерхні (isosurfaces) та меші (trimesh, pywavefront), а фрактали Мандельброта й Ньютона обчислюються безпосередньо у WGSL-шейдерах.</div>
+              <ul class="clean-list">
+                <li>Точні векторні булеві операції (об&#39;єднання, перетин, різниця) на базі Skia PathOps</li>
+                <li>Шейдерні фрактали Мандельброта й Ньютона в реальному часі</li>
+                <li>ValueTracker і інтерактивні віджети для параметричної прив&#39;язки графіків</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/mobject.py" target="_blank" rel="noreferrer">manimlib/mobject/mobject.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/types/vectorized_mobject.py" target="_blank" rel="noreferrer">manimlib/mobject/types/vectorized_mobject.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/types/surface.py" target="_blank" rel="noreferrer">manimlib/mobject/types/surface.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/types/dot_cloud.py" target="_blank" rel="noreferrer">manimlib/mobject/types/dot_cloud.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/three_dimensions.py" target="_blank" rel="noreferrer">manimlib/mobject/three_dimensions.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/coordinate_systems.py" target="_blank" rel="noreferrer">manimlib/mobject/coordinate_systems.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/vector_field.py" target="_blank" rel="noreferrer">manimlib/mobject/vector_field.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/boolean_ops.py" target="_blank" rel="noreferrer">manimlib/mobject/boolean_ops.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/fractals.py" target="_blank" rel="noreferrer">manimlib/mobject/fractals.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/interactive.py" target="_blank" rel="noreferrer">manimlib/mobject/interactive.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/value_tracker.py" target="_blank" rel="noreferrer">manimlib/mobject/value_tracker.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/utils/bezier.py" target="_blank" rel="noreferrer">manimlib/utils/bezier.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/shaders/mandelbrot_fractal.wgsl" target="_blank" rel="noreferrer">manimlib/shaders/mandelbrot_fractal.wgsl</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/shaders/newton_fractal.wgsl" target="_blank" rel="noreferrer">manimlib/shaders/newton_fractal.wgsl</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Типографіка LaTeX, Pango, SVG та медіа-об&#39;єкти</h3>
+              </div>
+              <p>Компіляція математичних формул у векторні шляхи, системний рендеринг тексту через Pango, імпорт/експорт SVG і підтримка растрових зображень та відео.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Tex компілює шаблони з tex_templates.yml за допомогою LaTeX і dvisvgm у SVG із дисковим кешуванням (diskcache), після чого svgelements перетворює контури на VMobject. Text використовує manimpango для багатого текстового форматування, ImageMobject і VideoMobject декодують медіа через Pillow і PyAV у WGSL-текстури, а vmobject_to_svg експортує сцени назад у валідний SVG.</div>
+              <ul class="clean-list">
+                <li>Кешування скомпільованих LaTeX-формул скорочує час повторних запусків</li>
+                <li>Підтримка ізольованих підрядків у формулах для посимвольного морфінгу</li>
+                <li>Двосторонній векторний потік: імпорт SVG-контурів і експорт через vmobject_to_svg</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/svg/tex_mobject.py" target="_blank" rel="noreferrer">manimlib/mobject/svg/tex_mobject.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/svg/text_mobject.py" target="_blank" rel="noreferrer">manimlib/mobject/svg/text_mobject.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/svg/svg_mobject.py" target="_blank" rel="noreferrer">manimlib/mobject/svg/svg_mobject.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/utils/tex_file_writing.py" target="_blank" rel="noreferrer">manimlib/utils/tex_file_writing.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/tex_templates.yml" target="_blank" rel="noreferrer">manimlib/tex_templates.yml</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/utils/svg_export.py" target="_blank" rel="noreferrer">manimlib/utils/svg_export.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/types/image_mobject.py" target="_blank" rel="noreferrer">manimlib/mobject/types/image_mobject.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/types/video_mobject.py" target="_blank" rel="noreferrer">manimlib/mobject/types/video_mobject.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/shaders/video.wgsl" target="_blank" rel="noreferrer">manimlib/shaders/video.wgsl</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Декларативний рушій анімацій, морфінгу та updater-ів</h3>
+              </div>
+              <p>Уніфікована система інтерполяції станів об&#39;єктів у часі з підтримкою структурного зіставлення частин формул, груп анімацій і покадрових updater-ів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Кожен виклик scene.play() ініціалізує цикл Animation.interpolate(alpha), де параметр прогресу перетворюється через криві темпу (rate_functions). Модулі transform та transform_matching_parts порівнюють піддерева або окремі символи LaTeX для плавного перетікання, AnimationGroup/Succession керують таймінгом, а updater-и оновлюють залежні об&#39;єкти на кожному кадрі.</div>
+              <ul class="clean-list">
+                <li>TransformMatchingTex та TransformMatchingShapes для наочних алгебраїчних перетворень</li>
+                <li>Гнучка композиція послідовних, паралельних і зсунутих у часі (LaggedStart) анімацій</li>
+                <li>Неперервні updater-и для зв&#39;язування графіків, дотичних і числових міток</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/animation/animation.py" target="_blank" rel="noreferrer">manimlib/animation/animation.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/animation/transform.py" target="_blank" rel="noreferrer">manimlib/animation/transform.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/animation/transform_matching_parts.py" target="_blank" rel="noreferrer">manimlib/animation/transform_matching_parts.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/animation/creation.py" target="_blank" rel="noreferrer">manimlib/animation/creation.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/animation/composition.py" target="_blank" rel="noreferrer">manimlib/animation/composition.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/animation/update.py" target="_blank" rel="noreferrer">manimlib/animation/update.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/utils/rate_functions.py" target="_blank" rel="noreferrer">manimlib/utils/rate_functions.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Конвеєр запису відео, аудіо та візуального тестування</h3>
+              </div>
+              <p>Експорт відрендерених кадрів у MP4/PNG через FFmpeg, мікшування звукової доріжки, ієрархічне налаштування YAML і регресійна перевірка рендеру.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Camera та CameraFrame формують матрицю проєкції й передають FrameStream до SceneFileWriter, який подає піксельні буфери у процес ffmpeg (за замовчуванням libx264, yuv420p з налаштуваннями crf, saturation, gamma) і додає звукові фрагменти через pydub. Параметри конфігурації наслідуються з default_config.yml, а tests/render_compare.py звіряє еталонні сцени з tests/scenes.py.</div>
+              <ul class="clean-list">
+                <li>Прямий стрімінг кадрів із GPU у FFmpeg без проміжних файлів зображень</li>
+                <li>Опція subdivide_output для окремого рендеру фрагментів відео за кожним play()</li>
+                <li>Вбудоване порівняння рендерів у tests/ для контролю якості змін у шейдерах</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/scene/scene_file_writer.py" target="_blank" rel="noreferrer">manimlib/scene/scene_file_writer.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/camera/camera.py" target="_blank" rel="noreferrer">manimlib/camera/camera.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/camera/camera_frame.py" target="_blank" rel="noreferrer">manimlib/camera/camera_frame.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/config.py" target="_blank" rel="noreferrer">manimlib/config.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/default_config.yml" target="_blank" rel="noreferrer">manimlib/default_config.yml</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/tests/render_compare.py" target="_blank" rel="noreferrer">tests/render_compare.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/tests/scenes.py" target="_blank" rel="noreferrer">tests/scenes.py</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Архітектура ManimGL побудована навколо життєвого циклу Scene, яка утримує список Mobject-об&#39;єктів, оновлює їх через Animation та updater-и на кожному тіку кадру і передає на Camera. Camera проєктує стан через CameraFrame і викликає Renderer: той синхронізує геометричні та матеріал-дані в SharedBuffer і виконує WGSL-шейдери на GPU через wgpu. Залежно від CLI-прапорців, результат виводиться в реальному часі у вікно GLFW (RenderCanvas) з опційною IPython-оболонкою InteractiveSceneEmbed або стрімиться через SceneFileWriter у FFmpeg.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/__main__.py" target="_blank" rel="noreferrer">manimlib/__main__.py</a></td><td>Головна CLI-точка входу (команди manimgl і manim-render): парсинг аргументів, очищення кешу, створення Window та цикл перезапуску run_scenes().</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/extract_scene.py" target="_blank" rel="noreferrer">manimlib/extract_scene.py</a></td><td>Динамічний імпорт файлу користувача, пошук підкласів Scene та інтерактивний вибір сцени, якщо їх декілька.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/example_scenes.py" target="_blank" rel="noreferrer">example_scenes.py</a></td><td>Готовий набір демонстраційних сцен (OpeningManimExample, TexTransformExample, SurfaceExample тощо) для швидкого старту.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>CLI, конфігурація та завантаження модулів</strong>
+              <p style="margin-top:6px">Парсинг аргументів командного рядка, злиття default_config.yml з custom_config.yml, завантаження й перезавантаження сцен користувача.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/__main__.py" target="_blank" rel="noreferrer">manimlib/__main__.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/config.py" target="_blank" rel="noreferrer">manimlib/config.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/default_config.yml" target="_blank" rel="noreferrer">manimlib/default_config.yml</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/extract_scene.py" target="_blank" rel="noreferrer">manimlib/extract_scene.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/module_loader.py" target="_blank" rel="noreferrer">manimlib/module_loader.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Сцени, вікно та інтерактивність</strong>
+              <p style="margin-top:6px">Управління таймлайном анімацій, подіями клавіатури/миші, вбудованою IPython-консоллю та записом відеофайлів.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/scene/scene.py" target="_blank" rel="noreferrer">manimlib/scene/scene.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/scene/interactive_scene.py" target="_blank" rel="noreferrer">manimlib/scene/interactive_scene.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/scene/scene_embed.py" target="_blank" rel="noreferrer">manimlib/scene/scene_embed.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/scene/scene_file_writer.py" target="_blank" rel="noreferrer">manimlib/scene/scene_file_writer.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/window.py" target="_blank" rel="noreferrer">manimlib/window.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/event_handler/event_dispatcher.py" target="_blank" rel="noreferrer">manimlib/event_handler/event_dispatcher.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Математичні об&#39;єкти та типографіка (Mobject)</strong>
+              <p style="margin-top:6px">Побудова та перетворення векторних кривих Безьє, 3D-поверхонь, хмар точок, координатних осей, фракталів, формул LaTeX, тексту та медіа.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/mobject.py" target="_blank" rel="noreferrer">manimlib/mobject/mobject.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/types/vectorized_mobject.py" target="_blank" rel="noreferrer">manimlib/mobject/types/vectorized_mobject.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/types/surface.py" target="_blank" rel="noreferrer">manimlib/mobject/types/surface.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/three_dimensions.py" target="_blank" rel="noreferrer">manimlib/mobject/three_dimensions.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/svg/tex_mobject.py" target="_blank" rel="noreferrer">manimlib/mobject/svg/tex_mobject.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/svg/text_mobject.py" target="_blank" rel="noreferrer">manimlib/mobject/svg/text_mobject.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/fractals.py" target="_blank" rel="noreferrer">manimlib/mobject/fractals.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Анімації та математичні утиліти</strong>
+              <p style="margin-top:6px">Інтерполяція властивостей і геометрії Mobject, групування переходів, updater-и, криві Безьє та темпові функції.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/animation/animation.py" target="_blank" rel="noreferrer">manimlib/animation/animation.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/animation/transform.py" target="_blank" rel="noreferrer">manimlib/animation/transform.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/animation/transform_matching_parts.py" target="_blank" rel="noreferrer">manimlib/animation/transform_matching_parts.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/animation/composition.py" target="_blank" rel="noreferrer">manimlib/animation/composition.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/animation/update.py" target="_blank" rel="noreferrer">manimlib/animation/update.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/utils/bezier.py" target="_blank" rel="noreferrer">manimlib/utils/bezier.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/utils/rate_functions.py" target="_blank" rel="noreferrer">manimlib/utils/rate_functions.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Камера, WebGPU-рендерер і WGSL-шейдери</strong>
+              <p style="margin-top:6px">Проєктування сцени, групування draw-викликів у Render Bundle, керування текстурами й буферами на wgpu та виконання WGSL-шейдерів.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/camera/camera.py" target="_blank" rel="noreferrer">manimlib/camera/camera.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/camera/camera_frame.py" target="_blank" rel="noreferrer">manimlib/camera/camera_frame.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/renderer/renderer.py" target="_blank" rel="noreferrer">manimlib/renderer/renderer.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/renderer/gpu.py" target="_blank" rel="noreferrer">manimlib/renderer/gpu.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/renderer/pipeline.py" target="_blank" rel="noreferrer">manimlib/renderer/pipeline.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/renderer/material.py" target="_blank" rel="noreferrer">manimlib/renderer/material.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/renderer/shader_source.py" target="_blank" rel="noreferrer">manimlib/renderer/shader_source.py</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/shaders/fill.wgsl" target="_blank" rel="noreferrer">manimlib/shaders/fill.wgsl</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/shaders/stroke.wgsl" target="_blank" rel="noreferrer">manimlib/shaders/stroke.wgsl</a><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/shaders/surface.wgsl" target="_blank" rel="noreferrer">manimlib/shaders/surface.wgsl</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач запускає `manimgl &lt;file.py&gt; &lt;SceneName&gt;`; `manimlib/__main__.py` зчитує `default_config.yml`, CLI-прапорці та відкриває вікно `Window` (за потреби).</li>
+            <li>2. `extract_scene.py` імпортує модуль і створює екземпляр `Scene` (або `InteractiveScene`), який у `construct()` будує дерево `Mobject` і викликає `play()`, `wait()` або `embed()`.</li>
+            <li>3. Для текстових і математичних об&#39;єктів `Tex`/`Text` компілюють LaTeX через `dvisvgm` або Pango у векторні шляхи Безьє `VMobject` із кешуванням на диску.</li>
+            <li>4. На кожному кроці анімації `Scene` просуває `Animation.interpolate(alpha)` і updater-и, оновлюючи точки, кольори та 3D-атрибути об&#39;єктів у пам&#39;яті NumPy.</li>
+            <li>5. `Camera` передає список видимих `Mobject` до `Renderer.draw()`, який формує батчі (`Drawing`), записує вершини й уніформи у `SharedBuffer` та запускає WGSL-пайплайни (або реплеїть `RenderBundle`) на `Gpu` (`wgpu`).</li>
+            <li>6. Зображення виводиться у вікно `RenderCanvas`/`GLFW` для живого перегляду та IPython-інтерактиву або читається через `FrameStream` і кодується `SceneFileWriter` у відеофайл через `ffmpeg`.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Офіційний опис ManimGL, інструкції зі встановлення залежностей (FFmpeg, LaTeX, dvisvgm), приклади CLI-команд і розмежування з ManimCE.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/setup.cfg" target="_blank" rel="noreferrer">setup.cfg</a></td><td>Метадані пакета `manimgl` v1.7.2, вимоги Python &gt;= 3.10, перелік залежностей і CLI entry points (`manimgl`, `manim-render`).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/__main__.py" target="_blank" rel="noreferrer">manimlib/__main__.py</a></td><td>CLI-диспетчер запуску сцен, керування вікном та автоматичного перезапуску при `reload_scene()` з IPython.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/default_config.yml" target="_blank" rel="noreferrer">manimlib/default_config.yml</a></td><td>Базова YAML-конфігурація директорій, кешу, параметрів вікна, камери (FPS, роздільна здатність, `bundle_draws`, `draw_together`) і FFmpeg.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/scene/scene.py" target="_blank" rel="noreferrer">manimlib/scene/scene.py</a></td><td>Ядро `Scene`: таймлайн, відтворення анімацій, керування станами (`save_state`, `undo`, `redo`) та генерація кадрів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/scene/interactive_scene.py" target="_blank" rel="noreferrer">manimlib/scene/interactive_scene.py</a></td><td>Розширена сцена для виділення, переміщення, масштабування й копіювання Mobject прямо на полотні.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/scene/scene_embed.py" target="_blank" rel="noreferrer">manimlib/scene/scene_embed.py</a></td><td>Інтеграція інтерактивної консолі `IPython` (`self.embed()`) із неблокуючим оновленням вікна та перезапуском сцен.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/renderer/gpu.py" target="_blank" rel="noreferrer">manimlib/renderer/gpu.py</a></td><td>Низькорівнева обгортка над WebGPU (`wgpu`): `Gpu`, `RenderPass`, блок кадрових уніформів, індексоване й неіндексоване малювання.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/renderer/renderer.py" target="_blank" rel="noreferrer">manimlib/renderer/renderer.py</a></td><td>Двопрохідний `Renderer` із механізмом `Bundling` і злиттям послідовних сумісних об&#39;єктів у спільні draw-run-и.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/scene/scene_file_writer.py" target="_blank" rel="noreferrer">manimlib/scene/scene_file_writer.py</a></td><td>Запис анімацій у відео через `ffmpeg`, збереження окремих PNG-кадрів і мікшування аудіодоріжок через `pydub`.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/manimlib/mobject/types/vectorized_mobject.py" target="_blank" rel="noreferrer">manimlib/mobject/types/vectorized_mobject.py</a></td><td>Реалізація `VMobject` на базі кривих Безьє — основа більшості 2D-фігур, графіків, тексту та формул у Manim.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/3b1b/manim/blob/fafa083a4fb274bba9cabde0b6e2f50ba6da0622/tests/render_compare.py" target="_blank" rel="noreferrer">tests/render_compare.py</a></td><td>Інструмент порівняння рендеру еталонних сцен для виявлення візуальних регресій.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">WebGPU (wgpu)</span> <span class="badge badge-accent" style="margin:2px">WGSL</span> <span class="badge badge-accent" style="margin:2px">GLFW</span> <span class="badge badge-accent" style="margin:2px">RenderCanvas</span> <span class="badge badge-accent" style="margin:2px">NumPy</span> <span class="badge badge-accent" style="margin:2px">SciPy</span> <span class="badge badge-accent" style="margin:2px">SymPy</span> <span class="badge badge-accent" style="margin:2px">IPython</span> <span class="badge badge-accent" style="margin:2px">ManimPango</span> <span class="badge badge-accent" style="margin:2px">Skia PathOps</span> <span class="badge badge-accent" style="margin:2px">Trimesh</span> <span class="badge badge-accent" style="margin:2px">Pillow</span> <span class="badge badge-accent" style="margin:2px">PyAV</span> <span class="badge badge-accent" style="margin:2px">PyDub</span> <span class="badge badge-accent" style="margin:2px">YAML</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python &gt;= 3.10 (3.10–3.13)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pip</code> <code>setuptools</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">FFmpeg (кодування відео та експорт MP4)</span> <span class="badge badge-sky" style="margin:2px">LaTeX / dvisvgm (локальна компіляція математичних формул)</span> <span class="badge badge-sky" style="margin:2px">WebGPU GPU-драйвер (Vulkan / Direct3D 12 / Metal)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: 3b1b/manim (master @ fafa083)</span>
+      <span>Останній коміт: 9 вер. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>
