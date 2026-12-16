@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>zainnoori/gitmanual — опис функцій і архітектури</title>
+  <meta name="description" content="Вебплатформа на Next.js 16 / React 19, Chrome/Firefox-розширення (MV3), REST API та MCP-сервер: генерує покроковий гайд і скрипти встановлення (`setup.sh` / `setup.ps1`) для будь-якого GitHub-репозиторію заміною `github.com` на `gitmanual.com` без клонування коду." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="zainnoori/gitmanual — опис функцій і архітектури" />
+  <meta property="og:description" content="Вебплатформа на Next.js 16 / React 19, Chrome/Firefox-розширення (MV3), REST API та MCP-сервер: генерує покроковий гайд і скрипти встановлення (`setup.sh` / `setup.ps1`) для будь-якого GitHub-репозиторію заміною `github.com` на `gitmanual.com` без клонування коду." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/zainnoori-gitmanual/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/zainnoori-gitmanual/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="zainnoori/gitmanual — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Вебплатформа на Next.js 16 / React 19, Chrome/Firefox-розширення (MV3), REST API та MCP-сервер: генерує покроковий гайд і скрипти встановлення (`setup.sh` / `setup.ps1`) для будь-якого GitHub-репозиторію заміною `github.com` на `gitmanual.com` без клонування коду." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ui-web">
+      <div class="passport-eyebrow"><span class="badge badge-cat">UI / Веб</span><span class="eyebrow" style="margin:0">Вебзастосунок Next.js, Chrome/Firefox розширення, REST API та MCP-сервер для генерації покрокових інструкцій і скриптів встановлення GitHub-репозиторіїв</span></div>
+      <h1>zainnoori/gitmanual</h1>
+      <p class="lead">Вебплатформа на Next.js 16 / React 19, Chrome/Firefox-розширення (MV3), REST API та MCP-сервер: генерує покроковий гайд і скрипти встановлення (`setup.sh` / `setup.ps1`) для будь-якого GitHub-репозиторію заміною `github.com` на `gitmanual.com` без клонування коду.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Generate a step-by-step setup guide for a GitHub repository. Paste the repo URL into GitManual or change github.com to gitmanual.com in the URL.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 345</span>
+        <span class="badge">Гілка: main @ cf7ed3e</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/zainnoori/gitmanual" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://gitmanual.com" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>zainnoori/gitmanual перетворює будь-який GitHub-репозиторій на зрозумілу інструкцію запуску під macOS, Windows або Linux до того, як розробник клонує проєкт. Замість повної передачі коду в LLM, рушій детерміновано вичитує через GitHub API ключові маніфести, версії рантаймів, Dockerfile, CI та `.env`-шаблони (`lib/pipeline.ts`, `lib/detect.ts`), перевіряє сумісність з ОС і процесором (`arm64`/`x64`) та будує виконувані скрипти `setup.sh` / `setup.ps1`. Платформа також включає Deep Inspection, AI-чат із Claude (`@anthropic-ai/sdk`), Streamable HTTP MCP-сервер (`app/mcp/route.ts`), JSON API `v1`, розширення браузера з бічною панеллю та кешування у SQLite / Turso (libSQL).</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники, які хочуть швидко оцінити вимоги репозиторію до ОС/CPU та отримати готові команди встановлення без клонування</li>
+            <li>Користувачі Claude Code, Cursor та інших MCP-клієнтів, які підключають `https://gitmanual.com/mcp` для точного сетапу репо</li>
+            <li>Мейнтейнери open-source проєктів, що додають у README інтерактивний бейдж `gitmanual.com/&lt;owner&gt;/&lt;repo&gt;/badge.svg`</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#nextjs</span><span class="tag">#typescript</span><span class="tag">#setup-guide</span><span class="tag">#github-api</span><span class="tag">#mcp</span><span class="tag">#chrome-extension</span><span class="tag">#sqlite</span><span class="tag">#turso</span><span class="tag">#anthropic-sdk</span><span class="tag">#developer-tools</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Детермінований аналізатор репозиторіїв через GitHub API без клонування</h3>
+              </div>
+              <p>Читає лише маніфести, версійні піни, README, Docker/CI-конфіги й `.env`-файли через GitHub API, розкладаючи стек і вимоги за прозорими правилами.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `lib/pipeline.ts` (`loadRepo` з версіонованою схемою `VERSION = 15`) через `lib/github.ts` отримує дерево файлів і завантажує селективні конфігураційні файли, оминаючи lockfile&#39;и. `lib/detect.ts` визначає стеки, рантайми, пакетні менеджери, сервіси, змінні оточення та складність (`Easy`/`Moderate`/`Involved`), а `lib/hardware.ts`, `lib/os.ts`, `lib/platform.ts`, `lib/install.ts` і `lib/guides.ts` нормалізують команди та вимоги під macOS, Windows і Linux.</div>
+              <ul class="clean-list">
+                <li>Жодного виконання чужого коду чи клонування репозиторію на сервер</li>
+                <li>Окреме правило виключень (`uninstall` та інструкції не для поточної ОС не потрапляють у кроки встановлення)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/pipeline.ts" target="_blank" rel="noreferrer">lib/pipeline.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/detect.ts" target="_blank" rel="noreferrer">lib/detect.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/github.ts" target="_blank" rel="noreferrer">lib/github.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/readme.ts" target="_blank" rel="noreferrer">lib/readme.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/os.ts" target="_blank" rel="noreferrer">lib/os.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/hardware.ts" target="_blank" rel="noreferrer">lib/hardware.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/platform.ts" target="_blank" rel="noreferrer">lib/platform.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/platforms.ts" target="_blank" rel="noreferrer">lib/platforms.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/install.ts" target="_blank" rel="noreferrer">lib/install.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/guides.ts" target="_blank" rel="noreferrer">lib/guides.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Веб-сторінки мануалів, перевірка пристрою та скрипти `setup.sh` / `setup.ps1`</h3>
+              </div>
+              <p>Миттєве відкриття інструкції через заміну `github.com -&gt; gitmanual.com`, вердикт сумісності (`Yes`/`Maybe`/`No`) та генерація безпечних скриптів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Динамічні маршрути App Router (`app/[owner]/[repo]/page.tsx` та `/[os]/page.tsx`) рендерять сторінку мануалу з бейджем сумісності (`badge.svg/route.ts`) й альтернативами (`alternatives`), якщо інструмент не підтримує поточну ОС (`lib/fit.ts`). `lib/script.ts` перетворює кроки на готовий `setup.sh` або `setup.ps1` (`app/[owner]/[repo]/setup/[file]/route.ts`), який зупиняється на першій помилці, пропускає вже встановлені утиліти (`PROVIDES` / `RUNTIME_BIN`) і виносить запуски серверів або заповнення плейсхолдерів у фінальні підказки.</div>
+              <ul class="clean-list">
+                <li>Примусове відсіювання long-running серверних команд із автоскрипту встановлення</li>
+                <li>Рекомендації альтернативних open-source проєктів, якщо цільовий софт несумісний із вашою ОС</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/script.ts" target="_blank" rel="noreferrer">lib/script.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/manual.ts" target="_blank" rel="noreferrer">lib/manual.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/fit.ts" target="_blank" rel="noreferrer">lib/fit.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/%5Bowner%5D/%5Brepo%5D/page.tsx" target="_blank" rel="noreferrer">app/[owner]/[repo]/page.tsx</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/%5Bowner%5D/%5Brepo%5D/%5Bos%5D/page.tsx" target="_blank" rel="noreferrer">app/[owner]/[repo]/[os]/page.tsx</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/%5Bowner%5D/%5Brepo%5D/setup/%5Bfile%5D/route.ts" target="_blank" rel="noreferrer">app/[owner]/[repo]/setup/[file]/route.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/%5Bowner%5D/%5Brepo%5D/badge.svg/route.ts" target="_blank" rel="noreferrer">app/[owner]/[repo]/badge.svg/route.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Streamable HTTP MCP-сервер і публічний JSON REST API (`v1` + OpenAPI)</h3>
+              </div>
+              <p>Підключення AI-асистентів без логіну через `/mcp` та програмний доступ до мануалів, пошуку й добірок через REST API.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `app/mcp/route.ts` реалізує безстановий Streamable HTTP MCP-сервер на базі `mcp-handler` і `zod` (маніфест у `server.json`) з інструментами `get_setup_manual`, `get_setup_script`, `search_repos` і `get_list` (підтримуючи `X-GitHub-Token` для приватних репо). Для розробників у `app/api/v1/` реалізовані ендпоїнти `manual`, `search`, `lists`, `alternatives` та специфікація `openapi.json`, захищені API-ключами (`lib/apikeys.ts`).</div>
+              <ul class="clean-list">
+                <li>Пряме підключення у Claude Code: `claude mcp add --transport http gitmanual https://gitmanual.com/mcp`</li>
+                <li>Інтерактивна консоль розробника `/developers` з генерацією ключів і перевіркою запитів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/mcp/route.ts" target="_blank" rel="noreferrer">app/mcp/route.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/server.json" target="_blank" rel="noreferrer">server.json</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/api/v1/manual/route.ts" target="_blank" rel="noreferrer">app/api/v1/manual/route.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/api/v1/search/route.ts" target="_blank" rel="noreferrer">app/api/v1/search/route.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/api/v1/lists/route.ts" target="_blank" rel="noreferrer">app/api/v1/lists/route.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/api/v1/alternatives/route.ts" target="_blank" rel="noreferrer">app/api/v1/alternatives/route.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/api/v1/openapi.json/route.ts" target="_blank" rel="noreferrer">app/api/v1/openapi.json/route.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/apikeys.ts" target="_blank" rel="noreferrer">lib/apikeys.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/catalog.ts" target="_blank" rel="noreferrer">lib/catalog.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Deep Inspection, AI-чат по файлах репо та приватні репозиторії</h3>
+              </div>
+              <p>Поглиблений аудит проєкту (приховані кроки, ліцензійні ризики, вразливості, секрети), контекстний Claude-чат і тимчасова обробка приватних репо.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль `lib/inspection/` (`index.ts`, `collect.ts`, `rules.ts`, `setup.ts`, `ai.ts`) збирає розширену телеметрію репозиторію (OpenSSF Scorecard, релізи, вразливі залежності, зобов&#39;язання ліцензії) і дозволяє Claude оскаржувати хибнопозитивні спрацювання з цитатами з файлів (`applyDisputes`). AI-чат (`lib/chat.ts`, `app/api/chat/route.ts`) відповідає лише за прочитаними файлами, а `app/api/private/route.ts` будує мануали для приватних репо у пам&#39;яті без збереження в БД чи передачі в AI.</div>
+              <ul class="clean-list">
+                <li>Спільне кешування Deep Inspection на 3 дні та прозоре розкриття недоступних джерел перевірки</li>
+                <li>Підтримка read-only GitHub Connect або власного токена для приватних репозиторіїв без збереження в каталозі</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/inspection/index.ts" target="_blank" rel="noreferrer">lib/inspection/index.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/inspection/collect.ts" target="_blank" rel="noreferrer">lib/inspection/collect.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/inspection/rules.ts" target="_blank" rel="noreferrer">lib/inspection/rules.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/inspection/ai.ts" target="_blank" rel="noreferrer">lib/inspection/ai.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/inspection/setup.ts" target="_blank" rel="noreferrer">lib/inspection/setup.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/chat.ts" target="_blank" rel="noreferrer">lib/chat.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/api/chat/route.ts" target="_blank" rel="noreferrer">app/api/chat/route.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/api/inspection/route.ts" target="_blank" rel="noreferrer">app/api/inspection/route.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/api/private/route.ts" target="_blank" rel="noreferrer">app/api/private/route.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/%5Bowner%5D/%5Brepo%5D/inspection/page.tsx" target="_blank" rel="noreferrer">app/[owner]/[repo]/inspection/page.tsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Розширення для браузера (Chrome / Edge / Brave / Firefox MV3)</h3>
+              </div>
+              <p>Додає кнопки **Setup manual** та **Ask AI** прямо поруч із Star і Fork на сторінках GitHub із бічною панеллю асистента.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Маніфест `extension/manifest.json` (MV3 v1.1.1) впроваджує `content.js` / `content.css` на `https://github.com/*`, додає кнопки швидкого переходу та відкриває `sidepanel.html` (`sidepanel.js`) через `sidePanel` (Chrome/Edge) або `sidebar_action` (Firefox). У бічній панелі GitManual AI Agent пояснює встановлення під поточну ОС і попереджає про потенційно небезпечні команди.</div>
+              <ul class="clean-list">
+                <li>Нуль збору зайвих даних (`data_collection_permissions: none` у Firefox-конфігурації)</li>
+                <li>Швидкий перехід до мануалу чи AI-помічника без копіювання URL вручну</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/extension/manifest.json" target="_blank" rel="noreferrer">extension/manifest.json</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/extension/content.js" target="_blank" rel="noreferrer">extension/content.js</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/extension/background.js" target="_blank" rel="noreferrer">extension/background.js</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/extension/sidepanel.html" target="_blank" rel="noreferrer">extension/sidepanel.html</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/extension/sidepanel.js" target="_blank" rel="noreferrer">extension/sidepanel.js</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/extension/README.md" target="_blank" rel="noreferrer">extension/README.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">SQLite / Turso персистентність, каталог `/shelf`, Pro/Stripe та адміністрування</h3>
+              </div>
+              <p>Працює з локальним SQLite «з коробки» або розподіленим Turso (libSQL), містить полицю популярних репо, добірки, квоти й адмінку.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `lib/db.ts` працює поверх `@libsql/client` із фоновим оновленням застарілого кешу (`CACHE_MS = 12h`, `after()`), `lib/limit.ts` і `lib/budget.ts` реалізують сольоване обмеження запитів (`LIMIT_SALT`) та добові бюджети AI/інспекцій. Сайт включає каталог `/shelf` із фільтрами, тематичні списки `/lists`, підписку Pro через Stripe (`lib/stripe.ts`, webhook), IndexNow, спонсорський кабінет та захищену адмін-панель `/admin`.</div>
+              <ul class="clean-list">
+                <li>Zero-config self-hosting: достатньо Node.js 20.9+ та `npm run dev` із локальним SQLite</li>
+                <li>Фоновий підрахунок переглядів через `next/server` `after()` без затримки віддачі сторінки</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/db.ts" target="_blank" rel="noreferrer">lib/db.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/budget.ts" target="_blank" rel="noreferrer">lib/budget.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/limit.ts" target="_blank" rel="noreferrer">lib/limit.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/stripe.ts" target="_blank" rel="noreferrer">lib/stripe.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/shelf/page.tsx" target="_blank" rel="noreferrer">app/shelf/page.tsx</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/lists/page.tsx" target="_blank" rel="noreferrer">app/lists/page.tsx</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/admin/page.tsx" target="_blank" rel="noreferrer">app/admin/page.tsx</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/docs/self-hosting.md" target="_blank" rel="noreferrer">docs/self-hosting.md</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Повноцінний full-stack Next.js 16 (App Router) + React 19 застосунок на TypeScript. Центральний конвеєр (`lib/pipeline.ts`) отримує файли конфігурації через GitHub API, виконує детермінований rule-based розбір (`lib/detect.ts`), рендерить SSR-сторінки мануалів і генерує нативні скрипти (`setup.sh`/`setup.ps1`), використовуючи SQLite/Turso (`@libsql/client`) як кеш. Ті ж доменні модулі обслуговують JSON API `/api/v1/*`, Streamable HTTP MCP-сервер `/mcp`, AI-інспекцію (`lib/inspection/`) і браузерне розширення (`extension/`).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/page.tsx" target="_blank" rel="noreferrer">app/page.tsx</a></td><td>Головна сторінка GitManual зі швидким аналізом URL репозиторію та навігацією</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/%5Bowner%5D/%5Brepo%5D/page.tsx" target="_blank" rel="noreferrer">app/[owner]/[repo]/page.tsx</a></td><td>Сторінка згенерованого setup-мануалу для будь-якого GitHub `owner/repo`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/mcp/route.ts" target="_blank" rel="noreferrer">app/mcp/route.ts</a></td><td>Streamable HTTP MCP-сервер для AI-агентів (`get_setup_manual`, `get_setup_script`, `search_repos`, `get_list`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/api/v1/manual/route.ts" target="_blank" rel="noreferrer">app/api/v1/manual/route.ts</a></td><td>Публічний REST API v1 ендпоїнт отримання структурованого мануалу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/api/analyze/route.ts" target="_blank" rel="noreferrer">app/api/analyze/route.ts</a></td><td>Внутрішній API-маршрут запуску аналізу репозиторію з веб-інтерфейсу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/extension/manifest.json" target="_blank" rel="noreferrer">extension/manifest.json</a></td><td>Точка входу MV3-розширення для Chrome/Edge/Firefox із кнопками на GitHub та бічною панеллю</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Rule-Based Repo Analyzer &amp; Script Builder</strong>
+              <p style="margin-top:6px">Селективне завантаження файлів із GitHub, детектор стеків/рантаймів/env і генератор `setup.sh`/`setup.ps1`</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/pipeline.ts" target="_blank" rel="noreferrer">lib/pipeline.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/detect.ts" target="_blank" rel="noreferrer">lib/detect.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/github.ts" target="_blank" rel="noreferrer">lib/github.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/os.ts" target="_blank" rel="noreferrer">lib/os.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/script.ts" target="_blank" rel="noreferrer">lib/script.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Next.js App Router Pages &amp; API</strong>
+              <p style="margin-top:6px">SSR-сторінки мануалів, `/shelf`, `/lists`, `/developers`, адмін-панель `/admin` і публічний `v1` API</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/%5Bowner%5D/%5Brepo%5D/page.tsx" target="_blank" rel="noreferrer">app/[owner]/[repo]/page.tsx</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/%5Bowner%5D/%5Brepo%5D/setup/%5Bfile%5D/route.ts" target="_blank" rel="noreferrer">app/[owner]/[repo]/setup/[file]/route.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/api/v1/manual/route.ts" target="_blank" rel="noreferrer">app/api/v1/manual/route.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/shelf/page.tsx" target="_blank" rel="noreferrer">app/shelf/page.tsx</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/lists/page.tsx" target="_blank" rel="noreferrer">app/lists/page.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>MCP Server &amp; Agent Surface</strong>
+              <p style="margin-top:6px">Експорт інструментів мануалу, скриптів і пошуку в форматі Model Context Protocol</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/mcp/route.ts" target="_blank" rel="noreferrer">app/mcp/route.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/server.json" target="_blank" rel="noreferrer">server.json</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/lookup.ts" target="_blank" rel="noreferrer">lib/lookup.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/manual.ts" target="_blank" rel="noreferrer">lib/manual.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Deep Inspection &amp; AI Repo Chat</strong>
+              <p style="margin-top:6px">Аудит ризиків, ліцензій, залежностей і секретів із Claude-перевіркою та діалогом по файлах репо</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/inspection/index.ts" target="_blank" rel="noreferrer">lib/inspection/index.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/inspection/collect.ts" target="_blank" rel="noreferrer">lib/inspection/collect.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/inspection/rules.ts" target="_blank" rel="noreferrer">lib/inspection/rules.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/inspection/ai.ts" target="_blank" rel="noreferrer">lib/inspection/ai.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/chat.ts" target="_blank" rel="noreferrer">lib/chat.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Browser Extension &amp; Persistence</strong>
+              <p style="margin-top:6px">Кросбраузерне розширення для GitHub UI, клієнт Turso/SQLite, rate limits і Stripe-білінг</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/extension/manifest.json" target="_blank" rel="noreferrer">extension/manifest.json</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/extension/content.js" target="_blank" rel="noreferrer">extension/content.js</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/extension/sidepanel.js" target="_blank" rel="noreferrer">extension/sidepanel.js</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/db.ts" target="_blank" rel="noreferrer">lib/db.ts</a><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/limit.ts" target="_blank" rel="noreferrer">lib/limit.ts</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач відкриває `gitmanual.com/owner/repo`, клікає кнопку розширення на GitHub або викликає `/mcp` / `/api/v1/manual`.</li>
+            <li>2. `loadRepo()` у `lib/pipeline.ts` перевіряє кеш у SQLite/Turso (`lib/db.ts`); якщо копія відсутня або застаріла (`VERSION = 15`, `CACHE_MS = 12h`), читає дерево й конфіг-файли через GitHub API (`lib/github.ts`).</li>
+            <li>3. `lib/detect.ts` формує структурований `Analysis` (стеки, рантайми, envVars, кроки по ОС, складність, CPU), а `lib/fit.ts` і `lib/script.ts` обчислюють сумісність із пристроєм користувача та скрипт встановлення.</li>
+            <li>4. Для публічних репо результат зберігається в БД і за потреби збагачується коротким AI-описом (`lib/summary.ts`); для приватних репо (`app/api/private/route.ts`) дані віддаються напряму без запису в БД чи відправки в LLM.</li>
+            <li>5. Опційно користувач запускає `Deep Inspection` (`lib/inspection/`) або чат (`app/api/chat/route.ts`) поверх зібраних файлів, обмежених квотами `lib/budget.ts`.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Залежності Next.js 16, React 19, Anthropic SDK, `@libsql/client`, `@modelcontextprotocol/server`, Stripe і скрипти тестів/оцінювання</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Документація концепції `github.com -&gt; gitmanual.com`, розширення, MCP, API та self-hosting</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/pipeline.ts" target="_blank" rel="noreferrer">lib/pipeline.ts</a></td><td>Головний конвеєр завантаження, кешування (`VERSION = 15`), фонового оновлення й обробки зниклих репо</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/detect.ts" target="_blank" rel="noreferrer">lib/detect.ts</a></td><td>Rule-based детектор стеків, версій рантаймів, сервісів, env-змінних, команд README й кроків сетапу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/script.ts" target="_blank" rel="noreferrer">lib/script.ts</a></td><td>Генератор безпечних `setup.sh` / `setup.ps1` із фільтрацією серверів, плейсхолдерів і вже встановлених програм</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/mcp/route.ts" target="_blank" rel="noreferrer">app/mcp/route.ts</a></td><td>Streamable HTTP MCP-сервер із 4 інструментами для AI-асистентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/lib/inspection/index.ts" target="_blank" rel="noreferrer">lib/inspection/index.ts</a></td><td>Оркестратор Deep Inspection: збір фактів, правила ризиків і Claude-арбітраж спірних знахідок</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/app/%5Bowner%5D/%5Brepo%5D/page.tsx" target="_blank" rel="noreferrer">app/[owner]/[repo]/page.tsx</a></td><td>Динамічна сторінка мануалу репозиторію на Next.js App Router</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/extension/manifest.json" target="_blank" rel="noreferrer">extension/manifest.json</a></td><td>MV3-маніфест розширення для Chrome, Edge, Brave і Firefox</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zainnoori/gitmanual/blob/cf7ed3ea91758fcc0d842f19cacb73535920bdcc/docs/self-hosting.md" target="_blank" rel="noreferrer">docs/self-hosting.md</a></td><td>Інструкція розгортання з локальним SQLite або Turso та змінними оточення</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Next.js</span> <span class="badge badge-accent" style="margin:2px">React</span> <span class="badge badge-accent" style="margin:2px">SQLite / Turso (libSQL)</span> <span class="badge badge-accent" style="margin:2px">MCP (mcp-handler)</span> <span class="badge badge-accent" style="margin:2px">Zod</span> <span class="badge badge-accent" style="margin:2px">Anthropic SDK</span> <span class="badge badge-accent" style="margin:2px">Stripe</span> <span class="badge badge-accent" style="margin:2px">Chrome/Firefox Extension MV3</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js &gt;=20.9</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">GitHub API</span> <span class="badge badge-sky" style="margin:2px">Turso / локальний SQLite</span> <span class="badge badge-sky" style="margin:2px">Anthropic Claude API (опційно для чату та Deep Inspection)</span> <span class="badge badge-sky" style="margin:2px">Stripe (опційно для Pro-підписок)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>NEXT_PUBLIC_SITE_URL</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>LIMIT_SALT</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>GITHUB_TOKEN</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>TURSO_DATABASE_URL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>TURSO_AUTH_TOKEN</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>ANTHROPIC_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>STRIPE_SECRET_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>SESSION_SECRET</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: zainnoori/gitmanual (main @ cf7ed3e)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

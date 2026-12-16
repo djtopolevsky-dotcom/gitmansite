@@ -1,0 +1,405 @@
+{
+  "slug": "hkuds-deeptutor",
+  "repo": {
+    "fullName": "HKUDS/DeepTutor",
+    "owner": "HKUDS",
+    "name": "DeepTutor",
+    "url": "https://github.com/HKUDS/DeepTutor",
+    "homepage": "http://arxiv.org/abs/2604.26962",
+    "description": "DeepTutor: Lifelong Personalized Tutoring. Open-Source Docs: https://deeptutor.info",
+    "language": "Python",
+    "license": "Apache-2.0",
+    "stars": 67585,
+    "topics": [
+      "ai-agents",
+      "ai-tutor",
+      "clawbot",
+      "cli-tool",
+      "deepresearch",
+      "interactive-learning",
+      "learning",
+      "multi-agent-systems",
+      "rag"
+    ],
+    "defaultBranch": "main",
+    "commit": "1961fbe95a16f03c9e0b79834c4b9344454e42a0",
+    "pushedAt": "2026-12-15T12:37:06Z",
+    "analyzedAt": "2026-12-15T13:02:00Z"
+  },
+  "summary": {
+    "headline": "Agent-native відкрита платформа персоналізованого навчання від HKUDS (v1.7.7): єдиний агентний runtime об'єднує чат-тьютора, мульти-рушійний RAG (LlamaIndex, PageIndex, GraphRAG, LightRAG), інтерактивні книги, тришарову пам'ять L1/L2/L3, IM-партнерів, MCP/Skills та веб/CLI/Desktop-інтерфейси.",
+    "overview": "HKUDS/DeepTutor — це повноцінне агентне навчальне середовище (Python 3.11–3.14 FastAPI бекенд + Next.js/React фронтенд + Electron десктоп + Typer CLI), спроєктований для довготривалого персоналізованого навчання, досліджень, створення навчальних матеріалів і практики. Усі навчальні режими — Chat, Ask Questions, Deep Solve, Quiz, Deep Research, Visualize, Video Lesson, Math Animator, Mastery Path, Immersive Reading та Living Books — працюють поверх спільного агентного циклу зі стійким контекстом воркспейсу, інспектованою файловою пам'яттю L1/L2/L3, підключенням субагентів (Claude Code, Codex, Grok CLI тощо) та безпечною пісочницею виконання коду.",
+    "category": "AI агенти",
+    "subcategory": "Agent-native платформа персоналізованого навчання з мульти-рушійним RAG, тришаровою пам'яттю та IM-партнерами",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Студенти, дослідники та самоучки, які будують персональну базу знань і навчальний простір",
+      "Розробники AI-агентів та освітніх платформ на базі RAG, MCP та Agent Skills",
+      "Команди та навчальні організації, що розгортають багатокористувацького AI-тьютора у Docker/Podman"
+    ],
+    "tags": [
+      "ai-tutor",
+      "ai-agents",
+      "multi-agent",
+      "rag",
+      "lightrag",
+      "llamaindex",
+      "agent-skills",
+      "mcp",
+      "fastapi",
+      "nextjs"
+    ]
+  },
+  "features": [
+    {
+      "name": "Єдиний агентний цикл Chat і модульні навчальні режими",
+      "summary": "Спільний agent loop обслуговує Chat, Ask Questions, Quiz, Deep Research, Deep Solve, Visualize, Video Lesson, Mastery Path та Immersive Reading зі збереженням контексту сесії.",
+      "howItWorks": "Кожен запит проходить через агентний цикл (`deeptutor/agents/loop/agent_loop.py`) та оркестратор (`deeptutor/runtime/orchestrator.py`) зі спільним контекстом воркспейсу, прикріпленими посиланнями й динамічним підключенням інструментів (`rag`, `web_search`, `paper_search`, `exec`, `imagegen`, `videogen`, `consult_subagent`, `question_bank` тощо). Підтримується відновлення бюджету міркувань (`reasoning_recovery.py`) та експериментальний TypeScript-планувальник (`packages/chat-engine/src/core/run-loop.ts`).",
+      "files": [
+        "deeptutor/agents/loop/agent_loop.py",
+        "deeptutor/agents/loop/reasoning_recovery.py",
+        "deeptutor/agents/chat/agentic_pipeline.py",
+        "deeptutor/runtime/orchestrator.py",
+        "deeptutor/capabilities/registry.py",
+        "packages/chat-engine/src/core/run-loop.ts"
+      ],
+      "highlights": [
+        "Відновлення бюджету reasoning-токенів (`prompt`, `stop`, `increase_output_budget` до 131072 токенів)",
+        "Вкладена гілка діалогу Little Tutor для уточнень за виділеним фрагментом відповіді",
+        "Модульна архітектура пакетів у `pyproject.toml`: від мінімального ядра `deeptutor` до профілю `deeptutor[full]`"
+      ]
+    },
+    {
+      "name": "Мульти-рушійний Knowledge Center (RAG) і оцінювання якості пошуку",
+      "summary": "Гнучка індексація документів і зовнішніх джерел з вибором рушія під кожну базу знань та вбудованим бенчмарком `deeptutor kb eval`.",
+      "howItWorks": "Фабрика RAG (`deeptutor/services/rag/factory.py`) підтримує LlamaIndex (гібридний vector + BM25, опційний реранкінг і FAISS), PageIndex (reasoning-пошук із посиланнями на сторінки), GraphRAG, вбудований LightRAG або зовнішній LightRAG Server, WeKnora, Tencent IMA, MarginNote 4, Kiwix ZIM-архіви та підключені сховища Obsidian. Версіонування індексів (`version-N`) та синхронізація GitHub-репозиторіїв, сайтів документації й локальних папок доповнюються розбором через Text-only, MinerU, Docling (локальний/remote), Apache Tika, markitdown, PyMuPDF4LLM або LiteParse.",
+      "files": [
+        "deeptutor/services/rag/factory.py",
+        "deeptutor/services/rag/index_versioning.py",
+        "deeptutor/services/rag/pipelines/llamaindex/pipeline.py",
+        "deeptutor/services/rag/pipelines/lightrag/pipeline.py",
+        "deeptutor/services/rag/pipelines/pageindex/pipeline.py",
+        "deeptutor/services/rag/pipelines/graphrag/pipeline.py",
+        "deeptutor/services/rag/eval/runner.py"
+      ],
+      "highlights": [
+        "Порівняння баз знань на датасетах `qa.jsonl` за метриками Recall@k, Precision@k, nDCG@k, MRR, MAP і Hit@k",
+        "Контроль ідентичності ембедингів для інкрементальної індексації LightRAG без псування індексу",
+        "Синхронізація за хеш-дифом із GitHub-репозиторіїв і вебдокументації кожні 24 години"
+      ]
+    },
+    {
+      "name": "Living Books, Learning Notebook, Mastery Path та Immersive Reading",
+      "summary": "Повний набір навчальних робочих поверхонь у межах воркспейсу: інтерактивні книги з типізованих блоків, блоковий нотатник із Dito, траєкторії навчання й читання поруч із джерелами.",
+      "howItWorks": "Book Engine спочатку узгоджує план розділів, а далі компілює редаговані блоки (текст, callout, квізи, флешкартки, код, інтерактивний HTML, анімації, графи концептів) із приватним Page Chat і прогресом для кожного читача. Learning Notebook зберігає дерево сторінок, підтримує обговорення блоків з асистентом Dito та експорт флешкарток в Anki (`.txt`). Mastery Path, Practice та Immersive Reading пов'язують документи, YouTube/Bilibili/Invidious відео та аудіо з перевіреними цитатами.",
+      "files": [
+        "deeptutor/book/authoring.py",
+        "deeptutor/book/agents/spine_agent.py",
+        "deeptutor/capabilities/mastery/pipeline.py",
+        "deeptutor/capabilities/reading/capability.py",
+        "deeptutor/capabilities/notes/capability.py",
+        "deeptutor/co_writer/edit_agent.py"
+      ],
+      "highlights": [
+        "Призупинення та відновлення генерації довгих книг, перевірка дрейфу джерел (`deeptutor book health`)",
+        "Озвучення виділеного фрагмента тексту (MiniMax, Xiaomi MiMo TTS, Gemini, Edge TTS) у Chat, Mastery Path і Reading",
+        "Інтегрований Question Bank, Task Board і Calendar з експортом `.ics`"
+      ]
+    },
+    {
+      "name": "Тришарова інспектована пам'ять L1 / L2 / L3 (Memory Graph)",
+      "summary": "Файлова прозора система персоналізації без прихованого векторного сховища: події, факти та крос-модульний синтез із посиланнями на докази.",
+      "howItWorks": "Пам'ять зберігається у читабельних файлах: L1 веде дзеркало воркспейсу й append-only журнал подій (`trace/<surface>/<date>.jsonl`), L2 консолідує факти за поверхнями (`chat`, `notebook`, `quiz`, `kb`, `book`, `partner`, `cowriter`), а L3 синтезує профіль, уподобання й актуальний фокус (`L3/*.md`). Консолідатор виконує режими `update`, `audit`, `dedup` і `merge`, а інтерфейс Memory Graph візуалізує ребра доказів.",
+      "files": [
+        "deeptutor/services/memory/document.py",
+        "deeptutor/services/memory/recall.py",
+        "deeptutor/services/memory/consolidator/modes/update.py",
+        "deeptutor/services/memory/consolidator/modes/audit.py",
+        "deeptutor/services/memory/consolidator/modes/dedup.py",
+        "deeptutor/services/memory/evaluation.py"
+      ],
+      "highlights": [
+        "Повна прозорість та ручне редагування фактів і профілю користувача у Markdown/JSONL",
+        "Бюджетне обмеження кроків консолідації та аудит зв'язків L3 -> L2 -> L1"
+      ]
+    },
+    {
+      "name": "Partners, Partner Groups та жива інтеграція із зовнішніми агентами",
+      "summary": "Постійні AI-компаньйони з власною персоною (`SOUL.md`), приватною пам'яттю та 15+ IM-каналами, а також консультація локальних coding-агентів у чаті.",
+      "howItWorks": "Кожне вхідне повідомлення з вебінтерфейсу чи месенджера перетворюється на стандартний хід оркестратора через єдину шину подій (`deeptutor/partners/bus/`) та адаптери каналів (Feishu, Telegram, Slack, Discord, DingTalk, QQ/NapCat, WeCom, WhatsApp, Zulip, Mattermost, Matrix, Mochat, MS Teams, Email). У розділі My Agents можна підключати локальних агентів (Claude Code, Codex, Grok CLI, Antigravity, Kimi, opencode, MiMo Code, Hermes, OpenClaw, ACP) через `consult_subagent` та імпортувати історію з ChatGPT, Claude Code і Codex.",
+      "files": [
+        "deeptutor/partners/channels/registry.py",
+        "deeptutor/partners/channels/manager.py",
+        "deeptutor/partners/bus/events.py",
+        "deeptutor/capabilities/partner_group/capability.py",
+        "deeptutor/capabilities/subagent/capability.py",
+        "deeptutor/services/subagent/opencode_server.py"
+      ],
+      "highlights": [
+        "Групові обговорення кількох Partner-агентів із розділеними ролями та режимами спільної пам'яті",
+        "QR-онбординг для окремих месенджерів і ізоляція приватних сесій користувачів"
+      ]
+    },
+    {
+      "name": "Екосистема Agent Skills (EduHub / ClawHub), MCP, CLI Apps та CLI-інтерфейс",
+      "summary": "Відкритий стандарт `SKILL.md` з перевіркою безпеки імпорту, підключення MCP-серверів, каталог CLI-Anything і повноцінний CLI для людей та зовнішніх агентів.",
+      "howItWorks": "Репозиторій містить власний реєстр освітніх скілів `eduhub/skills/` і сумісний із ClawHub; при встановленні кожен пакет проходить safety-gate перевірку архіву, нормалізацію frontmatter і запис провенансу в `.hub-lock.json`. CLI (`deeptutor_cli/main.py`) підтримує інтерактивний REPL (`deeptutor chat`), одноразові виклики (`deeptutor run <capability>`) із потоковим NDJSON (`--format json`) для оркестрації іншими агентами, а також керування модулями, базами знань, пам'яттю й OAuth-провайдерами (OpenAI Codex, GitHub Copilot).",
+      "files": [
+        "deeptutor_cli/main.py",
+        "deeptutor_cli/chat.py",
+        "deeptutor_cli/kb.py",
+        "deeptutor_cli/skill.py",
+        "deeptutor_cli/plugin.py",
+        "SKILL.md",
+        "scripts/validate_eduhub.py"
+      ],
+      "highlights": [
+        "Наявні вбудовані офісні скіли (`docx`, `pdf`, `pptx`, `xlsx`, `skill-creator`) та сотні скілів у `eduhub/skills/`",
+        "Автоматичне перетворення `ask_user` без TTY на безпечний неблокуючий режим у `--format json`"
+      ]
+    },
+    {
+      "name": "Багатокористувацький режим, OAuth і загартована ізоляція (Docker / Podman / Desktop)",
+      "summary": "Підтримка одиночного та багатокористувацького розгортання, окремий sidecar sandbox-runner для виконання коду та десктопний застосунок Open DeepTutor.",
+      "howItWorks": "Багатоетапний `Dockerfile` поєднує FastAPI бекенд (`uvicorn`, порт `8001`) та Next.js standalone фронтенд (`web/proxy.ts`, порт `3782`) під наглядом `supervisord`. `docker-compose.yml` та `compose.yaml` (для rootless Podman із `read_only: true` та `keep-id`) оркеструють Redis для координації воркерів, опційний PocketBase для auth і виділений непривілейований контейнер `sandbox-runner` (порт `8900`, `cap_drop: ALL`, без доступу до `data/system` із ключами та OAuth-токенами). Додатково `apps/desktop` пакує Electron-застосунок для macOS, Windows і Linux.",
+      "files": [
+        "Dockerfile",
+        "Dockerfile.runner",
+        "docker-compose.yml",
+        "compose.yaml",
+        "deeptutor/services/sandbox/config.py",
+        "deeptutor/services/sandbox/runner/server.py",
+        "web/proxy.ts",
+        "apps/desktop/src/main.mjs"
+      ],
+      "highlights": [
+        "Опційна аутентифікація з ролями Admin, Standard, Learner (з контролем опікунів і лімітами) та Custom",
+        "Відокремлення `data/system` і OAuth-секретів від контейнера `sandbox-runner`"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Гібридна модульна платформа, де ядро агента, RAG-конвеєри, тришарова пам'ять, Partner-канали та HTTP/WebSocket API реалізовані на Python (FastAPI + Typer CLI), вебклієнт побудований на Next.js 16 / React 19 з динамічним проксуванням (`web/proxy.ts`), експериментальний планувальник чату винесений у TypeScript-пакет `packages/chat-engine`, а десктопна оболонка реалізована в `apps/desktop` на Electron. У контейнерному розгортанні недовірене виконання коду ізолюється в окремому sidecar-сервісі `sandbox-runner`.",
+    "entryPoints": [
+      {
+        "path": "deeptutor_cli/main.py",
+        "role": "Головна CLI точка входу `deeptutor` (init, start, stop, serve, chat, run, kb, skill, partner, book, memory, config, doctor)"
+      },
+      {
+        "path": "deeptutor/api/main.py",
+        "role": "FastAPI-сервер бекенду з REST/WebSocket маршрутами, автентифікацією та завантаженням модульних роутерів"
+      },
+      {
+        "path": "deeptutor/api/run_server.py",
+        "role": "Скрипт запуску бекенд-сервера Uvicorn з параметрами воркерів і таймаутів"
+      },
+      {
+        "path": "web/app/layout.tsx",
+        "role": "Кореневий layout вебзастосунку Next.js, що обслуговує інтерфейси Home, Learning, Resources, Partners і Settings"
+      },
+      {
+        "path": "apps/desktop/src/main.mjs",
+        "role": "Головний процес Electron-оболонки Open DeepTutor для керування локальним runtime та вікнами"
+      },
+      {
+        "path": "deeptutor/services/sandbox/runner/server.py",
+        "role": "HTTP-сервер ізольованого sidecar-контейнера `sandbox-runner` для безпечного виконання shell/коду"
+      }
+    ],
+    "components": [
+      {
+        "name": "Agent Loop & Runtime Orchestration",
+        "role": "Керує покроковим виконанням агентів, контекстним бюджетом, інструментами, відновленням після reasoning-лімітів і подіями",
+        "files": [
+          "deeptutor/agents/loop/agent_loop.py",
+          "deeptutor/agents/loop/context_budget.py",
+          "deeptutor/agents/loop/reasoning_recovery.py",
+          "deeptutor/runtime/orchestrator.py",
+          "deeptutor/app/engine.py",
+          "packages/chat-engine/src/core/run-loop.ts"
+        ]
+      },
+      {
+        "name": "Capabilities & Learning Surfaces",
+        "role": "Імплементує навчальні режими: Ask Questions, Deep Solve, Mastery Path, Reading, Book Engine, Notebook/Co-Writer, Audio Overview",
+        "files": [
+          "deeptutor/capabilities/registry.py",
+          "deeptutor/capabilities/solve/capability.py",
+          "deeptutor/capabilities/mastery/capability.py",
+          "deeptutor/capabilities/reading/capability.py",
+          "deeptutor/book/authoring.py",
+          "deeptutor/co_writer/edit_agent.py"
+        ]
+      },
+      {
+        "name": "Multi-Engine RAG & Evaluation",
+        "role": "Об'єднує рушії індексації та пошуку (LlamaIndex, LightRAG, PageIndex, GraphRAG, WeKnora, Kiwix, IMA) та систему оцінювання якості",
+        "files": [
+          "deeptutor/services/rag/factory.py",
+          "deeptutor/services/rag/index_versioning.py",
+          "deeptutor/services/rag/pipelines/llamaindex/pipeline.py",
+          "deeptutor/services/rag/pipelines/lightrag/pipeline.py",
+          "deeptutor/services/rag/eval/runner.py"
+        ]
+      },
+      {
+        "name": "Three-Layer File Memory (L1/L2/L3)",
+        "role": "Зберігає сирі траси, консолідовані факти за поверхнями та синтезований профіль користувача з графом доказів",
+        "files": [
+          "deeptutor/services/memory/document.py",
+          "deeptutor/services/memory/recall.py",
+          "deeptutor/services/memory/consolidator/modes/update.py",
+          "deeptutor/services/memory/consolidator/modes/audit.py"
+        ]
+      },
+      {
+        "name": "Partners, IM Channels & Subagents",
+        "role": "Маршрутизує повідомлення з 15+ месенджерів, керує Partner Groups і викликає зовнішніх coding-агентів",
+        "files": [
+          "deeptutor/partners/channels/registry.py",
+          "deeptutor/partners/channels/manager.py",
+          "deeptutor/partners/bus/queue.py",
+          "deeptutor/capabilities/subagent/capability.py"
+        ]
+      },
+      {
+        "name": "Web Proxy, Desktop Shell & Sandbox Isolation",
+        "role": "Проксування `/api/*` та `/ws/*` у Next.js, пакування Electron-клієнта та ізольований runner-контейнер",
+        "files": [
+          "web/proxy.ts",
+          "web/package.json",
+          "apps/desktop/src/supervisor.mjs",
+          "deeptutor/services/sandbox/backends.py",
+          "deeptutor/services/sandbox/config.py"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач взаємодіє через Next.js вебзастосунок (`web/proxy.ts` -> FastAPI `/api/*` або `/ws/*`), CLI (`deeptutor chat` / `deeptutor run --format json`) або IM-канал Partner.",
+      "2. `TurnRequest` передається в оркестратор (`deeptutor/runtime/orchestrator.py`) та агентний цикл (`agent_loop.py`), які збирають контекст активного воркспейсу, прикріплені посилання, доступні скіли, інструменти й пам'ять L2/L3.",
+      "3. Під час ходу агент за потреби викликає RAG-рушії (`rag`, `kb_files`), веб/науковий пошук, субагентів (`consult_subagent`), MCP-інструменти або `exec` (маршрутизований у `sandbox-runner`, `bwrap` чи обмежений subprocess).",
+      "4. Відповідь стрімиться клієнту по WebSocket/SSE/NDJSON разом із трасою інструментів та перевіреними цитатами джерел.",
+      "5. Артефакти (блоки книг, нотатки, картки Question Bank, L1-події пам'яті) зберігаються під `data/` (`user/`, `users/<uid>/`, `partners/`, `knowledge_bases/`) і періодично консолідуються в L2/L3 пам'ять."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Основна документація архітектури, режимів навчання, RAG-рушіїв, EduHub/ClawHub, CLI-команд і розгортання"
+    },
+    {
+      "path": "pyproject.toml",
+      "role": "Опис пакета `deeptutor`, базових залежностей і 20+ модульних extras (`full`, `rag-lightrag`, `math-animator`, `partners` тощо)"
+    },
+    {
+      "path": "deeptutor_cli/main.py",
+      "role": "CLI-інтерфейс Typer для запуску сервера, чату, агентних викликів і адміністрування"
+    },
+    {
+      "path": "deeptutor/api/main.py",
+      "role": "Точка входу FastAPI-бекенду з роутерами, WebSocket-стримінгом і конфігурацією безпеки"
+    },
+    {
+      "path": "deeptutor/agents/loop/agent_loop.py",
+      "role": "Уніфікований агентний цикл виконання ходів із викликом інструментів і контролем бюджету"
+    },
+    {
+      "path": "deeptutor/runtime/orchestrator.py",
+      "role": "Оркестратор сесій, режимів навчання та взаємодії з підсистемами DeepTutor"
+    },
+    {
+      "path": "deeptutor/services/rag/factory.py",
+      "role": "Фабрика вибору й ініціалізації RAG-конвеєрів для різних типів баз знань"
+    },
+    {
+      "path": "docker-compose.yml",
+      "role": "Базова Docker Compose конфігурація (deeptutor, redis, pocketbase, sandbox-runner)"
+    },
+    {
+      "path": "compose.yaml",
+      "role": "Rootless Podman Compose конфігурація з `read_only: true` і `userns_mode: keep-id`"
+    },
+    {
+      "path": "Dockerfile",
+      "role": "Багатоетапна збірка образу з Next.js standalone фронтендом і FastAPI бекендом під `supervisord`"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python",
+      "FastAPI",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Electron",
+      "Typer",
+      "Pydantic",
+      "LlamaIndex",
+      "LightRAG",
+      "Docker"
+    ],
+    "runtimes": [
+      "Python >=3.11,<3.15",
+      "Node.js >=20.9 (рекомендовано 22 LTS)",
+      "Electron (Open DeepTutor Desktop)"
+    ],
+    "packageManagers": [
+      "pip",
+      "npm"
+    ],
+    "services": [
+      "Redis",
+      "PocketBase (опційно)",
+      "OpenAI / Anthropic / Google Gemini / OpenAI-compatible LLM APIs",
+      "OpenAI Codex OAuth / GitHub Copilot",
+      "Sandbox Runner Sidecar"
+    ],
+    "envVars": [
+      {
+        "name": "HOST_PORT_BACKEND",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "HOST_PORT_FRONTEND",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "HOST_PORT_POCKETBASE",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DEEPTUTOR_HOME",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DEEPTUTOR_WORKSPACE_HOST",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DEEPTUTOR_SANDBOX_RUNNER_URL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DEEPTUTOR_CHAT_ENGINE",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DOCLING_API_TOKEN",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "TZ",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WatchTowerX/WatchTowerX — опис функцій і архітектури</title>
+  <meta name="description" content="Self-hosted платформа моніторингу аптайму та продуктивності (FastAPI + SQLAlchemy 2 async + PostgreSQL 16 + Redis 7 + React 18 / Recharts) із перевірками HTTP(S)/Keyword/TCP/Ping/DNS, сповіщеннями Microsoft Teams/Email та публічними статус-сторінками /status/{slug}." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="WatchTowerX/WatchTowerX — опис функцій і архітектури" />
+  <meta property="og:description" content="Self-hosted платформа моніторингу аптайму та продуктивності (FastAPI + SQLAlchemy 2 async + PostgreSQL 16 + Redis 7 + React 18 / Recharts) із перевірками HTTP(S)/Keyword/TCP/Ping/DNS, сповіщеннями Microsoft Teams/Email та публічними статус-сторінками /status/{slug}." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/watchtowerx-watchtowerx/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/watchtowerx-watchtowerx/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WatchTowerX/WatchTowerX — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Self-hosted платформа моніторингу аптайму та продуктивності (FastAPI + SQLAlchemy 2 async + PostgreSQL 16 + Redis 7 + React 18 / Recharts) із перевірками HTTP(S)/Keyword/TCP/Ping/DNS, сповіщеннями Microsoft Teams/Email та публічними статус-сторінками /status/{slug}." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="analytics">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Аналітика</span><span class="eyebrow" style="margin:0">Self-hosted моніторинг аптайму, алертинг і публічні сторінки статусу</span></div>
+      <h1>WatchTowerX/WatchTowerX</h1>
+      <p class="lead">Self-hosted платформа моніторингу аптайму та продуктивності (FastAPI + SQLAlchemy 2 async + PostgreSQL 16 + Redis 7 + React 18 / Recharts) із перевірками HTTP(S)/Keyword/TCP/Ping/DNS, сповіщеннями Microsoft Teams/Email та публічними статус-сторінками /status/{slug}.</p>
+      
+      <div class="meta-pills">
+        <span class="badge badge-sky">JavaScript</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 38</span>
+        <span class="badge">Гілка: main @ 6a4bc61</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/WatchTowerX/WatchTowerX" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (11)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>WatchTowerX об&#39;єднує асинхронний Python-бекенд (FastAPI, APScheduler, SQLAlchemy 2 з asyncpg і Redis) та SPA-дашборд на React 18, Vite 5, TanStack Query і Recharts. Система періодично перевіряє сервіси за кількома протоколами, об&#39;єднує їх у групи з похідним статусом, надсилає сповіщення про збої та відновлення (Microsoft Teams Adaptive Cards/webhooks, SMTP, Amazon SES, Microsoft Entra Graph API) і надає публічні сторінки статусу з історією інцидентів та вікнами обслуговування.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>DevOps- та SRE-інженери, що розгортають власний моніторинг сервісів</li>
+            <li>Системні адміністратори та продуктові команди</li>
+            <li>Команди в екосистемі Microsoft 365 / Teams із потребою в нативному алертингу та статус-сторінках</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#uptime-monitoring</span><span class="tag">#status-page</span><span class="tag">#fastapi</span><span class="tag">#react</span><span class="tag">#postgresql</span><span class="tag">#redis</span><span class="tag">#alerting</span><span class="tag">#self-hosted</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Багатопротокольний моніторинг та ієрархічні групи</h3>
+              </div>
+              <p>Автоматизовані перевірки HTTP(S), HTTP(S) Keyword, TCP Port, Ping (ICMP) і DNS із гнучкими порогами відмов та груповими моніторами.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `app/services/scheduler.py` планує кожен активний не-груповий монітор у `AsyncIOScheduler` (мінімальний інтервал 10 с, при старті завантажує їх із БД через `load_all_monitors()`). `app/services/ping_service.py` виконує перевірки (`httpx`, сокети) з підтримкою діапазонів очікуваних статус-кодів (`_expand_expected_status_codes`, наприклад `200-299`), фіксує `CheckResult`, а `app/services/group_service.py` і `app/api/routes/groups.py` обчислюють статус групи на основі її дочірніх моніторів.</div>
+              <ul class="clean-list">
+                <li>5 типів перевірок: HTTP(S), пошук ключового слова, TCP-порт, ICMP Ping і DNS</li>
+                <li>Захист від хибних спрацьовувань через підрахунок послідовних невдач (`get_consecutive_failures`)</li>
+                <li>Ієрархія груп із перевпорядкуванням дочірніх моніторів через API</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/services/ping_service.py" target="_blank" rel="noreferrer">app/services/ping_service.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/services/scheduler.py" target="_blank" rel="noreferrer">app/services/scheduler.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/services/group_service.py" target="_blank" rel="noreferrer">app/services/group_service.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/services/monitor_service.py" target="_blank" rel="noreferrer">app/services/monitor_service.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/api/routes/monitors.py" target="_blank" rel="noreferrer">app/api/routes/monitors.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/api/routes/groups.py" target="_blank" rel="noreferrer">app/api/routes/groups.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/api/routes/results.py" target="_blank" rel="noreferrer">app/api/routes/results.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Алертинг Microsoft Teams, вебхуки та Email із cooldown і відновленням</h3>
+              </div>
+              <p>Миттєві сповіщення про падіння та відновлення сервісів із підтримкою шаблонів, інтервалу охолодження й тестових відправлень.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `app/services/alert_service.py` формує багаті картки `MessageCard` (Adaptive Cards) для Microsoft Teams (`send_teams_alert`, `send_recovery_alert`) і вебхуки, а також підтримує email-доставку через SMTP, Amazon SES або Microsoft Entra / Graph API (`Mail.Send`). Модуль підтримує підстановку `{monitor_name}` і `{target}` у шаблони, запобігає спаму завдяки `cooldown_seconds` (типово 300 с) та надає тестовий ендпойнт у `app/api/routes/alert_channels.py`.</div>
+              <ul class="clean-list">
+                <li>Нативні картки Microsoft Teams із кольоровим статусом (падіння vs відновлення) та часом відгуку</li>
+                <li>Вбудована кнопка тестування `/api/alert-channels/{id}/test` для перевірки каналу перед інцидентом</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/services/alert_service.py" target="_blank" rel="noreferrer">app/services/alert_service.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/services/ping_service.py" target="_blank" rel="noreferrer">app/services/ping_service.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/api/routes/alert_channels.py" target="_blank" rel="noreferrer">app/api/routes/alert_channels.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/models/alert_channel.py" target="_blank" rel="noreferrer">app/models/alert_channel.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Публічні статус-сторінки, інциденти та вікна обслуговування</h3>
+              </div>
+              <p>Багаторазові публічні сторінки `/status/{slug}` для прозорої комунікації зі споживачами під час збоїв і планових робіт.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Роутери `app/api/routes/status_pages.py`, `status_page_components.py`, `incidents.py` та `maintenance.py` дозволяють створювати довільну кількість статус-сторінок, прив&#39;язувати до них компоненти, публікувати інциденти з покроковими оновленнями таймлайну (`app/models/incident.py`) й планувати вікна обслуговування (`app/models/maintenance_window.py`). Публічний перегляд і адміністрування реалізовані у `PublicStatusPage.jsx`, `StatusPageManage.jsx` та `IncidentsPage.jsx`.</div>
+              <ul class="clean-list">
+                <li>Підтримка кількох незалежних публічних статус-сторінок на одному інстансі</li>
+                <li>Таймлайн інцидентів та окреме керування плановими роботами</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/api/routes/status_pages.py" target="_blank" rel="noreferrer">app/api/routes/status_pages.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/api/routes/status_page_components.py" target="_blank" rel="noreferrer">app/api/routes/status_page_components.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/api/routes/incidents.py" target="_blank" rel="noreferrer">app/api/routes/incidents.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/api/routes/maintenance.py" target="_blank" rel="noreferrer">app/api/routes/maintenance.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/models/status_page.py" target="_blank" rel="noreferrer">app/models/status_page.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/models/incident.py" target="_blank" rel="noreferrer">app/models/incident.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/models/maintenance_window.py" target="_blank" rel="noreferrer">app/models/maintenance_window.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/pages/PublicStatusPage.jsx" target="_blank" rel="noreferrer">frontend/src/pages/PublicStatusPage.jsx</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/pages/StatusPageManage.jsx" target="_blank" rel="noreferrer">frontend/src/pages/StatusPageManage.jsx</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/pages/IncidentsPage.jsx" target="_blank" rel="noreferrer">frontend/src/pages/IncidentsPage.jsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Інтерактивний React-дашборд із графіками Recharts і командною палітрою</h3>
+              </div>
+              <p>Швидкий SPA-інтерфейс із метриками аптайму, графіками затримки, автооновленням і швидким пошуком команд.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Фронтенд (`frontend/package.json`) на React 18, Vite 5, React Router 6 та `@tanstack/react-query` візуалізує статистику на `DashboardPage.jsx` та `MonitorsPage.jsx` через компоненти `SummaryCards.jsx` і `ResponseTimeChart.jsx` (`recharts`), підтримує періодичне автооновлення (`useAutoRefresh.js`) та надає командну палітру `CommandPalette.jsx` для навігації.</div>
+              <ul class="clean-list">
+                <li>Візуалізація часу відгуку, відсотка аптайму та історії кожної перевірки</li>
+                <li>Автоматичне оновлення стану моніторів у реальному часі без перезавантаження сторінки</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/package.json" target="_blank" rel="noreferrer">frontend/package.json</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/vite.config.js" target="_blank" rel="noreferrer">frontend/vite.config.js</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/App.jsx" target="_blank" rel="noreferrer">frontend/src/App.jsx</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/pages/DashboardPage.jsx" target="_blank" rel="noreferrer">frontend/src/pages/DashboardPage.jsx</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/pages/MonitorsPage.jsx" target="_blank" rel="noreferrer">frontend/src/pages/MonitorsPage.jsx</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/pages/SettingsPage.jsx" target="_blank" rel="noreferrer">frontend/src/pages/SettingsPage.jsx</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/components/dashboard/ResponseTimeChart.jsx" target="_blank" rel="noreferrer">frontend/src/components/dashboard/ResponseTimeChart.jsx</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/components/dashboard/SummaryCards.jsx" target="_blank" rel="noreferrer">frontend/src/components/dashboard/SummaryCards.jsx</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/components/ui/CommandPalette.jsx" target="_blank" rel="noreferrer">frontend/src/components/ui/CommandPalette.jsx</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/hooks/useAutoRefresh.js" target="_blank" rel="noreferrer">frontend/src/hooks/useAutoRefresh.js</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">JWT-автентифікація, керування ролями персоналу та журнал аудиту</h3>
+              </div>
+              <p>Захист API через JWT і bcrypt, початковий майстер налаштування, ролі користувачів та фіксація змін в аудиті.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модулі `app/core/security.py`, `app/api/routes/auth.py` і `app/services/user_service.py` реалізують `/api/auth/setup` для створення першого адміністратора, логін із випуском HS256 JWT (`python-jose`, `passlib/bcrypt`), керування обліковими записами персоналу (`/api/auth/staff`), а також аудит операцій через модель `app/models/audit_log.py`. API постачається з автогенерованою специфікацією Swagger UI (`/docs`) і ReDoc (`/redoc`).</div>
+              <ul class="clean-list">
+                <li>Розмежування ролей персоналу та повне журналювання дій адміністраторів</li>
+                <li>Готова OpenAPI документація (`/docs`, `/redoc`) та `/health` ендпойнт</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/main.py" target="_blank" rel="noreferrer">app/main.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/core/security.py" target="_blank" rel="noreferrer">app/core/security.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/api/routes/auth.py" target="_blank" rel="noreferrer">app/api/routes/auth.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/services/user_service.py" target="_blank" rel="noreferrer">app/services/user_service.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/models/user.py" target="_blank" rel="noreferrer">app/models/user.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/models/audit_log.py" target="_blank" rel="noreferrer">app/models/audit_log.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Self-hosted Docker Compose розгортання та швидкі in-memory тести</h3>
+              </div>
+              <p>Повний локальний або серверний запуск однією командою `docker compose` та тестування бекенду без підняття PostgreSQL.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `docker-compose.yml` підіймає 4 взаємопов&#39;язані сервіси (`postgres:16-alpine`, `redis:7-alpine` із паролем і healthchecks, FastAPI `api` із `Dockerfile` та `node:20-alpine` `frontend`), налаштовані через `.env.example` і `app/core/config.py`. Для розробки й CI тести `pytest` + `pytest-asyncio` (`tests/test_ping_service.py`, `tests/test_group_service.py`) використовують in-memory SQLite (`aiosqlite`).</div>
+              <ul class="clean-list">
+                <li>Швидкий запуск усієї інфраструктури через Docker Compose з healthcheck-залежностями</li>
+                <li>Unit-тести виконуються ізольовано на `aiosqlite` в пам&#39;яті</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/.env.example" target="_blank" rel="noreferrer">.env.example</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/requirements.txt" target="_blank" rel="noreferrer">requirements.txt</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/pytest.ini" target="_blank" rel="noreferrer">pytest.ini</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/core/config.py" target="_blank" rel="noreferrer">app/core/config.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/core/redis_client.py" target="_blank" rel="noreferrer">app/core/redis_client.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/db/session.py" target="_blank" rel="noreferrer">app/db/session.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/tests/test_ping_service.py" target="_blank" rel="noreferrer">tests/test_ping_service.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/tests/test_group_service.py" target="_blank" rel="noreferrer">tests/test_group_service.py</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>WatchTowerX побудований за класичною клієнт-серверною схемою: бекенд FastAPI (`app/main.py`) при старті ініціалізує асинхронну SQLAlchemy БД (PostgreSQL 16 + `asyncpg`) і фоновий планувальник `APScheduler` (`app/services/scheduler.py`). Реактивний фронтенд на React 18 + Vite (`frontend/src/App.jsx`) звертається до REST API (захищеного JWT), відображає графіки Recharts, керує моніторами й каналами сповіщень та експонує публічні статус-сторінки `/status/{slug}`. Кешування й допоміжна координація підтримуються через Redis 7.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/main.py" target="_blank" rel="noreferrer">app/main.py</a></td><td>Точка входу FastAPI-бекенду: `lifespan` ініціалізує БД та `APScheduler`, підключає CORS, роутери API та `/health`.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/App.jsx" target="_blank" rel="noreferrer">frontend/src/App.jsx</a></td><td>Кореневий компонент React-застосунку з маршрутизацією адмін-панелі та публічних статус-сторінок.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a></td><td>Опис контейнерного стеку (`db` PostgreSQL 16, `redis` 7, `api` FastAPI та `frontend` Vite/React).</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>API-шар та конфігурація FastAPI (`app/api`, `app/core`, `app/db`)</strong>
+              <p style="margin-top:6px">Маршрутизація REST API (auth, monitors, results, groups, alert-channels, status-pages, incidents, maintenance), конфіг Pydantic, JWT-безпека та сесії БД.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/main.py" target="_blank" rel="noreferrer">app/main.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/core/config.py" target="_blank" rel="noreferrer">app/core/config.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/core/security.py" target="_blank" rel="noreferrer">app/core/security.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/core/redis_client.py" target="_blank" rel="noreferrer">app/core/redis_client.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/db/session.py" target="_blank" rel="noreferrer">app/db/session.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/api/routes/auth.py" target="_blank" rel="noreferrer">app/api/routes/auth.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/api/routes/monitors.py" target="_blank" rel="noreferrer">app/api/routes/monitors.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Моделі даних (`app/models`) і сервіси перевірок/алертів (`app/services`)</strong>
+              <p style="margin-top:6px">Асинхронний планувальник перевірок (`APScheduler`), рушій пінгів (`HTTP/TCP/ICMP/DNS`), агрегація груп та доставка алертів у Teams/Email.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/models/monitor.py" target="_blank" rel="noreferrer">app/models/monitor.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/models/check_result.py" target="_blank" rel="noreferrer">app/models/check_result.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/models/alert_channel.py" target="_blank" rel="noreferrer">app/models/alert_channel.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/models/incident.py" target="_blank" rel="noreferrer">app/models/incident.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/models/status_page.py" target="_blank" rel="noreferrer">app/models/status_page.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/services/scheduler.py" target="_blank" rel="noreferrer">app/services/scheduler.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/services/ping_service.py" target="_blank" rel="noreferrer">app/services/ping_service.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/services/alert_service.py" target="_blank" rel="noreferrer">app/services/alert_service.py</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/services/group_service.py" target="_blank" rel="noreferrer">app/services/group_service.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Фронтенд React 18 + Recharts (`frontend/`)</strong>
+              <p style="margin-top:6px">Панель керування моніторами, графіки затримки, конструктор публічних статус-сторінок, сторінка інцидентів та командна палітра.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/package.json" target="_blank" rel="noreferrer">frontend/package.json</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/App.jsx" target="_blank" rel="noreferrer">frontend/src/App.jsx</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/pages/DashboardPage.jsx" target="_blank" rel="noreferrer">frontend/src/pages/DashboardPage.jsx</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/pages/MonitorsPage.jsx" target="_blank" rel="noreferrer">frontend/src/pages/MonitorsPage.jsx</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/pages/PublicStatusPage.jsx" target="_blank" rel="noreferrer">frontend/src/pages/PublicStatusPage.jsx</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/components/dashboard/ResponseTimeChart.jsx" target="_blank" rel="noreferrer">frontend/src/components/dashboard/ResponseTimeChart.jsx</a><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/components/ui/CommandPalette.jsx" target="_blank" rel="noreferrer">frontend/src/components/ui/CommandPalette.jsx</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Під час старту `app/main.py` ініціалізує таблиці в PostgreSQL (`init_db`) та запускає `APScheduler` (`start_scheduler()`), завантажуючи активні монітори з БД.</li>
+            <li>2. За розкладом `scheduler.py` викликає `run_check(monitor_id)` у `ping_service.py`, який виконує HTTP(S)/Keyword/TCP/Ping/DNS-запит і заміряє час відповіді.</li>
+            <li>3. Результат (`CheckResult`) зберігається в PostgreSQL; для груп моніторів (`group_service.py`) перераховується агрегований статус.</li>
+            <li>4. Якщо кількість послідовних збоїв перевищує поріг і минув `cooldown_seconds`, `alert_service.py` надсилає Teams MessageCard, вебхук чи email (або сповіщення про відновлення).</li>
+            <li>5. Фронтенд React (`DashboardPage.jsx`, `PublicStatusPage.jsx`) опитує API через TanStack Query, будує графіки Recharts і показує актуальні інциденти та статус компонентів на `/status/{slug}`.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Документація WatchTowerX: огляд функцій, інструкції Docker/non-Docker, змінні середовища та довідник REST API.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/main.py" target="_blank" rel="noreferrer">app/main.py</a></td><td>Головний модуль FastAPI з підключенням усіх роутерів і життєвим циклом планувальника.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/services/ping_service.py" target="_blank" rel="noreferrer">app/services/ping_service.py</a></td><td>Логіка виконання перевірок доступності (HTTP/Keyword/TCP/Ping/DNS), валідації кодів і тригерів алертів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/services/scheduler.py" target="_blank" rel="noreferrer">app/services/scheduler.py</a></td><td>Інтеграція з `AsyncIOScheduler` для періодичного запуску перевірок моніторів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/services/alert_service.py" target="_blank" rel="noreferrer">app/services/alert_service.py</a></td><td>Відправлення сповіщень про інциденти й відновлення в Microsoft Teams (`MessageCard`), вебхуки й email.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/app/core/security.py" target="_blank" rel="noreferrer">app/core/security.py</a></td><td>Хешування паролів (`bcrypt`) та генерація/перевірка JWT-токенів (`python-jose`).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/requirements.txt" target="_blank" rel="noreferrer">requirements.txt</a></td><td>Список залежностей Python-бекенду (`fastapi`, `sqlalchemy`, `asyncpg`, `apscheduler`, `redis`, `httpx`, `pytest`).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/package.json" target="_blank" rel="noreferrer">frontend/package.json</a></td><td>Залежності React 18, Vite 5, TanStack Query, React Router 6 і Recharts.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/frontend/src/pages/PublicStatusPage.jsx" target="_blank" rel="noreferrer">frontend/src/pages/PublicStatusPage.jsx</a></td><td>Публічна сторінка статусу сервісів `/status/{slug}` із компонентами, інцидентами й техроботами.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a></td><td>Готова оркестрація PostgreSQL 16, Redis 7, FastAPI-бекенду та фронтенду.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/WatchTowerX/WatchTowerX/blob/6a4bc6165c193b5b4ea3134370cea308bb830dc2/tests/test_ping_service.py" target="_blank" rel="noreferrer">tests/test_ping_service.py</a></td><td>Асинхронні unit-тести логіки перевірок і статус-кодів на базі `aiosqlite`.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">FastAPI</span> <span class="badge badge-accent" style="margin:2px">SQLAlchemy 2 (async)</span> <span class="badge badge-accent" style="margin:2px">PostgreSQL 16 (asyncpg)</span> <span class="badge badge-accent" style="margin:2px">Redis 7</span> <span class="badge badge-accent" style="margin:2px">APScheduler</span> <span class="badge badge-accent" style="margin:2px">React 18</span> <span class="badge badge-accent" style="margin:2px">Vite 5</span> <span class="badge badge-accent" style="margin:2px">TanStack Query</span> <span class="badge badge-accent" style="margin:2px">Recharts</span> <span class="badge badge-accent" style="margin:2px">JWT (python-jose / bcrypt)</span> <span class="badge badge-accent" style="margin:2px">Docker Compose</span> <span class="badge badge-accent" style="margin:2px">Pytest / aiosqlite</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python &gt;= 3.12</code> <code>Node.js &gt;= 20</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pip</code> <code>npm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">PostgreSQL 16 (основне сховище)</span> <span class="badge badge-sky" style="margin:2px">Redis 7 (кешування та координація)</span> <span class="badge badge-sky" style="margin:2px">Microsoft Teams / Webhooks (сповіщення)</span> <span class="badge badge-sky" style="margin:2px">SMTP / Amazon SES / Microsoft Entra Graph API (email-алерти)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>APP_NAME</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>SECRET_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>ALGORITHM</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>ACCESS_TOKEN_EXPIRE_MINUTES</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DATABASE_URL</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>REDIS_URL</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>REDIS_PASSWORD</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>DEFAULT_CHECK_INTERVAL_MINUTES</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: WatchTowerX/WatchTowerX (main @ 6a4bc61)</span>
+      <span>Останній коміт: 26 лист. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

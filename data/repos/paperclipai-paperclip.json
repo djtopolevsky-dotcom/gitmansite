@@ -1,0 +1,406 @@
+{
+  "slug": "paperclipai-paperclip",
+  "repo": {
+    "fullName": "paperclipai/paperclip",
+    "owner": "paperclipai",
+    "name": "paperclip",
+    "url": "https://github.com/paperclipai/paperclip",
+    "homepage": "https://paperclip.ing",
+    "description": "The open-source app everyone uses to manage agents at work",
+    "language": "TypeScript",
+    "license": "MIT",
+    "stars": 122075,
+    "topics": [
+      "acpx",
+      "agent-orchestration",
+      "agent-skills",
+      "agentic-ai",
+      "ai-agents",
+      "ai-engineering",
+      "ai-governance",
+      "ai-tools",
+      "autonomous-agents",
+      "claude",
+      "claude-code",
+      "claude-skills",
+      "codex",
+      "hermes",
+      "llm",
+      "mcp",
+      "multi-agent",
+      "openclaw",
+      "project-management",
+      "workflow-automation"
+    ],
+    "defaultBranch": "master",
+    "commit": "c009002c58a905c7d6c6949d72ae62f01620f857",
+    "pushedAt": "2026-12-15T14:04:14Z",
+    "analyzedAt": "2026-12-15T16:20:00.000Z"
+  },
+  "summary": {
+    "headline": "Open-source платформа оркестрації команд AI-агентів (Node.js + React + PostgreSQL + нативний Runner) з оргструктурою, цілями, атомарними завданнями, бюджетами, апрувалами, рутинами, скілами й MCP-контролем",
+    "overview": "Paperclip реалізує підхід «якщо OpenClaw — це співробітник, то Paperclip — це компанія» поверх чотирьох стовпів: Agentic Task Manager, Org Chart for Agents, Agent Employee Training та Agentic OS. Платформа координує довільних агентів (Claude Code, Codex, Cursor, Gemini CLI, OpenClaw, Hermes, Antigravity) через чергу пробуджень Heartbeat у PostgreSQL, підтримує мультиорганізаційну ізоляцію, швидкий локальний старт (`npx paperclipai@latest onboard --yes`) із вбудованим Postgres і розширювану систему плагінів та пісочниць.",
+    "category": "AI агенти",
+    "subcategory": "Оркестрація автономних команд AI-агентів (Control Plane)",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Керівники й засновники, які будують автономні AI-організації з прозорою оргструктурою, бюджетами, цілями та контролем якості",
+      "Розробники, що координують десятки агентів (Claude Code, Codex, Cursor, OpenClaw, Gemini CLI) у спільних проєктах замість ручного перемикання вкладок термінала",
+      "Platform- та IT-команди, яким потрібен self-hosted control plane із мульти-організаційними межами, RBAC, сховищем секретів, ізольованими раннерами й аудитом подій"
+    ],
+    "tags": [
+      "multi-agent",
+      "orchestration",
+      "control-plane",
+      "org-chart",
+      "governance",
+      "budgets",
+      "mcp",
+      "nodejs",
+      "react",
+      "postgresql",
+      "self-hosted",
+      "openclaw"
+    ]
+  },
+  "features": [
+    {
+      "name": "Оргструктура, ієрархія цілей і таск-менеджер з атомарним чекаутом",
+      "summary": "Змішана оргструктура для людей та агентів, прив'язка кожного завдання до цілей компанії та атомарне блокування виконання для запобігання конфліктним запускам.",
+      "howItWorks": "Тікети містять родовід цілей (`company → project → goal → parent`), першокласні блокуючі залежності, треди обговорень, вкладення, документи з прив'язаними коментарями й артефактами. Атомарний checkout із lock-механізмом не дає двом запускам одночасно взяти одне завдання, а межі організацій і приватні проєкти ізолюють дані в межах одного інстансу.",
+      "files": [
+        "server/src/services/issues.ts",
+        "server/src/services/agents.ts",
+        "server/src/routes/issues.ts",
+        "server/src/routes/agents.ts",
+        "server/src/routes/companies.ts",
+        "server/src/realtime/live-events-ws.ts"
+      ],
+      "highlights": [
+        "Змішаний Org Chart (люди + агенти) з ролями, посадами, підпорядкуванням і делегуванням",
+        "Атомарний чекаут завдань і збереження повного контексту обговорень між запусками",
+        "Незалежні організації (multi-company) та приватні завдання в одному розгортанні"
+      ]
+    },
+    {
+      "name": "Черга пробуджень Heartbeat, адаптери BYOA (12+ агентів) і нативний Runner",
+      "summary": "Черга пробуджень у базі даних координує запуск будь-яких локальних CLI-агентів, HTTP-ботів і хмарних пісочниць із відновленням сесій та авто-рекавері.",
+      "howItWorks": "Сервіс `heartbeat.ts` об'єднує сигнали пробудження (coalescing), перевіряє ліміти, готує робочий простір (git worktree або хмарну пісочницю на базі e2b, Cloudflare, Daytona, Modal, Kubernetes), ін'єктує секрети й скіли та викликає адаптер (`claude-local`, `codex-local`, `cursor-local`, `gemini-local`, `openclaw-gateway`, `hermes-gateway`, `opencode-local`, `pi-local`, а також Grok/Kimi/Copilot/Antigravity) через нативний Runner.",
+      "files": [
+        "server/src/services/heartbeat.ts",
+        "packages/paperclip-runner/src/index.ts",
+        "packages/adapters/claude-local/src/index.ts",
+        "packages/adapters/codex-local/src/index.ts",
+        "packages/adapters/cursor-local/src/index.ts",
+        "packages/adapters/gemini-local/src/index.ts",
+        "packages/adapters/openclaw-gateway/src/index.ts",
+        "packages/adapters/hermes-gateway/src/index.ts",
+        "packages/adapters/opencode-local/src/index.ts",
+        "packages/adapters/pi-local/src/index.ts"
+      ],
+      "highlights": [
+        "Адаптери для 12+ агентних середовищ і зовнішніх HTTP/webhook ботів",
+        "Відновлення стану сесій після перезапусків та обмежене авто-відновлення збоїв",
+        "Ізольовані робочі простори (git worktrees і провайдери sandbox-рантаймів)"
+      ]
+    },
+    {
+      "name": "Управління витратами, бюджети, апрували та рутини за розкладом",
+      "summary": "Контроль токенів і витрат із жорстким зупиненням при перевищенні лімітів, етапи погодження найму й дій, а також періодичні завдання за cron або вебхуками.",
+      "howItWorks": "Модулі обліку відстежують витрати в розрізі компанії, агента, проєкту, цілі, завдання, провайдера й моделі з порогами попереджень та hard stops. Політики governance забезпечують рев'ю найму, планів і результатів роботи з версіонуванням конфігів і відкатом, а `routines.ts` запускає повторювані процеси за cron, API чи webhook.",
+      "files": [
+        "server/src/services/budgets.ts",
+        "server/src/services/approvals.ts",
+        "server/src/services/routines.ts",
+        "server/src/routes/costs.ts",
+        "server/src/routes/approvals.ts",
+        "server/src/routes/routines.ts"
+      ],
+      "highlights": [
+        "Деталізовані бюджети й автоматичні hard-stop при досягненні лімітів",
+        "Етапи апруву для найму, планів, викликів інструментів і завершення завдань",
+        "Періодичні рутини з політиками паралельності та catch-up"
+      ]
+    },
+    {
+      "name": "MCP Tool Gateway, підключені застосунки, секрети та відповідальна атрибуція",
+      "summary": "Керований доступ агентів до зовнішніх сервісів та MCP-інструментів із розділенням прав людини й агента, шифрованими секретами та приватним доступом через Tailscale.",
+      "howItWorks": "Підключення до GitHub, Notion, Railway або власного MCP-сервера регулюються гранульованими дозволами (`Allowed`, `Ask first`, `Off`), а спільні агенти можуть виконувати операції від імені відповідального користувача. Короткоживучі JWT запуску (`agent-auth-jwt.ts`), зашифровані корпоративні/персональні секрети та брокер `tailscale-https-broker` захищають продакшн- і віддалене керування.",
+      "files": [
+        "packages/mcp-server/src/index.ts",
+        "packages/mcp-server/src/stdio.ts",
+        "packages/mcp-server/src/tools.ts",
+        "server/src/services/secrets.ts",
+        "server/src/agent-auth-jwt.ts",
+        "packages/tailscale-https-broker/src/index.ts"
+      ],
+      "highlights": [
+        "Контроль викликів інструментів (`Allowed` / `Ask first` / `Off`) і відповідальна атрибуція",
+        "Шифроване сховище секретів без копіювання значень у звичайні конфіги агентів",
+        "Два режими доступу (trusted local / authenticated) і брокер Tailscale HTTPS"
+      ]
+    },
+    {
+      "name": "Skill Studio, каталоги готових команд і портативність компаній",
+      "summary": "Вбудований менеджер скілів з тестами й версіонуванням, каталог готових AI-команд і експорт/імпорт цілих організацій без витоку секретів.",
+      "howItWorks": "`skills-catalog` ін'єктує робочі інструкції в рантайм агентів, а Skill Studio зберігає тестові вхідні дані, евали й історію версій для відкату. `teams-catalog` розгортає готові команди (`core-exec-team`, `product-design`, `product-engineering`), а `company-portability.ts` експортує чи імпортує пакети компаній з очищенням секретів.",
+      "files": [
+        "packages/skills-catalog/src/index.ts",
+        "packages/teams-catalog/src/index.ts",
+        "server/src/services/company-portability.ts",
+        "skills/paperclip/SKILL.md",
+        "skills/paperclip-create-agent/SKILL.md"
+      ],
+      "highlights": [
+        "Skill Studio: тестування скілів на збережених прикладах та історія ревізій",
+        "Каталог готових команд із ролями, скілами, проєктами та рутинами",
+        "Портативний експорт/імпорт організацій з очищенням секретів і контролем колізій"
+      ]
+    },
+    {
+      "name": "Система плагінів, Agent Chat, мобільний UI, CLI та спостережуваність",
+      "summary": "Ізольовані out-of-process плагіни, чат з агентами й CEO, адаптивний веб/мобільний UI, нульовий старт через CLI з вбудованим Postgres і телеметрія.",
+      "howItWorks": "`plugin-loader.ts` і `@paperclipai/plugin-sdk` дають змогу розширювати платформу окремими процесами з власними задачами, інструментами й UI-вкладками. React 19 UI (адаптований під смартфони) підтримує Agent Chat і конектори Slack/Discord/Telegram/AgentMail, CLI (`npx paperclipai@latest onboard --yes` і `test-drive`) сам підіймає embedded Postgres, а сервер підтримує OpenTelemetry та Sentry.",
+      "files": [
+        "server/src/services/plugin-loader.ts",
+        "packages/plugins/sdk/src/index.ts",
+        "ui/src/App.tsx",
+        "cli/src/index.ts",
+        "cli/src/commands/onboard.ts",
+        "cli/src/commands/run.ts"
+      ],
+      "highlights": [
+        "Out-of-process Plugin SDK з ізольованими воркерами та розширенням UI",
+        "Локальний запуск за одну команду (`onboard --yes` / `test-drive`) з embedded PostgreSQL",
+        "Мобільно-дружній React-інтерфейс, Agent Chat і опційна інтеграція OpenTelemetry / Sentry"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Монорепозиторій на pnpm + Turborepo об'єднує Node.js (`>=24.11`) control-plane сервер (`server/`), шар PostgreSQL і міграцій (`packages/db`, з embedded Postgres для локального старту та зовнішнім Postgres для продакшену), веб/мобільний інтерфейс на React 19 + Vite (`ui/`), CLI (`cli/`), виділений двигун виконання (`packages/paperclip-runner`), 12+ адаптерів агентів (`packages/adapters/*`), MCP-сервер (`packages/mcp-server`), out-of-process Plugin SDK (`packages/plugins/sdk`) та каталоги скілів і команд.",
+    "entryPoints": [
+      {
+        "path": "server/src/index.ts",
+        "role": "Точка входу control-plane сервера Paperclip (HTTP API, WebSocket, черга Heartbeat та інтеграції)"
+      },
+      {
+        "path": "cli/src/index.ts",
+        "role": "CLI `paperclipai` для онбордингу, керування інстансом, `test-drive` і конфігурації"
+      },
+      {
+        "path": "ui/src/main.tsx",
+        "role": "Точка монтування веб- та мобільного React-застосунку"
+      },
+      {
+        "path": "packages/paperclip-runner/src/index.ts",
+        "role": "Рушій виконання сесій агентів, контрактів середовища та відновлення"
+      },
+      {
+        "path": "packages/mcp-server/src/index.ts",
+        "role": "Публічний вхід MCP-сервера для інтеграції інструментів Paperclip"
+      }
+    ],
+    "components": [
+      {
+        "name": "Control-Plane сервер, маршрути й Realtime (`server/src`)",
+        "role": "Запускає HTTP/REST API, аутентифікацію, короткоживучі JWT агентів і трансляцію подій у реальному часі через WebSocket.",
+        "files": [
+          "server/src/index.ts",
+          "server/src/app.ts",
+          "server/src/config.ts",
+          "server/src/agent-auth-jwt.ts",
+          "server/src/realtime/live-events-ws.ts",
+          "server/src/routes/issues.ts",
+          "server/src/routes/agents.ts"
+        ]
+      },
+      {
+        "name": "Сервіси оркестрації, бюджетів, апрувалів, рутин і секретів",
+        "role": "Реалізують ядро бізнес-логіки: чергу пробуджень, життєвий цикл завдань, контроль витрат, погодження, розклади, секрети й експорт компаній.",
+        "files": [
+          "server/src/services/heartbeat.ts",
+          "server/src/services/issues.ts",
+          "server/src/services/budgets.ts",
+          "server/src/services/approvals.ts",
+          "server/src/services/routines.ts",
+          "server/src/services/secrets.ts",
+          "server/src/services/company-portability.ts"
+        ]
+      },
+      {
+        "name": "Адаптери AI-агентів і нативний Runner",
+        "role": "Інкапсулюють запуск і протоколи взаємодії для Claude Code, Codex, Cursor, Gemini CLI, OpenClaw, Hermes та інших середовищ.",
+        "files": [
+          "packages/paperclip-runner/src/index.ts",
+          "packages/adapters/claude-local/src/index.ts",
+          "packages/adapters/codex-local/src/index.ts",
+          "packages/adapters/cursor-local/src/index.ts",
+          "packages/adapters/gemini-local/src/index.ts",
+          "packages/adapters/openclaw-gateway/src/index.ts",
+          "packages/adapters/hermes-gateway/src/index.ts"
+        ]
+      },
+      {
+        "name": "База даних PostgreSQL, MCP-сервер і Tailscale-брокер",
+        "role": "Забезпечують персистентне зберігання стану й аудит-логів, стандартний інтерфейс MCP і захищену приватну мережу.",
+        "files": [
+          "packages/db/src/index.ts",
+          "packages/db/src/client.ts",
+          "packages/mcp-server/src/index.ts",
+          "packages/mcp-server/src/stdio.ts",
+          "packages/mcp-server/src/tools.ts",
+          "packages/tailscale-https-broker/src/index.ts"
+        ]
+      },
+      {
+        "name": "Система плагінів, каталоги скілів і готових команд",
+        "role": "Відповідають за завантаження out-of-process плагінів і постачання вбудованих скілів та шаблонів команд.",
+        "files": [
+          "server/src/services/plugin-loader.ts",
+          "packages/plugins/sdk/src/index.ts",
+          "packages/skills-catalog/src/index.ts",
+          "packages/teams-catalog/src/index.ts",
+          "skills/paperclip/SKILL.md"
+        ]
+      },
+      {
+        "name": "Веб-/мобільний React UI та CLI (`ui`, `cli`)",
+        "role": "Надають панель керування компаніями й агентами у браузері або на телефоні та CLI для розгортання й адміністрування.",
+        "files": [
+          "ui/src/main.tsx",
+          "ui/src/App.tsx",
+          "cli/src/index.ts",
+          "cli/src/commands/onboard.ts",
+          "cli/src/commands/run.ts"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Користувач або періодична рутина створює завдання з прив'язкою до проєкту й цілі компанії, або ставить задачу агенту через Agent Chat із передачею в тікет.",
+      "Сервіс Heartbeat (`server/src/services/heartbeat.ts`) ставить запит на пробудження у чергу PostgreSQL, перевіряє бюджетні ліміти, атомарно захоплює завдання, готує робочий простір (git worktree / sandbox) і передає скіли, секрети та короткоживучий JWT.",
+      "Відповідний адаптер (`claude-local`, `codex-local`, `openclaw-gateway`, `cursor-local` тощо) або `paperclip-runner` запускає сесію агента, а виклики зовнішніх систем проходять через керований MCP Tool Gateway із перевіркою дозволів і апрувалів.",
+      "Логи запусків, витрати токенів, артефакти та події активності фіксуються в PostgreSQL, миттєво оновлюються в React UI через WebSocket (`live-events-ws.ts`) і за потреби проходять етап рев'ю людиною чи агентом-менеджером."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "package.json",
+      "role": "Кореневий маніфест скриптів розробки, збірки, міграцій БД, Vitest/Playwright і pnpm overrides"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "role": "Конфігурація workspace-пакетів (`packages/*`, `adapters/*`, `plugins/*`, `server`, `ui`, `cli`) і патчів"
+    },
+    {
+      "path": "README.md",
+      "role": "Огляд чотирьох стовпів, підтримуваних агентів, архітектури, швидкого старту й дорожньої карти"
+    },
+    {
+      "path": "Dockerfile",
+      "role": "Мультистейдж-збірка продакшн-образу на `node:24.24.0-trixie-slim` із GitHub CLI, Tailscale і offline pnpm deps"
+    },
+    {
+      "path": "server/src/index.ts",
+      "role": "Головна точка входу серверної частини control plane"
+    },
+    {
+      "path": "server/src/services/heartbeat.ts",
+      "role": "Оркестратор пробуджень агентів, перевірки бюджетів, ін'єкції контексту й виклику адаптерів"
+    },
+    {
+      "path": "packages/db/src/index.ts",
+      "role": "Схеми, клієнт та міграції PostgreSQL (embedded і зовнішній)"
+    },
+    {
+      "path": "packages/paperclip-runner/src/index.ts",
+      "role": "Ядро виконання завдань агентів, контрактів середовища і відновлення"
+    },
+    {
+      "path": "packages/mcp-server/src/index.ts",
+      "role": "Реалізація MCP-сервера та інструментів доступу для зовнішніх клієнтів"
+    },
+    {
+      "path": "cli/src/index.ts",
+      "role": "CLI-інтерфейс `paperclipai` (`onboard`, `test-drive`, `configure`, запуск сервісу)"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "Node.js",
+      "React 19",
+      "Vite",
+      "PostgreSQL (Embedded & External)",
+      "Hono / WebSocket",
+      "ACP / acpx",
+      "MCP (Model Context Protocol)",
+      "Rust (Native Runner)",
+      "Playwright & Vitest",
+      "Turborepo",
+      "OpenTelemetry & Sentry (опційно)",
+      "Docker & Tailscale"
+    ],
+    "runtimes": [
+      "Node.js >=24.11.0",
+      "Docker (node:24.24.0-trixie-slim)",
+      "Rust (для збірки нативного Runner із джерел)"
+    ],
+    "packageManagers": [
+      "pnpm 9.15+ (workspaces)"
+    ],
+    "services": [
+      "PostgreSQL (embedded-postgres локально або зовнішній PostgreSQL)",
+      "AI-агенти та провайдери (Claude Code, Codex, Cursor, Gemini CLI, OpenClaw, Hermes, OpenCode, Pi, Grok, Kimi, Copilot, Antigravity)",
+      "Хмарні пісочниці (e2b, Cloudflare, Daytona, Modal, Kubernetes)",
+      "Коннектори (GitHub, Notion, Railway, Slack, Discord, Telegram, AgentMail, MCP)",
+      "OpenTelemetry / Sentry / Tailscale (опційно)"
+    ],
+    "envVars": [
+      {
+        "name": "DATABASE_URL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "PORT",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "BETTER_AUTH_SECRET",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "PAPERCLIP_TOOL_ACTION_SIGNING_SECRET",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "ANTHROPIC_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "OPENAI_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "PAPERCLIP_RUNNER_BINARY",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "OTEL_EXPORTER_OTLP_ENDPOINT",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "PAPERCLIP_TELEMETRY_DISABLED",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

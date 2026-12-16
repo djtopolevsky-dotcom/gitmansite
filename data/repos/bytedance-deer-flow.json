@@ -1,0 +1,396 @@
+{
+  "slug": "bytedance-deer-flow",
+  "repo": {
+    "fullName": "bytedance/deer-flow",
+    "owner": "bytedance",
+    "name": "deer-flow",
+    "url": "https://github.com/bytedance/deer-flow",
+    "homepage": "https://deerflow.tech",
+    "description": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
+    "language": "Python",
+    "license": "MIT",
+    "stars": 86486,
+    "topics": [
+      "agent",
+      "agentic",
+      "agentic-framework",
+      "agentic-workflow",
+      "ai",
+      "ai-agents",
+      "deep-research",
+      "harness",
+      "langchain",
+      "langgraph",
+      "langmanus",
+      "llm",
+      "multi-agent",
+      "nodejs",
+      "podcast",
+      "python",
+      "superagent",
+      "typescript"
+    ],
+    "defaultBranch": "main",
+    "commit": "ab300b69d060f261a080ff5b38beb37123703395",
+    "pushedAt": "2026-12-15T12:43:59Z",
+    "analyzedAt": "2026-12-15T13:23:00Z"
+  },
+  "summary": {
+    "headline": "Open-source SuperAgent harness від ByteDance (DeerFlow 2.0, v2.3.0-dev) на LangGraph/LangChain для довготривалих задач: ізольовані по потоках пісочниці (Docker, E2B, boxd, veFaaS, K8s), субагенти, пам'ять, скіли, MCP, IM-шлюз, Next.js UI та Textual TUI.",
+    "overview": "bytedance/deer-flow (Deep Exploration and Efficient Research Flow 2.0) — це повністю переписаний з нуля суперагентний харнес на Python 3.12+ та Next.js 16 / React 19. Архітектурно бекенд чітко розділений на публічний фреймворк `deerflow-harness` (`deerflow.*`), стабільний контракт розширень `deerflow-extension-api` і FastAPI Gateway + IM-канали (`app.*`). Головний агент (`make_lead_agent`) працює через ланцюжок middleware і оркеструє потоково-ізольовані пісочниці, субагентів (`SubagentExecutor`), довготривалу пам'ять, приватний RAG, ледаче підвантаження Agent Skills, MCP-інструменти, планувальник задач і багатоклієнтський інтерфейс (Web, TUI, Slack/Telegram/Feishu/Discord/DingTalk та GitHub-агенти).",
+    "category": "AI агенти",
+    "subcategory": "Open-source SuperAgent harness (DeerFlow 2.0) на LangGraph/LangChain із пісочницями, субагентами, пам'яттю, скілами, MCP, IM-каналами та Next.js/TUI інтерфейсами",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "AI-інженери, які будують автономних агентів для досліджень, кодингу, аналізу даних і генерації контенту",
+      "Команди, що розгортають корпоративних агентів із Docker/Kubernetes-пісочницями, RBAC, MCP і IM-шлюзами",
+      "Розробники скілів та розширень на базі LangGraph, LangChain і відкритого `deerflow-extension-api`"
+    ],
+    "tags": [
+      "superagent",
+      "harness",
+      "langgraph",
+      "langchain",
+      "ai-agents",
+      "sandbox",
+      "mcp",
+      "agent-skills",
+      "fastapi",
+      "nextjs"
+    ]
+  },
+  "features": [
+    {
+      "name": "Суперагентний харнес на LangGraph і багатокроковий Middleware-конвеєр",
+      "summary": "Єдиний lead-агент із розширеним станом `ThreadState` та конвеєром middleware для підготовки робочої директорії, стиснення контексту, планування задач і захисту даних.",
+      "howItWorks": "Усі режими запуску виконуються через `RunManager` (`backend/packages/harness/deerflow/runtime/runs/manager.py`), воркер (`worker.py`) і фабрику `make_lead_agent()` (`agents/lead_agent/agent.py`). Перед кожним викликом моделі спрацьовує ланцюжок middleware: ізольовані каталоги потоку (`thread_data_middleware.py`), завантажені файли (`uploads_middleware.py`), підключення пісочниці, сумаризація контексту (`summarization_middleware.py`), todo-трекінг (`todo_middleware.py`), уточнення користувача (`clarification_middleware.py`), редагування PII (`pii_redaction_middleware.py`) та ліміти токенів і циклів.",
+      "files": [
+        "backend/packages/harness/deerflow/agents/lead_agent/agent.py",
+        "backend/packages/harness/deerflow/runtime/runs/manager.py",
+        "backend/packages/harness/deerflow/runtime/runs/worker.py",
+        "backend/packages/harness/deerflow/agents/middlewares/thread_data_middleware.py",
+        "backend/packages/harness/deerflow/agents/middlewares/summarization_middleware.py",
+        "backend/packages/harness/deerflow/agents/middlewares/todo_middleware.py",
+        "backend/packages/harness/deerflow/agents/middlewares/clarification_middleware.py",
+        "backend/packages/harness/deerflow/agents/middlewares/pii_redaction_middleware.py"
+      ],
+      "highlights": [
+        "Підтримка `/goal`-умов завершення потоку, чекпоїнтера (InMemory / SQLite / PostgreSQL) та кешу в Redis",
+        "Суворий односторонній поділ у CI (`test_harness_boundary.py`): `app` імпортує `deerflow`, але не навпаки"
+      ]
+    },
+    {
+      "name": "Потоково-ізольовані пісочниці (Local, Docker AIO, E2B, boxd, veFaaS, OpenSandbox, K8s)",
+      "summary": "Абстракція `SandboxProvider` забезпечує безпечне виконання shell-команд і файлових операцій у віртуальному шляху `/mnt/user-data/...` окремо для кожного треду.",
+      "howItWorks": "`SandboxMiddleware` (`sandbox/middleware.py`) виділяє пісочницю через контракт `SandboxProvider` (`sandbox/sandbox_provider.py`). Для локальної розробки використовується `LocalSandboxProvider`, а для продакшн-ізоляції — контейнерний `AioSandboxProvider` (через Docker/Provisioner :8002) або хмарні провайдери спільноти: E2B, BytePlus `veFaaS`, `boxd`, `boxlite`, `OpenSandbox` і `Tenki`. Кожен потік має власну папку `threads/{thread_id}` для workspace, uploads і outputs.",
+      "files": [
+        "backend/packages/harness/deerflow/sandbox/sandbox_provider.py",
+        "backend/packages/harness/deerflow/sandbox/middleware.py",
+        "backend/packages/harness/deerflow/sandbox/local/local_sandbox_provider.py",
+        "backend/packages/harness/deerflow/community/aio_sandbox/aio_sandbox_provider.py",
+        "backend/packages/harness/deerflow/community/e2b_sandbox/e2b_sandbox_provider.py",
+        "backend/packages/harness/deerflow/community/boxd_sandbox/boxd_sandbox_provider.py",
+        "backend/packages/harness/deerflow/community/vefaas_sandbox/provider.py"
+      ],
+      "highlights": [
+        "Атомарний запис завантажень (`.upload-*.part`) із валідацією path-traversal",
+        "Аудит пісочниці через `sandbox_audit_middleware.py` і опційне затвердження інструментів"
+      ]
+    },
+    {
+      "name": "Субагенти, фонові задачі, довготривала пам'ять та приватний RAG",
+      "summary": "Делегування складних підзадач ізольованим субагентам із окремими SSE-подіями, збереження довгострокового контексту та інтеграція зовнішніх баз знань.",
+      "howItWorks": "`SubagentExecutor` (`subagents/executor.py`) запускає вбудованих (`bash_agent.py`) або кастомних субагентів у фоновому режимі (інструменти `task_tool.py`, `background_task_tool.py`, `batch_task_tool.py`), повертаючи `execution_id` і публікуючи `values|<ns>` та root-рівневі `task_*` події. Підсистема пам'яті (`agents/memory/manager.py`, `memory_middleware.py`) підтримує фільтрацію та FTS5/OpenViking інтеграції, а приватні знання підключаються через `RAGFlow` та `LightRAG`.",
+      "files": [
+        "backend/packages/harness/deerflow/subagents/executor.py",
+        "backend/packages/harness/deerflow/subagents/builtins/bash_agent.py",
+        "backend/packages/harness/deerflow/tools/builtins/task_tool.py",
+        "backend/packages/harness/deerflow/agents/memory/manager.py",
+        "backend/packages/harness/deerflow/agents/middlewares/memory_middleware.py",
+        "backend/packages/harness/deerflow/community/ragflow/provider.py",
+        "backend/packages/harness/deerflow/community/lightrag/client.py"
+      ],
+      "highlights": [
+        "Субагенти зберігають власну історію чекпоїнтів у SQLite і не засмічують кореневий потік",
+        "Інтеграції вебпошуку й краулінгу: Tavily, Exa, Serper, Serply, InfoQuest, Jina AI, Crawl4AI, SearXNG, Firecrawl"
+      ]
+    },
+    {
+      "name": "Розширювані Agent Skills, MCP-клієнт з OAuth та публічний Extension API",
+      "summary": "Каталог публічних і локальних скілів з автоматичним рев'ю, ізольовані MCP-сервери та незалежний пакет контрактів `deerflow-extension-api` для сторонніх плагінів.",
+      "howItWorks": "`skills/catalog.py` та `skills/installer.py` ледаче підвантажують скіли з `skills/public/` (deep-research, data-analysis, ppt/podcast/video/image/music-generation, frontend-design, skill-creator, `skill-reviewer`) і `skills/custom/`. `mcp/client.py` і `mcp/oauth.py` керують ізольованими процесами MCP-серверів з runtime-змінними, а `extensions/loader.py` завантажує довірені плагіни з `config.yaml` за контрактом `deerflow_extension_api` (`plugins.py`).",
+      "files": [
+        "backend/packages/harness/deerflow/skills/catalog.py",
+        "backend/packages/harness/deerflow/skills/installer.py",
+        "backend/packages/harness/deerflow/mcp/client.py",
+        "backend/packages/harness/deerflow/mcp/oauth.py",
+        "backend/packages/harness/deerflow/extensions/loader.py",
+        "backend/packages/extension-api/deerflow_extension_api/plugins.py",
+        "skills/public/deep-research/SKILL.md",
+        "skills/public/skill-reviewer/SKILL.md"
+      ],
+      "highlights": [
+        "Вбудований `skill-reviewer` (`review_skill_package_tool.py`) перевіряє безпеку й якість нових скілів у CI",
+        "Довготривалі MCP-задачі винесені за межі циклу агента через `McpTaskService` із збереженням у БД"
+      ]
+    },
+    {
+      "name": "FastAPI Gateway, IM-канали, GitHub-агенти та вбудований Python Client",
+      "summary": "Єдиний Gateway API експонує LangGraph-сумісний REST/SSE інтерфейс, містує месенджери, реагує на GitHub webhooks і надає SDK `DeerFlowClient`.",
+      "howItWorks": "`backend/app/gateway/app.py` надає автентифікацію (локальну/OIDC/PAT), керування тредами, артефактами, шерингом розмов та маршрутами `/api/langgraph/*`. Підсистема `backend/app/channels/` (`manager.py`) маршрутизує вхідні повідомлення з Feishu, Slack, Telegram, Discord, DingTalk, QQ, WeChat, WeCom і Buzz до того ж самого агента, `gateway/github/dispatcher.py` запускає агентів за GitHub-подіями, а `DeerFlowClient` (`deerflow/client.py`) дозволяє керувати життєвим циклом із Python чи планувальника задач.",
+      "files": [
+        "backend/app/gateway/app.py",
+        "backend/app/channels/manager.py",
+        "backend/app/channels/feishu.py",
+        "backend/app/channels/slack.py",
+        "backend/app/channels/telegram.py",
+        "backend/app/channels/discord.py",
+        "backend/app/channels/dingtalk.py",
+        "backend/app/gateway/github/dispatcher.py",
+        "backend/packages/harness/deerflow/client.py"
+      ],
+      "highlights": [
+        "Фільтрація довіри вхідного контексту: `non_interactive` і `github_token` приймаються лише від внутрішньо автентифікованих викликів",
+        "Вбудований планувальник регулярних задач (`/workspace/scheduled-tasks`) повторно використовує Gateway run lifecycle"
+      ]
+    },
+    {
+      "name": "Next.js 16 Workspace UI, Textual TUI та прод-деплой (Nginx / Docker / Helm)",
+      "summary": "Стан-зберігаючий веб-чат із потоковою візуалізацією артефактів і задач, термінальна робоча панель `deerflow` TUI та безпечна loopback-топологія.",
+      "howItWorks": "Фронтенд (`frontend/src/app/workspace/chats/[thread_id]/page.tsx`) побудований на Next.js 16, React 19, Tailwind v4, TanStack Query та `@langchain/langgraph-sdk`, підтримує артефакти з прев'ю, `/showcase/[thread_id]` і i18n. Для терміналу доступний TUI на Textual (`deerflow/tui/app.py`, `cli.py`). Nginx (`docker/nginx/nginx.conf`, порт `2026`) служить єдиною точкою входу, ховаючи Gateway `:8001`, а для Kubernetes надається Helm-чарт (`deploy/helm/deer-flow/Chart.yaml`).",
+      "files": [
+        "frontend/package.json",
+        "frontend/src/app/layout.tsx",
+        "frontend/src/app/workspace/chats/[thread_id]/page.tsx",
+        "backend/packages/harness/deerflow/tui/app.py",
+        "backend/packages/harness/deerflow/tui/cli.py",
+        "docker/docker-compose.yaml",
+        "docker/nginx/nginx.conf",
+        "deploy/helm/deer-flow/Chart.yaml"
+      ],
+      "highlights": [
+        "Loopback-by-default політика портів (`127.0.0.1:2026`) перевіряється автоматичними тестами",
+        "Трасування й спостережуваність через LangSmith, Langfuse та Monocle (OpenTelemetry)"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Чотирисервісна топологія позаду єдиного Nginx reverse proxy (`:2026`): Next.js 16 фронтенд (`:3000`), FastAPI Gateway + вбудований LangGraph runtime (`:8001`) та опційний Provisioner для Docker/Kubernetes-пісочниць (`:8002`). Бекенд розділений жорсткою односторонньою межею на незалежний фреймворк `deerflow-harness`, контракт розширень `deerflow-extension-api` і прикладний рівень `backend/app` (Gateway + IM-канали).",
+    "entryPoints": [
+      {
+        "path": "backend/app/gateway/app.py",
+        "role": "FastAPI Gateway: REST API, LangGraph-сумісні маршрути `/api/langgraph/*`, auth, SSE і планувальник"
+      },
+      {
+        "path": "backend/packages/harness/deerflow/agents/lead_agent/agent.py",
+        "role": "Збирач головного LangGraph-агента `make_lead_agent()` із middleware-ланцюжком"
+      },
+      {
+        "path": "backend/packages/harness/deerflow/client.py",
+        "role": "Вбудований Python SDK `DeerFlowClient` для програмного запуску та керування сесіями"
+      },
+      {
+        "path": "backend/packages/harness/deerflow/tui/cli.py",
+        "role": "CLI / Terminal Workbench entrypoint (`deerflow` console script)"
+      },
+      {
+        "path": "frontend/src/app/layout.tsx",
+        "role": "Кореневий App Router layout вебзастосунку Next.js 16 / React 19"
+      },
+      {
+        "path": "docker/nginx/nginx.conf",
+        "role": "Єдина точка входу Nginx (`2026`): маршрутизація на Frontend, Gateway і rewrite `/api/langgraph/*`"
+      }
+    ],
+    "components": [
+      {
+        "name": "DeerFlow Harness (`deerflow-harness`)",
+        "role": "Агентний рантайм, middleware-ланцюжок, субагенти, пам'ять, скіли, MCP та провайдери пісочниць",
+        "files": [
+          "backend/packages/harness/deerflow/agents/lead_agent/agent.py",
+          "backend/packages/harness/deerflow/runtime/runs/manager.py",
+          "backend/packages/harness/deerflow/subagents/executor.py",
+          "backend/packages/harness/deerflow/agents/memory/manager.py",
+          "backend/packages/harness/deerflow/sandbox/middleware.py"
+        ]
+      },
+      {
+        "name": "Extension API & Loader (`deerflow-extension-api`)",
+        "role": "Незалежні контракти плагінів, артефактів і безпечне завантаження розширень із `config.yaml`",
+        "files": [
+          "backend/packages/extension-api/deerflow_extension_api/plugins.py",
+          "backend/packages/extension-api/deerflow_extension_api/contracts.py",
+          "backend/packages/harness/deerflow/extensions/loader.py"
+        ]
+      },
+      {
+        "name": "Gateway & IM Channels (`backend/app`)",
+        "role": "HTTP/SSE шлюз, авторизація (SQLite/OIDC/PAT), GitHub-агенти та мости до 9+ месенджерів",
+        "files": [
+          "backend/app/gateway/app.py",
+          "backend/app/channels/manager.py",
+          "backend/app/channels/message_bus.py",
+          "backend/app/gateway/github/dispatcher.py"
+        ]
+      },
+      {
+        "name": "Next.js Workspace Frontend & TUI",
+        "role": "Стан-зберігаючий веб-інтерфейс чату, артефактів, проєктів і розкладу на LangGraph SDK та Textual TUI",
+        "files": [
+          "frontend/package.json",
+          "frontend/src/app/workspace/chats/[thread_id]/page.tsx",
+          "backend/packages/harness/deerflow/tui/app.py",
+          "backend/packages/harness/deerflow/tui/session.py"
+        ]
+      },
+      {
+        "name": "Infrastructure, Compose & Helm",
+        "role": "Контейнерна оркестрація, реверс-проксі Nginx із loopback-прив'язкою та Helm-чарт для Kubernetes",
+        "files": [
+          "Makefile",
+          "docker/docker-compose.yaml",
+          "docker/nginx/nginx.conf",
+          "deploy/helm/deer-flow/Chart.yaml"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Браузер (`frontend/`), TUI (`deerflow.tui`) або IM-канал (`app.channels`) надсилає запит на порт Nginx `:2026` (або в Gateway `:8001`); `/api/langgraph/*` переписується на нативні маршрути Gateway.",
+      "2. Gateway проходить auth/CSRF перевірки й очищає службові ключі контексту на межі довіри, після чого передає запуск у `RunManager` + `StreamBridge`.",
+      "3. `make_lead_agent()` ініціалізує LangGraph-агента та виконує middleware-ланцюжок: виділяє каталоги `threads/{thread_id}`, монтує завантаження, відкриває `SandboxProvider` (Local або Docker/Cloud), підвантажує пам'ять і скіли.",
+      "4. Під час виконання агент викликає вбудовані чи MCP-інструменти, виконує код у пісочниці або делегує підзадачі через `SubagentExecutor`, стрімлячи SSE-події (`messages`, `values`, `task_*`, `values|<ns>`) на клієнт.",
+      "5. Артефакти, стани чекпоїнтів (SQLite/PostgreSQL/Redis) і довгострокова пам'ять зберігаються на рівні потоку й проєкту та доступні для повторного запуску чи експорту."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Головний опис DeerFlow 2.0, швидкий старт (Docker / локально), таблиця гайдів та попередження безпеки"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "role": "Детальний архітектурний документ: топологія сервісів, поділ Harness/App, middleware і streaming"
+    },
+    {
+      "path": "AGENTS.md",
+      "role": "Ієрархічна карта правил розробки, команд тестування та меж модулів"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "role": "Залежності Gateway, IM-каналів, dev-інструментів і workspace-конфігурація `uv`"
+    },
+    {
+      "path": "backend/packages/harness/pyproject.toml",
+      "role": "Маніфест `deerflow-harness` (LangGraph, LangChain, хмарні пісочниці, RAG, TUI, observability)"
+    },
+    {
+      "path": "backend/app/gateway/app.py",
+      "role": "Основний FastAPI Gateway застосунок із auth, роутами та інтеграцією з рантаймом"
+    },
+    {
+      "path": "backend/packages/harness/deerflow/agents/lead_agent/agent.py",
+      "role": "Конструктор головного агента та налаштування middleware-пайплайна"
+    },
+    {
+      "path": "backend/packages/harness/deerflow/sandbox/sandbox_provider.py",
+      "role": "Базовий контракт ізольованих пісочниць виконання коду"
+    },
+    {
+      "path": "frontend/package.json",
+      "role": "Залежності та скрипти Next.js 16 / React 19 веб-клієнта (`@langchain/langgraph-sdk`, TanStack Query)"
+    },
+    {
+      "path": "docker/docker-compose.yaml",
+      "role": "Промисловий Compose-стек з Nginx, Gateway, Frontend та пісочницями"
+    },
+    {
+      "path": "Makefile",
+      "role": "Оркестрація налаштування, перевірок і запуску (`setup`, `docker-start`, `dev`, `doctor`)"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python",
+      "LangGraph",
+      "LangChain",
+      "FastAPI",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Textual",
+      "SQLAlchemy",
+      "Nginx",
+      "Docker",
+      "Helm",
+      "MCP"
+    ],
+    "runtimes": [
+      "Python >=3.12",
+      "Node.js 22+"
+    ],
+    "packageManagers": [
+      "uv",
+      "pnpm"
+    ],
+    "services": [
+      "Nginx (reverse proxy :2026)",
+      "SQLite / PostgreSQL (checkpoints & auth)",
+      "Redis (опційний SSE stream bridge & checkpoint cache)",
+      "Docker AIO / E2B / boxd / veFaaS / OpenSandbox / Kubernetes Sandboxes",
+      "LangSmith / Langfuse / Monocle (observability)"
+    ],
+    "envVars": [
+      {
+        "name": "BIND_HOST",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "PORT",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "OPENAI_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "BYTEPLUS_AGENTPLAN_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "TAVILY_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "SERPER_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "SERPER_BASE_URL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "EXA_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "EXA_BASE_URL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "E2B_API_KEY",
+        "secret": true,
+        "optional": true
+      }
+    ]
+  }
+}

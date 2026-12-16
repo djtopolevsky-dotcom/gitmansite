@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>givanz/Vvveb — опис функцій і архітектури</title>
+  <meta name="description" content="Швидка й легковагова self-hosted PHP CMS із drag-and-drop конструктором сторінок (VvvebJs), повноцінним e-commerce, мультисайтовістю, статичним кешуванням і Hybrid Headless API (GraphQL, REST та вбудований MCP-сервер)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="givanz/Vvveb — опис функцій і архітектури" />
+  <meta property="og:description" content="Швидка й легковагова self-hosted PHP CMS із drag-and-drop конструктором сторінок (VvvebJs), повноцінним e-commerce, мультисайтовістю, статичним кешуванням і Hybrid Headless API (GraphQL, REST та вбудований MCP-сервер)" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/givanz-vvveb/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/givanz-vvveb/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="givanz/Vvveb — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Швидка й легковагова self-hosted PHP CMS із drag-and-drop конструктором сторінок (VvvebJs), повноцінним e-commerce, мультисайтовістю, статичним кешуванням і Hybrid Headless API (GraphQL, REST та вбудований MCP-сервер)" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ui-web">
+      <div class="passport-eyebrow"><span class="badge badge-cat">UI / Веб</span><span class="eyebrow" style="margin:0">PHP CMS, візуальний конструктор сторінок та e-commerce</span></div>
+      <h1>givanz/Vvveb</h1>
+      <p class="lead">Швидка й легковагова self-hosted PHP CMS із drag-and-drop конструктором сторінок (VvvebJs), повноцінним e-commerce, мультисайтовістю, статичним кешуванням і Hybrid Headless API (GraphQL, REST та вбудований MCP-сервер)</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Powerful and easy to use cms to build websites, blogs or ecommerce stores.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">HTML</span>
+        <span class="badge">Ліцензія: AGPL-3.0</span>
+        <span class="badge">★ 1 335</span>
+        <span class="badge">Гілка: master @ 5d33322</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/givanz/Vvveb" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://www.vvveb.com" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Vvveb працює на PHP 7.4+/8.3+ із MySQL/MariaDB, PostgreSQL або SQLite при мінімальних ресурсних вимогах, поєднуючи керування сайтами, блогами й інтернет-магазинами з візуальним редагуванням. Платформа ізолює публічний доступ через єдину точку входу `public/index.php`, забезпечує швидкість статичного сайту завдяки сторінковому кешу та нативно надає GraphQL, REST API й адмін-аутентифікований MCP-сервер для AI-агентів.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Вебагенції, фрилансери й малий бізнес, які створюють сайти, блоги та інтернет-магазини на доступному PHP-хостингу або в Docker</li>
+            <li>Розробники, яким потрібна гібридна headless CMS із вбудованими GraphQL, REST і MCP-інтерфейсами без важких фреймворків</li>
+            <li>Контент- та продуктова команди з мультисайтовими, багатомовними проєктами, візуальним редактором і гранулярними ролями доступу</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#cms</span><span class="tag">#page-builder</span><span class="tag">#ecommerce</span><span class="tag">#php</span><span class="tag">#headless-cms</span><span class="tag">#graphql</span><span class="tag">#rest-api</span><span class="tag">#mcp</span><span class="tag">#multisite</span><span class="tag">#self-hosted</span><span class="tag">#docker</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Візуальний конструктор сторінок (VvvebJs), редактор коду та переклади</h3>
+              </div>
+              <p>Інтегрований drag-and-drop конструктор сторінок дозволяє редагувати шаблони, код, багаторазові глобальні блоки, ревізії й переклади безпосередньо в адмінці.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль редактора в `admin/controller/editor/` підключає візуальний конструктор VvvebJs поверх тем на Bootstrap 5 (підключених через git-субмодулі), підтримує правку вихідного коду, керування спільними секціями (`reusable.php`), історію версій і вбудований інтерфейс локалізації контенту.</div>
+              <ul class="clean-list">
+                <li>Візуальне drag-and-drop складання сторінок на базі VvvebJs та Bootstrap 5</li>
+                <li>Перевикористовувані глобальні блоки, редактор коду та ревізії сторінок</li>
+                <li>Вбудовані інструменти перекладу й багатомовності прямо в редакторі</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/editor/page-builder.php" target="_blank" rel="noreferrer">admin/controller/editor/page-builder.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/editor/code.php" target="_blank" rel="noreferrer">admin/controller/editor/code.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/editor/reusable.php" target="_blank" rel="noreferrer">admin/controller/editor/reusable.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/editor/revisions.php" target="_blank" rel="noreferrer">admin/controller/editor/revisions.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/editor/translate.php" target="_blank" rel="noreferrer">admin/controller/editor/translate.php</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Повнофункціональний e-commerce: кошик, підписки, цифрові товари й купони</h3>
+              </div>
+              <p>Вбудований рушій електронної комерції покриває оформлення замовлення на одній сторінці, варіанти товарів, цифрові продукти, підписки та знижки.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Ядро `system/cart/` разом із контролерами `app/controller/checkout/` та `admin/controller/product/` / `order/` забезпечує односторінковий checkout, атрибути й варіації товарів, цифрові файли, підписки, ваучери, купони, розрахунок податків/валют, відгуки/Q&amp;A, повернення й склади.</div>
+              <ul class="clean-list">
+                <li>One-page checkout, кошик, порівняння товарів, купони й ваучери</li>
+                <li>Підписки, цифрові товари (`digital-assets`) та складні варіанти/атрибути</li>
+                <li>Повний облік податків, валют, повернень і складів з адмін-панелі</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/cart/cart.php" target="_blank" rel="noreferrer">system/cart/cart.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/cart/order.php" target="_blank" rel="noreferrer">system/cart/order.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/cart/coupon-trait.php" target="_blank" rel="noreferrer">system/cart/coupon-trait.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/cart/tax.php" target="_blank" rel="noreferrer">system/cart/tax.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/cart/currency.php" target="_blank" rel="noreferrer">system/cart/currency.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/app/controller/checkout/checkout.php" target="_blank" rel="noreferrer">app/controller/checkout/checkout.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/product/options.php" target="_blank" rel="noreferrer">admin/controller/product/options.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/product/digital-assets.php" target="_blank" rel="noreferrer">admin/controller/product/digital-assets.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/order/subscriptions.php" target="_blank" rel="noreferrer">admin/controller/order/subscriptions.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/order/vouchers.php" target="_blank" rel="noreferrer">admin/controller/order/vouchers.php</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Hybrid Headless CMS: GraphQL, REST API та вбудований MCP-сервер</h3>
+              </div>
+              <p>Платформа одночасно працює як класична CMS і як headless-бекенд з ендпоїнтами `/graphql`, `/rest` та MCP-сервером для AI-агентів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Прапорці `REST`, `GRAPHQL` і `MCP` в `env.php` активують відповідні підсистеми в `index.php`. GraphQL і REST надають CRUD-доступ до постів, товарів і кошика, а `/mcp` після аутентифікації адміністратора експонує AI-агентам інструменти `crud` / `crud_models` для всіх моделей CMS, ресурси, промпти, sandbox-редагування файлів і контрольовані SQL-запити.</div>
+              <ul class="clean-list">
+                <li>Модель-агностичні REST і GraphQL API поверх єдиної CMS-бази</li>
+                <li>Вбудований MCP-сервер з інструментами `crud`/`crud_models` і пісочницею файлів</li>
+                <li>Можливість комбінувати традиційний рендеринг тем і зовнішні SPA/AI-клієнти</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/graphql/index.php" target="_blank" rel="noreferrer">graphql/index.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/graphql/controller/schema.php" target="_blank" rel="noreferrer">graphql/controller/schema.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/graphql/types.php" target="_blank" rel="noreferrer">graphql/types.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/rest/index.php" target="_blank" rel="noreferrer">rest/index.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/rest/controller/crud.php" target="_blank" rel="noreferrer">rest/controller/crud.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/mcp/index.php" target="_blank" rel="noreferrer">mcp/index.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/mcp/controller/index.php" target="_blank" rel="noreferrer">mcp/controller/index.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/mcp/tools.php" target="_blank" rel="noreferrer">mcp/tools.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/mcp/edit.php" target="_blank" rel="noreferrer">mcp/edit.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/mcp/controller/resources.php" target="_blank" rel="noreferrer">mcp/controller/resources.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/mcp/controller/prompts.php" target="_blank" rel="noreferrer">mcp/controller/prompts.php</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Мультисайтовість, локалізація, ролі та гнучка система контенту</h3>
+              </div>
+              <p>Один інстанс обслуговує кілька сайтів і мов із кастомними типами записів, меню, медіаменеджером, правами доступу й посиленою безпекою.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Конфігурація сайтів (`config/sites.php`) і контролери контенту та адміністрування підтримують довільні поля, таксономії, ревізії, медіафайли, ролі користувачів (`roles.php`) та токени (`auth-token.php`). Архітектура зменшує поверхню атаки, відкриваючи назовні лише `public/index.php`, підтримує захист від brute-force, SQL-ін&#39;єкцій і приховану адресу адмінки.</div>
+              <ul class="clean-list">
+                <li>Мультисайтовість, спільні/окремі сесії та кастомні пости/товари/поля</li>
+                <li>Гнучкий RBAC і захист від brute-force та прихована панель входу</li>
+                <li>Ізольована публічна директорія з єдиним вхідним PHP-файлом</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/content/posts.php" target="_blank" rel="noreferrer">admin/controller/content/posts.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/content/menus.php" target="_blank" rel="noreferrer">admin/controller/content/menus.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/admin/roles.php" target="_blank" rel="noreferrer">admin/controller/admin/roles.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/admin/auth-token.php" target="_blank" rel="noreferrer">admin/controller/admin/auth-token.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/config/sites.php" target="_blank" rel="noreferrer">config/sites.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/app/controller/content/page.php" target="_blank" rel="noreferrer">app/controller/content/page.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/app/controller/content/post.php" target="_blank" rel="noreferrer">app/controller/content/post.php</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Швидкість статичного сайту, багаторівневе кешування та 3 рушії БД</h3>
+              </div>
+              <p>Підтримка MySQL/MariaDB, PostgreSQL та SQLite у поєднанні з файловим сторінковим кешем і бекендами Redis/Memcached/APCu забезпечує сотні RPS на недорогому хостингу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Абстракція `dbdriver.php` працює з драйверами `mysqli`, `pgsql` та `sqlite`, виконуючи структуровані SQL-шаблони з `app/sql/` та `admin/sql/`. За увімкненого `PAGE_CACHE` вебсервер віддає готові кешовані сторінки на рівні статики, а `cache-manager.php` керує кешем даних у File, Redis, Memcached або APCu.</div>
+              <ul class="clean-list">
+                <li>Робота з MySQL 5.7+ / MariaDB, PostgreSQL 11+ або вбудованим SQLite</li>
+                <li>Сторінковий кеш (`PAGE_CACHE`) зі швидкістю віддачі статичних HTML-файлів</li>
+                <li>Підключувані кеш-драйвери: File, Redis, Memcached та APCu</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/db/dbdriver.php" target="_blank" rel="noreferrer">system/db/dbdriver.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/db/mysqli.php" target="_blank" rel="noreferrer">system/db/mysqli.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/db/pgsql.php" target="_blank" rel="noreferrer">system/db/pgsql.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/db/sqlite.php" target="_blank" rel="noreferrer">system/db/sqlite.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/cache-manager.php" target="_blank" rel="noreferrer">system/cache-manager.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/cache/file.php" target="_blank" rel="noreferrer">system/cache/file.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/cache/redis.php" target="_blank" rel="noreferrer">system/cache/redis.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/cache/memcached.php" target="_blank" rel="noreferrer">system/cache/memcached.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/cache/apcu.php" target="_blank" rel="noreferrer">system/cache/apcu.php</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Плагіни на подіях, імпорт/експорт, CLI-інсталятор та Docker</h3>
+              </div>
+              <p>Потужна система подій для розширень, вбудований маркетплейс тем і плагінів, міграція з XML/RSS/Markdown, повноцінний CLI та готові контейнери Docker.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `system/event.php` та `system/extensions/` дають змогу розширювати CMS без модифікації ядра і встановлювати теми/плагіни в один клік (включно з SEO-плагіном і контактними формами). `cli.php` дозволяє повністю автоматизувати встановлення (`mysqli`/`pgsql`/`sqlite`), керування плагінами, імпорт XML/Markdown і запуск cron-задач, а `docker-compose.yaml` розгортає стек із MySQL та phpMyAdmin.</div>
+              <ul class="clean-list">
+                <li>Автоматичне встановлення та адміністрування з термінала через `php cli.php`</li>
+                <li>Імпорт контенту з XML/RSS/Markdown, ручні та авто-бекапи</li>
+                <li>Готові конфіги Nginx/Apache і `docker-compose.yaml` для швидкого деплою</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/event.php" target="_blank" rel="noreferrer">system/event.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/extensions/plugins.php" target="_blank" rel="noreferrer">system/extensions/plugins.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/extensions/themes.php" target="_blank" rel="noreferrer">system/extensions/themes.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/import/xml.php" target="_blank" rel="noreferrer">system/import/xml.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/import/rss.php" target="_blank" rel="noreferrer">system/import/rss.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/cron.php" target="_blank" rel="noreferrer">system/cron.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/cli.php" target="_blank" rel="noreferrer">cli.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/docker-compose.yaml" target="_blank" rel="noreferrer">docker-compose.yaml</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Безфреймворкова модульна PHP MVC-архітектура з єдиною публічною точкою входу `public/index.php` → `index.php`. `FrontController` (`system/core/frontcontroller.php`) диспетчеризує запити у відокремлені контексти (`app`, `admin`, `install`, `rest`, `graphql`, `mcp`), а для термінальних сценаріїв слугує `cli.php`. Моделі базуються на SQL-файлах (`app/sql`, `admin/sql`) крізь драйвери MySQLi/PgSQL/SQLite (`system/db/*`), доповнені багаторівневим кешем (`system/cache/*`) та шиною подій (`system/event.php`).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/public/index.php" target="_blank" rel="noreferrer">public/index.php</a></td><td>Єдиний публічно доступний веб-файл для мінімізації поверхні атаки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/index.php" target="_blank" rel="noreferrer">index.php</a></td><td>Головний бутстрап-роутер, який обирає контекст (`app`, `rest`, `graphql`, `install`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/index.php" target="_blank" rel="noreferrer">admin/index.php</a></td><td>Точка входу адміністративної панелі та візуального конструктора сторінок</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/cli.php" target="_blank" rel="noreferrer">cli.php</a></td><td>CLI-раннер для headless-встановлення, керування плагінами, імпорту й cron</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/graphql/index.php" target="_blank" rel="noreferrer">graphql/index.php</a></td><td>Вхідна точка GraphQL API для headless-сценаріїв</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/mcp/index.php" target="_blank" rel="noreferrer">mcp/index.php</a></td><td>Точка входу вбудованого MCP-сервера для AI coding-агентів</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Ядро MVC, маршрутизація, події та плагіни (`system/core`, `system/extensions`)</strong>
+              <p style="margin-top:6px">Ініціалізують запит, резолвлять маршрути через `FrontController`, рендерять шаблони й розсилають події для плагінів і тем.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/index.php" target="_blank" rel="noreferrer">index.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/env.php" target="_blank" rel="noreferrer">env.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/core/frontcontroller.php" target="_blank" rel="noreferrer">system/core/frontcontroller.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/core/startup.php" target="_blank" rel="noreferrer">system/core/startup.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/core/view.php" target="_blank" rel="noreferrer">system/core/view.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/event.php" target="_blank" rel="noreferrer">system/event.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/extensions/plugins.php" target="_blank" rel="noreferrer">system/extensions/plugins.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/extensions/themes.php" target="_blank" rel="noreferrer">system/extensions/themes.php</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Шар БД (MySQL/PgSQL/SQLite) та кешування (`system/db`, `system/cache`)</strong>
+              <p style="margin-top:6px">Уніфікують роботу з трьома СУБД і забезпечують кешування даних у пам&#39;яті або на диску.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/db.php" target="_blank" rel="noreferrer">system/db.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/db/dbdriver.php" target="_blank" rel="noreferrer">system/db/dbdriver.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/db/mysqli.php" target="_blank" rel="noreferrer">system/db/mysqli.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/db/pgsql.php" target="_blank" rel="noreferrer">system/db/pgsql.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/db/sqlite.php" target="_blank" rel="noreferrer">system/db/sqlite.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/cache-manager.php" target="_blank" rel="noreferrer">system/cache-manager.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/cache/redis.php" target="_blank" rel="noreferrer">system/cache/redis.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/cache/apcu.php" target="_blank" rel="noreferrer">system/cache/apcu.php</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Фронтенд сайту, кошик та e-commerce (`app`, `system/cart`)</strong>
+              <p style="margin-top:6px">Відображають сторінки й блог сайту, обслуговують кошик, знижки, податки та оформлення замовлень.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/app/controller/content/page.php" target="_blank" rel="noreferrer">app/controller/content/page.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/app/controller/content/post.php" target="_blank" rel="noreferrer">app/controller/content/post.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/app/controller/cart/cart.php" target="_blank" rel="noreferrer">app/controller/cart/cart.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/app/controller/checkout/checkout.php" target="_blank" rel="noreferrer">app/controller/checkout/checkout.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/cart/cart.php" target="_blank" rel="noreferrer">system/cart/cart.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/cart/order.php" target="_blank" rel="noreferrer">system/cart/order.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/cart/tax.php" target="_blank" rel="noreferrer">system/cart/tax.php</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Адмін-панель і візуальний Page Builder (`admin`)</strong>
+              <p style="margin-top:6px">Забезпечують адміністрування контенту, користувачів, товарів, замовлень і візуальне редагування сторінок.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/index.php" target="_blank" rel="noreferrer">admin/index.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/editor/page-builder.php" target="_blank" rel="noreferrer">admin/controller/editor/page-builder.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/editor/code.php" target="_blank" rel="noreferrer">admin/controller/editor/code.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/content/posts.php" target="_blank" rel="noreferrer">admin/controller/content/posts.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/admin/roles.php" target="_blank" rel="noreferrer">admin/controller/admin/roles.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/product/options.php" target="_blank" rel="noreferrer">admin/controller/product/options.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/order/orders.php" target="_blank" rel="noreferrer">admin/controller/order/orders.php</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Headless API: GraphQL, REST та MCP-сервер</strong>
+              <p style="margin-top:6px">Відкривають програмний та агентний доступ до всіх сутностей CMS, файлів та операцій.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/graphql/index.php" target="_blank" rel="noreferrer">graphql/index.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/graphql/controller/schema.php" target="_blank" rel="noreferrer">graphql/controller/schema.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/graphql/types.php" target="_blank" rel="noreferrer">graphql/types.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/rest/index.php" target="_blank" rel="noreferrer">rest/index.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/rest/controller/crud.php" target="_blank" rel="noreferrer">rest/controller/crud.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/mcp/index.php" target="_blank" rel="noreferrer">mcp/index.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/mcp/tools.php" target="_blank" rel="noreferrer">mcp/tools.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/mcp/edit.php" target="_blank" rel="noreferrer">mcp/edit.php</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Інсталятор, CLI, імпорт та Docker-розгортання</strong>
+              <p style="margin-top:6px">Автоматизують початкове розгортання, періодичні завдання, імпорт даних і контейнеризацію.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/install/index.php" target="_blank" rel="noreferrer">install/index.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/cli.php" target="_blank" rel="noreferrer">cli.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/cron.php" target="_blank" rel="noreferrer">system/cron.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/import/xml.php" target="_blank" rel="noreferrer">system/import/xml.php</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/docker-compose.yaml" target="_blank" rel="noreferrer">docker-compose.yaml</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>HTTP-запит надходить у `public/index.php` (або викликається `cli.php`), завантажує `index.php` і `env.php`, перевіряє наявність `config/db.php` та визначає контекст (`app`, `admin`, `rest`, `graphql`, `mcp` чи `install`).</li>
+            <li>За увімкненого `PAGE_CACHE` готова сторінка миттєво віддається вебсервером або `PageCache`; інакше `FrontController` знаходить контролер за маршрутами `config/*-routes.php`.</li>
+            <li>Контролер виконує SQL-процедури через `system/db/*` (`mysqli`, `pgsql` або `sqlite`), викликає хуки плагінів (`system/event.php`), об&#39;єктний кеш (`File`/`Redis`/`Memcached`/`APCu`) та бізнес-логіку кошика `system/cart/*`.</li>
+            <li>Результат рендериться у HTML-сторінку для користувача/адмінки або серіалізується в JSON-відповідь для REST, GraphQL чи MCP-інструментів.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд можливостей CMS, системних вимог, інструкцій збірки/CLI-інсталяції та субмодулів тем і VvvebJs</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/composer.json" target="_blank" rel="noreferrer">composer.json</a></td><td>Маніфест проєкту з вимогою `php &gt;=7.4.0` і метаданими AGPL-3.0</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/index.php" target="_blank" rel="noreferrer">index.php</a></td><td>Кореневий бутстрап і маршрутизація між фронтендом, інсталятором, REST та GraphQL</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/env.php" target="_blank" rel="noreferrer">env.php</a></td><td>Конфігурація режимів кешу сторінок (`PAGE_CACHE`), дебагу, gettext і прапорців `REST`/`GRAPHQL`/`MCP`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/cli.php" target="_blank" rel="noreferrer">cli.php</a></td><td>CLI-інтерфейс для інсталяції БД, ввімкнення плагінів, імпорту контенту та виконання cron</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/core/frontcontroller.php" target="_blank" rel="noreferrer">system/core/frontcontroller.php</a></td><td>Ядро диспетчеризації контролерів, екшенів та HTTP-статусів MVC</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/system/db/dbdriver.php" target="_blank" rel="noreferrer">system/db/dbdriver.php</a></td><td>Уніфікований драйвер баз даних поверх MySQLi, PostgreSQL і SQLite</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/admin/controller/editor/page-builder.php" target="_blank" rel="noreferrer">admin/controller/editor/page-builder.php</a></td><td>Контролер інтеграції візуального конструктора сторінок VvvebJs в адмінці</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/mcp/tools.php" target="_blank" rel="noreferrer">mcp/tools.php</a></td><td>Опис і схеми MCP-інструментів (`crud`, `crud_models`, робота з файлами та БД) для AI-агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/givanz/Vvveb/blob/5d333228e0ef25db86a23f4130b00fbea6c7a716/docker-compose.yaml" target="_blank" rel="noreferrer">docker-compose.yaml</a></td><td>Готова конфігурація Docker Compose з контейнерами MySQL, PHP та phpMyAdmin</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">PHP (7.4+ / 8.3+)</span> <span class="badge badge-accent" style="margin:2px">HTML5 / Bootstrap 5</span> <span class="badge badge-accent" style="margin:2px">VvvebJs (Page Builder)</span> <span class="badge badge-accent" style="margin:2px">MySQL / MariaDB / PostgreSQL / SQLite</span> <span class="badge badge-accent" style="margin:2px">GraphQL</span> <span class="badge badge-accent" style="margin:2px">REST API</span> <span class="badge badge-accent" style="margin:2px">MCP (Model Context Protocol)</span> <span class="badge badge-accent" style="margin:2px">Redis / Memcached / APCu / File Cache</span> <span class="badge badge-accent" style="margin:2px">Nginx / Apache</span> <span class="badge badge-accent" style="margin:2px">Docker Compose</span></td></tr>
+                <tr><th>Рантайми</th><td><code>PHP &gt;=7.4.0 (рекомендовано 8.3+)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>Composer</code> <code>Git Submodules</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">MySQL 5.7+ / MariaDB 10.2+ / PostgreSQL 11+ / SQLite</span> <span class="badge badge-sky" style="margin:2px">Redis / Memcached / APCu (опційний кеш)</span> <span class="badge badge-sky" style="margin:2px">Apache / Nginx (вебсервер для page-cache)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>DB_ENGINE</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DB_HOST</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DB_DATABASE</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DB_USER</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DB_PASSWORD</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: givanz/Vvveb (master @ 5d33322)</span>
+      <span>Останній коміт: 29 жовт. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

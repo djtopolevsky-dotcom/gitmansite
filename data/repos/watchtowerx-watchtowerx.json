@@ -1,0 +1,343 @@
+{
+  "slug": "watchtowerx-watchtowerx",
+  "repo": {
+    "fullName": "WatchTowerX/WatchTowerX",
+    "owner": "WatchTowerX",
+    "name": "WatchTowerX",
+    "url": "https://github.com/WatchTowerX/WatchTowerX",
+    "homepage": null,
+    "description": null,
+    "language": "JavaScript",
+    "license": "MIT",
+    "stars": 38,
+    "topics": [],
+    "defaultBranch": "main",
+    "commit": "6a4bc6165c193b5b4ea3134370cea308bb830dc2",
+    "pushedAt": "2026-11-26T09:22:31Z",
+    "analyzedAt": "2026-12-15T14:52:00Z"
+  },
+  "summary": {
+    "headline": "Self-hosted платформа моніторингу аптайму та продуктивності (FastAPI + SQLAlchemy 2 async + PostgreSQL 16 + Redis 7 + React 18 / Recharts) із перевірками HTTP(S)/Keyword/TCP/Ping/DNS, сповіщеннями Microsoft Teams/Email та публічними статус-сторінками /status/{slug}.",
+    "overview": "WatchTowerX об'єднує асинхронний Python-бекенд (FastAPI, APScheduler, SQLAlchemy 2 з asyncpg і Redis) та SPA-дашборд на React 18, Vite 5, TanStack Query і Recharts. Система періодично перевіряє сервіси за кількома протоколами, об'єднує їх у групи з похідним статусом, надсилає сповіщення про збої та відновлення (Microsoft Teams Adaptive Cards/webhooks, SMTP, Amazon SES, Microsoft Entra Graph API) і надає публічні сторінки статусу з історією інцидентів та вікнами обслуговування.",
+    "category": "Аналітика",
+    "subcategory": "Self-hosted моніторинг аптайму, алертинг і публічні сторінки статусу",
+    "categoryKey": "analytics",
+    "audience": [
+      "DevOps- та SRE-інженери, що розгортають власний моніторинг сервісів",
+      "Системні адміністратори та продуктові команди",
+      "Команди в екосистемі Microsoft 365 / Teams із потребою в нативному алертингу та статус-сторінках"
+    ],
+    "tags": [
+      "uptime-monitoring",
+      "status-page",
+      "fastapi",
+      "react",
+      "postgresql",
+      "redis",
+      "alerting",
+      "self-hosted"
+    ]
+  },
+  "features": [
+    {
+      "name": "Багатопротокольний моніторинг та ієрархічні групи",
+      "summary": "Автоматизовані перевірки HTTP(S), HTTP(S) Keyword, TCP Port, Ping (ICMP) і DNS із гнучкими порогами відмов та груповими моніторами.",
+      "howItWorks": "`app/services/scheduler.py` планує кожен активний не-груповий монітор у `AsyncIOScheduler` (мінімальний інтервал 10 с, при старті завантажує їх із БД через `load_all_monitors()`). `app/services/ping_service.py` виконує перевірки (`httpx`, сокети) з підтримкою діапазонів очікуваних статус-кодів (`_expand_expected_status_codes`, наприклад `200-299`), фіксує `CheckResult`, а `app/services/group_service.py` і `app/api/routes/groups.py` обчислюють статус групи на основі її дочірніх моніторів.",
+      "files": [
+        "app/services/ping_service.py",
+        "app/services/scheduler.py",
+        "app/services/group_service.py",
+        "app/services/monitor_service.py",
+        "app/api/routes/monitors.py",
+        "app/api/routes/groups.py",
+        "app/api/routes/results.py"
+      ],
+      "highlights": [
+        "5 типів перевірок: HTTP(S), пошук ключового слова, TCP-порт, ICMP Ping і DNS",
+        "Захист від хибних спрацьовувань через підрахунок послідовних невдач (`get_consecutive_failures`)",
+        "Ієрархія груп із перевпорядкуванням дочірніх моніторів через API"
+      ]
+    },
+    {
+      "name": "Алертинг Microsoft Teams, вебхуки та Email із cooldown і відновленням",
+      "summary": "Миттєві сповіщення про падіння та відновлення сервісів із підтримкою шаблонів, інтервалу охолодження й тестових відправлень.",
+      "howItWorks": "`app/services/alert_service.py` формує багаті картки `MessageCard` (Adaptive Cards) для Microsoft Teams (`send_teams_alert`, `send_recovery_alert`) і вебхуки, а також підтримує email-доставку через SMTP, Amazon SES або Microsoft Entra / Graph API (`Mail.Send`). Модуль підтримує підстановку `{monitor_name}` і `{target}` у шаблони, запобігає спаму завдяки `cooldown_seconds` (типово 300 с) та надає тестовий ендпойнт у `app/api/routes/alert_channels.py`.",
+      "files": [
+        "app/services/alert_service.py",
+        "app/services/ping_service.py",
+        "app/api/routes/alert_channels.py",
+        "app/models/alert_channel.py"
+      ],
+      "highlights": [
+        "Нативні картки Microsoft Teams із кольоровим статусом (падіння vs відновлення) та часом відгуку",
+        "Вбудована кнопка тестування `/api/alert-channels/{id}/test` для перевірки каналу перед інцидентом"
+      ]
+    },
+    {
+      "name": "Публічні статус-сторінки, інциденти та вікна обслуговування",
+      "summary": "Багаторазові публічні сторінки `/status/{slug}` для прозорої комунікації зі споживачами під час збоїв і планових робіт.",
+      "howItWorks": "Роутери `app/api/routes/status_pages.py`, `status_page_components.py`, `incidents.py` та `maintenance.py` дозволяють створювати довільну кількість статус-сторінок, прив'язувати до них компоненти, публікувати інциденти з покроковими оновленнями таймлайну (`app/models/incident.py`) й планувати вікна обслуговування (`app/models/maintenance_window.py`). Публічний перегляд і адміністрування реалізовані у `PublicStatusPage.jsx`, `StatusPageManage.jsx` та `IncidentsPage.jsx`.",
+      "files": [
+        "app/api/routes/status_pages.py",
+        "app/api/routes/status_page_components.py",
+        "app/api/routes/incidents.py",
+        "app/api/routes/maintenance.py",
+        "app/models/status_page.py",
+        "app/models/incident.py",
+        "app/models/maintenance_window.py",
+        "frontend/src/pages/PublicStatusPage.jsx",
+        "frontend/src/pages/StatusPageManage.jsx",
+        "frontend/src/pages/IncidentsPage.jsx"
+      ],
+      "highlights": [
+        "Підтримка кількох незалежних публічних статус-сторінок на одному інстансі",
+        "Таймлайн інцидентів та окреме керування плановими роботами"
+      ]
+    },
+    {
+      "name": "Інтерактивний React-дашборд із графіками Recharts і командною палітрою",
+      "summary": "Швидкий SPA-інтерфейс із метриками аптайму, графіками затримки, автооновленням і швидким пошуком команд.",
+      "howItWorks": "Фронтенд (`frontend/package.json`) на React 18, Vite 5, React Router 6 та `@tanstack/react-query` візуалізує статистику на `DashboardPage.jsx` та `MonitorsPage.jsx` через компоненти `SummaryCards.jsx` і `ResponseTimeChart.jsx` (`recharts`), підтримує періодичне автооновлення (`useAutoRefresh.js`) та надає командну палітру `CommandPalette.jsx` для навігації.",
+      "files": [
+        "frontend/package.json",
+        "frontend/vite.config.js",
+        "frontend/src/App.jsx",
+        "frontend/src/pages/DashboardPage.jsx",
+        "frontend/src/pages/MonitorsPage.jsx",
+        "frontend/src/pages/SettingsPage.jsx",
+        "frontend/src/components/dashboard/ResponseTimeChart.jsx",
+        "frontend/src/components/dashboard/SummaryCards.jsx",
+        "frontend/src/components/ui/CommandPalette.jsx",
+        "frontend/src/hooks/useAutoRefresh.js"
+      ],
+      "highlights": [
+        "Візуалізація часу відгуку, відсотка аптайму та історії кожної перевірки",
+        "Автоматичне оновлення стану моніторів у реальному часі без перезавантаження сторінки"
+      ]
+    },
+    {
+      "name": "JWT-автентифікація, керування ролями персоналу та журнал аудиту",
+      "summary": "Захист API через JWT і bcrypt, початковий майстер налаштування, ролі користувачів та фіксація змін в аудиті.",
+      "howItWorks": "Модулі `app/core/security.py`, `app/api/routes/auth.py` і `app/services/user_service.py` реалізують `/api/auth/setup` для створення першого адміністратора, логін із випуском HS256 JWT (`python-jose`, `passlib/bcrypt`), керування обліковими записами персоналу (`/api/auth/staff`), а також аудит операцій через модель `app/models/audit_log.py`. API постачається з автогенерованою специфікацією Swagger UI (`/docs`) і ReDoc (`/redoc`).",
+      "files": [
+        "app/main.py",
+        "app/core/security.py",
+        "app/api/routes/auth.py",
+        "app/services/user_service.py",
+        "app/models/user.py",
+        "app/models/audit_log.py"
+      ],
+      "highlights": [
+        "Розмежування ролей персоналу та повне журналювання дій адміністраторів",
+        "Готова OpenAPI документація (`/docs`, `/redoc`) та `/health` ендпойнт"
+      ]
+    },
+    {
+      "name": "Self-hosted Docker Compose розгортання та швидкі in-memory тести",
+      "summary": "Повний локальний або серверний запуск однією командою `docker compose` та тестування бекенду без підняття PostgreSQL.",
+      "howItWorks": "`docker-compose.yml` підіймає 4 взаємопов'язані сервіси (`postgres:16-alpine`, `redis:7-alpine` із паролем і healthchecks, FastAPI `api` із `Dockerfile` та `node:20-alpine` `frontend`), налаштовані через `.env.example` і `app/core/config.py`. Для розробки й CI тести `pytest` + `pytest-asyncio` (`tests/test_ping_service.py`, `tests/test_group_service.py`) використовують in-memory SQLite (`aiosqlite`).",
+      "files": [
+        "Dockerfile",
+        "docker-compose.yml",
+        ".env.example",
+        "requirements.txt",
+        "pytest.ini",
+        "app/core/config.py",
+        "app/core/redis_client.py",
+        "app/db/session.py",
+        "tests/test_ping_service.py",
+        "tests/test_group_service.py"
+      ],
+      "highlights": [
+        "Швидкий запуск усієї інфраструктури через Docker Compose з healthcheck-залежностями",
+        "Unit-тести виконуються ізольовано на `aiosqlite` в пам'яті"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "WatchTowerX побудований за класичною клієнт-серверною схемою: бекенд FastAPI (`app/main.py`) при старті ініціалізує асинхронну SQLAlchemy БД (PostgreSQL 16 + `asyncpg`) і фоновий планувальник `APScheduler` (`app/services/scheduler.py`). Реактивний фронтенд на React 18 + Vite (`frontend/src/App.jsx`) звертається до REST API (захищеного JWT), відображає графіки Recharts, керує моніторами й каналами сповіщень та експонує публічні статус-сторінки `/status/{slug}`. Кешування й допоміжна координація підтримуються через Redis 7.",
+    "entryPoints": [
+      {
+        "path": "app/main.py",
+        "role": "Точка входу FastAPI-бекенду: `lifespan` ініціалізує БД та `APScheduler`, підключає CORS, роутери API та `/health`."
+      },
+      {
+        "path": "frontend/src/App.jsx",
+        "role": "Кореневий компонент React-застосунку з маршрутизацією адмін-панелі та публічних статус-сторінок."
+      },
+      {
+        "path": "docker-compose.yml",
+        "role": "Опис контейнерного стеку (`db` PostgreSQL 16, `redis` 7, `api` FastAPI та `frontend` Vite/React)."
+      }
+    ],
+    "components": [
+      {
+        "name": "API-шар та конфігурація FastAPI (`app/api`, `app/core`, `app/db`)",
+        "role": "Маршрутизація REST API (auth, monitors, results, groups, alert-channels, status-pages, incidents, maintenance), конфіг Pydantic, JWT-безпека та сесії БД.",
+        "files": [
+          "app/main.py",
+          "app/core/config.py",
+          "app/core/security.py",
+          "app/core/redis_client.py",
+          "app/db/session.py",
+          "app/api/routes/auth.py",
+          "app/api/routes/monitors.py"
+        ]
+      },
+      {
+        "name": "Моделі даних (`app/models`) і сервіси перевірок/алертів (`app/services`)",
+        "role": "Асинхронний планувальник перевірок (`APScheduler`), рушій пінгів (`HTTP/TCP/ICMP/DNS`), агрегація груп та доставка алертів у Teams/Email.",
+        "files": [
+          "app/models/monitor.py",
+          "app/models/check_result.py",
+          "app/models/alert_channel.py",
+          "app/models/incident.py",
+          "app/models/status_page.py",
+          "app/services/scheduler.py",
+          "app/services/ping_service.py",
+          "app/services/alert_service.py",
+          "app/services/group_service.py"
+        ]
+      },
+      {
+        "name": "Фронтенд React 18 + Recharts (`frontend/`)",
+        "role": "Панель керування моніторами, графіки затримки, конструктор публічних статус-сторінок, сторінка інцидентів та командна палітра.",
+        "files": [
+          "frontend/package.json",
+          "frontend/src/App.jsx",
+          "frontend/src/pages/DashboardPage.jsx",
+          "frontend/src/pages/MonitorsPage.jsx",
+          "frontend/src/pages/PublicStatusPage.jsx",
+          "frontend/src/components/dashboard/ResponseTimeChart.jsx",
+          "frontend/src/components/ui/CommandPalette.jsx"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Під час старту `app/main.py` ініціалізує таблиці в PostgreSQL (`init_db`) та запускає `APScheduler` (`start_scheduler()`), завантажуючи активні монітори з БД.",
+      "2. За розкладом `scheduler.py` викликає `run_check(monitor_id)` у `ping_service.py`, який виконує HTTP(S)/Keyword/TCP/Ping/DNS-запит і заміряє час відповіді.",
+      "3. Результат (`CheckResult`) зберігається в PostgreSQL; для груп моніторів (`group_service.py`) перераховується агрегований статус.",
+      "4. Якщо кількість послідовних збоїв перевищує поріг і минув `cooldown_seconds`, `alert_service.py` надсилає Teams MessageCard, вебхук чи email (або сповіщення про відновлення).",
+      "5. Фронтенд React (`DashboardPage.jsx`, `PublicStatusPage.jsx`) опитує API через TanStack Query, будує графіки Recharts і показує актуальні інциденти та статус компонентів на `/status/{slug}`."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Документація WatchTowerX: огляд функцій, інструкції Docker/non-Docker, змінні середовища та довідник REST API."
+    },
+    {
+      "path": "app/main.py",
+      "role": "Головний модуль FastAPI з підключенням усіх роутерів і життєвим циклом планувальника."
+    },
+    {
+      "path": "app/services/ping_service.py",
+      "role": "Логіка виконання перевірок доступності (HTTP/Keyword/TCP/Ping/DNS), валідації кодів і тригерів алертів."
+    },
+    {
+      "path": "app/services/scheduler.py",
+      "role": "Інтеграція з `AsyncIOScheduler` для періодичного запуску перевірок моніторів."
+    },
+    {
+      "path": "app/services/alert_service.py",
+      "role": "Відправлення сповіщень про інциденти й відновлення в Microsoft Teams (`MessageCard`), вебхуки й email."
+    },
+    {
+      "path": "app/core/security.py",
+      "role": "Хешування паролів (`bcrypt`) та генерація/перевірка JWT-токенів (`python-jose`)."
+    },
+    {
+      "path": "requirements.txt",
+      "role": "Список залежностей Python-бекенду (`fastapi`, `sqlalchemy`, `asyncpg`, `apscheduler`, `redis`, `httpx`, `pytest`)."
+    },
+    {
+      "path": "frontend/package.json",
+      "role": "Залежності React 18, Vite 5, TanStack Query, React Router 6 і Recharts."
+    },
+    {
+      "path": "frontend/src/pages/PublicStatusPage.jsx",
+      "role": "Публічна сторінка статусу сервісів `/status/{slug}` із компонентами, інцидентами й техроботами."
+    },
+    {
+      "path": "docker-compose.yml",
+      "role": "Готова оркестрація PostgreSQL 16, Redis 7, FastAPI-бекенду та фронтенду."
+    },
+    {
+      "path": "tests/test_ping_service.py",
+      "role": "Асинхронні unit-тести логіки перевірок і статус-кодів на базі `aiosqlite`."
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy 2 (async)",
+      "PostgreSQL 16 (asyncpg)",
+      "Redis 7",
+      "APScheduler",
+      "React 18",
+      "Vite 5",
+      "TanStack Query",
+      "Recharts",
+      "JWT (python-jose / bcrypt)",
+      "Docker Compose",
+      "Pytest / aiosqlite"
+    ],
+    "runtimes": [
+      "Python >= 3.12",
+      "Node.js >= 20"
+    ],
+    "packageManagers": [
+      "pip",
+      "npm"
+    ],
+    "services": [
+      "PostgreSQL 16 (основне сховище)",
+      "Redis 7 (кешування та координація)",
+      "Microsoft Teams / Webhooks (сповіщення)",
+      "SMTP / Amazon SES / Microsoft Entra Graph API (email-алерти)"
+    ],
+    "envVars": [
+      {
+        "name": "APP_NAME",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "SECRET_KEY",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "ALGORITHM",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "ACCESS_TOKEN_EXPIRE_MINUTES",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DATABASE_URL",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "REDIS_URL",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "REDIS_PASSWORD",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "DEFAULT_CHECK_INTERVAL_MINUTES",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

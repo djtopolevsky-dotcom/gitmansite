@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ag-ui-protocol/ag-ui — опис функцій і архітектури</title>
+  <meta name="description" content="Відкритий подієвий протокол AG-UI 1.0 (Agent-User Interaction Protocol): стандартизує двосторонній потік подій між AI-агентами й користувацькими застосунками (Web, CLI, мобільні, Slack/Teams) з офіційними SDK на TypeScript, Python і .NET, 8 community SDK та інтеграціями для 20+ фреймворків." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="ag-ui-protocol/ag-ui — опис функцій і архітектури" />
+  <meta property="og:description" content="Відкритий подієвий протокол AG-UI 1.0 (Agent-User Interaction Protocol): стандартизує двосторонній потік подій між AI-агентами й користувацькими застосунками (Web, CLI, мобільні, Slack/Teams) з офіційними SDK на TypeScript, Python і .NET, 8 community SDK та інтеграціями для 20+ фреймворків." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/ag-ui-protocol-ag-ui/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/ag-ui-protocol-ag-ui/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ag-ui-protocol/ag-ui — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Відкритий подієвий протокол AG-UI 1.0 (Agent-User Interaction Protocol): стандартизує двосторонній потік подій між AI-агентами й користувацькими застосунками (Web, CLI, мобільні, Slack/Teams) з офіційними SDK на TypeScript, Python і .NET, 8 community SDK та інтеграціями для 20+ фреймворків." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Відкритий подієвий протокол AG-UI 1.0 (Agent-User Interaction), SDK на 11 мовах, протокольні middlewares (MCP/A2A/A2UI) та інтеграції з 20+ агентними фреймворками</span></div>
+      <h1>ag-ui-protocol/ag-ui</h1>
+      <p class="lead">Відкритий подієвий протокол AG-UI 1.0 (Agent-User Interaction Protocol): стандартизує двосторонній потік подій між AI-агентами й користувацькими застосунками (Web, CLI, мобільні, Slack/Teams) з офіційними SDK на TypeScript, Python і .NET, 8 community SDK та інтеграціями для 20+ фреймворків.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 22 917</span>
+        <span class="badge">Гілка: main @ e1a053f</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/ag-ui-protocol/ag-ui" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://ag-ui.com" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>ag-ui-protocol/ag-ui вирішує проблему несумісних інтерфейсів взаємодії агентів із фронтендом, доповнюючи протоколи MCP (агент ↔ інструменти) та A2A (агент ↔ агент). На відміну від класичного request/response, AG-UI 1.0 задає заморожену JSON Schema 2020-12 специфікацію на 31 типізований тип подій у 8 сімействах (життєвий цикл, текст, tool calls, спільний стан через JSON Patch, міркування, активність, субагенти, raw/custom), транспортну незалежність (HTTP + SSE або бінарний Protobuf), детерміновану кодогенерацію SDK, протокольні middlewares (A2A, MCP, MCP Apps, A2UI) та інтерактивну вітрину Dojo для перевірки сумісності агентних фреймворків.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Фронтенд- та full-stack розробники (CopilotKit, React, Next.js, Angular, Vue, React Native, CLI), які підключають AI-агентів до UI</li>
+            <li>Автори агентних систем на LangChain/LangGraph, CrewAI, Google ADK, Microsoft Agent Framework, Mastra, Pydantic AI, LlamaIndex, Claude Agent SDK</li>
+            <li>Платформні архітектори, які будують стандартизований транспорт, generative UI (A2UI / MCP Apps) і human-in-the-loop сценарії</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#ag-ui-protocol</span><span class="tag">#agent-ui</span><span class="tag">#ai-agents</span><span class="tag">#protocol</span><span class="tag">#sse</span><span class="tag">#protobuf</span><span class="tag">#generative-ui</span><span class="tag">#a2a</span><span class="tag">#mcp</span><span class="tag">#typescript</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Заморожена специфікація AG-UI 1.0 (JSON Schema 2020-12) і кодогенерація SDK</h3>
+              </div>
+              <p>Єдиний контракт протоколу із закритими схемами, зворотну сумісність 0.x/1.0, бінарним реєстром Protobuf-тегів та детермінованим генератором вихідного коду SDK.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Каталог `spec/` містить стабільну специфікацію `spec/1.0/schema.json` із якорями під кожен тип (`#RunAgentInput`, `#TextMessageStartEvent`, `#JsonPatch` тощо), журнал бінарних номерів `spec/1.0/proto-freeze.txt` і робочу чернетку `spec/draft/schema.json`. Усі об&#39;єкти закриті (`unevaluatedProperties: false`), а толерантність до невідомих полів (strip-and-warn) покладається на межі SDK. Генератор `spec/generator/generate.ts` детерміновано створює моделі для TypeScript, Python і .NET, а `spec/RECONCILIATION.md` відстежує паритет.</div>
+              <ul class="clean-list">
+                <li>Повна двостороння сумісність між агентами 0.x та клієнтами 1.0</li>
+                <li>Автоматичне тестування валідних і невалідних JSON-фікстур із перевіркою точного `keywordLocation`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/spec/README.md" target="_blank" rel="noreferrer">spec/README.md</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/spec/1.0/schema.json" target="_blank" rel="noreferrer">spec/1.0/schema.json</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/spec/1.0/proto-freeze.txt" target="_blank" rel="noreferrer">spec/1.0/proto-freeze.txt</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/spec/draft/schema.json" target="_blank" rel="noreferrer">spec/draft/schema.json</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/spec/generator/generate.ts" target="_blank" rel="noreferrer">spec/generator/generate.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/spec/RECONCILIATION.md" target="_blank" rel="noreferrer">spec/RECONCILIATION.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">31 типізована подія у 8 сімействах і транспортна незалежність (SSE + Protobuf)</h3>
+              </div>
+              <p>Уніфікований двосторонній потік від `RunAgentInput` до подій тексту, викликів інструментів, JSON Patch стану, зашифрованого reasoning і субагентів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Клієнт надсилає один об&#39;єкт `RunAgentInput` (діалог, фронтенд-інструменти, спільний стан, контекст), а сервер стрімить події восьми сімейств: `Runs/Steps`, `Text messages`, `Tool calls`, `State` (`STATE_SNAPSHOT`, `STATE_DELTA` JSON Patch, `MESSAGES_SNAPSHOT`), `Reasoning` (включно з `REASONING_ENCRYPTED_VALUE`), `Activity`, `Subagents` та `RAW`/`CUSTOM`. Кодеки `@ag-ui/encoder`, `@ag-ui/proto` та `ag_ui.encoder.EventEncoder` адаптують потік під `HTTP + SSE` або бінарний `HTTP + Protobuf` залежно від заголовка `Accept`.</div>
+              <ul class="clean-list">
+                <li>Чітке розділення життєвого циклу (`RUN_STARTED`/`RUN_FINISHED`/`RUN_ERROR`), interrupt&#39;ів human-in-the-loop і подій вкладених субагентів</li>
+                <li>Мінімальний агент може емітувати лише кілька базових подій і поступово розширювати функціональність</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/typescript/packages/core/src/index.ts" target="_blank" rel="noreferrer">sdks/typescript/packages/core/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/typescript/packages/client/src/agent/http.ts" target="_blank" rel="noreferrer">sdks/typescript/packages/client/src/agent/http.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/typescript/packages/encoder/src/index.ts" target="_blank" rel="noreferrer">sdks/typescript/packages/encoder/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/typescript/packages/proto/src/index.ts" target="_blank" rel="noreferrer">sdks/typescript/packages/proto/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/python/ag_ui/core/events.py" target="_blank" rel="noreferrer">sdks/python/ag_ui/core/events.py</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/python/ag_ui/encoder/encoder.py" target="_blank" rel="noreferrer">sdks/python/ag_ui/encoder/encoder.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Офіційні SDK (TypeScript, Python, .NET), 8 Community SDK та CLI-скаффолдинг</h3>
+              </div>
+              <p>Готові клієнтські та серверні пакети на 11 мовах (`@ag-ui/client`, `ag-ui-protocol`, `AGUI.Client`/`Server`) і генератор додатків `create-ag-ui-app`.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Монорепозиторій містить три офіційні SDK у `sdks/typescript` (`core`, `client`, `encoder`, `proto`, `a2ui-toolkit`, `cli`), `sdks/python` (`ag-ui-protocol`) та `sdks/dotnet` (`AGUI.Abstractions`, `AGUI.Client`, `AGUI.Server`, `AGUI.Protobuf`, `AGUI.A2UI`), згенеровані зі схеми. Додатково в `sdks/community/` підтримуються SDK для Kotlin, Go, Java, Dart, Rust, Ruby, C++ і Swift, а `npx create-ag-ui-app@latest` розгортає стартові шаблони на CopilotKit/Next.js або CLI.</div>
+              <ul class="clean-list">
+                <li>Підтримка як браузерних/React-застосунків (через CopilotKit), так і серверного хостингу ASP.NET Core / FastAPI / термінала</li>
+                <li>Окремий CI-контроль експортів, ліцензій і паритету між SDK (`agui-cross-sdk-parity`)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/typescript/packages/client/src/index.ts" target="_blank" rel="noreferrer">sdks/typescript/packages/client/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/typescript/packages/cli/src/index.ts" target="_blank" rel="noreferrer">sdks/typescript/packages/cli/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/typescript/packages/a2ui-toolkit/src/index.ts" target="_blank" rel="noreferrer">sdks/typescript/packages/a2ui-toolkit/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/python/pyproject.toml" target="_blank" rel="noreferrer">sdks/python/pyproject.toml</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/dotnet/src/AGUI.Client/AGUI.Client.csproj" target="_blank" rel="noreferrer">sdks/dotnet/src/AGUI.Client/AGUI.Client.csproj</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/dotnet/src/AGUI.Server/AGUI.Server.csproj" target="_blank" rel="noreferrer">sdks/dotnet/src/AGUI.Server/AGUI.Server.csproj</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/dotnet/src/AGUI.Protobuf/AGUI.Protobuf.csproj" target="_blank" rel="noreferrer">sdks/dotnet/src/AGUI.Protobuf/AGUI.Protobuf.csproj</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Протокольні Middlewares для A2A, MCP, MCP Apps, A2UI та тротлінгу подій</h3>
+              </div>
+              <p>Модульний прошарок трансформації та сумісності агентних протоколів і декларативних Generative UI специфікацій усередині потоку AG-UI.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Пакет `middlewares/` надає адаптери, що вбудовуються у конвеєр клієнта чи сервера: `a2a-middleware` з&#39;єднує AG-UI з агентами протоколу A2A, `mcp-middleware` і `mcp-apps-middleware` прокидають інструменти й інтерактивні MCP Apps у події AG-UI, `a2ui-middleware` переносить декларативний інтерфейс Google A2UI (доповнений навичкою `skills/ag-ui-a2ui-integration/SKILL.md`), а `event-throttle-middleware` регулює частоту стріму.</div>
+              <ul class="clean-list">
+                <li>Готові шаблони `middleware-starter` та `server-starter` для швидкого додавання нових адаптерів</li>
+                <li>Узгоджена взаємодія трьох відкритих протоколів: AG-UI (користувач) + MCP (інструменти) + A2A (агенти)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/middlewares/a2a-middleware/src/index.ts" target="_blank" rel="noreferrer">middlewares/a2a-middleware/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/middlewares/a2ui-middleware/src/index.ts" target="_blank" rel="noreferrer">middlewares/a2ui-middleware/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/middlewares/mcp-middleware/src/index.ts" target="_blank" rel="noreferrer">middlewares/mcp-middleware/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/middlewares/mcp-apps-middleware/src/index.ts" target="_blank" rel="noreferrer">middlewares/mcp-apps-middleware/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/middlewares/event-throttle-middleware/src/index.ts" target="_blank" rel="noreferrer">middlewares/event-throttle-middleware/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/middlewares/middleware-starter/src/index.ts" target="_blank" rel="noreferrer">middlewares/middleware-starter/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/skills/ag-ui-a2ui-integration/SKILL.md" target="_blank" rel="noreferrer">skills/ag-ui-a2ui-integration/SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Екосистема з 20+ інтеграцій провідних агентних фреймворків</h3>
+              </div>
+              <p>Вбудовані або окремі адаптери для LangChain/LangGraph, CrewAI, Microsoft Agent Framework, Google ADK, AWS Strands, Mastra, Pydantic AI, LlamaIndex, Claude Agent SDK тощо.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Каталог `integrations/` містить офіційні й спільнотні адаптери, які трансформують внутрішні цикли популярних фреймворків (LangGraph, CrewAI, Mastra, Google ADK, Antigravity, AWS Strands, Claude Agent SDK, Claude Managed Agents, OpenAI Agents, Spring AI, Cloudflare Agents, Agno, AG2, watsonx, Langroid, Vercel AI SDK) у стандартний потік подій AG-UI з підтримкою стримінгу, tool calls, interrupt&#39;ів і спільного стану.</div>
+              <ul class="clean-list">
+                <li>Клієнтський UI не залежить від бекенд-фреймворку: зміна рушія агента відбувається прозоро для застосунку</li>
+                <li>Підтримка як Python, так і TypeScript / Go / Java інтеграцій</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/integrations/langgraph/python/README.md" target="_blank" rel="noreferrer">integrations/langgraph/python/README.md</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/integrations/crew-ai/python/README.md" target="_blank" rel="noreferrer">integrations/crew-ai/python/README.md</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/integrations/mastra/typescript/README.md" target="_blank" rel="noreferrer">integrations/mastra/typescript/README.md</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/integrations/adk-middleware/js/README.md" target="_blank" rel="noreferrer">integrations/adk-middleware/js/README.md</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/integrations/claude-agent-sdk/python/README.md" target="_blank" rel="noreferrer">integrations/claude-agent-sdk/python/README.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Інтерактивна вітрина AG-UI Dojo, CLI-клієнт та E2E тестування</h3>
+              </div>
+              <p>Жива Next.js-платформа `apps/dojo` із демонстраціями всіх можливостей протоколу для кожного фреймворку та прикладом CLI-агента.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `apps/dojo` об&#39;єднує інтерактивні приклади всіх ключових сценаріїв AG-UI (`agentic_chat`, `agentic_generative_ui`, `shared_state`, `human_in_the_loop`, `agentic_chat_reasoning`, `a2a_chat`, `a2ui_*`, мультимодальність) для різних інтеграцій і служить основним E2E стендом Playwright із mock/live фікстурами. Додатково `apps/client-cli-example` демонструє термінального AG-UI агента з локальними інструментами.</div>
+              <ul class="clean-list">
+                <li>Фікстури `protocol-check` та візуальні Playwright E2E-тести для регресійного контролю</li>
+                <li>Єдиний монорепозиторій під керуванням Nx і pnpm для одночасної збірки й тестування SDK, адаптерів і додатків</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/apps/dojo/package.json" target="_blank" rel="noreferrer">apps/dojo/package.json</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/apps/dojo/src/app/page.tsx" target="_blank" rel="noreferrer">apps/dojo/src/app/page.tsx</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/apps/dojo/src/app/%5BintegrationId%5D/feature/(v2)/agentic_chat/page.tsx" target="_blank" rel="noreferrer">apps/dojo/src/app/[integrationId]/feature/(v2)/agentic_chat/page.tsx</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/apps/dojo/src/app/%5BintegrationId%5D/feature/(v2)/agentic_generative_ui/page.tsx" target="_blank" rel="noreferrer">apps/dojo/src/app/[integrationId]/feature/(v2)/agentic_generative_ui/page.tsx</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/apps/client-cli-example/src/index.ts" target="_blank" rel="noreferrer">apps/client-cli-example/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/apps/client-cli-example/src/agent.ts" target="_blank" rel="noreferrer">apps/client-cli-example/src/agent.ts</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Специфікаційно-керований Nx + pnpm мультимовний монорепозиторій: центральне джерело істини у `spec/` (JSON Schema 2020-12 + Protobuf ledger) детерміновано генерує типізовані моделі та енкодери для офіційних SDK (`sdks/typescript`, `sdks/python`, `sdks/dotnet`) і синхронізується з 8 community SDK. Поверх ядра протоколу працюють `middlewares/` (A2A, A2UI, MCP, throttling), 20+ адаптерів фреймворків у `integrations/` та референсні клієнти в `apps/dojo` і `apps/client-cli-example`.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/spec/1.0/schema.json" target="_blank" rel="noreferrer">spec/1.0/schema.json</a></td><td>Офіційна заморожена JSON Schema 2020-12 специфікація AG-UI 1.0 з якорями для кожного типу подій</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/spec/generator/generate.ts" target="_blank" rel="noreferrer">spec/generator/generate.ts</a></td><td>Детермінований генератор типізованих моделей і протокольних структур у SDK</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/typescript/packages/client/src/index.ts" target="_blank" rel="noreferrer">sdks/typescript/packages/client/src/index.ts</a></td><td>Головний TypeScript клієнт `@ag-ui/client` для підключення веб- та Node.js застосунків до агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/typescript/packages/cli/src/index.ts" target="_blank" rel="noreferrer">sdks/typescript/packages/cli/src/index.ts</a></td><td>CLI-скаффолдер `create-ag-ui-app` для швидкого створення нових AG-UI проєктів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/python/ag_ui/core/events.py" target="_blank" rel="noreferrer">sdks/python/ag_ui/core/events.py</a></td><td>Pydantic/типізовані події протоколу в Python SDK `ag-ui-protocol`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/apps/dojo/src/app/page.tsx" target="_blank" rel="noreferrer">apps/dojo/src/app/page.tsx</a></td><td>Головна сторінка інтерактивної вітрини прикладів AG-UI Dojo (Next.js)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/apps/client-cli-example/src/index.ts" target="_blank" rel="noreferrer">apps/client-cli-example/src/index.ts</a></td><td>Приклад термінального AG-UI клієнта та локального агента з інструментами</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Protocol Specification &amp; Code Generator</strong>
+              <p style="margin-top:6px">Заморожений JSON Schema 1.0, чернетка специфікації, `proto-freeze.txt`, фікстури валідації та генератор SDK</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/spec/1.0/schema.json" target="_blank" rel="noreferrer">spec/1.0/schema.json</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/spec/1.0/proto-freeze.txt" target="_blank" rel="noreferrer">spec/1.0/proto-freeze.txt</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/spec/draft/schema.json" target="_blank" rel="noreferrer">spec/draft/schema.json</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/spec/generator/generate.ts" target="_blank" rel="noreferrer">spec/generator/generate.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/spec/RECONCILIATION.md" target="_blank" rel="noreferrer">spec/RECONCILIATION.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Multi-Language Core &amp; Transport SDKs</strong>
+              <p style="margin-top:6px">Клієнти, енкодери (SSE / Protobuf) і базові типи подій для TypeScript, Python і .NET</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/typescript/packages/core/src/index.ts" target="_blank" rel="noreferrer">sdks/typescript/packages/core/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/typescript/packages/client/src/agent/http.ts" target="_blank" rel="noreferrer">sdks/typescript/packages/client/src/agent/http.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/typescript/packages/encoder/src/index.ts" target="_blank" rel="noreferrer">sdks/typescript/packages/encoder/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/python/ag_ui/encoder/encoder.py" target="_blank" rel="noreferrer">sdks/python/ag_ui/encoder/encoder.py</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/dotnet/src/AGUI.Client/AGUI.Client.csproj" target="_blank" rel="noreferrer">sdks/dotnet/src/AGUI.Client/AGUI.Client.csproj</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Protocol &amp; UI Middlewares</strong>
+              <p style="margin-top:6px">Адаптери сумісності з A2A, MCP, MCP Apps, A2UI та обмеження частоти подій</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/middlewares/a2a-middleware/src/index.ts" target="_blank" rel="noreferrer">middlewares/a2a-middleware/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/middlewares/a2ui-middleware/src/index.ts" target="_blank" rel="noreferrer">middlewares/a2ui-middleware/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/middlewares/mcp-middleware/src/index.ts" target="_blank" rel="noreferrer">middlewares/mcp-middleware/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/middlewares/mcp-apps-middleware/src/index.ts" target="_blank" rel="noreferrer">middlewares/mcp-apps-middleware/src/index.ts</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/middlewares/event-throttle-middleware/src/index.ts" target="_blank" rel="noreferrer">middlewares/event-throttle-middleware/src/index.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Agent Framework Integrations</strong>
+              <p style="margin-top:6px">Адаптери для LangGraph, CrewAI, Mastra, Google ADK, Claude Agent SDK, AWS Strands, Pydantic AI тощо</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/integrations/langgraph/python/README.md" target="_blank" rel="noreferrer">integrations/langgraph/python/README.md</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/integrations/crew-ai/python/README.md" target="_blank" rel="noreferrer">integrations/crew-ai/python/README.md</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/integrations/mastra/typescript/README.md" target="_blank" rel="noreferrer">integrations/mastra/typescript/README.md</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/integrations/adk-middleware/js/README.md" target="_blank" rel="noreferrer">integrations/adk-middleware/js/README.md</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/integrations/claude-agent-sdk/python/README.md" target="_blank" rel="noreferrer">integrations/claude-agent-sdk/python/README.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>AG-UI Dojo &amp; Reference Apps</strong>
+              <p style="margin-top:6px">Next.js демо-стенд усіх фіч протоколу та приклад CLI-клієнта для E2E тестування</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/apps/dojo/package.json" target="_blank" rel="noreferrer">apps/dojo/package.json</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/apps/dojo/src/app/page.tsx" target="_blank" rel="noreferrer">apps/dojo/src/app/page.tsx</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/apps/dojo/src/app/%5BintegrationId%5D/feature/(v2)/agentic_chat/page.tsx" target="_blank" rel="noreferrer">apps/dojo/src/app/[integrationId]/feature/(v2)/agentic_chat/page.tsx</a><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/apps/client-cli-example/src/index.ts" target="_blank" rel="noreferrer">apps/client-cli-example/src/index.ts</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Застосунок клієнта (`@ag-ui/client`, `AGUI.Client`, CopilotKit або CLI) формує `RunAgentInput` із поточними повідомленнями, фронтенд-інструментами, спільним станом і контекстом та надсилає HTTP-запит на AG-UI ендпоїнт агента.</li>
+            <li>2. Інтеграція або агентний сервер (FastAPI / ASP.NET Core / Node.js) перетворює внутрішні кроки вибраного фреймворку (LangGraph, CrewAI, ADK, Mastra тощо) у типізовані події AG-UI (`RUN_STARTED`, `TEXT_MESSAGE_*`, `TOOL_CALL_*`, `STATE_DELTA`, `REASONING_*`, `SUBAGENT_*`).</li>
+            <li>3. `EventEncoder` / `@ag-ui/encoder` / `@ag-ui/proto` серіалізує потік подій у SSE або бінарний Protobuf відповідно до заголовка `Accept`, за потреби пропускаючи через middlewares (A2A, A2UI, MCP, throttle).</li>
+            <li>4. На стороні клієнта транспортний шар (`HttpAgent`) декодує потік, оновлює повідомлення й локальний стан через RFC 6902 JSON Patch, виконує фронтенд-інструменти або рендерить декларативний/генеративний UI.</li>
+            <li>5. Якщо агент завершує хід зі статусом `interrupt` (human-in-the-loop), UI збирає підтвердження чи редагування користувача і запускає наступний `RunAgentInput` із продовженням стану.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд протоколу AG-UI 1.0, швидкий старт Python+TS за 30 рядків, таблиця 31 події, інтеграції та SDK</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Коренева конфігурація Nx/pnpm монорепозиторію зі скриптами збірки, лінтингу, перевірки типів і релізу SDK</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/spec/1.0/schema.json" target="_blank" rel="noreferrer">spec/1.0/schema.json</a></td><td>Заморожений JSON Schema 2020-12 контракт протоколу AG-UI 1.0</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/spec/generator/generate.ts" target="_blank" rel="noreferrer">spec/generator/generate.ts</a></td><td>Генератор типів SDK безпосередньо зі специфікації</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/typescript/packages/core/src/index.ts" target="_blank" rel="noreferrer">sdks/typescript/packages/core/src/index.ts</a></td><td>Ядро протоколу та типів подій для TypeScript (`@ag-ui/core`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/typescript/packages/client/src/index.ts" target="_blank" rel="noreferrer">sdks/typescript/packages/client/src/index.ts</a></td><td>Клієнтський SDK `@ag-ui/client` для підключення застосунків до AG-UI агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/python/ag_ui/core/events.py" target="_blank" rel="noreferrer">sdks/python/ag_ui/core/events.py</a></td><td>Моделі подій протоколу AG-UI у Python SDK (`ag-ui-protocol`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/sdks/dotnet/src/AGUI.Client/AGUI.Client.csproj" target="_blank" rel="noreferrer">sdks/dotnet/src/AGUI.Client/AGUI.Client.csproj</a></td><td>Проєкт клієнтського .NET SDK (`AGUI.Client`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/middlewares/a2ui-middleware/src/index.ts" target="_blank" rel="noreferrer">middlewares/a2ui-middleware/src/index.ts</a></td><td>Middleware інтеграції декларативного Generative UI (A2UI) у потік AG-UI</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ag-ui-protocol/ag-ui/blob/e1a053f36e674ffcb3c3157c2611dbad600263c0/apps/dojo/src/app/page.tsx" target="_blank" rel="noreferrer">apps/dojo/src/app/page.tsx</a></td><td>Інтерактивна вітрина AG-UI Dojo з прикладами для всіх підтримуваних фреймворків</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">C# / .NET</span> <span class="badge badge-accent" style="margin:2px">JSON Schema 2020-12</span> <span class="badge badge-accent" style="margin:2px">Server-Sent Events (SSE)</span> <span class="badge badge-accent" style="margin:2px">Protocol Buffers</span> <span class="badge badge-accent" style="margin:2px">JSON Patch (RFC 6902)</span> <span class="badge badge-accent" style="margin:2px">Nx</span> <span class="badge badge-accent" style="margin:2px">Next.js</span> <span class="badge badge-accent" style="margin:2px">FastAPI</span> <span class="badge badge-accent" style="margin:2px">Playwright</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js &gt;=18 (рекомендовано 22)</code> <code>Python &gt;=3.9</code> <code>.NET</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pnpm</code> <code>pip</code> <code>dotnet</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">OpenAI / Anthropic / Google Gemini / Azure OpenAI (для демо в Dojo та інтеграцій)</span> <span class="badge badge-sky" style="margin:2px">LangSmith / Tavily (для окремих демо-агентів)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>OPENAI_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>ANTHROPIC_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>GOOGLE_GENAI_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>GOOGLE_GENAI_USE_VERTEXAI</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>AZURE_OPENAI_ENDPOINT</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>AZURE_OPENAI_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>LANGSMITH_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PORT</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: ag-ui-protocol/ag-ui (main @ e1a053f)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

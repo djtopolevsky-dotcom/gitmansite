@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>bytedance/deer-flow — опис функцій і архітектури</title>
+  <meta name="description" content="Open-source SuperAgent harness від ByteDance (DeerFlow 2.0, v2.3.0-dev) на LangGraph/LangChain для довготривалих задач: ізольовані по потоках пісочниці (Docker, E2B, boxd, veFaaS, K8s), субагенти, пам&#39;ять, скіли, MCP, IM-шлюз, Next.js UI та Textual TUI." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="bytedance/deer-flow — опис функцій і архітектури" />
+  <meta property="og:description" content="Open-source SuperAgent harness від ByteDance (DeerFlow 2.0, v2.3.0-dev) на LangGraph/LangChain для довготривалих задач: ізольовані по потоках пісочниці (Docker, E2B, boxd, veFaaS, K8s), субагенти, пам&#39;ять, скіли, MCP, IM-шлюз, Next.js UI та Textual TUI." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/bytedance-deer-flow/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/bytedance-deer-flow/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="bytedance/deer-flow — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Open-source SuperAgent harness від ByteDance (DeerFlow 2.0, v2.3.0-dev) на LangGraph/LangChain для довготривалих задач: ізольовані по потоках пісочниці (Docker, E2B, boxd, veFaaS, K8s), субагенти, пам&#39;ять, скіли, MCP, IM-шлюз, Next.js UI та Textual TUI." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Open-source SuperAgent harness (DeerFlow 2.0) на LangGraph/LangChain із пісочницями, субагентами, пам&#39;яттю, скілами, MCP, IM-каналами та Next.js/TUI інтерфейсами</span></div>
+      <h1>bytedance/deer-flow</h1>
+      <p class="lead">Open-source SuperAgent harness від ByteDance (DeerFlow 2.0, v2.3.0-dev) на LangGraph/LangChain для довготривалих задач: ізольовані по потоках пісочниці (Docker, E2B, boxd, veFaaS, K8s), субагенти, пам&#39;ять, скіли, MCP, IM-шлюз, Next.js UI та Textual TUI.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 86 486</span>
+        <span class="badge">Гілка: main @ ab300b6</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/bytedance/deer-flow" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://deerflow.tech" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (11)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>bytedance/deer-flow (Deep Exploration and Efficient Research Flow 2.0) — це повністю переписаний з нуля суперагентний харнес на Python 3.12+ та Next.js 16 / React 19. Архітектурно бекенд чітко розділений на публічний фреймворк `deerflow-harness` (`deerflow.*`), стабільний контракт розширень `deerflow-extension-api` і FastAPI Gateway + IM-канали (`app.*`). Головний агент (`make_lead_agent`) працює через ланцюжок middleware і оркеструє потоково-ізольовані пісочниці, субагентів (`SubagentExecutor`), довготривалу пам&#39;ять, приватний RAG, ледаче підвантаження Agent Skills, MCP-інструменти, планувальник задач і багатоклієнтський інтерфейс (Web, TUI, Slack/Telegram/Feishu/Discord/DingTalk та GitHub-агенти).</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>AI-інженери, які будують автономних агентів для досліджень, кодингу, аналізу даних і генерації контенту</li>
+            <li>Команди, що розгортають корпоративних агентів із Docker/Kubernetes-пісочницями, RBAC, MCP і IM-шлюзами</li>
+            <li>Розробники скілів та розширень на базі LangGraph, LangChain і відкритого `deerflow-extension-api`</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#superagent</span><span class="tag">#harness</span><span class="tag">#langgraph</span><span class="tag">#langchain</span><span class="tag">#ai-agents</span><span class="tag">#sandbox</span><span class="tag">#mcp</span><span class="tag">#agent-skills</span><span class="tag">#fastapi</span><span class="tag">#nextjs</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Суперагентний харнес на LangGraph і багатокроковий Middleware-конвеєр</h3>
+              </div>
+              <p>Єдиний lead-агент із розширеним станом `ThreadState` та конвеєром middleware для підготовки робочої директорії, стиснення контексту, планування задач і захисту даних.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Усі режими запуску виконуються через `RunManager` (`backend/packages/harness/deerflow/runtime/runs/manager.py`), воркер (`worker.py`) і фабрику `make_lead_agent()` (`agents/lead_agent/agent.py`). Перед кожним викликом моделі спрацьовує ланцюжок middleware: ізольовані каталоги потоку (`thread_data_middleware.py`), завантажені файли (`uploads_middleware.py`), підключення пісочниці, сумаризація контексту (`summarization_middleware.py`), todo-трекінг (`todo_middleware.py`), уточнення користувача (`clarification_middleware.py`), редагування PII (`pii_redaction_middleware.py`) та ліміти токенів і циклів.</div>
+              <ul class="clean-list">
+                <li>Підтримка `/goal`-умов завершення потоку, чекпоїнтера (InMemory / SQLite / PostgreSQL) та кешу в Redis</li>
+                <li>Суворий односторонній поділ у CI (`test_harness_boundary.py`): `app` імпортує `deerflow`, але не навпаки</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/agents/lead_agent/agent.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/agents/lead_agent/agent.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/runtime/runs/manager.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/runtime/runs/manager.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/runtime/runs/worker.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/runtime/runs/worker.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/agents/middlewares/thread_data_middleware.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/agents/middlewares/thread_data_middleware.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/agents/middlewares/summarization_middleware.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/agents/middlewares/summarization_middleware.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/agents/middlewares/todo_middleware.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/agents/middlewares/todo_middleware.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/agents/middlewares/clarification_middleware.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/agents/middlewares/clarification_middleware.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/agents/middlewares/pii_redaction_middleware.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/agents/middlewares/pii_redaction_middleware.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Потоково-ізольовані пісочниці (Local, Docker AIO, E2B, boxd, veFaaS, OpenSandbox, K8s)</h3>
+              </div>
+              <p>Абстракція `SandboxProvider` забезпечує безпечне виконання shell-команд і файлових операцій у віртуальному шляху `/mnt/user-data/...` окремо для кожного треду.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `SandboxMiddleware` (`sandbox/middleware.py`) виділяє пісочницю через контракт `SandboxProvider` (`sandbox/sandbox_provider.py`). Для локальної розробки використовується `LocalSandboxProvider`, а для продакшн-ізоляції — контейнерний `AioSandboxProvider` (через Docker/Provisioner :8002) або хмарні провайдери спільноти: E2B, BytePlus `veFaaS`, `boxd`, `boxlite`, `OpenSandbox` і `Tenki`. Кожен потік має власну папку `threads/{thread_id}` для workspace, uploads і outputs.</div>
+              <ul class="clean-list">
+                <li>Атомарний запис завантажень (`.upload-*.part`) із валідацією path-traversal</li>
+                <li>Аудит пісочниці через `sandbox_audit_middleware.py` і опційне затвердження інструментів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/sandbox/sandbox_provider.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/sandbox/sandbox_provider.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/sandbox/middleware.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/sandbox/middleware.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/sandbox/local/local_sandbox_provider.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/sandbox/local/local_sandbox_provider.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/community/aio_sandbox/aio_sandbox_provider.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/community/aio_sandbox/aio_sandbox_provider.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/community/e2b_sandbox/e2b_sandbox_provider.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/community/e2b_sandbox/e2b_sandbox_provider.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/community/boxd_sandbox/boxd_sandbox_provider.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/community/boxd_sandbox/boxd_sandbox_provider.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/community/vefaas_sandbox/provider.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/community/vefaas_sandbox/provider.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Субагенти, фонові задачі, довготривала пам&#39;ять та приватний RAG</h3>
+              </div>
+              <p>Делегування складних підзадач ізольованим субагентам із окремими SSE-подіями, збереження довгострокового контексту та інтеграція зовнішніх баз знань.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `SubagentExecutor` (`subagents/executor.py`) запускає вбудованих (`bash_agent.py`) або кастомних субагентів у фоновому режимі (інструменти `task_tool.py`, `background_task_tool.py`, `batch_task_tool.py`), повертаючи `execution_id` і публікуючи `values|&lt;ns&gt;` та root-рівневі `task_*` події. Підсистема пам&#39;яті (`agents/memory/manager.py`, `memory_middleware.py`) підтримує фільтрацію та FTS5/OpenViking інтеграції, а приватні знання підключаються через `RAGFlow` та `LightRAG`.</div>
+              <ul class="clean-list">
+                <li>Субагенти зберігають власну історію чекпоїнтів у SQLite і не засмічують кореневий потік</li>
+                <li>Інтеграції вебпошуку й краулінгу: Tavily, Exa, Serper, Serply, InfoQuest, Jina AI, Crawl4AI, SearXNG, Firecrawl</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/subagents/executor.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/subagents/executor.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/subagents/builtins/bash_agent.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/subagents/builtins/bash_agent.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/tools/builtins/task_tool.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/tools/builtins/task_tool.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/agents/memory/manager.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/agents/memory/manager.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/agents/middlewares/memory_middleware.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/agents/middlewares/memory_middleware.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/community/ragflow/provider.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/community/ragflow/provider.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/community/lightrag/client.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/community/lightrag/client.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Розширювані Agent Skills, MCP-клієнт з OAuth та публічний Extension API</h3>
+              </div>
+              <p>Каталог публічних і локальних скілів з автоматичним рев&#39;ю, ізольовані MCP-сервери та незалежний пакет контрактів `deerflow-extension-api` для сторонніх плагінів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `skills/catalog.py` та `skills/installer.py` ледаче підвантажують скіли з `skills/public/` (deep-research, data-analysis, ppt/podcast/video/image/music-generation, frontend-design, skill-creator, `skill-reviewer`) і `skills/custom/`. `mcp/client.py` і `mcp/oauth.py` керують ізольованими процесами MCP-серверів з runtime-змінними, а `extensions/loader.py` завантажує довірені плагіни з `config.yaml` за контрактом `deerflow_extension_api` (`plugins.py`).</div>
+              <ul class="clean-list">
+                <li>Вбудований `skill-reviewer` (`review_skill_package_tool.py`) перевіряє безпеку й якість нових скілів у CI</li>
+                <li>Довготривалі MCP-задачі винесені за межі циклу агента через `McpTaskService` із збереженням у БД</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/skills/catalog.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/skills/catalog.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/skills/installer.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/skills/installer.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/mcp/client.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/mcp/client.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/mcp/oauth.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/mcp/oauth.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/extensions/loader.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/extensions/loader.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/extension-api/deerflow_extension_api/plugins.py" target="_blank" rel="noreferrer">backend/packages/extension-api/deerflow_extension_api/plugins.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/skills/public/deep-research/SKILL.md" target="_blank" rel="noreferrer">skills/public/deep-research/SKILL.md</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/skills/public/skill-reviewer/SKILL.md" target="_blank" rel="noreferrer">skills/public/skill-reviewer/SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">FastAPI Gateway, IM-канали, GitHub-агенти та вбудований Python Client</h3>
+              </div>
+              <p>Єдиний Gateway API експонує LangGraph-сумісний REST/SSE інтерфейс, містує месенджери, реагує на GitHub webhooks і надає SDK `DeerFlowClient`.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `backend/app/gateway/app.py` надає автентифікацію (локальну/OIDC/PAT), керування тредами, артефактами, шерингом розмов та маршрутами `/api/langgraph/*`. Підсистема `backend/app/channels/` (`manager.py`) маршрутизує вхідні повідомлення з Feishu, Slack, Telegram, Discord, DingTalk, QQ, WeChat, WeCom і Buzz до того ж самого агента, `gateway/github/dispatcher.py` запускає агентів за GitHub-подіями, а `DeerFlowClient` (`deerflow/client.py`) дозволяє керувати життєвим циклом із Python чи планувальника задач.</div>
+              <ul class="clean-list">
+                <li>Фільтрація довіри вхідного контексту: `non_interactive` і `github_token` приймаються лише від внутрішньо автентифікованих викликів</li>
+                <li>Вбудований планувальник регулярних задач (`/workspace/scheduled-tasks`) повторно використовує Gateway run lifecycle</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/app/gateway/app.py" target="_blank" rel="noreferrer">backend/app/gateway/app.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/app/channels/manager.py" target="_blank" rel="noreferrer">backend/app/channels/manager.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/app/channels/feishu.py" target="_blank" rel="noreferrer">backend/app/channels/feishu.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/app/channels/slack.py" target="_blank" rel="noreferrer">backend/app/channels/slack.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/app/channels/telegram.py" target="_blank" rel="noreferrer">backend/app/channels/telegram.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/app/channels/discord.py" target="_blank" rel="noreferrer">backend/app/channels/discord.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/app/channels/dingtalk.py" target="_blank" rel="noreferrer">backend/app/channels/dingtalk.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/app/gateway/github/dispatcher.py" target="_blank" rel="noreferrer">backend/app/gateway/github/dispatcher.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/client.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/client.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Next.js 16 Workspace UI, Textual TUI та прод-деплой (Nginx / Docker / Helm)</h3>
+              </div>
+              <p>Стан-зберігаючий веб-чат із потоковою візуалізацією артефактів і задач, термінальна робоча панель `deerflow` TUI та безпечна loopback-топологія.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Фронтенд (`frontend/src/app/workspace/chats/[thread_id]/page.tsx`) побудований на Next.js 16, React 19, Tailwind v4, TanStack Query та `@langchain/langgraph-sdk`, підтримує артефакти з прев&#39;ю, `/showcase/[thread_id]` і i18n. Для терміналу доступний TUI на Textual (`deerflow/tui/app.py`, `cli.py`). Nginx (`docker/nginx/nginx.conf`, порт `2026`) служить єдиною точкою входу, ховаючи Gateway `:8001`, а для Kubernetes надається Helm-чарт (`deploy/helm/deer-flow/Chart.yaml`).</div>
+              <ul class="clean-list">
+                <li>Loopback-by-default політика портів (`127.0.0.1:2026`) перевіряється автоматичними тестами</li>
+                <li>Трасування й спостережуваність через LangSmith, Langfuse та Monocle (OpenTelemetry)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/frontend/package.json" target="_blank" rel="noreferrer">frontend/package.json</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/frontend/src/app/layout.tsx" target="_blank" rel="noreferrer">frontend/src/app/layout.tsx</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/frontend/src/app/workspace/chats/%5Bthread_id%5D/page.tsx" target="_blank" rel="noreferrer">frontend/src/app/workspace/chats/[thread_id]/page.tsx</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/tui/app.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/tui/app.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/tui/cli.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/tui/cli.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/docker/docker-compose.yaml" target="_blank" rel="noreferrer">docker/docker-compose.yaml</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/docker/nginx/nginx.conf" target="_blank" rel="noreferrer">docker/nginx/nginx.conf</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/deploy/helm/deer-flow/Chart.yaml" target="_blank" rel="noreferrer">deploy/helm/deer-flow/Chart.yaml</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Чотирисервісна топологія позаду єдиного Nginx reverse proxy (`:2026`): Next.js 16 фронтенд (`:3000`), FastAPI Gateway + вбудований LangGraph runtime (`:8001`) та опційний Provisioner для Docker/Kubernetes-пісочниць (`:8002`). Бекенд розділений жорсткою односторонньою межею на незалежний фреймворк `deerflow-harness`, контракт розширень `deerflow-extension-api` і прикладний рівень `backend/app` (Gateway + IM-канали).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/app/gateway/app.py" target="_blank" rel="noreferrer">backend/app/gateway/app.py</a></td><td>FastAPI Gateway: REST API, LangGraph-сумісні маршрути `/api/langgraph/*`, auth, SSE і планувальник</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/agents/lead_agent/agent.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/agents/lead_agent/agent.py</a></td><td>Збирач головного LangGraph-агента `make_lead_agent()` із middleware-ланцюжком</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/client.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/client.py</a></td><td>Вбудований Python SDK `DeerFlowClient` для програмного запуску та керування сесіями</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/tui/cli.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/tui/cli.py</a></td><td>CLI / Terminal Workbench entrypoint (`deerflow` console script)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/frontend/src/app/layout.tsx" target="_blank" rel="noreferrer">frontend/src/app/layout.tsx</a></td><td>Кореневий App Router layout вебзастосунку Next.js 16 / React 19</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/docker/nginx/nginx.conf" target="_blank" rel="noreferrer">docker/nginx/nginx.conf</a></td><td>Єдина точка входу Nginx (`2026`): маршрутизація на Frontend, Gateway і rewrite `/api/langgraph/*`</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>DeerFlow Harness (`deerflow-harness`)</strong>
+              <p style="margin-top:6px">Агентний рантайм, middleware-ланцюжок, субагенти, пам&#39;ять, скіли, MCP та провайдери пісочниць</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/agents/lead_agent/agent.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/agents/lead_agent/agent.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/runtime/runs/manager.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/runtime/runs/manager.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/subagents/executor.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/subagents/executor.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/agents/memory/manager.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/agents/memory/manager.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/sandbox/middleware.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/sandbox/middleware.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Extension API &amp; Loader (`deerflow-extension-api`)</strong>
+              <p style="margin-top:6px">Незалежні контракти плагінів, артефактів і безпечне завантаження розширень із `config.yaml`</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/extension-api/deerflow_extension_api/plugins.py" target="_blank" rel="noreferrer">backend/packages/extension-api/deerflow_extension_api/plugins.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/extension-api/deerflow_extension_api/contracts.py" target="_blank" rel="noreferrer">backend/packages/extension-api/deerflow_extension_api/contracts.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/extensions/loader.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/extensions/loader.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Gateway &amp; IM Channels (`backend/app`)</strong>
+              <p style="margin-top:6px">HTTP/SSE шлюз, авторизація (SQLite/OIDC/PAT), GitHub-агенти та мости до 9+ месенджерів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/app/gateway/app.py" target="_blank" rel="noreferrer">backend/app/gateway/app.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/app/channels/manager.py" target="_blank" rel="noreferrer">backend/app/channels/manager.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/app/channels/message_bus.py" target="_blank" rel="noreferrer">backend/app/channels/message_bus.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/app/gateway/github/dispatcher.py" target="_blank" rel="noreferrer">backend/app/gateway/github/dispatcher.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Next.js Workspace Frontend &amp; TUI</strong>
+              <p style="margin-top:6px">Стан-зберігаючий веб-інтерфейс чату, артефактів, проєктів і розкладу на LangGraph SDK та Textual TUI</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/frontend/package.json" target="_blank" rel="noreferrer">frontend/package.json</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/frontend/src/app/workspace/chats/%5Bthread_id%5D/page.tsx" target="_blank" rel="noreferrer">frontend/src/app/workspace/chats/[thread_id]/page.tsx</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/tui/app.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/tui/app.py</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/tui/session.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/tui/session.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Infrastructure, Compose &amp; Helm</strong>
+              <p style="margin-top:6px">Контейнерна оркестрація, реверс-проксі Nginx із loopback-прив&#39;язкою та Helm-чарт для Kubernetes</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/Makefile" target="_blank" rel="noreferrer">Makefile</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/docker/docker-compose.yaml" target="_blank" rel="noreferrer">docker/docker-compose.yaml</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/docker/nginx/nginx.conf" target="_blank" rel="noreferrer">docker/nginx/nginx.conf</a><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/deploy/helm/deer-flow/Chart.yaml" target="_blank" rel="noreferrer">deploy/helm/deer-flow/Chart.yaml</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Браузер (`frontend/`), TUI (`deerflow.tui`) або IM-канал (`app.channels`) надсилає запит на порт Nginx `:2026` (або в Gateway `:8001`); `/api/langgraph/*` переписується на нативні маршрути Gateway.</li>
+            <li>2. Gateway проходить auth/CSRF перевірки й очищає службові ключі контексту на межі довіри, після чого передає запуск у `RunManager` + `StreamBridge`.</li>
+            <li>3. `make_lead_agent()` ініціалізує LangGraph-агента та виконує middleware-ланцюжок: виділяє каталоги `threads/{thread_id}`, монтує завантаження, відкриває `SandboxProvider` (Local або Docker/Cloud), підвантажує пам&#39;ять і скіли.</li>
+            <li>4. Під час виконання агент викликає вбудовані чи MCP-інструменти, виконує код у пісочниці або делегує підзадачі через `SubagentExecutor`, стрімлячи SSE-події (`messages`, `values`, `task_*`, `values|&lt;ns&gt;`) на клієнт.</li>
+            <li>5. Артефакти, стани чекпоїнтів (SQLite/PostgreSQL/Redis) і довгострокова пам&#39;ять зберігаються на рівні потоку й проєкту та доступні для повторного запуску чи експорту.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Головний опис DeerFlow 2.0, швидкий старт (Docker / локально), таблиця гайдів та попередження безпеки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/docs/ARCHITECTURE.md" target="_blank" rel="noreferrer">docs/ARCHITECTURE.md</a></td><td>Детальний архітектурний документ: топологія сервісів, поділ Harness/App, middleware і streaming</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/AGENTS.md" target="_blank" rel="noreferrer">AGENTS.md</a></td><td>Ієрархічна карта правил розробки, команд тестування та меж модулів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/pyproject.toml" target="_blank" rel="noreferrer">backend/pyproject.toml</a></td><td>Залежності Gateway, IM-каналів, dev-інструментів і workspace-конфігурація `uv`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/pyproject.toml" target="_blank" rel="noreferrer">backend/packages/harness/pyproject.toml</a></td><td>Маніфест `deerflow-harness` (LangGraph, LangChain, хмарні пісочниці, RAG, TUI, observability)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/app/gateway/app.py" target="_blank" rel="noreferrer">backend/app/gateway/app.py</a></td><td>Основний FastAPI Gateway застосунок із auth, роутами та інтеграцією з рантаймом</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/agents/lead_agent/agent.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/agents/lead_agent/agent.py</a></td><td>Конструктор головного агента та налаштування middleware-пайплайна</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/backend/packages/harness/deerflow/sandbox/sandbox_provider.py" target="_blank" rel="noreferrer">backend/packages/harness/deerflow/sandbox/sandbox_provider.py</a></td><td>Базовий контракт ізольованих пісочниць виконання коду</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/frontend/package.json" target="_blank" rel="noreferrer">frontend/package.json</a></td><td>Залежності та скрипти Next.js 16 / React 19 веб-клієнта (`@langchain/langgraph-sdk`, TanStack Query)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/docker/docker-compose.yaml" target="_blank" rel="noreferrer">docker/docker-compose.yaml</a></td><td>Промисловий Compose-стек з Nginx, Gateway, Frontend та пісочницями</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/bytedance/deer-flow/blob/ab300b69d060f261a080ff5b38beb37123703395/Makefile" target="_blank" rel="noreferrer">Makefile</a></td><td>Оркестрація налаштування, перевірок і запуску (`setup`, `docker-start`, `dev`, `doctor`)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">LangGraph</span> <span class="badge badge-accent" style="margin:2px">LangChain</span> <span class="badge badge-accent" style="margin:2px">FastAPI</span> <span class="badge badge-accent" style="margin:2px">Next.js</span> <span class="badge badge-accent" style="margin:2px">React</span> <span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Tailwind CSS</span> <span class="badge badge-accent" style="margin:2px">Textual</span> <span class="badge badge-accent" style="margin:2px">SQLAlchemy</span> <span class="badge badge-accent" style="margin:2px">Nginx</span> <span class="badge badge-accent" style="margin:2px">Docker</span> <span class="badge badge-accent" style="margin:2px">Helm</span> <span class="badge badge-accent" style="margin:2px">MCP</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python &gt;=3.12</code> <code>Node.js 22+</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>uv</code> <code>pnpm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Nginx (reverse proxy :2026)</span> <span class="badge badge-sky" style="margin:2px">SQLite / PostgreSQL (checkpoints &amp; auth)</span> <span class="badge badge-sky" style="margin:2px">Redis (опційний SSE stream bridge &amp; checkpoint cache)</span> <span class="badge badge-sky" style="margin:2px">Docker AIO / E2B / boxd / veFaaS / OpenSandbox / Kubernetes Sandboxes</span> <span class="badge badge-sky" style="margin:2px">LangSmith / Langfuse / Monocle (observability)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>BIND_HOST</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PORT</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OPENAI_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>BYTEPLUS_AGENTPLAN_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>TAVILY_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>SERPER_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>SERPER_BASE_URL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>EXA_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>EXA_BASE_URL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>E2B_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: bytedance/deer-flow (main @ ab300b6)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

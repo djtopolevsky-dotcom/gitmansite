@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>pascalorg/editor — опис функцій і архітектури</title>
+  <meta name="description" content="Open-source 3D-редактор архітектури та scan-to-BIM для AECO у браузері (React Three Fiber + WebGPU): Turborepo/Bun монорепозиторій із IFC-конвертером, плагінною системою вузлів, локальним CLI, SQLite-сховищем та MCP-сервером для AI-агентів." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="pascalorg/editor — опис функцій і архітектури" />
+  <meta property="og:description" content="Open-source 3D-редактор архітектури та scan-to-BIM для AECO у браузері (React Three Fiber + WebGPU): Turborepo/Bun монорепозиторій із IFC-конвертером, плагінною системою вузлів, локальним CLI, SQLite-сховищем та MCP-сервером для AI-агентів." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/pascalorg-editor/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/pascalorg-editor/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="pascalorg/editor — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Open-source 3D-редактор архітектури та scan-to-BIM для AECO у браузері (React Three Fiber + WebGPU): Turborepo/Bun монорепозиторій із IFC-конвертером, плагінною системою вузлів, локальним CLI, SQLite-сховищем та MCP-сервером для AI-агентів." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="design">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Дизайн і графіка</span><span class="eyebrow" style="margin:0">Open-source 3D-редактор архітектури та scan-to-BIM у браузері (React Three Fiber / WebGPU) з IFC-конвертером, MCP-сервером і CLI</span></div>
+      <h1>pascalorg/editor</h1>
+      <p class="lead">Open-source 3D-редактор архітектури та scan-to-BIM для AECO у браузері (React Three Fiber + WebGPU): Turborepo/Bun монорепозиторій із IFC-конвертером, плагінною системою вузлів, локальним CLI, SQLite-сховищем та MCP-сервером для AI-агентів.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Open-source 3D architecture software for AECO, scan-to-BIM. Agent-friendly, browser-first, MCP, CLI.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 26 239</span>
+        <span class="badge">Гілка: main @ d1b6ab7</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/pascalorg/editor" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://editor.pascal.app" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>pascalorg/editor (Pascal Editor, v1.1.6) — це local-first 3D-платформа проєктування будівель і інтер&#39;єрів (Site -&gt; Building -&gt; Level -&gt; Wall/Slab/Ceiling/Roof/Zone/Item/Scan), побудована на TypeScript, React 19, Next.js 16, React Three Fiber, Three.js і WebGPU. Проєкт розділений на незалежні npm-пакети `@pascal-app/{core,viewer,editor,nodes,mcp,cli,ifc-converter,geometry-script}`, підтримує шари 3D-сканування (point-cloud / surface-mesh) для scan-to-BIM, двосторонній OpenBIM IFC імпорт/експорт, автономний CLI з SQLite і вбудованим MCP-сервером для Claude Code, Cursor та Codex.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Архітектори, дизайнери інтер&#39;єрів та AECO-фахівці для браузерного 3D-моделювання й scan-to-BIM</li>
+            <li>Розробники CAD/BIM-застосунків, які вбудовують `@pascal-app/viewer` або `@pascal-app/editor` у React-продукти</li>
+            <li>AI-інженери, що підключають Claude Code, Cursor або Codex до редагування 3D-сцен через MCP</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#3d</span><span class="tag">#architecture</span><span class="tag">#bim</span><span class="tag">#cad</span><span class="tag">#scan-to-bim</span><span class="tag">#ifc</span><span class="tag">#threejs</span><span class="tag">#webgpu</span><span class="tag">#react-three-fiber</span><span class="tag">#mcp</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Плоский граф сцени AECO, Zustand-стор, Zundo undo/redo та Event Bus (`@pascal-app/core`)</h3>
+              </div>
+              <p>Чиста доменна логіка без прив&#39;язки до Three.js: плоский словник вузлів, відстеження dirty-вузлів, збереження в IndexedDB і 50-кроковий undo/redo.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `useScene` (`packages/core/src/store/use-scene.ts`) зберігає всю ієрархію `Site -&gt; Building -&gt; Level -&gt; Wall/Slab/Ceiling/Roof/Zone/Scan/Guide` у плоскому словнику `Record&lt;id, AnyNode&gt;` замість вкладеного дерева, позначаючи змінені вузли у `dirtyNodes`. Persistence-шар пише в IndexedDB (без транзієнтних вузлів), Zundo (`history-control.ts`) дає 50 кроків undo/redo, `mitt` event bus (`events/bus.ts`) синхронізує взаємодії, а `agent-operations/` надає валідовані операції для агентів.</div>
+              <ul class="clean-list">
+                <li>Чіткий поділ: `@pascal-app/core` не містить runtime-залежностей від Three.js (архітектурне правило E-001)</li>
+                <li>Вбудовані контракти `core/capture` для версіонованих маніфестів сканування й потоків даних</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/core/src/index.ts" target="_blank" rel="noreferrer">packages/core/src/index.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/core/src/store/use-scene.ts" target="_blank" rel="noreferrer">packages/core/src/store/use-scene.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/core/src/store/actions/node-actions.ts" target="_blank" rel="noreferrer">packages/core/src/store/actions/node-actions.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/core/src/store/history-control.ts" target="_blank" rel="noreferrer">packages/core/src/store/history-control.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/core/src/events/bus.ts" target="_blank" rel="noreferrer">packages/core/src/events/bus.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/core/src/agent-operations/author-scene.ts" target="_blank" rel="noreferrer">packages/core/src/agent-operations/author-scene.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">3D-рендеринг (React Three Fiber / WebGPU), dirty-node системи та Scan-to-BIM Capture (`@pascal-app/viewer`)</h3>
+              </div>
+              <p>Редакційно-незалежний 3D-рушій з інкрементальним перерахунком геометрії у `useFrame`, режимами рівнів (stacked / exploded / solo) і шарами 3D-сканів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `@pascal-app/viewer` керує станом перегляду через `useViewer` (`packages/viewer/src/store/use-viewer.ts`) і реєстром Three.js об&#39;єктів `sceneRegistry`. Під час кожного кадру (`frame-scheduler.ts`) системи перераховують геометрію лише для вузлів із `dirtyNodes` (стіни з мітрингом і CSG-вирізами, перекриття, дахи), а підмодуль `@pascal-app/viewer/capture` рендерить опорні моделі, point-cloud та surface-mesh шари для scan-to-BIM.</div>
+              <ul class="clean-list">
+                <li>Інкрементальне оновлення геометрії через `dirtyNodes` без обходу всього графа сцени</li>
+                <li>Вбудована підтримка 3D/2D референсів (`Scan`, `Guide`) і режимів перегляду поверхів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/viewer/src/index.ts" target="_blank" rel="noreferrer">packages/viewer/src/index.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/viewer/src/store/use-viewer.ts" target="_blank" rel="noreferrer">packages/viewer/src/store/use-viewer.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/viewer/src/engine/frame-scheduler.ts" target="_blank" rel="noreferrer">packages/viewer/src/engine/frame-scheduler.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/viewer/src/capture/capture-runtime.tsx" target="_blank" rel="noreferrer">packages/viewer/src/capture/capture-runtime.tsx</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/viewer/src/capture/stream-rendering.ts" target="_blank" rel="noreferrer">packages/viewer/src/capture/stream-rendering.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Інтерактивний редактор, плагінні вузли (`@pascal-app/nodes`) і процедурна геометрія (`@pascal-app/geometry-script`)</h3>
+              </div>
+              <p>Інструменти моделювання, ієрархічне виділення, уніфікований плагін вузлів `pascal:core` та скриптова генерація об&#39;єктів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `@pascal-app/editor` (`packages/editor/src/index.tsx`, `use-editor.tsx`) розширює вьювер інструментами малювання стін, плит, зон, розміщення об&#39;єктів і фарбування, з багатомовною локалізацією на `@lingui/core`. Всі вбудовані види вузлів (стіни, балки, двері, вікна, сходи тощо) оформлені як єдиний плагін у `packages/nodes/src/index.ts`, а `packages/geometry-script/` компілює процедурні параметричні об&#39;єкти (шафи, світильники, двері).</div>
+              <ul class="clean-list">
+                <li>Один контракт `Plugin` для вбудованих вузлів і сторонніх розширень (нові вузли, рендерери й панелі)</li>
+                <li>Ієрархічне виділення `Site -&gt; Building -&gt; Level -&gt; Zone -&gt; Items` і перевірки просторової сітки</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/editor/src/index.tsx" target="_blank" rel="noreferrer">packages/editor/src/index.tsx</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/editor/src/store/use-editor.tsx" target="_blank" rel="noreferrer">packages/editor/src/store/use-editor.tsx</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/nodes/src/index.ts" target="_blank" rel="noreferrer">packages/nodes/src/index.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/nodes/src/beam/definition.ts" target="_blank" rel="noreferrer">packages/nodes/src/beam/definition.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/geometry-script/src/compile.ts" target="_blank" rel="noreferrer">packages/geometry-script/src/compile.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/geometry-script/src/design.ts" target="_blank" rel="noreferrer">packages/geometry-script/src/design.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">OpenBIM IFC імпорт та експорт (`@pascal-app/ifc-converter`)</h3>
+              </div>
+              <p>Двостороння конвертація IFC-файлів на базі WebIFC WASM у room-first граф сцени Pascal із збереженням нативних параметрів і семантики.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `@pascal-app/ifc-converter` приймає байти `Uint8Array` у браузері або Node.js і відновлює нативні вузли Pascal для ділянок, будівель, поверхів, стін (з об&#39;єднанням колінеарних сегментів і L/T-стиками), дверей, вікон, плит, колон, балок (`IFCBEAM` -&gt; `block`) і приміщень (`IfcSpace`), а також підтримує експорт сцени назад в IFC (`export/scene-to-ifc.ts`) із round-trip збереженням ID через набір властивостей `Pascal`.</div>
+              <ul class="clean-list">
+                <li>Room-first реконструкція: автоматичне прийняття кімнат контурами стін, виділення оздоблення підлоги та стель</li>
+                <li>Непараметризовані елементи зберігаються як редаговані/виділювані `imported-mesh` без втрати геометрії</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/ifc-converter/src/index.ts" target="_blank" rel="noreferrer">packages/ifc-converter/src/index.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/ifc-converter/src/export/scene-to-ifc.ts" target="_blank" rel="noreferrer">packages/ifc-converter/src/export/scene-to-ifc.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/ifc-converter/src/door-semantics.ts" target="_blank" rel="noreferrer">packages/ifc-converter/src/door-semantics.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/ifc-converter/src/beam-geometry.ts" target="_blank" rel="noreferrer">packages/ifc-converter/src/beam-geometry.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/ifc-converter/README.md" target="_blank" rel="noreferrer">packages/ifc-converter/README.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">MCP-сервер, агентні інструменти та публічні Agent Skills</h3>
+              </div>
+              <p>Повноцінний Model Context Protocol сервер для читання, редагування, валідації й візуальної інспекції сцен із локальним SQLite-сховищем та готовими скілами.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `@pascal-app/mcp` (`packages/mcp/src/server.ts`, `bin/pascal-mcp.ts`) надає AI-агентам (Claude Code, Cursor, Codex чи довільним MCP-клієнтам) інструменти модифікації сцени через `SceneBridge` і `createSceneOperations`, зберігаючи проєкти локально у SQLite (`sqlite-scene-store.ts`). Репозиторій також містить офіційний маніфест `server.json` для MCP Registry та публічні скіли `pascal-3d` і `architect` у `skills/`.</div>
+              <ul class="clean-list">
+                <li>Локальна робота без акаунту чи API-ключа (`pascal mcp connect` + `~/.pascal/data/pascal.db`) або підключення до hosted/self-hosted API</li>
+                <li>Спеціалізовані промпти для генерації за брифом (`from-brief`), реконструкції за фото (`renovation-from-photos`) та ітерацій</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/mcp/src/index.ts" target="_blank" rel="noreferrer">packages/mcp/src/index.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/mcp/src/server.ts" target="_blank" rel="noreferrer">packages/mcp/src/server.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/mcp/src/bin/pascal-mcp.ts" target="_blank" rel="noreferrer">packages/mcp/src/bin/pascal-mcp.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/mcp/src/bridge/scene-bridge.ts" target="_blank" rel="noreferrer">packages/mcp/src/bridge/scene-bridge.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/mcp/src/operations/scene-operations.ts" target="_blank" rel="noreferrer">packages/mcp/src/operations/scene-operations.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/mcp/src/storage/sqlite-scene-store.ts" target="_blank" rel="noreferrer">packages/mcp/src/storage/sqlite-scene-store.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/skills/pascal-3d/SKILL.md" target="_blank" rel="noreferrer">skills/pascal-3d/SKILL.md</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/skills/architect/SKILL.md" target="_blank" rel="noreferrer">skills/architect/SKILL.md</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/server.json" target="_blank" rel="noreferrer">server.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Local-first CLI, Self-Hosting у Docker та публічні вбудовувані прев&#39;ю</h3>
+              </div>
+              <p>Запуск портативного веб-редактора й фонового MCP-сервісу однією командою `npx @pascal-app/cli editor`, контейнерний деплой та захищений доступ.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `@pascal-app/cli` (`packages/cli/src/bin/pascal.ts`) завантажує й перевіряє за дайджестом веб-рантайм у `~/.pascal/runtime`, запускає редактор на вільних loopback-портах і керує локальним MCP-сервісом (`mcp-service.ts`, `mcp-connector.ts`). Standalone Next.js-застосунок `apps/editor` упаковується у єдиний Docker-образ (`Dockerfile`) із SQLite `/data`, захистом через `PASCAL_ADMIN_PASSWORD` (`self-host-auth.ts`), bearer-токеном для агентів та публічними read-only сторінками `/embed/[id]`.</div>
+              <ul class="clean-list">
+                <li>Офлайн-сумісний CLI (`--runtime &lt;path&gt;`) і zero-config loopback-режим для локальної роботи</li>
+                <li>Runtime-читання `PASCAL_PUBLIC_URL` та захист від перебору пароля і rate-limit у self-hosted режимі</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/cli/src/bin/pascal.ts" target="_blank" rel="noreferrer">packages/cli/src/bin/pascal.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/cli/src/editor-process.ts" target="_blank" rel="noreferrer">packages/cli/src/editor-process.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/cli/src/mcp-connector.ts" target="_blank" rel="noreferrer">packages/cli/src/mcp-connector.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/cli/src/mcp-service.ts" target="_blank" rel="noreferrer">packages/cli/src/mcp-service.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/apps/editor/app/project/%5Bid%5D/page.tsx" target="_blank" rel="noreferrer">apps/editor/app/project/[id]/page.tsx</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/apps/editor/app/embed/%5Bid%5D/page.tsx" target="_blank" rel="noreferrer">apps/editor/app/embed/[id]/page.tsx</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/apps/editor/lib/self-host-auth.ts" target="_blank" rel="noreferrer">apps/editor/lib/self-host-auth.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Модульний Turborepo/Bun монорепозиторій зі строго розділеними шарами: чиста модель даних і стану сцени (`@pascal-app/core`), редакторно-незалежний 3D-рендерер на React Three Fiber / WebGPU (`@pascal-app/viewer`), UI та інструменти моделювання (`@pascal-app/editor`), плагінна бібліотека будівельних вузлів (`@pascal-app/nodes`), процедурний генератор (`@pascal-app/geometry-script`), конвертер OpenBIM (`@pascal-app/ifc-converter`), сервер/клієнт MCP (`@pascal-app/mcp`), портативний CLI (`@pascal-app/cli`) та хост-застосунок Next.js (`apps/editor`).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/apps/editor/app/page.tsx" target="_blank" rel="noreferrer">apps/editor/app/page.tsx</a></td><td>Головна сторінка standalone вебзастосунку Next.js зі списком проєктів і навігацією</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/apps/editor/app/project/%5Bid%5D/page.tsx" target="_blank" rel="noreferrer">apps/editor/app/project/[id]/page.tsx</a></td><td>Сторінка 3D-редактора для конкретного проєкту</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/cli/src/bin/pascal.ts" target="_blank" rel="noreferrer">packages/cli/src/bin/pascal.ts</a></td><td>CLI-точка входу `@pascal-app/cli` (`editor`, `start/stop`, `mcp connect/setup`, `architect`, `doctor`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/mcp/src/bin/pascal-mcp.ts" target="_blank" rel="noreferrer">packages/mcp/src/bin/pascal-mcp.ts</a></td><td>Запуск stdio/локального MCP-сервера `@pascal-app/mcp` для AI-агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/core/src/index.ts" target="_blank" rel="noreferrer">packages/core/src/index.ts</a></td><td>Публічний API ядра сцени, схем вузлів, плагінів і capture-контрактів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/viewer/src/index.ts" target="_blank" rel="noreferrer">packages/viewer/src/index.ts</a></td><td>Публічний API 3D-вьювера на React Three Fiber / WebGPU</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/editor/src/index.tsx" target="_blank" rel="noreferrer">packages/editor/src/index.tsx</a></td><td>Публічний React-компонент і API вбудовуваного редактора</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Core State &amp; Node Plugin System</strong>
+              <p style="margin-top:6px">Плоский Zustand-стор `useScene`, persistence в IndexedDB, Zundo історія, event bus і плагін вузлів `pascal:core`</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/core/src/store/use-scene.ts" target="_blank" rel="noreferrer">packages/core/src/store/use-scene.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/core/src/store/history-control.ts" target="_blank" rel="noreferrer">packages/core/src/store/history-control.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/core/src/events/bus.ts" target="_blank" rel="noreferrer">packages/core/src/events/bus.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/nodes/src/index.ts" target="_blank" rel="noreferrer">packages/nodes/src/index.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/geometry-script/src/compile.ts" target="_blank" rel="noreferrer">packages/geometry-script/src/compile.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>3D Viewer &amp; Capture Runtime</strong>
+              <p style="margin-top:6px">Рендеринг вузлів, `sceneRegistry`, по-кадрові системи оновлення `dirtyNodes` і візуалізація 3D-сканів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/viewer/src/index.ts" target="_blank" rel="noreferrer">packages/viewer/src/index.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/viewer/src/store/use-viewer.ts" target="_blank" rel="noreferrer">packages/viewer/src/store/use-viewer.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/viewer/src/engine/frame-scheduler.ts" target="_blank" rel="noreferrer">packages/viewer/src/engine/frame-scheduler.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/viewer/src/capture/capture-runtime.tsx" target="_blank" rel="noreferrer">packages/viewer/src/capture/capture-runtime.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Editor UI &amp; Tools</strong>
+              <p style="margin-top:6px">Панелі побудови, інструменти редагування, шорткати, локалізація Lingui й керування експозицією</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/editor/src/index.tsx" target="_blank" rel="noreferrer">packages/editor/src/index.tsx</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/editor/src/store/use-editor.tsx" target="_blank" rel="noreferrer">packages/editor/src/store/use-editor.tsx</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/apps/editor/components/build-tab.tsx" target="_blank" rel="noreferrer">apps/editor/components/build-tab.tsx</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/apps/editor/components/viewer-toolbar.tsx" target="_blank" rel="noreferrer">apps/editor/components/viewer-toolbar.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>IFC Converter (OpenBIM)</strong>
+              <p style="margin-top:6px">Парсинг IFC через WebIFC у нативні вузли Pascal та зворотний експорт у STEP/IFC</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/ifc-converter/src/index.ts" target="_blank" rel="noreferrer">packages/ifc-converter/src/index.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/ifc-converter/src/export/scene-to-ifc.ts" target="_blank" rel="noreferrer">packages/ifc-converter/src/export/scene-to-ifc.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/ifc-converter/src/door-semantics.ts" target="_blank" rel="noreferrer">packages/ifc-converter/src/door-semantics.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>MCP Server, SQLite Store &amp; CLI</strong>
+              <p style="margin-top:6px">Доступ AI-агентів через MCP tools/resources, локальне SQLite-сховище сцен і керування процесами редактора</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/mcp/src/server.ts" target="_blank" rel="noreferrer">packages/mcp/src/server.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/mcp/src/bridge/scene-bridge.ts" target="_blank" rel="noreferrer">packages/mcp/src/bridge/scene-bridge.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/mcp/src/storage/sqlite-scene-store.ts" target="_blank" rel="noreferrer">packages/mcp/src/storage/sqlite-scene-store.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/cli/src/editor-process.ts" target="_blank" rel="noreferrer">packages/cli/src/editor-process.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/cli/src/mcp-service.ts" target="_blank" rel="noreferrer">packages/cli/src/mcp-service.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Self-Hosted Next.js App &amp; Security</strong>
+              <p style="margin-top:6px">API сцен/артефактів, авторизація одним паролем або bearer-токеном, rate-limiting і `/embed/[id]`</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/apps/editor/app/api/scenes/route.ts" target="_blank" rel="noreferrer">apps/editor/app/api/scenes/route.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/apps/editor/app/api/scenes/%5Bid%5D/route.ts" target="_blank" rel="noreferrer">apps/editor/app/api/scenes/[id]/route.ts</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/apps/editor/app/embed/%5Bid%5D/page.tsx" target="_blank" rel="noreferrer">apps/editor/app/embed/[id]/page.tsx</a><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/apps/editor/lib/self-host-auth.ts" target="_blank" rel="noreferrer">apps/editor/lib/self-host-auth.ts</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач у браузері (`apps/editor` / `@pascal-app/editor`) або AI-агент через `@pascal-app/mcp` викликає операцію створення чи оновлення вузла (`createNode`, `updateNode`, `deleteNode`).</li>
+            <li>2. `@pascal-app/core` (`useScene`) оновлює плоский словник `nodes`, додає ID зміненого вузла у `dirtyNodes`, зберігає знімок в IndexedDB (браузер) або SQLite (`sqlite-scene-store.ts`) і пише запис в undo/redo стек.</li>
+            <li>3. У `@pascal-app/viewer` рендерери реєструють Three.js посилання через `useRegistry`, а системи у циклі `useFrame` читають `dirtyNodes`, перераховують геометрію (стіни з вирізами, плити, дахи) і очищають прапорець.</li>
+            <li>4. Зовнішні IFC-файли проходять через `@pascal-app/ifc-converter`, перетворюючись у room-first структуру вузлів або `imported-mesh`, а 3D-скани підключаються як `Scan` шари через `@pascal-app/viewer/capture`.</li>
+            <li>5. Для командного або публічного перегляду `apps/editor` віддає сцени через `/api/scenes` та read-only `/embed/[id]`.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Коренева конфігурація Bun/Turborepo монорепозиторію, скрипти `dev`, `build`, `ci`, `skills:validate`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Документація запуску, підключення MCP (Claude Code, Cursor, Codex), self-hosting і пакетів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/docs/architecture.md" target="_blank" rel="noreferrer">docs/architecture.md</a></td><td>Архітектурний огляд пакетів, Zustand-сторів, реєстру 3D-об&#39;єктів, систем і data flow</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/core/src/store/use-scene.ts" target="_blank" rel="noreferrer">packages/core/src/store/use-scene.ts</a></td><td>Головний Zustand-стор графа сцени з IndexedDB persistence і Zundo undo/redo</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/viewer/src/index.ts" target="_blank" rel="noreferrer">packages/viewer/src/index.ts</a></td><td>Точка входу 3D-вьювера на React Three Fiber / WebGPU</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/editor/src/index.tsx" target="_blank" rel="noreferrer">packages/editor/src/index.tsx</a></td><td>Точка входу інтерактивного 3D-редактора `@pascal-app/editor`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/nodes/src/index.ts" target="_blank" rel="noreferrer">packages/nodes/src/index.ts</a></td><td>Плагін вбудованих будівельних вузлів `pascal:core` (схеми, рендеринг, інструменти)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/ifc-converter/src/index.ts" target="_blank" rel="noreferrer">packages/ifc-converter/src/index.ts</a></td><td>API двосторонньої конвертації OpenBIM IFC у сцену Pascal</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/mcp/src/server.ts" target="_blank" rel="noreferrer">packages/mcp/src/server.ts</a></td><td>Реалізація MCP-сервера для роботи AI-агентів зі сценами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/packages/cli/src/bin/pascal.ts" target="_blank" rel="noreferrer">packages/cli/src/bin/pascal.ts</a></td><td>Головний CLI `@pascal-app/cli` для локального редактора та MCP-з&#39;єднань</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/SETUP.md" target="_blank" rel="noreferrer">SETUP.md</a></td><td>Керівництво з налаштування змінних оточення, Docker self-hosting, rate limits і вбудовування</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pascalorg/editor/blob/d1b6ab781218f73050a9439492c125f069ca9118/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a></td><td>Збірка єдиного контейнера `ghcr.io/pascalorg/pascal-editor` із SQLite-сховищем у `/data`</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Next.js</span> <span class="badge badge-accent" style="margin:2px">React</span> <span class="badge badge-accent" style="margin:2px">React Three Fiber</span> <span class="badge badge-accent" style="margin:2px">Three.js</span> <span class="badge badge-accent" style="margin:2px">WebGPU</span> <span class="badge badge-accent" style="margin:2px">Zustand</span> <span class="badge badge-accent" style="margin:2px">Tailwind CSS</span> <span class="badge badge-accent" style="margin:2px">Turborepo</span> <span class="badge badge-accent" style="margin:2px">SQLite</span> <span class="badge badge-accent" style="margin:2px">Zod</span> <span class="badge badge-accent" style="margin:2px">Biome</span> <span class="badge badge-accent" style="margin:2px">Lingui</span> <span class="badge badge-accent" style="margin:2px">MCP</span> <span class="badge badge-accent" style="margin:2px">Docker</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js ^22.23.4 || ^24.22.1 || &gt;=26.12.1</code> <code>Bun 1.4.4</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>bun</code> <code>npm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">SQLite (~/.pascal/data/pascal.db)</span> <span class="badge badge-sky" style="margin:2px">IndexedDB (local-first persistence)</span> <span class="badge badge-sky" style="margin:2px">Hosted Pascal MCP / MCP Registry (опційно)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>PORT</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PASCAL_PUBLIC_URL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PASCAL_ADMIN_PASSWORD</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PASCAL_SCENE_API_TOKEN</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PASCAL_AUTH</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PASCAL_DATA_DIR</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PASCAL_ALLOWED_ASSET_ORIGINS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PASCAL_TRUSTED_PROXY_HOPS</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: pascalorg/editor (main @ d1b6ab7)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

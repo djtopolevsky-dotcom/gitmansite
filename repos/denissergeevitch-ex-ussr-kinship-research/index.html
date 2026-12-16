@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DenisSergeevitch/ex-ussr-kinship-research — опис функцій і архітектури</title>
+  <meta name="description" content="Evidence-first Agent Skill (v1.77.0) для Codex, Claude Code та сумісних AI-агентів: системне генеалогічне дослідження на теренах колишнього СРСР і Російської імперії з 12-кроковим протоколом доказів, CSV/SQLite-реєстрами, 36 архівними довідниками та Python-утилітами (stdlib)." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="DenisSergeevitch/ex-ussr-kinship-research — опис функцій і архітектури" />
+  <meta property="og:description" content="Evidence-first Agent Skill (v1.77.0) для Codex, Claude Code та сумісних AI-агентів: системне генеалогічне дослідження на теренах колишнього СРСР і Російської імперії з 12-кроковим протоколом доказів, CSV/SQLite-реєстрами, 36 архівними довідниками та Python-утилітами (stdlib)." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/denissergeevitch-ex-ussr-kinship-research/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/denissergeevitch-ex-ussr-kinship-research/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DenisSergeevitch/ex-ussr-kinship-research — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Evidence-first Agent Skill (v1.77.0) для Codex, Claude Code та сумісних AI-агентів: системне генеалогічне дослідження на теренах колишнього СРСР і Російської імперії з 12-кроковим протоколом доказів, CSV/SQLite-реєстрами, 36 архівними довідниками та Python-утилітами (stdlib)." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Evidence-first Agent Skill (v1.77.0) для генеалогічних досліджень на теренах колишнього СРСР із CSV/SQLite-реєстрами, аудитом доказів і Python-утилітами</span></div>
+      <h1>DenisSergeevitch/ex-ussr-kinship-research</h1>
+      <p class="lead">Evidence-first Agent Skill (v1.77.0) для Codex, Claude Code та сумісних AI-агентів: системне генеалогічне дослідження на теренах колишнього СРСР і Російської імперії з 12-кроковим протоколом доказів, CSV/SQLite-реєстрами, 36 архівними довідниками та Python-утилітами (stdlib).</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Evidence-first genealogy skill for AI agents (Codex, Claude Code): church books, civil, military, deportation and repression records across the former USSR. Replies in your language.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 3 086</span>
+        <span class="badge">Гілка: main @ 2ecdb36</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>DenisSergeevitch/ex-ussr-kinship-research перетворює AI-агента на дисциплінованого архівного дослідника, який працює з метричними книгами, актами ЗАГС, військовими, депортаційними та репресивними фондами в усіх 15 колишніх республіках СРСР. Замість здогадів скіл реалізує 12-кроковий доказовий конвеєр із прив&#39;язкою подій до історичних юрисдикцій на дату події, матрицями варіантів імен різними мовами, розмежуванням тезок, аудитом незалежності джерел (`independence_group`) через `audit_evidence.py`, пошуковими помічниками для FamilySearch/GWAR/GEDCOM/HTR і генерацією автономних HTML-звітів, SVG-діаграм родоводу та опційного PDF.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Користувачі Codex, Claude Code та інших Agent Skills середовищ, які досліджують родовід у країнах колишнього СРСР</li>
+            <li>Генеалоги та історики, яким потрібна відтворювана база артефактів, тверджень, перевірки тезок і архівного листування</li>
+            <li>Розробники AI-скілів, що вивчають суворі evidence-first протоколи, поведінкові eval-рубрики та stdlib-інструментарій</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#agent-skills</span><span class="tag">#genealogy</span><span class="tag">#archives</span><span class="tag">#evidence-protocol</span><span class="tag">#familysearch</span><span class="tag">#gedcom</span><span class="tag">#sqlite</span><span class="tag">#python</span><span class="tag">#claude-code</span><span class="tag">#codex</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">12-кроковий Evidence-First протокол і сувора дисципліна доказів</h3>
+              </div>
+              <p>Послідовний робочий процес від формулювання питання й аналізу історичних меж до перевірки кожного родинного ребра із прозорими статусами достовірності.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `SKILL.md` (v1.77.0) задає правила: не видавати копії чи дзеркала одного документа за незалежне підтвердження (`independence_group`), не зливати тезок без розрізнювальних ознак, цитувати записи мовою оригіналу й відповідати мовою користувача. Твердження отримують пояснювані статуси (`hypothesis`, `single-source`, `corroborated`, `strongly-corroborated`, `contradicted`, `unresolved`), а історичні події моделюються за юрисдикцією та календарем на дату події (`references/ex-ussr-locale-guide.md`).</div>
+              <ul class="clean-list">
+                <li>Жорсткий захист приватності живих осіб та заборона на пошук їхніх поточних контактів/адрес або використання розпізнавання облич</li>
+                <li>Чітка фіксація суперечностей та збереження альтернативних гіпотез поруч із висновками</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/evidence-protocol.md" target="_blank" rel="noreferrer">references/evidence-protocol.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/privacy-and-safety.md" target="_blank" rel="noreferrer">references/privacy-and-safety.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/research-coordination.md" target="_blank" rel="noreferrer">references/research-coordination.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/ex-ussr-locale-guide.md" target="_blank" rel="noreferrer">references/ex-ussr-locale-guide.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Портативні CSV-реєстри справи, SQLite-знімок та автоматичний аудит (`audit_evidence.py`)</h3>
+              </div>
+              <p>Зберігання кожної справи поза папкою скілу у вигляді 5 CSV-реєстрів, анкети, журналу пошуку, опційного SQLite-індексу та валідація посилань перед звітом.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `scripts/init_case.py` створює ізольовану папку справи (відмовляючи у створенні всередині репозиторію скілу) із шаблонів `assets/`: `case-intake.yaml`, `person-register.csv`, `artifact-register.csv`, `claims-register.csv`, `relationship-register.csv` і `search-log.csv`. `register_add.py` додає записи з блокуванням і перевіркою посилань, `hash_artifact.py` фіксує SHA-256 файлів, `build_register_db.py` будує приватний SQLite-знімок (`KRDB`), а `audit_evidence.py` виявляє зламані ID, помилки `independence_group` та розбіжності зі звітами.</div>
+              <ul class="clean-list">
+                <li>Аудит ніколи не підвищує статуси автоматично — вимагає реальних незалежних груп доказів</li>
+                <li>Потокове резюмування роботи після переривань чи компактифікації контексту через `research-state.md` і `search-log.csv`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/init_case.py" target="_blank" rel="noreferrer">scripts/init_case.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/register_add.py" target="_blank" rel="noreferrer">scripts/register_add.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/hash_artifact.py" target="_blank" rel="noreferrer">scripts/hash_artifact.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/audit_evidence.py" target="_blank" rel="noreferrer">scripts/audit_evidence.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/build_register_db.py" target="_blank" rel="noreferrer">scripts/build_register_db.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/assets/case-intake.template.yaml" target="_blank" rel="noreferrer">assets/case-intake.template.yaml</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/assets/artifact-register.csv" target="_blank" rel="noreferrer">assets/artifact-register.csv</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/assets/claims-register.csv" target="_blank" rel="noreferrer">assets/claims-register.csv</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/assets/relationship-register.csv" target="_blank" rel="noreferrer">assets/relationship-register.csv</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">36 регіональних і тематичних архівних довідників для всього колишнього СРСР</h3>
+              </div>
+              <p>Покриття 15 колишніх республік, імперських, радянських, конфесійних і міграційних архівів із підвантаженням лише релевантних розділів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Каталог `references/` містить цільові маршрути пошуку, які агент відкриває за потребою з Reference map у `SKILL.md`: Україна й Білорусь (`regional-source-routes.md`, `uaroots.md`, `habsburg-galicia-bukovina.md`, `lithuania-belarus.md`), Бессарабія й Молдова, Вірменія та Південний Кавказ, Росія (ЗАГС, репресії, Петербург, Оренбург/Челябінськ), німці та меноніти Причорномор&#39;я, депортації до Казахстану/Киргизстану, примусові роботи в Німеччині 1941–1945 (Arolsen) і справи сиріт/усиновлення.</div>
+              <ul class="clean-list">
+                <li>Окремі інструкції щодо ієрархії джерел: оригінали -&gt; офіційні описи/індекси -&gt; збірники -&gt; користувацькі дерева як підказки</li>
+                <li>Облік багатометричних варіантів прізвищ, по батькові, дівочих прізвищ та дореформеної орфографії</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/seed-sources.md" target="_blank" rel="noreferrer">references/seed-sources.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/source-strategy.md" target="_blank" rel="noreferrer">references/source-strategy.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/regional-source-routes.md" target="_blank" rel="noreferrer">references/regional-source-routes.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/uaroots.md" target="_blank" rel="noreferrer">references/uaroots.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/habsburg-galicia-bukovina.md" target="_blank" rel="noreferrer">references/habsburg-galicia-bukovina.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/bessarabia-moldova.md" target="_blank" rel="noreferrer">references/bessarabia-moldova.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/lithuania-belarus.md" target="_blank" rel="noreferrer">references/lithuania-belarus.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/chechnya-deportation.md" target="_blank" rel="noreferrer">references/chechnya-deportation.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/germany-forced-labour.md" target="_blank" rel="noreferrer">references/germany-forced-labour.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/armenia-south-caucasus.md" target="_blank" rel="noreferrer">references/armenia-south-caucasus.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Пошукові утиліти для FamilySearch, GWAR (Перша світова), локальних таблиць і HTR-сканів</h3>
+              </div>
+              <p>Набір stdlib Python-скриптів для безпечного аналізу збережених фрагментів FamilySearch, військових карток Першої світової, неіндексованих сканів і табличних індексів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `familysearch.py`, `familysearch_browser.py` та `familysearch_gedcomx.py` шукають імена, свідків і родичів у дозволених локальних знімках FamilySearch (окремо від живого MCP згідно з `familysearch-mcp.md`). `gwar.py` виконує обмежений пошук на `gwar.mil.ru` (використовуючи локальні сертифікати з `scripts/ca/` лише для свого клієнта), `table_index.py` групує локальні CSV/XLSX-індекси, `htr_search.py` здійснює нечіткий пошук по розпізнаному тексту, а `scan_montage.py` готує колажі сканів.</div>
+              <ul class="clean-list">
+                <li>Усі результати скриптів трактуються лише як зачіпки (leads) і потрапляють у стандартні реєстри без автоматичного визнання спорідненості</li>
+                <li>Локальний нечіткий пошук по HTR-тексту та локаторах географічних назв із фіксацією контрольних сум файлів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/familysearch.py" target="_blank" rel="noreferrer">scripts/familysearch.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/familysearch_browser.py" target="_blank" rel="noreferrer">scripts/familysearch_browser.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/familysearch_gedcomx.py" target="_blank" rel="noreferrer">scripts/familysearch_gedcomx.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/gwar.py" target="_blank" rel="noreferrer">scripts/gwar.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/table_index.py" target="_blank" rel="noreferrer">scripts/table_index.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/htr_search.py" target="_blank" rel="noreferrer">scripts/htr_search.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/scan_montage.py" target="_blank" rel="noreferrer">scripts/scan_montage.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/find_sources.py" target="_blank" rel="noreferrer">scripts/find_sources.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/familysearch-mcp.md" target="_blank" rel="noreferrer">references/familysearch-mcp.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">HTML-звіти, 5 типів SVG-діаграм спорідненості, GEDCOM та опційний PDF-експорт</h3>
+              </div>
+              <p>Самодостатній HTML-звіт із клікабельною доказовою базою, генерація приватних SVG-графів родоводу, експорт у GEDCOM і контрольований рендеринг PDF.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> За замовчуванням результат формується у вигляді автономного HTML (`assets/report.template.html`) із вбудованим деревом, хронологією, суперечностями, прогалинами й цитатами `[A-0001]`. `scripts/kinship_charts.py` будує 5 видів SVG-діаграм (ландшафтний і портретний родовід, віяло, пісочний годинник, нащадки) до 12 поколінь із приховуванням дат для живих/невідомих осіб. `gedcom_sources.py` / `check_gedcom.py` працюють із `.ged` (5.5.1/7), а `build_pdf.py` експортує статичний HTML у PDF через локальний Chromium лише на явний запит.</div>
+              <ul class="clean-list">
+                <li>`build_pdf.py` блокує активний HTML і зовнішні мережеві зображення, зберігаючи попередній PDF при збої</li>
+                <li>Локалізовані повідомлення CLI-скриптів (`scripts/locales/ru.json`, `scripts/i18n.py`) та адаптивні шаблони звіту</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/assets/report.template.html" target="_blank" rel="noreferrer">assets/report.template.html</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/assets/final-report.template.md" target="_blank" rel="noreferrer">assets/final-report.template.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/kinship_charts.py" target="_blank" rel="noreferrer">scripts/kinship_charts.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/build_pdf.py" target="_blank" rel="noreferrer">scripts/build_pdf.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/gedcom_sources.py" target="_blank" rel="noreferrer">scripts/gedcom_sources.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/check_gedcom.py" target="_blank" rel="noreferrer">scripts/check_gedcom.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/reporting.md" target="_blank" rel="noreferrer">references/reporting.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/gedcom.md" target="_blank" rel="noreferrer">references/gedcom.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Офіційна кореспонденція, контроль доступу та набір Eval/Unit-тестів</h3>
+              </div>
+              <p>Шаблони запитів до архівів і державних порталів, строгі правила роботи з CAPTCHA/логінами та перевірена тестами логіка аудиту й маршрутизації.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Гайди `correspondence.md` та `government-portals.md` описують підготовку звернень до архівів і ЗАГС (включно з `assets/cano-vital-record-request.template.docx`), а `browser-and-captcha.md` забороняє обхід захистів чи сторонні розпізнавачі. Репозиторій супроводжується великим набором YAML-оцінок (`evals/*.yaml`), поведінкових сценаріїв із рубриками (`evals/behavior/`) та юніт-тестів `unittest` (`tests/`), що запускаються у GitHub Actions на Linux, macOS і Windows (`Python 3.8` та `3.x`).</div>
+              <ul class="clean-list">
+                <li>Понад 20 unit-тест модулів для перевірки аудиту доказів, GEDCOM, GWAR, SQLite-реєстрів, PDF і діаграм</li>
+                <li>Прогресивне завантаження довідників за правилами економії контекстного вікна</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/correspondence.md" target="_blank" rel="noreferrer">references/correspondence.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/government-portals.md" target="_blank" rel="noreferrer">references/government-portals.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/browser-and-captcha.md" target="_blank" rel="noreferrer">references/browser-and-captcha.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/assets/cano-vital-record-request.template.docx" target="_blank" rel="noreferrer">assets/cano-vital-record-request.template.docx</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/evals/behavior/README.md" target="_blank" rel="noreferrer">evals/behavior/README.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/evals/discovery-and-logic.yaml" target="_blank" rel="noreferrer">evals/discovery-and-logic.yaml</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/tests/test_audit_evidence.py" target="_blank" rel="noreferrer">tests/test_audit_evidence.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/.github/workflows/tests.yml" target="_blank" rel="noreferrer">.github/workflows/tests.yml</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Двокомпонентна Agent Skill архітектура без обов&#39;язкових зовнішніх залежностей: інструктивний шар (`SKILL.md`, 36 тематичних гайдів у `references/` та шаблони у `assets/`) керує поведінкою AI-агента, а автономний шар Python-утиліт у `scripts/` забезпечує ініціалізацію ізольованої папки справи, контрольоване ведення CSV/SQLite-реєстрів, криптографічне хешування, аудит доказів, пошук у збережених фрагментах і візуалізацію родоводів, перевірений unit- і behavior-тестами.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a></td><td>Головний Agent Skill (v1.77.0): правила мови, дисципліни доказів, 12-кроковий конвеєр та мапа посилань</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/init_case.py" target="_blank" rel="noreferrer">scripts/init_case.py</a></td><td>CLI-утиліта ініціалізації нової справи поза директорією скілу з шаблонів `assets/`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/audit_evidence.py" target="_blank" rel="noreferrer">scripts/audit_evidence.py</a></td><td>Аудитор цілісності 5 CSV-реєстрів, незалежних груп доказів та звітів Markdown/HTML</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/kinship_charts.py" target="_blank" rel="noreferrer">scripts/kinship_charts.py</a></td><td>Генератор 5 типів SVG-діаграм родоводу (pedigree, fan, hourglass, descendancy) із реєстрів справи</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/build_pdf.py" target="_blank" rel="noreferrer">scripts/build_pdf.py</a></td><td>Опційний експортер статичного `report.html` у PDF через локальний Chromium/Edge</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/familysearch.py" target="_blank" rel="noreferrer">scripts/familysearch.py</a></td><td>Пошуковий CLI по збережених локально текстових/GEDCOMX-фрагментах FamilySearch</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/gwar.py" target="_blank" rel="noreferrer">scripts/gwar.py</a></td><td>Інструмент пошуку й локалізації карток Першої світової війни на `gwar.mil.ru`</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Skill Instructions &amp; Regional Reference Map</strong>
+              <p style="margin-top:6px">12-кроковий протокол досліджень, мовні/орфографічні матриці та 36 регіональних/методологічних довідників</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/evidence-protocol.md" target="_blank" rel="noreferrer">references/evidence-protocol.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/ex-ussr-locale-guide.md" target="_blank" rel="noreferrer">references/ex-ussr-locale-guide.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/source-strategy.md" target="_blank" rel="noreferrer">references/source-strategy.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/regional-source-routes.md" target="_blank" rel="noreferrer">references/regional-source-routes.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Case Workspace, Registers &amp; Evidence Audit</strong>
+              <p style="margin-top:6px">Портативні CSV-реєстри, шаблон анкети, додавання записів, SHA-256 контроль артефактів, SQLite-знімок і аудит</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/init_case.py" target="_blank" rel="noreferrer">scripts/init_case.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/register_add.py" target="_blank" rel="noreferrer">scripts/register_add.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/hash_artifact.py" target="_blank" rel="noreferrer">scripts/hash_artifact.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/audit_evidence.py" target="_blank" rel="noreferrer">scripts/audit_evidence.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/build_register_db.py" target="_blank" rel="noreferrer">scripts/build_register_db.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Source Search &amp; Scan Helpers</strong>
+              <p style="margin-top:6px">Пошук по збережених даних FamilySearch, GWAR, локальних CSV/XLSX-таблицях, HTR-текстах і склеювання сканів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/familysearch.py" target="_blank" rel="noreferrer">scripts/familysearch.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/gwar.py" target="_blank" rel="noreferrer">scripts/gwar.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/table_index.py" target="_blank" rel="noreferrer">scripts/table_index.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/htr_search.py" target="_blank" rel="noreferrer">scripts/htr_search.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/scan_montage.py" target="_blank" rel="noreferrer">scripts/scan_montage.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Reporting, Kinship Charts &amp; GEDCOM</strong>
+              <p style="margin-top:6px">Генерація автономного HTML-звіту, SVG-графіків спорідненості, перевірка/читання GEDCOM і опційний PDF</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/assets/report.template.html" target="_blank" rel="noreferrer">assets/report.template.html</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/kinship_charts.py" target="_blank" rel="noreferrer">scripts/kinship_charts.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/build_pdf.py" target="_blank" rel="noreferrer">scripts/build_pdf.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/gedcom_sources.py" target="_blank" rel="noreferrer">scripts/gedcom_sources.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/check_gedcom.py" target="_blank" rel="noreferrer">scripts/check_gedcom.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Behavior Evals &amp; Unit Test Suite</strong>
+              <p style="margin-top:6px">Набір фікстур, рубрик і юніт-тестів для валідації логіки аудиту, пошуку, графіків і маршрутизації джерел</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/evals/behavior/README.md" target="_blank" rel="noreferrer">evals/behavior/README.md</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/evals/discovery-and-logic.yaml" target="_blank" rel="noreferrer">evals/discovery-and-logic.yaml</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/tests/test_audit_evidence.py" target="_blank" rel="noreferrer">tests/test_audit_evidence.py</a><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/tests/test_behavior_fixture.py" target="_blank" rel="noreferrer">tests/test_behavior_fixture.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Агент збирає вихідні факти й обмеження приватності, після чого `scripts/init_case.py` створює ізольовану папку справи з `case-intake.yaml`, 5 CSV-реєстрами та `research-state.md`.</li>
+            <li>2. На основі `references/ex-ussr-locale-guide.md` та профільних регіональних гайдів визначається історична юрисдикція на дату події, формуються варіанти імен і ведеться пошук через браузер, архівні каталоги, `gwar.py`, `familysearch.py`, `table_index.py` чи `htr_search.py`.</li>
+            <li>3. Кожен знайдений документ хешується (`hash_artifact.py`) та заноситься в `artifact-register.csv`, `claims-register.csv`, `person-register.csv` і `search-log.csv` (через `register_add.py` або напряму), з явним зазначенням `independence_group`.</li>
+            <li>4. `scripts/audit_evidence.py` (і за потреби SQLite-знімок із `build_register_db.py`) перевіряє цілісність ID, відповідність статусів підтвердження незалежним групам і узгодженість зі звітом.</li>
+            <li>5. Фінальний результат доставляється як самодостатній `&lt;case&gt;/report.html` на базі `assets/report.template.html`, доповнений за потреби SVG-діаграмами (`kinship_charts.py`), `.ged` файлом або PDF (`build_pdf.py`).</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a></td><td>Головний playbook-скіл (v1.77.0) із 12 кроками дослідження, жорсткими правилами доказів і мапою довідників</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд можливостей, способів встановлення (`npx skills add`), запуску скриптів, GEDCOM і правил відповідального використання</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/init_case.py" target="_blank" rel="noreferrer">scripts/init_case.py</a></td><td>Ініціалізація структури справи з шаблонів поза директорією скілу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/audit_evidence.py" target="_blank" rel="noreferrer">scripts/audit_evidence.py</a></td><td>Перевірка референційної цілісності реєстрів, груп незалежності доказів та цитувань у звітах</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/kinship_charts.py" target="_blank" rel="noreferrer">scripts/kinship_charts.py</a></td><td>Побудова 5 типів SVG-діаграм спорідненості з маскуванням дат живих/невідомих осіб</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/build_register_db.py" target="_blank" rel="noreferrer">scripts/build_register_db.py</a></td><td>Побудова приватного SQLite-знімка (`KRDB`) поверх CSV-реєстрів однієї чи кількох справ</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/gwar.py" target="_blank" rel="noreferrer">scripts/gwar.py</a></td><td>Пошук архівних карток Першої світової війни на порталі GWAR</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/scripts/familysearch.py" target="_blank" rel="noreferrer">scripts/familysearch.py</a></td><td>Локальний пошук по збережених текстових/GEDCOMX фрагментах FamilySearch</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/assets/report.template.html" target="_blank" rel="noreferrer">assets/report.template.html</a></td><td>Базовий автономний HTML-шаблон фінального генеалогічного звіту</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2ecdb36574f891704bc12d896862a832fb0350b5/references/evidence-protocol.md" target="_blank" rel="noreferrer">references/evidence-protocol.md</a></td><td>Протокол градації доказів, розмежування тезок і перевірки окремих зв&#39;язків</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python (stdlib)</span> <span class="badge badge-accent" style="margin:2px">Agent Skills (SKILL.md)</span> <span class="badge badge-accent" style="margin:2px">SQLite</span> <span class="badge badge-accent" style="margin:2px">CSV / YAML</span> <span class="badge badge-accent" style="margin:2px">GEDCOM 5.5.1 / 7</span> <span class="badge badge-accent" style="margin:2px">HTML / SVG</span> <span class="badge badge-accent" style="margin:2px">Pillow (опційно)</span> <span class="badge badge-accent" style="margin:2px">openpyxl + defusedxml (опційно)</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python &gt;=3.8</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pip (лише опційні залежності: Pillow, openpyxl, defusedxml, pypdfium2)</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Codex / Claude Code / інші Agent Skills середовища</span> <span class="badge badge-sky" style="margin:2px">FamilySearch Browser / MCP (опційно)</span> <span class="badge badge-sky" style="margin:2px">GWAR (gwar.mil.ru)</span> <span class="badge badge-sky" style="margin:2px">Chrome / Chromium / Edge (для опційного PDF-експорту)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>CHROME_PATH</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>KINSHIP_LANG</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: DenisSergeevitch/ex-ussr-kinship-research (main @ 2ecdb36)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

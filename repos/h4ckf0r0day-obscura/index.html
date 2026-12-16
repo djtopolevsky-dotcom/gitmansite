@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>h4ckf0r0day/obscura — опис функцій і архітектури</title>
+  <meta name="description" content="Незалежний headless-браузер на Rust для AI-агентів і веб-скрапінгу без процесу Chromium: вбудований V8 (`deno_core`), власний DOM/CSS-лейаут і CPU-рендеринг (`Taffy` + `tiny-skia`), CDP-сервер для Playwright/Puppeteer, MCP-сервер і stealth-режим на BoringSSL." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="h4ckf0r0day/obscura — опис функцій і архітектури" />
+  <meta property="og:description" content="Незалежний headless-браузер на Rust для AI-агентів і веб-скрапінгу без процесу Chromium: вбудований V8 (`deno_core`), власний DOM/CSS-лейаут і CPU-рендеринг (`Taffy` + `tiny-skia`), CDP-сервер для Playwright/Puppeteer, MCP-сервер і stealth-режим на BoringSSL." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/h4ckf0r0day-obscura/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/h4ckf0r0day-obscura/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="h4ckf0r0day/obscura — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Незалежний headless-браузер на Rust для AI-агентів і веб-скрапінгу без процесу Chromium: вбудований V8 (`deno_core`), власний DOM/CSS-лейаут і CPU-рендеринг (`Taffy` + `tiny-skia`), CDP-сервер для Playwright/Puppeteer, MCP-сервер і stealth-режим на BoringSSL." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Незалежний headless-браузер на Rust (V8, власний DOM/CSS/CPU-рендеринг без Chromium) із CDP, MCP-сервером і stealth-транспортом для AI-агентів та скрапінгу</span></div>
+      <h1>h4ckf0r0day/obscura</h1>
+      <p class="lead">Незалежний headless-браузер на Rust для AI-агентів і веб-скрапінгу без процесу Chromium: вбудований V8 (`deno_core`), власний DOM/CSS-лейаут і CPU-рендеринг (`Taffy` + `tiny-skia`), CDP-сервер для Playwright/Puppeteer, MCP-сервер і stealth-режим на BoringSSL.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: The headless browser for AI agents and web scraping</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Rust</span>
+        <span class="badge">Ліцензія: Apache-2.0</span>
+        <span class="badge">★ 41 415</span>
+        <span class="badge">Гілка: main @ 093cfae</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/h4ckf0r0day/obscura" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://obscura.sh" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>h4ckf0r0day/obscura — це легкий, швидкий (51–84 ms на завантаження сторінки) та захищений браузерний рушій із 11 Rust-крейтів, який надихнув перший прототип Cloudflare Kitesurf. Замість запуску важкого Chromium, Obscura поєднує HTML5-парсер `html5ever`, власне дерево DOM, ізольовані рушії V8 (`obscura-js`), чистий Rust-рендерер для скріншотів/скрінкастів/PDF (`obscura-render`) та опційний ізольований WebGL 1 хелпер. Зовні система надає CLI (`fetch`, `scrape`, `serve`, `mcp`), бібліотеку Rust, повноцінний Chrome DevTools Protocol WebSocket-сервер для `puppeteer-core` / `playwright-core`, MCP stdio/HTTP сервер і антидетект-транспорт із блокуванням 3 520 трекер-доменів та SSRF-захистом.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники AI-агентів, яким потрібен швидкий headless-браузер із MCP і CDP без залежностей Chrome/Node.js</li>
+            <li>Інженери скрапінгу й автоматизації, які використовують Puppeteer/Playwright із stealth-транспортом і паралельним воркером `scrape`</li>
+            <li>Rust-розробники, що вбудовують легкий браузерний рушій як крейт (`crates/obscura`) або компактний Docker-мікросервіс (~57 MB)</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#rust</span><span class="tag">#headless-browser</span><span class="tag">#ai-agents</span><span class="tag">#cdp</span><span class="tag">#mcp</span><span class="tag">#web-scraping</span><span class="tag">#antidetect</span><span class="tag">#v8</span><span class="tag">#playwright</span><span class="tag">#puppeteer</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Незалежний браузерний рушій на Rust із вбудованим V8 без Chromium</h3>
+              </div>
+              <p>Повний життєвий цикл сторінки, парсинг HTML, ізоляти V8 (`deno_core`), захищений антипаніковий міст FFI та ізоляція iframe `srcdoc` у власному процесі.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `crates/obscura-dom` (`tree.rs`, `selector.rs`) будує дерево DOM на `html5ever` (з лімітом глибини вкладеності як у Chromium і кешем предків), а `crates/obscura-js` (`runtime.rs`, `ops.rs`, `bootstrap.js`) виконує класичні скрипти й ES-модулі у V8 із бюджетними сторожовими таймерами (`OBSCURA_SCRIPT_DEADLINE_MS`, `OBSCURA_MODULE_BUDGET_MS`) та `catch_unwind` навколо ops. `crates/obscura-browser` (`page.rs`, `context.rs`) керує навігацією, ланцюжками редиректів та ізольованими контекстами дочірніх фреймів.</div>
+              <ul class="clean-list">
+                <li>51–84 ms на завантаження сторінки проти ~500–800 ms у Chrome (за бенчмарками в README)</li>
+                <li>Справжні дочірні V8-реалми й контексти виконання для вкладених фреймів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-dom/src/tree.rs" target="_blank" rel="noreferrer">crates/obscura-dom/src/tree.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-dom/src/selector.rs" target="_blank" rel="noreferrer">crates/obscura-dom/src/selector.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-js/src/runtime.rs" target="_blank" rel="noreferrer">crates/obscura-js/src/runtime.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-js/src/ops.rs" target="_blank" rel="noreferrer">crates/obscura-js/src/ops.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-js/js/bootstrap.js" target="_blank" rel="noreferrer">crates/obscura-js/js/bootstrap.js</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-browser/src/page.rs" target="_blank" rel="noreferrer">crates/obscura-browser/src/page.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-browser/src/context.rs" target="_blank" rel="noreferrer">crates/obscura-browser/src/context.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Нативний CSS-лейаут і CPU-рендеринг (PNG, Screencast, PDF та WebGL 1)</h3>
+              </div>
+              <p>Збережена між кадрами геометрія на Taffy та чистий Rust-растеризатор (`tiny-skia` + `ab_glyph`) без запуску браузерного GUI.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `crates/obscura-render` (`css.rs`, `style.rs`, `paint.rs`) споживає спільний DOM і обчислені стилі, будуючи flex/grid/table/block розкладку через Taffy й рендерячи її на CPU. Ця сама геометрія обслуговує і DOM API вимірювання, і скріншоти, і стрімінг кадрів активності, і растровий PDF-експорт (`crates/obscura-browser/src/pdf.rs`). За потреби на Linux x86_64 підключається опційний ізольований через `bubblewrap` процес `obscura-webgl` для WebGL 1 canvas.</div>
+              <ul class="clean-list">
+                <li>Інкрементальна інвалідація збереженого лейауту лише при змінах DOM, стилів, скролу чи ресурсів</li>
+                <li>Вбудовані шрифти (DejaVu, Liberation, Noto Color Emoji) для відтворюваного рендерингу в контейнерах</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-render/src/lib.rs" target="_blank" rel="noreferrer">crates/obscura-render/src/lib.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-render/src/css.rs" target="_blank" rel="noreferrer">crates/obscura-render/src/css.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-render/src/style.rs" target="_blank" rel="noreferrer">crates/obscura-render/src/style.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-render/src/paint.rs" target="_blank" rel="noreferrer">crates/obscura-render/src/paint.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-browser/src/pdf.rs" target="_blank" rel="noreferrer">crates/obscura-browser/src/pdf.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-webgl/src/main.rs" target="_blank" rel="noreferrer">crates/obscura-webgl/src/main.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-webgl/src/sandbox.rs" target="_blank" rel="noreferrer">crates/obscura-webgl/src/sandbox.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Chrome DevTools Protocol (CDP) сервер для Puppeteer і Playwright</h3>
+              </div>
+              <p>WebSocket-сервер із виділеними OS-потоками на з&#39;єднання, підтримкою 10 доменів CDP, перехопленням Fetch та конвертацією DOM у Markdown.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `crates/obscura-cdp` (`server.rs`, `dispatch.rs`) приймає підключення від `puppeteer-core` чи `playwright-core` (`chromium.connectOverCDP`), запускаючи кожне з&#39;єднання на окремому потоці з `v8_lock` та підтримкою `process_with_interception` для неблокуючого перехоплення запитів. Підтримуються домени `Target`, `Page` (навігація, скріншоти, screencast, PDF), `Runtime`, `DOM`, `Network`, `Fetch` (потокове читання через `IO`), `Storage`, `Input` та спеціалізований `LP.getMarkdown`.</div>
+              <ul class="clean-list">
+                <li>Резервування 512 MiB віртуального стеку для глибокої рекурсії верстки без переповнення потоку</li>
+                <li>Захист не-loopback біндів обов&#39;язковим `OBSCURA_CDP_TOKEN` (мінімум 32 байти) і `Origin`-політикою</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cdp/src/server.rs" target="_blank" rel="noreferrer">crates/obscura-cdp/src/server.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cdp/src/dispatch.rs" target="_blank" rel="noreferrer">crates/obscura-cdp/src/dispatch.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cdp/src/domains/page.rs" target="_blank" rel="noreferrer">crates/obscura-cdp/src/domains/page.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cdp/src/domains/dom.rs" target="_blank" rel="noreferrer">crates/obscura-cdp/src/domains/dom.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cdp/src/domains/runtime.rs" target="_blank" rel="noreferrer">crates/obscura-cdp/src/domains/runtime.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cdp/src/domains/network.rs" target="_blank" rel="noreferrer">crates/obscura-cdp/src/domains/network.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cdp/src/domains/fetch.rs" target="_blank" rel="noreferrer">crates/obscura-cdp/src/domains/fetch.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cdp/src/domains/lp.rs" target="_blank" rel="noreferrer">crates/obscura-cdp/src/domains/lp.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">MCP-сервер (stdio / HTTP), агентний скіл та CLI/воркер для паралельного скрапінгу</h3>
+              </div>
+              <p>Готовий інтерфейс для AI-агентів через Model Context Protocol (`obscura mcp`), `fetch` для одиничних сторінок і пул воркерів `obscura scrape`.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `crates/obscura-mcp` (`lib.rs`, `http.rs`) експортує взаємодію з браузером через stdio або HTTP (з поверненням `browser_screenshot` як PNG та `browser_pdf` як вбудований ресурс) і доповнюється скілом `skills/obscura/SKILL.md`. CLI `crates/obscura-cli` (`main.rs`) надає команди `fetch`, `serve`, `mcp` та `scrape`, який оркеструє ізольовані процеси `obscura-worker` (`worker.rs`, `batch.rs`, `pool.rs`) для одночасного обходу десятків URL із JSON-виводом.</div>
+              <ul class="clean-list">
+                <li>Виділений режим `--dump original` для безпечного потокового завантаження бінарних/JSON-відповідей в обхід DOM/JS</li>
+                <li>Підтримка збереження ідентичності та cookies між сесіями</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-mcp/src/lib.rs" target="_blank" rel="noreferrer">crates/obscura-mcp/src/lib.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-mcp/src/http.rs" target="_blank" rel="noreferrer">crates/obscura-mcp/src/http.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cli/src/main.rs" target="_blank" rel="noreferrer">crates/obscura-cli/src/main.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cli/src/worker.rs" target="_blank" rel="noreferrer">crates/obscura-cli/src/worker.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cli/src/batch.rs" target="_blank" rel="noreferrer">crates/obscura-cli/src/batch.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cli/src/pool.rs" target="_blank" rel="noreferrer">crates/obscura-cli/src/pool.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/skills/obscura/SKILL.md" target="_blank" rel="noreferrer">skills/obscura/SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Stealth-режим, антидетект, блокування 3 520 трекерів та SSRF-захист</h3>
+              </div>
+              <p>Опційна збірка з `wreq`/BoringSSL для реалістичних TLS/HTTP відбитків, рандомізацією browser fingerprints і жорсткою мережевою безпекою за замовчуванням.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> У `crates/obscura-net` реалізовано стандартний клієнт на `rustls` (`client.rs`) та стелс-клієнт на `wreq`/BoringSSL (`wreq_client.rs`, активується фічею `stealth` і прапорцем `--stealth`). Стелс рандомізує GPU/screen/canvas/audio/battery параметри на сесію, маскує `navigator.webdriver = false`, `Function.prototype.toString()`, підставляє реалістичний `userAgentData` і блокує 3 520 доменів трекерів (`blocklist.rs`). Паралельно `crates/obscura-ssrf` блокує приватні, CGNAT і metadata IP (у т.ч. під час DNS-резолву для захисту від DNS-rebinding).</div>
+              <ul class="clean-list">
+                <li>Блокування `127.0.0.1`, RFC 1918, `169.254.169.254` і IPv6-обгорнутих IPv4 адрес за замовчуванням до явного `--allow-private-network`</li>
+                <li>Підтримка HTTP та SOCKS5 проксі й кешування `robots.txt`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-net/src/client.rs" target="_blank" rel="noreferrer">crates/obscura-net/src/client.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-net/src/wreq_client.rs" target="_blank" rel="noreferrer">crates/obscura-net/src/wreq_client.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-net/src/stealth_platform.rs" target="_blank" rel="noreferrer">crates/obscura-net/src/stealth_platform.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-net/src/blocklist.rs" target="_blank" rel="noreferrer">crates/obscura-net/src/blocklist.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-net/src/cookies.rs" target="_blank" rel="noreferrer">crates/obscura-net/src/cookies.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-net/src/robots.rs" target="_blank" rel="noreferrer">crates/obscura-net/src/robots.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-ssrf/src/lib.rs" target="_blank" rel="noreferrer">crates/obscura-ssrf/src/lib.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Вбудовувана Rust-бібліотека (`obscura`) та компактний nonroot Docker-образ</h3>
+              </div>
+              <p>Високорівневий Rust API (`Browser`, `Page`, `Element`, `CookieStore`) та багатоетапна збірка у ~57 MB `distroless/cc:nonroot` контейнер.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Крейт `crates/obscura` (`lib.rs`, `browser.rs`, `page.rs`, `config.rs`) надає ергономічний Rust SDK для безпосереднього вбудовування у програми. `Dockerfile` збирає релізні бінарники `obscura` та `obscura-worker` із рендерингом і упаковує їх у `gcr.io/distroless/cc-debian12:nonroot` (UID 65532, без shell чи пакетного менеджера), мінімізуючи ризики при виконанні недовіреного JS у V8. Для Windows додатково підтримується встановлення через `scoop/obscura.json`.</div>
+              <ul class="clean-list">
+                <li>4 профілі релізних архівів: з/без рендерингу і з/без `stealth` транспорту</li>
+                <li>Потужний набір тестів і візуальних репро у `render-repros/` для перевірки паритету з Chromium</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura/src/lib.rs" target="_blank" rel="noreferrer">crates/obscura/src/lib.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura/src/browser.rs" target="_blank" rel="noreferrer">crates/obscura/src/browser.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura/src/page.rs" target="_blank" rel="noreferrer">crates/obscura/src/page.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura/src/config.rs" target="_blank" rel="noreferrer">crates/obscura/src/config.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura/examples/basic.rs" target="_blank" rel="noreferrer">crates/obscura/examples/basic.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/scoop/obscura.json" target="_blank" rel="noreferrer">scoop/obscura.json</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Робочий простір Cargo з 11 крейтів, побудований за модульною браузерною архітектурою: мережевий рівень (`obscura-ssrf`, `obscura-net`), DOM (`obscura-dom`), V8 JS рантайм (`obscura-js`), CPU-рендерер (`obscura-render` + опційний пісочничний `obscura-webgl`) об&#39;єднуються в ядерний `obscura-browser`. Поверх нього працюють три фасади взаємодії: вбудовувана Rust-бібліотека (`obscura`), сервер Chrome DevTools Protocol (`obscura-cdp`), сервер Model Context Protocol (`obscura-mcp`) та CLI/воркер (`obscura-cli`).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cli/src/main.rs" target="_blank" rel="noreferrer">crates/obscura-cli/src/main.rs</a></td><td>Головний CLI бінарник `obscura` із підкомандами `fetch`, `scrape`, `serve` і `mcp`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cli/src/worker.rs" target="_blank" rel="noreferrer">crates/obscura-cli/src/worker.rs</a></td><td>Ізольований процес-воркер `obscura-worker` для паралельного обходу URL у команді `scrape`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cdp/src/server.rs" target="_blank" rel="noreferrer">crates/obscura-cdp/src/server.rs</a></td><td>WebSocket/HTTP сервер Chrome DevTools Protocol (`9222`) для Puppeteer і Playwright</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-mcp/src/lib.rs" target="_blank" rel="noreferrer">crates/obscura-mcp/src/lib.rs</a></td><td>Сервер Model Context Protocol (stdio та HTTP) для керування браузером з AI-агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura/src/lib.rs" target="_blank" rel="noreferrer">crates/obscura/src/lib.rs</a></td><td>Публічний інтерфейс вбудовуваної Rust-бібліотеки (`Browser`, `Page`, `CookieStore`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-webgl/src/main.rs" target="_blank" rel="noreferrer">crates/obscura-webgl/src/main.rs</a></td><td>Опційний sandboxed WebGL 1 хелпер-процес для Linux x86_64</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Networking, Stealth &amp; SSRF Protection</strong>
+              <p style="margin-top:6px">HTTP/SOCKS5 транспорт (`rustls` або `wreq`/BoringSSL stealth), cookies, трекер-фільтр (3 520 доменів), `robots.txt` та DNS-aware SSRF-блокер</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-ssrf/src/lib.rs" target="_blank" rel="noreferrer">crates/obscura-ssrf/src/lib.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-net/src/client.rs" target="_blank" rel="noreferrer">crates/obscura-net/src/client.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-net/src/wreq_client.rs" target="_blank" rel="noreferrer">crates/obscura-net/src/wreq_client.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-net/src/blocklist.rs" target="_blank" rel="noreferrer">crates/obscura-net/src/blocklist.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-net/src/stealth_platform.rs" target="_blank" rel="noreferrer">crates/obscura-net/src/stealth_platform.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>DOM &amp; Embedded V8 JavaScript Runtime</strong>
+              <p style="margin-top:6px">Парсинг HTML5 (`html5ever`), CSS-селектори, ізоляти V8 через `deno_core`, FFI `ops` з `catch_unwind` і сторожовими таймерами</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-dom/src/tree.rs" target="_blank" rel="noreferrer">crates/obscura-dom/src/tree.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-dom/src/selector.rs" target="_blank" rel="noreferrer">crates/obscura-dom/src/selector.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-js/src/runtime.rs" target="_blank" rel="noreferrer">crates/obscura-js/src/runtime.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-js/src/ops.rs" target="_blank" rel="noreferrer">crates/obscura-js/src/ops.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-js/js/bootstrap.js" target="_blank" rel="noreferrer">crates/obscura-js/js/bootstrap.js</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>CSS Layout &amp; CPU Rendering Engine</strong>
+              <p style="margin-top:6px">Каскад CSS, збережений лейаут (`Taffy`), шейпінг тексту (`ab_glyph`), CPU-малювання (`tiny-skia`), PNG/Screencast/PDF і WebGL-міст</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-render/src/lib.rs" target="_blank" rel="noreferrer">crates/obscura-render/src/lib.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-render/src/css.rs" target="_blank" rel="noreferrer">crates/obscura-render/src/css.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-render/src/paint.rs" target="_blank" rel="noreferrer">crates/obscura-render/src/paint.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-browser/src/page.rs" target="_blank" rel="noreferrer">crates/obscura-browser/src/page.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-browser/src/pdf.rs" target="_blank" rel="noreferrer">crates/obscura-browser/src/pdf.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>CDP, MCP &amp; CLI Automation Surfaces</strong>
+              <p style="margin-top:6px">Обробка CDP WebSocket-сесій і доменів, MCP-інструменти (`browser_screenshot`, `browser_pdf`) і CLI/пул воркерів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cdp/src/server.rs" target="_blank" rel="noreferrer">crates/obscura-cdp/src/server.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cdp/src/dispatch.rs" target="_blank" rel="noreferrer">crates/obscura-cdp/src/dispatch.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-mcp/src/lib.rs" target="_blank" rel="noreferrer">crates/obscura-mcp/src/lib.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-mcp/src/http.rs" target="_blank" rel="noreferrer">crates/obscura-mcp/src/http.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cli/src/main.rs" target="_blank" rel="noreferrer">crates/obscura-cli/src/main.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Rust SDK &amp; Container Distribution</strong>
+              <p style="margin-top:6px">Ергономічний Rust API та збірка мінімального `distroless/cc:nonroot` Docker-образу</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura/src/lib.rs" target="_blank" rel="noreferrer">crates/obscura/src/lib.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura/src/browser.rs" target="_blank" rel="noreferrer">crates/obscura/src/browser.rs</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/Cargo.toml" target="_blank" rel="noreferrer">Cargo.toml</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Запит надходить із CLI (`obscura fetch/scrape`), MCP-клієнта (`obscura mcp`), CDP-клієнта (Puppeteer/Playwright по WebSocket у `obscura-cdp/server.rs`) або Rust SDK (`crates/obscura`).</li>
+            <li>2. Кожен запит перевіряється `obscura-ssrf` (у т.ч. після DNS-резолву) й виконується через `obscura-net` (`rustls` або стелс-транспорт `wreq`/BoringSSL із блокуванням трекерів і підстановкою cookies/proxy).</li>
+            <li>3. Отриманий HTML парситься в `obscura-dom/tree.rs`, після чого `obscura-js/runtime.rs` виконує скрипти у виділеному ізоляті V8 з `bootstrap.js` і бюджетними лімітами (`OBSCURA_SCRIPT_DEADLINE_MS`).</li>
+            <li>4. Якщо потрібне вимірювання геометрії, скріншот, screencast або PDF, `obscura-browser` готує ресурси, а `obscura-render` будує Taffy-лейаут і растеризує кадр на CPU через `tiny-skia` (з опційним WebGL 1 хелпером на Linux).</li>
+            <li>5. Результат (текст, DOM HTML, Markdown через `LP.getMarkdown`, JSON-eval, PNG або PDF) повертається напряму через stdout/MCP або у вигляді CDP-подій/відповідей клієнту.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/Cargo.toml" target="_blank" rel="noreferrer">Cargo.toml</a></td><td>Конфігурація 11-крейтового Cargo workspace, спільних залежностей (`html5ever`, `taffy`, `tiny-skia`, `tokio`, `reqwest`) та `panic = &quot;unwind&quot;`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Головна документація, порівняльні бенчмарки з Chrome, приклади CLI, Puppeteer/Playwright, stealth-режиму та таблиця CDP API</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/docs/Architecture-overview.md" target="_blank" rel="noreferrer">docs/Architecture-overview.md</a></td><td>Детальний архітектурний опис крейтів, потоку запиту, рендерингу, багатопотоковості CDP і child-фреймів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cli/src/main.rs" target="_blank" rel="noreferrer">crates/obscura-cli/src/main.rs</a></td><td>Точка входу CLI `obscura` для отримання сторінок, паралельного скрапінгу, CDP і MCP-сервера</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-browser/src/page.rs" target="_blank" rel="noreferrer">crates/obscura-browser/src/page.rs</a></td><td>Основна реалізація життєвого циклу сторінки, навігації, ресурсів і підготовки рендерингу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-js/src/runtime.rs" target="_blank" rel="noreferrer">crates/obscura-js/src/runtime.rs</a></td><td>Інтеграція рушія V8 (`deno_core`) із таймерами, інжекцією середовища та FFI-операціями</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-render/src/paint.rs" target="_blank" rel="noreferrer">crates/obscura-render/src/paint.rs</a></td><td>CPU-пайплайн малювання збереженої геометрії у пікселі/PDF</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-cdp/src/server.rs" target="_blank" rel="noreferrer">crates/obscura-cdp/src/server.rs</a></td><td>WebSocket-сервер Chrome DevTools Protocol для підключення Puppeteer і Playwright</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-mcp/src/lib.rs" target="_blank" rel="noreferrer">crates/obscura-mcp/src/lib.rs</a></td><td>Реалізація MCP-інструментів для керування браузером із AI-агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/crates/obscura-ssrf/src/lib.rs" target="_blank" rel="noreferrer">crates/obscura-ssrf/src/lib.rs</a></td><td>Централізована SSRF-перевірка IPv4/IPv6 і DNS-захист від доступу до внутрішньої мережі</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a></td><td>Багатоетапна збірка легкого `distroless/cc:nonroot` (~57 MB) контейнера для продакшену</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/h4ckf0r0day/obscura/blob/093cfaee9fcf115179d93fd10f6e1d0e89190628/skills/obscura/SKILL.md" target="_blank" rel="noreferrer">skills/obscura/SKILL.md</a></td><td>Agent Skill із правилами експлуатації, діагностики, stealth-режиму, CDP та MCP</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Rust</span> <span class="badge badge-accent" style="margin:2px">V8 (deno_core)</span> <span class="badge badge-accent" style="margin:2px">Tokio</span> <span class="badge badge-accent" style="margin:2px">html5ever / cssparser</span> <span class="badge badge-accent" style="margin:2px">Taffy</span> <span class="badge badge-accent" style="margin:2px">tiny-skia / ab_glyph</span> <span class="badge badge-accent" style="margin:2px">rustls / wreq (BoringSSL)</span> <span class="badge badge-accent" style="margin:2px">Chrome DevTools Protocol (CDP)</span> <span class="badge badge-accent" style="margin:2px">MCP</span> <span class="badge badge-accent" style="margin:2px">Docker (distroless)</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Rust stable</code> <code>V8 (вбудований)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>cargo</code> <code>Scoop (Windows)</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Puppeteer / Playwright (через CDP WebSocket)</span> <span class="badge badge-sky" style="margin:2px">MCP Clients (stdio / HTTP)</span> <span class="badge badge-sky" style="margin:2px">HTTP / SOCKS5 Proxies</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>OBSCURA_ALLOW_PRIVATE_NETWORK</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OBSCURA_CDP_TOKEN</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OBSCURA_CDP_ALLOWED_ORIGINS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OBSCURA_NAV_TIMEOUT_MS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OBSCURA_SCRIPT_DEADLINE_MS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OBSCURA_MODULE_BUDGET_MS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OBSCURA_CDP_COMMAND_TIMEOUT_MS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OBSCURA_WEBGL_ENABLE</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: h4ckf0r0day/obscura (main @ 093cfae)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

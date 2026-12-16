@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sumanth077/Hands-On-AI-Engineering — опис функцій і архітектури</title>
+  <meta name="description" content="Кураторський монорепозиторій із 79 автономних прикладних AI-проєктів у 6 категоріях — від мультиагентних пайплайнів (LangGraph, CrewAI, AG2, Agno, MCP) і локальних офлайн-агентів на Ollama до RAG, OCR, голосових агентів і fine-tuning." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="Sumanth077/Hands-On-AI-Engineering — опис функцій і архітектури" />
+  <meta property="og:description" content="Кураторський монорепозиторій із 79 автономних прикладних AI-проєктів у 6 категоріях — від мультиагентних пайплайнів (LangGraph, CrewAI, AG2, Agno, MCP) і локальних офлайн-агентів на Ollama до RAG, OCR, голосових агентів і fine-tuning." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/sumanth077-hands-on-ai-engineering/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/sumanth077-hands-on-ai-engineering/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sumanth077/Hands-On-AI-Engineering — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Кураторський монорепозиторій із 79 автономних прикладних AI-проєктів у 6 категоріях — від мультиагентних пайплайнів (LangGraph, CrewAI, AG2, Agno, MCP) і локальних офлайн-агентів на Ollama до RAG, OCR, голосових агентів і fine-tuning." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Кураторська колекція 79 практичних проєктів AI-інженерії (агенти, RAG, OCR, аудіо, мультимодальність, fine-tuning)</span></div>
+      <h1>Sumanth077/Hands-On-AI-Engineering</h1>
+      <p class="lead">Кураторський монорепозиторій із 79 автономних прикладних AI-проєктів у 6 категоріях — від мультиагентних пайплайнів (LangGraph, CrewAI, AG2, Agno, MCP) і локальних офлайн-агентів на Ollama до RAG, OCR, голосових агентів і fine-tuning.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: A curated collection of practical AI projects implementing OCR systems, RAG, AI agents, and other AI use cases.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        
+        <span class="badge">★ 4 232</span>
+        <span class="badge">Гілка: main @ c9b1dce</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/Sumanth077/Hands-On-AI-Engineering" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://aiengineering.beehiiv.com" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (9)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Sumanth077/Hands-On-AI-Engineering об&#39;єднує 79 незалежних практичних застосунків: 52 проєкти AI-агентів, 11 RAG-систем, 6 мультимодальних рішень, 5 аудіо- й голосових агентів, 4 OCR-системи та 1 проєкт fine-tuning. Кожен застосунок розміщено у власній теці зі своїм README.md, .env.example та ізольованими залежностями (pyproject.toml/uv.lock або requirements.txt), поєднуючи хмарні API (OpenAI, Gemini, Mistral, DeepSeek, MiniMax, Qwen, NVIDIA NIM) та повністю локальні моделі (Ollama, llama-cpp-python, Gemma 4, faster-whisper, Kokoro TTS).</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>AI-інженери та розробники LLM-застосунків</li>
+            <li>Інженери мультиагентних, RAG- і MCP-систем</li>
+            <li>Розробники, що досліджують практичні патерни інтеграції OCR, голосу та векторних баз</li>
+            <li>Студенти й практики, які вчаться на готових робочих прикладах із документацією</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#ai-agents</span><span class="tag">#rag</span><span class="tag">#ocr</span><span class="tag">#multimodal</span><span class="tag">#mcp</span><span class="tag">#langgraph</span><span class="tag">#python</span><span class="tag">#ollama</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">52 автономних AI-агенти: від мультиагентних команд до MCP та офлайн-систем</h3>
+              </div>
+              <p>Найбільший розділ репозиторію (`ai_agents/`), що охоплює оркестрацію агентів, tool-calling, MCP-клієнти, вебдослідження, аналіз даних і повністю локальну діагностику без мережі.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Проєкти використовують різні підходи й фреймворки: графову логіку на LangGraph (`agentic_rag_system/rag_graph.py`, `research_assistant_with_memory/research_assistant/graph.py`, `self_evolving_code_review_agent/self_evolving_agent/graph.py`), інтеграції з MCP (`cross_app_action_agent/mcp_client.py`, `eagle_eye/SOUL.md`), повностекові застосунки (`deep_research_assistant/backend/agent.py` + `frontend/package.json`), TypeScript-агенти (`nl_data_analyst_agent/agent/agent.ts`), браузерну автоматизацію (`browser_automation_agent/agent.py`), Agent Skills (`daily-news-digest/SKILL.md`), SQL-пошук (`agentic_sql_search/agent.py`), CLI-утиліти (`repo_scout/src/repo_scout/cli.py`) та офлайн-механізми з векторною пам&#39;яттю (`offline_troubleshooting_agent/agent/harness.py`).</div>
+              <ul class="clean-list">
+                <li>Понад 50 закінчених кейсів: від email-відповідача та фінансового аналітика до код-рев&#39;юера з пам&#39;яттю</li>
+                <li>Акцент на перевірку фактичної обґрунтованості (grounding/JEV, самокритика, human-in-the-loop)</li>
+                <li>Підтримка CrewAI, LangGraph, AG2, Agno, smolagents, OpenClaw і нативних MCP-інструментів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/research_assistant_with_memory/app.py" target="_blank" rel="noreferrer">ai_agents/research_assistant_with_memory/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/research_assistant_with_memory/research_assistant/graph.py" target="_blank" rel="noreferrer">ai_agents/research_assistant_with_memory/research_assistant/graph.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/agentic_rag_system/rag_graph.py" target="_blank" rel="noreferrer">ai_agents/agentic_rag_system/rag_graph.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/agentic_rag_system/pyproject.toml" target="_blank" rel="noreferrer">ai_agents/agentic_rag_system/pyproject.toml</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/agentic_sql_search/agent.py" target="_blank" rel="noreferrer">ai_agents/agentic_sql_search/agent.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/cross_app_action_agent/mcp_client.py" target="_blank" rel="noreferrer">ai_agents/cross_app_action_agent/mcp_client.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/deep_research_assistant/backend/agent.py" target="_blank" rel="noreferrer">ai_agents/deep_research_assistant/backend/agent.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/deep_research_assistant/frontend/package.json" target="_blank" rel="noreferrer">ai_agents/deep_research_assistant/frontend/package.json</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/nl_data_analyst_agent/agent/agent.ts" target="_blank" rel="noreferrer">ai_agents/nl_data_analyst_agent/agent/agent.ts</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/offline_troubleshooting_agent/agent/harness.py" target="_blank" rel="noreferrer">ai_agents/offline_troubleshooting_agent/agent/harness.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/repo_scout/src/repo_scout/cli.py" target="_blank" rel="noreferrer">ai_agents/repo_scout/src/repo_scout/cli.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/self_evolving_code_review_agent/self_evolving_agent/graph.py" target="_blank" rel="noreferrer">ai_agents/self_evolving_code_review_agent/self_evolving_agent/graph.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/eagle_eye/SOUL.md" target="_blank" rel="noreferrer">ai_agents/eagle_eye/SOUL.md</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/daily-news-digest/SKILL.md" target="_blank" rel="noreferrer">ai_agents/daily-news-digest/SKILL.md</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/browser_automation_agent/agent.py" target="_blank" rel="noreferrer">ai_agents/browser_automation_agent/agent.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">11 спеціалізованих RAG-архітектур (GraphRAG, Hybrid, HyDE, Qdrant Routing)</h3>
+              </div>
+              <p>Добірка проєктів (`rag_apps/`), що демонструють еволюцію RAG від базового семантичного пошуку до гібридних графових, гіпотетичних та маршрутизованих конвеєрів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Кожен кейс реалізує окремий патерн: побудова локального графа знань через NetworkX (`rag_apps/graphrag_knowledge_system/app.py`), паралельне індексування у граф і векторне сховище (`rag_apps/hybrid_rag_system/app.py`), генерація гіпотетичних відповідей HyDE (`rag_apps/hyde_rag/app.py`), клінічний візуальний парсинг із LandingAI ADE (`rag_apps/clinical_rag_with_ade/app.py`), роутинг запитів між трьома колекціями Qdrant із fallback у вебпошук (`rag_apps/rag_agent_with_database_routing/app.py`) та трасування покрокового міркування через Gradio (`rag_apps/reasoning_rag/app.py`).</div>
+              <ul class="clean-list">
+                <li>Порівняння чистого векторного пошуку, BM25, HyDE та GraphRAG/Hybrid RAG на практиці</li>
+                <li>Інтеграція з ChromaDB, Qdrant, Actian VectorAI DB та NetworkX</li>
+                <li>Реальний пошук і скрапінг вебджерел через DuckDuckGo та FireCrawl</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/rag_apps/clinical_rag_with_ade/app.py" target="_blank" rel="noreferrer">rag_apps/clinical_rag_with_ade/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/rag_apps/graphrag_knowledge_system/app.py" target="_blank" rel="noreferrer">rag_apps/graphrag_knowledge_system/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/rag_apps/hybrid_rag_system/app.py" target="_blank" rel="noreferrer">rag_apps/hybrid_rag_system/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/rag_apps/hyde_rag/app.py" target="_blank" rel="noreferrer">rag_apps/hyde_rag/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/rag_apps/rag_agent_with_database_routing/app.py" target="_blank" rel="noreferrer">rag_apps/rag_agent_with_database_routing/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/rag_apps/reasoning_rag/app.py" target="_blank" rel="noreferrer">rag_apps/reasoning_rag/app.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">OCR і витяг структурованих даних із чеків, формул і рецептів</h3>
+              </div>
+              <p>Чотири практичні системи (`OCR/`) для перетворення зображень і PDF на валідовані схеми JSON, LaTeX або локальні записи SQLite.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `OCR/receipt_expense_tracker/app.py` (залежності в `pyproject.toml`: `llama-cpp-python`, `Pillow`, `pandas`, `streamlit`) повністю офлайн розпізнає чеки моделлю Gemma 4 E2B і веде облік витрат у SQLite. Інші три проєкти використовують Mistral Large 3 + Instructor для витягу JSON за схемою (`OCR/image_to_structured_data/app.py`), локальні VLM для перетворення формул у LaTeX (`OCR/latex_formula_ocr/app.py`) та валідацію назв ліків через RxNorm при оцифруванні рецептів (`OCR/medical_prescription_digitizer/app.py`).</div>
+              <ul class="clean-list">
+                <li>Повністю автономний трекер чеків на `llama-cpp-python` без передачі даних у хмару</li>
+                <li>Сувора валідація виводу через Pydantic/Instructor та зовнішні медичні довідники (RxNorm)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/OCR/receipt_expense_tracker/app.py" target="_blank" rel="noreferrer">OCR/receipt_expense_tracker/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/OCR/receipt_expense_tracker/pyproject.toml" target="_blank" rel="noreferrer">OCR/receipt_expense_tracker/pyproject.toml</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/OCR/image_to_structured_data/app.py" target="_blank" rel="noreferrer">OCR/image_to_structured_data/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/OCR/latex_formula_ocr/app.py" target="_blank" rel="noreferrer">OCR/latex_formula_ocr/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/OCR/medical_prescription_digitizer/app.py" target="_blank" rel="noreferrer">OCR/medical_prescription_digitizer/app.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Мультимодальні системи: відео, PDF, карти та клінічні профілі</h3>
+              </div>
+              <p>Шість застосунків (`multimodal/`), що поєднують комп&#39;ютерний зір, обробку PDF-сторінок, відеоконтент і текстові запити.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `multimodal/glm_ocr_pro/app.py` конвертує скани й PDF у структурований Markdown локально через GLM-OCR на Ollama; `multimodal/multimodal_rag/app.py` індексує текст, URL, PDF, зображення, аудіо й відео в єдиний індекс ChromaDB із Gemini Embedding 2; `multimodal/image_question_answering/app.py` рендерить сторінки PDF через PyMuPDF для точного візуального аналізу графіків і таблиць моделлю Gemma 4 із thinking mode.</div>
+              <ul class="clean-list">
+                <li>Обробка не лише тексту, а й зображень, аудіодоріжок, відео та сторінок PDF в одному конвеєрі</li>
+                <li>Підтримка як локальних vision-моделей (Ollama / Gemma 4), так і Gemini Flash / Mistral Vision</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/multimodal/glm_ocr_pro/app.py" target="_blank" rel="noreferrer">multimodal/glm_ocr_pro/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/multimodal/multimodal_rag/app.py" target="_blank" rel="noreferrer">multimodal/multimodal_rag/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/multimodal/image_question_answering/app.py" target="_blank" rel="noreferrer">multimodal/image_question_answering/app.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Аудіоаналітика, переклад мовлення та телефонні голосові агенти</h3>
+              </div>
+              <p>П&#39;ять аудіопроєктів (`audio/`) для аналізу музики, синхронного перекладу голосу та автоматизації телефонних дзвінків.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `audio/music_explorer/app.py` дозволяє вести діалог із музичними файлами та YouTube-роликами з прив&#39;язкою до таймкодів на Gemini 3 Flash; `audio/multilingual_audio_translator/app.py` комбінує розпізнавання `faster-whisper`, переклад через Gemini та озвучення `Kokoro TTS`; а `audio/ai_appointment_booking_voice_agent/main.py` і `audio/customer_support_voice_agent/README.md` демонструють голосових агентів для реальних телефонних номерів на Telnyx Voice AI та FastAPI webhook-ах.</div>
+              <ul class="clean-list">
+                <li>Поєднання локального STT (`faster-whisper`) і локального TTS (`Kokoro`) для перекладу мовлення</li>
+                <li>Інтеграція реальної телефонії через Telnyx Voice AI із живим контекстом і календарними інвайтами</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/audio/music_explorer/app.py" target="_blank" rel="noreferrer">audio/music_explorer/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/audio/multilingual_audio_translator/app.py" target="_blank" rel="noreferrer">audio/multilingual_audio_translator/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/audio/ai_appointment_booking_voice_agent/main.py" target="_blank" rel="noreferrer">audio/ai_appointment_booking_voice_agent/main.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/audio/customer_support_voice_agent/README.md" target="_blank" rel="noreferrer">audio/customer_support_voice_agent/README.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Fine-tuning та уніфікований стандарт ізольованих проєктів</h3>
+              </div>
+              <p>Окремий приклад донавчання моделі під Text-to-SQL (`fine_tuning/`) та жорсткі вимоги оформлення для контриб&#39;юторів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль `fine_tuning/text_to_sql_inventory/` (`prepare_dataset.py`, `inference.py`, `app.py`) демонструє підготовку датасету й використання донавченої моделі Qwen3.5-2B у Gradio-інтерфейсі для запитів до бази інвентарю. Згідно з `CONTRIBUTING.md`, `.github/README_TEMPLATE.md` і `.github/ISSUE_TEMPLATE/project_proposal.md`, кожен новий проєкт додається в окрему `snake_case`-теку з власною інструкцією, `.env.example` і файлом залежностей.</div>
+              <ul class="clean-list">
+                <li>Повна автономність кожного з 79 проєктів: можна клонувати й запускати точково через `uv` або `pip`</li>
+                <li>Єдині стандарти документації, `.env.example` і шаблонів PR для нових кейсів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/fine_tuning/text_to_sql_inventory/app.py" target="_blank" rel="noreferrer">fine_tuning/text_to_sql_inventory/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/fine_tuning/text_to_sql_inventory/prepare_dataset.py" target="_blank" rel="noreferrer">fine_tuning/text_to_sql_inventory/prepare_dataset.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/fine_tuning/text_to_sql_inventory/inference.py" target="_blank" rel="noreferrer">fine_tuning/text_to_sql_inventory/inference.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/CONTRIBUTING.md" target="_blank" rel="noreferrer">CONTRIBUTING.md</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/.github/README_TEMPLATE.md" target="_blank" rel="noreferrer">.github/README_TEMPLATE.md</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/.github/ISSUE_TEMPLATE/project_proposal.md" target="_blank" rel="noreferrer">.github/ISSUE_TEMPLATE/project_proposal.md</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Репозиторій побудовано як децентралізовану вітрину-монорепозиторій без єдиного спільного рантайма. Кореневий `README.md` слугує навігаційним каталогом по 6 тематичних директоріях (`ai_agents/`, `rag_apps/`, `OCR/`, `multimodal/`, `audio/`, `fine_tuning/`), всередині яких кожен із 79 проєктів має ізольоване середовище (`pyproject.toml`/`uv.lock` або `requirements.txt`), власний UI (Streamlit, Gradio, Next.js чи CLI) та файл конфігурації змінних середовища `.env.example`.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Головний індекс усіх 79 проєктів із короткими описами, розподілом за 6 категоріями та вимогами до структури.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/research_assistant_with_memory/app.py" target="_blank" rel="noreferrer">ai_agents/research_assistant_with_memory/app.py</a></td><td>Показова точка входу локального мультиагентного застосунку (Ollama + Actian VectorAI DB).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/OCR/receipt_expense_tracker/app.py" target="_blank" rel="noreferrer">OCR/receipt_expense_tracker/app.py</a></td><td>Типовий Streamlit-інтерфейс для локального VLM/OCR-пайплайна з базою SQLite.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/audio/ai_appointment_booking_voice_agent/main.py" target="_blank" rel="noreferrer">audio/ai_appointment_booking_voice_agent/main.py</a></td><td>FastAPI webhook-сервер для голосового телефонного агента на базі Telnyx.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Каталог проєктів AI-агентів (`ai_agents/`)</strong>
+              <p style="margin-top:6px">52 автономні агентні системи: LangGraph, CrewAI, AG2, Agno, MCP-інтеграції, веб- і SQL-дослідники, код-рев&#39;юери та офлайн-помічники.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/agentic_rag_system/rag_graph.py" target="_blank" rel="noreferrer">ai_agents/agentic_rag_system/rag_graph.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/cross_app_action_agent/mcp_client.py" target="_blank" rel="noreferrer">ai_agents/cross_app_action_agent/mcp_client.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/deep_research_assistant/backend/agent.py" target="_blank" rel="noreferrer">ai_agents/deep_research_assistant/backend/agent.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/nl_data_analyst_agent/agent/agent.ts" target="_blank" rel="noreferrer">ai_agents/nl_data_analyst_agent/agent/agent.ts</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/offline_troubleshooting_agent/agent/harness.py" target="_blank" rel="noreferrer">ai_agents/offline_troubleshooting_agent/agent/harness.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/self_evolving_code_review_agent/self_evolving_agent/graph.py" target="_blank" rel="noreferrer">ai_agents/self_evolving_code_review_agent/self_evolving_agent/graph.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Прикладні RAG-системи (`rag_apps/`)</strong>
+              <p style="margin-top:6px">11 реалізацій RAG: GraphRAG, Hybrid RAG, HyDE, маршрутизація Qdrant, транскрипти YouTube і клінічний парсинг.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/rag_apps/clinical_rag_with_ade/app.py" target="_blank" rel="noreferrer">rag_apps/clinical_rag_with_ade/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/rag_apps/graphrag_knowledge_system/app.py" target="_blank" rel="noreferrer">rag_apps/graphrag_knowledge_system/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/rag_apps/hybrid_rag_system/app.py" target="_blank" rel="noreferrer">rag_apps/hybrid_rag_system/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/rag_apps/hyde_rag/app.py" target="_blank" rel="noreferrer">rag_apps/hyde_rag/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/rag_apps/rag_agent_with_database_routing/app.py" target="_blank" rel="noreferrer">rag_apps/rag_agent_with_database_routing/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/rag_apps/reasoning_rag/app.py" target="_blank" rel="noreferrer">rag_apps/reasoning_rag/app.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>OCR, мультимодальність та аудіо (`OCR/`, `multimodal/`, `audio/`)</strong>
+              <p style="margin-top:6px">15 проєктів роботи з чеками, формулами, рецептами, відео, PDF, музикою, перекладом мовлення та голосовими дзвінками.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/OCR/receipt_expense_tracker/app.py" target="_blank" rel="noreferrer">OCR/receipt_expense_tracker/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/OCR/image_to_structured_data/app.py" target="_blank" rel="noreferrer">OCR/image_to_structured_data/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/OCR/medical_prescription_digitizer/app.py" target="_blank" rel="noreferrer">OCR/medical_prescription_digitizer/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/multimodal/glm_ocr_pro/app.py" target="_blank" rel="noreferrer">multimodal/glm_ocr_pro/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/multimodal/multimodal_rag/app.py" target="_blank" rel="noreferrer">multimodal/multimodal_rag/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/audio/music_explorer/app.py" target="_blank" rel="noreferrer">audio/music_explorer/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/audio/multilingual_audio_translator/app.py" target="_blank" rel="noreferrer">audio/multilingual_audio_translator/app.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Fine-tuning та регламенти контрибуції (`fine_tuning/`, `.github/`)</strong>
+              <p style="margin-top:6px">Кейс донавчання Text-to-SQL і шаблони додавання нових проєктів до колекції.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/fine_tuning/text_to_sql_inventory/app.py" target="_blank" rel="noreferrer">fine_tuning/text_to_sql_inventory/app.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/fine_tuning/text_to_sql_inventory/prepare_dataset.py" target="_blank" rel="noreferrer">fine_tuning/text_to_sql_inventory/prepare_dataset.py</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/CONTRIBUTING.md" target="_blank" rel="noreferrer">CONTRIBUTING.md</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/.github/README_TEMPLATE.md" target="_blank" rel="noreferrer">.github/README_TEMPLATE.md</a><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/.github/ISSUE_TEMPLATE/project_proposal.md" target="_blank" rel="noreferrer">.github/ISSUE_TEMPLATE/project_proposal.md</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач обирає цільовий сценарій у `README.md` та переходить у відповідну ізольовану підтеку (наприклад, `ai_agents/agentic_rag_system/` або `OCR/receipt_expense_tracker/`).</li>
+            <li>2. Залежності встановлюються локально для конкретного проєкту через `uv sync` (`pyproject.toml`) або `pip install -r requirements.txt`, а ключі API задаються за зразком `.env.example`.</li>
+            <li>3. Вхідні дані (текстовий запит, PDF/зображення, база SQLite або аудіопотік) передаються в UI (`app.py` на Streamlit/Gradio/Next.js або FastAPI/CLI).</li>
+            <li>4. Оркестратор проєкту (граф LangGraph, команда CrewAI, агент Agno чи локальний цикл tool-calling) звертається до векторної БД/інструментів і LLM/VLM (хмарного API або локального Ollama / `llama-cpp-python`).</li>
+            <li>5. Структурована відповідь, валідований JSON, SQL-вибірка чи згенерований артефакт повертається користувачу з цитуванням джерел або перевіркою якості.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Головний довідник репозиторію з повним переліком 79 прикладів за 6 категоріями та правилами участі.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/CONTRIBUTING.md" target="_blank" rel="noreferrer">CONTRIBUTING.md</a></td><td>Правила додавання нових проєктів, іменування тек, структурування документації та pull request-ів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/.github/README_TEMPLATE.md" target="_blank" rel="noreferrer">.github/README_TEMPLATE.md</a></td><td>Уніфікований шаблон опису, якого дотримуються окремі проєкти репозиторію.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/OCR/receipt_expense_tracker/pyproject.toml" target="_blank" rel="noreferrer">OCR/receipt_expense_tracker/pyproject.toml</a></td><td>Приклад сучасної специфікації залежностей проєкту під `uv` (`llama-cpp-python`, `streamlit`, `Pillow`, `pandas`).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/agentic_rag_system/pyproject.toml" target="_blank" rel="noreferrer">ai_agents/agentic_rag_system/pyproject.toml</a></td><td>Приклад специфікації LangGraph + ChromaDB + Gradio проєкту під Python &gt;= 3.12.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/ai_agents/cross_app_action_agent/mcp_client.py" target="_blank" rel="noreferrer">ai_agents/cross_app_action_agent/mcp_client.py</a></td><td>Реалізація підключення до MCP-інструментів для approval-first агента дій між застосунками.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/rag_apps/hybrid_rag_system/app.py" target="_blank" rel="noreferrer">rag_apps/hybrid_rag_system/app.py</a></td><td>Точка входу гібридної RAG-системи, що поєднує граф знань і векторний пошук.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/multimodal/multimodal_rag/app.py" target="_blank" rel="noreferrer">multimodal/multimodal_rag/app.py</a></td><td>Точка входу мультимодального RAG по документах, аудіо, зображеннях і відео.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Sumanth077/Hands-On-AI-Engineering/blob/c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb/fine_tuning/text_to_sql_inventory/prepare_dataset.py" target="_blank" rel="noreferrer">fine_tuning/text_to_sql_inventory/prepare_dataset.py</a></td><td>Скрипт підготовки тренувального датасету для донавчання Qwen3.5-2B під задачі Text-to-SQL.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">LangGraph / LangChain</span> <span class="badge badge-accent" style="margin:2px">CrewAI / AG2 / Agno / smolagents</span> <span class="badge badge-accent" style="margin:2px">MCP (Model Context Protocol)</span> <span class="badge badge-accent" style="margin:2px">Streamlit</span> <span class="badge badge-accent" style="margin:2px">Gradio</span> <span class="badge badge-accent" style="margin:2px">FastAPI</span> <span class="badge badge-accent" style="margin:2px">Next.js / TypeScript</span> <span class="badge badge-accent" style="margin:2px">ChromaDB / Qdrant / Actian VectorAI / SQLite</span> <span class="badge badge-accent" style="margin:2px">Ollama / llama-cpp-python</span> <span class="badge badge-accent" style="margin:2px">faster-whisper / Kokoro TTS</span> <span class="badge badge-accent" style="margin:2px">NetworkX / PyMuPDF</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python 3.9–3.13 (переважно 3.12+)</code> <code>Node.js (для окремих TS/Next.js агентів)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>uv</code> <code>pip</code> <code>pnpm / yarn (для фронтенд-модулів)</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Хмарні LLM/Vision API (OpenAI, Google Gemini, Mistral, DeepSeek, MiniMax, NVIDIA NIM, Orq.ai)</span> <span class="badge badge-sky" style="margin:2px">Локальний інференс (Ollama, llama-cpp-python)</span> <span class="badge badge-sky" style="margin:2px">Векторні БД (ChromaDB, Qdrant, Actian VectorAI DB)</span> <span class="badge badge-sky" style="margin:2px">Інструменти парсингу, пошуку й телефонії (LandingAI ADE, LlamaParse, Firecrawl, Tavily, Apify, Telnyx)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>GOOGLE_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>GEMINI_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>VISION_AGENT_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>MINIMAX_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>MISTRAL_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: Sumanth077/Hands-On-AI-Engineering (main @ c9b1dce)</span>
+      <span>Останній коміт: 28 лист. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

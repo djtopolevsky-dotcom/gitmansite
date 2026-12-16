@@ -1,0 +1,398 @@
+{
+  "slug": "pascalorg-editor",
+  "repo": {
+    "fullName": "pascalorg/editor",
+    "owner": "pascalorg",
+    "name": "editor",
+    "url": "https://github.com/pascalorg/editor",
+    "homepage": "https://editor.pascal.app",
+    "description": "Open-source 3D architecture software for AECO, scan-to-BIM. Agent-friendly, browser-first, MCP, CLI.",
+    "language": "TypeScript",
+    "license": "MIT",
+    "stars": 26239,
+    "topics": [
+      "3d",
+      "3d-scanning",
+      "aec",
+      "agent-skills",
+      "ai-agents",
+      "bim",
+      "building-design",
+      "cad",
+      "cli",
+      "floor-plan",
+      "ifc",
+      "interior-design",
+      "local-first",
+      "mcp",
+      "mcp-server",
+      "openbim",
+      "point-cloud",
+      "scan-to-bim",
+      "threejs",
+      "webgpu"
+    ],
+    "defaultBranch": "main",
+    "commit": "d1b6ab781218f73050a9439492c125f069ca9118",
+    "pushedAt": "2026-12-15T09:52:58Z",
+    "analyzedAt": "2026-12-15T13:18:00Z"
+  },
+  "summary": {
+    "headline": "Open-source 3D-редактор архітектури та scan-to-BIM для AECO у браузері (React Three Fiber + WebGPU): Turborepo/Bun монорепозиторій із IFC-конвертером, плагінною системою вузлів, локальним CLI, SQLite-сховищем та MCP-сервером для AI-агентів.",
+    "overview": "pascalorg/editor (Pascal Editor, v1.1.6) — це local-first 3D-платформа проєктування будівель і інтер'єрів (Site -> Building -> Level -> Wall/Slab/Ceiling/Roof/Zone/Item/Scan), побудована на TypeScript, React 19, Next.js 16, React Three Fiber, Three.js і WebGPU. Проєкт розділений на незалежні npm-пакети `@pascal-app/{core,viewer,editor,nodes,mcp,cli,ifc-converter,geometry-script}`, підтримує шари 3D-сканування (point-cloud / surface-mesh) для scan-to-BIM, двосторонній OpenBIM IFC імпорт/експорт, автономний CLI з SQLite і вбудованим MCP-сервером для Claude Code, Cursor та Codex.",
+    "category": "Дизайн і графіка",
+    "subcategory": "Open-source 3D-редактор архітектури та scan-to-BIM у браузері (React Three Fiber / WebGPU) з IFC-конвертером, MCP-сервером і CLI",
+    "categoryKey": "design",
+    "audience": [
+      "Архітектори, дизайнери інтер'єрів та AECO-фахівці для браузерного 3D-моделювання й scan-to-BIM",
+      "Розробники CAD/BIM-застосунків, які вбудовують `@pascal-app/viewer` або `@pascal-app/editor` у React-продукти",
+      "AI-інженери, що підключають Claude Code, Cursor або Codex до редагування 3D-сцен через MCP"
+    ],
+    "tags": [
+      "3d",
+      "architecture",
+      "bim",
+      "cad",
+      "scan-to-bim",
+      "ifc",
+      "threejs",
+      "webgpu",
+      "react-three-fiber",
+      "mcp"
+    ]
+  },
+  "features": [
+    {
+      "name": "Плоский граф сцени AECO, Zustand-стор, Zundo undo/redo та Event Bus (`@pascal-app/core`)",
+      "summary": "Чиста доменна логіка без прив'язки до Three.js: плоский словник вузлів, відстеження dirty-вузлів, збереження в IndexedDB і 50-кроковий undo/redo.",
+      "howItWorks": "`useScene` (`packages/core/src/store/use-scene.ts`) зберігає всю ієрархію `Site -> Building -> Level -> Wall/Slab/Ceiling/Roof/Zone/Scan/Guide` у плоскому словнику `Record<id, AnyNode>` замість вкладеного дерева, позначаючи змінені вузли у `dirtyNodes`. Persistence-шар пише в IndexedDB (без транзієнтних вузлів), Zundo (`history-control.ts`) дає 50 кроків undo/redo, `mitt` event bus (`events/bus.ts`) синхронізує взаємодії, а `agent-operations/` надає валідовані операції для агентів.",
+      "files": [
+        "packages/core/src/index.ts",
+        "packages/core/src/store/use-scene.ts",
+        "packages/core/src/store/actions/node-actions.ts",
+        "packages/core/src/store/history-control.ts",
+        "packages/core/src/events/bus.ts",
+        "packages/core/src/agent-operations/author-scene.ts"
+      ],
+      "highlights": [
+        "Чіткий поділ: `@pascal-app/core` не містить runtime-залежностей від Three.js (архітектурне правило E-001)",
+        "Вбудовані контракти `core/capture` для версіонованих маніфестів сканування й потоків даних"
+      ]
+    },
+    {
+      "name": "3D-рендеринг (React Three Fiber / WebGPU), dirty-node системи та Scan-to-BIM Capture (`@pascal-app/viewer`)",
+      "summary": "Редакційно-незалежний 3D-рушій з інкрементальним перерахунком геометрії у `useFrame`, режимами рівнів (stacked / exploded / solo) і шарами 3D-сканів.",
+      "howItWorks": "`@pascal-app/viewer` керує станом перегляду через `useViewer` (`packages/viewer/src/store/use-viewer.ts`) і реєстром Three.js об'єктів `sceneRegistry`. Під час кожного кадру (`frame-scheduler.ts`) системи перераховують геометрію лише для вузлів із `dirtyNodes` (стіни з мітрингом і CSG-вирізами, перекриття, дахи), а підмодуль `@pascal-app/viewer/capture` рендерить опорні моделі, point-cloud та surface-mesh шари для scan-to-BIM.",
+      "files": [
+        "packages/viewer/src/index.ts",
+        "packages/viewer/src/store/use-viewer.ts",
+        "packages/viewer/src/engine/frame-scheduler.ts",
+        "packages/viewer/src/capture/capture-runtime.tsx",
+        "packages/viewer/src/capture/stream-rendering.ts"
+      ],
+      "highlights": [
+        "Інкрементальне оновлення геометрії через `dirtyNodes` без обходу всього графа сцени",
+        "Вбудована підтримка 3D/2D референсів (`Scan`, `Guide`) і режимів перегляду поверхів"
+      ]
+    },
+    {
+      "name": "Інтерактивний редактор, плагінні вузли (`@pascal-app/nodes`) і процедурна геометрія (`@pascal-app/geometry-script`)",
+      "summary": "Інструменти моделювання, ієрархічне виділення, уніфікований плагін вузлів `pascal:core` та скриптова генерація об'єктів.",
+      "howItWorks": "`@pascal-app/editor` (`packages/editor/src/index.tsx`, `use-editor.tsx`) розширює вьювер інструментами малювання стін, плит, зон, розміщення об'єктів і фарбування, з багатомовною локалізацією на `@lingui/core`. Всі вбудовані види вузлів (стіни, балки, двері, вікна, сходи тощо) оформлені як єдиний плагін у `packages/nodes/src/index.ts`, а `packages/geometry-script/` компілює процедурні параметричні об'єкти (шафи, світильники, двері).",
+      "files": [
+        "packages/editor/src/index.tsx",
+        "packages/editor/src/store/use-editor.tsx",
+        "packages/nodes/src/index.ts",
+        "packages/nodes/src/beam/definition.ts",
+        "packages/geometry-script/src/compile.ts",
+        "packages/geometry-script/src/design.ts"
+      ],
+      "highlights": [
+        "Один контракт `Plugin` для вбудованих вузлів і сторонніх розширень (нові вузли, рендерери й панелі)",
+        "Ієрархічне виділення `Site -> Building -> Level -> Zone -> Items` і перевірки просторової сітки"
+      ]
+    },
+    {
+      "name": "OpenBIM IFC імпорт та експорт (`@pascal-app/ifc-converter`)",
+      "summary": "Двостороння конвертація IFC-файлів на базі WebIFC WASM у room-first граф сцени Pascal із збереженням нативних параметрів і семантики.",
+      "howItWorks": "`@pascal-app/ifc-converter` приймає байти `Uint8Array` у браузері або Node.js і відновлює нативні вузли Pascal для ділянок, будівель, поверхів, стін (з об'єднанням колінеарних сегментів і L/T-стиками), дверей, вікон, плит, колон, балок (`IFCBEAM` -> `block`) і приміщень (`IfcSpace`), а також підтримує експорт сцени назад в IFC (`export/scene-to-ifc.ts`) із round-trip збереженням ID через набір властивостей `Pascal`.",
+      "files": [
+        "packages/ifc-converter/src/index.ts",
+        "packages/ifc-converter/src/export/scene-to-ifc.ts",
+        "packages/ifc-converter/src/door-semantics.ts",
+        "packages/ifc-converter/src/beam-geometry.ts",
+        "packages/ifc-converter/README.md"
+      ],
+      "highlights": [
+        "Room-first реконструкція: автоматичне прийняття кімнат контурами стін, виділення оздоблення підлоги та стель",
+        "Непараметризовані елементи зберігаються як редаговані/виділювані `imported-mesh` без втрати геометрії"
+      ]
+    },
+    {
+      "name": "MCP-сервер, агентні інструменти та публічні Agent Skills",
+      "summary": "Повноцінний Model Context Protocol сервер для читання, редагування, валідації й візуальної інспекції сцен із локальним SQLite-сховищем та готовими скілами.",
+      "howItWorks": "`@pascal-app/mcp` (`packages/mcp/src/server.ts`, `bin/pascal-mcp.ts`) надає AI-агентам (Claude Code, Cursor, Codex чи довільним MCP-клієнтам) інструменти модифікації сцени через `SceneBridge` і `createSceneOperations`, зберігаючи проєкти локально у SQLite (`sqlite-scene-store.ts`). Репозиторій також містить офіційний маніфест `server.json` для MCP Registry та публічні скіли `pascal-3d` і `architect` у `skills/`.",
+      "files": [
+        "packages/mcp/src/index.ts",
+        "packages/mcp/src/server.ts",
+        "packages/mcp/src/bin/pascal-mcp.ts",
+        "packages/mcp/src/bridge/scene-bridge.ts",
+        "packages/mcp/src/operations/scene-operations.ts",
+        "packages/mcp/src/storage/sqlite-scene-store.ts",
+        "skills/pascal-3d/SKILL.md",
+        "skills/architect/SKILL.md",
+        "server.json"
+      ],
+      "highlights": [
+        "Локальна робота без акаунту чи API-ключа (`pascal mcp connect` + `~/.pascal/data/pascal.db`) або підключення до hosted/self-hosted API",
+        "Спеціалізовані промпти для генерації за брифом (`from-brief`), реконструкції за фото (`renovation-from-photos`) та ітерацій"
+      ]
+    },
+    {
+      "name": "Local-first CLI, Self-Hosting у Docker та публічні вбудовувані прев'ю",
+      "summary": "Запуск портативного веб-редактора й фонового MCP-сервісу однією командою `npx @pascal-app/cli editor`, контейнерний деплой та захищений доступ.",
+      "howItWorks": "`@pascal-app/cli` (`packages/cli/src/bin/pascal.ts`) завантажує й перевіряє за дайджестом веб-рантайм у `~/.pascal/runtime`, запускає редактор на вільних loopback-портах і керує локальним MCP-сервісом (`mcp-service.ts`, `mcp-connector.ts`). Standalone Next.js-застосунок `apps/editor` упаковується у єдиний Docker-образ (`Dockerfile`) із SQLite `/data`, захистом через `PASCAL_ADMIN_PASSWORD` (`self-host-auth.ts`), bearer-токеном для агентів та публічними read-only сторінками `/embed/[id]`.",
+      "files": [
+        "packages/cli/src/bin/pascal.ts",
+        "packages/cli/src/editor-process.ts",
+        "packages/cli/src/mcp-connector.ts",
+        "packages/cli/src/mcp-service.ts",
+        "apps/editor/app/project/[id]/page.tsx",
+        "apps/editor/app/embed/[id]/page.tsx",
+        "apps/editor/lib/self-host-auth.ts",
+        "Dockerfile"
+      ],
+      "highlights": [
+        "Офлайн-сумісний CLI (`--runtime <path>`) і zero-config loopback-режим для локальної роботи",
+        "Runtime-читання `PASCAL_PUBLIC_URL` та захист від перебору пароля і rate-limit у self-hosted режимі"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Модульний Turborepo/Bun монорепозиторій зі строго розділеними шарами: чиста модель даних і стану сцени (`@pascal-app/core`), редакторно-незалежний 3D-рендерер на React Three Fiber / WebGPU (`@pascal-app/viewer`), UI та інструменти моделювання (`@pascal-app/editor`), плагінна бібліотека будівельних вузлів (`@pascal-app/nodes`), процедурний генератор (`@pascal-app/geometry-script`), конвертер OpenBIM (`@pascal-app/ifc-converter`), сервер/клієнт MCP (`@pascal-app/mcp`), портативний CLI (`@pascal-app/cli`) та хост-застосунок Next.js (`apps/editor`).",
+    "entryPoints": [
+      {
+        "path": "apps/editor/app/page.tsx",
+        "role": "Головна сторінка standalone вебзастосунку Next.js зі списком проєктів і навігацією"
+      },
+      {
+        "path": "apps/editor/app/project/[id]/page.tsx",
+        "role": "Сторінка 3D-редактора для конкретного проєкту"
+      },
+      {
+        "path": "packages/cli/src/bin/pascal.ts",
+        "role": "CLI-точка входу `@pascal-app/cli` (`editor`, `start/stop`, `mcp connect/setup`, `architect`, `doctor`)"
+      },
+      {
+        "path": "packages/mcp/src/bin/pascal-mcp.ts",
+        "role": "Запуск stdio/локального MCP-сервера `@pascal-app/mcp` для AI-агентів"
+      },
+      {
+        "path": "packages/core/src/index.ts",
+        "role": "Публічний API ядра сцени, схем вузлів, плагінів і capture-контрактів"
+      },
+      {
+        "path": "packages/viewer/src/index.ts",
+        "role": "Публічний API 3D-вьювера на React Three Fiber / WebGPU"
+      },
+      {
+        "path": "packages/editor/src/index.tsx",
+        "role": "Публічний React-компонент і API вбудовуваного редактора"
+      }
+    ],
+    "components": [
+      {
+        "name": "Core State & Node Plugin System",
+        "role": "Плоский Zustand-стор `useScene`, persistence в IndexedDB, Zundo історія, event bus і плагін вузлів `pascal:core`",
+        "files": [
+          "packages/core/src/store/use-scene.ts",
+          "packages/core/src/store/history-control.ts",
+          "packages/core/src/events/bus.ts",
+          "packages/nodes/src/index.ts",
+          "packages/geometry-script/src/compile.ts"
+        ]
+      },
+      {
+        "name": "3D Viewer & Capture Runtime",
+        "role": "Рендеринг вузлів, `sceneRegistry`, по-кадрові системи оновлення `dirtyNodes` і візуалізація 3D-сканів",
+        "files": [
+          "packages/viewer/src/index.ts",
+          "packages/viewer/src/store/use-viewer.ts",
+          "packages/viewer/src/engine/frame-scheduler.ts",
+          "packages/viewer/src/capture/capture-runtime.tsx"
+        ]
+      },
+      {
+        "name": "Editor UI & Tools",
+        "role": "Панелі побудови, інструменти редагування, шорткати, локалізація Lingui й керування експозицією",
+        "files": [
+          "packages/editor/src/index.tsx",
+          "packages/editor/src/store/use-editor.tsx",
+          "apps/editor/components/build-tab.tsx",
+          "apps/editor/components/viewer-toolbar.tsx"
+        ]
+      },
+      {
+        "name": "IFC Converter (OpenBIM)",
+        "role": "Парсинг IFC через WebIFC у нативні вузли Pascal та зворотний експорт у STEP/IFC",
+        "files": [
+          "packages/ifc-converter/src/index.ts",
+          "packages/ifc-converter/src/export/scene-to-ifc.ts",
+          "packages/ifc-converter/src/door-semantics.ts"
+        ]
+      },
+      {
+        "name": "MCP Server, SQLite Store & CLI",
+        "role": "Доступ AI-агентів через MCP tools/resources, локальне SQLite-сховище сцен і керування процесами редактора",
+        "files": [
+          "packages/mcp/src/server.ts",
+          "packages/mcp/src/bridge/scene-bridge.ts",
+          "packages/mcp/src/storage/sqlite-scene-store.ts",
+          "packages/cli/src/editor-process.ts",
+          "packages/cli/src/mcp-service.ts"
+        ]
+      },
+      {
+        "name": "Self-Hosted Next.js App & Security",
+        "role": "API сцен/артефактів, авторизація одним паролем або bearer-токеном, rate-limiting і `/embed/[id]`",
+        "files": [
+          "apps/editor/app/api/scenes/route.ts",
+          "apps/editor/app/api/scenes/[id]/route.ts",
+          "apps/editor/app/embed/[id]/page.tsx",
+          "apps/editor/lib/self-host-auth.ts"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач у браузері (`apps/editor` / `@pascal-app/editor`) або AI-агент через `@pascal-app/mcp` викликає операцію створення чи оновлення вузла (`createNode`, `updateNode`, `deleteNode`).",
+      "2. `@pascal-app/core` (`useScene`) оновлює плоский словник `nodes`, додає ID зміненого вузла у `dirtyNodes`, зберігає знімок в IndexedDB (браузер) або SQLite (`sqlite-scene-store.ts`) і пише запис в undo/redo стек.",
+      "3. У `@pascal-app/viewer` рендерери реєструють Three.js посилання через `useRegistry`, а системи у циклі `useFrame` читають `dirtyNodes`, перераховують геометрію (стіни з вирізами, плити, дахи) і очищають прапорець.",
+      "4. Зовнішні IFC-файли проходять через `@pascal-app/ifc-converter`, перетворюючись у room-first структуру вузлів або `imported-mesh`, а 3D-скани підключаються як `Scan` шари через `@pascal-app/viewer/capture`.",
+      "5. Для командного або публічного перегляду `apps/editor` віддає сцени через `/api/scenes` та read-only `/embed/[id]`."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "package.json",
+      "role": "Коренева конфігурація Bun/Turborepo монорепозиторію, скрипти `dev`, `build`, `ci`, `skills:validate`"
+    },
+    {
+      "path": "README.md",
+      "role": "Документація запуску, підключення MCP (Claude Code, Cursor, Codex), self-hosting і пакетів"
+    },
+    {
+      "path": "docs/architecture.md",
+      "role": "Архітектурний огляд пакетів, Zustand-сторів, реєстру 3D-об'єктів, систем і data flow"
+    },
+    {
+      "path": "packages/core/src/store/use-scene.ts",
+      "role": "Головний Zustand-стор графа сцени з IndexedDB persistence і Zundo undo/redo"
+    },
+    {
+      "path": "packages/viewer/src/index.ts",
+      "role": "Точка входу 3D-вьювера на React Three Fiber / WebGPU"
+    },
+    {
+      "path": "packages/editor/src/index.tsx",
+      "role": "Точка входу інтерактивного 3D-редактора `@pascal-app/editor`"
+    },
+    {
+      "path": "packages/nodes/src/index.ts",
+      "role": "Плагін вбудованих будівельних вузлів `pascal:core` (схеми, рендеринг, інструменти)"
+    },
+    {
+      "path": "packages/ifc-converter/src/index.ts",
+      "role": "API двосторонньої конвертації OpenBIM IFC у сцену Pascal"
+    },
+    {
+      "path": "packages/mcp/src/server.ts",
+      "role": "Реалізація MCP-сервера для роботи AI-агентів зі сценами"
+    },
+    {
+      "path": "packages/cli/src/bin/pascal.ts",
+      "role": "Головний CLI `@pascal-app/cli` для локального редактора та MCP-з'єднань"
+    },
+    {
+      "path": "SETUP.md",
+      "role": "Керівництво з налаштування змінних оточення, Docker self-hosting, rate limits і вбудовування"
+    },
+    {
+      "path": "Dockerfile",
+      "role": "Збірка єдиного контейнера `ghcr.io/pascalorg/pascal-editor` із SQLite-сховищем у `/data`"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "React Three Fiber",
+      "Three.js",
+      "WebGPU",
+      "Zustand",
+      "Tailwind CSS",
+      "Turborepo",
+      "SQLite",
+      "Zod",
+      "Biome",
+      "Lingui",
+      "MCP",
+      "Docker"
+    ],
+    "runtimes": [
+      "Node.js ^22.23.4 || ^24.22.1 || >=26.12.1",
+      "Bun 1.4.4"
+    ],
+    "packageManagers": [
+      "bun",
+      "npm"
+    ],
+    "services": [
+      "SQLite (~/.pascal/data/pascal.db)",
+      "IndexedDB (local-first persistence)",
+      "Hosted Pascal MCP / MCP Registry (опційно)"
+    ],
+    "envVars": [
+      {
+        "name": "PORT",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "PASCAL_PUBLIC_URL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "PASCAL_ADMIN_PASSWORD",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "PASCAL_SCENE_API_TOKEN",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "PASCAL_AUTH",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "PASCAL_DATA_DIR",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "PASCAL_ALLOWED_ASSET_ORIGINS",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "PASCAL_TRUSTED_PROXY_HOPS",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

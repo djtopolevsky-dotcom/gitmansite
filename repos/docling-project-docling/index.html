@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>docling-project/docling — опис функцій і архітектури</title>
+  <meta name="description" content="Модульний Python SDK і CLI (LF AI &amp; Data / IBM Research Zurich) для парсингу PDF, офісних документів, OpenDocument, Apple iWork, HTML, XML, аудіо й відео в єдину модель `DoclingDocument` для GenAI та RAG" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="docling-project/docling — опис функцій і архітектури" />
+  <meta property="og:description" content="Модульний Python SDK і CLI (LF AI &amp; Data / IBM Research Zurich) для парсингу PDF, офісних документів, OpenDocument, Apple iWork, HTML, XML, аудіо й відео в єдину модель `DoclingDocument` для GenAI та RAG" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/docling-project-docling/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/docling-project-docling/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="docling-project/docling — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Модульний Python SDK і CLI (LF AI &amp; Data / IBM Research Zurich) для парсингу PDF, офісних документів, OpenDocument, Apple iWork, HTML, XML, аудіо й відео в єдину модель `DoclingDocument` для GenAI та RAG" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Парсинг документів і RAG для GenAI</span></div>
+      <h1>docling-project/docling</h1>
+      <p class="lead">Модульний Python SDK і CLI (LF AI &amp; Data / IBM Research Zurich) для парсингу PDF, офісних документів, OpenDocument, Apple iWork, HTML, XML, аудіо й відео в єдину модель `DoclingDocument` для GenAI та RAG</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Get your documents ready for gen AI</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 71 997</span>
+        <span class="badge">Гілка: main @ bae625a</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/docling-project/docling" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://docling-project.github.io/docling" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Docling перетворює неструктуровані документи різноманітних форматів у типізовану модель `DoclingDocument` із глибоким розумінням PDF (верстка, порядок читання, таблиці, формули, код, діаграми) та локальним або віддаленим виконанням OCR, VLM і ASR-моделей. Базовий модульний пакет `docling-slim` підтримує гранулярні опційні розширення, експорт у Markdown, HTML, DocTags, WebVTT, DocLang і lossless JSON, а також має готові інтеграції з LangChain, LlamaIndex, CrewAI, Haystack, MCP та `docling-serve`.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>AI/RAG-інженери, які готують складні PDF, таблиці, офісні файли й мультимедіа до індексації та передачі в LLM</li>
+            <li>Команди, що розгортають локальні або ізольовані (air-gapped) конвеєри обробки конфіденційних документів без хмарних API</li>
+            <li>Розробники AI-агентів, яким потрібен Python SDK, CLI, сервер `docling-serve` або MCP-інтеграція для читання та чанкінгу документів</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#document-parsing</span><span class="tag">#pdf</span><span class="tag">#ocr</span><span class="tag">#vlm</span><span class="tag">#rag</span><span class="tag">#chunking</span><span class="tag">#asr</span><span class="tag">#python</span><span class="tag">#granite-docling</span><span class="tag">#mcp</span><span class="tag">#local-first</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Багатоформатний парсинг документів у єдину модель `DoclingDocument`</h3>
+              </div>
+              <p>Уніфікований `DocumentConverter` розбирає десятки текстових, офісних, веб- і комунікаційних форматів та експортує їх у Markdown, HTML, WebVTT, DocLang, DocTags або lossless JSON.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Кожен формат обробляється спеціалізованим бекендом: Word/Excel/PowerPoint (DOCX, XLSX, PPTX), OpenDocument (`.odt`, `.ods`, `.odp`), Apple iWork (`.pages`, `.numbers`, `.key` із чистим Python-декомпресором Snappy для `.iwa`), HTML, Markdown/Quarto/AsciiDoc, EPUB, електронна пошта (`.eml`, `.msg`), календарі (`.ics`) та LaTeX приводяться до єдиної Pydantic-моделі `DoclingDocument`.</div>
+              <ul class="clean-list">
+                <li>Підтримка iWork (`.pages`, `.numbers`, `.key`), ODF (`.odt`, `.ods`, `.odp`), EML/MSG та iCalendar</li>
+                <li>Єдина проміжна структура `DoclingDocument` з lossless JSON-серіалізацією</li>
+                <li>Експорт у Markdown, HTML, DocTags, WebVTT і DocLang</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/document_converter.py" target="_blank" rel="noreferrer">docling/document_converter.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/msword_backend.py" target="_blank" rel="noreferrer">docling/backend/msword_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/msexcel_backend.py" target="_blank" rel="noreferrer">docling/backend/msexcel_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/mspowerpoint_backend.py" target="_blank" rel="noreferrer">docling/backend/mspowerpoint_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/opendocument_backend.py" target="_blank" rel="noreferrer">docling/backend/opendocument_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/iwork_backend.py" target="_blank" rel="noreferrer">docling/backend/iwork_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/html_backend.py" target="_blank" rel="noreferrer">docling/backend/html_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/epub_backend.py" target="_blank" rel="noreferrer">docling/backend/epub_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/email_backend.py" target="_blank" rel="noreferrer">docling/backend/email_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/calendar_backend.py" target="_blank" rel="noreferrer">docling/backend/calendar_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/latex_backend.py" target="_blank" rel="noreferrer">docling/backend/latex_backend.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Глибоке розуміння PDF: верстка, порядок читання, таблиці, формули, діаграми та OCR</h3>
+              </div>
+              <p>Багатоетапний PDF-конвеєр відновлює логічну структуру сторінок, включно зі складними таблицями, блоками коду, математичними формулами, діаграмами та класифікацією ілюстрацій.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `StandardPdfPipeline` та багатопотоковий `ThreadedStandardPdfPipeline` поєднують бекенди витягування PDF (`docling-parse` v4 / `pypdfium2`) із моделями етапів: детекцією верстки, відновленням порядку читання, розпізнаванням структури таблиць, коду й формул, класифікацією зображень та конвертацією графіків (`GraniteVision`) у таблиці чи код.</div>
+              <ul class="clean-list">
+                <li>Одно- та багатопотокова обробка PDF з паралельним виконанням стадій</li>
+                <li>Витягування таблиць, коду, формул і діаграм (Barchart, Piechart, LinePlot)</li>
+                <li>Гнучкі низькорівневі бекенди на базі `docling-parse` та `pypdfium2`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/pipeline/standard_pdf_pipeline.py" target="_blank" rel="noreferrer">docling/pipeline/standard_pdf_pipeline.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/pipeline/threaded_standard_pdf_pipeline.py" target="_blank" rel="noreferrer">docling/pipeline/threaded_standard_pdf_pipeline.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/docling_parse_v4_backend.py" target="_blank" rel="noreferrer">docling/backend/docling_parse_v4_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/pypdfium2_backend.py" target="_blank" rel="noreferrer">docling/backend/pypdfium2_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/stages/layout/layout_model.py" target="_blank" rel="noreferrer">docling/models/stages/layout/layout_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/stages/table_structure/table_structure_model.py" target="_blank" rel="noreferrer">docling/models/stages/table_structure/table_structure_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/stages/reading_order/readingorder_model.py" target="_blank" rel="noreferrer">docling/models/stages/reading_order/readingorder_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/stages/code_formula/code_formula_model.py" target="_blank" rel="noreferrer">docling/models/stages/code_formula/code_formula_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/stages/chart_extraction/granite_vision.py" target="_blank" rel="noreferrer">docling/models/stages/chart_extraction/granite_vision.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Підключувані OCR-рушії та локальне/віддалене інференс-виконання</h3>
+              </div>
+              <p>Система плагінів `pluggy` дозволяє обирати між кількома OCR-рушіями й запускати моделі повністю офлайн або через віддалений Triton / KServe v2 сервер.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Доступні адаптери RapidOCR (включно з ONNX Runtime), EasyOCR, Tesseract (CLI та `tesserocr`), нативний macOS Vision (`ocrmac`) та Nemotron OCR. Інференс підтримує локальні середовища PyTorch/ONNX (з можливістю роботи в air-gapped режимі через `DOCLING_ARTIFACTS_PATH`) або віддалений виклик KServe v2 через gRPC/HTTP (`tritonclient`).</div>
+              <ul class="clean-list">
+                <li>Підтримка RapidOCR, EasyOCR, Tesseract, macOS `ocrmac` та Nemotron OCR</li>
+                <li>Офлайн-запуск із попередньо завантаженими вагами (`DOCLING_ARTIFACTS_PATH`)</li>
+                <li>Масштабування моделей класифікації/детекції на ONNX Runtime та KServe v2 gRPC</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/stages/ocr/rapid_ocr_model.py" target="_blank" rel="noreferrer">docling/models/stages/ocr/rapid_ocr_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/stages/ocr/easyocr_model.py" target="_blank" rel="noreferrer">docling/models/stages/ocr/easyocr_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/stages/ocr/tesseract_ocr_model.py" target="_blank" rel="noreferrer">docling/models/stages/ocr/tesseract_ocr_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/stages/ocr/ocr_mac_model.py" target="_blank" rel="noreferrer">docling/models/stages/ocr/ocr_mac_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/stages/ocr/nemotron_ocr_model.py" target="_blank" rel="noreferrer">docling/models/stages/ocr/nemotron_ocr_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/inference_engines/image_classification/onnxruntime_engine.py" target="_blank" rel="noreferrer">docling/models/inference_engines/image_classification/onnxruntime_engine.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/inference_engines/common/kserve_v2_grpc.py" target="_blank" rel="noreferrer">docling/models/inference_engines/common/kserve_v2_grpc.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/plugins/defaults.py" target="_blank" rel="noreferrer">docling/models/plugins/defaults.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">VLM-конвеєр (`GraniteDocling`), структуроване витягування та спеціалізований XML</h3>
+              </div>
+              <p>Окрім класичного каскаду моделей, Docling підтримує end-to-end конвертацію сторінок через Vision-Language моделі, витягування за JSON-схемою та парсинг доменних XML-стандартів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `VlmPipeline` запускає VLM-моделі на кшталт `GraniteDocling` локально через Hugging Face Transformers, Apple Silicon MLX або vLLM, а також через зовнішні VLM API. `DocumentExtractor` і `ExtractionVlmPipeline` витягують структуровані поля за схемою (NuExtract або API), а XML-бекенди читають наукові статті JATS, патенти USPTO, фінансові звіти XBRL/iXBRL і DocLang.</div>
+              <ul class="clean-list">
+                <li>Мультибекендний запуск `GraniteDocling`: Transformers, MLX на Apple Silicon, vLLM та API</li>
+                <li>Схемо-орієнтоване витягування даних у `DocumentExtractor`</li>
+                <li>Спеціалізований парсинг XBRL/iXBRL, патентів USPTO, статей JATS і DocLang</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/pipeline/vlm_pipeline.py" target="_blank" rel="noreferrer">docling/pipeline/vlm_pipeline.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/vlm_pipeline_models/hf_transformers_model.py" target="_blank" rel="noreferrer">docling/models/vlm_pipeline_models/hf_transformers_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/vlm_pipeline_models/mlx_model.py" target="_blank" rel="noreferrer">docling/models/vlm_pipeline_models/mlx_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/vlm_pipeline_models/vllm_model.py" target="_blank" rel="noreferrer">docling/models/vlm_pipeline_models/vllm_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/vlm_pipeline_models/api_vlm_model.py" target="_blank" rel="noreferrer">docling/models/vlm_pipeline_models/api_vlm_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/document_extractor.py" target="_blank" rel="noreferrer">docling/document_extractor.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/pipeline/extraction_vlm_pipeline.py" target="_blank" rel="noreferrer">docling/pipeline/extraction_vlm_pipeline.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/xml/jats_backend.py" target="_blank" rel="noreferrer">docling/backend/xml/jats_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/xml/uspto_backend.py" target="_blank" rel="noreferrer">docling/backend/xml/uspto_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/xml/xbrl_backend.py" target="_blank" rel="noreferrer">docling/backend/xml/xbrl_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/xml/doclang_backend.py" target="_blank" rel="noreferrer">docling/backend/xml/doclang_backend.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Аудіо- та відеоконвеєри з ASR, ключовими кадрами та діаризацією</h3>
+              </div>
+              <p>Мультимедійні файли (WAV, MP3, WebVTT, MP4, AVI, MOV, MKV, WebM) перетворюються на структуровані документи з транскриптом мовлення, діаризацією спікерів і репрезентативними кадрами.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `AsrPipeline` підтримує моделі Whisper (`openai-whisper`, `mlx-whisper`), `mlx-audio` без залежності від PyTorch на macOS arm64 та `transformers` ASR. `VideoPipeline` додає вилучення ключових кадрів і опційну діаризацію спікерів (`resemblyzer`, `librosa`, `scikit-learn` через extra `format-video`).</div>
+              <ul class="clean-list">
+                <li>Підтримка аудіо (WAV, MP3, WebVTT) та відео (MP4, AVI, MOV, MKV, WebM)</li>
+                <li>Оптимізовані ASR-бекенди для Apple Silicon (`mlx-audio`/`mlx-whisper`) і CUDA/CPU</li>
+                <li>Виділення ключових кадрів і розпізнавання спікерів у `VideoPipeline`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/pipeline/asr_pipeline.py" target="_blank" rel="noreferrer">docling/pipeline/asr_pipeline.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/pipeline/asr_mlx_audio.py" target="_blank" rel="noreferrer">docling/pipeline/asr_mlx_audio.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/pipeline/asr_transformers.py" target="_blank" rel="noreferrer">docling/pipeline/asr_transformers.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/pipeline/video_pipeline.py" target="_blank" rel="noreferrer">docling/pipeline/video_pipeline.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Модульне пакування `docling-slim`, RAG-чанкінг, CLI та клієнт `docling-serve`</h3>
+              </div>
+              <p>Легке ~50MB ядро `docling-slim` масштабується за рахунок опційних extras, вбудованого чанкінгу для RAG, CLI на Typer та клієнта для віддаленого сервера `docling-serve`.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `pyproject.toml` поділяє залежності на ізольовані групи (`format-*`, `feat-ocr-*`, `models-*`, `feat-chunking`, `standard`, `all`). CLI `docling` і `docling-tools` керують локальною конвертацією, завантаженням моделей (`model_downloader.py`) і віддаленими завданнями (`convert-remote`) через HTTP/WebSocket-клієнт `docling/service_client/client.py`, доповнюючи готові інтеграції з LangChain, LlamaIndex, CrewAI, Haystack і MCP.</div>
+              <ul class="clean-list">
+                <li>Гранулярне встановлення залежностей через `docling-slim[...]` від 50 МБ бази до повного `all`</li>
+                <li>Чанкінг документів для RAG через `docling-core[chunking]` і прямі конектори до AI-фреймворків</li>
+                <li>CLI + клієнт `docling-serve` і підтримка MCP-сервера для підключення до агентів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/pyproject.toml" target="_blank" rel="noreferrer">pyproject.toml</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/chunking/__init__.py" target="_blank" rel="noreferrer">docling/chunking/__init__.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/cli/main.py" target="_blank" rel="noreferrer">docling/cli/main.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/cli/tools.py" target="_blank" rel="noreferrer">docling/cli/tools.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/cli/remote.py" target="_blank" rel="noreferrer">docling/cli/remote.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/service_client/client.py" target="_blank" rel="noreferrer">docling/service_client/client.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/utils/model_downloader.py" target="_blank" rel="noreferrer">docling/utils/model_downloader.py</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Модульна конвеєрна архітектура: `DocumentConverter` і `DocumentExtractor` маршрутизують вхідний ресурс до форматного бекенду (`docling/backend/*`) та відповідного конвеєра (`StandardPdfPipeline`, `ThreadedStandardPdfPipeline`, `VlmPipeline`, `AsrPipeline`, `VideoPipeline`, `SimplePipeline`). Конвеєри виконують підключувані стадії обробки (`docling/models/stages/*`) поверх локальних (PyTorch, ONNX Runtime, MLX) або віддалених (KServe v2, VLM API, `docling-serve`) рушіїв, повертаючи типізований `DoclingDocument`.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/document_converter.py" target="_blank" rel="noreferrer">docling/document_converter.py</a></td><td>Основний Python SDK `DocumentConverter` для конвертації документів усіх підтримуваних форматів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/document_extractor.py" target="_blank" rel="noreferrer">docling/document_extractor.py</a></td><td>Клас `DocumentExtractor` для структурованого витягування інформації з документів за шаблоном</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/cli/main.py" target="_blank" rel="noreferrer">docling/cli/main.py</a></td><td>Головний CLI `docling` для локальної та віддаленої конвертації документів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/cli/tools.py" target="_blank" rel="noreferrer">docling/cli/tools.py</a></td><td>Службовий CLI `docling-tools` (зокрема попереднє завантаження ваг моделей для офлайн-середовищ)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/service_client/client.py" target="_blank" rel="noreferrer">docling/service_client/client.py</a></td><td>Синхронний та асинхронний клієнт для взаємодії з API-сервером `docling-serve`</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Оркестрація конвертації, витягування та чанкінгу</strong>
+              <p style="margin-top:6px">Приймає файли або URL, зіставляє формати з бекендами/опціями конвеєрів і керує моделлю `DoclingDocument` та розбиттям на RAG-чанки.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/document_converter.py" target="_blank" rel="noreferrer">docling/document_converter.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/document_extractor.py" target="_blank" rel="noreferrer">docling/document_extractor.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/chunking/__init__.py" target="_blank" rel="noreferrer">docling/chunking/__init__.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/datamodel/document.py" target="_blank" rel="noreferrer">docling/datamodel/document.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/datamodel/pipeline_options.py" target="_blank" rel="noreferrer">docling/datamodel/pipeline_options.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Конвеєри обробки (PDF, VLM, ASR, Video, Simple)</strong>
+              <p style="margin-top:6px">Реалізують життєвий цикл перетворення документа: класичний багатоетапний або потоковий PDF-конвеєр, VLM, ASR для аудіо, відеоконвеєр і простий розмітковий конвеєр.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/pipeline/standard_pdf_pipeline.py" target="_blank" rel="noreferrer">docling/pipeline/standard_pdf_pipeline.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/pipeline/threaded_standard_pdf_pipeline.py" target="_blank" rel="noreferrer">docling/pipeline/threaded_standard_pdf_pipeline.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/pipeline/vlm_pipeline.py" target="_blank" rel="noreferrer">docling/pipeline/vlm_pipeline.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/pipeline/asr_pipeline.py" target="_blank" rel="noreferrer">docling/pipeline/asr_pipeline.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/pipeline/video_pipeline.py" target="_blank" rel="noreferrer">docling/pipeline/video_pipeline.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/pipeline/extraction_vlm_pipeline.py" target="_blank" rel="noreferrer">docling/pipeline/extraction_vlm_pipeline.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/pipeline/simple_pipeline.py" target="_blank" rel="noreferrer">docling/pipeline/simple_pipeline.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Бекенди форматів (PDF, Office, ODF, iWork, Web, XML)</strong>
+              <p style="margin-top:6px">Читають сирі потоки байтів або DOM/XML-структури конкретних форматів і формують початкові сторінки/блоки для конвеєра.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/docling_parse_v4_backend.py" target="_blank" rel="noreferrer">docling/backend/docling_parse_v4_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/pypdfium2_backend.py" target="_blank" rel="noreferrer">docling/backend/pypdfium2_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/msword_backend.py" target="_blank" rel="noreferrer">docling/backend/msword_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/opendocument_backend.py" target="_blank" rel="noreferrer">docling/backend/opendocument_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/iwork_backend.py" target="_blank" rel="noreferrer">docling/backend/iwork_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/xml/xbrl_backend.py" target="_blank" rel="noreferrer">docling/backend/xml/xbrl_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/xml/jats_backend.py" target="_blank" rel="noreferrer">docling/backend/xml/jats_backend.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/backend/xml/uspto_backend.py" target="_blank" rel="noreferrer">docling/backend/xml/uspto_backend.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Моделі етапів (верстка, таблиці, OCR, формули, діаграми)</strong>
+              <p style="margin-top:6px">Виконують комп&#39;ютерний зір та постобробку на сторінках документа: розмітку зон, розпізнавання тексту OCR, табличну сітку, порядок читання, формули/код і графіки.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/stages/layout/layout_model.py" target="_blank" rel="noreferrer">docling/models/stages/layout/layout_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/stages/table_structure/table_structure_model.py" target="_blank" rel="noreferrer">docling/models/stages/table_structure/table_structure_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/stages/reading_order/readingorder_model.py" target="_blank" rel="noreferrer">docling/models/stages/reading_order/readingorder_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/stages/code_formula/code_formula_model.py" target="_blank" rel="noreferrer">docling/models/stages/code_formula/code_formula_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/stages/chart_extraction/granite_vision.py" target="_blank" rel="noreferrer">docling/models/stages/chart_extraction/granite_vision.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/stages/picture_classifier/document_picture_classifier.py" target="_blank" rel="noreferrer">docling/models/stages/picture_classifier/document_picture_classifier.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/stages/ocr/rapid_ocr_model.py" target="_blank" rel="noreferrer">docling/models/stages/ocr/rapid_ocr_model.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>VLM, екстракція, плагіни та рушії інференсу</strong>
+              <p style="margin-top:6px">Забезпечують виконання VLM та моделей витягування поверх Transformers, MLX, vLLM або KServe v2, а також реєстрацію розширень через `pluggy`.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/vlm_pipeline_models/hf_transformers_model.py" target="_blank" rel="noreferrer">docling/models/vlm_pipeline_models/hf_transformers_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/vlm_pipeline_models/mlx_model.py" target="_blank" rel="noreferrer">docling/models/vlm_pipeline_models/mlx_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/vlm_pipeline_models/vllm_model.py" target="_blank" rel="noreferrer">docling/models/vlm_pipeline_models/vllm_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/extraction/nuextract_transformers_model.py" target="_blank" rel="noreferrer">docling/models/extraction/nuextract_transformers_model.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/inference_engines/common/kserve_v2_grpc.py" target="_blank" rel="noreferrer">docling/models/inference_engines/common/kserve_v2_grpc.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/plugins/defaults.py" target="_blank" rel="noreferrer">docling/models/plugins/defaults.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>CLI, завантаження моделей і клієнт `docling-serve`</strong>
+              <p style="margin-top:6px">Надають інтерфейс командного рядка, керування кешем моделей Hugging Face Hub та клієнтський транспорт (REST/WebSocket) до віддаленого сервісу.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/cli/main.py" target="_blank" rel="noreferrer">docling/cli/main.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/cli/tools.py" target="_blank" rel="noreferrer">docling/cli/tools.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/cli/remote.py" target="_blank" rel="noreferrer">docling/cli/remote.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/service_client/client.py" target="_blank" rel="noreferrer">docling/service_client/client.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/service_client/_async_client.py" target="_blank" rel="noreferrer">docling/service_client/_async_client.py</a><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/utils/model_downloader.py" target="_blank" rel="noreferrer">docling/utils/model_downloader.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Вхідний файл або URL визначається за форматом (`filetype` / розширення) у `DocumentConverter`, який підбирає відповідний бекенд і конвеєр згідно з `PipelineOptions`.</li>
+            <li>Для PDF і зображень витягуються текстові та геометричні шари (`docling-parse` / `pypdfium2`), виконується опційний OCR, детекція верстки, аналіз таблиць, порядку читання, формул, коду й графіків — або наскрізне перетворення через `VlmPipeline` (`GraniteDocling`).</li>
+            <li>Для офісних, веб-, XML-, аудіо- та відеоформатів спеціалізовані бекенди й ASR/Video-конвеєри збирають структуровані вузли в єдиний об&#39;єкт `DoclingDocument` на базі Pydantic v2 (`docling-core`).</li>
+            <li>Готовий `DoclingDocument` експортується у Markdown, HTML, DocTags, WebVTT, DocLang або lossless JSON, або розбивається на чанки для RAG та інтегрується в LangChain, LlamaIndex, CrewAI, Haystack чи MCP.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/pyproject.toml" target="_blank" rel="noreferrer">pyproject.toml</a></td><td>Конфігурація пакета `docling-slim`, опційних extras (`format-*`, `feat-ocr-*`, `models-*`, `standard`, `all`) та інструментів розробки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд підтримуваних форматів, швидкий старт CLI/Python SDK і посилання на технічний звіт та документацію</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a></td><td>Контейнерний образ `python:3.11-slim-bookworm` із попередньо завантаженими моделями (`DOCLING_ARTIFACTS_PATH`) для CPU-середовищ</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/document_converter.py" target="_blank" rel="noreferrer">docling/document_converter.py</a></td><td>Головний публічний фасад `DocumentConverter` для перетворення файлів і URL у `DoclingDocument`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/document_extractor.py" target="_blank" rel="noreferrer">docling/document_extractor.py</a></td><td>Публічний інтерфейс `DocumentExtractor` для витягування структурованих даних за схемою</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/pipeline/standard_pdf_pipeline.py" target="_blank" rel="noreferrer">docling/pipeline/standard_pdf_pipeline.py</a></td><td>Стандартний багатоетапний конвеєр глибокого розуміння PDF (верстка, OCR, таблиці, порядок читання, збагачення)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/pipeline/vlm_pipeline.py" target="_blank" rel="noreferrer">docling/pipeline/vlm_pipeline.py</a></td><td>Конвеєр обробки документів через Vision-Language моделі (зокрема `GraniteDocling`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/cli/main.py" target="_blank" rel="noreferrer">docling/cli/main.py</a></td><td>Інтерфейс командного рядка `docling` для конвертації документів із термінала</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/service_client/client.py" target="_blank" rel="noreferrer">docling/service_client/client.py</a></td><td>Клієнтська бібліотека для віддаленого запуску завдань у `docling-serve`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/docling-project/docling/blob/bae625a44b343d929b9a1e72c1a9007482c6d1fd/docling/models/plugins/defaults.py" target="_blank" rel="noreferrer">docling/models/plugins/defaults.py</a></td><td>Реєстрація стандартних плагінів моделей (OCR, верстка, таблиці, опис зображень) через `pluggy`</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">Pydantic v2</span> <span class="badge badge-accent" style="margin:2px">docling-core</span> <span class="badge badge-accent" style="margin:2px">docling-parse</span> <span class="badge badge-accent" style="margin:2px">pypdfium2</span> <span class="badge badge-accent" style="margin:2px">PyTorch</span> <span class="badge badge-accent" style="margin:2px">Hugging Face Transformers</span> <span class="badge badge-accent" style="margin:2px">ONNX Runtime</span> <span class="badge badge-accent" style="margin:2px">MLX (Apple Silicon)</span> <span class="badge badge-accent" style="margin:2px">RapidOCR / EasyOCR / Tesseract</span> <span class="badge badge-accent" style="margin:2px">Whisper / ASR</span> <span class="badge badge-accent" style="margin:2px">Typer &amp; Rich</span> <span class="badge badge-accent" style="margin:2px">Playwright</span> <span class="badge badge-accent" style="margin:2px">Pluggy</span> <span class="badge badge-accent" style="margin:2px">Docker</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python &gt;=3.10,&lt;4.0</code> <code>Docker (python:3.11-slim-bookworm)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>uv</code> <code>pip</code> <code>Hatchling</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Hugging Face Hub (завантаження моделей)</span> <span class="badge badge-sky" style="margin:2px">docling-serve (віддалений REST/WebSocket API)</span> <span class="badge badge-sky" style="margin:2px">Triton / KServe v2 gRPC/HTTP</span> <span class="badge badge-sky" style="margin:2px">Інтеграції GenAI (LangChain, LlamaIndex, CrewAI, Haystack, MCP)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>DOCLING_ARTIFACTS_PATH</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>HF_HOME</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OMP_NUM_THREADS</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: docling-project/docling (main @ bae625a)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

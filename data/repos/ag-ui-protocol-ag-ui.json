@@ -1,0 +1,363 @@
+{
+  "slug": "ag-ui-protocol-ag-ui",
+  "repo": {
+    "fullName": "ag-ui-protocol/ag-ui",
+    "owner": "ag-ui-protocol",
+    "name": "ag-ui",
+    "url": "https://github.com/ag-ui-protocol/ag-ui",
+    "homepage": "https://ag-ui.com",
+    "description": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
+    "language": "TypeScript",
+    "license": "MIT",
+    "stars": 22917,
+    "topics": [
+      "ag-ui-protocol",
+      "agent-frontend",
+      "agent-ui",
+      "agentic-workflow",
+      "ai-agents"
+    ],
+    "defaultBranch": "main",
+    "commit": "e1a053f36e674ffcb3c3157c2611dbad600263c0",
+    "pushedAt": "2026-12-15T01:07:37Z",
+    "analyzedAt": "2026-12-15T13:42:00Z"
+  },
+  "summary": {
+    "headline": "Відкритий подієвий протокол AG-UI 1.0 (Agent-User Interaction Protocol): стандартизує двосторонній потік подій між AI-агентами й користувацькими застосунками (Web, CLI, мобільні, Slack/Teams) з офіційними SDK на TypeScript, Python і .NET, 8 community SDK та інтеграціями для 20+ фреймворків.",
+    "overview": "ag-ui-protocol/ag-ui вирішує проблему несумісних інтерфейсів взаємодії агентів із фронтендом, доповнюючи протоколи MCP (агент ↔ інструменти) та A2A (агент ↔ агент). На відміну від класичного request/response, AG-UI 1.0 задає заморожену JSON Schema 2020-12 специфікацію на 31 типізований тип подій у 8 сімействах (життєвий цикл, текст, tool calls, спільний стан через JSON Patch, міркування, активність, субагенти, raw/custom), транспортну незалежність (HTTP + SSE або бінарний Protobuf), детерміновану кодогенерацію SDK, протокольні middlewares (A2A, MCP, MCP Apps, A2UI) та інтерактивну вітрину Dojo для перевірки сумісності агентних фреймворків.",
+    "category": "AI агенти",
+    "subcategory": "Відкритий подієвий протокол AG-UI 1.0 (Agent-User Interaction), SDK на 11 мовах, протокольні middlewares (MCP/A2A/A2UI) та інтеграції з 20+ агентними фреймворками",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Фронтенд- та full-stack розробники (CopilotKit, React, Next.js, Angular, Vue, React Native, CLI), які підключають AI-агентів до UI",
+      "Автори агентних систем на LangChain/LangGraph, CrewAI, Google ADK, Microsoft Agent Framework, Mastra, Pydantic AI, LlamaIndex, Claude Agent SDK",
+      "Платформні архітектори, які будують стандартизований транспорт, generative UI (A2UI / MCP Apps) і human-in-the-loop сценарії"
+    ],
+    "tags": [
+      "ag-ui-protocol",
+      "agent-ui",
+      "ai-agents",
+      "protocol",
+      "sse",
+      "protobuf",
+      "generative-ui",
+      "a2a",
+      "mcp",
+      "typescript"
+    ]
+  },
+  "features": [
+    {
+      "name": "Заморожена специфікація AG-UI 1.0 (JSON Schema 2020-12) і кодогенерація SDK",
+      "summary": "Єдиний контракт протоколу із закритими схемами, зворотну сумісність 0.x/1.0, бінарним реєстром Protobuf-тегів та детермінованим генератором вихідного коду SDK.",
+      "howItWorks": "Каталог `spec/` містить стабільну специфікацію `spec/1.0/schema.json` із якорями під кожен тип (`#RunAgentInput`, `#TextMessageStartEvent`, `#JsonPatch` тощо), журнал бінарних номерів `spec/1.0/proto-freeze.txt` і робочу чернетку `spec/draft/schema.json`. Усі об'єкти закриті (`unevaluatedProperties: false`), а толерантність до невідомих полів (strip-and-warn) покладається на межі SDK. Генератор `spec/generator/generate.ts` детерміновано створює моделі для TypeScript, Python і .NET, а `spec/RECONCILIATION.md` відстежує паритет.",
+      "files": [
+        "spec/README.md",
+        "spec/1.0/schema.json",
+        "spec/1.0/proto-freeze.txt",
+        "spec/draft/schema.json",
+        "spec/generator/generate.ts",
+        "spec/RECONCILIATION.md"
+      ],
+      "highlights": [
+        "Повна двостороння сумісність між агентами 0.x та клієнтами 1.0",
+        "Автоматичне тестування валідних і невалідних JSON-фікстур із перевіркою точного `keywordLocation`"
+      ]
+    },
+    {
+      "name": "31 типізована подія у 8 сімействах і транспортна незалежність (SSE + Protobuf)",
+      "summary": "Уніфікований двосторонній потік від `RunAgentInput` до подій тексту, викликів інструментів, JSON Patch стану, зашифрованого reasoning і субагентів.",
+      "howItWorks": "Клієнт надсилає один об'єкт `RunAgentInput` (діалог, фронтенд-інструменти, спільний стан, контекст), а сервер стрімить події восьми сімейств: `Runs/Steps`, `Text messages`, `Tool calls`, `State` (`STATE_SNAPSHOT`, `STATE_DELTA` JSON Patch, `MESSAGES_SNAPSHOT`), `Reasoning` (включно з `REASONING_ENCRYPTED_VALUE`), `Activity`, `Subagents` та `RAW`/`CUSTOM`. Кодеки `@ag-ui/encoder`, `@ag-ui/proto` та `ag_ui.encoder.EventEncoder` адаптують потік під `HTTP + SSE` або бінарний `HTTP + Protobuf` залежно від заголовка `Accept`.",
+      "files": [
+        "sdks/typescript/packages/core/src/index.ts",
+        "sdks/typescript/packages/client/src/agent/http.ts",
+        "sdks/typescript/packages/encoder/src/index.ts",
+        "sdks/typescript/packages/proto/src/index.ts",
+        "sdks/python/ag_ui/core/events.py",
+        "sdks/python/ag_ui/encoder/encoder.py"
+      ],
+      "highlights": [
+        "Чітке розділення життєвого циклу (`RUN_STARTED`/`RUN_FINISHED`/`RUN_ERROR`), interrupt'ів human-in-the-loop і подій вкладених субагентів",
+        "Мінімальний агент може емітувати лише кілька базових подій і поступово розширювати функціональність"
+      ]
+    },
+    {
+      "name": "Офіційні SDK (TypeScript, Python, .NET), 8 Community SDK та CLI-скаффолдинг",
+      "summary": "Готові клієнтські та серверні пакети на 11 мовах (`@ag-ui/client`, `ag-ui-protocol`, `AGUI.Client`/`Server`) і генератор додатків `create-ag-ui-app`.",
+      "howItWorks": "Монорепозиторій містить три офіційні SDK у `sdks/typescript` (`core`, `client`, `encoder`, `proto`, `a2ui-toolkit`, `cli`), `sdks/python` (`ag-ui-protocol`) та `sdks/dotnet` (`AGUI.Abstractions`, `AGUI.Client`, `AGUI.Server`, `AGUI.Protobuf`, `AGUI.A2UI`), згенеровані зі схеми. Додатково в `sdks/community/` підтримуються SDK для Kotlin, Go, Java, Dart, Rust, Ruby, C++ і Swift, а `npx create-ag-ui-app@latest` розгортає стартові шаблони на CopilotKit/Next.js або CLI.",
+      "files": [
+        "sdks/typescript/packages/client/src/index.ts",
+        "sdks/typescript/packages/cli/src/index.ts",
+        "sdks/typescript/packages/a2ui-toolkit/src/index.ts",
+        "sdks/python/pyproject.toml",
+        "sdks/dotnet/src/AGUI.Client/AGUI.Client.csproj",
+        "sdks/dotnet/src/AGUI.Server/AGUI.Server.csproj",
+        "sdks/dotnet/src/AGUI.Protobuf/AGUI.Protobuf.csproj"
+      ],
+      "highlights": [
+        "Підтримка як браузерних/React-застосунків (через CopilotKit), так і серверного хостингу ASP.NET Core / FastAPI / термінала",
+        "Окремий CI-контроль експортів, ліцензій і паритету між SDK (`agui-cross-sdk-parity`)"
+      ]
+    },
+    {
+      "name": "Протокольні Middlewares для A2A, MCP, MCP Apps, A2UI та тротлінгу подій",
+      "summary": "Модульний прошарок трансформації та сумісності агентних протоколів і декларативних Generative UI специфікацій усередині потоку AG-UI.",
+      "howItWorks": "Пакет `middlewares/` надає адаптери, що вбудовуються у конвеєр клієнта чи сервера: `a2a-middleware` з'єднує AG-UI з агентами протоколу A2A, `mcp-middleware` і `mcp-apps-middleware` прокидають інструменти й інтерактивні MCP Apps у події AG-UI, `a2ui-middleware` переносить декларативний інтерфейс Google A2UI (доповнений навичкою `skills/ag-ui-a2ui-integration/SKILL.md`), а `event-throttle-middleware` регулює частоту стріму.",
+      "files": [
+        "middlewares/a2a-middleware/src/index.ts",
+        "middlewares/a2ui-middleware/src/index.ts",
+        "middlewares/mcp-middleware/src/index.ts",
+        "middlewares/mcp-apps-middleware/src/index.ts",
+        "middlewares/event-throttle-middleware/src/index.ts",
+        "middlewares/middleware-starter/src/index.ts",
+        "skills/ag-ui-a2ui-integration/SKILL.md"
+      ],
+      "highlights": [
+        "Готові шаблони `middleware-starter` та `server-starter` для швидкого додавання нових адаптерів",
+        "Узгоджена взаємодія трьох відкритих протоколів: AG-UI (користувач) + MCP (інструменти) + A2A (агенти)"
+      ]
+    },
+    {
+      "name": "Екосистема з 20+ інтеграцій провідних агентних фреймворків",
+      "summary": "Вбудовані або окремі адаптери для LangChain/LangGraph, CrewAI, Microsoft Agent Framework, Google ADK, AWS Strands, Mastra, Pydantic AI, LlamaIndex, Claude Agent SDK тощо.",
+      "howItWorks": "Каталог `integrations/` містить офіційні й спільнотні адаптери, які трансформують внутрішні цикли популярних фреймворків (LangGraph, CrewAI, Mastra, Google ADK, Antigravity, AWS Strands, Claude Agent SDK, Claude Managed Agents, OpenAI Agents, Spring AI, Cloudflare Agents, Agno, AG2, watsonx, Langroid, Vercel AI SDK) у стандартний потік подій AG-UI з підтримкою стримінгу, tool calls, interrupt'ів і спільного стану.",
+      "files": [
+        "integrations/langgraph/python/README.md",
+        "integrations/crew-ai/python/README.md",
+        "integrations/mastra/typescript/README.md",
+        "integrations/adk-middleware/js/README.md",
+        "integrations/claude-agent-sdk/python/README.md"
+      ],
+      "highlights": [
+        "Клієнтський UI не залежить від бекенд-фреймворку: зміна рушія агента відбувається прозоро для застосунку",
+        "Підтримка як Python, так і TypeScript / Go / Java інтеграцій"
+      ]
+    },
+    {
+      "name": "Інтерактивна вітрина AG-UI Dojo, CLI-клієнт та E2E тестування",
+      "summary": "Жива Next.js-платформа `apps/dojo` із демонстраціями всіх можливостей протоколу для кожного фреймворку та прикладом CLI-агента.",
+      "howItWorks": "`apps/dojo` об'єднує інтерактивні приклади всіх ключових сценаріїв AG-UI (`agentic_chat`, `agentic_generative_ui`, `shared_state`, `human_in_the_loop`, `agentic_chat_reasoning`, `a2a_chat`, `a2ui_*`, мультимодальність) для різних інтеграцій і служить основним E2E стендом Playwright із mock/live фікстурами. Додатково `apps/client-cli-example` демонструє термінального AG-UI агента з локальними інструментами.",
+      "files": [
+        "apps/dojo/package.json",
+        "apps/dojo/src/app/page.tsx",
+        "apps/dojo/src/app/[integrationId]/feature/(v2)/agentic_chat/page.tsx",
+        "apps/dojo/src/app/[integrationId]/feature/(v2)/agentic_generative_ui/page.tsx",
+        "apps/client-cli-example/src/index.ts",
+        "apps/client-cli-example/src/agent.ts"
+      ],
+      "highlights": [
+        "Фікстури `protocol-check` та візуальні Playwright E2E-тести для регресійного контролю",
+        "Єдиний монорепозиторій під керуванням Nx і pnpm для одночасної збірки й тестування SDK, адаптерів і додатків"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Специфікаційно-керований Nx + pnpm мультимовний монорепозиторій: центральне джерело істини у `spec/` (JSON Schema 2020-12 + Protobuf ledger) детерміновано генерує типізовані моделі та енкодери для офіційних SDK (`sdks/typescript`, `sdks/python`, `sdks/dotnet`) і синхронізується з 8 community SDK. Поверх ядра протоколу працюють `middlewares/` (A2A, A2UI, MCP, throttling), 20+ адаптерів фреймворків у `integrations/` та референсні клієнти в `apps/dojo` і `apps/client-cli-example`.",
+    "entryPoints": [
+      {
+        "path": "spec/1.0/schema.json",
+        "role": "Офіційна заморожена JSON Schema 2020-12 специфікація AG-UI 1.0 з якорями для кожного типу подій"
+      },
+      {
+        "path": "spec/generator/generate.ts",
+        "role": "Детермінований генератор типізованих моделей і протокольних структур у SDK"
+      },
+      {
+        "path": "sdks/typescript/packages/client/src/index.ts",
+        "role": "Головний TypeScript клієнт `@ag-ui/client` для підключення веб- та Node.js застосунків до агентів"
+      },
+      {
+        "path": "sdks/typescript/packages/cli/src/index.ts",
+        "role": "CLI-скаффолдер `create-ag-ui-app` для швидкого створення нових AG-UI проєктів"
+      },
+      {
+        "path": "sdks/python/ag_ui/core/events.py",
+        "role": "Pydantic/типізовані події протоколу в Python SDK `ag-ui-protocol`"
+      },
+      {
+        "path": "apps/dojo/src/app/page.tsx",
+        "role": "Головна сторінка інтерактивної вітрини прикладів AG-UI Dojo (Next.js)"
+      },
+      {
+        "path": "apps/client-cli-example/src/index.ts",
+        "role": "Приклад термінального AG-UI клієнта та локального агента з інструментами"
+      }
+    ],
+    "components": [
+      {
+        "name": "Protocol Specification & Code Generator",
+        "role": "Заморожений JSON Schema 1.0, чернетка специфікації, `proto-freeze.txt`, фікстури валідації та генератор SDK",
+        "files": [
+          "spec/1.0/schema.json",
+          "spec/1.0/proto-freeze.txt",
+          "spec/draft/schema.json",
+          "spec/generator/generate.ts",
+          "spec/RECONCILIATION.md"
+        ]
+      },
+      {
+        "name": "Multi-Language Core & Transport SDKs",
+        "role": "Клієнти, енкодери (SSE / Protobuf) і базові типи подій для TypeScript, Python і .NET",
+        "files": [
+          "sdks/typescript/packages/core/src/index.ts",
+          "sdks/typescript/packages/client/src/agent/http.ts",
+          "sdks/typescript/packages/encoder/src/index.ts",
+          "sdks/python/ag_ui/encoder/encoder.py",
+          "sdks/dotnet/src/AGUI.Client/AGUI.Client.csproj"
+        ]
+      },
+      {
+        "name": "Protocol & UI Middlewares",
+        "role": "Адаптери сумісності з A2A, MCP, MCP Apps, A2UI та обмеження частоти подій",
+        "files": [
+          "middlewares/a2a-middleware/src/index.ts",
+          "middlewares/a2ui-middleware/src/index.ts",
+          "middlewares/mcp-middleware/src/index.ts",
+          "middlewares/mcp-apps-middleware/src/index.ts",
+          "middlewares/event-throttle-middleware/src/index.ts"
+        ]
+      },
+      {
+        "name": "Agent Framework Integrations",
+        "role": "Адаптери для LangGraph, CrewAI, Mastra, Google ADK, Claude Agent SDK, AWS Strands, Pydantic AI тощо",
+        "files": [
+          "integrations/langgraph/python/README.md",
+          "integrations/crew-ai/python/README.md",
+          "integrations/mastra/typescript/README.md",
+          "integrations/adk-middleware/js/README.md",
+          "integrations/claude-agent-sdk/python/README.md"
+        ]
+      },
+      {
+        "name": "AG-UI Dojo & Reference Apps",
+        "role": "Next.js демо-стенд усіх фіч протоколу та приклад CLI-клієнта для E2E тестування",
+        "files": [
+          "apps/dojo/package.json",
+          "apps/dojo/src/app/page.tsx",
+          "apps/dojo/src/app/[integrationId]/feature/(v2)/agentic_chat/page.tsx",
+          "apps/client-cli-example/src/index.ts"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Застосунок клієнта (`@ag-ui/client`, `AGUI.Client`, CopilotKit або CLI) формує `RunAgentInput` із поточними повідомленнями, фронтенд-інструментами, спільним станом і контекстом та надсилає HTTP-запит на AG-UI ендпоїнт агента.",
+      "2. Інтеграція або агентний сервер (FastAPI / ASP.NET Core / Node.js) перетворює внутрішні кроки вибраного фреймворку (LangGraph, CrewAI, ADK, Mastra тощо) у типізовані події AG-UI (`RUN_STARTED`, `TEXT_MESSAGE_*`, `TOOL_CALL_*`, `STATE_DELTA`, `REASONING_*`, `SUBAGENT_*`).",
+      "3. `EventEncoder` / `@ag-ui/encoder` / `@ag-ui/proto` серіалізує потік подій у SSE або бінарний Protobuf відповідно до заголовка `Accept`, за потреби пропускаючи через middlewares (A2A, A2UI, MCP, throttle).",
+      "4. На стороні клієнта транспортний шар (`HttpAgent`) декодує потік, оновлює повідомлення й локальний стан через RFC 6902 JSON Patch, виконує фронтенд-інструменти або рендерить декларативний/генеративний UI.",
+      "5. Якщо агент завершує хід зі статусом `interrupt` (human-in-the-loop), UI збирає підтвердження чи редагування користувача і запускає наступний `RunAgentInput` із продовженням стану."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Огляд протоколу AG-UI 1.0, швидкий старт Python+TS за 30 рядків, таблиця 31 події, інтеграції та SDK"
+    },
+    {
+      "path": "package.json",
+      "role": "Коренева конфігурація Nx/pnpm монорепозиторію зі скриптами збірки, лінтингу, перевірки типів і релізу SDK"
+    },
+    {
+      "path": "spec/1.0/schema.json",
+      "role": "Заморожений JSON Schema 2020-12 контракт протоколу AG-UI 1.0"
+    },
+    {
+      "path": "spec/generator/generate.ts",
+      "role": "Генератор типів SDK безпосередньо зі специфікації"
+    },
+    {
+      "path": "sdks/typescript/packages/core/src/index.ts",
+      "role": "Ядро протоколу та типів подій для TypeScript (`@ag-ui/core`)"
+    },
+    {
+      "path": "sdks/typescript/packages/client/src/index.ts",
+      "role": "Клієнтський SDK `@ag-ui/client` для підключення застосунків до AG-UI агентів"
+    },
+    {
+      "path": "sdks/python/ag_ui/core/events.py",
+      "role": "Моделі подій протоколу AG-UI у Python SDK (`ag-ui-protocol`)"
+    },
+    {
+      "path": "sdks/dotnet/src/AGUI.Client/AGUI.Client.csproj",
+      "role": "Проєкт клієнтського .NET SDK (`AGUI.Client`)"
+    },
+    {
+      "path": "middlewares/a2ui-middleware/src/index.ts",
+      "role": "Middleware інтеграції декларативного Generative UI (A2UI) у потік AG-UI"
+    },
+    {
+      "path": "apps/dojo/src/app/page.tsx",
+      "role": "Інтерактивна вітрина AG-UI Dojo з прикладами для всіх підтримуваних фреймворків"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "Python",
+      "C# / .NET",
+      "JSON Schema 2020-12",
+      "Server-Sent Events (SSE)",
+      "Protocol Buffers",
+      "JSON Patch (RFC 6902)",
+      "Nx",
+      "Next.js",
+      "FastAPI",
+      "Playwright"
+    ],
+    "runtimes": [
+      "Node.js >=18 (рекомендовано 22)",
+      "Python >=3.9",
+      ".NET"
+    ],
+    "packageManagers": [
+      "pnpm",
+      "pip",
+      "dotnet"
+    ],
+    "services": [
+      "OpenAI / Anthropic / Google Gemini / Azure OpenAI (для демо в Dojo та інтеграцій)",
+      "LangSmith / Tavily (для окремих демо-агентів)"
+    ],
+    "envVars": [
+      {
+        "name": "OPENAI_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "ANTHROPIC_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "GOOGLE_GENAI_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "GOOGLE_GENAI_USE_VERTEXAI",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "AZURE_OPENAI_ENDPOINT",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "AZURE_OPENAI_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "LANGSMITH_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "PORT",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

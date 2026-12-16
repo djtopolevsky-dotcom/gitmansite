@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>zakirkun/deep-eye — опис функцій і архітектури</title>
+  <meta name="description" content="AI-керований інструмент пентесту та сканування вразливостей (v1.4.0 Hanzou): оркеструє 12+ LLM-провайдерів з автоматичним failover для генерації контекстних payload&#39;ів, виконує 50+ перевірок безпеки, AI-тріаж і compliance-мапінг (PCI-DSS v4, SOC 2, ISO 27001)." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="zakirkun/deep-eye — опис функцій і архітектури" />
+  <meta property="og:description" content="AI-керований інструмент пентесту та сканування вразливостей (v1.4.0 Hanzou): оркеструє 12+ LLM-провайдерів з автоматичним failover для генерації контекстних payload&#39;ів, виконує 50+ перевірок безпеки, AI-тріаж і compliance-мапінг (PCI-DSS v4, SOC 2, ISO 27001)." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/zakirkun-deep-eye/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/zakirkun-deep-eye/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="zakirkun/deep-eye — опис функцій і архітектури" />
+  <meta name="twitter:description" content="AI-керований інструмент пентесту та сканування вразливостей (v1.4.0 Hanzou): оркеструє 12+ LLM-провайдерів з автоматичним failover для генерації контекстних payload&#39;ів, виконує 50+ перевірок безпеки, AI-тріаж і compliance-мапінг (PCI-DSS v4, SOC 2, ISO 27001)." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">AI-керований інструмент пентесту та сканування вразливостей із мульти-LLM оркестрацією, CVE RAG і бібліотекою агентних скілів</span></div>
+      <h1>zakirkun/deep-eye</h1>
+      <p class="lead">AI-керований інструмент пентесту та сканування вразливостей (v1.4.0 Hanzou): оркеструє 12+ LLM-провайдерів з автоматичним failover для генерації контекстних payload&#39;ів, виконує 50+ перевірок безпеки, AI-тріаж і compliance-мапінг (PCI-DSS v4, SOC 2, ISO 27001).</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Deep Eye orchestrates multiple AI providers (OpenAI, Claude, Grok, Gemini, OLLAMA, Groq, Mistral, OpenRouter, LiteLLM, LM Studio) for intelligent payload generation, scans targets for 45+ vulnerability types, and produces professional reports with compliance mapping.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: NOASSERTION</span>
+        <span class="badge">★ 2 941</span>
+        <span class="badge">Гілка: main @ e4397d1</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/zakirkun/deep-eye" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (11)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>zakirkun/deep-eye — конфігураційно керована модульна платформа автоматизованого тестування на проникнення на Python 3.8+, яка поєднує багатопотоковий краулер та сканер вразливостей із мульти-LLM оркестрацією (`AIProviderManager`). Система підтримує інтелектуальну генерацію й обфускацію payload&#39;ів, Nuclei-подібні YAML-шаблони, OpenAPI-імпорт, перехоплювальний проксі, браузерну автоматизацію (Playwright/Selenium), локальний TF-IDF CVE RAG-індекс, AI-тріаж хибнопозитивних спрацювань, генератор Bug Bounty звітів, порівняння сканів (`--diff` / `--retest-new`), а також каталог агентних скілів `.agents/skills/` для AI-агентів.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Пентестери, AppSec-інженери та команди Red/Blue Team для автоматизації перевірок авторизованих цілей</li>
+            <li>Bug Bounty дослідники, яким потрібна контекстна генерація payload&#39;ів, AI-тріаж і готові HackerOne-style звіти</li>
+            <li>DevSecOps-інженери для CI/CD-інтеграції (JUnit, SARIF, `--retest-new`, compliance-мапінг)</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#pentesting</span><span class="tag">#vulnerability-scanner</span><span class="tag">#ai-agents</span><span class="tag">#multi-llm</span><span class="tag">#cve-rag</span><span class="tag">#compliance</span><span class="tag">#bug-bounty</span><span class="tag">#agent-skills</span><span class="tag">#python</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Мульти-LLM оркестрація з ретраями, failover та tool calling</h3>
+              </div>
+              <p>Єдина абстракція `generate()` для 12+ хмарних і локальних AI-провайдерів із автоматичним перемиканням при збоях і підтримкою виклику інструментів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `AIProviderManager` (`ai_providers/provider_manager.py`) ініціалізує увімкнені провайдери (`openai`, `claude`, `grok`, `ollama`, `mistral`, `openrouter`, `orcarouter`, `requesty`, `gemini`, `groq`, `lmstudio`, `litellm`, `nvidia_nim`) з конфіга. Метод `generate()` виконує до 3 спроб з експоненційною затримкою (`2^attempt`), відхиляє порожні відповіді й автоматично переключається на резервних провайдерів, а `generate_with_tools()` і `ai_providers/tool_runtime.py` забезпечують багатоходовий tool calling.</div>
+              <ul class="clean-list">
+                <li>Підтримка як хмарних API (OpenAI, Claude, Gemini, Grok, OpenRouter, NVIDIA NIM), так і локальних серверів (OLLAMA, LM Studio)</li>
+                <li>Автоматичний failover між активним і резервними провайдерами без переривання сканування</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/ai_providers/provider_manager.py" target="_blank" rel="noreferrer">ai_providers/provider_manager.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/ai_providers/openai_provider.py" target="_blank" rel="noreferrer">ai_providers/openai_provider.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/ai_providers/claude_provider.py" target="_blank" rel="noreferrer">ai_providers/claude_provider.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/ai_providers/ollama_provider.py" target="_blank" rel="noreferrer">ai_providers/ollama_provider.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/ai_providers/litellm_provider.py" target="_blank" rel="noreferrer">ai_providers/litellm_provider.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/ai_providers/nvidia_nim_provider.py" target="_blank" rel="noreferrer">ai_providers/nvidia_nim_provider.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/ai_providers/tool_runtime.py" target="_blank" rel="noreferrer">ai_providers/tool_runtime.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Багатопотоковий рушій сканування й 50+ перевірок вразливостей</h3>
+              </div>
+              <p>Повний конвеєр від рекогносцировки й краулінгу до паралельного тестування SQLi, XSS, SSRF, JWT, GraphQL, IDOR, HTTP smuggling, SSTI та мобільного аналізу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `ScannerEngine` (`core/scanner_engine.py`) керує пулами `ThreadPoolExecutor` (краулінг до 10 потоків, сканування до 50), обмежує запити через `HTTPClient` (`TokenBucket`, опційний `curl_cffi` для TLS evasion) і передає цілі в `VulnerabilityScanner` (`core/vulnerability_scanner.py`). Класичні тестери, 27 динамічних `_feature_testers` (від `cors_csp`, `jwt_deep`, `graphql_deep`, `idor`, `ssrf_cloud` до `frida_mobile`) та `AIPayloadGenerator` формують контекстні payload&#39;и з урахуванням WAF і обфускації.</div>
+              <ul class="clean-list">
+                <li>Понад 50 типів перевірок веб-, API-, WebSocket/SSE-, хмарних та мобільних векторів атак</li>
+                <li>Контекстна генерація payload&#39;ів на базі WAF-фінгерпринту та точок ін&#39;єкції</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/scanner_engine.py" target="_blank" rel="noreferrer">core/scanner_engine.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/vulnerability_scanner.py" target="_blank" rel="noreferrer">core/vulnerability_scanner.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/ai_payload_generator.py" target="_blank" rel="noreferrer">core/ai_payload_generator.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/injection_surfaces.py" target="_blank" rel="noreferrer">core/injection_surfaces.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/obfuscation.py" target="_blank" rel="noreferrer">core/obfuscation.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/api_security/api_tester.py" target="_blank" rel="noreferrer">modules/api_security/api_tester.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/jwt_deep/tester.py" target="_blank" rel="noreferrer">modules/jwt_deep/tester.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/graphql_deep/tester.py" target="_blank" rel="noreferrer">modules/graphql_deep/tester.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/idor/tester.py" target="_blank" rel="noreferrer">modules/idor/tester.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/ssrf_cloud/tester.py" target="_blank" rel="noreferrer">modules/ssrf_cloud/tester.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Nuclei-подібні YAML-шаблони, OpenAPI ingest, браузерна автоматизація та OAST/Proxy</h3>
+              </div>
+              <p>Декларативні YAML-шаблони перевірок, сідінг ендпоїнтів із OpenAPI/Swagger, рендеринг у Playwright, перехоплення трафіку та OAST-сервер зворотних викликів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `modules/template_engine/` (`loader.py`, `parser.py`, `executor.py`, `matcher.py`) виконує шаблони з `templates/` із підстановкою `{{BaseURL}}`, `{{Hostname}}`, `{{RandomString}}`. `modules/openapi_ingest/parser.py` розгортає API-специфікації у стартовий набір URL, `modules/login_replay/` відтворює сценарії автентифікації, `modules/captcha_detection/` та `modules/challenge_solver/` виявляють і обробляють CAPTCHA, `SmartBrowserTester` запускає Playwright, а `ProxyRunner` (mitmproxy/mitmweb) і `OASTCallbackServer` ловлять аут-оф-бенд взаємодії.</div>
+              <ul class="clean-list">
+                <li>Вбудовані шаблони викриття секретів, `.env`, `.git`, бекапів і Swagger UI у `templates/`</li>
+                <li>Мапінг знахідок із шаблонів одразу на оцінки CVSS</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/template_engine/loader.py" target="_blank" rel="noreferrer">modules/template_engine/loader.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/template_engine/parser.py" target="_blank" rel="noreferrer">modules/template_engine/parser.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/template_engine/executor.py" target="_blank" rel="noreferrer">modules/template_engine/executor.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/template_engine/matcher.py" target="_blank" rel="noreferrer">modules/template_engine/matcher.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/openapi_ingest/parser.py" target="_blank" rel="noreferrer">modules/openapi_ingest/parser.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/browser_automation/smart_tester.py" target="_blank" rel="noreferrer">modules/browser_automation/smart_tester.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/intercepting_proxy/proxy_runner.py" target="_blank" rel="noreferrer">modules/intercepting_proxy/proxy_runner.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/utils/oast_server.py" target="_blank" rel="noreferrer">utils/oast_server.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/login_replay/player.py" target="_blank" rel="noreferrer">modules/login_replay/player.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">TF-IDF CVE RAG, AI-планувальник атак, AI-тріаж і Bug Bounty Writer</h3>
+              </div>
+              <p>Пост-обробка результатів через AI та локальний пошук CVE: планування пріоритетів, фільтрація false positives, підсумування доказів і генерація звітів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `CVERagIndex` (`modules/cve_intelligence/rag_index.py`) будує TF-IDF індекс на `scikit-learn` поверх таблиць `cve_entries` і `cve_technologies` у SQLite (сервісні скрипти `scripts/update_cve_database.py` та `scripts/build_cve_rag_index.py`), щоб збагачувати знахідки та payload&#39;и релевантними CVE. `modules/ai_planner/planner.py` оптимізує порядок перевірок після рекону, `AITriage` (`modules/ai_triage/triage.py`) оцінює впевненість і відсіює хибні спрацювання (`fp_replay/replayer.py`), а `bounty_writer.py` готує звіти у стилі HackerOne.</div>
+              <ul class="clean-list">
+                <li>Локальний TF-IDF RAG без зовнішньої векторної БД (збереження у `data/cve_rag_index.pkl`)</li>
+                <li>Автоматичне переперевірення (FP replay) і генерація стислого summary доказів для критичних знахідок</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/cve_intelligence/rag_index.py" target="_blank" rel="noreferrer">modules/cve_intelligence/rag_index.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/cve_intelligence/cve_matcher.py" target="_blank" rel="noreferrer">modules/cve_intelligence/cve_matcher.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/cve_intelligence/live_lookup.py" target="_blank" rel="noreferrer">modules/cve_intelligence/live_lookup.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/ai_planner/planner.py" target="_blank" rel="noreferrer">modules/ai_planner/planner.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/ai_triage/triage.py" target="_blank" rel="noreferrer">modules/ai_triage/triage.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/ai_triage/bounty_writer.py" target="_blank" rel="noreferrer">modules/ai_triage/bounty_writer.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/fp_replay/replayer.py" target="_blank" rel="noreferrer">modules/fp_replay/replayer.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/evidence_summary/summarizer.py" target="_blank" rel="noreferrer">modules/evidence_summary/summarizer.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Compliance-мапінг, дедуплікація, Scan Diff / Retest-New та 7 форматів експорту</h3>
+              </div>
+              <p>Мапінг вразливостей на стандарти безпеки, усунення дублікатів, диференційне порівняння запусків для CI/CD і вивантаження у 7 форматів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `ReportGenerator` (`core/report_generator.py`) підтримує експорт в `html`, `pdf` (ReportLab), `json`, `sarif`, `junit`, `csv` та `xlsx`. `utils/compliance/mapper.py` зіставляє типи вразливостей із контролями `PCI-DSS v4`, `SOC 2 CC` та `ISO 27001:2022`. `utils/finding_fingerprint.py` обчислює SHA-256 відбиток (`type|path|parameter|root_cause_hint`) для дедуплікації, `core/scan_diff.py` та прапорець `--retest-new` виділяють лише нові знахідки відносно baseline JSON, а `--scope-nl` обмежує область сканування природною мовою.</div>
+              <ul class="clean-list">
+                <li>Режим `--diff` генерує автономний HTML/JSON/CSV звіт без повторного запуску сканування</li>
+                <li>Сповіщення результатів у Slack, Discord або Email через `NotificationManager`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/report_generator.py" target="_blank" rel="noreferrer">core/report_generator.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/scan_diff.py" target="_blank" rel="noreferrer">core/scan_diff.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/utils/compliance/mapper.py" target="_blank" rel="noreferrer">utils/compliance/mapper.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/utils/finding_fingerprint.py" target="_blank" rel="noreferrer">utils/finding_fingerprint.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/utils/exports/junit_builder.py" target="_blank" rel="noreferrer">utils/exports/junit_builder.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/utils/exports/csv_builder.py" target="_blank" rel="noreferrer">utils/exports/csv_builder.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/utils/exports/xlsx_builder.py" target="_blank" rel="noreferrer">utils/exports/xlsx_builder.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/utils/exports/diff_renderer.py" target="_blank" rel="noreferrer">utils/exports/diff_renderer.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/utils/nl_scope.py" target="_blank" rel="noreferrer">utils/nl_scope.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/utils/scope_manager.py" target="_blank" rel="noreferrer">utils/scope_manager.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Бібліотека агентних скілів (.agents/skills/), плагіни та майстер онбордингу</h3>
+              </div>
+              <p>Вбудований каталог markdown-скілів для AI-агентів безпеки, система користувацьких плагінів `PluginBase` і початковий майстер конфігурації.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `proxy/system.py` сканує `.agents/skills/**/*.md` і формує блок `&lt;available_skills&gt;` з абсолютними шляхами для ледачого підвантаження скілів (`pentest`, `bug-bounty`, `red-team`, `blue-team`, `ctf`, а також спеціалізовані файли для SQLi, XSS, SSRF, JWT, GraphQL, Cloud Security та Next.js). Користувацькі розширення підвантажуються через `core/plugin_manager.py`, а `ConfigLoader` (`utils/config_loader.py`) та `utils/onboard.py` забезпечують підстановку `${ENV_VAR}` і інтерактивне налаштування `--setup`.</div>
+              <ul class="clean-list">
+                <li>Ієрархічна навігація агентів через `AGENTS.md` та `CLAUDE.md` у корені й піддиректоріях</li>
+                <li>Безпечна підстановка змінних оточення `${ENV_VAR:-default}` всередині `config.yaml`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/proxy/system.py" target="_blank" rel="noreferrer">proxy/system.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/.agents/skills/pentest/SKILL.md" target="_blank" rel="noreferrer">.agents/skills/pentest/SKILL.md</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/.agents/skills/bug-bounty/SKILL.md" target="_blank" rel="noreferrer">.agents/skills/bug-bounty/SKILL.md</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/.agents/skills/red-team/SKILL.md" target="_blank" rel="noreferrer">.agents/skills/red-team/SKILL.md</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/.agents/skills/blue-team/SKILL.md" target="_blank" rel="noreferrer">.agents/skills/blue-team/SKILL.md</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/plugin_manager.py" target="_blank" rel="noreferrer">core/plugin_manager.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/plugins/example_plugin.py" target="_blank" rel="noreferrer">plugins/example_plugin.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/utils/onboard.py" target="_blank" rel="noreferrer">utils/onboard.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/utils/config_loader.py" target="_blank" rel="noreferrer">utils/config_loader.py</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Багатошарова модульна CLI-архітектура на Python 3.8+: точка входу `deep_eye.py` ініціалізує конфігурацію, фільтр області `--scope-nl`, менеджер провайдерів `AIProviderManager` і головний оркестратор `ScannerEngine`. Ядро сканування координує фази рекогносцировки, краулінгу, багатопотокового виконання тестерів у `modules/`, YAML-шаблонів і браузерних перевірок, після чого пропускає знахідки через дедуплікацію, CVE RAG, compliance-мапінг, AI-тріаж і `ReportGenerator`.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/deep_eye.py" target="_blank" rel="noreferrer">deep_eye.py</a></td><td>Головний CLI інтерфейс (`deep-eye`), розбір аргументів (`-u`, `-c`, `--formats`, `--diff`, `--retest-new`, `--scope-nl`, `--setup`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/scanner_engine.py" target="_blank" rel="noreferrer">core/scanner_engine.py</a></td><td>Оркестратор життєвого циклу сканування (логін, рекон, краулінг, пул потоків, пост-обробка)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/scripts/update_cve_database.py" target="_blank" rel="noreferrer">scripts/update_cve_database.py</a></td><td>Утиліта оновлення локальної SQLite-бази CVE</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/scripts/build_cve_rag_index.py" target="_blank" rel="noreferrer">scripts/build_cve_rag_index.py</a></td><td>Скрипт побудови TF-IDF індексу `data/cve_rag_index.pkl` для CVE RAG</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/proxy/system.py" target="_blank" rel="noreferrer">proxy/system.py</a></td><td>Точка виявлення та інжекції локальних скілів `.agents/skills/` у системний промпт AI-агентів</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Multi-AI Provider Layer</strong>
+              <p style="margin-top:6px">Уніфікована обгортка над 12+ LLM API з ретраями, failover та підтримкою tool calling</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/ai_providers/provider_manager.py" target="_blank" rel="noreferrer">ai_providers/provider_manager.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/ai_providers/openai_provider.py" target="_blank" rel="noreferrer">ai_providers/openai_provider.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/ai_providers/claude_provider.py" target="_blank" rel="noreferrer">ai_providers/claude_provider.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/ai_providers/litellm_provider.py" target="_blank" rel="noreferrer">ai_providers/litellm_provider.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/ai_providers/tool_runtime.py" target="_blank" rel="noreferrer">ai_providers/tool_runtime.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Core Scanner &amp; Payload Pipeline</strong>
+              <p style="margin-top:6px">Управління станом пентесту, багатопотоковим скануванням, генерацією payload&#39;ів і обфускацією</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/scanner_engine.py" target="_blank" rel="noreferrer">core/scanner_engine.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/vulnerability_scanner.py" target="_blank" rel="noreferrer">core/vulnerability_scanner.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/ai_payload_generator.py" target="_blank" rel="noreferrer">core/ai_payload_generator.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/pentest_state_manager.py" target="_blank" rel="noreferrer">core/pentest_state_manager.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/plugin_manager.py" target="_blank" rel="noreferrer">core/plugin_manager.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Attack, Browser &amp; Template Modules</strong>
+              <p style="margin-top:6px">Плагінні тестери вразливостей, YAML-шаблонізатор, OpenAPI-парсер, Playwright-браузер, mitmproxy і OAST</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/template_engine/executor.py" target="_blank" rel="noreferrer">modules/template_engine/executor.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/openapi_ingest/parser.py" target="_blank" rel="noreferrer">modules/openapi_ingest/parser.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/browser_automation/smart_tester.py" target="_blank" rel="noreferrer">modules/browser_automation/smart_tester.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/intercepting_proxy/proxy_runner.py" target="_blank" rel="noreferrer">modules/intercepting_proxy/proxy_runner.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/captcha_detection/detector.py" target="_blank" rel="noreferrer">modules/captcha_detection/detector.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>AI Intelligence, Triage &amp; RAG</strong>
+              <p style="margin-top:6px">Планування атак, TF-IDF пошук по CVE, відсів false positives, повторна перевірка та підготовка Bug Bounty звітів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/cve_intelligence/rag_index.py" target="_blank" rel="noreferrer">modules/cve_intelligence/rag_index.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/cve_intelligence/cve_matcher.py" target="_blank" rel="noreferrer">modules/cve_intelligence/cve_matcher.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/ai_planner/planner.py" target="_blank" rel="noreferrer">modules/ai_planner/planner.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/ai_triage/triage.py" target="_blank" rel="noreferrer">modules/ai_triage/triage.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/ai_triage/bounty_writer.py" target="_blank" rel="noreferrer">modules/ai_triage/bounty_writer.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Compliance, Diff &amp; Export Utilities</strong>
+              <p style="margin-top:6px">Нормалізація вразливостей, відбитки, порівняння сканів, compliance-мапінг і побудова звітів у 7 форматах</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/report_generator.py" target="_blank" rel="noreferrer">core/report_generator.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/scan_diff.py" target="_blank" rel="noreferrer">core/scan_diff.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/utils/compliance/mapper.py" target="_blank" rel="noreferrer">utils/compliance/mapper.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/utils/finding_fingerprint.py" target="_blank" rel="noreferrer">utils/finding_fingerprint.py</a><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/utils/exports/diff_renderer.py" target="_blank" rel="noreferrer">utils/exports/diff_renderer.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. `deep_eye.py:main()` завантажує `config.yaml` через `ConfigLoader` (або запускає майстер `utils/onboard.py`), застосовує `--scope-nl` та ініціалізує `AIProviderManager` і `ScannerEngine`.</li>
+            <li>2. `ScannerEngine.scan()` виконує опціональні підготовчі етапи: `login_replay`, `ReconEngine`, пошук піддоменів, BFS-краулінг і завантаження ендпоїнтів із OpenAPI + пріоритизацію через `ai_planner`.</li>
+            <li>3. Для кожного URL у `ThreadPoolExecutor` завантажується відповідь через `HTTPClient`, перевіряється CAPTCHA / challenge solver, `AIPayloadGenerator` генерує payload&#39;и, а `VulnerabilityScanner`, YAML-шаблони, Playwright, плагіни й `SecretsDetector` збирають знахідки.</li>
+            <li>4. У фазі пост-обробки знахідки дедуплікуються за SHA-256 відбитком, проходять `fp_replay`, `evidence_summary`, збагачення `CVERagIndex`, мапінг на PCI-DSS/SOC2/ISO27001 і `AITriage`.</li>
+            <li>5. Якщо задано `--retest-new`, фільтруються лише нові відносно baseline знахідки; далі `ReportGenerator` формує звіти (`html`, `pdf`, `json`, `sarif`, `junit`, `csv`, `xlsx`), і спрацьовують сповіщення.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/deep_eye.py" target="_blank" rel="noreferrer">deep_eye.py</a></td><td>Головний CLI-скрипт запуску сканування, diff-порівнянь та налаштування</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/scanner_engine.py" target="_blank" rel="noreferrer">core/scanner_engine.py</a></td><td>Оркестратор усього процесу сканування, потоків і інтеграцій</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/vulnerability_scanner.py" target="_blank" rel="noreferrer">core/vulnerability_scanner.py</a></td><td>Диспетчер 50+ перевірок вразливостей і підключуваних модулів у `modules/`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/ai_providers/provider_manager.py" target="_blank" rel="noreferrer">ai_providers/provider_manager.py</a></td><td>Менеджер 12+ AI-провайдерів із ретраями, failover та tool calling</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/ai_payload_generator.py" target="_blank" rel="noreferrer">core/ai_payload_generator.py</a></td><td>AI-генератор контекстних payload&#39;ів з урахуванням WAF і OAST</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/cve_intelligence/rag_index.py" target="_blank" rel="noreferrer">modules/cve_intelligence/rag_index.py</a></td><td>Локальний TF-IDF RAG-індекс по базі CVE на основі scikit-learn</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/modules/template_engine/executor.py" target="_blank" rel="noreferrer">modules/template_engine/executor.py</a></td><td>Виконавець Nuclei-подібних YAML-шаблонів із підтримкою підстановок і матчерів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/core/report_generator.py" target="_blank" rel="noreferrer">core/report_generator.py</a></td><td>Генератор звітів у 7 форматах (HTML, PDF, JSON, SARIF, JUnit, CSV, XLSX)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/utils/compliance/mapper.py" target="_blank" rel="noreferrer">utils/compliance/mapper.py</a></td><td>Мапер знахідок на стандарти PCI-DSS v4, SOC 2 CC та ISO 27001:2022</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/proxy/system.py" target="_blank" rel="noreferrer">proxy/system.py</a></td><td>Завантажувач агентних скілів із `.agents/skills/` для AI-асистентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/zakirkun/deep-eye/blob/e4397d17fcd6820489f36e0ed52f120d8a6b0c3d/config/config.example.yaml" target="_blank" rel="noreferrer">config/config.example.yaml</a></td><td>Повний шаблон конфігурації провайдерів, сканера, перевірок і експорту</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">Requests</span> <span class="badge badge-accent" style="margin:2px">Playwright</span> <span class="badge badge-accent" style="margin:2px">Selenium</span> <span class="badge badge-accent" style="margin:2px">scikit-learn</span> <span class="badge badge-accent" style="margin:2px">SQLAlchemy</span> <span class="badge badge-accent" style="margin:2px">Jinja2</span> <span class="badge badge-accent" style="margin:2px">ReportLab</span> <span class="badge badge-accent" style="margin:2px">Rich</span> <span class="badge badge-accent" style="margin:2px">PyYAML</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python &gt;=3.8</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pip</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">OpenAI / Anthropic Claude / Gemini / Grok / Mistral / Groq / OpenRouter / OrcaRouter / LiteLLM / NVIDIA NIM</span> <span class="badge badge-sky" style="margin:2px">OLLAMA / LM Studio</span> <span class="badge badge-sky" style="margin:2px">mitmproxy / mitmweb</span> <span class="badge badge-sky" style="margin:2px">Slack / Discord / Email Notifications</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: zakirkun/deep-eye (main @ e4397d1)</span>
+      <span>Останній коміт: 30 жовт. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

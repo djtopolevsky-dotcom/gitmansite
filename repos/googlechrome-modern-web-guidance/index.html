@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GoogleChrome/modern-web-guidance — опис функцій і архітектури</title>
+  <meta name="description" content="Кураторський набір Agent Skills (`modern-web-guidance` і `chrome-extensions`) від команд Chrome, Edge, Firefox та MDN із 217 гайдами по 284 можливостях веб-платформи, Baseline-сумісністю й локальним CLI-пошуком" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="GoogleChrome/modern-web-guidance — опис функцій і архітектури" />
+  <meta property="og:description" content="Кураторський набір Agent Skills (`modern-web-guidance` і `chrome-extensions`) від команд Chrome, Edge, Firefox та MDN із 217 гайдами по 284 можливостях веб-платформи, Baseline-сумісністю й локальним CLI-пошуком" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/googlechrome-modern-web-guidance/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/googlechrome-modern-web-guidance/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GoogleChrome/modern-web-guidance — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Кураторський набір Agent Skills (`modern-web-guidance` і `chrome-extensions`) від команд Chrome, Edge, Firefox та MDN із 217 гайдами по 284 можливостях веб-платформи, Baseline-сумісністю й локальним CLI-пошуком" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Скіли веб-платформи для AI-агентів</span></div>
+      <h1>GoogleChrome/modern-web-guidance</h1>
+      <p class="lead">Кураторський набір Agent Skills (`modern-web-guidance` і `chrome-extensions`) від команд Chrome, Edge, Firefox та MDN із 217 гайдами по 284 можливостях веб-платформи, Baseline-сумісністю й локальним CLI-пошуком</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Keep your coding agent up to date with the latest web best practices</p>
+      <div class="meta-pills">
+        
+        <span class="badge">Ліцензія: Apache-2.0</span>
+        <span class="badge">★ 30 770</span>
+        <span class="badge">Гілка: main @ f86bda7</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/GoogleChrome/modern-web-guidance" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://goo.gle/modern-web-guidance" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Modern Web Guidance спрямовує coding-агентів від застарілих JS-бібліотек і патернів до нативних сучасних API веб-платформи, Built-in AI, WebMCP та Manifest V3 для Chrome-розширень. Компактний скіл запускає офлайн CLI-пошук (`search` / `retrieve` / `legacy-scan`) на базі локальних ембедінгів і BM25 із перевіркою підтримки Baseline та відкалібрований на Playwright E2E-евалах (+35–43pp приросту точності).</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Фронтенд- і фулстек-розробники, які працюють із coding-агентами (Antigravity, Claude Code, Codex, Cursor, Copilot CLI) над UI, CSS та клієнтським JS</li>
+            <li>Команди, що модернізують наявні веб-кодові бази до нативних Baseline API без важких поліфілів</li>
+            <li>Розробники Chrome-розширень на Manifest V3, яким потрібні перевірені практики API та чеклісти Chrome Web Store</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#agent-skills</span><span class="tag">#web-platform</span><span class="tag">#baseline</span><span class="tag">#css</span><span class="tag">#html</span><span class="tag">#performance</span><span class="tag">#accessibility</span><span class="tag">#built-in-ai</span><span class="tag">#webmcp</span><span class="tag">#chrome-extensions</span><span class="tag">#cli</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Токен-ефективний скіл `modern-web-guidance` і 217 гайдів по 284 можливостях веб-платформи</h3>
+              </div>
+              <p>Компактний ~205-токенний скіл відкриває доступ до 17 доменних категорій гайдів, що охоплюють 284 сучасні веб-фічі та 212 прикладних сценаріїв розробки.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Замість перевантаження системного промпта скіл містить чіткі тригери й настанови пошуку 2–5 словесними запитами, повертаючи у контекст стислі патерни для CSS &amp; Layout (150 фіч: `:has()`, `subgrid`, Container Queries, Anchor Positioning, `interpolate-size`, OKLCH), HTML &amp; DOM (39 фіч: Popover API, `&lt;dialog closedby&gt;`, кастомний `&lt;select&gt;`) та UI-поведінок (View Transitions, Scroll-driven Animations).</div>
+              <ul class="clean-list">
+                <li>17 тематичних категорій, 284 сучасні фічі (150 CSS, 39 HTML/DOM, 95 JS/API) і 212 практичних гайдів</li>
+                <li>Токен-ефективний формат: найпоширеніші банальні поради видалено за результатами евалів</li>
+                <li>Окремі інструкції адаптації ванільного HTML/CSS/JS у React, Angular і Vue</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/SKILL.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/SKILL.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/css/css-layout.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/css/css-layout.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/css/style-parent-with-has.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/css/style-parent-with-has.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/css/animate-to-intrinsic-sizes.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/css/animate-to-intrinsic-sizes.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/forms/forms.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/forms/forms.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/ui-components/dialog.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/ui-components/dialog.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/ui-components/navigation-drawer.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/ui-components/navigation-drawer.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/ui-behaviors/scrollytelling.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/ui-behaviors/scrollytelling.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Продуктивність (CWV/INP), доступність, безпека та Web Components</h3>
+              </div>
+              <p>Спеціалізовані гайди оптимізують Core Web Vitals, екранну доступність, сучасну автентифікацію, інкапсуляцію компонентів та обчислення на WebAssembly.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Матеріали охоплюють діагностику INP і Long Animation Frames, розбиття довгих задач через `scheduler.yield()`, `content-visibility`, Speculation Rules і `fetchLater()`, синхронізацію `aria-invalid` із `:user-invalid`, `ariaNotify()`, Passkeys, Sanitizer API, Trusted Types, Declarative Shadow DOM, Form-Associated Custom Elements та компіляцію C/C++ у Wasm.</div>
+              <ul class="clean-list">
+                <li>Профілювання та оптимізація INP, пріоритизація завантажень і `scheduler.yield()`</li>
+                <li>Доступність помилок валідації, системне масштабування тексту і екранні сповіщення</li>
+                <li>Passkeys, ізоляція DOM/Shadow DOM і гайд із C/C++ на WebAssembly через Emscripten</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/performance/performance.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/performance/performance.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/performance/identify-inp-causes.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/performance/identify-inp-causes.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/performance/schedule-tasks-by-priority.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/performance/schedule-tasks-by-priority.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/accessibility/accessibility.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/accessibility/accessibility.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/security/passkey-authentication.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/security/passkey-authentication.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/html/web-components.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/html/web-components.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/wasm/cpp-on-the-web.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/wasm/cpp-on-the-web.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Вбудований AI у браузері (Built-in AI) та клієнтський WebMCP</h3>
+              </div>
+              <p>Гайди учать агентів інтегрувати локальні браузерні AI-моделі та експонувати клієнтську функціональність сторінки як інструменти WebMCP.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Розділ `built-in-ai` описує локальні API `LanguageModel` (Prompt API зі структурованим JSON і стримінгом), `Summarizer`, `Translator` та `LanguageDetector`. Розділ `webmcp` документує клієнтський `document.modelContext.registerTool()` (без бекенд-серверів/SSE), декларативні форми `toolname`/`tooldescription`, очищення через `AbortSignal` та обгортки для React/Angular/Vue.</div>
+              <ul class="clean-list">
+                <li>Локальний інференс у браузері через Prompt API, Translator, Summarizer та LanguageDetector</li>
+                <li>Чітке розмежування клієнтського WebMCP (лише Tools у вкладці HTTPS) і серверного MCP</li>
+                <li>Обов&#39;язкові фреймворк-адаптери (`use-webmcp-tool`, `@angular/core`, `@vueuse/core`) і `AbortSignal`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/built-in-ai/prompt-api.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/built-in-ai/prompt-api.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/built-in-ai/translator.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/built-in-ai/translator.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/webmcp/webmcp.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/webmcp/webmcp.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/webmcp/agentic-forms.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/webmcp/agentic-forms.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Скіл `chrome-extensions` для Manifest V3 і публікації в Chrome Web Store</h3>
+              </div>
+              <p>Окремий ~175-токенний скіл і 23 довідники запобігають найтиповішим помилкам при створенні розширень MV3 і підготовці їх до рев&#39;ю в Chrome Web Store.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Документація фіксує 15+ обов&#39;язкових правил MV3: ефемерність service worker і збереження стану в `chrome.storage` / `chrome.alarms`, виконання коду виключно в sandboxed iframes через CSP, активація Side Panel (`openPanelOnActionClick`), обмеження `chrome.offscreen` і `activeTab`, підтримка `LanguageModel.params()`, а також шаблони політики приватності й чекліст модерації.</div>
+              <ul class="clean-list">
+                <li>19 довідників з Chrome Extensions API та 4 документи для Chrome Web Store</li>
+                <li>Запобігання типовим збоям (CSP, offscreen API limits, ephemeral SW, `activeTab` у side panel)</li>
+                <li>Підтримка вбудованого Prompt API у service worker, popup та side panel</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/chrome-extensions/SKILL.md" target="_blank" rel="noreferrer">skills/chrome-extensions/SKILL.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/chrome-extensions/references/extensions/service-worker.md" target="_blank" rel="noreferrer">skills/chrome-extensions/references/extensions/service-worker.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/chrome-extensions/references/extensions/side-panel.md" target="_blank" rel="noreferrer">skills/chrome-extensions/references/extensions/side-panel.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/chrome-extensions/references/extensions/csp-sandbox.md" target="_blank" rel="noreferrer">skills/chrome-extensions/references/extensions/csp-sandbox.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/chrome-extensions/references/extensions/declarative-net-request.md" target="_blank" rel="noreferrer">skills/chrome-extensions/references/extensions/declarative-net-request.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/chrome-extensions/references/webstore/review-checklist.md" target="_blank" rel="noreferrer">skills/chrome-extensions/references/webstore/review-checklist.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Офлайн-пошук (embeddings + BM25), `legacy-scan`, Baseline-сумісність і політика `.mwgrc`</h3>
+              </div>
+              <p>Zero-dependency npm CLI здійснює локальний семантичний пошук без API-ключів, сканує кодову базу на застарілі патерни й керує допуском експериментальних фіч через `.mwgrc`.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Команди `search` і `retrieve` використовують вбудовану модель ембедінгів та BM25 (повністю офлайн через `npx --offline` після кешування). Інструмент `legacy-scan &lt;path&gt; --json` знаходить ~20% типових застарілих патернів із правилами фільтрації `keepWhen`/`dropWhen`. Підтримуються Baseline-політики (у т.ч. через `AGENTS.md`/`CLAUDE.md`), розблокування Origin Trials / volatile features через `.mwgrc` і три способи вимкнення телеметрії (`--telemetry=false`, `.mwgrc`, `DISABLE_TELEMETRY=1`).</div>
+              <ul class="clean-list">
+                <li>Офлайн-пошук без API-ключів на локальних ембедінгах та BM25</li>
+                <li>Шлюзування Origin Trial і volatile-фіч до явної згоди в `.mwgrc`</li>
+                <li>Детекція застарілих веб-патернів через `legacy-scan` із перевіркою хибних спрацьовувань</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/README.md" target="_blank" rel="noreferrer">README.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/SKILL.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/SKILL.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/policies/modern-web-guidance.toml" target="_blank" rel="noreferrer">policies/modern-web-guidance.toml</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/package.json" target="_blank" rel="noreferrer">package.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Кросплатформна дистрибуція плагінів і калібровані E2E-евали агентів</h3>
+              </div>
+              <p>Нативні маніфести забезпечують встановлення в десяток популярних агентних середовищ, а закритий контур Playwright-евалів підтверджує +35–43pp приросту якості коду.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Проєкт встановлюється через `npx modern-web-guidance@latest install` (із вибором пакетів `--choose` та оновленням `update`) або через нативні плагіни/маркетплейси для Antigravity, Gemini CLI, Claude Code, Codex, Cursor, GitHub Copilot CLI, Grok Build CLI, Kimi Code, Pi, VS Code та Vercel `npx skills`. Кожен гайд проходить калібрування на реальних задачах (229 завдань, ~1900–2025 перевірок Playwright).</div>
+              <ul class="clean-list">
+                <li>Готові конфігурації плагінів для 10+ AI-платформ і редакторів</li>
+                <li>Виміряний приріст у Playwright E2E-евалах: від +35pp до +43pp проти безскілового режиму</li>
+                <li>Автоматичне калібрування грейдерів на золотих рішеннях і базових застосунках</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/plugin.json" target="_blank" rel="noreferrer">plugin.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/gemini-extension.json" target="_blank" rel="noreferrer">gemini-extension.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/.claude-plugin/marketplace.json" target="_blank" rel="noreferrer">.claude-plugin/marketplace.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/.codex-plugin/plugin.json" target="_blank" rel="noreferrer">.codex-plugin/plugin.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/.cursor-plugin/plugin.json" target="_blank" rel="noreferrer">.cursor-plugin/plugin.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/.github/plugin/plugin.json" target="_blank" rel="noreferrer">.github/plugin/plugin.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/.agents/plugins/marketplace.json" target="_blank" rel="noreferrer">.agents/plugins/marketplace.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/.grok-plugin/marketplace.json" target="_blank" rel="noreferrer">.grok-plugin/marketplace.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/kimi.plugin.json" target="_blank" rel="noreferrer">kimi.plugin.json</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Репозиторій організовано як дистрибуційний пакет скілів і документації: два модульні скіли (`skills/modern-web-guidance` із 217 markdown-гайдами у 17 доменах та `skills/chrome-extensions` із 23 довідниками MV3/Web Store), політика виклику оболонки (`policies/modern-web-guidance.toml`) та набір маніфестів плагінів/маркетплейсів для різних агентних клієнтів, що працюють у парі з zero-dependency npm CLI з репозиторію `GoogleChrome/modern-web-guidance-src`.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Кореневий маніфест npm/VS Code/Pi (`modern-web-guidance`) із прив&#39;язкою `chatSkills`, CLI-бінарника та версії Node &gt;=22</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/SKILL.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/SKILL.md</a></td><td>Основний промпт і протокол виклику (`search` → `retrieve` / `legacy-scan`) для веб-розробки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/chrome-extensions/SKILL.md" target="_blank" rel="noreferrer">skills/chrome-extensions/SKILL.md</a></td><td>Скіл із 15 обов&#39;язковими правилами Manifest V3 і маршрутизацією до довідників API та Web Store</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/plugin.json" target="_blank" rel="noreferrer">plugin.json</a></td><td>Універсальний маніфест агентного плагіна (`agent-plugins.org`) з метаданими й ліцензією</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/gemini-extension.json" target="_blank" rel="noreferrer">gemini-extension.json</a></td><td>Конфігурація розширення для Gemini CLI та екосистеми Google</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Скіл і корпус гайдів веб-платформи (`skills/modern-web-guidance`)</strong>
+              <p style="margin-top:6px">Описує тригери активації та зберігає markdown-гайди з CSS, HTML, форм, доступності, продуктивності, безпеки й UI-компонентів.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/SKILL.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/SKILL.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/css/css-layout.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/css/css-layout.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/forms/forms.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/forms/forms.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/performance/performance.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/performance/performance.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/accessibility/accessibility.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/accessibility/accessibility.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/ui-components/dialog.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/ui-components/dialog.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Гайди Built-in AI, WebMCP, безпеки та WebAssembly</strong>
+              <p style="margin-top:6px">Документують новітні браузерні API штучного інтелекту, клієнтські інструменти для агентів WebMCP, Passkeys та Wasm.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/built-in-ai/prompt-api.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/built-in-ai/prompt-api.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/built-in-ai/translator.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/built-in-ai/translator.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/webmcp/webmcp.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/webmcp/webmcp.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/webmcp/agentic-forms.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/webmcp/agentic-forms.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/security/passkey-authentication.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/security/passkey-authentication.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/wasm/cpp-on-the-web.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/wasm/cpp-on-the-web.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Скіл і довідники Chrome Extensions MV3 (`skills/chrome-extensions`)</strong>
+              <p style="margin-top:6px">Містять правила безпеки/архітектури Manifest V3, приклади Chrome API та матеріали для проходження рев&#39;ю Chrome Web Store.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/chrome-extensions/SKILL.md" target="_blank" rel="noreferrer">skills/chrome-extensions/SKILL.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/chrome-extensions/references/extensions/service-worker.md" target="_blank" rel="noreferrer">skills/chrome-extensions/references/extensions/service-worker.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/chrome-extensions/references/extensions/side-panel.md" target="_blank" rel="noreferrer">skills/chrome-extensions/references/extensions/side-panel.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/chrome-extensions/references/extensions/csp-sandbox.md" target="_blank" rel="noreferrer">skills/chrome-extensions/references/extensions/csp-sandbox.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/chrome-extensions/references/extensions/declarative-net-request.md" target="_blank" rel="noreferrer">skills/chrome-extensions/references/extensions/declarative-net-request.md</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/chrome-extensions/references/webstore/review-checklist.md" target="_blank" rel="noreferrer">skills/chrome-extensions/references/webstore/review-checklist.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Мультиплатформні маніфести плагінів і маркетплейсів</strong>
+              <p style="margin-top:6px">Забезпечують виявлення та автооновлення скілів у Claude Code, Codex, Cursor, Copilot CLI, Antigravity, Gemini CLI, Grok, Kimi й Pi.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/package.json" target="_blank" rel="noreferrer">package.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/plugin.json" target="_blank" rel="noreferrer">plugin.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/gemini-extension.json" target="_blank" rel="noreferrer">gemini-extension.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/.claude-plugin/marketplace.json" target="_blank" rel="noreferrer">.claude-plugin/marketplace.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/.codex-plugin/plugin.json" target="_blank" rel="noreferrer">.codex-plugin/plugin.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/.cursor-plugin/plugin.json" target="_blank" rel="noreferrer">.cursor-plugin/plugin.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/.github/plugin/plugin.json" target="_blank" rel="noreferrer">.github/plugin/plugin.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/.agents/plugins/marketplace.json" target="_blank" rel="noreferrer">.agents/plugins/marketplace.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/.grok-plugin/marketplace.json" target="_blank" rel="noreferrer">.grok-plugin/marketplace.json</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/kimi.plugin.json" target="_blank" rel="noreferrer">kimi.plugin.json</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Політика виконання та документація евалів</strong>
+              <p style="margin-top:6px">Регламентує запит підтвердження в режимі планування для shell-команд `modern-web` та публікує методологію E2E-оцінювання.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/policies/modern-web-guidance.toml" target="_blank" rel="noreferrer">policies/modern-web-guidance.toml</a><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/README.md" target="_blank" rel="noreferrer">README.md</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Агент активує скіл `modern-web-guidance` (або `chrome-extensions`) на старті будь-якої задачі з HTML/CSS/клієнтського JS чи розширень Chrome, до написання коду.</li>
+            <li>Агент виконує `npx modern-web-guidance@latest search &quot;&lt;query&gt;&quot;`, після чого локальний zero-dependency CLI знаходить релевантні гайди через вбудовані ембедінги та BM25 без зовнішніх API.</li>
+            <li>За командою `retrieve &quot;&lt;id&gt;&quot;` у контекст завантажуються конкретні патерни, відомі підводні камені, дані сумісності Baseline і мінімальні фолбеки (з урахуванням опцій `.mwgrc`).</li>
+            <li>При модернізації наявного проєкту команда `legacy-scan &lt;path&gt; --json` виявляє застарілі шаблони, відсіває хибні спрацьовування за рубрикою `keepWhen`/`dropWhen`, оновлює код за гайдами та повторно сканує файли.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Повний каталог 284 фіч, 212 сценаріїв, інструкції встановлення для 10+ платформ, `.mwgrc` і таблиця Playwright-евалів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Опис npm-пакета `modern-web-guidance`, залежності `node &gt;=22.0.0`, VS Code `chatSkills` і команди CLI</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/SKILL.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/SKILL.md</a></td><td>Головний файл скілу з інструкціями пошуку, отримання гайдів і правилами адаптації під фреймворки та Baseline</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/chrome-extensions/SKILL.md" target="_blank" rel="noreferrer">skills/chrome-extensions/SKILL.md</a></td><td>Скіл розробки та публікації Chrome Extensions на Manifest V3 з 15 критичними правилами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/plugin.json" target="_blank" rel="noreferrer">plugin.json</a></td><td>Стандартний маніфест агентного плагіна з ліцензією та метаданими</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/gemini-extension.json" target="_blank" rel="noreferrer">gemini-extension.json</a></td><td>Маніфест розширення для Gemini CLI</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a></td><td>Маніфест плагіна для Claude Code</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/policies/modern-web-guidance.toml" target="_blank" rel="noreferrer">policies/modern-web-guidance.toml</a></td><td>TOML-політика підтвердження shell-команд `modern-web` у режимі планування</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/webmcp/webmcp.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/webmcp/webmcp.md</a></td><td>Керівництво з реалізації клієнтського WebMCP у браузерних застосунках для AI-агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/skills/modern-web-guidance/guides/ui-components/navigation-drawer.md" target="_blank" rel="noreferrer">skills/modern-web-guidance/guides/ui-components/navigation-drawer.md</a></td><td>Показовий практичний гайд із реалізації сучасної навігаційної панелі засобами веб-платформи</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Agent Skills (SKILL.md)</span> <span class="badge badge-accent" style="margin:2px">Markdown Guides (CC-BY 4.0)</span> <span class="badge badge-accent" style="margin:2px">Node.js CLI (zero-dependency)</span> <span class="badge badge-accent" style="margin:2px">Local Embeddings + BM25</span> <span class="badge badge-accent" style="margin:2px">Web Platform / Baseline</span> <span class="badge badge-accent" style="margin:2px">HTML / CSS / Client-side JS</span> <span class="badge badge-accent" style="margin:2px">Chrome Extensions Manifest V3</span> <span class="badge badge-accent" style="margin:2px">WebMCP &amp; Built-in AI</span> <span class="badge badge-accent" style="margin:2px">Playwright (E2E Eval Harness)</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js &gt;=22.0.0</code> <code>VS Code ^1.90.0 (chatSkills)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm (npx)</code> <code>pnpm (pnpx)</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">npm registry (modern-web-guidance)</span> <span class="badge badge-sky" style="margin:2px">Агентні платформи (Antigravity, Claude Code, Codex, Cursor, Copilot CLI, Gemini CLI, Grok, Kimi, Pi)</span> <span class="badge badge-sky" style="margin:2px">Baseline / MDN / W3C / WHATWG</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>DISABLE_TELEMETRY</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>NPM_CONFIG_CACHE</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: GoogleChrome/modern-web-guidance (main @ f86bda7)</span>
+      <span>Останній коміт: 14 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

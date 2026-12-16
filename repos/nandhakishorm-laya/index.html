@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NandhaKishorM/laya — опис функцій і архітектури</title>
+  <meta name="description" content="Локальний неавторегресійний System 1 рушій прийняття рішень (Embedding Space) для AI-агентів: типізовані `choice`, `score` та `noul` за один forward pass із каліброваними ймовірностями, конформними множинами, `abstain`/`route` і підтримкою тексту, зображень, аудіо й відео" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="NandhaKishorM/laya — опис функцій і архітектури" />
+  <meta property="og:description" content="Локальний неавторегресійний System 1 рушій прийняття рішень (Embedding Space) для AI-агентів: типізовані `choice`, `score` та `noul` за один forward pass із каліброваними ймовірностями, конформними множинами, `abstain`/`route` і підтримкою тексту, зображень, аудіо й відео" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/nandhakishorm-laya/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/nandhakishorm-laya/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NandhaKishorM/laya — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Локальний неавторегресійний System 1 рушій прийняття рішень (Embedding Space) для AI-агентів: типізовані `choice`, `score` та `noul` за один forward pass із каліброваними ймовірностями, конформними множинами, `abstain`/`route` і підтримкою тексту, зображень, аудіо й відео" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">System 1 рушій типізованих рішень і маршрутизації для AI-агентів</span></div>
+      <h1>NandhaKishorM/laya</h1>
+      <p class="lead">Локальний неавторегресійний System 1 рушій прийняття рішень (Embedding Space) для AI-агентів: типізовані `choice`, `score` та `noul` за один forward pass із каліброваними ймовірностями, конформними множинами, `abstain`/`route` і підтримкою тексту, зображень, аудіо й відео</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Non-autoregressive System 1 decision engine. Typed choice, score and yes/no decisions over any text in a single forward pass, in 100+ languages, with a router that picks the right checkpoint per request.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: Apache-2.0</span>
+        <span class="badge">★ 36 367</span>
+        <span class="badge">Гілка: main @ 4f71f1c</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/NandhaKishorM/laya" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://huggingface.co/convaiinnovations/laya" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Laya поєднує швидкі ModernBERT-енкодери (`laya`, `laya-multilingual` на 100+ мовах, `laya-typed-decisions`) і фізико-орієнтований рушій `vegaml` (`laya.Agent(vegaml=True)` до 73 728 токенів, зображень, аудіо та відео з безградієнтним `fit`/`calibrate`). Розумний `Router` обирає оптимальний чекпоїнт на кожен запит, а екосистема включає HTTP-сервіс на FastAPI, MCP-сервер, інтеграції з агентними фреймворками й нативні ONNX SDK на Rust, TypeScript, Go, Java, C++ та .NET.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>AI-інженери, яким потрібна детермінована, дешева та швидка маршрутизація, тріаж, модерація й захисні гейти (guardrails) із каліброваними ймовірностями замість повільної генерації LLM</li>
+            <li>ML- і platform-команди, що розгортають локальні мультимодальні рішення поверх тексту, довгих контрактів (73k токенів), зображень, аудіо й відео</li>
+            <li>Поліглотні бекенд-команди, які інтегрують System 1 рушій через FastAPI, MCP-сервер або нативні ONNX SDK на Python, Rust, TypeScript, Go, Java, C++ чи .NET</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#decision-engine</span><span class="tag">#system-1</span><span class="tag">#routing</span><span class="tag">#calibration</span><span class="tag">#conformal-prediction</span><span class="tag">#modernbert</span><span class="tag">#vegaml</span><span class="tag">#multimodal</span><span class="tag">#onnx</span><span class="tag">#mcp</span><span class="tag">#python</span><span class="tag">#pytorch</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Неавторегресійні типізовані рішення (`choice`, `score`, `noul`) за один forward pass</h3>
+              </div>
+              <p>Детермінована класифікація, оцінка рівня та бінарні рішення без генерації тексту поверх коротких і 73k-токенних документів, зображень, аудіо й відео.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `laya.Agent()` завантажує швидкий англійський ModernBERT-енкодер (~33–39.5 мс на T4), `laya-multilingual` (100+ мов, до 8192 токенів) або `laya-typed-decisions`. Режим `laya.Agent(vegaml=True)` підключає заморожений reader (0.8B–27B) і фізичну модель долин `vegaml` для контексту до 73 728 токенів, зображень (`laya[vision]`), аудіо (`laya[audio]`) та відео через ffmpeg, доповнюючи API Pydantic-схемами (`structured.py`) і CLI-пресетами.</div>
+              <ul class="clean-list">
+                <li>Три типізовані примітиви: вибір варіанту (`choice`), ординальна оцінка (`score`) і так/ні (`noul`)</li>
+                <li>Один інтерфейс `predict(...)` для тексту, `image=`, `audio=` і `video=`</li>
+                <li>Контекст до 73 728 токенів цілком за один прохід у режимі `vegaml=True`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/agent.py" target="_blank" rel="noreferrer">laya/agent.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/vega.py" target="_blank" rel="noreferrer">laya/vega.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/video.py" target="_blank" rel="noreferrer">laya/video.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/structured.py" target="_blank" rel="noreferrer">laya/structured.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/presets.py" target="_blank" rel="noreferrer">laya/presets.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Калібровані ймовірності, конформні множини, `abstain`, `unbound` та `fit`/`calibrate` без градієнтів</h3>
+              </div>
+              <p>Кожна відповідь супроводжується конформною множиною, прапорцем утримання та правилом маршрутизації `route` (`auto`/`review`), а адаптація під власні дані займає секунди без fine-tuning.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Завдяки RLCD-тренуванню та калібруванню відповідь повертає `prediction_set` (при `alpha=0.10`), прапорці `abstain` і `unbound` (OOD) та надійне поле `route`. `agent.fit()` навчає компактні опуклі логістичні голови поверх заморожених ознак без зміни reader&#39;а, а `calibrate()` налаштовує температуру, конформний поріг і лінію 95% Wilson-точності; у пакеті також вже постачається 19 готових каліброваних голів `laya.fitted` (1.4 МБ) і підтримка prediction hooks.</div>
+              <ul class="clean-list">
+                <li>Конформна гарантія покриття та безпечне відправлення сумнівних кейсів на рев&#39;ю (`route: review`)</li>
+                <li>Безградієнтний `fit()` + `calibrate()` без катастрофічного забування й валідації нового чекпоїнта</li>
+                <li>19 вбудованих голів `laya.fitted` для 13 типових сценаріїв (тріаж, tool-calling, guardrails)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/calibrate.py" target="_blank" rel="noreferrer">laya/calibrate.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/confidence.py" target="_blank" rel="noreferrer">laya/confidence.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/fitted/__init__.py" target="_blank" rel="noreferrer">laya/fitted/__init__.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/fitted/data/index.json" target="_blank" rel="noreferrer">laya/fitted/data/index.json</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/hooks.py" target="_blank" rel="noreferrer">laya/hooks.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Автоматичний `Router` між швидкими енкодерами та Vega + Ed25519-політики</h3>
+              </div>
+              <p>Маршрутизатор аналізує скрипт, мову, довжину тексту, модальність і наявність навчених голів, щоб направити простий запит на CPU-енкодер, а складний — на Vega.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `Router` відправляє короткий англомовний текст без кастомних голів на швидкий ModernBERT-енкодер (у 5–10× швидше на CPU й на ~1.5 ГБ менше пам&#39;яті), тоді як нелатинський/неанглійський текст, мультимодальність (image/audio/video), перевищення контексту, fitted heads та сценарії tool-calling / model-routing / ai-ops triage автоматично йдуть у `vegaml` (регулюється через `LAYA_VEGA_DEFAULT`). Модуль `policy.py` перевіряє Ed25519-підписи політик з Embedding Studio.</div>
+              <ul class="clean-list">
+                <li>Автоматичний вибір оптимальної моделі під кожен запит із поясненням у `out[&#39;routing&#39;]`</li>
+                <li>Примусове керування через `model=&#39;fast&#39;` / `model=&#39;vega&#39;` або змінну `LAYA_VEGA_DEFAULT`</li>
+                <li>Криптографічна перевірка підписаних Ed25519 політик рішень</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/router.py" target="_blank" rel="noreferrer">laya/router.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/lang.py" target="_blank" rel="noreferrer">laya/lang.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/policy.py" target="_blank" rel="noreferrer">laya/policy.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/evidence.py" target="_blank" rel="noreferrer">laya/evidence.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Бекенди виконання: Eager, `torch.compile`, TileLang GPU та ONNX Runtime</h3>
+              </div>
+              <p>Підключувані бекенди дають змогу запускати інференс через стандартний PyTorch, скомпільовані графи, GPU-ядра TileLang або легковагий ONNX Runtime.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Папка `laya/backends/` абстрагує запуск моделей між `eager.py`, `compile.py` (з кешованою компіляцією `torch.compile`) і експериментальним `tilelang.py` (`laya[fast]`). Для виробничого запуску на CPU без важкого PyTorch-графа `onnx_agent.py` виконує експортовані моделі на ONNX Runtime (`laya[onnx]`).</div>
+              <ul class="clean-list">
+                <li>Оптимізовані шляхи для CPU, CUDA (вкл. TileLang і torch.compile) та Apple MPS</li>
+                <li>Повна сумісність з ONNX Runtime для легкого edge/серверного деплою</li>
+                <li>Чисті бенчмарки затримки й пам&#39;яті для RTX 4070, M-серії Apple та CPU</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/backends/eager.py" target="_blank" rel="noreferrer">laya/backends/eager.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/backends/compile.py" target="_blank" rel="noreferrer">laya/backends/compile.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/backends/tilelang.py" target="_blank" rel="noreferrer">laya/backends/tilelang.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/fast.py" target="_blank" rel="noreferrer">laya/fast.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/onnx_agent.py" target="_blank" rel="noreferrer">laya/onnx_agent.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">HTTP-сервер (`laya-serve`), MCP-сервер, CLI, тренування та евали</h3>
+              </div>
+              <p>Готові сервери REST та MCP, утиліти командного рядка, модулі навчання/оцінювання та мультистейдж Docker-образ для продакшену.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `laya/serve.py` підіймає FastAPI-сервіс із Jev-сумісним ендпоїнтом `POST /v1/systemone` та `GET /health`. `laya/mcp/server.py` надає stdio MCP-сервер (`laya-mcp-server`) для AI-агентів, а CLI-інструменти `laya`, `laya-evals` і `laya-train` доповнюються Docker-збіркою (`Dockerfile`) з опційним офлайн-передзавантаженням моделей через ModelScope.</div>
+              <ul class="clean-list">
+                <li>Готовий Jev-сумісний HTTP API (`laya-serve`) та stdio MCP-сервер (`laya-mcp-server`)</li>
+                <li>Вбудовані CLI для інференсу, турнірів евалів (`laya-evals`) і донавчання (`laya-train`)</li>
+                <li>Docker-образ з підтримкою CPU, CUDA, DGX Spark і офлайн-кешуванням чекпоїнтів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/serve.py" target="_blank" rel="noreferrer">laya/serve.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/mcp/server.py" target="_blank" rel="noreferrer">laya/mcp/server.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/mcp/tools.py" target="_blank" rel="noreferrer">laya/mcp/tools.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/cli.py" target="_blank" rel="noreferrer">laya/cli.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/evals_cli.py" target="_blank" rel="noreferrer">laya/evals_cli.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/train_cli.py" target="_blank" rel="noreferrer">laya/train_cli.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Інтеграції з агентними фреймворками та кросмовні ONNX SDK (7 мов)</h3>
+              </div>
+              <p>Нативні конектори до популярних оркестраторів LLM-агентів і паритетні клієнтські та ONNX SDK для Rust, TypeScript, Go, Java, C++, .NET та Python.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Пакет `laya/integrations/` містить готові роутери й guardrails для LangChain/LangGraph, LlamaIndex, CrewAI та Agno. Паралельно в репозиторії підтримуються нативні ONNX-реалізації (`laya-rust`, `laya-ts`, `laya-go`, `laya-java`, `laya-cpp`, `laya-dotnet`), перевірені спільними golden-фікстурами, та легкий HTTP-клієнт `sdk/python`.</div>
+              <ul class="clean-list">
+                <li>Готова інтеграція з LangChain, LangGraph, LlamaIndex, CrewAI та Agno</li>
+                <li>Шість нативних ONNX SDK (Rust, TypeScript, Go, Java, C++, .NET) із кросмовною паритетністю</li>
+                <li>Окремий легкий Python HTTP-клієнт `laya_client` для віддалених сервісів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/integrations/langchain.py" target="_blank" rel="noreferrer">laya/integrations/langchain.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/integrations/llamaindex.py" target="_blank" rel="noreferrer">laya/integrations/llamaindex.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/integrations/crewai.py" target="_blank" rel="noreferrer">laya/integrations/crewai.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/integrations/agno.py" target="_blank" rel="noreferrer">laya/integrations/agno.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya-rust/Cargo.toml" target="_blank" rel="noreferrer">laya-rust/Cargo.toml</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya-ts/package.json" target="_blank" rel="noreferrer">laya-ts/package.json</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya-go/agent/agent.go" target="_blank" rel="noreferrer">laya-go/agent/agent.go</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya-java/build.gradle.kts" target="_blank" rel="noreferrer">laya-java/build.gradle.kts</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya-cpp/CMakeLists.txt" target="_blank" rel="noreferrer">laya-cpp/CMakeLists.txt</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya-dotnet/Laya.slnx" target="_blank" rel="noreferrer">laya-dotnet/Laya.slnx</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/sdk/python/src/laya_client/client.py" target="_blank" rel="noreferrer">sdk/python/src/laya_client/client.py</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Поліглотний монорепозиторій із центральним Python-пакетом `laya` (`laya/agent.py`, `laya/vega.py`, `laya/router.py`), що виконує типізовані схеми рішень через підключувані бекенди (`laya/backends/*`, `laya/onnx_agent.py`) та вбудовані калібровані голови (`laya/fitted/`). Поверх ядра побудовані HTTP-сервер (`laya/serve.py`), MCP-сервер (`laya/mcp/server.py`), CLI-інтерфейси (`laya/cli.py`) та адаптери агентних фреймворків (`laya/integrations/*`), а контракт ONNX дублюється шістьма нативними мовними SDK (`laya-rust`, `laya-ts`, `laya-go`, `laya-java`, `laya-cpp`, `laya-dotnet`) і HTTP-клієнтом `sdk/python`.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/__init__.py" target="_blank" rel="noreferrer">laya/__init__.py</a></td><td>Публічний Python API бібліотеки (`Agent`, `Router`, пресети й калібрування)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/cli.py" target="_blank" rel="noreferrer">laya/cli.py</a></td><td>Головний CLI `laya` для одноразових рішень, пакетного оброблення та роботи з пресетами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/serve.py" target="_blank" rel="noreferrer">laya/serve.py</a></td><td>FastAPI HTTP-сервер `laya-serve` (`POST /v1/systemone`, `GET /health`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/mcp/server.py" target="_blank" rel="noreferrer">laya/mcp/server.py</a></td><td>MCP stdio-сервер `laya-mcp-server` для підключення до AI-агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/train_cli.py" target="_blank" rel="noreferrer">laya/train_cli.py</a></td><td>CLI-інструмент `laya-train` для навчання та адаптації чекпоїнтів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/evals_cli.py" target="_blank" rel="noreferrer">laya/evals_cli.py</a></td><td>CLI `laya-evals` для запуску оцінювань і турнірів моделей</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Ядро рішень, маршрутизація та Vega (`laya/agent.py`, `laya/vega.py`, `laya/router.py`)</strong>
+              <p style="margin-top:6px">Керують життєвим циклом чекпоїнтів, мультимодальним препроцесингом (текст, фото, аудіо, відео), маршрутизацією запитів і типізованим виводом.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/__init__.py" target="_blank" rel="noreferrer">laya/__init__.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/agent.py" target="_blank" rel="noreferrer">laya/agent.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/vega.py" target="_blank" rel="noreferrer">laya/vega.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/router.py" target="_blank" rel="noreferrer">laya/router.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/lang.py" target="_blank" rel="noreferrer">laya/lang.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/video.py" target="_blank" rel="noreferrer">laya/video.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/structured.py" target="_blank" rel="noreferrer">laya/structured.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Калібрування, вбудовані голови, хуки та політики</strong>
+              <p style="margin-top:6px">Забезпечують безградієнтне навчання `fit()`, температурне й конформне калібрування, вибір порогів `route`, хуки та Ed25519-верифікацію політик.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/calibrate.py" target="_blank" rel="noreferrer">laya/calibrate.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/confidence.py" target="_blank" rel="noreferrer">laya/confidence.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/fitted/__init__.py" target="_blank" rel="noreferrer">laya/fitted/__init__.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/fitted/data/index.json" target="_blank" rel="noreferrer">laya/fitted/data/index.json</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/hooks.py" target="_blank" rel="noreferrer">laya/hooks.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/policy.py" target="_blank" rel="noreferrer">laya/policy.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Бекенди інференсу (PyTorch, `torch.compile`, TileLang, ONNX)</strong>
+              <p style="margin-top:6px">Абстрагують виконання прямого проходу між eager PyTorch, компільованими графами, GPU-ядрами TileLang і ONNX Runtime.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/backends/eager.py" target="_blank" rel="noreferrer">laya/backends/eager.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/backends/compile.py" target="_blank" rel="noreferrer">laya/backends/compile.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/backends/tilelang.py" target="_blank" rel="noreferrer">laya/backends/tilelang.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/fast.py" target="_blank" rel="noreferrer">laya/fast.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/onnx_agent.py" target="_blank" rel="noreferrer">laya/onnx_agent.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Сервіси, CLI, навчання та бенчмаркінг</strong>
+              <p style="margin-top:6px">Надають HTTP/MCP-ендпоїнти, термінальні команди, скрипти навчання/евалів і контейнеризацію Docker.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/serve.py" target="_blank" rel="noreferrer">laya/serve.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/cli.py" target="_blank" rel="noreferrer">laya/cli.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/mcp/server.py" target="_blank" rel="noreferrer">laya/mcp/server.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/mcp/tools.py" target="_blank" rel="noreferrer">laya/mcp/tools.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/train.py" target="_blank" rel="noreferrer">laya/train.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/evals.py" target="_blank" rel="noreferrer">laya/evals.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Інтеграції з агентними фреймворками (`laya/integrations`)</strong>
+              <p style="margin-top:6px">Адаптують рушій рішень для роутингу запитів, делегування та перевірок у LangChain/LangGraph, LlamaIndex, CrewAI й Agno.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/integrations/langchain.py" target="_blank" rel="noreferrer">laya/integrations/langchain.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/integrations/llamaindex.py" target="_blank" rel="noreferrer">laya/integrations/llamaindex.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/integrations/crewai.py" target="_blank" rel="noreferrer">laya/integrations/crewai.py</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/integrations/agno.py" target="_blank" rel="noreferrer">laya/integrations/agno.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Кросмовні ONNX SDK та HTTP-клієнт</strong>
+              <p style="margin-top:6px">Реалізують детермінований інференс та калібрування безпосередньо на Rust, TypeScript, Go, Java, C++, .NET та через HTTP-клієнт Python.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya-rust/Cargo.toml" target="_blank" rel="noreferrer">laya-rust/Cargo.toml</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya-ts/package.json" target="_blank" rel="noreferrer">laya-ts/package.json</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya-go/agent/agent.go" target="_blank" rel="noreferrer">laya-go/agent/agent.go</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya-java/build.gradle.kts" target="_blank" rel="noreferrer">laya-java/build.gradle.kts</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya-cpp/CMakeLists.txt" target="_blank" rel="noreferrer">laya-cpp/CMakeLists.txt</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya-dotnet/Laya.slnx" target="_blank" rel="noreferrer">laya-dotnet/Laya.slnx</a><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/sdk/python/src/laya_client/client.py" target="_blank" rel="noreferrer">sdk/python/src/laya_client/client.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Вхідний стан (`state` у вигляді тексту, зображення, аудіо або відео та схема типізованих запитань `choice`/`score`/`noul`) передається до `Router` або напряму в `laya.Agent` / `laya-serve` / `laya-mcp-server`.</li>
+            <li>`Router` аналізує мову, скрипт, довжину, модальність і наявність голів `laya.fitted`, спрямовуючи короткий англомовний текст у швидкий енкодер ModernBERT, а мультимодальні, багатомовні чи довгі (до 73k токенів) входи — у `vegaml`-рушій.</li>
+            <li>Обраний бекенд (PyTorch eager, `torch.compile`, TileLang або ONNX Runtime) виконує один неавторегресійний forward pass без генерації токенів, обчислюючи оцінки всіх варіантів.</li>
+            <li>Модуль калібрування (`calibrate.py` / `confidence.py`) застосовує температуру та конформну множину (`prediction_set`), формує прапорці `abstain` і `unbound` та визначає фінальне рішення маршрутизації `route` (`auto` або `review`).</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Повна документація архітектури Vega/ModernBERT, роутингу, мультимодальності, безградієнтного `fit`/`calibrate` і бенчмарків</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/pyproject.toml" target="_blank" rel="noreferrer">pyproject.toml</a></td><td>Опис пакета `laya`, залежностей (`vegaml`, `torch`, `transformers`, `cryptography`), extras (`serve`, `mcp`, `onnx`, `vision`, `audio`, `fast`) і CLI-скриптів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/agent.py" target="_blank" rel="noreferrer">laya/agent.py</a></td><td>Основний клас `Agent` для роботи з енкодерами ModernBERT та інтерфейсом до `vegaml`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/vega.py" target="_blank" rel="noreferrer">laya/vega.py</a></td><td>Інтеграція фізико-орієнтованого рушія `vegaml` з підтримкою 73k токенів, фото/аудіо/відео та `fit`/`calibrate`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/router.py" target="_blank" rel="noreferrer">laya/router.py</a></td><td>Інтелектуальний маршрутизатор запитів між швидким енкодером, багатомовним чекпоїнтом та `vegaml`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/calibrate.py" target="_blank" rel="noreferrer">laya/calibrate.py</a></td><td>Температурне та конформне калібрування ймовірностей і підбір порогів точності для `route`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/serve.py" target="_blank" rel="noreferrer">laya/serve.py</a></td><td>FastAPI-сервіс `laya-serve` для обслуговування рішень через HTTP REST API</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/mcp/server.py" target="_blank" rel="noreferrer">laya/mcp/server.py</a></td><td>Реалізація MCP-сервера для інтеграції типізованих рішень в агентні середовища</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/laya/onnx_agent.py" target="_blank" rel="noreferrer">laya/onnx_agent.py</a></td><td>Агент виконання експортованих моделей на базі ONNX Runtime</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NandhaKishorM/laya/blob/4f71f1ce525413573d9e3e83bbe7de76a05ae102/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a></td><td>Багатоетапна збірка Docker-образу з `laya-serve` та опційним офлайн-завантаженням ваг з ModelScope</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">PyTorch</span> <span class="badge badge-accent" style="margin:2px">Hugging Face Transformers</span> <span class="badge badge-accent" style="margin:2px">ModernBERT</span> <span class="badge badge-accent" style="margin:2px">vegaml</span> <span class="badge badge-accent" style="margin:2px">ONNX / ONNX Runtime</span> <span class="badge badge-accent" style="margin:2px">TileLang (GPU kernels)</span> <span class="badge badge-accent" style="margin:2px">FastAPI &amp; Uvicorn</span> <span class="badge badge-accent" style="margin:2px">MCP (Model Context Protocol)</span> <span class="badge badge-accent" style="margin:2px">Pydantic &amp; Cryptography (Ed25519)</span> <span class="badge badge-accent" style="margin:2px">Rust / TypeScript / Go / Java / C++ / .NET SDKs</span> <span class="badge badge-accent" style="margin:2px">Docker &amp; Nix</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python &gt;=3.10</code> <code>Docker (python:3.11-slim-trixie)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pip</code> <code>uv</code> <code>Cargo</code> <code>npm</code> <code>Go Modules</code> <code>Gradle</code> <code>CMake</code> <code>dotnet</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Hugging Face Hub (чекпоїнти convaiinnovations/laya, vega-U)</span> <span class="badge badge-sky" style="margin:2px">ModelScope (опційне офлайн-передзавантаження в Docker)</span> <span class="badge badge-sky" style="margin:2px">Агентні фреймворки (LangChain, LangGraph, LlamaIndex, CrewAI, Agno, MCP)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>LAYA_VEGA_DEFAULT</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>LAYA_DEVICE</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>HF_HOME</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OMP_NUM_THREADS</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: NandhaKishorM/laya (main @ 4f71f1c)</span>
+      <span>Останній коміт: 14 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

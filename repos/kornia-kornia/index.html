@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>kornia/kornia — опис функцій і архітектури</title>
+  <meta name="description" content="Диференційовна бібліотека комп&#39;ютерного зору й 3D-геометрії для PyTorch (Spatial AI та робототехніка) із 1200+ батчовими GPU-операторами, аугментацією з анотаціями, локальними фічами та експортом в ONNX" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="kornia/kornia — опис функцій і архітектури" />
+  <meta property="og:description" content="Диференційовна бібліотека комп&#39;ютерного зору й 3D-геометрії для PyTorch (Spatial AI та робототехніка) із 1200+ батчовими GPU-операторами, аугментацією з анотаціями, локальними фічами та експортом в ONNX" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/kornia-kornia/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/kornia-kornia/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="kornia/kornia — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Диференційовна бібліотека комп&#39;ютерного зору й 3D-геометрії для PyTorch (Spatial AI та робототехніка) із 1200+ батчовими GPU-операторами, аугментацією з анотаціями, локальними фічами та експортом в ONNX" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="design">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Дизайн і графіка</span><span class="eyebrow" style="margin:0">Комп&#39;ютерний зір, 3D-геометрія та обробка зображень (PyTorch)</span></div>
+      <h1>kornia/kornia</h1>
+      <p class="lead">Диференційовна бібліотека комп&#39;ютерного зору й 3D-геометрії для PyTorch (Spatial AI та робототехніка) із 1200+ батчовими GPU-операторами, аугментацією з анотаціями, локальними фічами та експортом в ONNX</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: 🐍 Geometric Computer Vision Library for Spatial AI</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: Apache-2.0</span>
+        <span class="badge">★ 12 554</span>
+        <span class="badge">Гілка: main @ 309e7b7</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/kornia/kornia" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://kornia.readthedocs.io" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Kornia надає диференційовані оператори обробки зображень і геометричного комп&#39;ютерного зору нативно поверх тензорів PyTorch на CPU, CUDA та Apple MPS без round-trip у NumPy. Бібліотека зберігає градієнти крізь моделі камер, епіполярну геометрію, групи Лі (`So3`/`Se3`), фільтри й функції втрат, підтримує по-семплові батчові параметри, понад 1000 ONNX-експортованих операторів, `torch.compile` та швидке Rust I/O через `kornia_rs`.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Дослідники та інженери з комп&#39;ютерного зору, робототехніки й Spatial AI, яким потрібні диференційована 3D-геометрія, калібрування камер і RANSAC/епіполярні солвери на GPU</li>
+            <li>ML-розробники, які будують батчові GPU-конвеєри аугментації для зображень, масок, боксів, ключових точок і відео зі збереженням інверсії</li>
+            <li>Команди комп&#39;ютерного зору, що розгортають локальні матчери ознак, моделі сегментації/детекції та ланцюжки ONNX у продакшені</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#computer-vision</span><span class="tag">#pytorch</span><span class="tag">#spatial-ai</span><span class="tag">#3d-geometry</span><span class="tag">#differentiable</span><span class="tag">#gpu</span><span class="tag">#augmentation</span><span class="tag">#feature-matching</span><span class="tag">#onnx</span><span class="tag">#robotics</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Диференційовна 3D-геометрія, моделі камер, епіполярна геометрія та RANSAC</h3>
+              </div>
+              <p>Батчові мінімальні солвери, калібрування камер, групи Лі (`So3`, `Se3`), 3D-проєкція глибини та прискорений на GPU `RANSAC` із підтримкою компіляції в один граф.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модулі геометрії реалізують 7/8-точковий `find_fundamental`, 5-точковий `find_essential`, DLT-гомографію, PnP (`solve_pnp_dlt`), `depth_to_3d_v2` і `warp_frame_depth` поверх диференційованих тензорів. `RANSAC` семплює й оцінює гіпотези на пристрої (із режимом `compile=True` у PyTorch ≥ 2.14), а моделі камер підтримують дисторсію Brown–Conrady та Kannala–Brandt.</div>
+              <ul class="clean-list">
+                <li>Градієнти зберігаються крізь глибину, пози камер, матриці поворотів `So3`/`Se3` і дисторсію</li>
+                <li>Батчові епіполярні та PnP-солвери повертають усі дійсні розв&#39;язки в одному GPU-виклику</li>
+                <li>Прискорений на пристрої `RANSAC` із підтримкою повної графової компіляції</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/geometry/epipolar/fundamental.py" target="_blank" rel="noreferrer">kornia/geometry/epipolar/fundamental.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/geometry/epipolar/essential.py" target="_blank" rel="noreferrer">kornia/geometry/epipolar/essential.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/geometry/calibration/pnp.py" target="_blank" rel="noreferrer">kornia/geometry/calibration/pnp.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/geometry/ransac.py" target="_blank" rel="noreferrer">kornia/geometry/ransac.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/geometry/liegroup/so3.py" target="_blank" rel="noreferrer">kornia/geometry/liegroup/so3.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/geometry/liegroup/se3.py" target="_blank" rel="noreferrer">kornia/geometry/liegroup/se3.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/geometry/depth.py" target="_blank" rel="noreferrer">kornia/geometry/depth.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/sensors/camera/camera_model.py" target="_blank" rel="noreferrer">kornia/sensors/camera/camera_model.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Батчова диференційовна обробка зображень, фільтри, колір, морфологія та функції втрат</h3>
+              </div>
+              <p>Понад 1200 публічних операторів приймають індивідуальні параметри на кожен семпл батчу й виконуються на CUDA або MPS без синхронізації з хостом.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `gaussian_blur2d`, `rotate`, `warp_affine`/`warp_perspective` і `adjust_brightness` приймають тензори параметрів форми `(B, ...)` для одночасного перетворення всього батчу з валідацією значень на пристрої. Додано простори кольорів (Lab, Bayer/RAW, HSV, YUV, XYZ), морфологію з довільними структурними елементами та фотометричні/сегментаційні втрати й метрики (SSIM, MS-SSIM, PSNR, Dice, Focal, Hausdorff).</div>
+              <ul class="clean-list">
+                <li>По-семплові параметри в одному батчовому виклику на відміну від функціональних опів torchvision</li>
+                <li>Повний набір фільтрів, детекторів контурів (Canny, Sobel, DexiNed), кольорових просторів і морфології</li>
+                <li>У Eager/compiled GPU-режимі (RTX 4090, batch 32) у 10–100×+ швидше за CPU OpenCV/scikit-image</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/filters/gaussian.py" target="_blank" rel="noreferrer">kornia/filters/gaussian.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/filters/canny.py" target="_blank" rel="noreferrer">kornia/filters/canny.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/filters/bilateral.py" target="_blank" rel="noreferrer">kornia/filters/bilateral.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/geometry/transform/imgwarp.py" target="_blank" rel="noreferrer">kornia/geometry/transform/imgwarp.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/color/lab.py" target="_blank" rel="noreferrer">kornia/color/lab.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/enhance/adjust.py" target="_blank" rel="noreferrer">kornia/enhance/adjust.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/morphology/morphology.py" target="_blank" rel="noreferrer">kornia/morphology/morphology.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/losses/ssim.py" target="_blank" rel="noreferrer">kornia/losses/ssim.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/metrics/psnr.py" target="_blank" rel="noreferrer">kornia/metrics/psnr.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Аугментація з анотаціями та інверсією (`AugmentationSequential`, 2D/3D/Video)</h3>
+              </div>
+              <p>Синхронізована аугментація зображень, масок, обмежувальних рамок і ключових точок в одному проході з можливістю зворотного перетворення.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `AugmentationSequential` застосовує одне й те саме семпловане геометричне чи фотометричне перетворення одразу до зображення та всіх пов&#39;язаних анотацій і може інвертувати трансформацію в 2D. Додаткові контейнери (`VideoSequential`, `PatchSequential`, `ImageSequential`) та політики (`AutoAugment`, `RandAugment`, `TrivialAugment`) переносять параметри на CUDA без блокування хоста, що контролюється sync-guard тестами.</div>
+              <ul class="clean-list">
+                <li>Одночасна трансформація зображень, масок, bbox і keypoints із точним inverse()</li>
+                <li>Підтримка 3D-об&#39;ємів і відеопослідовностей через `VideoSequential`</li>
+                <li>Гарантія відсутності прихованих CUDA host-синхронізацій завдяки sync-guard тестам</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/augmentation/container/augment.py" target="_blank" rel="noreferrer">kornia/augmentation/container/augment.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/augmentation/container/video.py" target="_blank" rel="noreferrer">kornia/augmentation/container/video.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/augmentation/container/patch.py" target="_blank" rel="noreferrer">kornia/augmentation/container/patch.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/augmentation/container/image.py" target="_blank" rel="noreferrer">kornia/augmentation/container/image.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/augmentation/auto/rand_augment/rand_augment.py" target="_blank" rel="noreferrer">kornia/augmentation/auto/rand_augment/rand_augment.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Локальні ознаки та зіставлення на GPU (SIFT, DISK, ALIKED, XFeat, DeDoDe, LoFTR, LightGlue)</h3>
+              </div>
+              <p>Класичні та нейромережеві детектори, дескриптори й матчери локальних ознак працюють безпосередньо на PyTorch-тензорах CPU, CUDA та Apple MPS.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль `kornia.feature` об&#39;єднує реалізації SIFT, HardNet, TFeat, HyNet, SOSNet, KeyNet, DISK, ALIKED, XFeat, DeDoDe, LoFTR, LightGlue та AdaLAM із матчингом за взаємним найближчим сусідом або тестом відношень, забезпечуючи швидкість на рівні або вище авторських еталонів.</div>
+              <ul class="clean-list">
+                <li>Повний стек сучасних нейромережевих матчерів (LoFTR, LightGlue, XFeat, DISK, ALIKED, DeDoDe)</li>
+                <li>Підтримка AdaLAM, mutual-nearest-neighbour та ratio-test фільтрації</li>
+                <li>Виконання повністю на GPU або MPS без перенесення зображень у CPU/OpenCV</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/siftdesc.py" target="_blank" rel="noreferrer">kornia/feature/siftdesc.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/disk/disk.py" target="_blank" rel="noreferrer">kornia/feature/disk/disk.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/aliked/aliked.py" target="_blank" rel="noreferrer">kornia/feature/aliked/aliked.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/xfeat.py" target="_blank" rel="noreferrer">kornia/feature/xfeat.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/dedode/dedode.py" target="_blank" rel="noreferrer">kornia/feature/dedode/dedode.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/loftr/loftr.py" target="_blank" rel="noreferrer">kornia/feature/loftr/loftr.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/lightglue.py" target="_blank" rel="noreferrer">kornia/feature/lightglue.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/adalam/adalam.py" target="_blank" rel="noreferrer">kornia/feature/adalam/adalam.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/matching.py" target="_blank" rel="noreferrer">kornia/feature/matching.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Вбудовані моделі комп&#39;ютерного зору, трекінг і профайлер моделей</h3>
+              </div>
+              <p>Попередньо навчені архітектури для сегментації, детекції, оцінки глибини та планарного трекінгу об&#39;єктів разом із вбудованим профайлером шарів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Пакет `kornia.models` містить імплементації SAM, RT-DETR, Depth Anything, ViT, MobileViT і DexiNed, які інтегруються з операторами геометрії та аугментації. `PlanarTracker` забезпечує трекінг площинних об&#39;єктів у відеопослідовностях, а `ModelProfiler` оцінює проміжні репрезентації моделей за метриками схожості (cosine, Gram, L2).</div>
+              <ul class="clean-list">
+                <li>Готові vision-моделі: SAM, RT-DETR, Depth Anything, ViT / MobileViT</li>
+                <li>Модуль планарного трекінгу `kornia.tracking` поверх локальних фіч і гомографії</li>
+                <li>Вбудований профайлер `kornia.profiler` для аналізу активацій</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/models/sam/model.py" target="_blank" rel="noreferrer">kornia/models/sam/model.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/models/rt_detr/model.py" target="_blank" rel="noreferrer">kornia/models/rt_detr/model.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/models/depth_estimation/depth_anything.py" target="_blank" rel="noreferrer">kornia/models/depth_estimation/depth_anything.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/models/vit.py" target="_blank" rel="noreferrer">kornia/models/vit.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/models/vit_mobile.py" target="_blank" rel="noreferrer">kornia/models/vit_mobile.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/tracking/planar_tracker.py" target="_blank" rel="noreferrer">kornia/tracking/planar_tracker.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/profiler/model_profiler.py" target="_blank" rel="noreferrer">kornia/profiler/model_profiler.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Компіляція `torch.compile`, ланцюжки ONNX (`ONNXSequential`), Rust I/O (`kornia_rs`) та ліниве завантаження</h3>
+              </div>
+              <p>Понад 1000 операторів експортуються в ONNX і з&#39;єднуються в єдині графи через `ONNXSequential`, а опційні залежності керуються на рівні процесу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Більшість конфігурацій операторів проходять перевірку відповідності `torch.compile` та half-precision (`float16`/`bfloat16`). `ONNXSequential` поєднує моделі й оператори з Hugging Face (`hf://operators/...`, `hf://models/...`) та локальні `.onnx`-файли в єдиний експортований граф. Завантаження зображень прискорено через Rust `kornia_rs`, а `kornia_config` (`KORNIA_INSTALLATION_MODE`) керує політикою відсутніх опційних пакетів (`RAISE`/`ASK`/`AUTO`).</div>
+              <ul class="clean-list">
+                <li>Компонування та експорт єдиних ONNX-графів через `ONNXSequential`</li>
+                <li>Систематичні матриці відповідності для `torch.compile`, ONNX та half-precision</li>
+                <li>Нативний Rust-бекенд `kornia_rs` для швидкого декодування й ресайзу зображень</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/onnx/sequential.py" target="_blank" rel="noreferrer">kornia/onnx/sequential.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/onnx/module.py" target="_blank" rel="noreferrer">kornia/onnx/module.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/core/mixin/onnx.py" target="_blank" rel="noreferrer">kornia/core/mixin/onnx.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/io/io.py" target="_blank" rel="noreferrer">kornia/io/io.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/config.py" target="_blank" rel="noreferrer">kornia/config.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/core/external.py" target="_blank" rel="noreferrer">kornia/core/external.py</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Модульна архітектура на базі PyTorch (`torch&gt;=2.5.1`), NumPy та Rust-прив&#39;язки `kornia_rs`: кореневий пакет `kornia/__init__.py` спочатку ініціалізує базові підпакети `filters` і `geometry` (для уникнення циклічних залежностей), а далі підключає `augmentation`, `feature`, `color`, `enhance`, `morphology`, `losses`, `metrics`, `models`, `sensors`, `tracking`, `onnx`, `io`, `profiler` і `core`. Опційні залежності завантажуються ліниво через `kornia/core/external.py` і `kornia/config.py`, а коректність гарантується окремими conformance-наборами для `torch.compile`, ONNX і half-precision.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/__init__.py" target="_blank" rel="noreferrer">kornia/__init__.py</a></td><td>Кореневий модуль пакета, що визначає порядок ініціалізації підсистем та публічний інтерфейс</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/geometry/__init__.py" target="_blank" rel="noreferrer">kornia/geometry/__init__.py</a></td><td>Вхідна точка підсистеми 3D-геометрії, камер, груп Лі та геометричних трансформацій</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/augmentation/container/augment.py" target="_blank" rel="noreferrer">kornia/augmentation/container/augment.py</a></td><td>Головний контейнер `AugmentationSequential` для батчової аугментації зображень і анотацій</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/__init__.py" target="_blank" rel="noreferrer">kornia/feature/__init__.py</a></td><td>Публічний API детекторів, дескрипторів та матчерів локальних ознак</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/onnx/sequential.py" target="_blank" rel="noreferrer">kornia/onnx/sequential.py</a></td><td>Точка входу `ONNXSequential` для виконання, об&#39;єднання й експорту ONNX-ланцюжків</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Ядро, конфігурація, міксини та I/O (`kornia/core`, `kornia/io`)</strong>
+              <p style="margin-top:6px">Керують базовими модулями, лінивим імпортом опційних пакетів (`InstallationMode`), ONNX-міксинами та Rust-читанням зображень.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/__init__.py" target="_blank" rel="noreferrer">kornia/__init__.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/config.py" target="_blank" rel="noreferrer">kornia/config.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/core/module.py" target="_blank" rel="noreferrer">kornia/core/module.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/core/external.py" target="_blank" rel="noreferrer">kornia/core/external.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/core/mixin/onnx.py" target="_blank" rel="noreferrer">kornia/core/mixin/onnx.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/io/io.py" target="_blank" rel="noreferrer">kornia/io/io.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Геометрія, камери, групи Лі та RANSAC (`kornia/geometry`, `kornia/sensors`)</strong>
+              <p style="margin-top:6px">Реалізують епіполярні та PnP-солвери, моделі камер із дисторсією, групи `So3`/`Se3`, роботу з глибиною та батчовий RANSAC.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/geometry/epipolar/fundamental.py" target="_blank" rel="noreferrer">kornia/geometry/epipolar/fundamental.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/geometry/epipolar/essential.py" target="_blank" rel="noreferrer">kornia/geometry/epipolar/essential.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/geometry/calibration/pnp.py" target="_blank" rel="noreferrer">kornia/geometry/calibration/pnp.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/geometry/ransac.py" target="_blank" rel="noreferrer">kornia/geometry/ransac.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/geometry/liegroup/se3.py" target="_blank" rel="noreferrer">kornia/geometry/liegroup/se3.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/geometry/depth.py" target="_blank" rel="noreferrer">kornia/geometry/depth.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/sensors/camera/camera_model.py" target="_blank" rel="noreferrer">kornia/sensors/camera/camera_model.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Фільтрація, колір, покращення, морфологія та метрики/втрати</strong>
+              <p style="margin-top:6px">Надають диференційовані фільтри зображень, конвертацію колірних просторів, морфологічні операції та функції втрат.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/filters/gaussian.py" target="_blank" rel="noreferrer">kornia/filters/gaussian.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/filters/canny.py" target="_blank" rel="noreferrer">kornia/filters/canny.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/color/lab.py" target="_blank" rel="noreferrer">kornia/color/lab.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/enhance/adjust.py" target="_blank" rel="noreferrer">kornia/enhance/adjust.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/morphology/morphology.py" target="_blank" rel="noreferrer">kornia/morphology/morphology.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/losses/ssim.py" target="_blank" rel="noreferrer">kornia/losses/ssim.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/metrics/psnr.py" target="_blank" rel="noreferrer">kornia/metrics/psnr.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Конвеєри аугментації 2D/3D/Video (`kornia/augmentation`)</strong>
+              <p style="margin-top:6px">Організують детерміновану, зворотну та багатоцільову аугментацію батчів на CPU/GPU з автоматичними політиками.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/augmentation/container/augment.py" target="_blank" rel="noreferrer">kornia/augmentation/container/augment.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/augmentation/container/video.py" target="_blank" rel="noreferrer">kornia/augmentation/container/video.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/augmentation/container/patch.py" target="_blank" rel="noreferrer">kornia/augmentation/container/patch.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/augmentation/auto/rand_augment/rand_augment.py" target="_blank" rel="noreferrer">kornia/augmentation/auto/rand_augment/rand_augment.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Локальні ознаки та матчери (`kornia/feature`)</strong>
+              <p style="margin-top:6px">Об&#39;єднують класичні та deep-learning детектори/дескриптори й геометричні/нейромережеві матчери точок.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/siftdesc.py" target="_blank" rel="noreferrer">kornia/feature/siftdesc.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/disk/disk.py" target="_blank" rel="noreferrer">kornia/feature/disk/disk.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/aliked/aliked.py" target="_blank" rel="noreferrer">kornia/feature/aliked/aliked.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/xfeat.py" target="_blank" rel="noreferrer">kornia/feature/xfeat.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/dedode/dedode.py" target="_blank" rel="noreferrer">kornia/feature/dedode/dedode.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/loftr/loftr.py" target="_blank" rel="noreferrer">kornia/feature/loftr/loftr.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/lightglue.py" target="_blank" rel="noreferrer">kornia/feature/lightglue.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/adalam/adalam.py" target="_blank" rel="noreferrer">kornia/feature/adalam/adalam.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Моделі зору, ONNX, трекінг і профайлер</strong>
+              <p style="margin-top:6px">Інкапсулюють готові архітектури сегментації/детекції/глибини, інференс і композицію ONNX, планарний трекінг та профілювання.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/models/sam/model.py" target="_blank" rel="noreferrer">kornia/models/sam/model.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/models/rt_detr/model.py" target="_blank" rel="noreferrer">kornia/models/rt_detr/model.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/models/depth_estimation/depth_anything.py" target="_blank" rel="noreferrer">kornia/models/depth_estimation/depth_anything.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/onnx/sequential.py" target="_blank" rel="noreferrer">kornia/onnx/sequential.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/tracking/planar_tracker.py" target="_blank" rel="noreferrer">kornia/tracking/planar_tracker.py</a><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/profiler/model_profiler.py" target="_blank" rel="noreferrer">kornia/profiler/model_profiler.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Зображення або батчі завантажуються через Rust-модуль `kornia_rs` (`kornia.io`) чи PIL у тензори PyTorch `(B, C, H, W)` безпосередньо на CPU, CUDA або Apple MPS.</li>
+            <li>Конвеєри `AugmentationSequential` і батчові оператори `geometry`/`filters`/`color`/`enhance` виконують перетворення з індивідуальними по-семпловими параметрами без host-синхронізацій і зі збереженням градієнтів.</li>
+            <li>Модулі `kornia.feature` (DISK, ALIKED, XFeat, LoFTR, LightGlue) і геометричні солвери (`find_fundamental`, `find_essential`, `solve_pnp_dlt`, `RANSAC`, `So3`/`Se3`) оцінюють відповідності, пози камер і 3D-глибину.</li>
+            <li>Оператори та моделі компілюються через `torch.compile`, оцінюються функціями втрат/метриками (`SSIM`, `PSNR`, `Dice`) або поєднуються в єдиний граф експорту через `ONNXSequential`.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/pyproject.toml" target="_blank" rel="noreferrer">pyproject.toml</a></td><td>Конфігурація пакета, опційних extras (`onnx`, `image`, `profiler`, `sd`), правил Ruff, покриття і маркерів Pytest</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Опис сценаріїв використання, таблиця можливостей, підтримка CUDA/half-precision, бенчмарки та швидкий старт</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/__init__.py" target="_blank" rel="noreferrer">kornia/__init__.py</a></td><td>Коренева ініціалізація бібліотеки та експорт ключових модулів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/config.py" target="_blank" rel="noreferrer">kornia/config.py</a></td><td>Глобальні налаштування `kornia_config`, кешу завантажень і режимів лінивого встановлення опційних пакетів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/geometry/ransac.py" target="_blank" rel="noreferrer">kornia/geometry/ransac.py</a></td><td>Батчовий диференційно-орієнтований оцінювач `RANSAC` для гомографії, фундаментальної й есенціальної матриць</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/geometry/liegroup/se3.py" target="_blank" rel="noreferrer">kornia/geometry/liegroup/se3.py</a></td><td>Диференційована група жорстких перетворень у 3D-просторі `Se3`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/augmentation/container/augment.py" target="_blank" rel="noreferrer">kornia/augmentation/container/augment.py</a></td><td>Головний контейнер `AugmentationSequential` для синхронізованої та зворотної аугментації</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/feature/lightglue.py" target="_blank" rel="noreferrer">kornia/feature/lightglue.py</a></td><td>Порт нейромережевого матчера локальних ознак LightGlue на PyTorch</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/models/sam/model.py" target="_blank" rel="noreferrer">kornia/models/sam/model.py</a></td><td>Реалізація моделі сегментації Segment Anything (SAM) в екосистемі Kornia</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/kornia/kornia/blob/309e7b735c3cdddaacd595dab9689197e7bc3a9c/kornia/onnx/sequential.py" target="_blank" rel="noreferrer">kornia/onnx/sequential.py</a></td><td>Конвеєр об&#39;єднання та експорту послідовності ONNX-операторів і моделей з Hugging Face</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">PyTorch (&gt;=2.5.1)</span> <span class="badge badge-accent" style="margin:2px">kornia_rs (Rust)</span> <span class="badge badge-accent" style="margin:2px">NumPy</span> <span class="badge badge-accent" style="margin:2px">CUDA / Apple MPS</span> <span class="badge badge-accent" style="margin:2px">torch.compile</span> <span class="badge badge-accent" style="margin:2px">ONNX / ONNX Runtime / ONNXScript</span> <span class="badge badge-accent" style="margin:2px">Diffusers &amp; Transformers (опційно)</span> <span class="badge badge-accent" style="margin:2px">Sphinx &amp; Pytest</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python &gt;=3.11</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pip</code> <code>Pixi</code> <code>uv</code> <code>Hatchling</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Hugging Face Hub (ONNX-моделі та оператори hf://)</span> <span class="badge badge-sky" style="margin:2px">PyTorch Hub (кеш ваг моделей)</span> <span class="badge badge-sky" style="margin:2px">Read the Docs</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>KORNIA_INSTALLATION_MODE</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>TORCH_HOME</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>KORNIA_TEST_DEVICE</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>KORNIA_TEST_DTYPE</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: kornia/kornia (main @ 309e7b7)</span>
+      <span>Останній коміт: 14 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

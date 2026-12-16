@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>microsoft/skill-recorder — опис функцій і архітектури</title>
+  <meta name="description" content="Electron/React-застосунок від Microsoft (v0.9.4), який локально записує робочу сесію (екран, вікна, URL, буфер обміну, термінал, голос) або імпортує MP4/WebM, маскує секрети на пристрої та через GitHub Copilot SDK перетворює демонстрацію на узагальнений SKILL.md або Automation." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="microsoft/skill-recorder — опис функцій і архітектури" />
+  <meta property="og:description" content="Electron/React-застосунок від Microsoft (v0.9.4), який локально записує робочу сесію (екран, вікна, URL, буфер обміну, термінал, голос) або імпортує MP4/WebM, маскує секрети на пристрої та через GitHub Copilot SDK перетворює демонстрацію на узагальнений SKILL.md або Automation." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/microsoft-skill-recorder/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/microsoft-skill-recorder/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="microsoft/skill-recorder — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Electron/React-застосунок від Microsoft (v0.9.4), який локально записує робочу сесію (екран, вікна, URL, буфер обміну, термінал, голос) або імпортує MP4/WebM, маскує секрети на пристрої та через GitHub Copilot SDK перетворює демонстрацію на узагальнений SKILL.md або Automation." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Десктопний Electron-застосунок для запису робочих сесій і генерації Agent Skills (SKILL.md) та Automations</span></div>
+      <h1>microsoft/skill-recorder</h1>
+      <p class="lead">Electron/React-застосунок від Microsoft (v0.9.4), який локально записує робочу сесію (екран, вікна, URL, буфер обміну, термінал, голос) або імпортує MP4/WebM, маскує секрети на пристрої та через GitHub Copilot SDK перетворює демонстрацію на узагальнений SKILL.md або Automation.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Desktop app that records your on-screen work session and uses the GitHub Copilot SDK to reconstruct it as an intent + ordered steps, then builds a reusable Skill or Automation for Microsoft Autopilots like Scout, Microsoft Copilot Cowork, or Copilot Studio.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 6 022</span>
+        <span class="badge">Гілка: main @ f4f9e2b</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/microsoft/skill-recorder" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>microsoft/skill-recorder реалізує чотирикроковий конвеєр (Record/Import -&gt; Control -&gt; Analyze -&gt; Create): записує дії користувача локально на пристрої з опціональною он-девайс транскрибацією Whisper (ONNX, 99 мов) і скануванням PII/секретів через Secretlint, Tesseract.js OCR і Sharp, після чого реконструює намір та впорядкований план кроків. Замість крихкого відтворення кліків інтерфейсу застосунок формує нативні tool-first інструкції (SKILL.md або заплановані Automations) через GitHub Copilot SDK (вбудований Copilot CLI 1.0.78 або Bring Your Own Model) для Microsoft Scout, Copilot Cowork та Copilot Studio.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Інженери автоматизації робочих процесів</li>
+            <li>Користувачі Microsoft Scout, Copilot Cowork, Copilot Studio та GitHub Copilot CLI</li>
+            <li>Продукт- і бізнес-користувачі, які перетворюють рутинні задачі на повторювані агентні скіли</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#agent-skills</span><span class="tag">#skill-md</span><span class="tag">#copilot-sdk</span><span class="tag">#electron</span><span class="tag">#screen-recording</span><span class="tag">#automation</span><span class="tag">#whisper</span><span class="tag">#pii-redaction</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Локальний мультисигнальний запис сесій та імпорт MP4/WebM</h3>
+              </div>
+              <p>Захоплення активних вікон, URL браузера, буфера обміну, кадрів екрана, сесійного термінала та голосового коментаря без відправки даних під час запису.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `electron/recorder/controller.ts` координує колектори активних вікон (`active-window.ts`, `windows-active-window.ts`), URL (`url-provider.ts`, `windows-url-provider.ts`), буфера обміну (`clipboard.ts`), відеозапис Chromium (`electron/video/recorder.ts`), ізольований термінал сесії на `node-pty` + `@xterm/xterm` (`electron/terminal/session.ts`, `src/Terminal.tsx`) та локальне розпізнавання мовлення через Whisper ONNX (`electron/narration/whisper.ts`, `@huggingface/transformers`, 99 мов). Альтернативно `electron/imports/manager.ts` приймає локальні MP4/WebM (до 512 MiB, 15 хв, 4K, memory guard 2 GiB) без окремого FFmpeg.</div>
+              <ul class="clean-list">
+                <li>Всі дані сесії, витяг кадрів і транскрибація Whisper виконуються локально на комп&#39;ютері</li>
+                <li>Власний термінал записує команди та повний вивід без глобальних системних хуків</li>
+                <li>Валідація імпортованих відео силами Chromium із перевіркою кодеків і лімітів пам&#39;яті</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/recorder/controller.ts" target="_blank" rel="noreferrer">electron/recorder/controller.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/recorder/session-store.ts" target="_blank" rel="noreferrer">electron/recorder/session-store.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/collectors/active-window.ts" target="_blank" rel="noreferrer">electron/collectors/active-window.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/collectors/windows-active-window.ts" target="_blank" rel="noreferrer">electron/collectors/windows-active-window.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/collectors/url-provider.ts" target="_blank" rel="noreferrer">electron/collectors/url-provider.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/collectors/windows-url-provider.ts" target="_blank" rel="noreferrer">electron/collectors/windows-url-provider.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/collectors/clipboard.ts" target="_blank" rel="noreferrer">electron/collectors/clipboard.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/video/recorder.ts" target="_blank" rel="noreferrer">electron/video/recorder.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/terminal/session.ts" target="_blank" rel="noreferrer">electron/terminal/session.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/src/Terminal.tsx" target="_blank" rel="noreferrer">src/Terminal.tsx</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/narration/whisper.ts" target="_blank" rel="noreferrer">electron/narration/whisper.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/narration/manager.ts" target="_blank" rel="noreferrer">electron/narration/manager.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/imports/manager.ts" target="_blank" rel="noreferrer">electron/imports/manager.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Event-first кореляція кадрів і реконструкція наміру (Describer)</h3>
+              </div>
+              <p>Об&#39;єднує телеметрію подій і ключові кадри екрана у структурований план, який AI реконструює як зрозумілий намір і кроки.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Після зупинки запису `processSession()` в `electron/pipeline.ts` генерує `bundle.json` та `description.md` передусім із потоку `events.jsonl`, а `FrameExtractor` (`electron/frames/extractor.ts`) та `CorrelationEngine` (`electron/frames/correlate.ts`) точково добирають кадри лише біля значущих подій. Далі `electron/describer/describer.ts` через `@github/copilot-sdk` реконструює загальний намір і кроки, які користувач може інтерактивно правити у `src/Library.tsx` та `src/plan-edit.tsx`.</div>
+              <ul class="clean-list">
+                <li>Пріоритет подій ОС і термінала зменшує обсяг зайвих скріншотів і токенів</li>
+                <li>Повне редагування й доповнення плану користувачем перед побудовою скіла</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/pipeline.ts" target="_blank" rel="noreferrer">electron/pipeline.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/frames/extractor.ts" target="_blank" rel="noreferrer">electron/frames/extractor.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/frames/correlate.ts" target="_blank" rel="noreferrer">electron/frames/correlate.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/describer/describer.ts" target="_blank" rel="noreferrer">electron/describer/describer.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/src/Library.tsx" target="_blank" rel="noreferrer">src/Library.tsx</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/src/plan-edit.tsx" target="_blank" rel="noreferrer">src/plan-edit.tsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Двоступенева генерація нативних SKILL.md і Automations під каталоги</h3>
+              </div>
+              <p>Перетворює одиничну демонстрацію на параметризовану (`{{id}}`), tool-first процедуру або автоматизацію для цільової платформи.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Спільна база `AgentBuilder` (`electron/builders/agent-builder.ts`) керує `SkillBuilder` (`electron/skillbuilder/builder.ts`) та `AutomationBuilder` (`electron/automationbuilder/builder.ts`) і опирається на реєстр архітектур (`catalogue-registry.ts`, `agent-skill-catalogue.ts`, `cowork-catalogue.ts`, `scout-catalogue.ts`). Спершу агент формує узагальнений план (`propose_plan`) з параметрами й нативними інструментами (`gh`, `web_fetch`), після чого `SkillReviewModal.tsx` показує точне read-only прев&#39;ю `SKILL.md` (з frontmatter) перед інсталяцією в `~/.copilot/skills` (або `SKILL_RECORDER_SKILLS_DIR`) чи експортом.</div>
+              <ul class="clean-list">
+                <li>Узагальнення від одного прикладу з підстановкою змінних `{{id}}` замість хардкоду значень</li>
+                <li>Пріоритет нативних інструментів і CLI над хиткою автоматизацією UI-кліків</li>
+                <li>Перегляд повного тексту `SKILL.md` без запису на диск до остаточного підтвердження</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/common/skill.ts" target="_blank" rel="noreferrer">common/skill.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/builders/agent-builder.ts" target="_blank" rel="noreferrer">electron/builders/agent-builder.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/skillbuilder/builder.ts" target="_blank" rel="noreferrer">electron/skillbuilder/builder.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/automationbuilder/builder.ts" target="_blank" rel="noreferrer">electron/automationbuilder/builder.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/architectures/catalogue-registry.ts" target="_blank" rel="noreferrer">electron/architectures/catalogue-registry.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/architectures/catalogues/agent-skill-catalogue.ts" target="_blank" rel="noreferrer">electron/architectures/catalogues/agent-skill-catalogue.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/architectures/catalogues/cowork-catalogue.ts" target="_blank" rel="noreferrer">electron/architectures/catalogues/cowork-catalogue.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/architectures/catalogues/scout-catalogue.ts" target="_blank" rel="noreferrer">electron/architectures/catalogues/scout-catalogue.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/src/SkillReviewModal.tsx" target="_blank" rel="noreferrer">src/SkillReviewModal.tsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Он-девайс сканування й маскування секретів і PII (Secretlint + OCR + Sharp)</h3>
+              </div>
+              <p>Багаторівневий захист чутливих даних у подіях, термінальних логах і кадрах екрана перед відправкою на хмарний аналіз.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `electron/sensitive/scanner.ts` і `secrets.ts` сканують корисні навантаження подій і повний транскрипт термінала (перекривними багаторядковими вікнами з урахуванням ANSI-стану) через `@secretlint/core` та структуровані PII-правила (`common/sensitive.ts`). Паралельно `ocr.ts` (`tesseract.js`) та `frame-heuristics.ts` знаходять чутливі поля на зображеннях, а `frame-redact.ts` (`sharp`) маскує їх; користувач затверджує результати у `src/SensitiveReview.tsx`.</div>
+              <ul class="clean-list">
+                <li>Текстові поля маскуються до обрізання чи JSON-екранування, включно з частковими фрагментами</li>
+                <li>OCR + евристики кадрів дозволяють заблюрити паролі й токени на скріншотах</li>
+                <li>Вихідна збережена сесія на диску залишається незмінною, а секрети виключаються з експорту</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/common/sensitive.ts" target="_blank" rel="noreferrer">common/sensitive.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/sensitive/scanner.ts" target="_blank" rel="noreferrer">electron/sensitive/scanner.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/sensitive/secrets.ts" target="_blank" rel="noreferrer">electron/sensitive/secrets.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/sensitive/ocr.ts" target="_blank" rel="noreferrer">electron/sensitive/ocr.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/sensitive/frame-heuristics.ts" target="_blank" rel="noreferrer">electron/sensitive/frame-heuristics.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/sensitive/frame-redact.ts" target="_blank" rel="noreferrer">electron/sensitive/frame-redact.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/src/SensitiveReview.tsx" target="_blank" rel="noreferrer">src/SensitiveReview.tsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Гнучке AI-підключення: GitHub Copilot Web OAuth та Bring Your Own Model</h3>
+              </div>
+              <p>Робота через зафіксований Copilot CLI 1.0.78 із веб-авторизацією GitHub/Microsoft SSO або через власні ключі API у системному сховищі ОС.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модулі `electron/copilot-signin.ts`, `copilot-signin-auth.ts` і `microsoft-signin-hint.ts` запускають безтермінальний `--no-auto-update login --web-flow` (на Windows пропонуючи вибір Microsoft Enterprise SSO чи особистого GitHub-акаунта). Альтернативний режим BYOM (`electron/ai-provider.ts`, `ai-provider-store.ts`, `src/AiProviderDialog.tsx`) підключає Microsoft Foundry / Azure OpenAI (v1 і версійований), OpenAI, Anthropic або Custom OpenAI-compatible через системний keyring ОС (із in-memory fallback) поверх того самого Copilot SDK.</div>
+              <ul class="clean-list">
+                <li>Закріплена версія `@github/copilot` 1.0.78 унеможливлює поломки від стороннього кешу автооновлень</li>
+                <li>Зберігання BYOM-ключів у захищеному keyring Windows 11, macOS та Ubuntu з опцією Forget key</li>
+                <li>Автоматичне відновлення перерваного аналізу після завершення авторизації в браузері</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/common/ai-provider.ts" target="_blank" rel="noreferrer">common/ai-provider.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/ai-provider.ts" target="_blank" rel="noreferrer">electron/ai-provider.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/ai-provider-store.ts" target="_blank" rel="noreferrer">electron/ai-provider-store.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/copilot-signin.ts" target="_blank" rel="noreferrer">electron/copilot-signin.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/copilot-signin-auth.ts" target="_blank" rel="noreferrer">electron/copilot-signin-auth.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/microsoft-signin-hint.ts" target="_blank" rel="noreferrer">electron/microsoft-signin-hint.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/src/AiProviderDialog.tsx" target="_blank" rel="noreferrer">src/AiProviderDialog.tsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Source-release інсталяція, compliance-перевірки та система evals</h3>
+              </div>
+              <p>Повна прозорість збірки через фіксовані коміти, аудит ліцензій залежностей і багатонапрямні eval-сценарії для LLM-пайплайнів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `install.ps1` та `install.sh` завантажують ізольований Node 24 рантайм і збирають фіксований релізний коміт на машині користувача. Скрипти `scripts/compliance.mjs`, `verify-packaged-compliance.mjs` та `assert-catalogue-bundle-boundary.mjs` перевіряють ліцензії й межі бандлування каталогів, а в `evals/` (`evals/run.ts`, `evals/builder/run.ts`, `evals/skillbuilder/run.ts`, `evals/sensitive/run.ts`) тестуються реконструкція кроків, нативні інструменти та якість детекції секретів.</div>
+              <ul class="clean-list">
+                <li>Окремі інтеграційні тести для імпорту відео Chromium (`test:import:runtime`) і BYOM-протоколу (`test:ai:runtime`)</li>
+                <li>Більше десятка реалістичних eval-сценаріїв, включно з витягом рахунків, CRM-формами й терміналом</li>
+                <li>Обов&#39;язковий compliance-контроль сторонніх пакетів перед пакуванням `electron-builder`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/package.json" target="_blank" rel="noreferrer">package.json</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/install.ps1" target="_blank" rel="noreferrer">install.ps1</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/install.sh" target="_blank" rel="noreferrer">install.sh</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/INSTALL.md" target="_blank" rel="noreferrer">INSTALL.md</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/WINDOWS-VALIDATION.md" target="_blank" rel="noreferrer">WINDOWS-VALIDATION.md</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/scripts/compliance.mjs" target="_blank" rel="noreferrer">scripts/compliance.mjs</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/scripts/verify-packaged-compliance.mjs" target="_blank" rel="noreferrer">scripts/verify-packaged-compliance.mjs</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/scripts/assert-catalogue-bundle-boundary.mjs" target="_blank" rel="noreferrer">scripts/assert-catalogue-bundle-boundary.mjs</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/evals/run.ts" target="_blank" rel="noreferrer">evals/run.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/evals/builder/run.ts" target="_blank" rel="noreferrer">evals/builder/run.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/evals/skillbuilder/run.ts" target="_blank" rel="noreferrer">evals/skillbuilder/run.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/evals/sensitive/run.ts" target="_blank" rel="noreferrer">evals/sensitive/run.ts</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Застосунок побудовано на Electron 43 із розділенням на головний процес (`electron/`), спільні контракти та рендери (`common/`) і React 19 UI (`src/`, збирається Vite 8). Головний процес збирає локальну телеметрію запису або імпортує відео, виконує Whisper-транскрибацію, кореляцію кадрів і PII/OCR-редакцію на пристрої, а потім передає підготовлений контекст у вбудований `@github/copilot-sdk` (`@github/copilot` 1.0.78 чи BYOM) для реконструкції кроків та генерації цільових `SKILL.md` / `Automations`.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/main.ts" target="_blank" rel="noreferrer">electron/main.ts</a></td><td>Точка входу головного процесу Electron: вікна, трей, single-instance lock, crash guards, IPC-канали та життєвий цикл запису.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/src/main.tsx" target="_blank" rel="noreferrer">src/main.tsx</a></td><td>Точка входу React 19 рендерера інтерфейсу (запис, бібліотека сесій, редагування плану, перегляд секретів і налаштування AI).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/pipeline.ts" target="_blank" rel="noreferrer">electron/pipeline.ts</a></td><td>Пост-обробник завершеної сесії: формування `bundle.json`, `description.md` та кореляція кадрів із подіями.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Запис, телеметрія та імпорт медіа (`electron/recorder`, `collectors`, `video`, `terminal`, `imports`, `narration`)</strong>
+              <p style="margin-top:6px">Локальний збір перемикань вікон, URL, буфера обміну, термінальних сесій (`node-pty`), кадрів Chromium, імпорт MP4/WebM та Whisper-транскрибація.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/recorder/controller.ts" target="_blank" rel="noreferrer">electron/recorder/controller.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/collectors/active-window.ts" target="_blank" rel="noreferrer">electron/collectors/active-window.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/video/recorder.ts" target="_blank" rel="noreferrer">electron/video/recorder.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/terminal/session.ts" target="_blank" rel="noreferrer">electron/terminal/session.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/narration/whisper.ts" target="_blank" rel="noreferrer">electron/narration/whisper.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/imports/manager.ts" target="_blank" rel="noreferrer">electron/imports/manager.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Приватність і он-девайс редакція (`electron/sensitive`)</strong>
+              <p style="margin-top:6px">Виявлення та маскування секретів/PII в подіях, транскриптах термінала й кадрах за допомогою Secretlint, Tesseract.js і Sharp.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/common/sensitive.ts" target="_blank" rel="noreferrer">common/sensitive.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/sensitive/scanner.ts" target="_blank" rel="noreferrer">electron/sensitive/scanner.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/sensitive/secrets.ts" target="_blank" rel="noreferrer">electron/sensitive/secrets.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/sensitive/ocr.ts" target="_blank" rel="noreferrer">electron/sensitive/ocr.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/sensitive/frame-redact.ts" target="_blank" rel="noreferrer">electron/sensitive/frame-redact.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>AI-реконструкція та білдери (`electron/describer`, `builders`, `skillbuilder`, `automationbuilder`, `architectures`)</strong>
+              <p style="margin-top:6px">Опитування Copilot SDK/BYOM, узгодження плану з користувачем і генерація файлів `SKILL.md` або автоматизацій під Scout/Cowork/Agent Skills.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/describer/describer.ts" target="_blank" rel="noreferrer">electron/describer/describer.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/builders/agent-builder.ts" target="_blank" rel="noreferrer">electron/builders/agent-builder.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/skillbuilder/builder.ts" target="_blank" rel="noreferrer">electron/skillbuilder/builder.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/automationbuilder/builder.ts" target="_blank" rel="noreferrer">electron/automationbuilder/builder.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/architectures/catalogue-registry.ts" target="_blank" rel="noreferrer">electron/architectures/catalogue-registry.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/ai-provider.ts" target="_blank" rel="noreferrer">electron/ai-provider.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Рендерер React 19 та модулі перевірки/збірки (`src/`, `evals/`, `scripts/`)</strong>
+              <p style="margin-top:6px">Користувацькі модалки й переглядачі (`Recorder`, `Library`, `SensitiveReview`, `SkillReviewModal`), тести, evals та compliance-скрипти.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/src/Recorder.tsx" target="_blank" rel="noreferrer">src/Recorder.tsx</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/src/Library.tsx" target="_blank" rel="noreferrer">src/Library.tsx</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/src/SensitiveReview.tsx" target="_blank" rel="noreferrer">src/SensitiveReview.tsx</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/src/SkillReviewModal.tsx" target="_blank" rel="noreferrer">src/SkillReviewModal.tsx</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/src/AiProviderDialog.tsx" target="_blank" rel="noreferrer">src/AiProviderDialog.tsx</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/evals/run.ts" target="_blank" rel="noreferrer">evals/run.ts</a><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/scripts/compliance.mjs" target="_blank" rel="noreferrer">scripts/compliance.mjs</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач запускає запис (`src/Recorder.tsx` / гаряча клавіша) або імпортує локальний MP4/WebM (`electron/imports/manager.ts`).</li>
+            <li>2. Під час запису колектори фіксують вікна, URL, буфер обміну, кадри Chromium, термінал і голос у локальній теці сесії (`events.jsonl`, відео, аудіо) без жодних хмарних запитів.</li>
+            <li>3. По завершенні `electron/pipeline.ts` сегментує кроки (`bundle.json`), точково витягує кадри (`extractor.ts`, `correlate.ts`), а Whisper (`whisper.ts`) локально транскрибує голос.</li>
+            <li>4. На етапі Analyze `electron/sensitive/scanner.ts`, `ocr.ts` і `frame-redact.ts` сканують події, транскрипти й зображення та відкривають перегляд чутливих фрагментів у `SensitiveReview.tsx`.</li>
+            <li>5. Очищені дані надходять через `electron/ai-provider.ts` (`@github/copilot-sdk` з Copilot CLI або BYOM) у `describer.ts` для отримання наміру й плану кроків.</li>
+            <li>6. Користувач редагує план у `Library.tsx`/`plan-edit.tsx`, після чого `skillbuilder/builder.ts` або `automationbuilder/builder.ts` створює і показує у `SkillReviewModal.tsx` готовий `SKILL.md` (інсталяція в `~/.copilot/skills` або експорт).</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Докладна документація робочого циклу, лімітів імпорту відео, налаштування Copilot/BYOM, застережень безпеки й архітектури збору даних.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Опис Electron 43 / Vite 8 / React 19 проєкту, залежностей (`@github/copilot`, `@secretlint/core`, `tesseract.js`, `sharp`), тестів, evals і конфігурації `electron-builder`.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/main.ts" target="_blank" rel="noreferrer">electron/main.ts</a></td><td>Головний Electron-процес управління вікнами, життєвим циклом запису та IPC.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/pipeline.ts" target="_blank" rel="noreferrer">electron/pipeline.ts</a></td><td>Конвеєр пост-обробки сесії та кореляції подій із відеокадрами.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/describer/describer.ts" target="_blank" rel="noreferrer">electron/describer/describer.ts</a></td><td>Модуль AI-реконструкції наміру й послідовності кроків із записаної сесії.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/skillbuilder/builder.ts" target="_blank" rel="noreferrer">electron/skillbuilder/builder.ts</a></td><td>Генератор параметризованих `SKILL.md` процедур із прев&#39;ю та встановленням у теку скілів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/sensitive/scanner.ts" target="_blank" rel="noreferrer">electron/sensitive/scanner.ts</a></td><td>Он-девайс сканер секретів і PII у подіях, термінальному виводі й текстових полях.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/ai-provider.ts" target="_blank" rel="noreferrer">electron/ai-provider.ts</a></td><td>Абстракція Copilot SDK для роботи як із GitHub Copilot CLI, так і з BYOM API-провайдерами.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/electron/architectures/catalogue-registry.ts" target="_blank" rel="noreferrer">electron/architectures/catalogue-registry.ts</a></td><td>Реєстр каталогів цільових платформ (Agent Skills, Cowork, Scout).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/src/Library.tsx" target="_blank" rel="noreferrer">src/Library.tsx</a></td><td>UI бібліотеки сесій, перегляду й редагування реконструйованих кроків та запуску білдерів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/evals/run.ts" target="_blank" rel="noreferrer">evals/run.ts</a></td><td>Головний раннер автоматизованої оцінки якості реконструкції сесій і роботи з секретами.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/microsoft/skill-recorder/blob/f4f9e2b6ac58f71da8e2bbd9fde34e65390a7ae8/vite.config.ts" target="_blank" rel="noreferrer">vite.config.ts</a></td><td>Конфігурація збірки фронтенду та Electron-процесів через Vite 8.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Electron 43</span> <span class="badge badge-accent" style="margin:2px">React 19</span> <span class="badge badge-accent" style="margin:2px">Vite 8</span> <span class="badge badge-accent" style="margin:2px">GitHub Copilot SDK / CLI</span> <span class="badge badge-accent" style="margin:2px">Hugging Face Transformers (Whisper ONNX)</span> <span class="badge badge-accent" style="margin:2px">Secretlint</span> <span class="badge badge-accent" style="margin:2px">Tesseract.js</span> <span class="badge badge-accent" style="margin:2px">Sharp</span> <span class="badge badge-accent" style="margin:2px">node-pty / xterm.js</span> <span class="badge badge-accent" style="margin:2px">Zod</span> <span class="badge badge-accent" style="margin:2px">electron-builder</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js &gt;= 24.19.0 &lt; 25</code> <code>Electron 43 (Chromium)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm &gt;= 11.17.0</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">GitHub Copilot CLI 1.0.78 (OAuth web flow)</span> <span class="badge badge-sky" style="margin:2px">BYOM LLM API (Microsoft Foundry / Azure OpenAI, OpenAI, Anthropic, Custom OpenAI-compatible)</span> <span class="badge badge-sky" style="margin:2px">OS Keyring / Credential Storage (збереження BYOM-ключів)</span> <span class="badge badge-sky" style="margin:2px">Локальна модель Whisper (~252 MB при першому використанні)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>SKILL_RECORDER_SKILLS_DIR</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: microsoft/skill-recorder (main @ f4f9e2b)</span>
+      <span>Останній коміт: 25 лист. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,402 @@
+{
+  "slug": "givanz-vvveb",
+  "repo": {
+    "fullName": "givanz/Vvveb",
+    "owner": "givanz",
+    "name": "Vvveb",
+    "url": "https://github.com/givanz/Vvveb",
+    "homepage": "https://www.vvveb.com",
+    "description": "Powerful and easy to use cms to build websites, blogs or ecommerce stores.",
+    "language": "HTML",
+    "license": "AGPL-3.0",
+    "stars": 1335,
+    "topics": [
+      "backend",
+      "blog",
+      "blog-engine",
+      "blog-platform",
+      "blogging",
+      "cms",
+      "content-management",
+      "content-management-system",
+      "ecommerce",
+      "ecommerce-platform",
+      "no-code",
+      "page-builder",
+      "php",
+      "php-cms",
+      "php7",
+      "php8",
+      "self-hosted",
+      "shopping-cart",
+      "web-application",
+      "website-builder"
+    ],
+    "defaultBranch": "master",
+    "commit": "5d333228e0ef25db86a23f4130b00fbea6c7a716",
+    "pushedAt": "2026-10-29T02:31:06Z",
+    "analyzedAt": "2026-12-15T16:30:00.000Z"
+  },
+  "summary": {
+    "headline": "Швидка й легковагова self-hosted PHP CMS із drag-and-drop конструктором сторінок (VvvebJs), повноцінним e-commerce, мультисайтовістю, статичним кешуванням і Hybrid Headless API (GraphQL, REST та вбудований MCP-сервер)",
+    "overview": "Vvveb працює на PHP 7.4+/8.3+ із MySQL/MariaDB, PostgreSQL або SQLite при мінімальних ресурсних вимогах, поєднуючи керування сайтами, блогами й інтернет-магазинами з візуальним редагуванням. Платформа ізолює публічний доступ через єдину точку входу `public/index.php`, забезпечує швидкість статичного сайту завдяки сторінковому кешу та нативно надає GraphQL, REST API й адмін-аутентифікований MCP-сервер для AI-агентів.",
+    "category": "UI / Веб",
+    "subcategory": "PHP CMS, візуальний конструктор сторінок та e-commerce",
+    "categoryKey": "ui-web",
+    "audience": [
+      "Вебагенції, фрилансери й малий бізнес, які створюють сайти, блоги та інтернет-магазини на доступному PHP-хостингу або в Docker",
+      "Розробники, яким потрібна гібридна headless CMS із вбудованими GraphQL, REST і MCP-інтерфейсами без важких фреймворків",
+      "Контент- та продуктова команди з мультисайтовими, багатомовними проєктами, візуальним редактором і гранулярними ролями доступу"
+    ],
+    "tags": [
+      "cms",
+      "page-builder",
+      "ecommerce",
+      "php",
+      "headless-cms",
+      "graphql",
+      "rest-api",
+      "mcp",
+      "multisite",
+      "self-hosted",
+      "docker"
+    ]
+  },
+  "features": [
+    {
+      "name": "Візуальний конструктор сторінок (VvvebJs), редактор коду та переклади",
+      "summary": "Інтегрований drag-and-drop конструктор сторінок дозволяє редагувати шаблони, код, багаторазові глобальні блоки, ревізії й переклади безпосередньо в адмінці.",
+      "howItWorks": "Модуль редактора в `admin/controller/editor/` підключає візуальний конструктор VvvebJs поверх тем на Bootstrap 5 (підключених через git-субмодулі), підтримує правку вихідного коду, керування спільними секціями (`reusable.php`), історію версій і вбудований інтерфейс локалізації контенту.",
+      "files": [
+        "admin/controller/editor/page-builder.php",
+        "admin/controller/editor/code.php",
+        "admin/controller/editor/reusable.php",
+        "admin/controller/editor/revisions.php",
+        "admin/controller/editor/translate.php"
+      ],
+      "highlights": [
+        "Візуальне drag-and-drop складання сторінок на базі VvvebJs та Bootstrap 5",
+        "Перевикористовувані глобальні блоки, редактор коду та ревізії сторінок",
+        "Вбудовані інструменти перекладу й багатомовності прямо в редакторі"
+      ]
+    },
+    {
+      "name": "Повнофункціональний e-commerce: кошик, підписки, цифрові товари й купони",
+      "summary": "Вбудований рушій електронної комерції покриває оформлення замовлення на одній сторінці, варіанти товарів, цифрові продукти, підписки та знижки.",
+      "howItWorks": "Ядро `system/cart/` разом із контролерами `app/controller/checkout/` та `admin/controller/product/` / `order/` забезпечує односторінковий checkout, атрибути й варіації товарів, цифрові файли, підписки, ваучери, купони, розрахунок податків/валют, відгуки/Q&A, повернення й склади.",
+      "files": [
+        "system/cart/cart.php",
+        "system/cart/order.php",
+        "system/cart/coupon-trait.php",
+        "system/cart/tax.php",
+        "system/cart/currency.php",
+        "app/controller/checkout/checkout.php",
+        "admin/controller/product/options.php",
+        "admin/controller/product/digital-assets.php",
+        "admin/controller/order/subscriptions.php",
+        "admin/controller/order/vouchers.php"
+      ],
+      "highlights": [
+        "One-page checkout, кошик, порівняння товарів, купони й ваучери",
+        "Підписки, цифрові товари (`digital-assets`) та складні варіанти/атрибути",
+        "Повний облік податків, валют, повернень і складів з адмін-панелі"
+      ]
+    },
+    {
+      "name": "Hybrid Headless CMS: GraphQL, REST API та вбудований MCP-сервер",
+      "summary": "Платформа одночасно працює як класична CMS і як headless-бекенд з ендпоїнтами `/graphql`, `/rest` та MCP-сервером для AI-агентів.",
+      "howItWorks": "Прапорці `REST`, `GRAPHQL` і `MCP` в `env.php` активують відповідні підсистеми в `index.php`. GraphQL і REST надають CRUD-доступ до постів, товарів і кошика, а `/mcp` після аутентифікації адміністратора експонує AI-агентам інструменти `crud` / `crud_models` для всіх моделей CMS, ресурси, промпти, sandbox-редагування файлів і контрольовані SQL-запити.",
+      "files": [
+        "graphql/index.php",
+        "graphql/controller/schema.php",
+        "graphql/types.php",
+        "rest/index.php",
+        "rest/controller/crud.php",
+        "mcp/index.php",
+        "mcp/controller/index.php",
+        "mcp/tools.php",
+        "mcp/edit.php",
+        "mcp/controller/resources.php",
+        "mcp/controller/prompts.php"
+      ],
+      "highlights": [
+        "Модель-агностичні REST і GraphQL API поверх єдиної CMS-бази",
+        "Вбудований MCP-сервер з інструментами `crud`/`crud_models` і пісочницею файлів",
+        "Можливість комбінувати традиційний рендеринг тем і зовнішні SPA/AI-клієнти"
+      ]
+    },
+    {
+      "name": "Мультисайтовість, локалізація, ролі та гнучка система контенту",
+      "summary": "Один інстанс обслуговує кілька сайтів і мов із кастомними типами записів, меню, медіаменеджером, правами доступу й посиленою безпекою.",
+      "howItWorks": "Конфігурація сайтів (`config/sites.php`) і контролери контенту та адміністрування підтримують довільні поля, таксономії, ревізії, медіафайли, ролі користувачів (`roles.php`) та токени (`auth-token.php`). Архітектура зменшує поверхню атаки, відкриваючи назовні лише `public/index.php`, підтримує захист від brute-force, SQL-ін'єкцій і приховану адресу адмінки.",
+      "files": [
+        "admin/controller/content/posts.php",
+        "admin/controller/content/menus.php",
+        "admin/controller/admin/roles.php",
+        "admin/controller/admin/auth-token.php",
+        "config/sites.php",
+        "app/controller/content/page.php",
+        "app/controller/content/post.php"
+      ],
+      "highlights": [
+        "Мультисайтовість, спільні/окремі сесії та кастомні пости/товари/поля",
+        "Гнучкий RBAC і захист від brute-force та прихована панель входу",
+        "Ізольована публічна директорія з єдиним вхідним PHP-файлом"
+      ]
+    },
+    {
+      "name": "Швидкість статичного сайту, багаторівневе кешування та 3 рушії БД",
+      "summary": "Підтримка MySQL/MariaDB, PostgreSQL та SQLite у поєднанні з файловим сторінковим кешем і бекендами Redis/Memcached/APCu забезпечує сотні RPS на недорогому хостингу.",
+      "howItWorks": "Абстракція `dbdriver.php` працює з драйверами `mysqli`, `pgsql` та `sqlite`, виконуючи структуровані SQL-шаблони з `app/sql/` та `admin/sql/`. За увімкненого `PAGE_CACHE` вебсервер віддає готові кешовані сторінки на рівні статики, а `cache-manager.php` керує кешем даних у File, Redis, Memcached або APCu.",
+      "files": [
+        "system/db/dbdriver.php",
+        "system/db/mysqli.php",
+        "system/db/pgsql.php",
+        "system/db/sqlite.php",
+        "system/cache-manager.php",
+        "system/cache/file.php",
+        "system/cache/redis.php",
+        "system/cache/memcached.php",
+        "system/cache/apcu.php"
+      ],
+      "highlights": [
+        "Робота з MySQL 5.7+ / MariaDB, PostgreSQL 11+ або вбудованим SQLite",
+        "Сторінковий кеш (`PAGE_CACHE`) зі швидкістю віддачі статичних HTML-файлів",
+        "Підключувані кеш-драйвери: File, Redis, Memcached та APCu"
+      ]
+    },
+    {
+      "name": "Плагіни на подіях, імпорт/експорт, CLI-інсталятор та Docker",
+      "summary": "Потужна система подій для розширень, вбудований маркетплейс тем і плагінів, міграція з XML/RSS/Markdown, повноцінний CLI та готові контейнери Docker.",
+      "howItWorks": "`system/event.php` та `system/extensions/` дають змогу розширювати CMS без модифікації ядра і встановлювати теми/плагіни в один клік (включно з SEO-плагіном і контактними формами). `cli.php` дозволяє повністю автоматизувати встановлення (`mysqli`/`pgsql`/`sqlite`), керування плагінами, імпорт XML/Markdown і запуск cron-задач, а `docker-compose.yaml` розгортає стек із MySQL та phpMyAdmin.",
+      "files": [
+        "system/event.php",
+        "system/extensions/plugins.php",
+        "system/extensions/themes.php",
+        "system/import/xml.php",
+        "system/import/rss.php",
+        "system/cron.php",
+        "cli.php",
+        "docker-compose.yaml",
+        "Dockerfile"
+      ],
+      "highlights": [
+        "Автоматичне встановлення та адміністрування з термінала через `php cli.php`",
+        "Імпорт контенту з XML/RSS/Markdown, ручні та авто-бекапи",
+        "Готові конфіги Nginx/Apache і `docker-compose.yaml` для швидкого деплою"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Безфреймворкова модульна PHP MVC-архітектура з єдиною публічною точкою входу `public/index.php` → `index.php`. `FrontController` (`system/core/frontcontroller.php`) диспетчеризує запити у відокремлені контексти (`app`, `admin`, `install`, `rest`, `graphql`, `mcp`), а для термінальних сценаріїв слугує `cli.php`. Моделі базуються на SQL-файлах (`app/sql`, `admin/sql`) крізь драйвери MySQLi/PgSQL/SQLite (`system/db/*`), доповнені багаторівневим кешем (`system/cache/*`) та шиною подій (`system/event.php`).",
+    "entryPoints": [
+      {
+        "path": "public/index.php",
+        "role": "Єдиний публічно доступний веб-файл для мінімізації поверхні атаки"
+      },
+      {
+        "path": "index.php",
+        "role": "Головний бутстрап-роутер, який обирає контекст (`app`, `rest`, `graphql`, `install`)"
+      },
+      {
+        "path": "admin/index.php",
+        "role": "Точка входу адміністративної панелі та візуального конструктора сторінок"
+      },
+      {
+        "path": "cli.php",
+        "role": "CLI-раннер для headless-встановлення, керування плагінами, імпорту й cron"
+      },
+      {
+        "path": "graphql/index.php",
+        "role": "Вхідна точка GraphQL API для headless-сценаріїв"
+      },
+      {
+        "path": "mcp/index.php",
+        "role": "Точка входу вбудованого MCP-сервера для AI coding-агентів"
+      }
+    ],
+    "components": [
+      {
+        "name": "Ядро MVC, маршрутизація, події та плагіни (`system/core`, `system/extensions`)",
+        "role": "Ініціалізують запит, резолвлять маршрути через `FrontController`, рендерять шаблони й розсилають події для плагінів і тем.",
+        "files": [
+          "index.php",
+          "env.php",
+          "system/core/frontcontroller.php",
+          "system/core/startup.php",
+          "system/core/view.php",
+          "system/event.php",
+          "system/extensions/plugins.php",
+          "system/extensions/themes.php"
+        ]
+      },
+      {
+        "name": "Шар БД (MySQL/PgSQL/SQLite) та кешування (`system/db`, `system/cache`)",
+        "role": "Уніфікують роботу з трьома СУБД і забезпечують кешування даних у пам'яті або на диску.",
+        "files": [
+          "system/db.php",
+          "system/db/dbdriver.php",
+          "system/db/mysqli.php",
+          "system/db/pgsql.php",
+          "system/db/sqlite.php",
+          "system/cache-manager.php",
+          "system/cache/redis.php",
+          "system/cache/apcu.php"
+        ]
+      },
+      {
+        "name": "Фронтенд сайту, кошик та e-commerce (`app`, `system/cart`)",
+        "role": "Відображають сторінки й блог сайту, обслуговують кошик, знижки, податки та оформлення замовлень.",
+        "files": [
+          "app/controller/content/page.php",
+          "app/controller/content/post.php",
+          "app/controller/cart/cart.php",
+          "app/controller/checkout/checkout.php",
+          "system/cart/cart.php",
+          "system/cart/order.php",
+          "system/cart/tax.php"
+        ]
+      },
+      {
+        "name": "Адмін-панель і візуальний Page Builder (`admin`)",
+        "role": "Забезпечують адміністрування контенту, користувачів, товарів, замовлень і візуальне редагування сторінок.",
+        "files": [
+          "admin/index.php",
+          "admin/controller/editor/page-builder.php",
+          "admin/controller/editor/code.php",
+          "admin/controller/content/posts.php",
+          "admin/controller/admin/roles.php",
+          "admin/controller/product/options.php",
+          "admin/controller/order/orders.php"
+        ]
+      },
+      {
+        "name": "Headless API: GraphQL, REST та MCP-сервер",
+        "role": "Відкривають програмний та агентний доступ до всіх сутностей CMS, файлів та операцій.",
+        "files": [
+          "graphql/index.php",
+          "graphql/controller/schema.php",
+          "graphql/types.php",
+          "rest/index.php",
+          "rest/controller/crud.php",
+          "mcp/index.php",
+          "mcp/tools.php",
+          "mcp/edit.php"
+        ]
+      },
+      {
+        "name": "Інсталятор, CLI, імпорт та Docker-розгортання",
+        "role": "Автоматизують початкове розгортання, періодичні завдання, імпорт даних і контейнеризацію.",
+        "files": [
+          "install/index.php",
+          "cli.php",
+          "system/cron.php",
+          "system/import/xml.php",
+          "Dockerfile",
+          "docker-compose.yaml"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "HTTP-запит надходить у `public/index.php` (або викликається `cli.php`), завантажує `index.php` і `env.php`, перевіряє наявність `config/db.php` та визначає контекст (`app`, `admin`, `rest`, `graphql`, `mcp` чи `install`).",
+      "За увімкненого `PAGE_CACHE` готова сторінка миттєво віддається вебсервером або `PageCache`; інакше `FrontController` знаходить контролер за маршрутами `config/*-routes.php`.",
+      "Контролер виконує SQL-процедури через `system/db/*` (`mysqli`, `pgsql` або `sqlite`), викликає хуки плагінів (`system/event.php`), об'єктний кеш (`File`/`Redis`/`Memcached`/`APCu`) та бізнес-логіку кошика `system/cart/*`.",
+      "Результат рендериться у HTML-сторінку для користувача/адмінки або серіалізується в JSON-відповідь для REST, GraphQL чи MCP-інструментів."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Огляд можливостей CMS, системних вимог, інструкцій збірки/CLI-інсталяції та субмодулів тем і VvvebJs"
+    },
+    {
+      "path": "composer.json",
+      "role": "Маніфест проєкту з вимогою `php >=7.4.0` і метаданими AGPL-3.0"
+    },
+    {
+      "path": "index.php",
+      "role": "Кореневий бутстрап і маршрутизація між фронтендом, інсталятором, REST та GraphQL"
+    },
+    {
+      "path": "env.php",
+      "role": "Конфігурація режимів кешу сторінок (`PAGE_CACHE`), дебагу, gettext і прапорців `REST`/`GRAPHQL`/`MCP`"
+    },
+    {
+      "path": "cli.php",
+      "role": "CLI-інтерфейс для інсталяції БД, ввімкнення плагінів, імпорту контенту та виконання cron"
+    },
+    {
+      "path": "system/core/frontcontroller.php",
+      "role": "Ядро диспетчеризації контролерів, екшенів та HTTP-статусів MVC"
+    },
+    {
+      "path": "system/db/dbdriver.php",
+      "role": "Уніфікований драйвер баз даних поверх MySQLi, PostgreSQL і SQLite"
+    },
+    {
+      "path": "admin/controller/editor/page-builder.php",
+      "role": "Контролер інтеграції візуального конструктора сторінок VvvebJs в адмінці"
+    },
+    {
+      "path": "mcp/tools.php",
+      "role": "Опис і схеми MCP-інструментів (`crud`, `crud_models`, робота з файлами та БД) для AI-агентів"
+    },
+    {
+      "path": "docker-compose.yaml",
+      "role": "Готова конфігурація Docker Compose з контейнерами MySQL, PHP та phpMyAdmin"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "PHP (7.4+ / 8.3+)",
+      "HTML5 / Bootstrap 5",
+      "VvvebJs (Page Builder)",
+      "MySQL / MariaDB / PostgreSQL / SQLite",
+      "GraphQL",
+      "REST API",
+      "MCP (Model Context Protocol)",
+      "Redis / Memcached / APCu / File Cache",
+      "Nginx / Apache",
+      "Docker Compose"
+    ],
+    "runtimes": [
+      "PHP >=7.4.0 (рекомендовано 8.3+)"
+    ],
+    "packageManagers": [
+      "Composer",
+      "Git Submodules"
+    ],
+    "services": [
+      "MySQL 5.7+ / MariaDB 10.2+ / PostgreSQL 11+ / SQLite",
+      "Redis / Memcached / APCu (опційний кеш)",
+      "Apache / Nginx (вебсервер для page-cache)"
+    ],
+    "envVars": [
+      {
+        "name": "DB_ENGINE",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DB_HOST",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DB_DATABASE",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DB_USER",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DB_PASSWORD",
+        "secret": true,
+        "optional": true
+      }
+    ]
+  }
+}

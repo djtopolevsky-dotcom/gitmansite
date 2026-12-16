@@ -1,0 +1,336 @@
+{
+  "slug": "sumanth077-hands-on-ai-engineering",
+  "repo": {
+    "fullName": "Sumanth077/Hands-On-AI-Engineering",
+    "owner": "Sumanth077",
+    "name": "Hands-On-AI-Engineering",
+    "url": "https://github.com/Sumanth077/Hands-On-AI-Engineering",
+    "homepage": "https://aiengineering.beehiiv.com",
+    "description": "A curated collection of practical AI projects implementing OCR systems, RAG, AI agents, and other AI use cases.",
+    "language": "Python",
+    "license": null,
+    "stars": 4232,
+    "topics": [
+      "agents",
+      "ai",
+      "ai-agents",
+      "ai-engineering",
+      "generative-ai",
+      "llms",
+      "mcp",
+      "ocr",
+      "python",
+      "rag"
+    ],
+    "defaultBranch": "main",
+    "commit": "c9b1dce1c92dd6b6f5dee1baca3eddc0d71385eb",
+    "pushedAt": "2026-11-28T20:42:33Z",
+    "analyzedAt": "2026-12-15T14:35:00Z"
+  },
+  "summary": {
+    "headline": "Кураторський монорепозиторій із 79 автономних прикладних AI-проєктів у 6 категоріях — від мультиагентних пайплайнів (LangGraph, CrewAI, AG2, Agno, MCP) і локальних офлайн-агентів на Ollama до RAG, OCR, голосових агентів і fine-tuning.",
+    "overview": "Sumanth077/Hands-On-AI-Engineering об'єднує 79 незалежних практичних застосунків: 52 проєкти AI-агентів, 11 RAG-систем, 6 мультимодальних рішень, 5 аудіо- й голосових агентів, 4 OCR-системи та 1 проєкт fine-tuning. Кожен застосунок розміщено у власній теці зі своїм README.md, .env.example та ізольованими залежностями (pyproject.toml/uv.lock або requirements.txt), поєднуючи хмарні API (OpenAI, Gemini, Mistral, DeepSeek, MiniMax, Qwen, NVIDIA NIM) та повністю локальні моделі (Ollama, llama-cpp-python, Gemma 4, faster-whisper, Kokoro TTS).",
+    "category": "AI агенти",
+    "subcategory": "Кураторська колекція 79 практичних проєктів AI-інженерії (агенти, RAG, OCR, аудіо, мультимодальність, fine-tuning)",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "AI-інженери та розробники LLM-застосунків",
+      "Інженери мультиагентних, RAG- і MCP-систем",
+      "Розробники, що досліджують практичні патерни інтеграції OCR, голосу та векторних баз",
+      "Студенти й практики, які вчаться на готових робочих прикладах із документацією"
+    ],
+    "tags": [
+      "ai-agents",
+      "rag",
+      "ocr",
+      "multimodal",
+      "mcp",
+      "langgraph",
+      "python",
+      "ollama"
+    ]
+  },
+  "features": [
+    {
+      "name": "52 автономних AI-агенти: від мультиагентних команд до MCP та офлайн-систем",
+      "summary": "Найбільший розділ репозиторію (`ai_agents/`), що охоплює оркестрацію агентів, tool-calling, MCP-клієнти, вебдослідження, аналіз даних і повністю локальну діагностику без мережі.",
+      "howItWorks": "Проєкти використовують різні підходи й фреймворки: графову логіку на LangGraph (`agentic_rag_system/rag_graph.py`, `research_assistant_with_memory/research_assistant/graph.py`, `self_evolving_code_review_agent/self_evolving_agent/graph.py`), інтеграції з MCP (`cross_app_action_agent/mcp_client.py`, `eagle_eye/SOUL.md`), повностекові застосунки (`deep_research_assistant/backend/agent.py` + `frontend/package.json`), TypeScript-агенти (`nl_data_analyst_agent/agent/agent.ts`), браузерну автоматизацію (`browser_automation_agent/agent.py`), Agent Skills (`daily-news-digest/SKILL.md`), SQL-пошук (`agentic_sql_search/agent.py`), CLI-утиліти (`repo_scout/src/repo_scout/cli.py`) та офлайн-механізми з векторною пам'яттю (`offline_troubleshooting_agent/agent/harness.py`).",
+      "files": [
+        "ai_agents/research_assistant_with_memory/app.py",
+        "ai_agents/research_assistant_with_memory/research_assistant/graph.py",
+        "ai_agents/agentic_rag_system/rag_graph.py",
+        "ai_agents/agentic_rag_system/pyproject.toml",
+        "ai_agents/agentic_sql_search/agent.py",
+        "ai_agents/cross_app_action_agent/mcp_client.py",
+        "ai_agents/deep_research_assistant/backend/agent.py",
+        "ai_agents/deep_research_assistant/frontend/package.json",
+        "ai_agents/nl_data_analyst_agent/agent/agent.ts",
+        "ai_agents/offline_troubleshooting_agent/agent/harness.py",
+        "ai_agents/repo_scout/src/repo_scout/cli.py",
+        "ai_agents/self_evolving_code_review_agent/self_evolving_agent/graph.py",
+        "ai_agents/eagle_eye/SOUL.md",
+        "ai_agents/daily-news-digest/SKILL.md",
+        "ai_agents/browser_automation_agent/agent.py"
+      ],
+      "highlights": [
+        "Понад 50 закінчених кейсів: від email-відповідача та фінансового аналітика до код-рев'юера з пам'яттю",
+        "Акцент на перевірку фактичної обґрунтованості (grounding/JEV, самокритика, human-in-the-loop)",
+        "Підтримка CrewAI, LangGraph, AG2, Agno, smolagents, OpenClaw і нативних MCP-інструментів"
+      ]
+    },
+    {
+      "name": "11 спеціалізованих RAG-архітектур (GraphRAG, Hybrid, HyDE, Qdrant Routing)",
+      "summary": "Добірка проєктів (`rag_apps/`), що демонструють еволюцію RAG від базового семантичного пошуку до гібридних графових, гіпотетичних та маршрутизованих конвеєрів.",
+      "howItWorks": "Кожен кейс реалізує окремий патерн: побудова локального графа знань через NetworkX (`rag_apps/graphrag_knowledge_system/app.py`), паралельне індексування у граф і векторне сховище (`rag_apps/hybrid_rag_system/app.py`), генерація гіпотетичних відповідей HyDE (`rag_apps/hyde_rag/app.py`), клінічний візуальний парсинг із LandingAI ADE (`rag_apps/clinical_rag_with_ade/app.py`), роутинг запитів між трьома колекціями Qdrant із fallback у вебпошук (`rag_apps/rag_agent_with_database_routing/app.py`) та трасування покрокового міркування через Gradio (`rag_apps/reasoning_rag/app.py`).",
+      "files": [
+        "rag_apps/clinical_rag_with_ade/app.py",
+        "rag_apps/graphrag_knowledge_system/app.py",
+        "rag_apps/hybrid_rag_system/app.py",
+        "rag_apps/hyde_rag/app.py",
+        "rag_apps/rag_agent_with_database_routing/app.py",
+        "rag_apps/reasoning_rag/app.py"
+      ],
+      "highlights": [
+        "Порівняння чистого векторного пошуку, BM25, HyDE та GraphRAG/Hybrid RAG на практиці",
+        "Інтеграція з ChromaDB, Qdrant, Actian VectorAI DB та NetworkX",
+        "Реальний пошук і скрапінг вебджерел через DuckDuckGo та FireCrawl"
+      ]
+    },
+    {
+      "name": "OCR і витяг структурованих даних із чеків, формул і рецептів",
+      "summary": "Чотири практичні системи (`OCR/`) для перетворення зображень і PDF на валідовані схеми JSON, LaTeX або локальні записи SQLite.",
+      "howItWorks": "`OCR/receipt_expense_tracker/app.py` (залежності в `pyproject.toml`: `llama-cpp-python`, `Pillow`, `pandas`, `streamlit`) повністю офлайн розпізнає чеки моделлю Gemma 4 E2B і веде облік витрат у SQLite. Інші три проєкти використовують Mistral Large 3 + Instructor для витягу JSON за схемою (`OCR/image_to_structured_data/app.py`), локальні VLM для перетворення формул у LaTeX (`OCR/latex_formula_ocr/app.py`) та валідацію назв ліків через RxNorm при оцифруванні рецептів (`OCR/medical_prescription_digitizer/app.py`).",
+      "files": [
+        "OCR/receipt_expense_tracker/app.py",
+        "OCR/receipt_expense_tracker/pyproject.toml",
+        "OCR/image_to_structured_data/app.py",
+        "OCR/latex_formula_ocr/app.py",
+        "OCR/medical_prescription_digitizer/app.py"
+      ],
+      "highlights": [
+        "Повністю автономний трекер чеків на `llama-cpp-python` без передачі даних у хмару",
+        "Сувора валідація виводу через Pydantic/Instructor та зовнішні медичні довідники (RxNorm)"
+      ]
+    },
+    {
+      "name": "Мультимодальні системи: відео, PDF, карти та клінічні профілі",
+      "summary": "Шість застосунків (`multimodal/`), що поєднують комп'ютерний зір, обробку PDF-сторінок, відеоконтент і текстові запити.",
+      "howItWorks": "`multimodal/glm_ocr_pro/app.py` конвертує скани й PDF у структурований Markdown локально через GLM-OCR на Ollama; `multimodal/multimodal_rag/app.py` індексує текст, URL, PDF, зображення, аудіо й відео в єдиний індекс ChromaDB із Gemini Embedding 2; `multimodal/image_question_answering/app.py` рендерить сторінки PDF через PyMuPDF для точного візуального аналізу графіків і таблиць моделлю Gemma 4 із thinking mode.",
+      "files": [
+        "multimodal/glm_ocr_pro/app.py",
+        "multimodal/multimodal_rag/app.py",
+        "multimodal/image_question_answering/app.py"
+      ],
+      "highlights": [
+        "Обробка не лише тексту, а й зображень, аудіодоріжок, відео та сторінок PDF в одному конвеєрі",
+        "Підтримка як локальних vision-моделей (Ollama / Gemma 4), так і Gemini Flash / Mistral Vision"
+      ]
+    },
+    {
+      "name": "Аудіоаналітика, переклад мовлення та телефонні голосові агенти",
+      "summary": "П'ять аудіопроєктів (`audio/`) для аналізу музики, синхронного перекладу голосу та автоматизації телефонних дзвінків.",
+      "howItWorks": "`audio/music_explorer/app.py` дозволяє вести діалог із музичними файлами та YouTube-роликами з прив'язкою до таймкодів на Gemini 3 Flash; `audio/multilingual_audio_translator/app.py` комбінує розпізнавання `faster-whisper`, переклад через Gemini та озвучення `Kokoro TTS`; а `audio/ai_appointment_booking_voice_agent/main.py` і `audio/customer_support_voice_agent/README.md` демонструють голосових агентів для реальних телефонних номерів на Telnyx Voice AI та FastAPI webhook-ах.",
+      "files": [
+        "audio/music_explorer/app.py",
+        "audio/multilingual_audio_translator/app.py",
+        "audio/ai_appointment_booking_voice_agent/main.py",
+        "audio/customer_support_voice_agent/README.md"
+      ],
+      "highlights": [
+        "Поєднання локального STT (`faster-whisper`) і локального TTS (`Kokoro`) для перекладу мовлення",
+        "Інтеграція реальної телефонії через Telnyx Voice AI із живим контекстом і календарними інвайтами"
+      ]
+    },
+    {
+      "name": "Fine-tuning та уніфікований стандарт ізольованих проєктів",
+      "summary": "Окремий приклад донавчання моделі під Text-to-SQL (`fine_tuning/`) та жорсткі вимоги оформлення для контриб'юторів.",
+      "howItWorks": "Модуль `fine_tuning/text_to_sql_inventory/` (`prepare_dataset.py`, `inference.py`, `app.py`) демонструє підготовку датасету й використання донавченої моделі Qwen3.5-2B у Gradio-інтерфейсі для запитів до бази інвентарю. Згідно з `CONTRIBUTING.md`, `.github/README_TEMPLATE.md` і `.github/ISSUE_TEMPLATE/project_proposal.md`, кожен новий проєкт додається в окрему `snake_case`-теку з власною інструкцією, `.env.example` і файлом залежностей.",
+      "files": [
+        "fine_tuning/text_to_sql_inventory/app.py",
+        "fine_tuning/text_to_sql_inventory/prepare_dataset.py",
+        "fine_tuning/text_to_sql_inventory/inference.py",
+        "CONTRIBUTING.md",
+        ".github/README_TEMPLATE.md",
+        ".github/ISSUE_TEMPLATE/project_proposal.md"
+      ],
+      "highlights": [
+        "Повна автономність кожного з 79 проєктів: можна клонувати й запускати точково через `uv` або `pip`",
+        "Єдині стандарти документації, `.env.example` і шаблонів PR для нових кейсів"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Репозиторій побудовано як децентралізовану вітрину-монорепозиторій без єдиного спільного рантайма. Кореневий `README.md` слугує навігаційним каталогом по 6 тематичних директоріях (`ai_agents/`, `rag_apps/`, `OCR/`, `multimodal/`, `audio/`, `fine_tuning/`), всередині яких кожен із 79 проєктів має ізольоване середовище (`pyproject.toml`/`uv.lock` або `requirements.txt`), власний UI (Streamlit, Gradio, Next.js чи CLI) та файл конфігурації змінних середовища `.env.example`.",
+    "entryPoints": [
+      {
+        "path": "README.md",
+        "role": "Головний індекс усіх 79 проєктів із короткими описами, розподілом за 6 категоріями та вимогами до структури."
+      },
+      {
+        "path": "ai_agents/research_assistant_with_memory/app.py",
+        "role": "Показова точка входу локального мультиагентного застосунку (Ollama + Actian VectorAI DB)."
+      },
+      {
+        "path": "OCR/receipt_expense_tracker/app.py",
+        "role": "Типовий Streamlit-інтерфейс для локального VLM/OCR-пайплайна з базою SQLite."
+      },
+      {
+        "path": "audio/ai_appointment_booking_voice_agent/main.py",
+        "role": "FastAPI webhook-сервер для голосового телефонного агента на базі Telnyx."
+      }
+    ],
+    "components": [
+      {
+        "name": "Каталог проєктів AI-агентів (`ai_agents/`)",
+        "role": "52 автономні агентні системи: LangGraph, CrewAI, AG2, Agno, MCP-інтеграції, веб- і SQL-дослідники, код-рев'юери та офлайн-помічники.",
+        "files": [
+          "ai_agents/agentic_rag_system/rag_graph.py",
+          "ai_agents/cross_app_action_agent/mcp_client.py",
+          "ai_agents/deep_research_assistant/backend/agent.py",
+          "ai_agents/nl_data_analyst_agent/agent/agent.ts",
+          "ai_agents/offline_troubleshooting_agent/agent/harness.py",
+          "ai_agents/self_evolving_code_review_agent/self_evolving_agent/graph.py"
+        ]
+      },
+      {
+        "name": "Прикладні RAG-системи (`rag_apps/`)",
+        "role": "11 реалізацій RAG: GraphRAG, Hybrid RAG, HyDE, маршрутизація Qdrant, транскрипти YouTube і клінічний парсинг.",
+        "files": [
+          "rag_apps/clinical_rag_with_ade/app.py",
+          "rag_apps/graphrag_knowledge_system/app.py",
+          "rag_apps/hybrid_rag_system/app.py",
+          "rag_apps/hyde_rag/app.py",
+          "rag_apps/rag_agent_with_database_routing/app.py",
+          "rag_apps/reasoning_rag/app.py"
+        ]
+      },
+      {
+        "name": "OCR, мультимодальність та аудіо (`OCR/`, `multimodal/`, `audio/`)",
+        "role": "15 проєктів роботи з чеками, формулами, рецептами, відео, PDF, музикою, перекладом мовлення та голосовими дзвінками.",
+        "files": [
+          "OCR/receipt_expense_tracker/app.py",
+          "OCR/image_to_structured_data/app.py",
+          "OCR/medical_prescription_digitizer/app.py",
+          "multimodal/glm_ocr_pro/app.py",
+          "multimodal/multimodal_rag/app.py",
+          "audio/music_explorer/app.py",
+          "audio/multilingual_audio_translator/app.py"
+        ]
+      },
+      {
+        "name": "Fine-tuning та регламенти контрибуції (`fine_tuning/`, `.github/`)",
+        "role": "Кейс донавчання Text-to-SQL і шаблони додавання нових проєктів до колекції.",
+        "files": [
+          "fine_tuning/text_to_sql_inventory/app.py",
+          "fine_tuning/text_to_sql_inventory/prepare_dataset.py",
+          "CONTRIBUTING.md",
+          ".github/README_TEMPLATE.md",
+          ".github/ISSUE_TEMPLATE/project_proposal.md"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач обирає цільовий сценарій у `README.md` та переходить у відповідну ізольовану підтеку (наприклад, `ai_agents/agentic_rag_system/` або `OCR/receipt_expense_tracker/`).",
+      "2. Залежності встановлюються локально для конкретного проєкту через `uv sync` (`pyproject.toml`) або `pip install -r requirements.txt`, а ключі API задаються за зразком `.env.example`.",
+      "3. Вхідні дані (текстовий запит, PDF/зображення, база SQLite або аудіопотік) передаються в UI (`app.py` на Streamlit/Gradio/Next.js або FastAPI/CLI).",
+      "4. Оркестратор проєкту (граф LangGraph, команда CrewAI, агент Agno чи локальний цикл tool-calling) звертається до векторної БД/інструментів і LLM/VLM (хмарного API або локального Ollama / `llama-cpp-python`).",
+      "5. Структурована відповідь, валідований JSON, SQL-вибірка чи згенерований артефакт повертається користувачу з цитуванням джерел або перевіркою якості."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Головний довідник репозиторію з повним переліком 79 прикладів за 6 категоріями та правилами участі."
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "role": "Правила додавання нових проєктів, іменування тек, структурування документації та pull request-ів."
+    },
+    {
+      "path": ".github/README_TEMPLATE.md",
+      "role": "Уніфікований шаблон опису, якого дотримуються окремі проєкти репозиторію."
+    },
+    {
+      "path": "OCR/receipt_expense_tracker/pyproject.toml",
+      "role": "Приклад сучасної специфікації залежностей проєкту під `uv` (`llama-cpp-python`, `streamlit`, `Pillow`, `pandas`)."
+    },
+    {
+      "path": "ai_agents/agentic_rag_system/pyproject.toml",
+      "role": "Приклад специфікації LangGraph + ChromaDB + Gradio проєкту під Python >= 3.12."
+    },
+    {
+      "path": "ai_agents/cross_app_action_agent/mcp_client.py",
+      "role": "Реалізація підключення до MCP-інструментів для approval-first агента дій між застосунками."
+    },
+    {
+      "path": "rag_apps/hybrid_rag_system/app.py",
+      "role": "Точка входу гібридної RAG-системи, що поєднує граф знань і векторний пошук."
+    },
+    {
+      "path": "multimodal/multimodal_rag/app.py",
+      "role": "Точка входу мультимодального RAG по документах, аудіо, зображеннях і відео."
+    },
+    {
+      "path": "fine_tuning/text_to_sql_inventory/prepare_dataset.py",
+      "role": "Скрипт підготовки тренувального датасету для донавчання Qwen3.5-2B під задачі Text-to-SQL."
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python",
+      "LangGraph / LangChain",
+      "CrewAI / AG2 / Agno / smolagents",
+      "MCP (Model Context Protocol)",
+      "Streamlit",
+      "Gradio",
+      "FastAPI",
+      "Next.js / TypeScript",
+      "ChromaDB / Qdrant / Actian VectorAI / SQLite",
+      "Ollama / llama-cpp-python",
+      "faster-whisper / Kokoro TTS",
+      "NetworkX / PyMuPDF"
+    ],
+    "runtimes": [
+      "Python 3.9–3.13 (переважно 3.12+)",
+      "Node.js (для окремих TS/Next.js агентів)"
+    ],
+    "packageManagers": [
+      "uv",
+      "pip",
+      "pnpm / yarn (для фронтенд-модулів)"
+    ],
+    "services": [
+      "Хмарні LLM/Vision API (OpenAI, Google Gemini, Mistral, DeepSeek, MiniMax, NVIDIA NIM, Orq.ai)",
+      "Локальний інференс (Ollama, llama-cpp-python)",
+      "Векторні БД (ChromaDB, Qdrant, Actian VectorAI DB)",
+      "Інструменти парсингу, пошуку й телефонії (LandingAI ADE, LlamaParse, Firecrawl, Tavily, Apify, Telnyx)"
+    ],
+    "envVars": [
+      {
+        "name": "GOOGLE_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "GEMINI_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "VISION_AGENT_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "MINIMAX_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "MISTRAL_API_KEY",
+        "secret": true,
+        "optional": true
+      }
+    ]
+  }
+}

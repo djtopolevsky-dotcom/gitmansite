@@ -1,0 +1,272 @@
+{
+  "slug": "pablostanley-yoinks",
+  "repo": {
+    "fullName": "pablostanley/yoinks",
+    "owner": "pablostanley",
+    "name": "yoinks",
+    "url": "https://github.com/pablostanley/yoinks",
+    "homepage": null,
+    "description": "yoink any video from your terminal. no shady ads.",
+    "language": "TypeScript",
+    "license": "MIT",
+    "stars": 7504,
+    "topics": [],
+    "defaultBranch": "main",
+    "commit": "6f03720813c22f907d3fb9ba98567f2169446b82",
+    "pushedAt": "2026-07-17T06:40:05Z",
+    "analyzedAt": "2026-12-15T16:25:00.000Z"
+  },
+  "summary": {
+    "headline": "Мінімалістичний повноекранний TUI-завантажувач відео та MP3 (React 19 + Ink 7 + TypeScript) з 1800+ сайтів поверх автоматично налаштованих `yt-dlp` та `ffmpeg-static` із підтримкою миші й клавіатури",
+    "overview": "yoinks запускається напряму через `npx yoinks` або глобальний npm-пакет на Node.js 18+ без потреби в Python, самостійно завантажує standalone-бінарник `yt-dlp` у `~/.yoinks/bin` та використовує `ffmpeg-static` як резервний варіант. Застосунок показує інтерактивний вибір роздільності MP4 або аудіо MP3 з оцінкою розміру й прогрес-баром, підтримує кліки мишею в терміналі через SGR hit-testing, підказку URL із буфера обміну, локальну історію та адаптивні теми, зберігаючи файли до `~/Downloads`.",
+    "category": "Відео",
+    "subcategory": "Термінальний завантажувач відео (TUI / yt-dlp)",
+    "categoryKey": "video",
+    "audience": [
+      "Розробники й користувачі термінала, яким потрібен швидкий спосіб без реклами й фейкових кнопок скачати відео або MP3 з 1800+ сайтів без запам'ятовування прапорців `yt-dlp`",
+      "Користувачі macOS, Windows і Linux, які хочуть zero-config встановлення standalone `yt-dlp` + `ffmpeg` однією командою `npx yoinks` без Python",
+      "Інженери TUI на React/Ink, яким цікавий патерн SGR mouse hit-testing поверх перехоплених ANSI-кадрів та безпечне відновлення альтернативного буфера термінала"
+    ],
+    "tags": [
+      "video-downloader",
+      "yt-dlp",
+      "ffmpeg",
+      "tui",
+      "ink",
+      "react",
+      "cli",
+      "typescript",
+      "nodejs",
+      "terminal"
+    ]
+  },
+  "features": [
+    {
+      "name": "Повноекранний TUI на React 19 + Ink 7 зі збереженням буфера термінала",
+      "summary": "Інтерфейс займає альтернативний екран термінала з адаптивним центруванням і гарантовано відновлює історію прокрутки (scrollback) при виході чи помилках.",
+      "howItWorks": "`src/cli.tsx` перемикає термінал в альтернативний буфер (`\\x1b[?1049h` / `\\x1b[?1049l`) і вішає обробники відновлення на `exit`, `uncaughtException` та `unhandledRejection`. `App` реалізує скінченний автомат станів (`input` → `probing` → `picking` → `downloading` → `done`/`error`) із фіксованою шириною слотів метаданих, щоб макет не стрибав під час оновлення швидкості й ETA.",
+      "files": [
+        "src/cli.tsx",
+        "src/app.tsx",
+        "src/components/fullscreen.tsx",
+        "src/components/panel.tsx",
+        "src/components/progress-bar.tsx",
+        "src/components/shortcuts.tsx",
+        "src/components/logo.tsx"
+      ],
+      "highlights": [
+        "Відновлення альтернативного буфера й вимкнення трекінгу миші навіть при аварійному завершенні",
+        "Фіксована ширина слотів швидкості/ETA без тремтіння інтерфейсу під час завантаження",
+        "Вивід шляху збереженого файлу (`✓ yoinked → ...`) у термінал після виходу з TUI"
+      ]
+    },
+    {
+      "name": "Нульова конфігурація `yt-dlp` і `ffmpeg` без Python",
+      "summary": "Застосунок автоматично знаходить системні бінарники або самостійно завантажує standalone-випуск `yt-dlp` та використовує вбудований `ffmpeg-static`.",
+      "howItWorks": "`ensureYtDlp()` перевіряє наявність `yt-dlp` у `PATH` або в `~/.yoinks/bin`, а за потреби завантажує відповідний платформі бінарник (`yt-dlp.exe`, `yt-dlp_macos`, `yt-dlp_linux`, `yt-dlp_linux_aarch64`) з GitHub Releases через Node Web Streams `pipeline`. Аналогічно `findFfmpeg()` шукає системний `ffmpeg` і підхоплює пакет `ffmpeg-static` як фолбек для склеювання потоків і видобування MP3.",
+      "files": [
+        "src/lib/ytdlp.ts",
+        "package.json"
+      ],
+      "highlights": [
+        "Не потребує Python чи системного пакетного менеджера для роботи `yt-dlp`",
+        "Підтримка Windows, macOS і Linux (x64 / arm64)",
+        "Вбудований фолбек `ffmpeg-static` для високих роздільностей та аудіо MP3"
+      ]
+    },
+    {
+      "name": "Швидкий аналіз форматів, оцінка розміру й кешування метаданих (`--load-info-json`)",
+      "summary": "Попередній аналіз доступних роздільностей із пріоритизацією MP4/AVC та повторне використання JSON-метаданих при старті завантаження.",
+      "howItWorks": "Неблокуючий `probe()` запускає `yt-dlp -J --no-playlist` і зберігає сирий JSON у `os.tmpdir()`, щоб `download()` міг передати `--load-info-json` без повторного парсингу сторінки. `buildChoices()` ранжує потоки (`mp4` + `avc`) до 8 роздільностей + `audio only · mp3` з оцінкою розміру, парсить кастомний шаблон прогресу `YOINK|...`, відстежує багаточастинні завантаження й фазу `[Merger]`/`[ExtractAudio]`, а також підтримує скасування через `AbortSignal`.",
+      "files": [
+        "src/lib/ytdlp.ts",
+        "src/lib/format.ts",
+        "src/lib/platforms.ts"
+      ],
+      "highlights": [
+        "Кешування JSON із `probe()` через `--load-info-json` для миттєвого старту завантаження",
+        "До 8 роздільностей MP4 з оцінкою розміру + найкраще аудіо в MP3",
+        "Коректне скасування процесів через `AbortSignal` і `SIGTERM` при виході"
+      ]
+    },
+    {
+      "name": "Підтримка кліків мишею в терміналі через SGR-трекінг і перехоплення кадрів",
+      "summary": "Повна підтримка миші для кнопки `yoink`, списку форматів, підказок футера та логотипу попри відсутність координатного API в Ink.",
+      "howItWorks": "`useMouseClick` вмикає SGR mouse mode (`\\x1b[?1000h\\x1b[?1006h`) і слухає натискання лівої кнопки, а `captureFrames()` проксує `process.stdout`, очищає ANSI-послідовності та зберігає останній кадр для hit-тестування координат (`clickTargetAt`, `findFrameRow`, `frameRowSpan`). Функція `stripMouseReports()` відфільтровує службові коди миші, щоб вони не потрапляли у поле вводу.",
+      "files": [
+        "src/lib/use-mouse-click.ts",
+        "src/lib/click-map.ts",
+        "src/components/framed-input.tsx",
+        "src/components/text-input.tsx"
+      ],
+      "highlights": [
+        "Надійний клікабельний hit-testing за текстом кадру замість крихкої математики координат",
+        "Очищення витоків escape-послідовностей миші з текстового поля (`stripMouseReports`)",
+        "Підтримка як миші, так і клавіш `↑↓` / `j`/`k` / цифр / `esc` / `^c`"
+      ]
+    },
+    {
+      "name": "Автовизначення URL з буфера обміну, розпізнавання платформ та історія",
+      "summary": "Миттєва підказка посилання з буфера обміну на старті, ідентифікація популярних відеосервісів і збереження історії завантажень.",
+      "howItWorks": "Якщо CLI запущено без URL, `readClipboard()` читає однорядковий HTTP(S)-лінк (`pbpaste` на macOS, PowerShell `Get-Clipboard` на Windows, `wl-paste`/`xclip`/`xsel` на Linux) і пропонує вставити його натисканням `Tab`. `detectPlatform()` визначає YouTube, X/Twitter, Instagram, Threads, TikTok, Vimeo, Twitch, Reddit і Facebook, а `history.ts` зберігає останні 50 унікальних URL у `~/.config/yoinks/history.json`.",
+      "files": [
+        "src/lib/clipboard.ts",
+        "src/lib/platforms.ts",
+        "src/lib/history.ts"
+      ],
+      "highlights": [
+        "Кросплатформне читання буфера обміну без зовнішніх нативних залежностей",
+        "Розпізнавання 9 ключових платформ і універсальна підтримка будь-якого сайту з `yt-dlp`",
+        "Дедуплікована локальна історія до 50 URL із відмовостійким записом"
+      ]
+    },
+    {
+      "name": "Адаптивні теми термінала (`auto` / `light` / `dark`) та CLI-аргументи",
+      "summary": "Режим `auto` наслідує нативну палітру термінала без вгадування фону, а світлу й темну теми можна перемикати в реальному часі.",
+      "howItWorks": "Тема `auto` залишає основні кольори `undefined`, покладаючись на стандартні ANSI-кольори термінала, а режими `light` і `dark` задають точні hex-палітри через `--theme <mode>`, клавішу `Ctrl+T` або клік у футері. Модуль `args.ts` валідує опції `-h`, `-v`, `--theme`, і код покрито модульними тестами через `tsx --test`.",
+      "files": [
+        "src/theme.ts",
+        "src/lib/args.ts",
+        "src/lib/args.test.ts",
+        "src/components/panel.test.ts"
+      ],
+      "highlights": [
+        "Розумна тема `auto`, що не ламає кастомні кольори термінала користувача",
+        "Перемикання `auto → light → dark` на льоту через `Ctrl+T` або мишкою",
+        "Швидкі модульні тести парсингу аргументів і панелей на вбудованому `node:test`"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Компактний ESM-пакет на TypeScript, зібраний у єдиний бандл `dist/cli.js` за допомогою `tsup`. Точка входу `src/cli.tsx` розбирає CLI-аргументи, перевіряє буфер обміну, керує альтернативним екраном термінала та проксі-перехопленням кадрів `stdout`, монтуючи React 19 / Ink 7 застосунок `src/app.tsx`. Бібліотечні модулі в `src/lib/*` ізолюють взаємодію з `yt-dlp`/`ffmpeg`, ранжування форматів, hit-testing миші, буфер обміну та історію, а `src/components/*` і `src/theme.ts` відповідають за візуальний TUI.",
+    "entryPoints": [
+      {
+        "path": "src/cli.tsx",
+        "role": "CLI-точка входу: розбір прапорців, читання буфера обміну, налаштування альтернативного екрана та запуск Ink"
+      },
+      {
+        "path": "src/app.tsx",
+        "role": "Кореневий компонент і скінченний автомат інтерфейсу (`input` → `probing` → `picking` → `downloading` → `done`/`error`)"
+      },
+      {
+        "path": "src/lib/ytdlp.ts",
+        "role": "Керування бінарниками `yt-dlp` / `ffmpeg`, витягування метаданих, побудова варіантів завантаження та запуск процесу"
+      }
+    ],
+    "components": [
+      {
+        "name": "CLI-запуск, аргументи й керування терміналом",
+        "role": "Обробляє параметри запуску, безпечний вхід/вихід з альтернативного буфера та систему тем.",
+        "files": [
+          "src/cli.tsx",
+          "src/lib/args.ts",
+          "src/theme.ts"
+        ]
+      },
+      {
+        "name": "Інтерактивний стан TUI та Ink-компоненти",
+        "role": "Малюють логотип, адаптивну рамку вводу, список форматів, прогрес-бар, гарячі клавіші й повноекранну верстку.",
+        "files": [
+          "src/app.tsx",
+          "src/components/fullscreen.tsx",
+          "src/components/panel.tsx",
+          "src/components/framed-input.tsx",
+          "src/components/text-input.tsx",
+          "src/components/progress-bar.tsx",
+          "src/components/shortcuts.tsx",
+          "src/components/logo.tsx"
+        ]
+      },
+      {
+        "name": "Рушій завантаження `yt-dlp` / `ffmpeg` та форматування",
+        "role": "Завантажує standalone `yt-dlp`, досліджує доступні потоки, форматує розміри/ETA і визначає платформу за URL.",
+        "files": [
+          "src/lib/ytdlp.ts",
+          "src/lib/format.ts",
+          "src/lib/platforms.ts"
+        ]
+      },
+      {
+        "name": "Взаємодія мишею, буфер обміну та історія",
+        "role": "Забезпечують SGR mouse hit-testing поверх буфера кадрів, читання URL з буфера обміну та збереження історії.",
+        "files": [
+          "src/lib/use-mouse-click.ts",
+          "src/lib/click-map.ts",
+          "src/lib/clipboard.ts",
+          "src/lib/history.ts"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "`src/cli.tsx` розбирає аргументи (`parseArgs`), за відсутності URL зчитує буфер обміну (`readClipboard` + `isProbablyUrl`), переводить термінал в альтернативний екран і передає `captureFrames(process.stdout)` у `render(<App />)`.",
+      "Після підтвердження URL `startProbe` визначає платформу (`detectPlatform`), перевіряє або завантажує `yt-dlp` у `~/.yoinks/bin` (`ensureYtDlp`) та виконує `yt-dlp -J`, зберігаючи JSON у тимчасовому файлі.",
+      "`buildChoices` формує до 8 MP4-роздільностей (з пріоритетом `mp4`/`avc` і оцінкою розміру) та опцію `audio only · mp3`; користувач обирає формат клавіатурою або мишкою (`useMouseClick` + `clickTargetAt`).",
+      "`download()` запускає `yt-dlp --load-info-json` із `ffmpeg`/`ffmpeg-static` та шаблоном прогресу `YOINK|...`, зберігає результат у `~/Downloads`, записує URL у `~/.config/yoinks/history.json`, а після закриття TUI виводить фінальний шлях до файлу."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "package.json",
+      "role": "Маніфест npm-пакета `yoinks`, залежностей (`ink`, `react`, `ffmpeg-static`, `tsup`) і бінарника `dist/cli.js`"
+    },
+    {
+      "path": "README.md",
+      "role": "Опис можливостей, швидкий старт через `npx yoinks`, керування мишею/клавіатурою та дорожня карта"
+    },
+    {
+      "path": "src/cli.tsx",
+      "role": "Точка входу CLI, буфер обміну, альтернативний екран і перехоплення stdout для hit-testing"
+    },
+    {
+      "path": "src/app.tsx",
+      "role": "Головний React/Ink-інтерфейс із переходами фаз, прогрес-баром та обробкою клавіш і кліків"
+    },
+    {
+      "path": "src/lib/ytdlp.ts",
+      "role": "Обіртка над `yt-dlp` та `ffmpeg`: автозавантаження, пробінг форматів, оцінка розмірів і завантаження"
+    },
+    {
+      "path": "src/lib/click-map.ts",
+      "role": "Проксі захоплення кадрів `stdout` і алгоритм пошуку клікабельних елементів у терміналі"
+    },
+    {
+      "path": "src/lib/use-mouse-click.ts",
+      "role": "Хук увімкнення SGR-подій миші та фільтрації escape-послідовностей з вводу"
+    },
+    {
+      "path": "src/lib/clipboard.ts",
+      "role": "Кросплатформне читання URL із буфера обміну на macOS, Windows і Linux"
+    },
+    {
+      "path": "src/lib/history.ts",
+      "role": "Збереження та читання історії останніх 50 посилань у `~/.config/yoinks/history.json`"
+    },
+    {
+      "path": "src/theme.ts",
+      "role": "Керування темами оформлення (`auto`, `light`, `dark`) і перемиканням палітри"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "Node.js (ESM)",
+      "React 19",
+      "Ink 7 (TUI)",
+      "yt-dlp (standalone binary)",
+      "ffmpeg / ffmpeg-static",
+      "tsup",
+      "tsx (node:test)"
+    ],
+    "runtimes": [
+      "Node.js >=18"
+    ],
+    "packageManagers": [
+      "npm (npx)"
+    ],
+    "services": [
+      "GitHub Releases (автозавантаження бінарника yt-dlp)",
+      "1800+ відеоплатформ через yt-dlp (YouTube, X/Twitter, Instagram, Threads, TikTok, Vimeo, Twitch, Reddit, Facebook)"
+    ],
+    "envVars": []
+  }
+}

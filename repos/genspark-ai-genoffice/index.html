@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>genspark-ai/genoffice — опис функцій і архітектури</title>
+  <meta name="description" content="Безкоштовний open-source AI-офісний пакет (Docs, Sheets, Slides, PDF, Markdown, HTML, Whiteboard) зі збереженням байтів OOXML, вбудованими AI-агентами, headless CLI, MCP-сервером та Agent Skill" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="genspark-ai/genoffice — опис функцій і архітектури" />
+  <meta property="og:description" content="Безкоштовний open-source AI-офісний пакет (Docs, Sheets, Slides, PDF, Markdown, HTML, Whiteboard) зі збереженням байтів OOXML, вбудованими AI-агентами, headless CLI, MCP-сервером та Agent Skill" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/genspark-ai-genoffice/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/genspark-ai-genoffice/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="genspark-ai/genoffice — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Безкоштовний open-source AI-офісний пакет (Docs, Sheets, Slides, PDF, Markdown, HTML, Whiteboard) зі збереженням байтів OOXML, вбудованими AI-агентами, headless CLI, MCP-сервером та Agent Skill" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">AI-офісний пакет і агенти документів</span></div>
+      <h1>genspark-ai/genoffice</h1>
+      <p class="lead">Безкоштовний open-source AI-офісний пакет (Docs, Sheets, Slides, PDF, Markdown, HTML, Whiteboard) зі збереженням байтів OOXML, вбудованими AI-агентами, headless CLI, MCP-сервером та Agent Skill</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Free, open-source AI Office suite: Docs, Sheets, Slides, PDF, Markdown and HTML editors with a built-in AI agent, plus a `genoffice` CLI and agent skill so Claude Code, Codex and Cursor can create and edit real .docx/.xlsx/.pptx files locally. Bring your own key. macOS, Windows &amp; Linux.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: Apache-2.0</span>
+        <span class="badge">★ 14 951</span>
+        <span class="badge">Гілка: main @ 5c700ef</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/genspark-ai/genoffice" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://genoffice.ai/" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>GenOffice — локально-орієнтований десктопний пакет на базі Electron, TypeScript і Rust, який відкриває та зберігає .docx, .xlsx, .pptx і PDF зі збереженням незмінених байтів вихідних файлів та локальною конвертацією форматів. Кожен редактор оснащено AI-агентом із підтримкою BYOK для 20+ провайдерів, а ті самі рушії винесено в headless CLI `genoffice`, три режими MCP-сервера та Agent Skill для Claude Code, Codex і Cursor.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Користувачі, які шукають безкоштовну локальну альтернативу Microsoft Office і LibreOffice з вбудованим AI</li>
+            <li>Команди для спільної роботи з Word, Excel, PowerPoint, PDF, Markdown та діаграмами без примусового завантаження файлів у хмару</li>
+            <li>Розробники й AI-агенти (Claude Code, Codex, Cursor), яким потрібен headless CLI, MCP-сервер і скіли для надійної генерації та редагування OOXML/PDF</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#ai-office</span><span class="tag">#electron</span><span class="tag">#docx</span><span class="tag">#xlsx</span><span class="tag">#pptx</span><span class="tag">#pdf-editor</span><span class="tag">#rust</span><span class="tag">#mcp</span><span class="tag">#cli</span><span class="tag">#agent-skills</span><span class="tag">#local-first</span><span class="tag">#byok</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Офісні редактори Docs, Sheets і Slides зі збереженням байтів OOXML</h3>
+              </div>
+              <p>Нативні редактори Word (.docx), Excel (.xlsx) і PowerPoint (.pptx) редагують лише змінені блоки XML, зберігаючи неторкані частини архіву побайтово для повної сумісності з Microsoft Office.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Docs побудовано на Tiptap з підтримкою Track Changes, Mail Merge, Zotero та інтелект-карт; Sheets поєднує інтерфейс Univer із нативним Rust-сайдкар-рушієм на calamine та IronCalc для живих формул, зведених таблиць, зрізів, діаграм і зображень у комірках; Slides використовує Konva, підтримує 3D-моделі .glb, запис озвучення та аудит верстки слайдів.</div>
+              <ul class="clean-list">
+                <li>Побайтовий round-trip: незмінені XML-блоки та ZIP-записи копіюються без перепакування</li>
+                <li>Нативний Rust-сайдкар для швидкого читання, обчислення формул і збереження .xlsx</li>
+                <li>Повноцінні Track Changes, порівняння версій (compare/redline) і зведені таблиці</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/docs/src/main/docs-main.ts" target="_blank" rel="noreferrer">apps/docs/src/main/docs-main.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/docx-engine/src/index.ts" target="_blank" rel="noreferrer">packages/docx-engine/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/sheets/native/xlsx-engine/Cargo.toml" target="_blank" rel="noreferrer">apps/sheets/native/xlsx-engine/Cargo.toml</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/sheets/native/xlsx-engine/src/archive.rs" target="_blank" rel="noreferrer">apps/sheets/native/xlsx-engine/src/archive.rs</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/xlsx-gateway/src/domain/pivot-engine.ts" target="_blank" rel="noreferrer">packages/xlsx-gateway/src/domain/pivot-engine.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/pptx-engine/src/index.ts" target="_blank" rel="noreferrer">packages/pptx-engine/src/index.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Редактор PDF і локальна конвертація форматів (PDF, Legacy Office, ODF, HTML)</h3>
+              </div>
+              <p>Повноцінне редагування тексту та зображень безпосередньо в потоці вмісту PDF, а також локальна конвертація PDF, HTML і застарілих форматів у редаговані документи OOXML без відправлення в хмару.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> PDF-редактор використовує PDFium для перезапису content-stream зі збереженням оригінальних шрифтів, а не поверхневих анотацій. Конвертери на пристрої перетворюють PDF у Word/Excel/PowerPoint (із системним OCR на macOS та Windows для сканів), а односторонній імпорт переводить .doc/.dot, .hwp/.hwpx, .xls, .ppt і ODF (.odt/.ods/.odp) у .docx/.xlsx/.pptx.</div>
+              <ul class="clean-list">
+                <li>Реальне редагування content-stream PDF через PDFium зі збереженням шрифтів</li>
+                <li>Локальний pdf2docx із системним OCR на macOS та Windows без хмарного завантаження</li>
+                <li>Редукція відрендереного HTML у нативні заголовки, таблиці та картки Word через html2docx</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/pdf/src/main/forge-native.ts" target="_blank" rel="noreferrer">apps/pdf/src/main/forge-native.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/pdf2docx/src/index.ts" target="_blank" rel="noreferrer">packages/pdf2docx/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/html2docx/src/index.ts" target="_blank" rel="noreferrer">packages/html2docx/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/doc2docx/src/index.ts" target="_blank" rel="noreferrer">packages/doc2docx/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/hwp2docx/src/index.ts" target="_blank" rel="noreferrer">packages/hwp2docx/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/ppt2pptx/src/index.ts" target="_blank" rel="noreferrer">packages/ppt2pptx/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/odf2ooxml/src/index.ts" target="_blank" rel="noreferrer">packages/odf2ooxml/src/index.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Редактори Markdown, HTML і Whiteboard для знань, веб-сторінок і діаграм</h3>
+              </div>
+              <p>Окремі спеціалізовані застосунки для локальної бази нотаток із графом зв&#39;язків, дизайн-орієнтованої генерації HTML-звітів і діаграмінгу з підтримкою Visio .vsdx.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Markdown-редактор на базі Tiptap підтримує [[wiki-посилання]], зворотні посилання, граф зв&#39;язків, Mermaid, KaTeX і експорт у Word. HTML-редактор поєднує генерацію за дизайн-брифом, редагування коду в CodeMirror і перетворення у Word/PDF. Whiteboard підтримує AI-побудову схем, імпорт із Visio (.vsdx), Mermaid, draw.io й Excalidraw та експорт у PNG/SVG/PDF/VSDX.</div>
+              <ul class="clean-list">
+                <li>Двосторонні [[wiki-посилання]], беклінки та інтерактивний граф у Markdown</li>
+                <li>HTML-редактор із CodeMirror і локальним експортом у структурований .docx</li>
+                <li>Двосторонній обмін діаграмами Visio (.vsdx), Mermaid, draw.io та Excalidraw</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/markdown/src/main/markdown-main.ts" target="_blank" rel="noreferrer">apps/markdown/src/main/markdown-main.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/markdown/src/main/wiki-index.ts" target="_blank" rel="noreferrer">apps/markdown/src/main/wiki-index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/html/src/main/html-main.ts" target="_blank" rel="noreferrer">apps/html/src/main/html-main.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/whiteboard/src/main/index.ts" target="_blank" rel="noreferrer">apps/whiteboard/src/main/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/whiteboard/src/main/visio-to-board.ts" target="_blank" rel="noreferrer">apps/whiteboard/src/main/visio-to-board.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/vsdx-reader/src/index.ts" target="_blank" rel="noreferrer">packages/vsdx-reader/src/index.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Вбудований AI-агент, локальний пошук бази знань і BYOK-провайдери</h3>
+              </div>
+              <p>Уніфіковане ядро AI-агента працює в кожному редакторі й на головному екрані Ask AI по обраних файлах із посиланнями на джерела та гнучким підключенням власних ключів (BYOK).</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Локальний індекс SQLite FTS (з підтримкою CJK) забезпечує повнотекстовий пошук по документах для панелі Ask AI. Користувач може авторизуватися через Genspark або вказати власні ключі API для 20+ провайдерів (Claude, OpenAI, Gemini, DeepSeek, Kimi, GLM, Qwen, Grok, Mistral, OpenRouter, локальні OpenAI-сумісні сервери) та окремі ключі пошуку/медіа, а також вимкнути AI-панель у Settings → AI.</div>
+              <ul class="clean-list">
+                <li>BYOK для 20+ LLM-провайдерів і локальних OpenAI-сумісних серверів</li>
+                <li>Пошук SQLite FTS і Ask AI із цитуванням фрагментів з позначених файлів</li>
+                <li>Опційне приховування AI-сайдбара в налаштуваннях для офлайн-роботи</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/agent-core/src/loop.ts" target="_blank" rel="noreferrer">packages/agent-core/src/loop.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/agent-core/src/knowledge-base-skill.ts" target="_blank" rel="noreferrer">packages/agent-core/src/knowledge-base-skill.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/ai-provider/src/chat.ts" target="_blank" rel="noreferrer">packages/ai-provider/src/chat.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/ai-search/src/search-tools.ts" target="_blank" rel="noreferrer">packages/ai-search/src/search-tools.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/shell/src/renderer/src/KbAskPanel.tsx" target="_blank" rel="noreferrer">apps/shell/src/renderer/src/KbAskPanel.tsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Headless CLI `genoffice` і Agent Skill для Claude Code, Codex і Cursor</h3>
+              </div>
+              <p>Командний рядок `genoffice` та скіл дають змогу зовнішнім AI-агентам атомарно створювати, інспектувати, порівнювати й рендерити реальні документи з машиночитаним `--json` виводом.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> CLI виконує локальні рушії без виклику моделей усередині (`info`, `convert`, `create`, `docs read/apply/compare`, `slides check/render/audit/replace`, `render`, `open`), повертаючи структуровані помилки або атомарно фіксуючи зміни. Поетапний пайплайн слайдів перевіряє кожну сторінку на переповнення та перекриття, а пакет скілів (`skills/genoffice/SKILL.md` і 42 рекомендовані скіли) встановлюється через `npx skills add genspark-ai/genoffice`.</div>
+              <ul class="clean-list">
+                <li>Атомарні операції редагування та структурований `--json` вивід для агентів</li>
+                <li>Поетапний аудит слайдів (outline → перевірка кожної сторінки → PNG-рендер → фікс)</li>
+                <li>Включений Agent Skill і 42 спеціалізовані рекомендовані скіли</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/cli/src/cli.ts" target="_blank" rel="noreferrer">packages/cli/src/cli.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/cli/src/commands/convert.ts" target="_blank" rel="noreferrer">packages/cli/src/commands/convert.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/cli/src/agent-skills.ts" target="_blank" rel="noreferrer">packages/cli/src/agent-skills.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/pipelines/src/slides/audit-deck.ts" target="_blank" rel="noreferrer">packages/pipelines/src/slides/audit-deck.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/skills/genoffice/SKILL.md" target="_blank" rel="noreferrer">skills/genoffice/SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">MCP-сервер (stdio, локальний HTTP у застосунку та віддалений HTTP)</h3>
+              </div>
+              <p>Ті самі інструменти керування документами доступні через Model Context Protocol у трьох режимах: локальний stdio, інтерактивний HTTP усередині застосунку та захищений мережевий HTTP-сервер.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Команда `genoffice mcp` запускає stdio-сервер для Claude Code/Cursor/Claude Desktop із ресурсами `genoffice://guide/*`. Вбудований сервер на `http://127.0.0.1:3093/mcp` керує відкритою вкладкою редактора в реальному часі. Режим `genoffice mcp --http` дозволяє віддалену роботу з токеном `--token`, завантаженням файлів через `PUT /files/` та обмеженням доступу до каталогів через `GENOFFICE_ALLOWED_ROOTS`.</div>
+              <ul class="clean-list">
+                <li>Три режими MCP: headless stdio, live-редагування в UI через 127.0.0.1:3093 та віддалений HTTP</li>
+                <li>Ізоляція файлової системи через `GENOFFICE_ALLOWED_ROOTS` і обов&#39;язковий `--token` поза loopback</li>
+                <li>Повний набір інструментів: від `docs_read`/`sheet_*` до `deck_start` → `deck_build` → `slides_audit`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/cli/src/agent-mcp.ts" target="_blank" rel="noreferrer">packages/cli/src/agent-mcp.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/scripts/mcp-stdio-bridge.js" target="_blank" rel="noreferrer">scripts/mcp-stdio-bridge.js</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/shell/src/renderer/src/McpServerSection.tsx" target="_blank" rel="noreferrer">apps/shell/src/renderer/src/McpServerSection.tsx</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/shell/src/renderer/src/IntegrationsPane.tsx" target="_blank" rel="noreferrer">apps/shell/src/renderer/src/IntegrationsPane.tsx</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Монорепозиторій на npm workspaces об&#39;єднує єдину оболонку Electron із вкладками (`apps/shell`), сім спеціалізованих редакторів (`docs`, `sheets`, `slides`, `pdf`, `markdown`, `html`, `whiteboard`), шар чистих TypeScript-пакетів у `packages/` для роботи з OOXML/конвертацією/AI та нативний Rust-сайдкар (`apps/sheets/native/xlsx-engine`) для `.xlsx`. Ті самі бібліотеки рушіїв безпосередньо використовуються headless-інтерфейсом `genoffice` CLI та MCP-сервером.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/shell/src/main/index.ts" target="_blank" rel="noreferrer">apps/shell/src/main/index.ts</a></td><td>Головний процес Electron-оболонки, що координує вкладки редакторів, налаштування, пошук та інтеграції</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/docs/src/main/index.ts" target="_blank" rel="noreferrer">apps/docs/src/main/index.ts</a></td><td>Точка входу основного процесу редактора текстових документів Docs</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/sheets/native/xlsx-engine/src/main.rs" target="_blank" rel="noreferrer">apps/sheets/native/xlsx-engine/src/main.rs</a></td><td>Нативний Rust-сайдкар для читання, перерахунку формул і збереження таблиць .xlsx</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/cli/src/cli.ts" target="_blank" rel="noreferrer">packages/cli/src/cli.ts</a></td><td>Headless CLI `genoffice` і точка запуску команд `mcp`, `convert`, `docs`, `slides`, `render`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/scripts/mcp-stdio-bridge.js" target="_blank" rel="noreferrer">scripts/mcp-stdio-bridge.js</a></td><td>Stdio-міст для підключення MCP-клієнтів до інструментів GenOffice</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Оболонка застосунку та маршрутизація (`apps/shell`)</strong>
+              <p style="margin-top:6px">Керує головним вікном із вкладками, домашнім екраном, Ask AI по базі знань і панеллю налаштувань MCP/інтеграцій.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/shell/src/main/index.ts" target="_blank" rel="noreferrer">apps/shell/src/main/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/shell/src/main/app-routing.ts" target="_blank" rel="noreferrer">apps/shell/src/main/app-routing.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/shell/src/renderer/src/Home.tsx" target="_blank" rel="noreferrer">apps/shell/src/renderer/src/Home.tsx</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/shell/src/renderer/src/AppFrame.tsx" target="_blank" rel="noreferrer">apps/shell/src/renderer/src/AppFrame.tsx</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/shell/src/renderer/src/KbAskPanel.tsx" target="_blank" rel="noreferrer">apps/shell/src/renderer/src/KbAskPanel.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Редактори документів Electron (`apps/*`)</strong>
+              <p style="margin-top:6px">Сім ізольованих інтерфейсів редагування для .docx, .xlsx, .pptx, .pdf, Markdown, HTML і Whiteboard.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/docs/src/main/docs-main.ts" target="_blank" rel="noreferrer">apps/docs/src/main/docs-main.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/sheets/src/main/index.ts" target="_blank" rel="noreferrer">apps/sheets/src/main/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/slides/src/main/index.ts" target="_blank" rel="noreferrer">apps/slides/src/main/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/pdf/src/main/index.ts" target="_blank" rel="noreferrer">apps/pdf/src/main/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/markdown/src/main/markdown-main.ts" target="_blank" rel="noreferrer">apps/markdown/src/main/markdown-main.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/html/src/main/html-main.ts" target="_blank" rel="noreferrer">apps/html/src/main/html-main.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/whiteboard/src/main/index.ts" target="_blank" rel="noreferrer">apps/whiteboard/src/main/index.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>OOXML-рушії та Rust-сайдкар для таблиць</strong>
+              <p style="margin-top:6px">Забезпечують побайтове редагування Word/PowerPoint-архівів і високошвидкісну обробку Excel на Rust + TypeScript.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/docx-engine/src/index.ts" target="_blank" rel="noreferrer">packages/docx-engine/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/pptx-engine/src/index.ts" target="_blank" rel="noreferrer">packages/pptx-engine/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/pptx-ops/src/index.ts" target="_blank" rel="noreferrer">packages/pptx-ops/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/pptx-render/src/index.ts" target="_blank" rel="noreferrer">packages/pptx-render/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/xlsx-gateway/src/domain/in-memory-workbook.ts" target="_blank" rel="noreferrer">packages/xlsx-gateway/src/domain/in-memory-workbook.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/sheets/native/xlsx-engine/Cargo.toml" target="_blank" rel="noreferrer">apps/sheets/native/xlsx-engine/Cargo.toml</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/sheets/native/xlsx-engine/src/archive.rs" target="_blank" rel="noreferrer">apps/sheets/native/xlsx-engine/src/archive.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Локальні конвертери форматів</strong>
+              <p style="margin-top:6px">Перетворюють PDF, HTML, .doc/.dot, .hwp/.hwpx, .ppt, ODF і Visio .vsdx у редаговані OOXML-документи або борди без хмарних API.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/pdf2docx/src/index.ts" target="_blank" rel="noreferrer">packages/pdf2docx/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/html2docx/src/index.ts" target="_blank" rel="noreferrer">packages/html2docx/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/doc2docx/src/index.ts" target="_blank" rel="noreferrer">packages/doc2docx/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/hwp2docx/src/index.ts" target="_blank" rel="noreferrer">packages/hwp2docx/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/ppt2pptx/src/index.ts" target="_blank" rel="noreferrer">packages/ppt2pptx/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/odf2ooxml/src/index.ts" target="_blank" rel="noreferrer">packages/odf2ooxml/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/vsdx-reader/src/index.ts" target="_blank" rel="noreferrer">packages/vsdx-reader/src/index.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Ядро AI-агента, провайдери та пошук</strong>
+              <p style="margin-top:6px">Виконують агентний цикл усередині редакторів, маршрутизують запити до 20+ провайдерів (BYOK) і керують проєктами та пошуком.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/agent-core/src/index.ts" target="_blank" rel="noreferrer">packages/agent-core/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/agent-core/src/loop.ts" target="_blank" rel="noreferrer">packages/agent-core/src/loop.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/ai-provider/src/index.ts" target="_blank" rel="noreferrer">packages/ai-provider/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/ai-provider/src/chat.ts" target="_blank" rel="noreferrer">packages/ai-provider/src/chat.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/ai-search/src/index.ts" target="_blank" rel="noreferrer">packages/ai-search/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/project-store/src/index.ts" target="_blank" rel="noreferrer">packages/project-store/src/index.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>CLI, пайплайни слайдів, MCP та скіли</strong>
+              <p style="margin-top:6px">Відкривають доступ до рушіїв GenOffice з термінала та протоколу MCP для Claude Code, Codex, Cursor та автоматизованих скриптів.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/cli/src/cli.ts" target="_blank" rel="noreferrer">packages/cli/src/cli.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/cli/src/agent-mcp.ts" target="_blank" rel="noreferrer">packages/cli/src/agent-mcp.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/pipelines/src/index.ts" target="_blank" rel="noreferrer">packages/pipelines/src/index.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/pipelines/src/slides/audit-deck.ts" target="_blank" rel="noreferrer">packages/pipelines/src/slides/audit-deck.ts</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/scripts/mcp-stdio-bridge.js" target="_blank" rel="noreferrer">scripts/mcp-stdio-bridge.js</a><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/skills/genoffice/SKILL.md" target="_blank" rel="noreferrer">skills/genoffice/SKILL.md</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Відкриття документа: вихідний OOXML-файл архівується за хешем без модифікації, а `word/document.xml` або відповідний XML-потік розбирається в дерево блоків із прив&#39;язкою до оригінальних вузлів.</li>
+            <li>Редагування (ручне або AI-агентом): редактор на базі Tiptap/Univer/Konva змінює лише потрібні блоки та позначає їх як змінені (dirty tracking).</li>
+            <li>Збереження зі збереженням байтів: змінені блоки серіалізуються у валідні OOXML-фрагменти з посиланнями на наявні стилі й вбудовуються у вихідний XML, а всі інші файли та вузли копіюються в ZIP побайтово.</li>
+            <li>Автоматизація CLI/MCP: зовнішній агент викликає команди `genoffice` або MCP-інструменти, які проходять через ті самі engine-пакети з атомарним записом, перевіркою верстки слайдів та рендером PNG.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Кореневий маніфест npm workspaces, скрипти розробки, тестування, typecheck і збірки інсталяторів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Повна документація можливостей, CLI, трьох режимів MCP, BYOK-провайдерів і архітектури</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/shell/src/main/index.ts" target="_blank" rel="noreferrer">apps/shell/src/main/index.ts</a></td><td>Головний процес Electron, що запускає єдину вкладкову оболонку та маршрутизацію між редакторами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/docs/src/main/docs-main.ts" target="_blank" rel="noreferrer">apps/docs/src/main/docs-main.ts</a></td><td>Основна логіка редактора Docs і координація операцій із .docx</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/apps/sheets/native/xlsx-engine/Cargo.toml" target="_blank" rel="noreferrer">apps/sheets/native/xlsx-engine/Cargo.toml</a></td><td>Конфігурація Rust-сайдкара таблиць на базі calamine та IronCalc</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/docx-engine/src/index.ts" target="_blank" rel="noreferrer">packages/docx-engine/src/index.ts</a></td><td>Точка входу рушія побайтового читання, редагування та пакування .docx</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/pdf2docx/src/index.ts" target="_blank" rel="noreferrer">packages/pdf2docx/src/index.ts</a></td><td>Модуль локальної конвертації PDF у структурований .docx на базі PDFium і геометричного аналізу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/agent-core/src/loop.ts" target="_blank" rel="noreferrer">packages/agent-core/src/loop.ts</a></td><td>Агентний цикл виконання інструментів AI-асистентом у редакторах GenOffice</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/packages/cli/src/cli.ts" target="_blank" rel="noreferrer">packages/cli/src/cli.ts</a></td><td>Головний вхідний файл headless CLI `genoffice` і підкоманд MCP</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/genspark-ai/genoffice/blob/5c700ef23372b3e02430e10fe1f1bfa495115c4f/skills/genoffice/SKILL.md" target="_blank" rel="noreferrer">skills/genoffice/SKILL.md</a></td><td>Інструкція Agent Skill для Claude Code, Codex, Cursor та інших сумісних асистентів</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Electron</span> <span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">React</span> <span class="badge badge-accent" style="margin:2px">Vite</span> <span class="badge badge-accent" style="margin:2px">Rust (calamine, IronCalc)</span> <span class="badge badge-accent" style="margin:2px">Tiptap / ProseMirror</span> <span class="badge badge-accent" style="margin:2px">Univer</span> <span class="badge badge-accent" style="margin:2px">PDFium / pdf.js / pdf-lib</span> <span class="badge badge-accent" style="margin:2px">Konva</span> <span class="badge badge-accent" style="margin:2px">CodeMirror</span> <span class="badge badge-accent" style="margin:2px">HarfBuzz (WASM)</span> <span class="badge badge-accent" style="margin:2px">Mermaid &amp; KaTeX</span> <span class="badge badge-accent" style="margin:2px">SQLite FTS</span> <span class="badge badge-accent" style="margin:2px">Vitest</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js &gt;=22.12.0</code> <code>Electron</code> <code>Rust (cargo toolchain для xlsx-сайдкара)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm &gt;=10 (workspaces)</code> <code>Cargo</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Genspark (опційний keyless-вхід)</span> <span class="badge badge-sky" style="margin:2px">BYOK LLM-провайдери (Claude, OpenAI, Gemini, DeepSeek, Kimi, GLM, Qwen, Grok, Mistral, OpenRouter, локальні OpenAI-сумісні сервери)</span> <span class="badge badge-sky" style="margin:2px">MCP (stdio, локальний і мережевий Streamable HTTP)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>GENOFFICE_ALLOWED_ROOTS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>GENOFFICE_MCP_TOKEN</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: genspark-ai/genoffice (main @ 5c700ef)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

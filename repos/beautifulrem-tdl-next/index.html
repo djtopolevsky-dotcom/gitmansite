@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>beautifulrem/tdl-next — опис функцій і архітектури</title>
+  <meta name="description" content="Rust-реалізація tdl (tdln, v0.2.1, Edition 2024, unsafe_code = &quot;forbid&quot;) для швидких відновлюваних завантажень, аплоадів, пересилання, експорту та локального HTTP-стрімінгу медіа з Telegram через MTProto (grammers) із 6-екранним ratatui TUI." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="beautifulrem/tdl-next — опис функцій і архітектури" />
+  <meta property="og:description" content="Rust-реалізація tdl (tdln, v0.2.1, Edition 2024, unsafe_code = &quot;forbid&quot;) для швидких відновлюваних завантажень, аплоадів, пересилання, експорту та локального HTTP-стрімінгу медіа з Telegram через MTProto (grammers) із 6-екранним ratatui TUI." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/beautifulrem-tdl-next/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/beautifulrem-tdl-next/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="beautifulrem/tdl-next — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Rust-реалізація tdl (tdln, v0.2.1, Edition 2024, unsafe_code = &quot;forbid&quot;) для швидких відновлюваних завантажень, аплоадів, пересилання, експорту та локального HTTP-стрімінгу медіа з Telegram через MTProto (grammers) із 6-екранним ratatui TUI." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="video">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Відео</span><span class="eyebrow" style="margin:0">Швидкий Rust CLI/TUI завантажувач, аплоадер, експортер і HTTP-стрімер медіа Telegram</span></div>
+      <h1>beautifulrem/tdl-next</h1>
+      <p class="lead">Rust-реалізація tdl (tdln, v0.2.1, Edition 2024, unsafe_code = &quot;forbid&quot;) для швидких відновлюваних завантажень, аплоадів, пересилання, експорту та локального HTTP-стрімінгу медіа з Telegram через MTProto (grammers) із 6-екранним ratatui TUI.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: A fast, resumable Telegram downloader, uploader and exporter, written in Rust. Command-line tool and full-screen TUI.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Rust</span>
+        <span class="badge">Ліцензія: AGPL-3.0</span>
+        <span class="badge">★ 3 007</span>
+        <span class="badge">Гілка: main @ 303457c</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/beautifulrem/tdl-next" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://www.npmjs.com/package/tdl-next" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (12)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>beautifulrem/tdl-next побудований як 8-крейтовий Cargo-воркспейс без unsafe-коду і без OpenSSL (чистий rustls + grammers 0.12), де один headless-рушій обслуговує як скриптований CLI, так і повноекранний TUI. Кожен дата-центр Telegram отримує власний пул медіаз&#39;єднань (1..=64 lanes), прогрес по 512 KiB чанках із CRC32 фіксується в SQLite WAL для миттєвого відновлення після збою, а ключі авторизації ізолюються в системному keychain або шифрованому сховищі Argon2id + ChaCha20-Poly1305. Інструмент співіснує поруч із Go tdl без спільних шляхів чи змінних (~/.tdl-next, TDLN_*).</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Користувачі, які масово завантажують, експортують або стрімлять відео й медіа з Telegram</li>
+            <li>Інженери автоматизації, яким потрібний скриптований JSON/JSONL CLI з чіткими exit-кодами</li>
+            <li>Розробники AI-агентів (включений офіційний SKILL.md для керування tdln)</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#telegram</span><span class="tag">#downloader</span><span class="tag">#rust</span><span class="tag">#mtproto</span><span class="tag">#ratatui</span><span class="tag">#tui</span><span class="tag">#streaming</span><span class="tag">#cli</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Паралельний MTProto 2.0 транспорт із виділеними пулами на кожен DC (tdl-protocol)</h3>
+              </div>
+              <p>Ізольовані пули медіаканалів для кожного дата-центру Telegram з підтримкою CDN-перевірки, Takeout, проксі та чанкової дисципліни.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `crates/tdl-protocol` поверх `grammers` 0.12 розділяє керуючі RPC та файлові потоки: файлові чанки (до 512 KiB із вирівнюванням 4096 B у `chunk.rs`) орендують `1..=64` окремих TCP-з&#39;єднань на кожен DC (`lanes.rs`, `media_pool.rs`) зі спільною картою блокувань ключів `DcLocks` (`dc_locks.rs`). Підтримуються перевірка RSA/SHA-256 при завантаженні з CDN (`cdn/client.rs`, `cdn/verify.rs`), автоматичне оновлення `file_reference` (`fileref.rs`), режим Takeout (`takeout.rs`), проксі SOCKS5/HTTP/HTTPS (`proxy/socks.rs`, `proxy/http_connect.rs`) та корекція часу SNTP (`ntp.rs`).</div>
+              <ul class="clean-list">
+                <li>Верхні крейти не бачать типів `grammers-*` завдяки суворій інкапсуляції всередині `tdl-protocol`</li>
+                <li>Офіційно заборонено OpenSSL (`deny.toml`) — TLS працює на чистому Rust (`rustls` + `ring`)</li>
+                <li>Більше 10 MiB при вивантаженні автоматично перемикається на `upload.saveBigFilePart`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-protocol/src/lanes.rs" target="_blank" rel="noreferrer">crates/tdl-protocol/src/lanes.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-protocol/src/chunk.rs" target="_blank" rel="noreferrer">crates/tdl-protocol/src/chunk.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-protocol/src/dc_locks.rs" target="_blank" rel="noreferrer">crates/tdl-protocol/src/dc_locks.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-protocol/src/fileref.rs" target="_blank" rel="noreferrer">crates/tdl-protocol/src/fileref.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-protocol/src/takeout.rs" target="_blank" rel="noreferrer">crates/tdl-protocol/src/takeout.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-protocol/src/ntp.rs" target="_blank" rel="noreferrer">crates/tdl-protocol/src/ntp.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-protocol/src/grammers_backend/media_pool.rs" target="_blank" rel="noreferrer">crates/tdl-protocol/src/grammers_backend/media_pool.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-protocol/src/cdn/client.rs" target="_blank" rel="noreferrer">crates/tdl-protocol/src/cdn/client.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-protocol/src/cdn/verify.rs" target="_blank" rel="noreferrer">crates/tdl-protocol/src/cdn/verify.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-protocol/src/proxy/socks.rs" target="_blank" rel="noreferrer">crates/tdl-protocol/src/proxy/socks.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-protocol/src/proxy/http_connect.rs" target="_blank" rel="noreferrer">crates/tdl-protocol/src/proxy/http_connect.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Адаптивний планувальник і краш-стійке відновлення в SQLite WAL (tdl-engine, tdl-storage)</h3>
+              </div>
+              <p>Автоматичне балансування навантаження за RTT і FLOOD_WAIT із побітовим збереженням чанків та перевіркою цілісності CRC32.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> AIMD-контролер (`crates/tdl-engine/src/adaptive.rs`) динамічно підлаштовує конкурентність за EWMA RTT, `CooldownRegistry` відслідковує вікна `FLOOD_WAIT` і терпляче дочікується `FLOOD_PREMIUM_WAIT`. Усі записи стану йдуть через єдиний актор `crates/tdl-storage/src/writer/actor.rs` (`journal_mode = WAL`, `schema.sql`), а дані позиційно пишуться у `.tdln.&lt;task-id&gt;.part` (`disk/writer.rs`) з CRC32 для кожного чанка. При відновленні (`scheduler/resume.rs`, `reconcile.rs`) пошкоджені чанки перекачуються повторно, а аплоади звіряють SHA-256 дайджест частин (`scheduler/upload.rs`).</div>
+              <ul class="clean-list">
+                <li>Вбитий або перерваний процес докачує лише відсутні або пошкоджені 512 KiB діапазони</li>
+                <li>Одиночні блокування задач (`tdln.transfer.lock`) та атомарне перейменування після `fsync`</li>
+                <li>Унікальні `SafePath` перевірки виключають перезапис однакових цільових шляхів у батчах</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-engine/src/engine.rs" target="_blank" rel="noreferrer">crates/tdl-engine/src/engine.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-engine/src/adaptive.rs" target="_blank" rel="noreferrer">crates/tdl-engine/src/adaptive.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-engine/src/disk/writer.rs" target="_blank" rel="noreferrer">crates/tdl-engine/src/disk/writer.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-engine/src/scheduler/download.rs" target="_blank" rel="noreferrer">crates/tdl-engine/src/scheduler/download.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-engine/src/scheduler/resume.rs" target="_blank" rel="noreferrer">crates/tdl-engine/src/scheduler/resume.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-engine/src/scheduler/upload.rs" target="_blank" rel="noreferrer">crates/tdl-engine/src/scheduler/upload.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-storage/src/schema.sql" target="_blank" rel="noreferrer">crates/tdl-storage/src/schema.sql</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-storage/src/reconcile.rs" target="_blank" rel="noreferrer">crates/tdl-storage/src/reconcile.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-storage/src/writer/actor.rs" target="_blank" rel="noreferrer">crates/tdl-storage/src/writer/actor.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Завантаження, аплоад, пересилання, експорт чатів і безпека шляхів (tdl-core, tdl-cli)</h3>
+              </div>
+              <p>Повний набір команд `tdln` із фільтрацією за MIME/розміром, шаблонами імен файлів, імпортом Desktop `tdata` і зашифрованими бекапами.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Команди CLI (`dl.rs`, `up.rs`, `forward.rs`, `chat.rs`, `backup.rs`, `doctor.rs`) дозволяють завантажувати окремі пости й альбоми (`--group`), експортувати історію чатів у JSON, фільтрувати медіа за MIME-префіксом або розміром, направляти файли у форум-топіки та переносити акаунти з Telegram Desktop (`crates/tdl-core/src/tdata/mod.rs`) чи через `.backup.tdln.enc` (`crates/tdl-storage/src/backup/mod.rs`). Модулі `path.rs` (`cap-std`) і `template.rs` гарантують, що згенеровані імена файлів не можуть вийти за межі цільової теки.</div>
+              <ul class="clean-list">
+                <li>Мультиакаунтна ізоляція через простори імен `-n &lt;namespace&gt;`</li>
+                <li>Безпечний імпорт `tdata` без виходу за дозволені каталоги та захищений рендеринг шаблонів</li>
+                <li>Коректний облік CJK, emoji і ZWJ-ширин тексту через UAX #29 при виводі в термінал</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-cli/src/main.rs" target="_blank" rel="noreferrer">crates/tdl-cli/src/main.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-cli/src/commands/dl.rs" target="_blank" rel="noreferrer">crates/tdl-cli/src/commands/dl.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-cli/src/commands/up.rs" target="_blank" rel="noreferrer">crates/tdl-cli/src/commands/up.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-cli/src/commands/forward.rs" target="_blank" rel="noreferrer">crates/tdl-cli/src/commands/forward.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-cli/src/commands/chat.rs" target="_blank" rel="noreferrer">crates/tdl-cli/src/commands/chat.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-cli/src/commands/backup.rs" target="_blank" rel="noreferrer">crates/tdl-cli/src/commands/backup.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-cli/src/commands/doctor.rs" target="_blank" rel="noreferrer">crates/tdl-cli/src/commands/doctor.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-core/src/path.rs" target="_blank" rel="noreferrer">crates/tdl-core/src/path.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-core/src/template.rs" target="_blank" rel="noreferrer">crates/tdl-core/src/template.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-core/src/links.rs" target="_blank" rel="noreferrer">crates/tdl-core/src/links.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-core/src/tdata/mod.rs" target="_blank" rel="noreferrer">crates/tdl-core/src/tdata/mod.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-storage/src/backup/mod.rs" target="_blank" rel="noreferrer">crates/tdl-storage/src/backup/mod.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Локальний HTTP/1.1 byte-range стрімінг без попереднього завантаження (tdl-serve)</h3>
+              </div>
+              <p>Команда `tdln dl --serve` роздає медіа з Telegram на `127.0.0.1` з автентифікацією та перемоткою для mpv або VLC.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Крейт `crates/tdl-serve` підіймає локальний сервер на `hyper` (`server.rs`), обмежений адресою `127.0.0.1` і Bearer-токеном (`auth.rs`) із білим списком дозволених файлів. Обробник діапазонів (`range.rs`) і потоку (`stream.rs`) реалізує однопотокову коалесценцію запитів до блоків із кешуванням (`cache.rs`), дозволяючи плеєрам миттєво перемотувати великі відеофайли без скачування цілком на диск.</div>
+              <ul class="clean-list">
+                <li>Працює напряму з `mpv`, `VLC` або будь-яким HTTP range-клієнтом</li>
+                <li>Захист від стороннього доступу (loopback-bind + обов&#39;язковий токен + захист від IDOR)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-serve/src/server.rs" target="_blank" rel="noreferrer">crates/tdl-serve/src/server.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-serve/src/range.rs" target="_blank" rel="noreferrer">crates/tdl-serve/src/range.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-serve/src/stream.rs" target="_blank" rel="noreferrer">crates/tdl-serve/src/stream.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-serve/src/cache.rs" target="_blank" rel="noreferrer">crates/tdl-serve/src/cache.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-serve/src/auth.rs" target="_blank" rel="noreferrer">crates/tdl-serve/src/auth.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">6-екранний ratatui TUI, скриптований CLI та вбудований Agent Skill</h3>
+              </div>
+              <p>Уніфіковане ядро живить інтерактивний термінальний інтерфейс на 6 вкладок, машиночитаний JSON/JSONL CLI та скіл для AI-агентів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Події шини `crates/tdl-engine/src/events.rs` передаються одночасно у компактний прогрес CLI (`--json` / `--jsonl` у `progress/jsonl.rs` із чіткими кодами виходу в `exit_code.rs`) та у 6 вкладок `crates/tdl-tui` (`chats.rs`, `transfers.rs`, `network.rs`, `accounts.rs`, `history.rs`, `queue.rs`) з гарячими клавішами `1`–`6`, `?` і підтримкою `NO_COLOR`. Для AI-агентів включено `skills/tdl-next/SKILL.md` з контрактом неінтерактивної автоматизації.</div>
+              <ul class="clean-list">
+                <li>Єдина кнопка `d` у вкладці Chats миттєво ставить обрані медіа в чергу завантажень</li>
+                <li>Живий графік пропускної здатності, пулів з&#39;єднань, стану проксі та БД у вкладці Network</li>
+                <li>Прозора автоматизація агентами без скрапінгу людиночитаного тексту</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-engine/src/events.rs" target="_blank" rel="noreferrer">crates/tdl-engine/src/events.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-cli/src/exit_code.rs" target="_blank" rel="noreferrer">crates/tdl-cli/src/exit_code.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-cli/src/progress/jsonl.rs" target="_blank" rel="noreferrer">crates/tdl-cli/src/progress/jsonl.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-cli/src/commands/tui.rs" target="_blank" rel="noreferrer">crates/tdl-cli/src/commands/tui.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-tui/src/lib.rs" target="_blank" rel="noreferrer">crates/tdl-tui/src/lib.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-tui/src/ui/chats.rs" target="_blank" rel="noreferrer">crates/tdl-tui/src/ui/chats.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-tui/src/ui/transfers.rs" target="_blank" rel="noreferrer">crates/tdl-tui/src/ui/transfers.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-tui/src/ui/network.rs" target="_blank" rel="noreferrer">crates/tdl-tui/src/ui/network.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-tui/src/ui/accounts.rs" target="_blank" rel="noreferrer">crates/tdl-tui/src/ui/accounts.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-tui/src/ui/history.rs" target="_blank" rel="noreferrer">crates/tdl-tui/src/ui/history.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-tui/src/ui/queue.rs" target="_blank" rel="noreferrer">crates/tdl-tui/src/ui/queue.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/skills/tdl-next/SKILL.md" target="_blank" rel="noreferrer">skills/tdl-next/SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Захист секретів, офлайн mock-DC тестування та бенчмарки продуктивності</h3>
+              </div>
+              <p>Повна ізоляція ключів сесії від SQLite, інтегрований симулятор Telegram DC для E2E-тестів і значне випередження Go `tdl`.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `crates/tdl-storage/src/secrets/store.rs` і `vault.rs` тримають auth-ключі виключно в системному keyring або у файлі `vault.enc` (`Argon2id` + `ChaCha20-Poly1305` з `zeroize`). Крейт `crates/tdl-testkit` (`tdl_mock_dc.rs`) розгортає локальний mock MTProto-кластер з імітацією збоїв, проксі й SNTP для тестів `tier1`–`tier4` і бенчмарків (`benches/rust_baseline/run_benchmarks.py`), де `tdln` показав до 1.31 GiB/s при піку 23.5 MiB RSS та 309.5 мс проти 5 057.7 мс у Go `tdl` на пакеті з 50 дрібних файлів.</div>
+              <ul class="clean-list">
+                <li>Секрети сесії ніколи не зберігаються у відкритій БД SQLite</li>
+                <li>4-рівневий тестовий контур з емуляцією SIGKILL під час трансферів і збоїв мережі</li>
+                <li>Установка через shell/PowerShell з перевіркою SHA-256, Docker, Cargo або `npx tdl-next`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-storage/src/secrets/store.rs" target="_blank" rel="noreferrer">crates/tdl-storage/src/secrets/store.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-storage/src/secrets/vault.rs" target="_blank" rel="noreferrer">crates/tdl-storage/src/secrets/vault.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-testkit/src/bin/tdl_mock_dc.rs" target="_blank" rel="noreferrer">crates/tdl-testkit/src/bin/tdl_mock_dc.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/benches/rust_baseline/run_benchmarks.py" target="_blank" rel="noreferrer">benches/rust_baseline/run_benchmarks.py</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/docs/security.md" target="_blank" rel="noreferrer">docs/security.md</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/docs/benchmarks.md" target="_blank" rel="noreferrer">docs/benchmarks.md</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Робочий простір Cargo складається з 8 шарів зі строгим напрямком залежностей зверху вниз: фронтенди `tdl-cli` (CLI), `tdl-tui` (Ratatui TUI) і `tdl-serve` (HTTP range-сервер) спілкуються з headless-ядром `tdl-engine`. Ядро покладається на `tdl-storage` (єдиний актор запису SQLite WAL + сховище секретів `Keyring`/`vault.enc`), чисті доменні типи `tdl-core` та транспортний рівень `tdl-protocol` поверх ізольованих `grammers-*` крейтів, а `tdl-testkit` надає офлайн-симулятор дата-центрів Telegram.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-cli/src/main.rs" target="_blank" rel="noreferrer">crates/tdl-cli/src/main.rs</a></td><td>Головний вхід бінарника `tdln`: парсинг CLI-аргументів (clap), ініціалізація логування, запуск команд і виведення exit-кодів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-tui/src/lib.rs" target="_blank" rel="noreferrer">crates/tdl-tui/src/lib.rs</a></td><td>Ініціалізація та цикл рендерингу 6-екранного термінального інтерфейсу на Ratatui.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-serve/src/server.rs" target="_blank" rel="noreferrer">crates/tdl-serve/src/server.rs</a></td><td>Запуск loopback HTTP/1.1 range-сервера для локального стрімінгу медіа без повного завантаження.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/npm/tdl-next/bin/tdln.js" target="_blank" rel="noreferrer">npm/tdl-next/bin/tdln.js</a></td><td>Node-обгортка для завантаження та виклику нативного бінарника `tdln` через `npm` або `npx tdl-next`.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Транспорт MTProto 2.0 (`crates/tdl-protocol`)</strong>
+              <p style="margin-top:6px">Управління сесіями, виділені медіа-пули на кожен DC, CDN-верифікація, Takeout, проксі та синхронізація часу SNTP.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-protocol/src/lanes.rs" target="_blank" rel="noreferrer">crates/tdl-protocol/src/lanes.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-protocol/src/grammers_backend/media_pool.rs" target="_blank" rel="noreferrer">crates/tdl-protocol/src/grammers_backend/media_pool.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-protocol/src/cdn/client.rs" target="_blank" rel="noreferrer">crates/tdl-protocol/src/cdn/client.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-protocol/src/proxy/socks.rs" target="_blank" rel="noreferrer">crates/tdl-protocol/src/proxy/socks.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Домен і безпека шляхів (`crates/tdl-core`)</strong>
+              <p style="margin-top:6px">Моделі станів трансферу, парсинг Telegram-посилань та експортів, рендерер безпечних шаблонів шляхів (`cap-std`) і читач Desktop `tdata`.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-core/src/path.rs" target="_blank" rel="noreferrer">crates/tdl-core/src/path.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-core/src/template.rs" target="_blank" rel="noreferrer">crates/tdl-core/src/template.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-core/src/links.rs" target="_blank" rel="noreferrer">crates/tdl-core/src/links.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-core/src/tdata/mod.rs" target="_blank" rel="noreferrer">crates/tdl-core/src/tdata/mod.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Сховище стану та секретів (`crates/tdl-storage`)</strong>
+              <p style="margin-top:6px">Актор запису SQLite WAL, перевірка цілісності незавершених `.part`-файлів, бекапи й ізольоване сховище ключів (`Keyring`/`vault.enc`).</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-storage/src/schema.sql" target="_blank" rel="noreferrer">crates/tdl-storage/src/schema.sql</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-storage/src/writer/actor.rs" target="_blank" rel="noreferrer">crates/tdl-storage/src/writer/actor.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-storage/src/reconcile.rs" target="_blank" rel="noreferrer">crates/tdl-storage/src/reconcile.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-storage/src/secrets/store.rs" target="_blank" rel="noreferrer">crates/tdl-storage/src/secrets/store.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-storage/src/secrets/vault.rs" target="_blank" rel="noreferrer">crates/tdl-storage/src/secrets/vault.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Безголовий рушій трансферів (`crates/tdl-engine`)</strong>
+              <p style="margin-top:6px">AIMD-планувальник чанків, лімітери швидкості та cooldowns, позиційний запис на диск, сервіси `dl`/`up`/`fwd`/`chat` і шина подій.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-engine/src/engine.rs" target="_blank" rel="noreferrer">crates/tdl-engine/src/engine.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-engine/src/adaptive.rs" target="_blank" rel="noreferrer">crates/tdl-engine/src/adaptive.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-engine/src/disk/writer.rs" target="_blank" rel="noreferrer">crates/tdl-engine/src/disk/writer.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-engine/src/scheduler/download.rs" target="_blank" rel="noreferrer">crates/tdl-engine/src/scheduler/download.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-engine/src/scheduler/upload.rs" target="_blank" rel="noreferrer">crates/tdl-engine/src/scheduler/upload.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-engine/src/events.rs" target="_blank" rel="noreferrer">crates/tdl-engine/src/events.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Фронтенди користувача і тестування (`tdl-cli`, `tdl-tui`, `tdl-serve`, `tdl-testkit`)</strong>
+              <p style="margin-top:6px">CLI з JSON/JSONL, 6-вкладковий Ratatui TUI, HTTP range-стрімер, скіл для AI-агентів та офлайн симулятор дата-центрів.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-cli/src/main.rs" target="_blank" rel="noreferrer">crates/tdl-cli/src/main.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-tui/src/lib.rs" target="_blank" rel="noreferrer">crates/tdl-tui/src/lib.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-serve/src/server.rs" target="_blank" rel="noreferrer">crates/tdl-serve/src/server.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-testkit/src/bin/tdl_mock_dc.rs" target="_blank" rel="noreferrer">crates/tdl-testkit/src/bin/tdl_mock_dc.rs</a><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/skills/tdl-next/SKILL.md" target="_blank" rel="noreferrer">skills/tdl-next/SKILL.md</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач або скрипт запускає `tdln` (`crates/tdl-cli/src/main.rs`), передаючи прапорці (`--json`, `--pool`, `--proxy`) або відкриваючи `tdln tui` (`crates/tdl-tui`).</li>
+            <li>2. Авторизація зчитується через `tdl-storage` (`secrets/store.rs` / `vault.rs`), а сесія піднімається на `tdl-protocol` через `rustls` (опціонально через локальний проксі-міст).</li>
+            <li>3. Рушій `tdl-engine` (`scheduler/download.rs` / `upload.rs`) розбиває файл на 512 KiB чанки, орендує паралельні TCP-канали на потрібному DC з `MediaLanePool` і динамічно регулює швидкість через AIMD (`adaptive.rs`).</li>
+            <li>4. Завантажені чанки пишуться у `.tdln.&lt;task-id&gt;.part` (`disk/writer.rs`), а бітова карта з CRC32 фіксується через актор SQLite WAL (`writer/actor.rs`); при повторі після збою `scheduler/resume.rs` добирає лише пропущені діапазони.</li>
+            <li>5. Шина `EngineEvent` (`events.rs`) транслює стан у CLI-прогрес або TUI, а при запуску `--serve` (`crates/tdl-serve`) чанки віддаються напряму через loopback HTTP/1.1 із byte-range кешем у плеєр.</li>
+            <li>6. По завершенні файл проходить перевірку `SafePath` і атомарно переміщується у фінальне ім&#39;я за шаблоном (`tdl-core/src/template.rs`).</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд проєкту, порівняння продуктивності з Go `tdl`, приклади команд, скріншоти TUI і варіанти інсталяції.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/Cargo.toml" target="_blank" rel="noreferrer">Cargo.toml</a></td><td>Конфігурація 8-крейтового Cargo-воркспейсу, Edition 2024, `unsafe_code = &quot;forbid&quot;`, залежностей та профілів збірки.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/docs/architecture.md" target="_blank" rel="noreferrer">docs/architecture.md</a></td><td>Архітектурний документ: граф залежностей крейтів, інваріанти headless-ядра, механіка пулів, WAL і перевірок CRC32.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/docs/adr/0001-protocol-backend.md" target="_blank" rel="noreferrer">docs/adr/0001-protocol-backend.md</a></td><td>ADR-рішення щодо вибору та інкапсуляції MTProto-бібліотеки `grammers`.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/docs/security.md" target="_blank" rel="noreferrer">docs/security.md</a></td><td>Модель безпеки сховища облікових даних, валідації шляхів і захисту локального HTTP-сервера.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/deny.toml" target="_blank" rel="noreferrer">deny.toml</a></td><td>Контроль залежностей і ліцензій у CI, включаючи жорстку заборону OpenSSL.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-cli/src/main.rs" target="_blank" rel="noreferrer">crates/tdl-cli/src/main.rs</a></td><td>Головна точка входу CLI-бінарника `tdln`.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-engine/src/engine.rs" target="_blank" rel="noreferrer">crates/tdl-engine/src/engine.rs</a></td><td>Ядро оркестрації трансферів, пулів, дискових операцій та життєвого циклу задач.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-storage/src/secrets/vault.rs" target="_blank" rel="noreferrer">crates/tdl-storage/src/secrets/vault.rs</a></td><td>Шифроване сховище секретів на базі `Argon2id` + `ChaCha20-Poly1305` як альтернатива системному keyring.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/crates/tdl-serve/src/server.rs" target="_blank" rel="noreferrer">crates/tdl-serve/src/server.rs</a></td><td>Loopback HTTP/1.1 стрімінговий сервер із підтримкою `Range`-запитів і Bearer-автентифікації.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/skills/tdl-next/SKILL.md" target="_blank" rel="noreferrer">skills/tdl-next/SKILL.md</a></td><td>Офіційний Agent Skill для безпечної автоматизації `tdln` через AI-агентів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/beautifulrem/tdl-next/blob/303457c365225d0e65c897e9164728d0dc3961e9/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a></td><td>Контейнерне розгортання `tdln` із підтримкою зовнішнього тому `/data` і змінної `TDLN_VAULT_PASSPHRASE`.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Rust (Edition 2024, no unsafe)</span> <span class="badge badge-accent" style="margin:2px">grammers (MTProto 2.0)</span> <span class="badge badge-accent" style="margin:2px">Tokio</span> <span class="badge badge-accent" style="margin:2px">rustls / ring</span> <span class="badge badge-accent" style="margin:2px">Ratatui / Crossterm</span> <span class="badge badge-accent" style="margin:2px">Clap</span> <span class="badge badge-accent" style="margin:2px">Hyper (HTTP/1.1 range server)</span> <span class="badge badge-accent" style="margin:2px">SQLite (rusqlite WAL)</span> <span class="badge badge-accent" style="margin:2px">Argon2id / ChaCha20-Poly1305 / Keyring</span> <span class="badge badge-accent" style="margin:2px">cap-std</span> <span class="badge badge-accent" style="margin:2px">Docker / npm wrapper</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Rust &gt;= 1.96 (нативний бінарник tdln)</code> <code>Node.js (опціональна обгортка npx tdl-next)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>Cargo</code> <code>npm / pnpm / bun (для обгортки tdl-next)</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Telegram MTProto Data Centers / CDN</span> <span class="badge badge-sky" style="margin:2px">OS Keychain або локальний шифрований vault.enc</span> <span class="badge badge-sky" style="margin:2px">SOCKS5 / HTTP / HTTPS проксі (опціонально)</span> <span class="badge badge-sky" style="margin:2px">mpv / VLC (споживачі локального HTTP-стріму --serve)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>TDLN_DATA_DIR</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>TDLN_NS</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>TDLN_VAULT_PASSPHRASE</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>TDLN_BACKUP_PASSPHRASE</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>TDLN_DISABLE_KEYRING</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>TDLN_PROXY</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>TDLN_DOWNLOAD_DIR</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: beautifulrem/tdl-next (main @ 303457c)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>janestreet/agent_skills — опис функцій і архітектури</title>
+  <meta name="description" content="Публічна колекція внутрішніх скілів для AI-агентів і чатботів від Jane Street (SKILL.md), відкрита скілом socratic-tutor — суворим персональним репетитором за методом Сократа з діагностикою, картою навичок 0–5, інтервальним повторенням і фінальним іспитом." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="janestreet/agent_skills — опис функцій і архітектури" />
+  <meta property="og:description" content="Публічна колекція внутрішніх скілів для AI-агентів і чатботів від Jane Street (SKILL.md), відкрита скілом socratic-tutor — суворим персональним репетитором за методом Сократа з діагностикою, картою навичок 0–5, інтервальним повторенням і фінальним іспитом." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/janestreet-agent_skills/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/janestreet-agent_skills/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="janestreet/agent_skills — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Публічна колекція внутрішніх скілів для AI-агентів і чатботів від Jane Street (SKILL.md), відкрита скілом socratic-tutor — суворим персональним репетитором за методом Сократа з діагностикою, картою навичок 0–5, інтервальним повторенням і фінальним іспитом." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Офіційні Agent Skills (SKILL.md) від Jane Street: строгий сократичний репетитор</span></div>
+      <h1>janestreet/agent_skills</h1>
+      <p class="lead">Публічна колекція внутрішніх скілів для AI-агентів і чатботів від Jane Street (SKILL.md), відкрита скілом socratic-tutor — суворим персональним репетитором за методом Сократа з діагностикою, картою навичок 0–5, інтервальним повторенням і фінальним іспитом.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Agent skills</p>
+      <div class="meta-pills">
+        
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 19 050</span>
+        <span class="badge">Гілка: master @ 45a7e47</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/janestreet/agent_skills" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (5)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (5)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>janestreet/agent_skills ділиться скілами, якими команда Jane Street користується щодня, у стандартному форматі Agent Skills (`SKILL.md`). Перший опублікований скіл `socratic-tutor` перетворює LLM на вимогливого персонального репетитора, що навчає не лекціями, а послідовними запитаннями: спершу підтверджує намір, розбиває тему на 4–10 піднавичок, проводить діагностику без викладання, відстежує прогрес на ASCII-карті (рівні 0–5), влаштовує раптові повторення та перевірку «адвокатом диявола» і завершує курс фінальним іспитом. Скіл працює як в агентних IDE, так і в будь-якому звичайному чатботі через вставку тексту інструкції та команди стану (`save state` / `resume from:`).</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Інженери та студенти, які прагнуть довести тему до справжньої майстерності через AI-наставника</li>
+            <li>Розробники AI-агентів, що збирають бібліотеку практичних скілів `SKILL.md`</li>
+            <li>Промпт-інженери та викладачі, які досліджують жорсткі протоколи оцінювання й утримання знань LLM</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#agent-skills</span><span class="tag">#skill-md</span><span class="tag">#socratic-method</span><span class="tag">#tutoring</span><span class="tag">#jane-street</span><span class="tag">#prompt-engineering</span><span class="tag">#spaced-repetition</span><span class="tag">#education</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Захист від хибного запуску та діагностичне розміщення</h3>
+              </div>
+              <p>Чітке відокремлення разових довідкових запитань від повноцінної навчальної сесії з початковим тестуванням.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Секція `Guard: confirm intent before starting` у `socratic-tutor/SKILL.md` забороняє запускати цикл опитування на прості запити («explain X», «what is X», «how do I use X»), а при неоднозначному намірі вимагає короткого підтвердження одним реченням. У `Session start` тема розбивається на 4–10 конкретних піднавичок (або дворівневе дерево для широких тем), після чого проводиться діагностика з 3–5 питань (від простого до складного) без жодного пояснення матеріалу до завершення розміщення.</div>
+              <ul class="clean-list">
+                <li>Активується тригерами на кшталт «teach me», «tutor me», «quiz me», «drill me», «help me master»</li>
+                <li>Користувач може перевизначити запропоновану послідовність старту після побудови карти</li>
+                <li>Жодного завчасного викладання матеріалу під час діагностики</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor/SKILL.md" target="_blank" rel="noreferrer">socratic-tutor/SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">ASCII-карта навичок за шкалою 0–5</h3>
+              </div>
+              <p>Прозора 6-рівнева матриця володіння піднавичками з текстовим прогрес-баром після кожного зрушення.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Кожна піднавичка оцінюється за шкалою від `0` («unaware») до `4` («can do independently») і `5` («can teach it / handle edge cases»). Після кожної зміни рівня та за запитом `show progress` агент рендерить ASCII-таблицю з блоковими індикаторами `█`/`░` (U+2588 / U+2591), відсотком загального прогресу й позначкою поточного фокусу.</div>
+              <ul class="clean-list">
+                <li>Чіткі критерії переходу між усіма 6 рівнями майстерності</li>
+                <li>Детермінований компактний ASCII-формат, зручний для будь-якого термінала чи вебчату</li>
+                <li>Візуалізація як кожної піднавички окремо, так і сумарного прогресу</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor/SKILL.md" target="_blank" rel="noreferrer">socratic-tutor/SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Сократичний цикл навчання без лекцій і підказок</h3>
+              </div>
+              <p>Маєвтичний діалог: суворо одне питання за крок, жодних готових відповідей при першій помилці та перевірка практичних завдань.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Правила `Teaching loop` зобов&#39;язують закінчувати кожне повідомлення рівно ОДНИМ питанням і чекати відповіді без підказок чи прикладів. Питання спрямовані на передбачення результату, пошук вади в правдоподібно-хибному твердженні або перенесення концепції на новий випадок. При помилці репетитор ставить вужче навідне питання (і пояснює напряму лише після 2–3 невдалих спроб із негайною повторною перевіркою), на правильних відповідях іноді грає роль «адвоката диявола», а за наявності інструментів видає практичні вправи (наприклад, передбачити вивід коду) й звіряє фактичний результат.</div>
+              <ul class="clean-list">
+                <li>Максимум самостійного мислення: одне питання за репліку, ніякого «викладання стіною тексту»</li>
+                <li>Захист від поверхневого вгадування через прийоми «адвоката диявола»</li>
+                <li>Короткі пояснення (кілька речень) дозволені лише для абсолютно нового матеріалу, який неможливо вивести самостійно</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor/SKILL.md" target="_blank" rel="noreferrer">socratic-tutor/SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Суворі правила оцінювання, інтервальне повторення та фінальний іспит</h3>
+              </div>
+              <p>Об&#39;єктивна система підвищення й пониження рівнів без лестощів із несподіваними повтореннями та змішаною атестацією.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> У секції `Evaluation rules — be strict` рівень підвищується лише після 2+ незалежних перевірок (принаймні одна — самостійне пригадування без щойно отриманої підказки), а нечіткі чи часткові відповіді не зараховуються. Періодично без попередження запускається `spaced review` попередніх піднавичок із пониженням рівня в разі провалу; рівень 5 потребує проходження граничного/адверсарного сценарію й пояснення теми «на рівні викладача». Після досягнення цільового рівня (4/5 або 5/5) по всіх пунктах проводиться змішаний фінальний іспит (`Mastery and completion`) з інтеграційною задачею.</div>
+              <ul class="clean-list">
+                <li>Пряма заборона на лестощі («Great try!») на користь точного критичного зворотного зв&#39;язку</li>
+                <li>Вбудоване інтервальне повторення гарантує довготривале засвоєння пройденого</li>
+                <li>Фінальне підтвердження: щонайменше по питанню на піднавичку плюс інтеграційна проблема</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor/SKILL.md" target="_blank" rel="noreferrer">socratic-tutor/SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Керування сесією та переносимість між агентами й чатботами</h3>
+              </div>
+              <p>Команди оперативного керування складністю та серіалізації прогресу для відновлення навчання в новому діалозі.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Користувач може в будь-який момент ввести `show progress`, `harder`/`easier` для зміни складності, `just tell me` (одноразове вимкнення сократичного режиму лише для поточного питання), `save state` для експорту компактного текстового блоку (тема, карта рівнів, зафіксовані хибні уявлення й покриті теми) та `resume from:` для відновлення сесії в новому чаті. Як описано в `README.md`, каталог `socratic-tutor/` копіюється в теку скілів будь-якого агента або тіло `SKILL.md` вставляється як системний промпт звичайного чатбота.</div>
+              <ul class="clean-list">
+                <li>Не вимагає жодних скриптів, баз даних або MCP: стан сесії зберігається й відновлюється текстом</li>
+                <li>Працює однаково в кодинг-агентах з `SKILL.md` і вебчатботах</li>
+                <li>Позиція `CONTRIBUTING.md`: скіли експортовані з внутрішнього використання без прийому PR на зміну тексту</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/README.md" target="_blank" rel="noreferrer">README.md</a><a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor/SKILL.md" target="_blank" rel="noreferrer">socratic-tutor/SKILL.md</a><a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/CONTRIBUTING.md" target="_blank" rel="noreferrer">CONTRIBUTING.md</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Репозиторій є мінімалістичною бібліотекою скілів у стандартному форматі Agent Skills без виконуваного коду чи залежностей. Кореневий `README.md` пояснює спосіб підключення до кодинг-агентів та чатботів, а директорія `socratic-tutor/` містить автономний `SKILL.md` із YAML-метаданими (`name`, `description` з тригерами) та покроковим поведінковим контрактом репетитора.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor/SKILL.md" target="_blank" rel="noreferrer">socratic-tutor/SKILL.md</a></td><td>Основна точка входу скіла: YAML-тригери та повний протокол сократичного навчання, оцінювання й управління станом.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд репозиторію Jane Street, інструкція використання в агентних IDE та чатботах і пояснення щодо контрибуцій.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Специфікація скіла socratic-tutor</strong>
+              <p style="margin-top:6px">Поведінковий алгоритм LLM-репетитора: intent guard, діагностика, карта рівнів 0–5, цикл запитань, суворе оцінювання, інтервальний контроль і команди сесії.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor/SKILL.md" target="_blank" rel="noreferrer">socratic-tutor/SKILL.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Документація, правила контрибуції та метадані</strong>
+              <p style="margin-top:6px">Опис призначення репозиторію, політика щодо PR (`CONTRIBUTING.md`), ліцензія MIT та конфігураційні файли.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/README.md" target="_blank" rel="noreferrer">README.md</a><a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/CONTRIBUTING.md" target="_blank" rel="noreferrer">CONTRIBUTING.md</a><a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/LICENSE.md" target="_blank" rel="noreferrer">LICENSE.md</a><a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/.ocamlformat" target="_blank" rel="noreferrer">.ocamlformat</a><a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/.gitignore" target="_blank" rel="noreferrer">.gitignore</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач встановлює `socratic-tutor/` у теку скілів агента або вставляє `socratic-tutor/SKILL.md` у системний промпт чатбота та пише запит на кшталт «teach me X».</li>
+            <li>2. Агент перевіряє намір (`Guard`): одноразові запитання проходять повз скіл, неоднозначні уточнюються одним питанням.</li>
+            <li>3. У `Session start` формується перелік 4–10 піднавичок, проводиться діагностика з 3–5 питань без навчання й будується початкова ASCII-карта рівнів (0–5).</li>
+            <li>4. У циклі `Teaching loop` агент задає по одному питанню, перевіряє розуміння через навідні питання та «адвоката диявола», періодично вставляє `spaced review` і оновлює карту рівнів.</li>
+            <li>5. Сесію можна зберегти командою `save state` і відновити в новому вікні через `resume from:`, а по досягненні цільового рівня (4/5 або 5/5) по всіх піднавичках проводиться фінальний змішаний іспит.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor/SKILL.md" target="_blank" rel="noreferrer">socratic-tutor/SKILL.md</a></td><td>Повна інструкція скіла `socratic-tutor`: YAML-заголовок, 6 секцій протоколу навчання й перелік команд сесії.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Опис колекції агентних скілів Jane Street, інструкції запуску та політика супроводу репозиторію.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/CONTRIBUTING.md" target="_blank" rel="noreferrer">CONTRIBUTING.md</a></td><td>Уточнення, що репозиторій містить експортовані внутрішні скіли Jane Street і приймає лише issue про баги, без PR на нові скіли чи редагування текстів.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/LICENSE.md" target="_blank" rel="noreferrer">LICENSE.md</a></td><td>Ліцензія MIT (Jane Street Group, LLC).</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/.ocamlformat" target="_blank" rel="noreferrer">.ocamlformat</a></td><td>Маркер профілю форматування (`profile=janestreet`) у корені репозиторію.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Agent Skills (SKILL.md)</span> <span class="badge badge-accent" style="margin:2px">Markdown</span> <span class="badge badge-accent" style="margin:2px">Prompt Engineering</span></td></tr>
+                <tr><th>Рантайми</th><td>—</td></tr>
+                <tr><th>Пакетні менеджери</th><td>—</td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">AI Coding Agents із підтримкою SKILL.md</span> <span class="badge badge-sky" style="margin:2px">Будь-який LLM-чатбот (через копіювання системного промпту)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: janestreet/agent_skills (master @ 45a7e47)</span>
+      <span>Останній коміт: 30 лист. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

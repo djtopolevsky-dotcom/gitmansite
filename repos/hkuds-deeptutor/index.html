@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HKUDS/DeepTutor — опис функцій і архітектури</title>
+  <meta name="description" content="Agent-native відкрита платформа персоналізованого навчання від HKUDS (v1.7.7): єдиний агентний runtime об&#39;єднує чат-тьютора, мульти-рушійний RAG (LlamaIndex, PageIndex, GraphRAG, LightRAG), інтерактивні книги, тришарову пам&#39;ять L1/L2/L3, IM-партнерів, MCP/Skills та веб/CLI/Desktop-інтерфейси." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="HKUDS/DeepTutor — опис функцій і архітектури" />
+  <meta property="og:description" content="Agent-native відкрита платформа персоналізованого навчання від HKUDS (v1.7.7): єдиний агентний runtime об&#39;єднує чат-тьютора, мульти-рушійний RAG (LlamaIndex, PageIndex, GraphRAG, LightRAG), інтерактивні книги, тришарову пам&#39;ять L1/L2/L3, IM-партнерів, MCP/Skills та веб/CLI/Desktop-інтерфейси." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/hkuds-deeptutor/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/hkuds-deeptutor/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HKUDS/DeepTutor — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Agent-native відкрита платформа персоналізованого навчання від HKUDS (v1.7.7): єдиний агентний runtime об&#39;єднує чат-тьютора, мульти-рушійний RAG (LlamaIndex, PageIndex, GraphRAG, LightRAG), інтерактивні книги, тришарову пам&#39;ять L1/L2/L3, IM-партнерів, MCP/Skills та веб/CLI/Desktop-інтерфейси." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Agent-native платформа персоналізованого навчання з мульти-рушійним RAG, тришаровою пам&#39;яттю та IM-партнерами</span></div>
+      <h1>HKUDS/DeepTutor</h1>
+      <p class="lead">Agent-native відкрита платформа персоналізованого навчання від HKUDS (v1.7.7): єдиний агентний runtime об&#39;єднує чат-тьютора, мульти-рушійний RAG (LlamaIndex, PageIndex, GraphRAG, LightRAG), інтерактивні книги, тришарову пам&#39;ять L1/L2/L3, IM-партнерів, MCP/Skills та веб/CLI/Desktop-інтерфейси.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: DeepTutor: Lifelong Personalized Tutoring. Open-Source Docs: https://deeptutor.info</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: Apache-2.0</span>
+        <span class="badge">★ 67 585</span>
+        <span class="badge">Гілка: main @ 1961fbe</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/HKUDS/DeepTutor" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="http://arxiv.org/abs/2604.26962" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (7)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>HKUDS/DeepTutor — це повноцінне агентне навчальне середовище (Python 3.11–3.14 FastAPI бекенд + Next.js/React фронтенд + Electron десктоп + Typer CLI), спроєктований для довготривалого персоналізованого навчання, досліджень, створення навчальних матеріалів і практики. Усі навчальні режими — Chat, Ask Questions, Deep Solve, Quiz, Deep Research, Visualize, Video Lesson, Math Animator, Mastery Path, Immersive Reading та Living Books — працюють поверх спільного агентного циклу зі стійким контекстом воркспейсу, інспектованою файловою пам&#39;яттю L1/L2/L3, підключенням субагентів (Claude Code, Codex, Grok CLI тощо) та безпечною пісочницею виконання коду.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Студенти, дослідники та самоучки, які будують персональну базу знань і навчальний простір</li>
+            <li>Розробники AI-агентів та освітніх платформ на базі RAG, MCP та Agent Skills</li>
+            <li>Команди та навчальні організації, що розгортають багатокористувацького AI-тьютора у Docker/Podman</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#ai-tutor</span><span class="tag">#ai-agents</span><span class="tag">#multi-agent</span><span class="tag">#rag</span><span class="tag">#lightrag</span><span class="tag">#llamaindex</span><span class="tag">#agent-skills</span><span class="tag">#mcp</span><span class="tag">#fastapi</span><span class="tag">#nextjs</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Єдиний агентний цикл Chat і модульні навчальні режими</h3>
+              </div>
+              <p>Спільний agent loop обслуговує Chat, Ask Questions, Quiz, Deep Research, Deep Solve, Visualize, Video Lesson, Mastery Path та Immersive Reading зі збереженням контексту сесії.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Кожен запит проходить через агентний цикл (`deeptutor/agents/loop/agent_loop.py`) та оркестратор (`deeptutor/runtime/orchestrator.py`) зі спільним контекстом воркспейсу, прикріпленими посиланнями й динамічним підключенням інструментів (`rag`, `web_search`, `paper_search`, `exec`, `imagegen`, `videogen`, `consult_subagent`, `question_bank` тощо). Підтримується відновлення бюджету міркувань (`reasoning_recovery.py`) та експериментальний TypeScript-планувальник (`packages/chat-engine/src/core/run-loop.ts`).</div>
+              <ul class="clean-list">
+                <li>Відновлення бюджету reasoning-токенів (`prompt`, `stop`, `increase_output_budget` до 131072 токенів)</li>
+                <li>Вкладена гілка діалогу Little Tutor для уточнень за виділеним фрагментом відповіді</li>
+                <li>Модульна архітектура пакетів у `pyproject.toml`: від мінімального ядра `deeptutor` до профілю `deeptutor[full]`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/agents/loop/agent_loop.py" target="_blank" rel="noreferrer">deeptutor/agents/loop/agent_loop.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/agents/loop/reasoning_recovery.py" target="_blank" rel="noreferrer">deeptutor/agents/loop/reasoning_recovery.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/agents/chat/agentic_pipeline.py" target="_blank" rel="noreferrer">deeptutor/agents/chat/agentic_pipeline.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/runtime/orchestrator.py" target="_blank" rel="noreferrer">deeptutor/runtime/orchestrator.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/capabilities/registry.py" target="_blank" rel="noreferrer">deeptutor/capabilities/registry.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/packages/chat-engine/src/core/run-loop.ts" target="_blank" rel="noreferrer">packages/chat-engine/src/core/run-loop.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Мульти-рушійний Knowledge Center (RAG) і оцінювання якості пошуку</h3>
+              </div>
+              <p>Гнучка індексація документів і зовнішніх джерел з вибором рушія під кожну базу знань та вбудованим бенчмарком `deeptutor kb eval`.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Фабрика RAG (`deeptutor/services/rag/factory.py`) підтримує LlamaIndex (гібридний vector + BM25, опційний реранкінг і FAISS), PageIndex (reasoning-пошук із посиланнями на сторінки), GraphRAG, вбудований LightRAG або зовнішній LightRAG Server, WeKnora, Tencent IMA, MarginNote 4, Kiwix ZIM-архіви та підключені сховища Obsidian. Версіонування індексів (`version-N`) та синхронізація GitHub-репозиторіїв, сайтів документації й локальних папок доповнюються розбором через Text-only, MinerU, Docling (локальний/remote), Apache Tika, markitdown, PyMuPDF4LLM або LiteParse.</div>
+              <ul class="clean-list">
+                <li>Порівняння баз знань на датасетах `qa.jsonl` за метриками Recall@k, Precision@k, nDCG@k, MRR, MAP і Hit@k</li>
+                <li>Контроль ідентичності ембедингів для інкрементальної індексації LightRAG без псування індексу</li>
+                <li>Синхронізація за хеш-дифом із GitHub-репозиторіїв і вебдокументації кожні 24 години</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/rag/factory.py" target="_blank" rel="noreferrer">deeptutor/services/rag/factory.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/rag/index_versioning.py" target="_blank" rel="noreferrer">deeptutor/services/rag/index_versioning.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/rag/pipelines/llamaindex/pipeline.py" target="_blank" rel="noreferrer">deeptutor/services/rag/pipelines/llamaindex/pipeline.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/rag/pipelines/lightrag/pipeline.py" target="_blank" rel="noreferrer">deeptutor/services/rag/pipelines/lightrag/pipeline.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/rag/pipelines/pageindex/pipeline.py" target="_blank" rel="noreferrer">deeptutor/services/rag/pipelines/pageindex/pipeline.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/rag/pipelines/graphrag/pipeline.py" target="_blank" rel="noreferrer">deeptutor/services/rag/pipelines/graphrag/pipeline.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/rag/eval/runner.py" target="_blank" rel="noreferrer">deeptutor/services/rag/eval/runner.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Living Books, Learning Notebook, Mastery Path та Immersive Reading</h3>
+              </div>
+              <p>Повний набір навчальних робочих поверхонь у межах воркспейсу: інтерактивні книги з типізованих блоків, блоковий нотатник із Dito, траєкторії навчання й читання поруч із джерелами.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Book Engine спочатку узгоджує план розділів, а далі компілює редаговані блоки (текст, callout, квізи, флешкартки, код, інтерактивний HTML, анімації, графи концептів) із приватним Page Chat і прогресом для кожного читача. Learning Notebook зберігає дерево сторінок, підтримує обговорення блоків з асистентом Dito та експорт флешкарток в Anki (`.txt`). Mastery Path, Practice та Immersive Reading пов&#39;язують документи, YouTube/Bilibili/Invidious відео та аудіо з перевіреними цитатами.</div>
+              <ul class="clean-list">
+                <li>Призупинення та відновлення генерації довгих книг, перевірка дрейфу джерел (`deeptutor book health`)</li>
+                <li>Озвучення виділеного фрагмента тексту (MiniMax, Xiaomi MiMo TTS, Gemini, Edge TTS) у Chat, Mastery Path і Reading</li>
+                <li>Інтегрований Question Bank, Task Board і Calendar з експортом `.ics`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/book/authoring.py" target="_blank" rel="noreferrer">deeptutor/book/authoring.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/book/agents/spine_agent.py" target="_blank" rel="noreferrer">deeptutor/book/agents/spine_agent.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/capabilities/mastery/pipeline.py" target="_blank" rel="noreferrer">deeptutor/capabilities/mastery/pipeline.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/capabilities/reading/capability.py" target="_blank" rel="noreferrer">deeptutor/capabilities/reading/capability.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/capabilities/notes/capability.py" target="_blank" rel="noreferrer">deeptutor/capabilities/notes/capability.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/co_writer/edit_agent.py" target="_blank" rel="noreferrer">deeptutor/co_writer/edit_agent.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Тришарова інспектована пам&#39;ять L1 / L2 / L3 (Memory Graph)</h3>
+              </div>
+              <p>Файлова прозора система персоналізації без прихованого векторного сховища: події, факти та крос-модульний синтез із посиланнями на докази.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Пам&#39;ять зберігається у читабельних файлах: L1 веде дзеркало воркспейсу й append-only журнал подій (`trace/&lt;surface&gt;/&lt;date&gt;.jsonl`), L2 консолідує факти за поверхнями (`chat`, `notebook`, `quiz`, `kb`, `book`, `partner`, `cowriter`), а L3 синтезує профіль, уподобання й актуальний фокус (`L3/*.md`). Консолідатор виконує режими `update`, `audit`, `dedup` і `merge`, а інтерфейс Memory Graph візуалізує ребра доказів.</div>
+              <ul class="clean-list">
+                <li>Повна прозорість та ручне редагування фактів і профілю користувача у Markdown/JSONL</li>
+                <li>Бюджетне обмеження кроків консолідації та аудит зв&#39;язків L3 -&gt; L2 -&gt; L1</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/memory/document.py" target="_blank" rel="noreferrer">deeptutor/services/memory/document.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/memory/recall.py" target="_blank" rel="noreferrer">deeptutor/services/memory/recall.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/memory/consolidator/modes/update.py" target="_blank" rel="noreferrer">deeptutor/services/memory/consolidator/modes/update.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/memory/consolidator/modes/audit.py" target="_blank" rel="noreferrer">deeptutor/services/memory/consolidator/modes/audit.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/memory/consolidator/modes/dedup.py" target="_blank" rel="noreferrer">deeptutor/services/memory/consolidator/modes/dedup.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/memory/evaluation.py" target="_blank" rel="noreferrer">deeptutor/services/memory/evaluation.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Partners, Partner Groups та жива інтеграція із зовнішніми агентами</h3>
+              </div>
+              <p>Постійні AI-компаньйони з власною персоною (`SOUL.md`), приватною пам&#39;яттю та 15+ IM-каналами, а також консультація локальних coding-агентів у чаті.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Кожне вхідне повідомлення з вебінтерфейсу чи месенджера перетворюється на стандартний хід оркестратора через єдину шину подій (`deeptutor/partners/bus/`) та адаптери каналів (Feishu, Telegram, Slack, Discord, DingTalk, QQ/NapCat, WeCom, WhatsApp, Zulip, Mattermost, Matrix, Mochat, MS Teams, Email). У розділі My Agents можна підключати локальних агентів (Claude Code, Codex, Grok CLI, Antigravity, Kimi, opencode, MiMo Code, Hermes, OpenClaw, ACP) через `consult_subagent` та імпортувати історію з ChatGPT, Claude Code і Codex.</div>
+              <ul class="clean-list">
+                <li>Групові обговорення кількох Partner-агентів із розділеними ролями та режимами спільної пам&#39;яті</li>
+                <li>QR-онбординг для окремих месенджерів і ізоляція приватних сесій користувачів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/partners/channels/registry.py" target="_blank" rel="noreferrer">deeptutor/partners/channels/registry.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/partners/channels/manager.py" target="_blank" rel="noreferrer">deeptutor/partners/channels/manager.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/partners/bus/events.py" target="_blank" rel="noreferrer">deeptutor/partners/bus/events.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/capabilities/partner_group/capability.py" target="_blank" rel="noreferrer">deeptutor/capabilities/partner_group/capability.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/capabilities/subagent/capability.py" target="_blank" rel="noreferrer">deeptutor/capabilities/subagent/capability.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/subagent/opencode_server.py" target="_blank" rel="noreferrer">deeptutor/services/subagent/opencode_server.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Екосистема Agent Skills (EduHub / ClawHub), MCP, CLI Apps та CLI-інтерфейс</h3>
+              </div>
+              <p>Відкритий стандарт `SKILL.md` з перевіркою безпеки імпорту, підключення MCP-серверів, каталог CLI-Anything і повноцінний CLI для людей та зовнішніх агентів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Репозиторій містить власний реєстр освітніх скілів `eduhub/skills/` і сумісний із ClawHub; при встановленні кожен пакет проходить safety-gate перевірку архіву, нормалізацію frontmatter і запис провенансу в `.hub-lock.json`. CLI (`deeptutor_cli/main.py`) підтримує інтерактивний REPL (`deeptutor chat`), одноразові виклики (`deeptutor run &lt;capability&gt;`) із потоковим NDJSON (`--format json`) для оркестрації іншими агентами, а також керування модулями, базами знань, пам&#39;яттю й OAuth-провайдерами (OpenAI Codex, GitHub Copilot).</div>
+              <ul class="clean-list">
+                <li>Наявні вбудовані офісні скіли (`docx`, `pdf`, `pptx`, `xlsx`, `skill-creator`) та сотні скілів у `eduhub/skills/`</li>
+                <li>Автоматичне перетворення `ask_user` без TTY на безпечний неблокуючий режим у `--format json`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor_cli/main.py" target="_blank" rel="noreferrer">deeptutor_cli/main.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor_cli/chat.py" target="_blank" rel="noreferrer">deeptutor_cli/chat.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor_cli/kb.py" target="_blank" rel="noreferrer">deeptutor_cli/kb.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor_cli/skill.py" target="_blank" rel="noreferrer">deeptutor_cli/skill.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor_cli/plugin.py" target="_blank" rel="noreferrer">deeptutor_cli/plugin.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/scripts/validate_eduhub.py" target="_blank" rel="noreferrer">scripts/validate_eduhub.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">7</span>
+                <h3 class="feature-name">Багатокористувацький режим, OAuth і загартована ізоляція (Docker / Podman / Desktop)</h3>
+              </div>
+              <p>Підтримка одиночного та багатокористувацького розгортання, окремий sidecar sandbox-runner для виконання коду та десктопний застосунок Open DeepTutor.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Багатоетапний `Dockerfile` поєднує FastAPI бекенд (`uvicorn`, порт `8001`) та Next.js standalone фронтенд (`web/proxy.ts`, порт `3782`) під наглядом `supervisord`. `docker-compose.yml` та `compose.yaml` (для rootless Podman із `read_only: true` та `keep-id`) оркеструють Redis для координації воркерів, опційний PocketBase для auth і виділений непривілейований контейнер `sandbox-runner` (порт `8900`, `cap_drop: ALL`, без доступу до `data/system` із ключами та OAuth-токенами). Додатково `apps/desktop` пакує Electron-застосунок для macOS, Windows і Linux.</div>
+              <ul class="clean-list">
+                <li>Опційна аутентифікація з ролями Admin, Standard, Learner (з контролем опікунів і лімітами) та Custom</li>
+                <li>Відокремлення `data/system` і OAuth-секретів від контейнера `sandbox-runner`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/Dockerfile.runner" target="_blank" rel="noreferrer">Dockerfile.runner</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/compose.yaml" target="_blank" rel="noreferrer">compose.yaml</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/sandbox/config.py" target="_blank" rel="noreferrer">deeptutor/services/sandbox/config.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/sandbox/runner/server.py" target="_blank" rel="noreferrer">deeptutor/services/sandbox/runner/server.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/web/proxy.ts" target="_blank" rel="noreferrer">web/proxy.ts</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/apps/desktop/src/main.mjs" target="_blank" rel="noreferrer">apps/desktop/src/main.mjs</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Гібридна модульна платформа, де ядро агента, RAG-конвеєри, тришарова пам&#39;ять, Partner-канали та HTTP/WebSocket API реалізовані на Python (FastAPI + Typer CLI), вебклієнт побудований на Next.js 16 / React 19 з динамічним проксуванням (`web/proxy.ts`), експериментальний планувальник чату винесений у TypeScript-пакет `packages/chat-engine`, а десктопна оболонка реалізована в `apps/desktop` на Electron. У контейнерному розгортанні недовірене виконання коду ізолюється в окремому sidecar-сервісі `sandbox-runner`.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor_cli/main.py" target="_blank" rel="noreferrer">deeptutor_cli/main.py</a></td><td>Головна CLI точка входу `deeptutor` (init, start, stop, serve, chat, run, kb, skill, partner, book, memory, config, doctor)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/api/main.py" target="_blank" rel="noreferrer">deeptutor/api/main.py</a></td><td>FastAPI-сервер бекенду з REST/WebSocket маршрутами, автентифікацією та завантаженням модульних роутерів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/api/run_server.py" target="_blank" rel="noreferrer">deeptutor/api/run_server.py</a></td><td>Скрипт запуску бекенд-сервера Uvicorn з параметрами воркерів і таймаутів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/web/app/layout.tsx" target="_blank" rel="noreferrer">web/app/layout.tsx</a></td><td>Кореневий layout вебзастосунку Next.js, що обслуговує інтерфейси Home, Learning, Resources, Partners і Settings</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/apps/desktop/src/main.mjs" target="_blank" rel="noreferrer">apps/desktop/src/main.mjs</a></td><td>Головний процес Electron-оболонки Open DeepTutor для керування локальним runtime та вікнами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/sandbox/runner/server.py" target="_blank" rel="noreferrer">deeptutor/services/sandbox/runner/server.py</a></td><td>HTTP-сервер ізольованого sidecar-контейнера `sandbox-runner` для безпечного виконання shell/коду</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Agent Loop &amp; Runtime Orchestration</strong>
+              <p style="margin-top:6px">Керує покроковим виконанням агентів, контекстним бюджетом, інструментами, відновленням після reasoning-лімітів і подіями</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/agents/loop/agent_loop.py" target="_blank" rel="noreferrer">deeptutor/agents/loop/agent_loop.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/agents/loop/context_budget.py" target="_blank" rel="noreferrer">deeptutor/agents/loop/context_budget.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/agents/loop/reasoning_recovery.py" target="_blank" rel="noreferrer">deeptutor/agents/loop/reasoning_recovery.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/runtime/orchestrator.py" target="_blank" rel="noreferrer">deeptutor/runtime/orchestrator.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/app/engine.py" target="_blank" rel="noreferrer">deeptutor/app/engine.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/packages/chat-engine/src/core/run-loop.ts" target="_blank" rel="noreferrer">packages/chat-engine/src/core/run-loop.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Capabilities &amp; Learning Surfaces</strong>
+              <p style="margin-top:6px">Імплементує навчальні режими: Ask Questions, Deep Solve, Mastery Path, Reading, Book Engine, Notebook/Co-Writer, Audio Overview</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/capabilities/registry.py" target="_blank" rel="noreferrer">deeptutor/capabilities/registry.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/capabilities/solve/capability.py" target="_blank" rel="noreferrer">deeptutor/capabilities/solve/capability.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/capabilities/mastery/capability.py" target="_blank" rel="noreferrer">deeptutor/capabilities/mastery/capability.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/capabilities/reading/capability.py" target="_blank" rel="noreferrer">deeptutor/capabilities/reading/capability.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/book/authoring.py" target="_blank" rel="noreferrer">deeptutor/book/authoring.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/co_writer/edit_agent.py" target="_blank" rel="noreferrer">deeptutor/co_writer/edit_agent.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Multi-Engine RAG &amp; Evaluation</strong>
+              <p style="margin-top:6px">Об&#39;єднує рушії індексації та пошуку (LlamaIndex, LightRAG, PageIndex, GraphRAG, WeKnora, Kiwix, IMA) та систему оцінювання якості</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/rag/factory.py" target="_blank" rel="noreferrer">deeptutor/services/rag/factory.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/rag/index_versioning.py" target="_blank" rel="noreferrer">deeptutor/services/rag/index_versioning.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/rag/pipelines/llamaindex/pipeline.py" target="_blank" rel="noreferrer">deeptutor/services/rag/pipelines/llamaindex/pipeline.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/rag/pipelines/lightrag/pipeline.py" target="_blank" rel="noreferrer">deeptutor/services/rag/pipelines/lightrag/pipeline.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/rag/eval/runner.py" target="_blank" rel="noreferrer">deeptutor/services/rag/eval/runner.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Three-Layer File Memory (L1/L2/L3)</strong>
+              <p style="margin-top:6px">Зберігає сирі траси, консолідовані факти за поверхнями та синтезований профіль користувача з графом доказів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/memory/document.py" target="_blank" rel="noreferrer">deeptutor/services/memory/document.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/memory/recall.py" target="_blank" rel="noreferrer">deeptutor/services/memory/recall.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/memory/consolidator/modes/update.py" target="_blank" rel="noreferrer">deeptutor/services/memory/consolidator/modes/update.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/memory/consolidator/modes/audit.py" target="_blank" rel="noreferrer">deeptutor/services/memory/consolidator/modes/audit.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Partners, IM Channels &amp; Subagents</strong>
+              <p style="margin-top:6px">Маршрутизує повідомлення з 15+ месенджерів, керує Partner Groups і викликає зовнішніх coding-агентів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/partners/channels/registry.py" target="_blank" rel="noreferrer">deeptutor/partners/channels/registry.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/partners/channels/manager.py" target="_blank" rel="noreferrer">deeptutor/partners/channels/manager.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/partners/bus/queue.py" target="_blank" rel="noreferrer">deeptutor/partners/bus/queue.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/capabilities/subagent/capability.py" target="_blank" rel="noreferrer">deeptutor/capabilities/subagent/capability.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Web Proxy, Desktop Shell &amp; Sandbox Isolation</strong>
+              <p style="margin-top:6px">Проксування `/api/*` та `/ws/*` у Next.js, пакування Electron-клієнта та ізольований runner-контейнер</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/web/proxy.ts" target="_blank" rel="noreferrer">web/proxy.ts</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/web/package.json" target="_blank" rel="noreferrer">web/package.json</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/apps/desktop/src/supervisor.mjs" target="_blank" rel="noreferrer">apps/desktop/src/supervisor.mjs</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/sandbox/backends.py" target="_blank" rel="noreferrer">deeptutor/services/sandbox/backends.py</a><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/sandbox/config.py" target="_blank" rel="noreferrer">deeptutor/services/sandbox/config.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач взаємодіє через Next.js вебзастосунок (`web/proxy.ts` -&gt; FastAPI `/api/*` або `/ws/*`), CLI (`deeptutor chat` / `deeptutor run --format json`) або IM-канал Partner.</li>
+            <li>2. `TurnRequest` передається в оркестратор (`deeptutor/runtime/orchestrator.py`) та агентний цикл (`agent_loop.py`), які збирають контекст активного воркспейсу, прикріплені посилання, доступні скіли, інструменти й пам&#39;ять L2/L3.</li>
+            <li>3. Під час ходу агент за потреби викликає RAG-рушії (`rag`, `kb_files`), веб/науковий пошук, субагентів (`consult_subagent`), MCP-інструменти або `exec` (маршрутизований у `sandbox-runner`, `bwrap` чи обмежений subprocess).</li>
+            <li>4. Відповідь стрімиться клієнту по WebSocket/SSE/NDJSON разом із трасою інструментів та перевіреними цитатами джерел.</li>
+            <li>5. Артефакти (блоки книг, нотатки, картки Question Bank, L1-події пам&#39;яті) зберігаються під `data/` (`user/`, `users/&lt;uid&gt;/`, `partners/`, `knowledge_bases/`) і періодично консолідуються в L2/L3 пам&#39;ять.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Основна документація архітектури, режимів навчання, RAG-рушіїв, EduHub/ClawHub, CLI-команд і розгортання</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/pyproject.toml" target="_blank" rel="noreferrer">pyproject.toml</a></td><td>Опис пакета `deeptutor`, базових залежностей і 20+ модульних extras (`full`, `rag-lightrag`, `math-animator`, `partners` тощо)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor_cli/main.py" target="_blank" rel="noreferrer">deeptutor_cli/main.py</a></td><td>CLI-інтерфейс Typer для запуску сервера, чату, агентних викликів і адміністрування</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/api/main.py" target="_blank" rel="noreferrer">deeptutor/api/main.py</a></td><td>Точка входу FastAPI-бекенду з роутерами, WebSocket-стримінгом і конфігурацією безпеки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/agents/loop/agent_loop.py" target="_blank" rel="noreferrer">deeptutor/agents/loop/agent_loop.py</a></td><td>Уніфікований агентний цикл виконання ходів із викликом інструментів і контролем бюджету</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/runtime/orchestrator.py" target="_blank" rel="noreferrer">deeptutor/runtime/orchestrator.py</a></td><td>Оркестратор сесій, режимів навчання та взаємодії з підсистемами DeepTutor</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/deeptutor/services/rag/factory.py" target="_blank" rel="noreferrer">deeptutor/services/rag/factory.py</a></td><td>Фабрика вибору й ініціалізації RAG-конвеєрів для різних типів баз знань</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a></td><td>Базова Docker Compose конфігурація (deeptutor, redis, pocketbase, sandbox-runner)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/compose.yaml" target="_blank" rel="noreferrer">compose.yaml</a></td><td>Rootless Podman Compose конфігурація з `read_only: true` і `userns_mode: keep-id`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/HKUDS/DeepTutor/blob/1961fbe95a16f03c9e0b79834c4b9344454e42a0/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a></td><td>Багатоетапна збірка образу з Next.js standalone фронтендом і FastAPI бекендом під `supervisord`</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">FastAPI</span> <span class="badge badge-accent" style="margin:2px">Next.js</span> <span class="badge badge-accent" style="margin:2px">React</span> <span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Electron</span> <span class="badge badge-accent" style="margin:2px">Typer</span> <span class="badge badge-accent" style="margin:2px">Pydantic</span> <span class="badge badge-accent" style="margin:2px">LlamaIndex</span> <span class="badge badge-accent" style="margin:2px">LightRAG</span> <span class="badge badge-accent" style="margin:2px">Docker</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python &gt;=3.11,&lt;3.15</code> <code>Node.js &gt;=20.9 (рекомендовано 22 LTS)</code> <code>Electron (Open DeepTutor Desktop)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pip</code> <code>npm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Redis</span> <span class="badge badge-sky" style="margin:2px">PocketBase (опційно)</span> <span class="badge badge-sky" style="margin:2px">OpenAI / Anthropic / Google Gemini / OpenAI-compatible LLM APIs</span> <span class="badge badge-sky" style="margin:2px">OpenAI Codex OAuth / GitHub Copilot</span> <span class="badge badge-sky" style="margin:2px">Sandbox Runner Sidecar</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>HOST_PORT_BACKEND</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>HOST_PORT_FRONTEND</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>HOST_PORT_POCKETBASE</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DEEPTUTOR_HOME</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DEEPTUTOR_WORKSPACE_HOST</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DEEPTUTOR_SANDBOX_RUNNER_URL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DEEPTUTOR_CHAT_ENGINE</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DOCLING_API_TOKEN</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>TZ</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: HKUDS/DeepTutor (main @ 1961fbe)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

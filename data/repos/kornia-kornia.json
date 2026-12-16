@@ -1,0 +1,371 @@
+{
+  "slug": "kornia-kornia",
+  "repo": {
+    "fullName": "kornia/kornia",
+    "owner": "kornia",
+    "name": "kornia",
+    "url": "https://github.com/kornia/kornia",
+    "homepage": "https://kornia.readthedocs.io",
+    "description": "🐍 Geometric Computer Vision Library for Spatial AI",
+    "language": "Python",
+    "license": "Apache-2.0",
+    "stars": 12554,
+    "topics": [
+      "artificial-intelligence",
+      "computer-vision",
+      "deep-learning",
+      "hacktoberfest",
+      "image-processing",
+      "machine-learning",
+      "neural-network",
+      "python",
+      "pytorch",
+      "robotics",
+      "spatial-ai"
+    ],
+    "defaultBranch": "main",
+    "commit": "309e7b735c3cdddaacd595dab9689197e7bc3a9c",
+    "pushedAt": "2026-12-14T20:47:51Z",
+    "analyzedAt": "2026-12-15T16:15:00.000Z"
+  },
+  "summary": {
+    "headline": "Диференційовна бібліотека комп'ютерного зору й 3D-геометрії для PyTorch (Spatial AI та робототехніка) із 1200+ батчовими GPU-операторами, аугментацією з анотаціями, локальними фічами та експортом в ONNX",
+    "overview": "Kornia надає диференційовані оператори обробки зображень і геометричного комп'ютерного зору нативно поверх тензорів PyTorch на CPU, CUDA та Apple MPS без round-trip у NumPy. Бібліотека зберігає градієнти крізь моделі камер, епіполярну геометрію, групи Лі (`So3`/`Se3`), фільтри й функції втрат, підтримує по-семплові батчові параметри, понад 1000 ONNX-експортованих операторів, `torch.compile` та швидке Rust I/O через `kornia_rs`.",
+    "category": "Дизайн і графіка",
+    "subcategory": "Комп'ютерний зір, 3D-геометрія та обробка зображень (PyTorch)",
+    "categoryKey": "design",
+    "audience": [
+      "Дослідники та інженери з комп'ютерного зору, робототехніки й Spatial AI, яким потрібні диференційована 3D-геометрія, калібрування камер і RANSAC/епіполярні солвери на GPU",
+      "ML-розробники, які будують батчові GPU-конвеєри аугментації для зображень, масок, боксів, ключових точок і відео зі збереженням інверсії",
+      "Команди комп'ютерного зору, що розгортають локальні матчери ознак, моделі сегментації/детекції та ланцюжки ONNX у продакшені"
+    ],
+    "tags": [
+      "computer-vision",
+      "pytorch",
+      "spatial-ai",
+      "3d-geometry",
+      "differentiable",
+      "gpu",
+      "augmentation",
+      "feature-matching",
+      "onnx",
+      "robotics"
+    ]
+  },
+  "features": [
+    {
+      "name": "Диференційовна 3D-геометрія, моделі камер, епіполярна геометрія та RANSAC",
+      "summary": "Батчові мінімальні солвери, калібрування камер, групи Лі (`So3`, `Se3`), 3D-проєкція глибини та прискорений на GPU `RANSAC` із підтримкою компіляції в один граф.",
+      "howItWorks": "Модулі геометрії реалізують 7/8-точковий `find_fundamental`, 5-точковий `find_essential`, DLT-гомографію, PnP (`solve_pnp_dlt`), `depth_to_3d_v2` і `warp_frame_depth` поверх диференційованих тензорів. `RANSAC` семплює й оцінює гіпотези на пристрої (із режимом `compile=True` у PyTorch ≥ 2.14), а моделі камер підтримують дисторсію Brown–Conrady та Kannala–Brandt.",
+      "files": [
+        "kornia/geometry/epipolar/fundamental.py",
+        "kornia/geometry/epipolar/essential.py",
+        "kornia/geometry/calibration/pnp.py",
+        "kornia/geometry/ransac.py",
+        "kornia/geometry/liegroup/so3.py",
+        "kornia/geometry/liegroup/se3.py",
+        "kornia/geometry/depth.py",
+        "kornia/sensors/camera/camera_model.py"
+      ],
+      "highlights": [
+        "Градієнти зберігаються крізь глибину, пози камер, матриці поворотів `So3`/`Se3` і дисторсію",
+        "Батчові епіполярні та PnP-солвери повертають усі дійсні розв'язки в одному GPU-виклику",
+        "Прискорений на пристрої `RANSAC` із підтримкою повної графової компіляції"
+      ]
+    },
+    {
+      "name": "Батчова диференційовна обробка зображень, фільтри, колір, морфологія та функції втрат",
+      "summary": "Понад 1200 публічних операторів приймають індивідуальні параметри на кожен семпл батчу й виконуються на CUDA або MPS без синхронізації з хостом.",
+      "howItWorks": "`gaussian_blur2d`, `rotate`, `warp_affine`/`warp_perspective` і `adjust_brightness` приймають тензори параметрів форми `(B, ...)` для одночасного перетворення всього батчу з валідацією значень на пристрої. Додано простори кольорів (Lab, Bayer/RAW, HSV, YUV, XYZ), морфологію з довільними структурними елементами та фотометричні/сегментаційні втрати й метрики (SSIM, MS-SSIM, PSNR, Dice, Focal, Hausdorff).",
+      "files": [
+        "kornia/filters/gaussian.py",
+        "kornia/filters/canny.py",
+        "kornia/filters/bilateral.py",
+        "kornia/geometry/transform/imgwarp.py",
+        "kornia/color/lab.py",
+        "kornia/enhance/adjust.py",
+        "kornia/morphology/morphology.py",
+        "kornia/losses/ssim.py",
+        "kornia/metrics/psnr.py"
+      ],
+      "highlights": [
+        "По-семплові параметри в одному батчовому виклику на відміну від функціональних опів torchvision",
+        "Повний набір фільтрів, детекторів контурів (Canny, Sobel, DexiNed), кольорових просторів і морфології",
+        "У Eager/compiled GPU-режимі (RTX 4090, batch 32) у 10–100×+ швидше за CPU OpenCV/scikit-image"
+      ]
+    },
+    {
+      "name": "Аугментація з анотаціями та інверсією (`AugmentationSequential`, 2D/3D/Video)",
+      "summary": "Синхронізована аугментація зображень, масок, обмежувальних рамок і ключових точок в одному проході з можливістю зворотного перетворення.",
+      "howItWorks": "`AugmentationSequential` застосовує одне й те саме семпловане геометричне чи фотометричне перетворення одразу до зображення та всіх пов'язаних анотацій і може інвертувати трансформацію в 2D. Додаткові контейнери (`VideoSequential`, `PatchSequential`, `ImageSequential`) та політики (`AutoAugment`, `RandAugment`, `TrivialAugment`) переносять параметри на CUDA без блокування хоста, що контролюється sync-guard тестами.",
+      "files": [
+        "kornia/augmentation/container/augment.py",
+        "kornia/augmentation/container/video.py",
+        "kornia/augmentation/container/patch.py",
+        "kornia/augmentation/container/image.py",
+        "kornia/augmentation/auto/rand_augment/rand_augment.py"
+      ],
+      "highlights": [
+        "Одночасна трансформація зображень, масок, bbox і keypoints із точним inverse()",
+        "Підтримка 3D-об'ємів і відеопослідовностей через `VideoSequential`",
+        "Гарантія відсутності прихованих CUDA host-синхронізацій завдяки sync-guard тестам"
+      ]
+    },
+    {
+      "name": "Локальні ознаки та зіставлення на GPU (SIFT, DISK, ALIKED, XFeat, DeDoDe, LoFTR, LightGlue)",
+      "summary": "Класичні та нейромережеві детектори, дескриптори й матчери локальних ознак працюють безпосередньо на PyTorch-тензорах CPU, CUDA та Apple MPS.",
+      "howItWorks": "Модуль `kornia.feature` об'єднує реалізації SIFT, HardNet, TFeat, HyNet, SOSNet, KeyNet, DISK, ALIKED, XFeat, DeDoDe, LoFTR, LightGlue та AdaLAM із матчингом за взаємним найближчим сусідом або тестом відношень, забезпечуючи швидкість на рівні або вище авторських еталонів.",
+      "files": [
+        "kornia/feature/siftdesc.py",
+        "kornia/feature/disk/disk.py",
+        "kornia/feature/aliked/aliked.py",
+        "kornia/feature/xfeat.py",
+        "kornia/feature/dedode/dedode.py",
+        "kornia/feature/loftr/loftr.py",
+        "kornia/feature/lightglue.py",
+        "kornia/feature/adalam/adalam.py",
+        "kornia/feature/matching.py"
+      ],
+      "highlights": [
+        "Повний стек сучасних нейромережевих матчерів (LoFTR, LightGlue, XFeat, DISK, ALIKED, DeDoDe)",
+        "Підтримка AdaLAM, mutual-nearest-neighbour та ratio-test фільтрації",
+        "Виконання повністю на GPU або MPS без перенесення зображень у CPU/OpenCV"
+      ]
+    },
+    {
+      "name": "Вбудовані моделі комп'ютерного зору, трекінг і профайлер моделей",
+      "summary": "Попередньо навчені архітектури для сегментації, детекції, оцінки глибини та планарного трекінгу об'єктів разом із вбудованим профайлером шарів.",
+      "howItWorks": "Пакет `kornia.models` містить імплементації SAM, RT-DETR, Depth Anything, ViT, MobileViT і DexiNed, які інтегруються з операторами геометрії та аугментації. `PlanarTracker` забезпечує трекінг площинних об'єктів у відеопослідовностях, а `ModelProfiler` оцінює проміжні репрезентації моделей за метриками схожості (cosine, Gram, L2).",
+      "files": [
+        "kornia/models/sam/model.py",
+        "kornia/models/rt_detr/model.py",
+        "kornia/models/depth_estimation/depth_anything.py",
+        "kornia/models/vit.py",
+        "kornia/models/vit_mobile.py",
+        "kornia/tracking/planar_tracker.py",
+        "kornia/profiler/model_profiler.py"
+      ],
+      "highlights": [
+        "Готові vision-моделі: SAM, RT-DETR, Depth Anything, ViT / MobileViT",
+        "Модуль планарного трекінгу `kornia.tracking` поверх локальних фіч і гомографії",
+        "Вбудований профайлер `kornia.profiler` для аналізу активацій"
+      ]
+    },
+    {
+      "name": "Компіляція `torch.compile`, ланцюжки ONNX (`ONNXSequential`), Rust I/O (`kornia_rs`) та ліниве завантаження",
+      "summary": "Понад 1000 операторів експортуються в ONNX і з'єднуються в єдині графи через `ONNXSequential`, а опційні залежності керуються на рівні процесу.",
+      "howItWorks": "Більшість конфігурацій операторів проходять перевірку відповідності `torch.compile` та half-precision (`float16`/`bfloat16`). `ONNXSequential` поєднує моделі й оператори з Hugging Face (`hf://operators/...`, `hf://models/...`) та локальні `.onnx`-файли в єдиний експортований граф. Завантаження зображень прискорено через Rust `kornia_rs`, а `kornia_config` (`KORNIA_INSTALLATION_MODE`) керує політикою відсутніх опційних пакетів (`RAISE`/`ASK`/`AUTO`).",
+      "files": [
+        "kornia/onnx/sequential.py",
+        "kornia/onnx/module.py",
+        "kornia/core/mixin/onnx.py",
+        "kornia/io/io.py",
+        "kornia/config.py",
+        "kornia/core/external.py"
+      ],
+      "highlights": [
+        "Компонування та експорт єдиних ONNX-графів через `ONNXSequential`",
+        "Систематичні матриці відповідності для `torch.compile`, ONNX та half-precision",
+        "Нативний Rust-бекенд `kornia_rs` для швидкого декодування й ресайзу зображень"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Модульна архітектура на базі PyTorch (`torch>=2.5.1`), NumPy та Rust-прив'язки `kornia_rs`: кореневий пакет `kornia/__init__.py` спочатку ініціалізує базові підпакети `filters` і `geometry` (для уникнення циклічних залежностей), а далі підключає `augmentation`, `feature`, `color`, `enhance`, `morphology`, `losses`, `metrics`, `models`, `sensors`, `tracking`, `onnx`, `io`, `profiler` і `core`. Опційні залежності завантажуються ліниво через `kornia/core/external.py` і `kornia/config.py`, а коректність гарантується окремими conformance-наборами для `torch.compile`, ONNX і half-precision.",
+    "entryPoints": [
+      {
+        "path": "kornia/__init__.py",
+        "role": "Кореневий модуль пакета, що визначає порядок ініціалізації підсистем та публічний інтерфейс"
+      },
+      {
+        "path": "kornia/geometry/__init__.py",
+        "role": "Вхідна точка підсистеми 3D-геометрії, камер, груп Лі та геометричних трансформацій"
+      },
+      {
+        "path": "kornia/augmentation/container/augment.py",
+        "role": "Головний контейнер `AugmentationSequential` для батчової аугментації зображень і анотацій"
+      },
+      {
+        "path": "kornia/feature/__init__.py",
+        "role": "Публічний API детекторів, дескрипторів та матчерів локальних ознак"
+      },
+      {
+        "path": "kornia/onnx/sequential.py",
+        "role": "Точка входу `ONNXSequential` для виконання, об'єднання й експорту ONNX-ланцюжків"
+      }
+    ],
+    "components": [
+      {
+        "name": "Ядро, конфігурація, міксини та I/O (`kornia/core`, `kornia/io`)",
+        "role": "Керують базовими модулями, лінивим імпортом опційних пакетів (`InstallationMode`), ONNX-міксинами та Rust-читанням зображень.",
+        "files": [
+          "kornia/__init__.py",
+          "kornia/config.py",
+          "kornia/core/module.py",
+          "kornia/core/external.py",
+          "kornia/core/mixin/onnx.py",
+          "kornia/io/io.py"
+        ]
+      },
+      {
+        "name": "Геометрія, камери, групи Лі та RANSAC (`kornia/geometry`, `kornia/sensors`)",
+        "role": "Реалізують епіполярні та PnP-солвери, моделі камер із дисторсією, групи `So3`/`Se3`, роботу з глибиною та батчовий RANSAC.",
+        "files": [
+          "kornia/geometry/epipolar/fundamental.py",
+          "kornia/geometry/epipolar/essential.py",
+          "kornia/geometry/calibration/pnp.py",
+          "kornia/geometry/ransac.py",
+          "kornia/geometry/liegroup/se3.py",
+          "kornia/geometry/depth.py",
+          "kornia/sensors/camera/camera_model.py"
+        ]
+      },
+      {
+        "name": "Фільтрація, колір, покращення, морфологія та метрики/втрати",
+        "role": "Надають диференційовані фільтри зображень, конвертацію колірних просторів, морфологічні операції та функції втрат.",
+        "files": [
+          "kornia/filters/gaussian.py",
+          "kornia/filters/canny.py",
+          "kornia/color/lab.py",
+          "kornia/enhance/adjust.py",
+          "kornia/morphology/morphology.py",
+          "kornia/losses/ssim.py",
+          "kornia/metrics/psnr.py"
+        ]
+      },
+      {
+        "name": "Конвеєри аугментації 2D/3D/Video (`kornia/augmentation`)",
+        "role": "Організують детерміновану, зворотну та багатоцільову аугментацію батчів на CPU/GPU з автоматичними політиками.",
+        "files": [
+          "kornia/augmentation/container/augment.py",
+          "kornia/augmentation/container/video.py",
+          "kornia/augmentation/container/patch.py",
+          "kornia/augmentation/auto/rand_augment/rand_augment.py"
+        ]
+      },
+      {
+        "name": "Локальні ознаки та матчери (`kornia/feature`)",
+        "role": "Об'єднують класичні та deep-learning детектори/дескриптори й геометричні/нейромережеві матчери точок.",
+        "files": [
+          "kornia/feature/siftdesc.py",
+          "kornia/feature/disk/disk.py",
+          "kornia/feature/aliked/aliked.py",
+          "kornia/feature/xfeat.py",
+          "kornia/feature/dedode/dedode.py",
+          "kornia/feature/loftr/loftr.py",
+          "kornia/feature/lightglue.py",
+          "kornia/feature/adalam/adalam.py"
+        ]
+      },
+      {
+        "name": "Моделі зору, ONNX, трекінг і профайлер",
+        "role": "Інкапсулюють готові архітектури сегментації/детекції/глибини, інференс і композицію ONNX, планарний трекінг та профілювання.",
+        "files": [
+          "kornia/models/sam/model.py",
+          "kornia/models/rt_detr/model.py",
+          "kornia/models/depth_estimation/depth_anything.py",
+          "kornia/onnx/sequential.py",
+          "kornia/tracking/planar_tracker.py",
+          "kornia/profiler/model_profiler.py"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Зображення або батчі завантажуються через Rust-модуль `kornia_rs` (`kornia.io`) чи PIL у тензори PyTorch `(B, C, H, W)` безпосередньо на CPU, CUDA або Apple MPS.",
+      "Конвеєри `AugmentationSequential` і батчові оператори `geometry`/`filters`/`color`/`enhance` виконують перетворення з індивідуальними по-семпловими параметрами без host-синхронізацій і зі збереженням градієнтів.",
+      "Модулі `kornia.feature` (DISK, ALIKED, XFeat, LoFTR, LightGlue) і геометричні солвери (`find_fundamental`, `find_essential`, `solve_pnp_dlt`, `RANSAC`, `So3`/`Se3`) оцінюють відповідності, пози камер і 3D-глибину.",
+      "Оператори та моделі компілюються через `torch.compile`, оцінюються функціями втрат/метриками (`SSIM`, `PSNR`, `Dice`) або поєднуються в єдиний граф експорту через `ONNXSequential`."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "pyproject.toml",
+      "role": "Конфігурація пакета, опційних extras (`onnx`, `image`, `profiler`, `sd`), правил Ruff, покриття і маркерів Pytest"
+    },
+    {
+      "path": "README.md",
+      "role": "Опис сценаріїв використання, таблиця можливостей, підтримка CUDA/half-precision, бенчмарки та швидкий старт"
+    },
+    {
+      "path": "kornia/__init__.py",
+      "role": "Коренева ініціалізація бібліотеки та експорт ключових модулів"
+    },
+    {
+      "path": "kornia/config.py",
+      "role": "Глобальні налаштування `kornia_config`, кешу завантажень і режимів лінивого встановлення опційних пакетів"
+    },
+    {
+      "path": "kornia/geometry/ransac.py",
+      "role": "Батчовий диференційно-орієнтований оцінювач `RANSAC` для гомографії, фундаментальної й есенціальної матриць"
+    },
+    {
+      "path": "kornia/geometry/liegroup/se3.py",
+      "role": "Диференційована група жорстких перетворень у 3D-просторі `Se3`"
+    },
+    {
+      "path": "kornia/augmentation/container/augment.py",
+      "role": "Головний контейнер `AugmentationSequential` для синхронізованої та зворотної аугментації"
+    },
+    {
+      "path": "kornia/feature/lightglue.py",
+      "role": "Порт нейромережевого матчера локальних ознак LightGlue на PyTorch"
+    },
+    {
+      "path": "kornia/models/sam/model.py",
+      "role": "Реалізація моделі сегментації Segment Anything (SAM) в екосистемі Kornia"
+    },
+    {
+      "path": "kornia/onnx/sequential.py",
+      "role": "Конвеєр об'єднання та експорту послідовності ONNX-операторів і моделей з Hugging Face"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python",
+      "PyTorch (>=2.5.1)",
+      "kornia_rs (Rust)",
+      "NumPy",
+      "CUDA / Apple MPS",
+      "torch.compile",
+      "ONNX / ONNX Runtime / ONNXScript",
+      "Diffusers & Transformers (опційно)",
+      "Sphinx & Pytest"
+    ],
+    "runtimes": [
+      "Python >=3.11"
+    ],
+    "packageManagers": [
+      "pip",
+      "Pixi",
+      "uv",
+      "Hatchling"
+    ],
+    "services": [
+      "Hugging Face Hub (ONNX-моделі та оператори hf://)",
+      "PyTorch Hub (кеш ваг моделей)",
+      "Read the Docs"
+    ],
+    "envVars": [
+      {
+        "name": "KORNIA_INSTALLATION_MODE",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "TORCH_HOME",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "KORNIA_TEST_DEVICE",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "KORNIA_TEST_DTYPE",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

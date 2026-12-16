@@ -1,0 +1,331 @@
+{
+  "slug": "googlechrome-modern-web-guidance",
+  "repo": {
+    "fullName": "GoogleChrome/modern-web-guidance",
+    "owner": "GoogleChrome",
+    "name": "modern-web-guidance",
+    "url": "https://github.com/GoogleChrome/modern-web-guidance",
+    "homepage": "https://goo.gle/modern-web-guidance",
+    "description": "Keep your coding agent up to date with the latest web best practices",
+    "language": null,
+    "license": "Apache-2.0",
+    "stars": 30770,
+    "topics": [],
+    "defaultBranch": "main",
+    "commit": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
+    "pushedAt": "2026-12-14T14:55:30Z",
+    "analyzedAt": "2026-12-15T16:10:00.000Z"
+  },
+  "summary": {
+    "headline": "Кураторський набір Agent Skills (`modern-web-guidance` і `chrome-extensions`) від команд Chrome, Edge, Firefox та MDN із 217 гайдами по 284 можливостях веб-платформи, Baseline-сумісністю й локальним CLI-пошуком",
+    "overview": "Modern Web Guidance спрямовує coding-агентів від застарілих JS-бібліотек і патернів до нативних сучасних API веб-платформи, Built-in AI, WebMCP та Manifest V3 для Chrome-розширень. Компактний скіл запускає офлайн CLI-пошук (`search` / `retrieve` / `legacy-scan`) на базі локальних ембедінгів і BM25 із перевіркою підтримки Baseline та відкалібрований на Playwright E2E-евалах (+35–43pp приросту точності).",
+    "category": "AI агенти",
+    "subcategory": "Скіли веб-платформи для AI-агентів",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Фронтенд- і фулстек-розробники, які працюють із coding-агентами (Antigravity, Claude Code, Codex, Cursor, Copilot CLI) над UI, CSS та клієнтським JS",
+      "Команди, що модернізують наявні веб-кодові бази до нативних Baseline API без важких поліфілів",
+      "Розробники Chrome-розширень на Manifest V3, яким потрібні перевірені практики API та чеклісти Chrome Web Store"
+    ],
+    "tags": [
+      "agent-skills",
+      "web-platform",
+      "baseline",
+      "css",
+      "html",
+      "performance",
+      "accessibility",
+      "built-in-ai",
+      "webmcp",
+      "chrome-extensions",
+      "cli"
+    ]
+  },
+  "features": [
+    {
+      "name": "Токен-ефективний скіл `modern-web-guidance` і 217 гайдів по 284 можливостях веб-платформи",
+      "summary": "Компактний ~205-токенний скіл відкриває доступ до 17 доменних категорій гайдів, що охоплюють 284 сучасні веб-фічі та 212 прикладних сценаріїв розробки.",
+      "howItWorks": "Замість перевантаження системного промпта скіл містить чіткі тригери й настанови пошуку 2–5 словесними запитами, повертаючи у контекст стислі патерни для CSS & Layout (150 фіч: `:has()`, `subgrid`, Container Queries, Anchor Positioning, `interpolate-size`, OKLCH), HTML & DOM (39 фіч: Popover API, `<dialog closedby>`, кастомний `<select>`) та UI-поведінок (View Transitions, Scroll-driven Animations).",
+      "files": [
+        "skills/modern-web-guidance/SKILL.md",
+        "skills/modern-web-guidance/guides/css/css-layout.md",
+        "skills/modern-web-guidance/guides/css/style-parent-with-has.md",
+        "skills/modern-web-guidance/guides/css/animate-to-intrinsic-sizes.md",
+        "skills/modern-web-guidance/guides/forms/forms.md",
+        "skills/modern-web-guidance/guides/ui-components/dialog.md",
+        "skills/modern-web-guidance/guides/ui-components/navigation-drawer.md",
+        "skills/modern-web-guidance/guides/ui-behaviors/scrollytelling.md"
+      ],
+      "highlights": [
+        "17 тематичних категорій, 284 сучасні фічі (150 CSS, 39 HTML/DOM, 95 JS/API) і 212 практичних гайдів",
+        "Токен-ефективний формат: найпоширеніші банальні поради видалено за результатами евалів",
+        "Окремі інструкції адаптації ванільного HTML/CSS/JS у React, Angular і Vue"
+      ]
+    },
+    {
+      "name": "Продуктивність (CWV/INP), доступність, безпека та Web Components",
+      "summary": "Спеціалізовані гайди оптимізують Core Web Vitals, екранну доступність, сучасну автентифікацію, інкапсуляцію компонентів та обчислення на WebAssembly.",
+      "howItWorks": "Матеріали охоплюють діагностику INP і Long Animation Frames, розбиття довгих задач через `scheduler.yield()`, `content-visibility`, Speculation Rules і `fetchLater()`, синхронізацію `aria-invalid` із `:user-invalid`, `ariaNotify()`, Passkeys, Sanitizer API, Trusted Types, Declarative Shadow DOM, Form-Associated Custom Elements та компіляцію C/C++ у Wasm.",
+      "files": [
+        "skills/modern-web-guidance/guides/performance/performance.md",
+        "skills/modern-web-guidance/guides/performance/identify-inp-causes.md",
+        "skills/modern-web-guidance/guides/performance/schedule-tasks-by-priority.md",
+        "skills/modern-web-guidance/guides/accessibility/accessibility.md",
+        "skills/modern-web-guidance/guides/security/passkey-authentication.md",
+        "skills/modern-web-guidance/guides/html/web-components.md",
+        "skills/modern-web-guidance/guides/wasm/cpp-on-the-web.md"
+      ],
+      "highlights": [
+        "Профілювання та оптимізація INP, пріоритизація завантажень і `scheduler.yield()`",
+        "Доступність помилок валідації, системне масштабування тексту і екранні сповіщення",
+        "Passkeys, ізоляція DOM/Shadow DOM і гайд із C/C++ на WebAssembly через Emscripten"
+      ]
+    },
+    {
+      "name": "Вбудований AI у браузері (Built-in AI) та клієнтський WebMCP",
+      "summary": "Гайди учать агентів інтегрувати локальні браузерні AI-моделі та експонувати клієнтську функціональність сторінки як інструменти WebMCP.",
+      "howItWorks": "Розділ `built-in-ai` описує локальні API `LanguageModel` (Prompt API зі структурованим JSON і стримінгом), `Summarizer`, `Translator` та `LanguageDetector`. Розділ `webmcp` документує клієнтський `document.modelContext.registerTool()` (без бекенд-серверів/SSE), декларативні форми `toolname`/`tooldescription`, очищення через `AbortSignal` та обгортки для React/Angular/Vue.",
+      "files": [
+        "skills/modern-web-guidance/guides/built-in-ai/prompt-api.md",
+        "skills/modern-web-guidance/guides/built-in-ai/translator.md",
+        "skills/modern-web-guidance/guides/webmcp/webmcp.md",
+        "skills/modern-web-guidance/guides/webmcp/agentic-forms.md"
+      ],
+      "highlights": [
+        "Локальний інференс у браузері через Prompt API, Translator, Summarizer та LanguageDetector",
+        "Чітке розмежування клієнтського WebMCP (лише Tools у вкладці HTTPS) і серверного MCP",
+        "Обов'язкові фреймворк-адаптери (`use-webmcp-tool`, `@angular/core`, `@vueuse/core`) і `AbortSignal`"
+      ]
+    },
+    {
+      "name": "Скіл `chrome-extensions` для Manifest V3 і публікації в Chrome Web Store",
+      "summary": "Окремий ~175-токенний скіл і 23 довідники запобігають найтиповішим помилкам при створенні розширень MV3 і підготовці їх до рев'ю в Chrome Web Store.",
+      "howItWorks": "Документація фіксує 15+ обов'язкових правил MV3: ефемерність service worker і збереження стану в `chrome.storage` / `chrome.alarms`, виконання коду виключно в sandboxed iframes через CSP, активація Side Panel (`openPanelOnActionClick`), обмеження `chrome.offscreen` і `activeTab`, підтримка `LanguageModel.params()`, а також шаблони політики приватності й чекліст модерації.",
+      "files": [
+        "skills/chrome-extensions/SKILL.md",
+        "skills/chrome-extensions/references/extensions/service-worker.md",
+        "skills/chrome-extensions/references/extensions/side-panel.md",
+        "skills/chrome-extensions/references/extensions/csp-sandbox.md",
+        "skills/chrome-extensions/references/extensions/declarative-net-request.md",
+        "skills/chrome-extensions/references/webstore/review-checklist.md"
+      ],
+      "highlights": [
+        "19 довідників з Chrome Extensions API та 4 документи для Chrome Web Store",
+        "Запобігання типовим збоям (CSP, offscreen API limits, ephemeral SW, `activeTab` у side panel)",
+        "Підтримка вбудованого Prompt API у service worker, popup та side panel"
+      ]
+    },
+    {
+      "name": "Офлайн-пошук (embeddings + BM25), `legacy-scan`, Baseline-сумісність і політика `.mwgrc`",
+      "summary": "Zero-dependency npm CLI здійснює локальний семантичний пошук без API-ключів, сканує кодову базу на застарілі патерни й керує допуском експериментальних фіч через `.mwgrc`.",
+      "howItWorks": "Команди `search` і `retrieve` використовують вбудовану модель ембедінгів та BM25 (повністю офлайн через `npx --offline` після кешування). Інструмент `legacy-scan <path> --json` знаходить ~20% типових застарілих патернів із правилами фільтрації `keepWhen`/`dropWhen`. Підтримуються Baseline-політики (у т.ч. через `AGENTS.md`/`CLAUDE.md`), розблокування Origin Trials / volatile features через `.mwgrc` і три способи вимкнення телеметрії (`--telemetry=false`, `.mwgrc`, `DISABLE_TELEMETRY=1`).",
+      "files": [
+        "README.md",
+        "skills/modern-web-guidance/SKILL.md",
+        "policies/modern-web-guidance.toml",
+        "package.json"
+      ],
+      "highlights": [
+        "Офлайн-пошук без API-ключів на локальних ембедінгах та BM25",
+        "Шлюзування Origin Trial і volatile-фіч до явної згоди в `.mwgrc`",
+        "Детекція застарілих веб-патернів через `legacy-scan` із перевіркою хибних спрацьовувань"
+      ]
+    },
+    {
+      "name": "Кросплатформна дистрибуція плагінів і калібровані E2E-евали агентів",
+      "summary": "Нативні маніфести забезпечують встановлення в десяток популярних агентних середовищ, а закритий контур Playwright-евалів підтверджує +35–43pp приросту якості коду.",
+      "howItWorks": "Проєкт встановлюється через `npx modern-web-guidance@latest install` (із вибором пакетів `--choose` та оновленням `update`) або через нативні плагіни/маркетплейси для Antigravity, Gemini CLI, Claude Code, Codex, Cursor, GitHub Copilot CLI, Grok Build CLI, Kimi Code, Pi, VS Code та Vercel `npx skills`. Кожен гайд проходить калібрування на реальних задачах (229 завдань, ~1900–2025 перевірок Playwright).",
+      "files": [
+        "plugin.json",
+        "gemini-extension.json",
+        ".claude-plugin/plugin.json",
+        ".claude-plugin/marketplace.json",
+        ".codex-plugin/plugin.json",
+        ".cursor-plugin/plugin.json",
+        ".github/plugin/plugin.json",
+        ".agents/plugins/marketplace.json",
+        ".grok-plugin/marketplace.json",
+        "kimi.plugin.json"
+      ],
+      "highlights": [
+        "Готові конфігурації плагінів для 10+ AI-платформ і редакторів",
+        "Виміряний приріст у Playwright E2E-евалах: від +35pp до +43pp проти безскілового режиму",
+        "Автоматичне калібрування грейдерів на золотих рішеннях і базових застосунках"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Репозиторій організовано як дистрибуційний пакет скілів і документації: два модульні скіли (`skills/modern-web-guidance` із 217 markdown-гайдами у 17 доменах та `skills/chrome-extensions` із 23 довідниками MV3/Web Store), політика виклику оболонки (`policies/modern-web-guidance.toml`) та набір маніфестів плагінів/маркетплейсів для різних агентних клієнтів, що працюють у парі з zero-dependency npm CLI з репозиторію `GoogleChrome/modern-web-guidance-src`.",
+    "entryPoints": [
+      {
+        "path": "package.json",
+        "role": "Кореневий маніфест npm/VS Code/Pi (`modern-web-guidance`) із прив'язкою `chatSkills`, CLI-бінарника та версії Node >=22"
+      },
+      {
+        "path": "skills/modern-web-guidance/SKILL.md",
+        "role": "Основний промпт і протокол виклику (`search` → `retrieve` / `legacy-scan`) для веб-розробки"
+      },
+      {
+        "path": "skills/chrome-extensions/SKILL.md",
+        "role": "Скіл із 15 обов'язковими правилами Manifest V3 і маршрутизацією до довідників API та Web Store"
+      },
+      {
+        "path": "plugin.json",
+        "role": "Універсальний маніфест агентного плагіна (`agent-plugins.org`) з метаданими й ліцензією"
+      },
+      {
+        "path": "gemini-extension.json",
+        "role": "Конфігурація розширення для Gemini CLI та екосистеми Google"
+      }
+    ],
+    "components": [
+      {
+        "name": "Скіл і корпус гайдів веб-платформи (`skills/modern-web-guidance`)",
+        "role": "Описує тригери активації та зберігає markdown-гайди з CSS, HTML, форм, доступності, продуктивності, безпеки й UI-компонентів.",
+        "files": [
+          "skills/modern-web-guidance/SKILL.md",
+          "skills/modern-web-guidance/guides/css/css-layout.md",
+          "skills/modern-web-guidance/guides/forms/forms.md",
+          "skills/modern-web-guidance/guides/performance/performance.md",
+          "skills/modern-web-guidance/guides/accessibility/accessibility.md",
+          "skills/modern-web-guidance/guides/ui-components/dialog.md"
+        ]
+      },
+      {
+        "name": "Гайди Built-in AI, WebMCP, безпеки та WebAssembly",
+        "role": "Документують новітні браузерні API штучного інтелекту, клієнтські інструменти для агентів WebMCP, Passkeys та Wasm.",
+        "files": [
+          "skills/modern-web-guidance/guides/built-in-ai/prompt-api.md",
+          "skills/modern-web-guidance/guides/built-in-ai/translator.md",
+          "skills/modern-web-guidance/guides/webmcp/webmcp.md",
+          "skills/modern-web-guidance/guides/webmcp/agentic-forms.md",
+          "skills/modern-web-guidance/guides/security/passkey-authentication.md",
+          "skills/modern-web-guidance/guides/wasm/cpp-on-the-web.md"
+        ]
+      },
+      {
+        "name": "Скіл і довідники Chrome Extensions MV3 (`skills/chrome-extensions`)",
+        "role": "Містять правила безпеки/архітектури Manifest V3, приклади Chrome API та матеріали для проходження рев'ю Chrome Web Store.",
+        "files": [
+          "skills/chrome-extensions/SKILL.md",
+          "skills/chrome-extensions/references/extensions/service-worker.md",
+          "skills/chrome-extensions/references/extensions/side-panel.md",
+          "skills/chrome-extensions/references/extensions/csp-sandbox.md",
+          "skills/chrome-extensions/references/extensions/declarative-net-request.md",
+          "skills/chrome-extensions/references/webstore/review-checklist.md"
+        ]
+      },
+      {
+        "name": "Мультиплатформні маніфести плагінів і маркетплейсів",
+        "role": "Забезпечують виявлення та автооновлення скілів у Claude Code, Codex, Cursor, Copilot CLI, Antigravity, Gemini CLI, Grok, Kimi й Pi.",
+        "files": [
+          "package.json",
+          "plugin.json",
+          "gemini-extension.json",
+          ".claude-plugin/plugin.json",
+          ".claude-plugin/marketplace.json",
+          ".codex-plugin/plugin.json",
+          ".cursor-plugin/plugin.json",
+          ".github/plugin/plugin.json",
+          ".agents/plugins/marketplace.json",
+          ".grok-plugin/marketplace.json",
+          "kimi.plugin.json"
+        ]
+      },
+      {
+        "name": "Політика виконання та документація евалів",
+        "role": "Регламентує запит підтвердження в режимі планування для shell-команд `modern-web` та публікує методологію E2E-оцінювання.",
+        "files": [
+          "policies/modern-web-guidance.toml",
+          "README.md"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Агент активує скіл `modern-web-guidance` (або `chrome-extensions`) на старті будь-якої задачі з HTML/CSS/клієнтського JS чи розширень Chrome, до написання коду.",
+      "Агент виконує `npx modern-web-guidance@latest search \"<query>\"`, після чого локальний zero-dependency CLI знаходить релевантні гайди через вбудовані ембедінги та BM25 без зовнішніх API.",
+      "За командою `retrieve \"<id>\"` у контекст завантажуються конкретні патерни, відомі підводні камені, дані сумісності Baseline і мінімальні фолбеки (з урахуванням опцій `.mwgrc`).",
+      "При модернізації наявного проєкту команда `legacy-scan <path> --json` виявляє застарілі шаблони, відсіває хибні спрацьовування за рубрикою `keepWhen`/`dropWhen`, оновлює код за гайдами та повторно сканує файли."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Повний каталог 284 фіч, 212 сценаріїв, інструкції встановлення для 10+ платформ, `.mwgrc` і таблиця Playwright-евалів"
+    },
+    {
+      "path": "package.json",
+      "role": "Опис npm-пакета `modern-web-guidance`, залежності `node >=22.0.0`, VS Code `chatSkills` і команди CLI"
+    },
+    {
+      "path": "skills/modern-web-guidance/SKILL.md",
+      "role": "Головний файл скілу з інструкціями пошуку, отримання гайдів і правилами адаптації під фреймворки та Baseline"
+    },
+    {
+      "path": "skills/chrome-extensions/SKILL.md",
+      "role": "Скіл розробки та публікації Chrome Extensions на Manifest V3 з 15 критичними правилами"
+    },
+    {
+      "path": "plugin.json",
+      "role": "Стандартний маніфест агентного плагіна з ліцензією та метаданими"
+    },
+    {
+      "path": "gemini-extension.json",
+      "role": "Маніфест розширення для Gemini CLI"
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "role": "Маніфест плагіна для Claude Code"
+    },
+    {
+      "path": "policies/modern-web-guidance.toml",
+      "role": "TOML-політика підтвердження shell-команд `modern-web` у режимі планування"
+    },
+    {
+      "path": "skills/modern-web-guidance/guides/webmcp/webmcp.md",
+      "role": "Керівництво з реалізації клієнтського WebMCP у браузерних застосунках для AI-агентів"
+    },
+    {
+      "path": "skills/modern-web-guidance/guides/ui-components/navigation-drawer.md",
+      "role": "Показовий практичний гайд із реалізації сучасної навігаційної панелі засобами веб-платформи"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Agent Skills (SKILL.md)",
+      "Markdown Guides (CC-BY 4.0)",
+      "Node.js CLI (zero-dependency)",
+      "Local Embeddings + BM25",
+      "Web Platform / Baseline",
+      "HTML / CSS / Client-side JS",
+      "Chrome Extensions Manifest V3",
+      "WebMCP & Built-in AI",
+      "Playwright (E2E Eval Harness)"
+    ],
+    "runtimes": [
+      "Node.js >=22.0.0",
+      "VS Code ^1.90.0 (chatSkills)"
+    ],
+    "packageManagers": [
+      "npm (npx)",
+      "pnpm (pnpx)"
+    ],
+    "services": [
+      "npm registry (modern-web-guidance)",
+      "Агентні платформи (Antigravity, Claude Code, Codex, Cursor, Copilot CLI, Gemini CLI, Grok, Kimi, Pi)",
+      "Baseline / MDN / W3C / WHATWG"
+    ],
+    "envVars": [
+      {
+        "name": "DISABLE_TELEMETRY",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "NPM_CONFIG_CACHE",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

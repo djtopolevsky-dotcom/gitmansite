@@ -1,0 +1,378 @@
+{
+  "slug": "nandhakishorm-laya",
+  "repo": {
+    "fullName": "NandhaKishorM/laya",
+    "owner": "NandhaKishorM",
+    "name": "laya",
+    "url": "https://github.com/NandhaKishorM/laya",
+    "homepage": "https://huggingface.co/convaiinnovations/laya",
+    "description": "Non-autoregressive System 1 decision engine. Typed choice, score and yes/no decisions over any text in a single forward pass, in 100+ languages, with a router that picks the right checkpoint per request.",
+    "language": "Python",
+    "license": "Apache-2.0",
+    "stars": 36367,
+    "topics": [
+      "calibration",
+      "classification",
+      "decision-model",
+      "huggingface",
+      "jev",
+      "modernbert",
+      "multilingual",
+      "nlp",
+      "python",
+      "pytorch",
+      "routing",
+      "typed-decisions",
+      "zero-shot"
+    ],
+    "defaultBranch": "main",
+    "commit": "4f71f1ce525413573d9e3e83bbe7de76a05ae102",
+    "pushedAt": "2026-12-14T20:48:33Z",
+    "analyzedAt": "2026-12-15T16:35:00.000Z"
+  },
+  "summary": {
+    "headline": "Локальний неавторегресійний System 1 рушій прийняття рішень (Embedding Space) для AI-агентів: типізовані `choice`, `score` та `noul` за один forward pass із каліброваними ймовірностями, конформними множинами, `abstain`/`route` і підтримкою тексту, зображень, аудіо й відео",
+    "overview": "Laya поєднує швидкі ModernBERT-енкодери (`laya`, `laya-multilingual` на 100+ мовах, `laya-typed-decisions`) і фізико-орієнтований рушій `vegaml` (`laya.Agent(vegaml=True)` до 73 728 токенів, зображень, аудіо та відео з безградієнтним `fit`/`calibrate`). Розумний `Router` обирає оптимальний чекпоїнт на кожен запит, а екосистема включає HTTP-сервіс на FastAPI, MCP-сервер, інтеграції з агентними фреймворками й нативні ONNX SDK на Rust, TypeScript, Go, Java, C++ та .NET.",
+    "category": "AI агенти",
+    "subcategory": "System 1 рушій типізованих рішень і маршрутизації для AI-агентів",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "AI-інженери, яким потрібна детермінована, дешева та швидка маршрутизація, тріаж, модерація й захисні гейти (guardrails) із каліброваними ймовірностями замість повільної генерації LLM",
+      "ML- і platform-команди, що розгортають локальні мультимодальні рішення поверх тексту, довгих контрактів (73k токенів), зображень, аудіо й відео",
+      "Поліглотні бекенд-команди, які інтегрують System 1 рушій через FastAPI, MCP-сервер або нативні ONNX SDK на Python, Rust, TypeScript, Go, Java, C++ чи .NET"
+    ],
+    "tags": [
+      "decision-engine",
+      "system-1",
+      "routing",
+      "calibration",
+      "conformal-prediction",
+      "modernbert",
+      "vegaml",
+      "multimodal",
+      "onnx",
+      "mcp",
+      "python",
+      "pytorch"
+    ]
+  },
+  "features": [
+    {
+      "name": "Неавторегресійні типізовані рішення (`choice`, `score`, `noul`) за один forward pass",
+      "summary": "Детермінована класифікація, оцінка рівня та бінарні рішення без генерації тексту поверх коротких і 73k-токенних документів, зображень, аудіо й відео.",
+      "howItWorks": "`laya.Agent()` завантажує швидкий англійський ModernBERT-енкодер (~33–39.5 мс на T4), `laya-multilingual` (100+ мов, до 8192 токенів) або `laya-typed-decisions`. Режим `laya.Agent(vegaml=True)` підключає заморожений reader (0.8B–27B) і фізичну модель долин `vegaml` для контексту до 73 728 токенів, зображень (`laya[vision]`), аудіо (`laya[audio]`) та відео через ffmpeg, доповнюючи API Pydantic-схемами (`structured.py`) і CLI-пресетами.",
+      "files": [
+        "laya/agent.py",
+        "laya/vega.py",
+        "laya/video.py",
+        "laya/structured.py",
+        "laya/presets.py"
+      ],
+      "highlights": [
+        "Три типізовані примітиви: вибір варіанту (`choice`), ординальна оцінка (`score`) і так/ні (`noul`)",
+        "Один інтерфейс `predict(...)` для тексту, `image=`, `audio=` і `video=`",
+        "Контекст до 73 728 токенів цілком за один прохід у режимі `vegaml=True`"
+      ]
+    },
+    {
+      "name": "Калібровані ймовірності, конформні множини, `abstain`, `unbound` та `fit`/`calibrate` без градієнтів",
+      "summary": "Кожна відповідь супроводжується конформною множиною, прапорцем утримання та правилом маршрутизації `route` (`auto`/`review`), а адаптація під власні дані займає секунди без fine-tuning.",
+      "howItWorks": "Завдяки RLCD-тренуванню та калібруванню відповідь повертає `prediction_set` (при `alpha=0.10`), прапорці `abstain` і `unbound` (OOD) та надійне поле `route`. `agent.fit()` навчає компактні опуклі логістичні голови поверх заморожених ознак без зміни reader'а, а `calibrate()` налаштовує температуру, конформний поріг і лінію 95% Wilson-точності; у пакеті також вже постачається 19 готових каліброваних голів `laya.fitted` (1.4 МБ) і підтримка prediction hooks.",
+      "files": [
+        "laya/calibrate.py",
+        "laya/confidence.py",
+        "laya/fitted/__init__.py",
+        "laya/fitted/data/index.json",
+        "laya/hooks.py"
+      ],
+      "highlights": [
+        "Конформна гарантія покриття та безпечне відправлення сумнівних кейсів на рев'ю (`route: review`)",
+        "Безградієнтний `fit()` + `calibrate()` без катастрофічного забування й валідації нового чекпоїнта",
+        "19 вбудованих голів `laya.fitted` для 13 типових сценаріїв (тріаж, tool-calling, guardrails)"
+      ]
+    },
+    {
+      "name": "Автоматичний `Router` між швидкими енкодерами та Vega + Ed25519-політики",
+      "summary": "Маршрутизатор аналізує скрипт, мову, довжину тексту, модальність і наявність навчених голів, щоб направити простий запит на CPU-енкодер, а складний — на Vega.",
+      "howItWorks": "`Router` відправляє короткий англомовний текст без кастомних голів на швидкий ModernBERT-енкодер (у 5–10× швидше на CPU й на ~1.5 ГБ менше пам'яті), тоді як нелатинський/неанглійський текст, мультимодальність (image/audio/video), перевищення контексту, fitted heads та сценарії tool-calling / model-routing / ai-ops triage автоматично йдуть у `vegaml` (регулюється через `LAYA_VEGA_DEFAULT`). Модуль `policy.py` перевіряє Ed25519-підписи політик з Embedding Studio.",
+      "files": [
+        "laya/router.py",
+        "laya/lang.py",
+        "laya/policy.py",
+        "laya/evidence.py"
+      ],
+      "highlights": [
+        "Автоматичний вибір оптимальної моделі під кожен запит із поясненням у `out['routing']`",
+        "Примусове керування через `model='fast'` / `model='vega'` або змінну `LAYA_VEGA_DEFAULT`",
+        "Криптографічна перевірка підписаних Ed25519 політик рішень"
+      ]
+    },
+    {
+      "name": "Бекенди виконання: Eager, `torch.compile`, TileLang GPU та ONNX Runtime",
+      "summary": "Підключувані бекенди дають змогу запускати інференс через стандартний PyTorch, скомпільовані графи, GPU-ядра TileLang або легковагий ONNX Runtime.",
+      "howItWorks": "Папка `laya/backends/` абстрагує запуск моделей між `eager.py`, `compile.py` (з кешованою компіляцією `torch.compile`) і експериментальним `tilelang.py` (`laya[fast]`). Для виробничого запуску на CPU без важкого PyTorch-графа `onnx_agent.py` виконує експортовані моделі на ONNX Runtime (`laya[onnx]`).",
+      "files": [
+        "laya/backends/eager.py",
+        "laya/backends/compile.py",
+        "laya/backends/tilelang.py",
+        "laya/fast.py",
+        "laya/onnx_agent.py"
+      ],
+      "highlights": [
+        "Оптимізовані шляхи для CPU, CUDA (вкл. TileLang і torch.compile) та Apple MPS",
+        "Повна сумісність з ONNX Runtime для легкого edge/серверного деплою",
+        "Чисті бенчмарки затримки й пам'яті для RTX 4070, M-серії Apple та CPU"
+      ]
+    },
+    {
+      "name": "HTTP-сервер (`laya-serve`), MCP-сервер, CLI, тренування та евали",
+      "summary": "Готові сервери REST та MCP, утиліти командного рядка, модулі навчання/оцінювання та мультистейдж Docker-образ для продакшену.",
+      "howItWorks": "`laya/serve.py` підіймає FastAPI-сервіс із Jev-сумісним ендпоїнтом `POST /v1/systemone` та `GET /health`. `laya/mcp/server.py` надає stdio MCP-сервер (`laya-mcp-server`) для AI-агентів, а CLI-інструменти `laya`, `laya-evals` і `laya-train` доповнюються Docker-збіркою (`Dockerfile`) з опційним офлайн-передзавантаженням моделей через ModelScope.",
+      "files": [
+        "laya/serve.py",
+        "laya/mcp/server.py",
+        "laya/mcp/tools.py",
+        "laya/cli.py",
+        "laya/evals_cli.py",
+        "laya/train_cli.py",
+        "Dockerfile"
+      ],
+      "highlights": [
+        "Готовий Jev-сумісний HTTP API (`laya-serve`) та stdio MCP-сервер (`laya-mcp-server`)",
+        "Вбудовані CLI для інференсу, турнірів евалів (`laya-evals`) і донавчання (`laya-train`)",
+        "Docker-образ з підтримкою CPU, CUDA, DGX Spark і офлайн-кешуванням чекпоїнтів"
+      ]
+    },
+    {
+      "name": "Інтеграції з агентними фреймворками та кросмовні ONNX SDK (7 мов)",
+      "summary": "Нативні конектори до популярних оркестраторів LLM-агентів і паритетні клієнтські та ONNX SDK для Rust, TypeScript, Go, Java, C++, .NET та Python.",
+      "howItWorks": "Пакет `laya/integrations/` містить готові роутери й guardrails для LangChain/LangGraph, LlamaIndex, CrewAI та Agno. Паралельно в репозиторії підтримуються нативні ONNX-реалізації (`laya-rust`, `laya-ts`, `laya-go`, `laya-java`, `laya-cpp`, `laya-dotnet`), перевірені спільними golden-фікстурами, та легкий HTTP-клієнт `sdk/python`.",
+      "files": [
+        "laya/integrations/langchain.py",
+        "laya/integrations/llamaindex.py",
+        "laya/integrations/crewai.py",
+        "laya/integrations/agno.py",
+        "laya-rust/Cargo.toml",
+        "laya-ts/package.json",
+        "laya-go/agent/agent.go",
+        "laya-java/build.gradle.kts",
+        "laya-cpp/CMakeLists.txt",
+        "laya-dotnet/Laya.slnx",
+        "sdk/python/src/laya_client/client.py"
+      ],
+      "highlights": [
+        "Готова інтеграція з LangChain, LangGraph, LlamaIndex, CrewAI та Agno",
+        "Шість нативних ONNX SDK (Rust, TypeScript, Go, Java, C++, .NET) із кросмовною паритетністю",
+        "Окремий легкий Python HTTP-клієнт `laya_client` для віддалених сервісів"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Поліглотний монорепозиторій із центральним Python-пакетом `laya` (`laya/agent.py`, `laya/vega.py`, `laya/router.py`), що виконує типізовані схеми рішень через підключувані бекенди (`laya/backends/*`, `laya/onnx_agent.py`) та вбудовані калібровані голови (`laya/fitted/`). Поверх ядра побудовані HTTP-сервер (`laya/serve.py`), MCP-сервер (`laya/mcp/server.py`), CLI-інтерфейси (`laya/cli.py`) та адаптери агентних фреймворків (`laya/integrations/*`), а контракт ONNX дублюється шістьма нативними мовними SDK (`laya-rust`, `laya-ts`, `laya-go`, `laya-java`, `laya-cpp`, `laya-dotnet`) і HTTP-клієнтом `sdk/python`.",
+    "entryPoints": [
+      {
+        "path": "laya/__init__.py",
+        "role": "Публічний Python API бібліотеки (`Agent`, `Router`, пресети й калібрування)"
+      },
+      {
+        "path": "laya/cli.py",
+        "role": "Головний CLI `laya` для одноразових рішень, пакетного оброблення та роботи з пресетами"
+      },
+      {
+        "path": "laya/serve.py",
+        "role": "FastAPI HTTP-сервер `laya-serve` (`POST /v1/systemone`, `GET /health`)"
+      },
+      {
+        "path": "laya/mcp/server.py",
+        "role": "MCP stdio-сервер `laya-mcp-server` для підключення до AI-агентів"
+      },
+      {
+        "path": "laya/train_cli.py",
+        "role": "CLI-інструмент `laya-train` для навчання та адаптації чекпоїнтів"
+      },
+      {
+        "path": "laya/evals_cli.py",
+        "role": "CLI `laya-evals` для запуску оцінювань і турнірів моделей"
+      }
+    ],
+    "components": [
+      {
+        "name": "Ядро рішень, маршрутизація та Vega (`laya/agent.py`, `laya/vega.py`, `laya/router.py`)",
+        "role": "Керують життєвим циклом чекпоїнтів, мультимодальним препроцесингом (текст, фото, аудіо, відео), маршрутизацією запитів і типізованим виводом.",
+        "files": [
+          "laya/__init__.py",
+          "laya/agent.py",
+          "laya/vega.py",
+          "laya/router.py",
+          "laya/lang.py",
+          "laya/video.py",
+          "laya/structured.py"
+        ]
+      },
+      {
+        "name": "Калібрування, вбудовані голови, хуки та політики",
+        "role": "Забезпечують безградієнтне навчання `fit()`, температурне й конформне калібрування, вибір порогів `route`, хуки та Ed25519-верифікацію політик.",
+        "files": [
+          "laya/calibrate.py",
+          "laya/confidence.py",
+          "laya/fitted/__init__.py",
+          "laya/fitted/data/index.json",
+          "laya/hooks.py",
+          "laya/policy.py"
+        ]
+      },
+      {
+        "name": "Бекенди інференсу (PyTorch, `torch.compile`, TileLang, ONNX)",
+        "role": "Абстрагують виконання прямого проходу між eager PyTorch, компільованими графами, GPU-ядрами TileLang і ONNX Runtime.",
+        "files": [
+          "laya/backends/eager.py",
+          "laya/backends/compile.py",
+          "laya/backends/tilelang.py",
+          "laya/fast.py",
+          "laya/onnx_agent.py"
+        ]
+      },
+      {
+        "name": "Сервіси, CLI, навчання та бенчмаркінг",
+        "role": "Надають HTTP/MCP-ендпоїнти, термінальні команди, скрипти навчання/евалів і контейнеризацію Docker.",
+        "files": [
+          "laya/serve.py",
+          "laya/cli.py",
+          "laya/mcp/server.py",
+          "laya/mcp/tools.py",
+          "laya/train.py",
+          "laya/evals.py",
+          "Dockerfile"
+        ]
+      },
+      {
+        "name": "Інтеграції з агентними фреймворками (`laya/integrations`)",
+        "role": "Адаптують рушій рішень для роутингу запитів, делегування та перевірок у LangChain/LangGraph, LlamaIndex, CrewAI й Agno.",
+        "files": [
+          "laya/integrations/langchain.py",
+          "laya/integrations/llamaindex.py",
+          "laya/integrations/crewai.py",
+          "laya/integrations/agno.py"
+        ]
+      },
+      {
+        "name": "Кросмовні ONNX SDK та HTTP-клієнт",
+        "role": "Реалізують детермінований інференс та калібрування безпосередньо на Rust, TypeScript, Go, Java, C++, .NET та через HTTP-клієнт Python.",
+        "files": [
+          "laya-rust/Cargo.toml",
+          "laya-ts/package.json",
+          "laya-go/agent/agent.go",
+          "laya-java/build.gradle.kts",
+          "laya-cpp/CMakeLists.txt",
+          "laya-dotnet/Laya.slnx",
+          "sdk/python/src/laya_client/client.py"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Вхідний стан (`state` у вигляді тексту, зображення, аудіо або відео та схема типізованих запитань `choice`/`score`/`noul`) передається до `Router` або напряму в `laya.Agent` / `laya-serve` / `laya-mcp-server`.",
+      "`Router` аналізує мову, скрипт, довжину, модальність і наявність голів `laya.fitted`, спрямовуючи короткий англомовний текст у швидкий енкодер ModernBERT, а мультимодальні, багатомовні чи довгі (до 73k токенів) входи — у `vegaml`-рушій.",
+      "Обраний бекенд (PyTorch eager, `torch.compile`, TileLang або ONNX Runtime) виконує один неавторегресійний forward pass без генерації токенів, обчислюючи оцінки всіх варіантів.",
+      "Модуль калібрування (`calibrate.py` / `confidence.py`) застосовує температуру та конформну множину (`prediction_set`), формує прапорці `abstain` і `unbound` та визначає фінальне рішення маршрутизації `route` (`auto` або `review`)."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Повна документація архітектури Vega/ModernBERT, роутингу, мультимодальності, безградієнтного `fit`/`calibrate` і бенчмарків"
+    },
+    {
+      "path": "pyproject.toml",
+      "role": "Опис пакета `laya`, залежностей (`vegaml`, `torch`, `transformers`, `cryptography`), extras (`serve`, `mcp`, `onnx`, `vision`, `audio`, `fast`) і CLI-скриптів"
+    },
+    {
+      "path": "laya/agent.py",
+      "role": "Основний клас `Agent` для роботи з енкодерами ModernBERT та інтерфейсом до `vegaml`"
+    },
+    {
+      "path": "laya/vega.py",
+      "role": "Інтеграція фізико-орієнтованого рушія `vegaml` з підтримкою 73k токенів, фото/аудіо/відео та `fit`/`calibrate`"
+    },
+    {
+      "path": "laya/router.py",
+      "role": "Інтелектуальний маршрутизатор запитів між швидким енкодером, багатомовним чекпоїнтом та `vegaml`"
+    },
+    {
+      "path": "laya/calibrate.py",
+      "role": "Температурне та конформне калібрування ймовірностей і підбір порогів точності для `route`"
+    },
+    {
+      "path": "laya/serve.py",
+      "role": "FastAPI-сервіс `laya-serve` для обслуговування рішень через HTTP REST API"
+    },
+    {
+      "path": "laya/mcp/server.py",
+      "role": "Реалізація MCP-сервера для інтеграції типізованих рішень в агентні середовища"
+    },
+    {
+      "path": "laya/onnx_agent.py",
+      "role": "Агент виконання експортованих моделей на базі ONNX Runtime"
+    },
+    {
+      "path": "Dockerfile",
+      "role": "Багатоетапна збірка Docker-образу з `laya-serve` та опційним офлайн-завантаженням ваг з ModelScope"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python",
+      "PyTorch",
+      "Hugging Face Transformers",
+      "ModernBERT",
+      "vegaml",
+      "ONNX / ONNX Runtime",
+      "TileLang (GPU kernels)",
+      "FastAPI & Uvicorn",
+      "MCP (Model Context Protocol)",
+      "Pydantic & Cryptography (Ed25519)",
+      "Rust / TypeScript / Go / Java / C++ / .NET SDKs",
+      "Docker & Nix"
+    ],
+    "runtimes": [
+      "Python >=3.10",
+      "Docker (python:3.11-slim-trixie)"
+    ],
+    "packageManagers": [
+      "pip",
+      "uv",
+      "Cargo",
+      "npm",
+      "Go Modules",
+      "Gradle",
+      "CMake",
+      "dotnet"
+    ],
+    "services": [
+      "Hugging Face Hub (чекпоїнти convaiinnovations/laya, vega-U)",
+      "ModelScope (опційне офлайн-передзавантаження в Docker)",
+      "Агентні фреймворки (LangChain, LangGraph, LlamaIndex, CrewAI, Agno, MCP)"
+    ],
+    "envVars": [
+      {
+        "name": "LAYA_VEGA_DEFAULT",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "LAYA_DEVICE",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "HF_HOME",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "OMP_NUM_THREADS",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

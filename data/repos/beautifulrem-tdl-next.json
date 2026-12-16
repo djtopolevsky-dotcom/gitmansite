@@ -1,0 +1,385 @@
+{
+  "slug": "beautifulrem-tdl-next",
+  "repo": {
+    "fullName": "beautifulrem/tdl-next",
+    "owner": "beautifulrem",
+    "name": "tdl-next",
+    "url": "https://github.com/beautifulrem/tdl-next",
+    "homepage": "https://www.npmjs.com/package/tdl-next",
+    "description": "A fast, resumable Telegram downloader, uploader and exporter, written in Rust. Command-line tool and full-screen TUI.",
+    "language": "Rust",
+    "license": "AGPL-3.0",
+    "stars": 3007,
+    "topics": [
+      "cli",
+      "downloader",
+      "file-transfer",
+      "mtproto",
+      "ratatui",
+      "resumable-download",
+      "rust",
+      "tdl",
+      "telegram",
+      "telegram-downloader",
+      "telegram-export",
+      "telegram-uploader",
+      "tui",
+      "uploader"
+    ],
+    "defaultBranch": "main",
+    "commit": "303457c365225d0e65c897e9164728d0dc3961e9",
+    "pushedAt": "2026-12-15T07:58:23Z",
+    "analyzedAt": "2026-12-15T14:46:00Z"
+  },
+  "summary": {
+    "headline": "Rust-реалізація tdl (tdln, v0.2.1, Edition 2024, unsafe_code = \"forbid\") для швидких відновлюваних завантажень, аплоадів, пересилання, експорту та локального HTTP-стрімінгу медіа з Telegram через MTProto (grammers) із 6-екранним ratatui TUI.",
+    "overview": "beautifulrem/tdl-next побудований як 8-крейтовий Cargo-воркспейс без unsafe-коду і без OpenSSL (чистий rustls + grammers 0.12), де один headless-рушій обслуговує як скриптований CLI, так і повноекранний TUI. Кожен дата-центр Telegram отримує власний пул медіаз'єднань (1..=64 lanes), прогрес по 512 KiB чанках із CRC32 фіксується в SQLite WAL для миттєвого відновлення після збою, а ключі авторизації ізолюються в системному keychain або шифрованому сховищі Argon2id + ChaCha20-Poly1305. Інструмент співіснує поруч із Go tdl без спільних шляхів чи змінних (~/.tdl-next, TDLN_*).",
+    "category": "Відео",
+    "subcategory": "Швидкий Rust CLI/TUI завантажувач, аплоадер, експортер і HTTP-стрімер медіа Telegram",
+    "categoryKey": "video",
+    "audience": [
+      "Користувачі, які масово завантажують, експортують або стрімлять відео й медіа з Telegram",
+      "Інженери автоматизації, яким потрібний скриптований JSON/JSONL CLI з чіткими exit-кодами",
+      "Розробники AI-агентів (включений офіційний SKILL.md для керування tdln)"
+    ],
+    "tags": [
+      "telegram",
+      "downloader",
+      "rust",
+      "mtproto",
+      "ratatui",
+      "tui",
+      "streaming",
+      "cli"
+    ]
+  },
+  "features": [
+    {
+      "name": "Паралельний MTProto 2.0 транспорт із виділеними пулами на кожен DC (tdl-protocol)",
+      "summary": "Ізольовані пули медіаканалів для кожного дата-центру Telegram з підтримкою CDN-перевірки, Takeout, проксі та чанкової дисципліни.",
+      "howItWorks": "`crates/tdl-protocol` поверх `grammers` 0.12 розділяє керуючі RPC та файлові потоки: файлові чанки (до 512 KiB із вирівнюванням 4096 B у `chunk.rs`) орендують `1..=64` окремих TCP-з'єднань на кожен DC (`lanes.rs`, `media_pool.rs`) зі спільною картою блокувань ключів `DcLocks` (`dc_locks.rs`). Підтримуються перевірка RSA/SHA-256 при завантаженні з CDN (`cdn/client.rs`, `cdn/verify.rs`), автоматичне оновлення `file_reference` (`fileref.rs`), режим Takeout (`takeout.rs`), проксі SOCKS5/HTTP/HTTPS (`proxy/socks.rs`, `proxy/http_connect.rs`) та корекція часу SNTP (`ntp.rs`).",
+      "files": [
+        "crates/tdl-protocol/src/lanes.rs",
+        "crates/tdl-protocol/src/chunk.rs",
+        "crates/tdl-protocol/src/dc_locks.rs",
+        "crates/tdl-protocol/src/fileref.rs",
+        "crates/tdl-protocol/src/takeout.rs",
+        "crates/tdl-protocol/src/ntp.rs",
+        "crates/tdl-protocol/src/grammers_backend/media_pool.rs",
+        "crates/tdl-protocol/src/cdn/client.rs",
+        "crates/tdl-protocol/src/cdn/verify.rs",
+        "crates/tdl-protocol/src/proxy/socks.rs",
+        "crates/tdl-protocol/src/proxy/http_connect.rs"
+      ],
+      "highlights": [
+        "Верхні крейти не бачать типів `grammers-*` завдяки суворій інкапсуляції всередині `tdl-protocol`",
+        "Офіційно заборонено OpenSSL (`deny.toml`) — TLS працює на чистому Rust (`rustls` + `ring`)",
+        "Більше 10 MiB при вивантаженні автоматично перемикається на `upload.saveBigFilePart`"
+      ]
+    },
+    {
+      "name": "Адаптивний планувальник і краш-стійке відновлення в SQLite WAL (tdl-engine, tdl-storage)",
+      "summary": "Автоматичне балансування навантаження за RTT і FLOOD_WAIT із побітовим збереженням чанків та перевіркою цілісності CRC32.",
+      "howItWorks": "AIMD-контролер (`crates/tdl-engine/src/adaptive.rs`) динамічно підлаштовує конкурентність за EWMA RTT, `CooldownRegistry` відслідковує вікна `FLOOD_WAIT` і терпляче дочікується `FLOOD_PREMIUM_WAIT`. Усі записи стану йдуть через єдиний актор `crates/tdl-storage/src/writer/actor.rs` (`journal_mode = WAL`, `schema.sql`), а дані позиційно пишуться у `.tdln.<task-id>.part` (`disk/writer.rs`) з CRC32 для кожного чанка. При відновленні (`scheduler/resume.rs`, `reconcile.rs`) пошкоджені чанки перекачуються повторно, а аплоади звіряють SHA-256 дайджест частин (`scheduler/upload.rs`).",
+      "files": [
+        "crates/tdl-engine/src/engine.rs",
+        "crates/tdl-engine/src/adaptive.rs",
+        "crates/tdl-engine/src/disk/writer.rs",
+        "crates/tdl-engine/src/scheduler/download.rs",
+        "crates/tdl-engine/src/scheduler/resume.rs",
+        "crates/tdl-engine/src/scheduler/upload.rs",
+        "crates/tdl-storage/src/schema.sql",
+        "crates/tdl-storage/src/reconcile.rs",
+        "crates/tdl-storage/src/writer/actor.rs"
+      ],
+      "highlights": [
+        "Вбитий або перерваний процес докачує лише відсутні або пошкоджені 512 KiB діапазони",
+        "Одиночні блокування задач (`tdln.transfer.lock`) та атомарне перейменування після `fsync`",
+        "Унікальні `SafePath` перевірки виключають перезапис однакових цільових шляхів у батчах"
+      ]
+    },
+    {
+      "name": "Завантаження, аплоад, пересилання, експорт чатів і безпека шляхів (tdl-core, tdl-cli)",
+      "summary": "Повний набір команд `tdln` із фільтрацією за MIME/розміром, шаблонами імен файлів, імпортом Desktop `tdata` і зашифрованими бекапами.",
+      "howItWorks": "Команди CLI (`dl.rs`, `up.rs`, `forward.rs`, `chat.rs`, `backup.rs`, `doctor.rs`) дозволяють завантажувати окремі пости й альбоми (`--group`), експортувати історію чатів у JSON, фільтрувати медіа за MIME-префіксом або розміром, направляти файли у форум-топіки та переносити акаунти з Telegram Desktop (`crates/tdl-core/src/tdata/mod.rs`) чи через `.backup.tdln.enc` (`crates/tdl-storage/src/backup/mod.rs`). Модулі `path.rs` (`cap-std`) і `template.rs` гарантують, що згенеровані імена файлів не можуть вийти за межі цільової теки.",
+      "files": [
+        "crates/tdl-cli/src/main.rs",
+        "crates/tdl-cli/src/commands/dl.rs",
+        "crates/tdl-cli/src/commands/up.rs",
+        "crates/tdl-cli/src/commands/forward.rs",
+        "crates/tdl-cli/src/commands/chat.rs",
+        "crates/tdl-cli/src/commands/backup.rs",
+        "crates/tdl-cli/src/commands/doctor.rs",
+        "crates/tdl-core/src/path.rs",
+        "crates/tdl-core/src/template.rs",
+        "crates/tdl-core/src/links.rs",
+        "crates/tdl-core/src/tdata/mod.rs",
+        "crates/tdl-storage/src/backup/mod.rs"
+      ],
+      "highlights": [
+        "Мультиакаунтна ізоляція через простори імен `-n <namespace>`",
+        "Безпечний імпорт `tdata` без виходу за дозволені каталоги та захищений рендеринг шаблонів",
+        "Коректний облік CJK, emoji і ZWJ-ширин тексту через UAX #29 при виводі в термінал"
+      ]
+    },
+    {
+      "name": "Локальний HTTP/1.1 byte-range стрімінг без попереднього завантаження (tdl-serve)",
+      "summary": "Команда `tdln dl --serve` роздає медіа з Telegram на `127.0.0.1` з автентифікацією та перемоткою для mpv або VLC.",
+      "howItWorks": "Крейт `crates/tdl-serve` підіймає локальний сервер на `hyper` (`server.rs`), обмежений адресою `127.0.0.1` і Bearer-токеном (`auth.rs`) із білим списком дозволених файлів. Обробник діапазонів (`range.rs`) і потоку (`stream.rs`) реалізує однопотокову коалесценцію запитів до блоків із кешуванням (`cache.rs`), дозволяючи плеєрам миттєво перемотувати великі відеофайли без скачування цілком на диск.",
+      "files": [
+        "crates/tdl-serve/src/server.rs",
+        "crates/tdl-serve/src/range.rs",
+        "crates/tdl-serve/src/stream.rs",
+        "crates/tdl-serve/src/cache.rs",
+        "crates/tdl-serve/src/auth.rs"
+      ],
+      "highlights": [
+        "Працює напряму з `mpv`, `VLC` або будь-яким HTTP range-клієнтом",
+        "Захист від стороннього доступу (loopback-bind + обов'язковий токен + захист від IDOR)"
+      ]
+    },
+    {
+      "name": "6-екранний ratatui TUI, скриптований CLI та вбудований Agent Skill",
+      "summary": "Уніфіковане ядро живить інтерактивний термінальний інтерфейс на 6 вкладок, машиночитаний JSON/JSONL CLI та скіл для AI-агентів.",
+      "howItWorks": "Події шини `crates/tdl-engine/src/events.rs` передаються одночасно у компактний прогрес CLI (`--json` / `--jsonl` у `progress/jsonl.rs` із чіткими кодами виходу в `exit_code.rs`) та у 6 вкладок `crates/tdl-tui` (`chats.rs`, `transfers.rs`, `network.rs`, `accounts.rs`, `history.rs`, `queue.rs`) з гарячими клавішами `1`–`6`, `?` і підтримкою `NO_COLOR`. Для AI-агентів включено `skills/tdl-next/SKILL.md` з контрактом неінтерактивної автоматизації.",
+      "files": [
+        "crates/tdl-engine/src/events.rs",
+        "crates/tdl-cli/src/exit_code.rs",
+        "crates/tdl-cli/src/progress/jsonl.rs",
+        "crates/tdl-cli/src/commands/tui.rs",
+        "crates/tdl-tui/src/lib.rs",
+        "crates/tdl-tui/src/ui/chats.rs",
+        "crates/tdl-tui/src/ui/transfers.rs",
+        "crates/tdl-tui/src/ui/network.rs",
+        "crates/tdl-tui/src/ui/accounts.rs",
+        "crates/tdl-tui/src/ui/history.rs",
+        "crates/tdl-tui/src/ui/queue.rs",
+        "skills/tdl-next/SKILL.md"
+      ],
+      "highlights": [
+        "Єдина кнопка `d` у вкладці Chats миттєво ставить обрані медіа в чергу завантажень",
+        "Живий графік пропускної здатності, пулів з'єднань, стану проксі та БД у вкладці Network",
+        "Прозора автоматизація агентами без скрапінгу людиночитаного тексту"
+      ]
+    },
+    {
+      "name": "Захист секретів, офлайн mock-DC тестування та бенчмарки продуктивності",
+      "summary": "Повна ізоляція ключів сесії від SQLite, інтегрований симулятор Telegram DC для E2E-тестів і значне випередження Go `tdl`.",
+      "howItWorks": "`crates/tdl-storage/src/secrets/store.rs` і `vault.rs` тримають auth-ключі виключно в системному keyring або у файлі `vault.enc` (`Argon2id` + `ChaCha20-Poly1305` з `zeroize`). Крейт `crates/tdl-testkit` (`tdl_mock_dc.rs`) розгортає локальний mock MTProto-кластер з імітацією збоїв, проксі й SNTP для тестів `tier1`–`tier4` і бенчмарків (`benches/rust_baseline/run_benchmarks.py`), де `tdln` показав до 1.31 GiB/s при піку 23.5 MiB RSS та 309.5 мс проти 5 057.7 мс у Go `tdl` на пакеті з 50 дрібних файлів.",
+      "files": [
+        "crates/tdl-storage/src/secrets/store.rs",
+        "crates/tdl-storage/src/secrets/vault.rs",
+        "crates/tdl-testkit/src/bin/tdl_mock_dc.rs",
+        "benches/rust_baseline/run_benchmarks.py",
+        "docs/security.md",
+        "docs/benchmarks.md"
+      ],
+      "highlights": [
+        "Секрети сесії ніколи не зберігаються у відкритій БД SQLite",
+        "4-рівневий тестовий контур з емуляцією SIGKILL під час трансферів і збоїв мережі",
+        "Установка через shell/PowerShell з перевіркою SHA-256, Docker, Cargo або `npx tdl-next`"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Робочий простір Cargo складається з 8 шарів зі строгим напрямком залежностей зверху вниз: фронтенди `tdl-cli` (CLI), `tdl-tui` (Ratatui TUI) і `tdl-serve` (HTTP range-сервер) спілкуються з headless-ядром `tdl-engine`. Ядро покладається на `tdl-storage` (єдиний актор запису SQLite WAL + сховище секретів `Keyring`/`vault.enc`), чисті доменні типи `tdl-core` та транспортний рівень `tdl-protocol` поверх ізольованих `grammers-*` крейтів, а `tdl-testkit` надає офлайн-симулятор дата-центрів Telegram.",
+    "entryPoints": [
+      {
+        "path": "crates/tdl-cli/src/main.rs",
+        "role": "Головний вхід бінарника `tdln`: парсинг CLI-аргументів (clap), ініціалізація логування, запуск команд і виведення exit-кодів."
+      },
+      {
+        "path": "crates/tdl-tui/src/lib.rs",
+        "role": "Ініціалізація та цикл рендерингу 6-екранного термінального інтерфейсу на Ratatui."
+      },
+      {
+        "path": "crates/tdl-serve/src/server.rs",
+        "role": "Запуск loopback HTTP/1.1 range-сервера для локального стрімінгу медіа без повного завантаження."
+      },
+      {
+        "path": "npm/tdl-next/bin/tdln.js",
+        "role": "Node-обгортка для завантаження та виклику нативного бінарника `tdln` через `npm` або `npx tdl-next`."
+      }
+    ],
+    "components": [
+      {
+        "name": "Транспорт MTProto 2.0 (`crates/tdl-protocol`)",
+        "role": "Управління сесіями, виділені медіа-пули на кожен DC, CDN-верифікація, Takeout, проксі та синхронізація часу SNTP.",
+        "files": [
+          "crates/tdl-protocol/src/lanes.rs",
+          "crates/tdl-protocol/src/grammers_backend/media_pool.rs",
+          "crates/tdl-protocol/src/cdn/client.rs",
+          "crates/tdl-protocol/src/proxy/socks.rs"
+        ]
+      },
+      {
+        "name": "Домен і безпека шляхів (`crates/tdl-core`)",
+        "role": "Моделі станів трансферу, парсинг Telegram-посилань та експортів, рендерер безпечних шаблонів шляхів (`cap-std`) і читач Desktop `tdata`.",
+        "files": [
+          "crates/tdl-core/src/path.rs",
+          "crates/tdl-core/src/template.rs",
+          "crates/tdl-core/src/links.rs",
+          "crates/tdl-core/src/tdata/mod.rs"
+        ]
+      },
+      {
+        "name": "Сховище стану та секретів (`crates/tdl-storage`)",
+        "role": "Актор запису SQLite WAL, перевірка цілісності незавершених `.part`-файлів, бекапи й ізольоване сховище ключів (`Keyring`/`vault.enc`).",
+        "files": [
+          "crates/tdl-storage/src/schema.sql",
+          "crates/tdl-storage/src/writer/actor.rs",
+          "crates/tdl-storage/src/reconcile.rs",
+          "crates/tdl-storage/src/secrets/store.rs",
+          "crates/tdl-storage/src/secrets/vault.rs"
+        ]
+      },
+      {
+        "name": "Безголовий рушій трансферів (`crates/tdl-engine`)",
+        "role": "AIMD-планувальник чанків, лімітери швидкості та cooldowns, позиційний запис на диск, сервіси `dl`/`up`/`fwd`/`chat` і шина подій.",
+        "files": [
+          "crates/tdl-engine/src/engine.rs",
+          "crates/tdl-engine/src/adaptive.rs",
+          "crates/tdl-engine/src/disk/writer.rs",
+          "crates/tdl-engine/src/scheduler/download.rs",
+          "crates/tdl-engine/src/scheduler/upload.rs",
+          "crates/tdl-engine/src/events.rs"
+        ]
+      },
+      {
+        "name": "Фронтенди користувача і тестування (`tdl-cli`, `tdl-tui`, `tdl-serve`, `tdl-testkit`)",
+        "role": "CLI з JSON/JSONL, 6-вкладковий Ratatui TUI, HTTP range-стрімер, скіл для AI-агентів та офлайн симулятор дата-центрів.",
+        "files": [
+          "crates/tdl-cli/src/main.rs",
+          "crates/tdl-tui/src/lib.rs",
+          "crates/tdl-serve/src/server.rs",
+          "crates/tdl-testkit/src/bin/tdl_mock_dc.rs",
+          "skills/tdl-next/SKILL.md"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач або скрипт запускає `tdln` (`crates/tdl-cli/src/main.rs`), передаючи прапорці (`--json`, `--pool`, `--proxy`) або відкриваючи `tdln tui` (`crates/tdl-tui`).",
+      "2. Авторизація зчитується через `tdl-storage` (`secrets/store.rs` / `vault.rs`), а сесія піднімається на `tdl-protocol` через `rustls` (опціонально через локальний проксі-міст).",
+      "3. Рушій `tdl-engine` (`scheduler/download.rs` / `upload.rs`) розбиває файл на 512 KiB чанки, орендує паралельні TCP-канали на потрібному DC з `MediaLanePool` і динамічно регулює швидкість через AIMD (`adaptive.rs`).",
+      "4. Завантажені чанки пишуться у `.tdln.<task-id>.part` (`disk/writer.rs`), а бітова карта з CRC32 фіксується через актор SQLite WAL (`writer/actor.rs`); при повторі після збою `scheduler/resume.rs` добирає лише пропущені діапазони.",
+      "5. Шина `EngineEvent` (`events.rs`) транслює стан у CLI-прогрес або TUI, а при запуску `--serve` (`crates/tdl-serve`) чанки віддаються напряму через loopback HTTP/1.1 із byte-range кешем у плеєр.",
+      "6. По завершенні файл проходить перевірку `SafePath` і атомарно переміщується у фінальне ім'я за шаблоном (`tdl-core/src/template.rs`)."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Огляд проєкту, порівняння продуктивності з Go `tdl`, приклади команд, скріншоти TUI і варіанти інсталяції."
+    },
+    {
+      "path": "Cargo.toml",
+      "role": "Конфігурація 8-крейтового Cargo-воркспейсу, Edition 2024, `unsafe_code = \"forbid\"`, залежностей та профілів збірки."
+    },
+    {
+      "path": "docs/architecture.md",
+      "role": "Архітектурний документ: граф залежностей крейтів, інваріанти headless-ядра, механіка пулів, WAL і перевірок CRC32."
+    },
+    {
+      "path": "docs/adr/0001-protocol-backend.md",
+      "role": "ADR-рішення щодо вибору та інкапсуляції MTProto-бібліотеки `grammers`."
+    },
+    {
+      "path": "docs/security.md",
+      "role": "Модель безпеки сховища облікових даних, валідації шляхів і захисту локального HTTP-сервера."
+    },
+    {
+      "path": "deny.toml",
+      "role": "Контроль залежностей і ліцензій у CI, включаючи жорстку заборону OpenSSL."
+    },
+    {
+      "path": "crates/tdl-cli/src/main.rs",
+      "role": "Головна точка входу CLI-бінарника `tdln`."
+    },
+    {
+      "path": "crates/tdl-engine/src/engine.rs",
+      "role": "Ядро оркестрації трансферів, пулів, дискових операцій та життєвого циклу задач."
+    },
+    {
+      "path": "crates/tdl-storage/src/secrets/vault.rs",
+      "role": "Шифроване сховище секретів на базі `Argon2id` + `ChaCha20-Poly1305` як альтернатива системному keyring."
+    },
+    {
+      "path": "crates/tdl-serve/src/server.rs",
+      "role": "Loopback HTTP/1.1 стрімінговий сервер із підтримкою `Range`-запитів і Bearer-автентифікації."
+    },
+    {
+      "path": "skills/tdl-next/SKILL.md",
+      "role": "Офіційний Agent Skill для безпечної автоматизації `tdln` через AI-агентів."
+    },
+    {
+      "path": "Dockerfile",
+      "role": "Контейнерне розгортання `tdln` із підтримкою зовнішнього тому `/data` і змінної `TDLN_VAULT_PASSPHRASE`."
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Rust (Edition 2024, no unsafe)",
+      "grammers (MTProto 2.0)",
+      "Tokio",
+      "rustls / ring",
+      "Ratatui / Crossterm",
+      "Clap",
+      "Hyper (HTTP/1.1 range server)",
+      "SQLite (rusqlite WAL)",
+      "Argon2id / ChaCha20-Poly1305 / Keyring",
+      "cap-std",
+      "Docker / npm wrapper"
+    ],
+    "runtimes": [
+      "Rust >= 1.96 (нативний бінарник tdln)",
+      "Node.js (опціональна обгортка npx tdl-next)"
+    ],
+    "packageManagers": [
+      "Cargo",
+      "npm / pnpm / bun (для обгортки tdl-next)"
+    ],
+    "services": [
+      "Telegram MTProto Data Centers / CDN",
+      "OS Keychain або локальний шифрований vault.enc",
+      "SOCKS5 / HTTP / HTTPS проксі (опціонально)",
+      "mpv / VLC (споживачі локального HTTP-стріму --serve)"
+    ],
+    "envVars": [
+      {
+        "name": "TDLN_DATA_DIR",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "TDLN_NS",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "TDLN_VAULT_PASSPHRASE",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "TDLN_BACKUP_PASSPHRASE",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "TDLN_DISABLE_KEYRING",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "TDLN_PROXY",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "TDLN_DOWNLOAD_DIR",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

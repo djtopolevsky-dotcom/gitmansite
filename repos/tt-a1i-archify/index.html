@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>tt-a1i/archify — опис функцій і архітектури</title>
+  <meta name="description" content="Agent Skill (v3.3.5) і zero-dependency ESM-рендерер для Claude Code, Codex, Cursor, OpenCode, Copilot і DeepSeek Harness: перетворює ідеї, плани й кодові бази на 10 типів інтерактивних діаграм, односторінкові Explainer-відповіді, Architecture Diagnosis, Story-відео 1080p та PR-розбори." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="tt-a1i/archify — опис функцій і архітектури" />
+  <meta property="og:description" content="Agent Skill (v3.3.5) і zero-dependency ESM-рендерер для Claude Code, Codex, Cursor, OpenCode, Copilot і DeepSeek Harness: перетворює ідеї, плани й кодові бази на 10 типів інтерактивних діаграм, односторінкові Explainer-відповіді, Architecture Diagnosis, Story-відео 1080p та PR-розбори." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/tt-a1i-archify/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/tt-a1i-archify/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="tt-a1i/archify — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Agent Skill (v3.3.5) і zero-dependency ESM-рендерер для Claude Code, Codex, Cursor, OpenCode, Copilot і DeepSeek Harness: перетворює ідеї, плани й кодові бази на 10 типів інтерактивних діаграм, односторінкові Explainer-відповіді, Architecture Diagnosis, Story-відео 1080p та PR-розбори." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Agent Skill і zero-dependency рендерер інтерактивних діаграм (10 типів), односторінкових Explainer-відповідей, Architecture Diagnosis, Story-відео та PR-розборів</span></div>
+      <h1>tt-a1i/archify</h1>
+      <p class="lead">Agent Skill (v3.3.5) і zero-dependency ESM-рендерер для Claude Code, Codex, Cursor, OpenCode, Copilot і DeepSeek Harness: перетворює ідеї, плани й кодові бази на 10 типів інтерактивних діаграм, односторінкові Explainer-відповіді, Architecture Diagnosis, Story-відео 1080p та PR-розбори.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">JavaScript</span>
+        <span class="badge">Ліцензія: Apache-2.0</span>
+        <span class="badge">★ 110 692</span>
+        <span class="badge">Гілка: main @ 3383334</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/tt-a1i/archify" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://archify.si" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>tt-a1i/archify — це не універсальний графічний редактор чи тема для Mermaid, а контрактна агентна платформа перетворення технічного задуму на самодостатній інтерактивний HTML-артефакт. Агент описує схему у типізованому JSON IR, а вбудований CLI (`archify/bin/archify.mjs`) виконує атомарний конвеєр перевірки схеми, розмітки, маршрутів і зазорів, повертаючи структуровані repair receipts при помилках. Система містить 10 рендерерів діаграм, генератор Explainer-сторінок у 4 стилях, модуль статичного аналізу коду (`code-analysis` для JS/TS, Python, Java, Go, Rust, C/C++), режим керованих історій з експортом у 1080p/60fps WebM/MP4, Architecture Delta та компаньйон-скіл `archify-pr`.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники, архітектори та технічні лідери, що документують системи або розбирають незнайомі репозиторії</li>
+            <li>Користувачі AI coding-агентів (Claude Code, Codex, Cursor, OpenCode, Copilot, Devin, DeepSeek Harness), які хочуть отримувати візуальні схеми й Explainer-сторінки</li>
+            <li>Команди для автоматизації огляду Pull Request / Merge Request через візуальні diff-діаграми (`archify-pr`)</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#agent-skills</span><span class="tag">#architecture-diagram</span><span class="tag">#diagrams-as-code</span><span class="tag">#explainer</span><span class="tag">#code-analysis</span><span class="tag">#pr-review</span><span class="tag">#story-video</span><span class="tag">#claude-code</span><span class="tag">#cursor</span><span class="tag">#javascript</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">10 типів інтерактивних діаграм із типізованого JSON IR</h3>
+              </div>
+              <p>Строга типізована генерація інтерактивних схем замість вільного малювання: від архітектурних карт і sequence-діаграм до ERD, класів і waterfall-трейсів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Згідно з контрактом `archify/SKILL.md` та JSON-схемами у `archify/schemas/`, агент формує типізований JSON IR для одного з 10 типів (`Architecture`, `Workflow`, `Sequence`, `Data Flow`, `Lifecycle`, `ERD`, `Class`, `Tree`, `Timeline`, `Waterfall`). Архітектурні діаграми підтримують `layout.mode: &quot;auto&quot;` (`automatic-placement.mjs`) із фіксацією авторських координат, інтерактивне трасування маршрутів (`#route=`), досяжності (`#focus=...&amp;reach=upstream|downstream`) і ролей (`#lens=`), а також опційний профіль `deployment-ownership` і source-докази (`SRC n`) із прив&#39;язкою до коміту.</div>
+              <ul class="clean-list">
+                <li>Всі 10 типів компілюються в один офлайновий HTML-файл без серверних залежностей</li>
+                <li>Підтримка інспекції шляхів, легенди (`?`), пошуку вузлів (`/`) та експорту PNG / Route Share Card / Reach Share Card</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/SKILL.md" target="_blank" rel="noreferrer">archify/SKILL.md</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/renderers/architecture/render-architecture.mjs" target="_blank" rel="noreferrer">archify/renderers/architecture/render-architecture.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/renderers/architecture/automatic-placement.mjs" target="_blank" rel="noreferrer">archify/renderers/architecture/automatic-placement.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/renderers/workflow/render-workflow.mjs" target="_blank" rel="noreferrer">archify/renderers/workflow/render-workflow.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/renderers/sequence/render-sequence.mjs" target="_blank" rel="noreferrer">archify/renderers/sequence/render-sequence.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/renderers/erd/render-erd.mjs" target="_blank" rel="noreferrer">archify/renderers/erd/render-erd.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/schemas/architecture.schema.json" target="_blank" rel="noreferrer">archify/schemas/architecture.schema.json</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/schemas/common.schema.json" target="_blank" rel="noreferrer">archify/schemas/common.schema.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Односторінкові Explainer-відповіді у 4 стилях</h3>
+              </div>
+              <p>Структурована HTML-сторінка з висновком на початку, секціями під кожне запитання, таблицями, графіками та синхронізованими з текстом діаграмами.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Підсистема `archify/explainer/` (`parse.mjs`, `layout.mjs`, `render.mjs`, `validate.mjs`) приймає структуровану модель `explainer.schema.json`, поєднує текстові кроки з інтерактивними діаграмами (кроки підсвічують відповідні вузли схеми при читанні, а клік відкриває повний вьювер), додає пронумеровані джерела й сніпети коду з прив&#39;язкою до коміту та упаковує результат через `page-bundle.mjs` у файл із 4 стилями, темною/світлою темою та експортом довгого PNG/WebP/JPG чи PDF.</div>
+              <ul class="clean-list">
+                <li>Гнучкі режими пропозиції в чаті: `offer` (за замовчуванням), `on-demand`, `proactive` або `always-on`</li>
+                <li>Можливість точкового уточнення окремої панелі в подальшому запиті до агента</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/explainer/parse.mjs" target="_blank" rel="noreferrer">archify/explainer/parse.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/explainer/layout.mjs" target="_blank" rel="noreferrer">archify/explainer/layout.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/explainer/render.mjs" target="_blank" rel="noreferrer">archify/explainer/render.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/explainer/validate.mjs" target="_blank" rel="noreferrer">archify/explainer/validate.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/explainer/charts.mjs" target="_blank" rel="noreferrer">archify/explainer/charts.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/explainer/diagrams.mjs" target="_blank" rel="noreferrer">archify/explainer/diagrams.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/explainer/page-bundle.mjs" target="_blank" rel="noreferrer">archify/explainer/page-bundle.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/schemas/explainer.schema.json" target="_blank" rel="noreferrer">archify/schemas/explainer.schema.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Вбудований Architecture Diagnosis (статичний аналіз коду)</h3>
+              </div>
+              <p>Аналізатор залежностей, циклів, зв&#39;язності модулів і гарячих точок складності, що будує радіальну зоряну карту, 3D-модель та індикатори проблем на діаграмах.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль `archify/modules/code-analysis/` працює без додаткового встановлення зі скілу для JS/TS, Python, Java, Go, Rust, C і C++. Скрипти `analyze-run.mjs`, `drift.mjs` та `core/index.mjs` виявляють цикли залежностей, тісно зв&#39;язані модулі, порушення шарової архітектури та вузькі місця, пов&#39;язують кожну знахідку з рядками вихідного коду, формують офлайн HTML із 2D/3D Atlas-видами та підраховують кількість зауважень на вузлах архітектурної схеми.</div>
+              <ul class="clean-list">
+                <li>Окремі задачі виправлення (fix tasks), готові до передачі назад coding-агенту</li>
+                <li>Перевірка дрейфу архітектури (`verify-drift.mjs`) відносно фактичної структури репозиторію</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/modules/code-analysis/README.md" target="_blank" rel="noreferrer">archify/modules/code-analysis/README.md</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/modules/code-analysis/ARCHITECTURE.md" target="_blank" rel="noreferrer">archify/modules/code-analysis/ARCHITECTURE.md</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/modules/code-analysis/bin/analyze-run.mjs" target="_blank" rel="noreferrer">archify/modules/code-analysis/bin/analyze-run.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/modules/code-analysis/bin/drift.mjs" target="_blank" rel="noreferrer">archify/modules/code-analysis/bin/drift.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/modules/code-analysis/bin/serve.mjs" target="_blank" rel="noreferrer">archify/modules/code-analysis/bin/serve.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/modules/code-analysis/core/index.mjs" target="_blank" rel="noreferrer">archify/modules/code-analysis/core/index.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/modules/code-analysis/core/diagnostics.mjs" target="_blank" rel="noreferrer">archify/modules/code-analysis/core/diagnostics.mjs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Story-відео 1080p/60fps, Architecture Delta та PR/MR Walkthrough (`archify-pr`)</h3>
+              </div>
+              <p>Покрокові анімовані презентації з експортом у WebM/MP4, візуальне порівняння версій архітектури та автоматичний розбір змін у Pull/Merge Request.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль `archify/story/` (`cli.mjs`, `story-plan.mjs`, `choreography-plan.mjs`, `story-export.js`) додає до однієї або кількох діаграм керований сценарій із таймлайном і титрами та записує відео у 1080p / 60 fps. `archify/delta/architecture-delta.mjs` і команда `compare` візуалізують Before / Delta / After зміни, а супутній скіл `archify-pr` (`archify-pr/SKILL.md`, `archify/pr/attach.mjs`, `attach-gitlab.mjs`) маркує зміни прямо на схемі й прикріплює світлу/темну діаграми до PR/MR.</div>
+              <ul class="clean-list">
+                <li>Хореографія кількох діаграм на спільній сцені в одному відео чи інтерактивній сторінці</li>
+                <li>`archify-pr` тихо ігнорує дрібні правки (доки, lockfile) і спрацьовує лише для суттєвих архітектурних diff&#39;ів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/story/cli.mjs" target="_blank" rel="noreferrer">archify/story/cli.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/story/story-plan.mjs" target="_blank" rel="noreferrer">archify/story/story-plan.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/story/choreography-plan.mjs" target="_blank" rel="noreferrer">archify/story/choreography-plan.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/story/story-export.js" target="_blank" rel="noreferrer">archify/story/story-export.js</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/delta/architecture-delta.mjs" target="_blank" rel="noreferrer">archify/delta/architecture-delta.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify-pr/SKILL.md" target="_blank" rel="noreferrer">archify-pr/SKILL.md</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify-pr/bin/archify-pr.mjs" target="_blank" rel="noreferrer">archify-pr/bin/archify-pr.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/pr/attach.mjs" target="_blank" rel="noreferrer">archify/pr/attach.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/pr/attach-gitlab.mjs" target="_blank" rel="noreferrer">archify/pr/attach-gitlab.mjs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Атомарний конвеєр `validate -&gt; preview -&gt; deliver` і repair receipts</h3>
+              </div>
+              <p>Транзакційна доставка HTML-результату, де цільовий файл замінюється лише після проходження всіх перевірок геометрії, маршрутів і візуальної читабельності.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> CLI `archify/bin/archify.mjs` координує послідовність `validate` -&gt; `preview` -&gt; `deliver`. `validator.mjs` і `visual-check.mjs` перевіряють JSON-схему, SVG-розмітку, відсутність накладень тексту на стрілки та видають машиночитні коди правил із `supportedFixes` замість сирого стектрейсу. `preview.mjs` піднімає локальний loopback-перегляд, що зберігає останню валідну версію при збоях редагування, а `delivery-transaction.mjs` та `atomic-output.mjs` атомарно підміняють вихідний файл.</div>
+              <ul class="clean-list">
+                <li>Нуль тимчасового UI-стану в фінальних експортах і стабільна робота команди `guide` без зовнішніх залежностей</li>
+                <li>Фіксація провенансу та журналу доставки (`delivery-journal.mjs`, `delivery-provenance.mjs`)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/bin/archify.mjs" target="_blank" rel="noreferrer">archify/bin/archify.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/bin/cli/delivery-command.mjs" target="_blank" rel="noreferrer">archify/bin/cli/delivery-command.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/bin/cli/delivery-transaction.mjs" target="_blank" rel="noreferrer">archify/bin/cli/delivery-transaction.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/bin/cli/compare-command.mjs" target="_blank" rel="noreferrer">archify/bin/cli/compare-command.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/bin/preview.mjs" target="_blank" rel="noreferrer">archify/bin/preview.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/bin/visual-check.mjs" target="_blank" rel="noreferrer">archify/bin/visual-check.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/renderers/shared/atomic-output.mjs" target="_blank" rel="noreferrer">archify/renderers/shared/atomic-output.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/renderers/shared/validator.mjs" target="_blank" rel="noreferrer">archify/renderers/shared/validator.mjs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Портативний HTML-вьювер, локалізація та крос-агентні інтеграції</h3>
+              </div>
+              <p>Самодостатній офлайновий шаблон вьювера з перемикачем тем, багатомовністю UI і пакетами встановлення для провідних coding-агентів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Шаблон `archify/assets/template.html` вбудовує всю інтерактивну логіку, стилі, легенду, зум, Presentation Stage (`F`) та локалізацію UI (`archify/renderers/shared/i18n.mjs`, `archify/locales/manifest.json` для `en`, `zh-CN`, `zh-TW`, `es`, `ko`, `ar`, `ru` з можливістю перевизначення через `meta.translations`). Поширення підтримується через `npx skills`, `llms.txt`, інтеграцію `integrations/deepseek-harness/` (`@tt-a1i/archify-dsh`) та Hermes Agent.</div>
+              <ul class="clean-list">
+                <li>Миттєвий перегляд у будь-якому браузері без встановлення Archify</li>
+                <li>Підтримка фірмових іконок/бренд-марок (`brand-marks/catalog.json`) і прапорця вимкнення перевірки оновлень (`ARCHIFY_UPDATE_CHECK_DISABLED=1`)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/assets/template.html" target="_blank" rel="noreferrer">archify/assets/template.html</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/renderers/shared/i18n.mjs" target="_blank" rel="noreferrer">archify/renderers/shared/i18n.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/locales/manifest.json" target="_blank" rel="noreferrer">archify/locales/manifest.json</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/brand-marks/catalog.json" target="_blank" rel="noreferrer">archify/brand-marks/catalog.json</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/integrations/deepseek-harness/README.md" target="_blank" rel="noreferrer">integrations/deepseek-harness/README.md</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/integrations/deepseek-harness/lib/index.js" target="_blank" rel="noreferrer">integrations/deepseek-harness/lib/index.js</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/llms.txt" target="_blank" rel="noreferrer">llms.txt</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Zero-dependency модульна Node.js (ESM) система, спроєктована навколо стандартів Agent Skills: інструктивні документи `SKILL.md` спрямовують coding-агента на генерацію валідованого JSON IR згідно з JSON-схемами, після чого CLI-раннер виконує розкладку, роутинг, багаторівневу валідацію (схема, SVG-геометрія, зазори), рендеринг в автономний HTML/SVG та транзакційну доставку, доповнюючись окремими підмодулями `explainer`, `code-analysis`, `story`, `delta` та `pr`.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/SKILL.md" target="_blank" rel="noreferrer">archify/SKILL.md</a></td><td>Головна специфікація та правила виклику Agent Skill для генерації й перевірки діаграм і Explainer-сторінок</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/bin/archify.mjs" target="_blank" rel="noreferrer">archify/bin/archify.mjs</a></td><td>Універсальний CLI (`guide`, `validate`, `preview`, `deliver`, `compare`, `doctor`, `demo`) з zero-dependency виконанням</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify-pr/SKILL.md" target="_blank" rel="noreferrer">archify-pr/SKILL.md</a></td><td>Супутній Agent Skill для автоматичного візуального розбору суттєвих змін у Pull/Merge Request</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify-pr/bin/archify-pr.mjs" target="_blank" rel="noreferrer">archify-pr/bin/archify-pr.mjs</a></td><td>CLI-раннер генерації й прикріплення PR/MR-діаграм</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/modules/code-analysis/bin/analyze-run.mjs" target="_blank" rel="noreferrer">archify/modules/code-analysis/bin/analyze-run.mjs</a></td><td>Точка запуску модуля статичного аналізу Architecture Diagnosis</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/story/cli.mjs" target="_blank" rel="noreferrer">archify/story/cli.mjs</a></td><td>CLI-точка входу для побудови сценаріїв Story-режиму та відеоекспорту</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Diagram Renderers &amp; Layout Engine</strong>
+              <p style="margin-top:6px">Компіляція 10 типів діаграм (`architecture`, `workflow`, `sequence`, `dataflow`, `lifecycle`, `erd`, `class`, `tree`, `timeline`, `waterfall`) та авто-розміщення вузлів і маршрутів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/renderers/architecture/render-architecture.mjs" target="_blank" rel="noreferrer">archify/renderers/architecture/render-architecture.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/renderers/architecture/automatic-placement.mjs" target="_blank" rel="noreferrer">archify/renderers/architecture/automatic-placement.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/renderers/architecture/routing.mjs" target="_blank" rel="noreferrer">archify/renderers/architecture/routing.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/renderers/workflow/render-workflow.mjs" target="_blank" rel="noreferrer">archify/renderers/workflow/render-workflow.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/renderers/erd/render-erd.mjs" target="_blank" rel="noreferrer">archify/renderers/erd/render-erd.mjs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Validation &amp; Atomic Delivery Pipeline</strong>
+              <p style="margin-top:6px">Валідація JSON IR і SVG/HTML геометрії з формуванням repair receipts, loopback `preview` та атомарний запис</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/bin/cli/delivery-command.mjs" target="_blank" rel="noreferrer">archify/bin/cli/delivery-command.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/bin/cli/delivery-transaction.mjs" target="_blank" rel="noreferrer">archify/bin/cli/delivery-transaction.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/bin/visual-check.mjs" target="_blank" rel="noreferrer">archify/bin/visual-check.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/renderers/shared/validator.mjs" target="_blank" rel="noreferrer">archify/renderers/shared/validator.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/renderers/shared/atomic-output.mjs" target="_blank" rel="noreferrer">archify/renderers/shared/atomic-output.mjs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Explainer One-Page Generator</strong>
+              <p style="margin-top:6px">Побудова структурованих односторінкових відповідей із синхронізованими кроками, графіками та цитатами</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/explainer/parse.mjs" target="_blank" rel="noreferrer">archify/explainer/parse.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/explainer/layout.mjs" target="_blank" rel="noreferrer">archify/explainer/layout.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/explainer/render.mjs" target="_blank" rel="noreferrer">archify/explainer/render.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/explainer/page-bundle.mjs" target="_blank" rel="noreferrer">archify/explainer/page-bundle.mjs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Architecture Diagnosis (`code-analysis`)</strong>
+              <p style="margin-top:6px">Мультимовний статичний аналіз залежностей, циклів і складності кодових баз (JS/TS, Python, Java, Go, Rust, C/C++)</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/modules/code-analysis/core/index.mjs" target="_blank" rel="noreferrer">archify/modules/code-analysis/core/index.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/modules/code-analysis/core/diagnostics.mjs" target="_blank" rel="noreferrer">archify/modules/code-analysis/core/diagnostics.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/modules/code-analysis/bin/drift.mjs" target="_blank" rel="noreferrer">archify/modules/code-analysis/bin/drift.mjs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Story, Delta &amp; PR Walkthrough</strong>
+              <p style="margin-top:6px">Режими покрокової розповіді з 1080p відеоекспортом, порівняння версій архітектури та інтеграція з GitHub PR / GitLab MR</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/story/story-plan.mjs" target="_blank" rel="noreferrer">archify/story/story-plan.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/story/story-stage-html.mjs" target="_blank" rel="noreferrer">archify/story/story-stage-html.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/delta/architecture-delta.mjs" target="_blank" rel="noreferrer">archify/delta/architecture-delta.mjs</a><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/pr/attach.mjs" target="_blank" rel="noreferrer">archify/pr/attach.mjs</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач описує ідею, питання, PR або просить проаналізувати репозиторій; coding-агент за інструкціями `archify/SKILL.md` обирає тип візуалізації (`guide`) і генерує типізований JSON IR за схемою з `archify/schemas/`.</li>
+            <li>2. `archify/bin/archify.mjs validate` перевіряє JSON-схему, компонування та відсутність колізій, повертаючи машиночитні `diagnostics[]` і `supportedFixes` для локального виправлення (до двох раундів).</li>
+            <li>3. Обраний рендерер (`archify/renderers/*` або `archify/explainer/`) будує SVG/інтерактивні панелі та вбудовує їх у самодостатній шаблон `archify/assets/template.html` із локалізацією (`i18n.mjs`) і бренд-марками.</li>
+            <li>4. Якщо активовані `code-analysis`, `story` або `archify-pr`, конвеєр збагачує вузли лічильниками проблем і посиланнями на код, додає таймлайн сценарію чи позначає архітектурну дельту.</li>
+            <li>5. `delivery-transaction.mjs` перевіряє фінального кандидата у тимчасовій директорії й атомарно оновлює цільовий HTML-файл (залишаючи попередню валідну копію недоторканою у разі помилки).</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Повний опис можливостей Archify, типів діаграм, Explainer, Code Analysis, Story та способів встановлення</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/SKILL.md" target="_blank" rel="noreferrer">archify/SKILL.md</a></td><td>Основний playbook-контракт Agent Skill для роботи AI-агентів із діаграмами та сторінками</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/bin/archify.mjs" target="_blank" rel="noreferrer">archify/bin/archify.mjs</a></td><td>Головний CLI-інструмент валідації, локального прев&#39;ю, порівняння та атомарної доставки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/renderers/architecture/render-architecture.mjs" target="_blank" rel="noreferrer">archify/renderers/architecture/render-architecture.mjs</a></td><td>Рендерер архітектурних діаграм із підтримкою auto-layout, маршрутів та лінз</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/explainer/render.mjs" target="_blank" rel="noreferrer">archify/explainer/render.mjs</a></td><td>Рендерер односторінкових Explainer-відповідей у 4 візуальних стилях</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/modules/code-analysis/bin/analyze-run.mjs" target="_blank" rel="noreferrer">archify/modules/code-analysis/bin/analyze-run.mjs</a></td><td>CLI-раннер статичного аналізу Architecture Diagnosis</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/story/cli.mjs" target="_blank" rel="noreferrer">archify/story/cli.mjs</a></td><td>Інструмент створення керованих Story-презентацій і експорту відео</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify-pr/SKILL.md" target="_blank" rel="noreferrer">archify-pr/SKILL.md</a></td><td>Компаньйон-скіл для візуального огляду Pull/Merge Request</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/archify/assets/template.html" target="_blank" rel="noreferrer">archify/assets/template.html</a></td><td>Базовий автономний HTML-шаблон інтерактивного вьювера</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/tt-a1i/archify/blob/3383334ae2d443457af080e4f611e94c26cf12a6/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Скрипти тестування репозиторію (`test:core`, `test:generated`, `test:full`, `test:browser`) та dev-залежності</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">JavaScript (ESM)</span> <span class="badge badge-accent" style="margin:2px">Node.js</span> <span class="badge badge-accent" style="margin:2px">HTML/SVG</span> <span class="badge badge-accent" style="margin:2px">JSON Schema (Ajv)</span> <span class="badge badge-accent" style="margin:2px">pnpm Workspaces</span> <span class="badge badge-accent" style="margin:2px">Agent Skills</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js &gt;=18 (у CI тестовано 18, 20, 22, 24)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pnpm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Claude Code / Codex / Cursor / OpenCode / GitHub Copilot / Devin / DeepSeek Harness / Hermes Agent</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>ARCHIFY_UPDATE_CHECK_DISABLED</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>ARCHIFY_UPDATE_NOTICE_DISABLED</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: tt-a1i/archify (main @ 3383334)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

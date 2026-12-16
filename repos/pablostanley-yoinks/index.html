@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>pablostanley/yoinks — опис функцій і архітектури</title>
+  <meta name="description" content="Мінімалістичний повноекранний TUI-завантажувач відео та MP3 (React 19 + Ink 7 + TypeScript) з 1800+ сайтів поверх автоматично налаштованих `yt-dlp` та `ffmpeg-static` із підтримкою миші й клавіатури" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="pablostanley/yoinks — опис функцій і архітектури" />
+  <meta property="og:description" content="Мінімалістичний повноекранний TUI-завантажувач відео та MP3 (React 19 + Ink 7 + TypeScript) з 1800+ сайтів поверх автоматично налаштованих `yt-dlp` та `ffmpeg-static` із підтримкою миші й клавіатури" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/pablostanley-yoinks/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/pablostanley-yoinks/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="pablostanley/yoinks — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Мінімалістичний повноекранний TUI-завантажувач відео та MP3 (React 19 + Ink 7 + TypeScript) з 1800+ сайтів поверх автоматично налаштованих `yt-dlp` та `ffmpeg-static` із підтримкою миші й клавіатури" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="video">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Відео</span><span class="eyebrow" style="margin:0">Термінальний завантажувач відео (TUI / yt-dlp)</span></div>
+      <h1>pablostanley/yoinks</h1>
+      <p class="lead">Мінімалістичний повноекранний TUI-завантажувач відео та MP3 (React 19 + Ink 7 + TypeScript) з 1800+ сайтів поверх автоматично налаштованих `yt-dlp` та `ffmpeg-static` із підтримкою миші й клавіатури</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: yoink any video from your terminal. no shady ads.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 7 504</span>
+        <span class="badge">Гілка: main @ 6f03720</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/pablostanley/yoinks" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>yoinks запускається напряму через `npx yoinks` або глобальний npm-пакет на Node.js 18+ без потреби в Python, самостійно завантажує standalone-бінарник `yt-dlp` у `~/.yoinks/bin` та використовує `ffmpeg-static` як резервний варіант. Застосунок показує інтерактивний вибір роздільності MP4 або аудіо MP3 з оцінкою розміру й прогрес-баром, підтримує кліки мишею в терміналі через SGR hit-testing, підказку URL із буфера обміну, локальну історію та адаптивні теми, зберігаючи файли до `~/Downloads`.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники й користувачі термінала, яким потрібен швидкий спосіб без реклами й фейкових кнопок скачати відео або MP3 з 1800+ сайтів без запам&#39;ятовування прапорців `yt-dlp`</li>
+            <li>Користувачі macOS, Windows і Linux, які хочуть zero-config встановлення standalone `yt-dlp` + `ffmpeg` однією командою `npx yoinks` без Python</li>
+            <li>Інженери TUI на React/Ink, яким цікавий патерн SGR mouse hit-testing поверх перехоплених ANSI-кадрів та безпечне відновлення альтернативного буфера термінала</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#video-downloader</span><span class="tag">#yt-dlp</span><span class="tag">#ffmpeg</span><span class="tag">#tui</span><span class="tag">#ink</span><span class="tag">#react</span><span class="tag">#cli</span><span class="tag">#typescript</span><span class="tag">#nodejs</span><span class="tag">#terminal</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Повноекранний TUI на React 19 + Ink 7 зі збереженням буфера термінала</h3>
+              </div>
+              <p>Інтерфейс займає альтернативний екран термінала з адаптивним центруванням і гарантовано відновлює історію прокрутки (scrollback) при виході чи помилках.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `src/cli.tsx` перемикає термінал в альтернативний буфер (`\x1b[?1049h` / `\x1b[?1049l`) і вішає обробники відновлення на `exit`, `uncaughtException` та `unhandledRejection`. `App` реалізує скінченний автомат станів (`input` → `probing` → `picking` → `downloading` → `done`/`error`) із фіксованою шириною слотів метаданих, щоб макет не стрибав під час оновлення швидкості й ETA.</div>
+              <ul class="clean-list">
+                <li>Відновлення альтернативного буфера й вимкнення трекінгу миші навіть при аварійному завершенні</li>
+                <li>Фіксована ширина слотів швидкості/ETA без тремтіння інтерфейсу під час завантаження</li>
+                <li>Вивід шляху збереженого файлу (`✓ yoinked → ...`) у термінал після виходу з TUI</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/cli.tsx" target="_blank" rel="noreferrer">src/cli.tsx</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/app.tsx" target="_blank" rel="noreferrer">src/app.tsx</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/components/fullscreen.tsx" target="_blank" rel="noreferrer">src/components/fullscreen.tsx</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/components/panel.tsx" target="_blank" rel="noreferrer">src/components/panel.tsx</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/components/progress-bar.tsx" target="_blank" rel="noreferrer">src/components/progress-bar.tsx</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/components/shortcuts.tsx" target="_blank" rel="noreferrer">src/components/shortcuts.tsx</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/components/logo.tsx" target="_blank" rel="noreferrer">src/components/logo.tsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Нульова конфігурація `yt-dlp` і `ffmpeg` без Python</h3>
+              </div>
+              <p>Застосунок автоматично знаходить системні бінарники або самостійно завантажує standalone-випуск `yt-dlp` та використовує вбудований `ffmpeg-static`.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `ensureYtDlp()` перевіряє наявність `yt-dlp` у `PATH` або в `~/.yoinks/bin`, а за потреби завантажує відповідний платформі бінарник (`yt-dlp.exe`, `yt-dlp_macos`, `yt-dlp_linux`, `yt-dlp_linux_aarch64`) з GitHub Releases через Node Web Streams `pipeline`. Аналогічно `findFfmpeg()` шукає системний `ffmpeg` і підхоплює пакет `ffmpeg-static` як фолбек для склеювання потоків і видобування MP3.</div>
+              <ul class="clean-list">
+                <li>Не потребує Python чи системного пакетного менеджера для роботи `yt-dlp`</li>
+                <li>Підтримка Windows, macOS і Linux (x64 / arm64)</li>
+                <li>Вбудований фолбек `ffmpeg-static` для високих роздільностей та аудіо MP3</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/ytdlp.ts" target="_blank" rel="noreferrer">src/lib/ytdlp.ts</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/package.json" target="_blank" rel="noreferrer">package.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Швидкий аналіз форматів, оцінка розміру й кешування метаданих (`--load-info-json`)</h3>
+              </div>
+              <p>Попередній аналіз доступних роздільностей із пріоритизацією MP4/AVC та повторне використання JSON-метаданих при старті завантаження.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Неблокуючий `probe()` запускає `yt-dlp -J --no-playlist` і зберігає сирий JSON у `os.tmpdir()`, щоб `download()` міг передати `--load-info-json` без повторного парсингу сторінки. `buildChoices()` ранжує потоки (`mp4` + `avc`) до 8 роздільностей + `audio only · mp3` з оцінкою розміру, парсить кастомний шаблон прогресу `YOINK|...`, відстежує багаточастинні завантаження й фазу `[Merger]`/`[ExtractAudio]`, а також підтримує скасування через `AbortSignal`.</div>
+              <ul class="clean-list">
+                <li>Кешування JSON із `probe()` через `--load-info-json` для миттєвого старту завантаження</li>
+                <li>До 8 роздільностей MP4 з оцінкою розміру + найкраще аудіо в MP3</li>
+                <li>Коректне скасування процесів через `AbortSignal` і `SIGTERM` при виході</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/ytdlp.ts" target="_blank" rel="noreferrer">src/lib/ytdlp.ts</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/format.ts" target="_blank" rel="noreferrer">src/lib/format.ts</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/platforms.ts" target="_blank" rel="noreferrer">src/lib/platforms.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Підтримка кліків мишею в терміналі через SGR-трекінг і перехоплення кадрів</h3>
+              </div>
+              <p>Повна підтримка миші для кнопки `yoink`, списку форматів, підказок футера та логотипу попри відсутність координатного API в Ink.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `useMouseClick` вмикає SGR mouse mode (`\x1b[?1000h\x1b[?1006h`) і слухає натискання лівої кнопки, а `captureFrames()` проксує `process.stdout`, очищає ANSI-послідовності та зберігає останній кадр для hit-тестування координат (`clickTargetAt`, `findFrameRow`, `frameRowSpan`). Функція `stripMouseReports()` відфільтровує службові коди миші, щоб вони не потрапляли у поле вводу.</div>
+              <ul class="clean-list">
+                <li>Надійний клікабельний hit-testing за текстом кадру замість крихкої математики координат</li>
+                <li>Очищення витоків escape-послідовностей миші з текстового поля (`stripMouseReports`)</li>
+                <li>Підтримка як миші, так і клавіш `↑↓` / `j`/`k` / цифр / `esc` / `^c`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/use-mouse-click.ts" target="_blank" rel="noreferrer">src/lib/use-mouse-click.ts</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/click-map.ts" target="_blank" rel="noreferrer">src/lib/click-map.ts</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/components/framed-input.tsx" target="_blank" rel="noreferrer">src/components/framed-input.tsx</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/components/text-input.tsx" target="_blank" rel="noreferrer">src/components/text-input.tsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Автовизначення URL з буфера обміну, розпізнавання платформ та історія</h3>
+              </div>
+              <p>Миттєва підказка посилання з буфера обміну на старті, ідентифікація популярних відеосервісів і збереження історії завантажень.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Якщо CLI запущено без URL, `readClipboard()` читає однорядковий HTTP(S)-лінк (`pbpaste` на macOS, PowerShell `Get-Clipboard` на Windows, `wl-paste`/`xclip`/`xsel` на Linux) і пропонує вставити його натисканням `Tab`. `detectPlatform()` визначає YouTube, X/Twitter, Instagram, Threads, TikTok, Vimeo, Twitch, Reddit і Facebook, а `history.ts` зберігає останні 50 унікальних URL у `~/.config/yoinks/history.json`.</div>
+              <ul class="clean-list">
+                <li>Кросплатформне читання буфера обміну без зовнішніх нативних залежностей</li>
+                <li>Розпізнавання 9 ключових платформ і універсальна підтримка будь-якого сайту з `yt-dlp`</li>
+                <li>Дедуплікована локальна історія до 50 URL із відмовостійким записом</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/clipboard.ts" target="_blank" rel="noreferrer">src/lib/clipboard.ts</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/platforms.ts" target="_blank" rel="noreferrer">src/lib/platforms.ts</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/history.ts" target="_blank" rel="noreferrer">src/lib/history.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Адаптивні теми термінала (`auto` / `light` / `dark`) та CLI-аргументи</h3>
+              </div>
+              <p>Режим `auto` наслідує нативну палітру термінала без вгадування фону, а світлу й темну теми можна перемикати в реальному часі.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Тема `auto` залишає основні кольори `undefined`, покладаючись на стандартні ANSI-кольори термінала, а режими `light` і `dark` задають точні hex-палітри через `--theme &lt;mode&gt;`, клавішу `Ctrl+T` або клік у футері. Модуль `args.ts` валідує опції `-h`, `-v`, `--theme`, і код покрито модульними тестами через `tsx --test`.</div>
+              <ul class="clean-list">
+                <li>Розумна тема `auto`, що не ламає кастомні кольори термінала користувача</li>
+                <li>Перемикання `auto → light → dark` на льоту через `Ctrl+T` або мишкою</li>
+                <li>Швидкі модульні тести парсингу аргументів і панелей на вбудованому `node:test`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/theme.ts" target="_blank" rel="noreferrer">src/theme.ts</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/args.ts" target="_blank" rel="noreferrer">src/lib/args.ts</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/args.test.ts" target="_blank" rel="noreferrer">src/lib/args.test.ts</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/components/panel.test.ts" target="_blank" rel="noreferrer">src/components/panel.test.ts</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Компактний ESM-пакет на TypeScript, зібраний у єдиний бандл `dist/cli.js` за допомогою `tsup`. Точка входу `src/cli.tsx` розбирає CLI-аргументи, перевіряє буфер обміну, керує альтернативним екраном термінала та проксі-перехопленням кадрів `stdout`, монтуючи React 19 / Ink 7 застосунок `src/app.tsx`. Бібліотечні модулі в `src/lib/*` ізолюють взаємодію з `yt-dlp`/`ffmpeg`, ранжування форматів, hit-testing миші, буфер обміну та історію, а `src/components/*` і `src/theme.ts` відповідають за візуальний TUI.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/cli.tsx" target="_blank" rel="noreferrer">src/cli.tsx</a></td><td>CLI-точка входу: розбір прапорців, читання буфера обміну, налаштування альтернативного екрана та запуск Ink</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/app.tsx" target="_blank" rel="noreferrer">src/app.tsx</a></td><td>Кореневий компонент і скінченний автомат інтерфейсу (`input` → `probing` → `picking` → `downloading` → `done`/`error`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/ytdlp.ts" target="_blank" rel="noreferrer">src/lib/ytdlp.ts</a></td><td>Керування бінарниками `yt-dlp` / `ffmpeg`, витягування метаданих, побудова варіантів завантаження та запуск процесу</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>CLI-запуск, аргументи й керування терміналом</strong>
+              <p style="margin-top:6px">Обробляє параметри запуску, безпечний вхід/вихід з альтернативного буфера та систему тем.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/cli.tsx" target="_blank" rel="noreferrer">src/cli.tsx</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/args.ts" target="_blank" rel="noreferrer">src/lib/args.ts</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/theme.ts" target="_blank" rel="noreferrer">src/theme.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Інтерактивний стан TUI та Ink-компоненти</strong>
+              <p style="margin-top:6px">Малюють логотип, адаптивну рамку вводу, список форматів, прогрес-бар, гарячі клавіші й повноекранну верстку.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/app.tsx" target="_blank" rel="noreferrer">src/app.tsx</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/components/fullscreen.tsx" target="_blank" rel="noreferrer">src/components/fullscreen.tsx</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/components/panel.tsx" target="_blank" rel="noreferrer">src/components/panel.tsx</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/components/framed-input.tsx" target="_blank" rel="noreferrer">src/components/framed-input.tsx</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/components/text-input.tsx" target="_blank" rel="noreferrer">src/components/text-input.tsx</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/components/progress-bar.tsx" target="_blank" rel="noreferrer">src/components/progress-bar.tsx</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/components/shortcuts.tsx" target="_blank" rel="noreferrer">src/components/shortcuts.tsx</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/components/logo.tsx" target="_blank" rel="noreferrer">src/components/logo.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Рушій завантаження `yt-dlp` / `ffmpeg` та форматування</strong>
+              <p style="margin-top:6px">Завантажує standalone `yt-dlp`, досліджує доступні потоки, форматує розміри/ETA і визначає платформу за URL.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/ytdlp.ts" target="_blank" rel="noreferrer">src/lib/ytdlp.ts</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/format.ts" target="_blank" rel="noreferrer">src/lib/format.ts</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/platforms.ts" target="_blank" rel="noreferrer">src/lib/platforms.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Взаємодія мишею, буфер обміну та історія</strong>
+              <p style="margin-top:6px">Забезпечують SGR mouse hit-testing поверх буфера кадрів, читання URL з буфера обміну та збереження історії.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/use-mouse-click.ts" target="_blank" rel="noreferrer">src/lib/use-mouse-click.ts</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/click-map.ts" target="_blank" rel="noreferrer">src/lib/click-map.ts</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/clipboard.ts" target="_blank" rel="noreferrer">src/lib/clipboard.ts</a><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/history.ts" target="_blank" rel="noreferrer">src/lib/history.ts</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>`src/cli.tsx` розбирає аргументи (`parseArgs`), за відсутності URL зчитує буфер обміну (`readClipboard` + `isProbablyUrl`), переводить термінал в альтернативний екран і передає `captureFrames(process.stdout)` у `render(&lt;App /&gt;)`.</li>
+            <li>Після підтвердження URL `startProbe` визначає платформу (`detectPlatform`), перевіряє або завантажує `yt-dlp` у `~/.yoinks/bin` (`ensureYtDlp`) та виконує `yt-dlp -J`, зберігаючи JSON у тимчасовому файлі.</li>
+            <li>`buildChoices` формує до 8 MP4-роздільностей (з пріоритетом `mp4`/`avc` і оцінкою розміру) та опцію `audio only · mp3`; користувач обирає формат клавіатурою або мишкою (`useMouseClick` + `clickTargetAt`).</li>
+            <li>`download()` запускає `yt-dlp --load-info-json` із `ffmpeg`/`ffmpeg-static` та шаблоном прогресу `YOINK|...`, зберігає результат у `~/Downloads`, записує URL у `~/.config/yoinks/history.json`, а після закриття TUI виводить фінальний шлях до файлу.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Маніфест npm-пакета `yoinks`, залежностей (`ink`, `react`, `ffmpeg-static`, `tsup`) і бінарника `dist/cli.js`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Опис можливостей, швидкий старт через `npx yoinks`, керування мишею/клавіатурою та дорожня карта</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/cli.tsx" target="_blank" rel="noreferrer">src/cli.tsx</a></td><td>Точка входу CLI, буфер обміну, альтернативний екран і перехоплення stdout для hit-testing</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/app.tsx" target="_blank" rel="noreferrer">src/app.tsx</a></td><td>Головний React/Ink-інтерфейс із переходами фаз, прогрес-баром та обробкою клавіш і кліків</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/ytdlp.ts" target="_blank" rel="noreferrer">src/lib/ytdlp.ts</a></td><td>Обіртка над `yt-dlp` та `ffmpeg`: автозавантаження, пробінг форматів, оцінка розмірів і завантаження</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/click-map.ts" target="_blank" rel="noreferrer">src/lib/click-map.ts</a></td><td>Проксі захоплення кадрів `stdout` і алгоритм пошуку клікабельних елементів у терміналі</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/use-mouse-click.ts" target="_blank" rel="noreferrer">src/lib/use-mouse-click.ts</a></td><td>Хук увімкнення SGR-подій миші та фільтрації escape-послідовностей з вводу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/clipboard.ts" target="_blank" rel="noreferrer">src/lib/clipboard.ts</a></td><td>Кросплатформне читання URL із буфера обміну на macOS, Windows і Linux</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/lib/history.ts" target="_blank" rel="noreferrer">src/lib/history.ts</a></td><td>Збереження та читання історії останніх 50 посилань у `~/.config/yoinks/history.json`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pablostanley/yoinks/blob/6f03720813c22f907d3fb9ba98567f2169446b82/src/theme.ts" target="_blank" rel="noreferrer">src/theme.ts</a></td><td>Керування темами оформлення (`auto`, `light`, `dark`) і перемиканням палітри</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Node.js (ESM)</span> <span class="badge badge-accent" style="margin:2px">React 19</span> <span class="badge badge-accent" style="margin:2px">Ink 7 (TUI)</span> <span class="badge badge-accent" style="margin:2px">yt-dlp (standalone binary)</span> <span class="badge badge-accent" style="margin:2px">ffmpeg / ffmpeg-static</span> <span class="badge badge-accent" style="margin:2px">tsup</span> <span class="badge badge-accent" style="margin:2px">tsx (node:test)</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js &gt;=18</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm (npx)</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">GitHub Releases (автозавантаження бінарника yt-dlp)</span> <span class="badge badge-sky" style="margin:2px">1800+ відеоплатформ через yt-dlp (YouTube, X/Twitter, Instagram, Threads, TikTok, Vimeo, Twitch, Reddit, Facebook)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: pablostanley/yoinks (main @ 6f03720)</span>
+      <span>Останній коміт: 17 лип. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

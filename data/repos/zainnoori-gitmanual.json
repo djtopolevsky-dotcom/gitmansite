@@ -1,0 +1,362 @@
+{
+  "slug": "zainnoori-gitmanual",
+  "repo": {
+    "fullName": "zainnoori/gitmanual",
+    "owner": "zainnoori",
+    "name": "gitmanual",
+    "url": "https://github.com/zainnoori/gitmanual",
+    "homepage": "https://gitmanual.com",
+    "description": "Generate a step-by-step setup guide for a GitHub repository. Paste the repo URL into GitManual or change github.com to gitmanual.com in the URL.",
+    "language": "TypeScript",
+    "license": "MIT",
+    "stars": 345,
+    "topics": [],
+    "defaultBranch": "main",
+    "commit": "cf7ed3ea91758fcc0d842f19cacb73535920bdcc",
+    "pushedAt": "2026-12-15T13:16:32Z",
+    "analyzedAt": "2026-12-15T13:35:00Z"
+  },
+  "summary": {
+    "headline": "Вебплатформа на Next.js 16 / React 19, Chrome/Firefox-розширення (MV3), REST API та MCP-сервер: генерує покроковий гайд і скрипти встановлення (`setup.sh` / `setup.ps1`) для будь-якого GitHub-репозиторію заміною `github.com` на `gitmanual.com` без клонування коду.",
+    "overview": "zainnoori/gitmanual перетворює будь-який GitHub-репозиторій на зрозумілу інструкцію запуску під macOS, Windows або Linux до того, як розробник клонує проєкт. Замість повної передачі коду в LLM, рушій детерміновано вичитує через GitHub API ключові маніфести, версії рантаймів, Dockerfile, CI та `.env`-шаблони (`lib/pipeline.ts`, `lib/detect.ts`), перевіряє сумісність з ОС і процесором (`arm64`/`x64`) та будує виконувані скрипти `setup.sh` / `setup.ps1`. Платформа також включає Deep Inspection, AI-чат із Claude (`@anthropic-ai/sdk`), Streamable HTTP MCP-сервер (`app/mcp/route.ts`), JSON API `v1`, розширення браузера з бічною панеллю та кешування у SQLite / Turso (libSQL).",
+    "category": "UI / Веб",
+    "subcategory": "Вебзастосунок Next.js, Chrome/Firefox розширення, REST API та MCP-сервер для генерації покрокових інструкцій і скриптів встановлення GitHub-репозиторіїв",
+    "categoryKey": "ui-web",
+    "audience": [
+      "Розробники, які хочуть швидко оцінити вимоги репозиторію до ОС/CPU та отримати готові команди встановлення без клонування",
+      "Користувачі Claude Code, Cursor та інших MCP-клієнтів, які підключають `https://gitmanual.com/mcp` для точного сетапу репо",
+      "Мейнтейнери open-source проєктів, що додають у README інтерактивний бейдж `gitmanual.com/<owner>/<repo>/badge.svg`"
+    ],
+    "tags": [
+      "nextjs",
+      "typescript",
+      "setup-guide",
+      "github-api",
+      "mcp",
+      "chrome-extension",
+      "sqlite",
+      "turso",
+      "anthropic-sdk",
+      "developer-tools"
+    ]
+  },
+  "features": [
+    {
+      "name": "Детермінований аналізатор репозиторіїв через GitHub API без клонування",
+      "summary": "Читає лише маніфести, версійні піни, README, Docker/CI-конфіги й `.env`-файли через GitHub API, розкладаючи стек і вимоги за прозорими правилами.",
+      "howItWorks": "`lib/pipeline.ts` (`loadRepo` з версіонованою схемою `VERSION = 15`) через `lib/github.ts` отримує дерево файлів і завантажує селективні конфігураційні файли, оминаючи lockfile'и. `lib/detect.ts` визначає стеки, рантайми, пакетні менеджери, сервіси, змінні оточення та складність (`Easy`/`Moderate`/`Involved`), а `lib/hardware.ts`, `lib/os.ts`, `lib/platform.ts`, `lib/install.ts` і `lib/guides.ts` нормалізують команди та вимоги під macOS, Windows і Linux.",
+      "files": [
+        "lib/pipeline.ts",
+        "lib/detect.ts",
+        "lib/github.ts",
+        "lib/readme.ts",
+        "lib/os.ts",
+        "lib/hardware.ts",
+        "lib/platform.ts",
+        "lib/platforms.ts",
+        "lib/install.ts",
+        "lib/guides.ts"
+      ],
+      "highlights": [
+        "Жодного виконання чужого коду чи клонування репозиторію на сервер",
+        "Окреме правило виключень (`uninstall` та інструкції не для поточної ОС не потрапляють у кроки встановлення)"
+      ]
+    },
+    {
+      "name": "Веб-сторінки мануалів, перевірка пристрою та скрипти `setup.sh` / `setup.ps1`",
+      "summary": "Миттєве відкриття інструкції через заміну `github.com -> gitmanual.com`, вердикт сумісності (`Yes`/`Maybe`/`No`) та генерація безпечних скриптів.",
+      "howItWorks": "Динамічні маршрути App Router (`app/[owner]/[repo]/page.tsx` та `/[os]/page.tsx`) рендерять сторінку мануалу з бейджем сумісності (`badge.svg/route.ts`) й альтернативами (`alternatives`), якщо інструмент не підтримує поточну ОС (`lib/fit.ts`). `lib/script.ts` перетворює кроки на готовий `setup.sh` або `setup.ps1` (`app/[owner]/[repo]/setup/[file]/route.ts`), який зупиняється на першій помилці, пропускає вже встановлені утиліти (`PROVIDES` / `RUNTIME_BIN`) і виносить запуски серверів або заповнення плейсхолдерів у фінальні підказки.",
+      "files": [
+        "lib/script.ts",
+        "lib/manual.ts",
+        "lib/fit.ts",
+        "app/[owner]/[repo]/page.tsx",
+        "app/[owner]/[repo]/[os]/page.tsx",
+        "app/[owner]/[repo]/setup/[file]/route.ts",
+        "app/[owner]/[repo]/badge.svg/route.ts"
+      ],
+      "highlights": [
+        "Примусове відсіювання long-running серверних команд із автоскрипту встановлення",
+        "Рекомендації альтернативних open-source проєктів, якщо цільовий софт несумісний із вашою ОС"
+      ]
+    },
+    {
+      "name": "Streamable HTTP MCP-сервер і публічний JSON REST API (`v1` + OpenAPI)",
+      "summary": "Підключення AI-асистентів без логіну через `/mcp` та програмний доступ до мануалів, пошуку й добірок через REST API.",
+      "howItWorks": "`app/mcp/route.ts` реалізує безстановий Streamable HTTP MCP-сервер на базі `mcp-handler` і `zod` (маніфест у `server.json`) з інструментами `get_setup_manual`, `get_setup_script`, `search_repos` і `get_list` (підтримуючи `X-GitHub-Token` для приватних репо). Для розробників у `app/api/v1/` реалізовані ендпоїнти `manual`, `search`, `lists`, `alternatives` та специфікація `openapi.json`, захищені API-ключами (`lib/apikeys.ts`).",
+      "files": [
+        "app/mcp/route.ts",
+        "server.json",
+        "app/api/v1/manual/route.ts",
+        "app/api/v1/search/route.ts",
+        "app/api/v1/lists/route.ts",
+        "app/api/v1/alternatives/route.ts",
+        "app/api/v1/openapi.json/route.ts",
+        "lib/apikeys.ts",
+        "lib/catalog.ts"
+      ],
+      "highlights": [
+        "Пряме підключення у Claude Code: `claude mcp add --transport http gitmanual https://gitmanual.com/mcp`",
+        "Інтерактивна консоль розробника `/developers` з генерацією ключів і перевіркою запитів"
+      ]
+    },
+    {
+      "name": "Deep Inspection, AI-чат по файлах репо та приватні репозиторії",
+      "summary": "Поглиблений аудит проєкту (приховані кроки, ліцензійні ризики, вразливості, секрети), контекстний Claude-чат і тимчасова обробка приватних репо.",
+      "howItWorks": "Модуль `lib/inspection/` (`index.ts`, `collect.ts`, `rules.ts`, `setup.ts`, `ai.ts`) збирає розширену телеметрію репозиторію (OpenSSF Scorecard, релізи, вразливі залежності, зобов'язання ліцензії) і дозволяє Claude оскаржувати хибнопозитивні спрацювання з цитатами з файлів (`applyDisputes`). AI-чат (`lib/chat.ts`, `app/api/chat/route.ts`) відповідає лише за прочитаними файлами, а `app/api/private/route.ts` будує мануали для приватних репо у пам'яті без збереження в БД чи передачі в AI.",
+      "files": [
+        "lib/inspection/index.ts",
+        "lib/inspection/collect.ts",
+        "lib/inspection/rules.ts",
+        "lib/inspection/ai.ts",
+        "lib/inspection/setup.ts",
+        "lib/chat.ts",
+        "app/api/chat/route.ts",
+        "app/api/inspection/route.ts",
+        "app/api/private/route.ts",
+        "app/[owner]/[repo]/inspection/page.tsx"
+      ],
+      "highlights": [
+        "Спільне кешування Deep Inspection на 3 дні та прозоре розкриття недоступних джерел перевірки",
+        "Підтримка read-only GitHub Connect або власного токена для приватних репозиторіїв без збереження в каталозі"
+      ]
+    },
+    {
+      "name": "Розширення для браузера (Chrome / Edge / Brave / Firefox MV3)",
+      "summary": "Додає кнопки **Setup manual** та **Ask AI** прямо поруч із Star і Fork на сторінках GitHub із бічною панеллю асистента.",
+      "howItWorks": "Маніфест `extension/manifest.json` (MV3 v1.1.1) впроваджує `content.js` / `content.css` на `https://github.com/*`, додає кнопки швидкого переходу та відкриває `sidepanel.html` (`sidepanel.js`) через `sidePanel` (Chrome/Edge) або `sidebar_action` (Firefox). У бічній панелі GitManual AI Agent пояснює встановлення під поточну ОС і попереджає про потенційно небезпечні команди.",
+      "files": [
+        "extension/manifest.json",
+        "extension/content.js",
+        "extension/background.js",
+        "extension/sidepanel.html",
+        "extension/sidepanel.js",
+        "extension/README.md"
+      ],
+      "highlights": [
+        "Нуль збору зайвих даних (`data_collection_permissions: none` у Firefox-конфігурації)",
+        "Швидкий перехід до мануалу чи AI-помічника без копіювання URL вручну"
+      ]
+    },
+    {
+      "name": "SQLite / Turso персистентність, каталог `/shelf`, Pro/Stripe та адміністрування",
+      "summary": "Працює з локальним SQLite «з коробки» або розподіленим Turso (libSQL), містить полицю популярних репо, добірки, квоти й адмінку.",
+      "howItWorks": "`lib/db.ts` працює поверх `@libsql/client` із фоновим оновленням застарілого кешу (`CACHE_MS = 12h`, `after()`), `lib/limit.ts` і `lib/budget.ts` реалізують сольоване обмеження запитів (`LIMIT_SALT`) та добові бюджети AI/інспекцій. Сайт включає каталог `/shelf` із фільтрами, тематичні списки `/lists`, підписку Pro через Stripe (`lib/stripe.ts`, webhook), IndexNow, спонсорський кабінет та захищену адмін-панель `/admin`.",
+      "files": [
+        "lib/db.ts",
+        "lib/budget.ts",
+        "lib/limit.ts",
+        "lib/stripe.ts",
+        "app/shelf/page.tsx",
+        "app/lists/page.tsx",
+        "app/admin/page.tsx",
+        "docs/self-hosting.md"
+      ],
+      "highlights": [
+        "Zero-config self-hosting: достатньо Node.js 20.9+ та `npm run dev` із локальним SQLite",
+        "Фоновий підрахунок переглядів через `next/server` `after()` без затримки віддачі сторінки"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Повноцінний full-stack Next.js 16 (App Router) + React 19 застосунок на TypeScript. Центральний конвеєр (`lib/pipeline.ts`) отримує файли конфігурації через GitHub API, виконує детермінований rule-based розбір (`lib/detect.ts`), рендерить SSR-сторінки мануалів і генерує нативні скрипти (`setup.sh`/`setup.ps1`), використовуючи SQLite/Turso (`@libsql/client`) як кеш. Ті ж доменні модулі обслуговують JSON API `/api/v1/*`, Streamable HTTP MCP-сервер `/mcp`, AI-інспекцію (`lib/inspection/`) і браузерне розширення (`extension/`).",
+    "entryPoints": [
+      {
+        "path": "app/page.tsx",
+        "role": "Головна сторінка GitManual зі швидким аналізом URL репозиторію та навігацією"
+      },
+      {
+        "path": "app/[owner]/[repo]/page.tsx",
+        "role": "Сторінка згенерованого setup-мануалу для будь-якого GitHub `owner/repo`"
+      },
+      {
+        "path": "app/mcp/route.ts",
+        "role": "Streamable HTTP MCP-сервер для AI-агентів (`get_setup_manual`, `get_setup_script`, `search_repos`, `get_list`)"
+      },
+      {
+        "path": "app/api/v1/manual/route.ts",
+        "role": "Публічний REST API v1 ендпоїнт отримання структурованого мануалу"
+      },
+      {
+        "path": "app/api/analyze/route.ts",
+        "role": "Внутрішній API-маршрут запуску аналізу репозиторію з веб-інтерфейсу"
+      },
+      {
+        "path": "extension/manifest.json",
+        "role": "Точка входу MV3-розширення для Chrome/Edge/Firefox із кнопками на GitHub та бічною панеллю"
+      }
+    ],
+    "components": [
+      {
+        "name": "Rule-Based Repo Analyzer & Script Builder",
+        "role": "Селективне завантаження файлів із GitHub, детектор стеків/рантаймів/env і генератор `setup.sh`/`setup.ps1`",
+        "files": [
+          "lib/pipeline.ts",
+          "lib/detect.ts",
+          "lib/github.ts",
+          "lib/os.ts",
+          "lib/script.ts"
+        ]
+      },
+      {
+        "name": "Next.js App Router Pages & API",
+        "role": "SSR-сторінки мануалів, `/shelf`, `/lists`, `/developers`, адмін-панель `/admin` і публічний `v1` API",
+        "files": [
+          "app/[owner]/[repo]/page.tsx",
+          "app/[owner]/[repo]/setup/[file]/route.ts",
+          "app/api/v1/manual/route.ts",
+          "app/shelf/page.tsx",
+          "app/lists/page.tsx"
+        ]
+      },
+      {
+        "name": "MCP Server & Agent Surface",
+        "role": "Експорт інструментів мануалу, скриптів і пошуку в форматі Model Context Protocol",
+        "files": [
+          "app/mcp/route.ts",
+          "server.json",
+          "lib/lookup.ts",
+          "lib/manual.ts"
+        ]
+      },
+      {
+        "name": "Deep Inspection & AI Repo Chat",
+        "role": "Аудит ризиків, ліцензій, залежностей і секретів із Claude-перевіркою та діалогом по файлах репо",
+        "files": [
+          "lib/inspection/index.ts",
+          "lib/inspection/collect.ts",
+          "lib/inspection/rules.ts",
+          "lib/inspection/ai.ts",
+          "lib/chat.ts"
+        ]
+      },
+      {
+        "name": "Browser Extension & Persistence",
+        "role": "Кросбраузерне розширення для GitHub UI, клієнт Turso/SQLite, rate limits і Stripe-білінг",
+        "files": [
+          "extension/manifest.json",
+          "extension/content.js",
+          "extension/sidepanel.js",
+          "lib/db.ts",
+          "lib/limit.ts"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач відкриває `gitmanual.com/owner/repo`, клікає кнопку розширення на GitHub або викликає `/mcp` / `/api/v1/manual`.",
+      "2. `loadRepo()` у `lib/pipeline.ts` перевіряє кеш у SQLite/Turso (`lib/db.ts`); якщо копія відсутня або застаріла (`VERSION = 15`, `CACHE_MS = 12h`), читає дерево й конфіг-файли через GitHub API (`lib/github.ts`).",
+      "3. `lib/detect.ts` формує структурований `Analysis` (стеки, рантайми, envVars, кроки по ОС, складність, CPU), а `lib/fit.ts` і `lib/script.ts` обчислюють сумісність із пристроєм користувача та скрипт встановлення.",
+      "4. Для публічних репо результат зберігається в БД і за потреби збагачується коротким AI-описом (`lib/summary.ts`); для приватних репо (`app/api/private/route.ts`) дані віддаються напряму без запису в БД чи відправки в LLM.",
+      "5. Опційно користувач запускає `Deep Inspection` (`lib/inspection/`) або чат (`app/api/chat/route.ts`) поверх зібраних файлів, обмежених квотами `lib/budget.ts`."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "package.json",
+      "role": "Залежності Next.js 16, React 19, Anthropic SDK, `@libsql/client`, `@modelcontextprotocol/server`, Stripe і скрипти тестів/оцінювання"
+    },
+    {
+      "path": "README.md",
+      "role": "Документація концепції `github.com -> gitmanual.com`, розширення, MCP, API та self-hosting"
+    },
+    {
+      "path": "lib/pipeline.ts",
+      "role": "Головний конвеєр завантаження, кешування (`VERSION = 15`), фонового оновлення й обробки зниклих репо"
+    },
+    {
+      "path": "lib/detect.ts",
+      "role": "Rule-based детектор стеків, версій рантаймів, сервісів, env-змінних, команд README й кроків сетапу"
+    },
+    {
+      "path": "lib/script.ts",
+      "role": "Генератор безпечних `setup.sh` / `setup.ps1` із фільтрацією серверів, плейсхолдерів і вже встановлених програм"
+    },
+    {
+      "path": "app/mcp/route.ts",
+      "role": "Streamable HTTP MCP-сервер із 4 інструментами для AI-асистентів"
+    },
+    {
+      "path": "lib/inspection/index.ts",
+      "role": "Оркестратор Deep Inspection: збір фактів, правила ризиків і Claude-арбітраж спірних знахідок"
+    },
+    {
+      "path": "app/[owner]/[repo]/page.tsx",
+      "role": "Динамічна сторінка мануалу репозиторію на Next.js App Router"
+    },
+    {
+      "path": "extension/manifest.json",
+      "role": "MV3-маніфест розширення для Chrome, Edge, Brave і Firefox"
+    },
+    {
+      "path": "docs/self-hosting.md",
+      "role": "Інструкція розгортання з локальним SQLite або Turso та змінними оточення"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "SQLite / Turso (libSQL)",
+      "MCP (mcp-handler)",
+      "Zod",
+      "Anthropic SDK",
+      "Stripe",
+      "Chrome/Firefox Extension MV3"
+    ],
+    "runtimes": [
+      "Node.js >=20.9"
+    ],
+    "packageManagers": [
+      "npm"
+    ],
+    "services": [
+      "GitHub API",
+      "Turso / локальний SQLite",
+      "Anthropic Claude API (опційно для чату та Deep Inspection)",
+      "Stripe (опційно для Pro-підписок)"
+    ],
+    "envVars": [
+      {
+        "name": "NEXT_PUBLIC_SITE_URL",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "LIMIT_SALT",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "GITHUB_TOKEN",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "TURSO_DATABASE_URL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "TURSO_AUTH_TOKEN",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "ANTHROPIC_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "STRIPE_SECRET_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "SESSION_SECRET",
+        "secret": true,
+        "optional": true
+      }
+    ]
+  }
+}

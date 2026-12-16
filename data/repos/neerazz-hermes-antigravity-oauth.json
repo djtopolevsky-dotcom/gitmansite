@@ -1,0 +1,333 @@
+{
+  "slug": "neerazz-hermes-antigravity-oauth",
+  "repo": {
+    "fullName": "neerazz/hermes-antigravity-oauth",
+    "owner": "neerazz",
+    "name": "hermes-antigravity-oauth",
+    "url": "https://github.com/neerazz/hermes-antigravity-oauth",
+    "homepage": "https://www.npmjs.com/package/hermes-antigravity-oauth",
+    "description": "Google Antigravity sign-in for Hermes Agent: run Hermes on your Antigravity plan via the official agy CLI, with your SOUL.md as the persona. npx hermes-antigravity-oauth",
+    "language": "Python",
+    "license": "MIT",
+    "stars": 194,
+    "topics": [
+      "agy",
+      "antigravity",
+      "claude",
+      "gemini",
+      "gemini-cli",
+      "google-antigravity",
+      "hermes-agent",
+      "hermes-agent-plugin",
+      "hermes-plugin",
+      "model-provider",
+      "npx",
+      "oauth"
+    ],
+    "defaultBranch": "main",
+    "commit": "3196e6178c1a397c867818f52bc97c2e5b40496b",
+    "pushedAt": "2026-12-08T08:01:39Z",
+    "analyzedAt": "2026-12-15T14:38:00Z"
+  },
+  "summary": {
+    "headline": "Python-плагін (antigravity-oauth) і Node npx-інсталятор для Hermes Agent 0.21.0+, що запускає моделі Google Antigravity (Gemini 3.x, Claude 4.6, GPT-OSS) через офіційний agy CLI без API-ключа — із передачею SOUL.md, мостом нативних інструментів і трекінгом квот /usage.",
+    "overview": "neerazz/hermes-antigravity-oauth з'єднує цикл агента Hermes із локальним підпроцесом Google Antigravity CLI (`agy`): Hermes викликає OpenAI-подібний інтерфейс `chat.completions.create`, а Python-плагін транслює промпти та стрім-відповіді через `agy --output-format stream-json`, залишаючи OAuth-сесію й мережеві запити повністю на боці офіційного `agy` без читання чи розшифрування токена. Плагін передає персону `SOUL.md` і системні інструкції через файл правил `GEMINI.md`, перетворює перехоплені нативні інструменти `agy` на tool-call виклики Hermes, читає вікна квот `/usage` без витрачання ходу моделі та опціонально транслює live reasoning у TUI.",
+    "category": "AI агенти",
+    "subcategory": "Model-provider плагін для Hermes Agent із входом Google Antigravity OAuth через офіційний agy CLI",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Користувачі Hermes Agent, які хочуть запускати агента в межах плану Google Antigravity без окремих API-ключів",
+      "Розробники плагінів-провайдерів (`ProviderProfile`) для агентних харнесів",
+      "Інженери CLI-агентів, що досліджують IPC через `stream-json`, міст інструментів і ізоляцію підпроцесів"
+    ],
+    "tags": [
+      "hermes-agent",
+      "antigravity",
+      "agy",
+      "oauth",
+      "model-provider",
+      "python",
+      "npx",
+      "gemini"
+    ]
+  },
+  "features": [
+    {
+      "name": "Model-provider плагін antigravity-oauth і OpenAI-сумісний фасад поверх agy CLI",
+      "summary": "Реєструє провайдера в Hermes Agent 0.21.0+ із живим виявленням моделей, стрімінгом у форматі OpenAI та класифікацією помилок контексту для автостиснення.",
+      "howItWorks": "`__init__.py` реєструє `AntigravityOAuthProfile` (`antigravity-oauth`, аліаси `agy-oauth` та `google-antigravity`, `auth_type=\"external_process\"`, `base_url=\"agy://local\"`), `plugin.yaml` описує маніфест v2 (`requires_hermes: >=0.21.0`, `external_dependencies: agy`). `fetch_models()` викликає `agy models` і валідує таблицю `_parse_model_table` без кешу чи фіксованого каталогу; `AntigravityClient` (`client.py`) керує воркерами/підпроцесами `agy` через stdin/stream-json, `stream.py` перетворює потік у OpenAI-чанки, `models.py` керує прапорцем `reasoning_effort` для суфікс-вільних Gemini, а `_classify_antigravity_error()` запускає автостиснення Hermes при переповненні траєкторії чи збоях `agy`.",
+      "files": [
+        "__init__.py",
+        "plugin.yaml",
+        "client.py",
+        "stream.py",
+        "models.py"
+      ],
+      "highlights": [
+        "OpenAI-сумісний інтерфейс `chat.completions.create` поверх локального `agy` IPC без HTTP-проксі",
+        "Живий список доступних моделей з `agy models` із точним збереженням регістру та ідентифікаторів",
+        "Адаптивна обробка помилок `stalled for 5s` / `max_trajectory_tokens` із переходом у стиснення контексту"
+      ]
+    },
+    {
+      "name": "Доставка персони SOUL.md та системних інструкцій через GEMINI.md",
+      "summary": "Передає характер агента (`SOUL.md`) і системний промпт Hermes як нативні правила робочого простору `agy`, автоматично перезапускаючи воркер при їх зміні.",
+      "howItWorks": "`soul.py` зчитує `$HERMES_HOME/SOUL.md` (і за потреби підклеює його, навіть якщо допоміжний виклик урізав системний промпт), об'єднує із системним промптом Hermes та контрактом інструментів і атомарно записує `GEMINI.md` через тимчасовий файл. `write_rules()` повертає SHA-256 геш, зміна якого інвалідує воркер у `client.py`. При `ANTIGRAVITY_WORKSPACE_RULES=0` або неможливості запису правила передаються інлайн через `prompt.py`.",
+      "files": [
+        "soul.py",
+        "prompt.py",
+        "client.py"
+      ],
+      "highlights": [
+        "Нативна подача інструкцій через `GEMINI.md` відповідає стандартній поведінці `agy` у проєктах",
+        "Атомарний запис і кешування за SHA-256 уникають зайвих перезапусків процесу",
+        "Надійний fallback в інлайн-преамбулу при вимкнених правилах робочого простору"
+      ]
+    },
+    {
+      "name": "Міст нативних інструментів agy до системи дозволів Hermes",
+      "summary": "Перехоплює спроби моделі викликати вбудовані інструменти `agy` і перетворює їх на керовані Hermes tool-calls без виконання напряму всередині `agy`.",
+      "howItWorks": "Коли модель (наприклад Claude) замість текстового протоколу `<tool_call>` генерує нативну подію `step_update` для вбудованих інструментів `agy`, `stream.py` передає її до `native_tools.py`, закриває процес `agy` і перетворює валідний виклик на дельту інструмента Hermes (`run_command` -> `terminal`, `view_file` -> `read_file`, `write_to_file` -> `write_file`, `grep_search`/`find_by_name` -> `search_files`, `search_web` -> `web_search`, `read_url_content` -> `web_extract`). Невідомі або обрізані виклики блокуються без форвардингу, а дозволені проходять через власну політику підтверджень Hermes.",
+      "files": [
+        "native_tools.py",
+        "stream.py",
+        "docs/architecture.md"
+      ],
+      "highlights": [
+        "Замість падіння з порожньою відповіддю намір моделі транслюється у стандартний цикл інструментів Hermes",
+        "Всі виконані команди підпорядковуються схваленням і пісочниці самого Hermes",
+        "Прозоре документування відомих обмежень (наприклад, перейменовані файлові інструменти в `agy 1.4+`)"
+      ]
+    },
+    {
+      "name": "Делегований OAuth, ізоляція робочого стану та звіти квот /usage",
+      "summary": "Вхід через `hermes auth add antigravity-oauth` без зберігання чи розшифрування токенів у плагіні та перевірка тижневих лімітів моделі через `agy -p /usage`.",
+      "howItWorks": "`auth.py` і `process.py` запускають вхід і перевірку сесії засобами `agy`, створюють приватний `HOME` для ізоляції робочих файлів і стану сесії `agy` (із прокиданням зашифрованого файлу токена `symlink -> hardlink -> copy2` або `~/Library/Keychains` на macOS — чесно описуючи в `docs/architecture.md`, що це не OS-пісочниця облікових даних). Модуль `usage.py` реалізує хук `/usage`: перевіряє активність сесії та версію `agy >= 1.1.11`, викликає `agy -p /usage --output-format json` у бюджеті `USAGE_BUDGET_S = 7.5` с без витрат ходу моделі й повертає `AccountUsageSnapshot`. Також у `scripts/remote-login.py` додано підтримку віддаленого логіну.",
+      "files": [
+        "auth.py",
+        "process.py",
+        "usage.py",
+        "docs/architecture.md",
+        "scripts/remote-login.py"
+      ],
+      "highlights": [
+        "Плагін ніколи не розшифровує OAuth-токен і не робить прямих HTTP-запитів до Google API",
+        "Захист від зависань при зчитуванні квот із суворим тайм-бюджетом `7.5` с та очищенням дерева процесів",
+        "Чітка перевірка версії `agy >= 1.1.11`, щоб `/usage` не відправлявся як звичайний платний промпт"
+      ]
+    },
+    {
+      "name": "Опціональна трансляція Live Reasoning і read-only читання SQLite",
+      "summary": "Додатковий міст виведення міркувань моделі на нестрімінгових ходах Hermes із суворою прив'язкою до ідентичності запиту й сесії.",
+      "howItWorks": "Коли потік `stream-json` не містить міркувань, `thinking.py` (`ThinkingReader`) відкриває локальну SQLite-базу розмови `agy` у режимі read-only. Модуль `live_reasoning.py` надає обмежений у межах поточного запиту `ContextVar`-lease (`_Lease`) із перевіркою `provider`, `session_id`, `home` і `model`, що доставляє проміжне мислення у штатний TUI-колбек Hermes (`reasoning_callback`), не впливаючи на автентифікацію чи виконання інструментів.",
+      "files": [
+        "thinking.py",
+        "live_reasoning.py",
+        "docs/internals.md",
+        "scripts/verify_live_reasoning.py"
+      ],
+      "highlights": [
+        "Read-only доступ до SQLite виключає модифікацію внутрішнього стану `agy`",
+        "Повний захист від перетікання reasoning між субагентами чи паралельними сесіями",
+        "М'яка деградація: відсутність потрібних внутрішніх символів хоста просто вимикає live-показ"
+      ]
+    },
+    {
+      "name": "Однокомандний npx-інсталятор, агентний сетап і 18 тестових наборів",
+      "summary": "Node.js CLI (`npx hermes-antigravity-oauth`) для встановлення та перевірки плагіна з Git, посібник для автоматичного налаштування AI-агентом і повне CI-покриття.",
+      "howItWorks": "`bin/cli.js` (`package.json`, Node >= 18) автоматизує команди `install`, `login`, `status` і `uninstall` поверх `hermes plugins install` із прапорцями `--yes`, `--no-login`, `--force` та можливістю пінінгу за 40-символьним Git SHA або встановлення через GitHub Packages. Файл `AGENT_SETUP.md` дає покроковий сценарій налаштування для будь-якого AI-агента з терміналом, а 18 тестів `pytest` у `tests/` разом із `.github/workflows/ci.yml` і `release.yml` (npm OIDC trusted publishing) контролюють логіку плагіна, моста інструментів, квот і live reasoning.",
+      "files": [
+        "package.json",
+        "bin/cli.js",
+        "AGENT_SETUP.md",
+        "VERIFICATION.md",
+        "tests/test_antigravity_plugin.py",
+        "tests/test_native_tools.py",
+        "tests/test_account_usage.py",
+        "tests/test_soul_rules.py",
+        "tests/test_live_reasoning_adapter.py",
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml"
+      ],
+      "highlights": [
+        "Node-пакет є лише інсталятором, тоді як сам рантайм плагіна — чистий Python для Hermes",
+        "Готовий безпечний промпт у `README.md` і `AGENT_SETUP.md` (із забороною виводити токени `agy`) для швидкої конфігурації",
+        "18 модулів автотестів, включно з тестами macOS Keychain, Linux `secret-tool` і генератора стріму"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Плагін виступає адаптером між циклом Hermes Agent (OpenAI-сумісний `chat.completions.create`) і локальним бінарником Google `agy`. Запити маршрутизуються через `AntigravityOAuthProfile` -> `AntigravityClient` -> `process.py` (ізольований `HOME` + `GEMINI.md` з `soul.py`) -> підпроцес `agy --output-format stream-json`, а відповіді парсяться через `stream.py` із трансляцією нативних інструментів (`native_tools.py`), читанням SQLite (`thinking.py`) та хуком квот (`usage.py`). Інсталяцію оркеструє легкий Node CLI (`bin/cli.js`).",
+    "entryPoints": [
+      {
+        "path": "__init__.py",
+        "role": "Точка входу плагіна Hermes: реєстрація профілю `AntigravityOAuthProfile`, `fetch_models()`, `fetch_account_usage()`, `build_api_kwargs_extras()` і `classify_api_error()`."
+      },
+      {
+        "path": "plugin.yaml",
+        "role": "Маніфест Hermes-плагіна (`kind: model-provider`, мінімальна версія Hermes `>=0.21.0`, залежність `agy`)."
+      },
+      {
+        "path": "bin/cli.js",
+        "role": "Точка входу `npx hermes-antigravity-oauth` (`install`, `login`, `status`, `uninstall`)."
+      }
+    ],
+    "components": [
+      {
+        "name": "Провайдер та управління життєвим циклом `agy`",
+        "role": "Виявлення моделей, оркестрація довгоживучих воркерів/разових процесів, підготовка ізольованого `HOME` і парсинг потоку `stream-json`.",
+        "files": [
+          "__init__.py",
+          "client.py",
+          "process.py",
+          "stream.py",
+          "models.py",
+          "prompt.py"
+        ]
+      },
+      {
+        "name": "Автентифікація та облік квот",
+        "role": "Делегований вхід через `agy`, перевірка статусу сесії та зчитування тижневих лімітів `/usage` з жорстким тайм-аутом.",
+        "files": [
+          "auth.py",
+          "usage.py",
+          "scripts/remote-login.py"
+        ]
+      },
+      {
+        "name": "Персона, міст інструментів і міркування (Reasoning)",
+        "role": "Передача `SOUL.md` через `GEMINI.md`, перехоплення нативних інструментів `agy` в Hermes-формат і read-only читання SQLite для live reasoning.",
+        "files": [
+          "soul.py",
+          "native_tools.py",
+          "thinking.py",
+          "live_reasoning.py",
+          "scripts/verify_live_reasoning.py"
+        ]
+      },
+      {
+        "name": "Дистрибуція CLI, документація та тести",
+        "role": "npm-інсталятор, агентний гайд налаштування, детальний опис меж безпеки й архітектури та 18 файлів pytest.",
+        "files": [
+          "package.json",
+          "bin/cli.js",
+          "AGENT_SETUP.md",
+          "docs/architecture.md",
+          "docs/internals.md",
+          "tests/test_antigravity_plugin.py",
+          "tests/test_native_tools.py",
+          ".github/workflows/ci.yml"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач інсталює плагін командою `npx hermes-antigravity-oauth` (`bin/cli.js`) або `hermes plugins install` і виконує вхід через `agy` (`auth.py`).",
+      "2. При запиті в Hermes активується `AntigravityOAuthProfile` (`__init__.py`), який створює `AntigravityClient` (`client.py`) із псевдо-URL `agy://local`.",
+      "3. `process.py` готує приватний `HOME` (прокидаючи зашифрований токен або системне сховище ключів без читання секрету), а `soul.py` записує `SOUL.md` і системний промпт у `GEMINI.md` робочої теки.",
+      "4. `client.py` передає промпт на stdin процесу `agy --output-format stream-json`, а `stream.py` перетворює вихідні події у OpenAI-сумісні чанки.",
+      "5. Якщо `agy` викликає вбудований інструмент (`step_update`), `native_tools.py` зупиняє підпроцес і повертає еквівалентний Hermes tool-call; за потреби `thinking.py` + `live_reasoning.py` підтягують міркування з SQLite у TUI, а `usage.py` на запит `/usage` зчитує квоти через `agy -p /usage`."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Швидкий старт, огляд відомих обмежень (`RESOURCE_EXHAUSTED 429`, `agy 1.4+`), таблиця команд і змінних середовища."
+    },
+    {
+      "path": "__init__.py",
+      "role": "Реєстрація провайдера `antigravity-oauth` у Hermes, живий `fetch_models()`, хук `/usage` та класифікатор помилок для автостиснення."
+    },
+    {
+      "path": "client.py",
+      "role": "Фасад `AntigravityClient` із підтримкою повторного використання воркерів, дельта-промптів і моніторингу процесів."
+    },
+    {
+      "path": "process.py",
+      "role": "Налаштування ізольованого `HOME` для `agy`, зондування авторизації (macOS Keychain / Linux `secret-tool`) і безпечне завершення дочірніх процесів."
+    },
+    {
+      "path": "stream.py",
+      "role": "Парсер `stream-json` виводу `agy` в OpenAI-чанки, агрегатор нестрімінгових відповідей і перехоплювач нативних інструментів."
+    },
+    {
+      "path": "soul.py",
+      "role": "Атомарна генерація `GEMINI.md` із `SOUL.md`, системних інструкцій і контракту інструментів із SHA-256 версіонуванням."
+    },
+    {
+      "path": "native_tools.py",
+      "role": "Мапінг нативних подій `agy` (`run_command`, `view_file`, `write_to_file`, `grep_search`, `search_web` тощо) у виклики Hermes."
+    },
+    {
+      "path": "usage.py",
+      "role": "Парсинг квот акаунта через `agy -p /usage --output-format json` із суворим бюджетом часу та перевіркою версії CLI."
+    },
+    {
+      "path": "live_reasoning.py",
+      "role": "Захищений `ContextVar`-lease для показу проміжного мислення в Hermes TUI на нестрімінгових ходах."
+    },
+    {
+      "path": "bin/cli.js",
+      "role": "Node CLI інсталятор `npx hermes-antigravity-oauth` для розгортання плагіна й запуску входу `agy`."
+    },
+    {
+      "path": "docs/architecture.md",
+      "role": "Архітектурна схема життєвого циклу запиту та чесний опис меж безпеки облікових даних і нативних інструментів."
+    },
+    {
+      "path": "AGENT_SETUP.md",
+      "role": "Покроковий сценарій для AI-агентів із діагностикою, віддаленим входом та перевірочними тестами."
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python",
+      "Node.js (npx CLI installer)",
+      "Hermes Agent Plugin API",
+      "Antigravity CLI (agy)",
+      "Stream-JSON IPC",
+      "SQLite (read-only thinking reader)",
+      "Pytest",
+      "GitHub Actions (OIDC Trusted Publishing)"
+    ],
+    "runtimes": [
+      "Python 3 (для плагіна Hermes Agent >= 0.21.0)",
+      "Node.js >= 18 (для npx-інсталятора)"
+    ],
+    "packageManagers": [
+      "npm (npx)",
+      "pip (dev-тести)"
+    ],
+    "services": [
+      "Google Antigravity CLI (agy) — OAuth-вхід і запити до моделей Gemini / Claude / GPT-OSS",
+      "OS Keyring / macOS Keychains / Linux secret-tool (сховище сесії agy)",
+      "npm Registry / GitHub Packages (дистрибуція CLI-інсталятора)"
+    ],
+    "envVars": [
+      {
+        "name": "ANTIGRAVITY_COMMAND",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "ANTIGRAVITY_WORKSPACE_RULES",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "ANTIGRAVITY_CONTEXT_LENGTH",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "ANTIGRAVITY_ARGS",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "HERMES_HOME",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

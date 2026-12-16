@@ -1,0 +1,385 @@
+{
+  "slug": "docling-project-docling",
+  "repo": {
+    "fullName": "docling-project/docling",
+    "owner": "docling-project",
+    "name": "docling",
+    "url": "https://github.com/docling-project/docling",
+    "homepage": "https://docling-project.github.io/docling",
+    "description": "Get your documents ready for gen AI",
+    "language": "Python",
+    "license": "MIT",
+    "stars": 71997,
+    "topics": [
+      "ai",
+      "convert",
+      "document-parser",
+      "document-parsing",
+      "documents",
+      "docx",
+      "html",
+      "markdown",
+      "pdf",
+      "pdf-converter",
+      "pdf-to-json",
+      "pdf-to-text",
+      "pptx",
+      "tables",
+      "xlsx"
+    ],
+    "defaultBranch": "main",
+    "commit": "bae625a44b343d929b9a1e72c1a9007482c6d1fd",
+    "pushedAt": "2026-12-15T09:40:56Z",
+    "analyzedAt": "2026-12-15T16:05:00.000Z"
+  },
+  "summary": {
+    "headline": "Модульний Python SDK і CLI (LF AI & Data / IBM Research Zurich) для парсингу PDF, офісних документів, OpenDocument, Apple iWork, HTML, XML, аудіо й відео в єдину модель `DoclingDocument` для GenAI та RAG",
+    "overview": "Docling перетворює неструктуровані документи різноманітних форматів у типізовану модель `DoclingDocument` із глибоким розумінням PDF (верстка, порядок читання, таблиці, формули, код, діаграми) та локальним або віддаленим виконанням OCR, VLM і ASR-моделей. Базовий модульний пакет `docling-slim` підтримує гранулярні опційні розширення, експорт у Markdown, HTML, DocTags, WebVTT, DocLang і lossless JSON, а також має готові інтеграції з LangChain, LlamaIndex, CrewAI, Haystack, MCP та `docling-serve`.",
+    "category": "AI агенти",
+    "subcategory": "Парсинг документів і RAG для GenAI",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "AI/RAG-інженери, які готують складні PDF, таблиці, офісні файли й мультимедіа до індексації та передачі в LLM",
+      "Команди, що розгортають локальні або ізольовані (air-gapped) конвеєри обробки конфіденційних документів без хмарних API",
+      "Розробники AI-агентів, яким потрібен Python SDK, CLI, сервер `docling-serve` або MCP-інтеграція для читання та чанкінгу документів"
+    ],
+    "tags": [
+      "document-parsing",
+      "pdf",
+      "ocr",
+      "vlm",
+      "rag",
+      "chunking",
+      "asr",
+      "python",
+      "granite-docling",
+      "mcp",
+      "local-first"
+    ]
+  },
+  "features": [
+    {
+      "name": "Багатоформатний парсинг документів у єдину модель `DoclingDocument`",
+      "summary": "Уніфікований `DocumentConverter` розбирає десятки текстових, офісних, веб- і комунікаційних форматів та експортує їх у Markdown, HTML, WebVTT, DocLang, DocTags або lossless JSON.",
+      "howItWorks": "Кожен формат обробляється спеціалізованим бекендом: Word/Excel/PowerPoint (DOCX, XLSX, PPTX), OpenDocument (`.odt`, `.ods`, `.odp`), Apple iWork (`.pages`, `.numbers`, `.key` із чистим Python-декомпресором Snappy для `.iwa`), HTML, Markdown/Quarto/AsciiDoc, EPUB, електронна пошта (`.eml`, `.msg`), календарі (`.ics`) та LaTeX приводяться до єдиної Pydantic-моделі `DoclingDocument`.",
+      "files": [
+        "docling/document_converter.py",
+        "docling/backend/msword_backend.py",
+        "docling/backend/msexcel_backend.py",
+        "docling/backend/mspowerpoint_backend.py",
+        "docling/backend/opendocument_backend.py",
+        "docling/backend/iwork_backend.py",
+        "docling/backend/html_backend.py",
+        "docling/backend/epub_backend.py",
+        "docling/backend/email_backend.py",
+        "docling/backend/calendar_backend.py",
+        "docling/backend/latex_backend.py"
+      ],
+      "highlights": [
+        "Підтримка iWork (`.pages`, `.numbers`, `.key`), ODF (`.odt`, `.ods`, `.odp`), EML/MSG та iCalendar",
+        "Єдина проміжна структура `DoclingDocument` з lossless JSON-серіалізацією",
+        "Експорт у Markdown, HTML, DocTags, WebVTT і DocLang"
+      ]
+    },
+    {
+      "name": "Глибоке розуміння PDF: верстка, порядок читання, таблиці, формули, діаграми та OCR",
+      "summary": "Багатоетапний PDF-конвеєр відновлює логічну структуру сторінок, включно зі складними таблицями, блоками коду, математичними формулами, діаграмами та класифікацією ілюстрацій.",
+      "howItWorks": "`StandardPdfPipeline` та багатопотоковий `ThreadedStandardPdfPipeline` поєднують бекенди витягування PDF (`docling-parse` v4 / `pypdfium2`) із моделями етапів: детекцією верстки, відновленням порядку читання, розпізнаванням структури таблиць, коду й формул, класифікацією зображень та конвертацією графіків (`GraniteVision`) у таблиці чи код.",
+      "files": [
+        "docling/pipeline/standard_pdf_pipeline.py",
+        "docling/pipeline/threaded_standard_pdf_pipeline.py",
+        "docling/backend/docling_parse_v4_backend.py",
+        "docling/backend/pypdfium2_backend.py",
+        "docling/models/stages/layout/layout_model.py",
+        "docling/models/stages/table_structure/table_structure_model.py",
+        "docling/models/stages/reading_order/readingorder_model.py",
+        "docling/models/stages/code_formula/code_formula_model.py",
+        "docling/models/stages/chart_extraction/granite_vision.py"
+      ],
+      "highlights": [
+        "Одно- та багатопотокова обробка PDF з паралельним виконанням стадій",
+        "Витягування таблиць, коду, формул і діаграм (Barchart, Piechart, LinePlot)",
+        "Гнучкі низькорівневі бекенди на базі `docling-parse` та `pypdfium2`"
+      ]
+    },
+    {
+      "name": "Підключувані OCR-рушії та локальне/віддалене інференс-виконання",
+      "summary": "Система плагінів `pluggy` дозволяє обирати між кількома OCR-рушіями й запускати моделі повністю офлайн або через віддалений Triton / KServe v2 сервер.",
+      "howItWorks": "Доступні адаптери RapidOCR (включно з ONNX Runtime), EasyOCR, Tesseract (CLI та `tesserocr`), нативний macOS Vision (`ocrmac`) та Nemotron OCR. Інференс підтримує локальні середовища PyTorch/ONNX (з можливістю роботи в air-gapped режимі через `DOCLING_ARTIFACTS_PATH`) або віддалений виклик KServe v2 через gRPC/HTTP (`tritonclient`).",
+      "files": [
+        "docling/models/stages/ocr/rapid_ocr_model.py",
+        "docling/models/stages/ocr/easyocr_model.py",
+        "docling/models/stages/ocr/tesseract_ocr_model.py",
+        "docling/models/stages/ocr/ocr_mac_model.py",
+        "docling/models/stages/ocr/nemotron_ocr_model.py",
+        "docling/models/inference_engines/image_classification/onnxruntime_engine.py",
+        "docling/models/inference_engines/common/kserve_v2_grpc.py",
+        "docling/models/plugins/defaults.py"
+      ],
+      "highlights": [
+        "Підтримка RapidOCR, EasyOCR, Tesseract, macOS `ocrmac` та Nemotron OCR",
+        "Офлайн-запуск із попередньо завантаженими вагами (`DOCLING_ARTIFACTS_PATH`)",
+        "Масштабування моделей класифікації/детекції на ONNX Runtime та KServe v2 gRPC"
+      ]
+    },
+    {
+      "name": "VLM-конвеєр (`GraniteDocling`), структуроване витягування та спеціалізований XML",
+      "summary": "Окрім класичного каскаду моделей, Docling підтримує end-to-end конвертацію сторінок через Vision-Language моделі, витягування за JSON-схемою та парсинг доменних XML-стандартів.",
+      "howItWorks": "`VlmPipeline` запускає VLM-моделі на кшталт `GraniteDocling` локально через Hugging Face Transformers, Apple Silicon MLX або vLLM, а також через зовнішні VLM API. `DocumentExtractor` і `ExtractionVlmPipeline` витягують структуровані поля за схемою (NuExtract або API), а XML-бекенди читають наукові статті JATS, патенти USPTO, фінансові звіти XBRL/iXBRL і DocLang.",
+      "files": [
+        "docling/pipeline/vlm_pipeline.py",
+        "docling/models/vlm_pipeline_models/hf_transformers_model.py",
+        "docling/models/vlm_pipeline_models/mlx_model.py",
+        "docling/models/vlm_pipeline_models/vllm_model.py",
+        "docling/models/vlm_pipeline_models/api_vlm_model.py",
+        "docling/document_extractor.py",
+        "docling/pipeline/extraction_vlm_pipeline.py",
+        "docling/backend/xml/jats_backend.py",
+        "docling/backend/xml/uspto_backend.py",
+        "docling/backend/xml/xbrl_backend.py",
+        "docling/backend/xml/doclang_backend.py"
+      ],
+      "highlights": [
+        "Мультибекендний запуск `GraniteDocling`: Transformers, MLX на Apple Silicon, vLLM та API",
+        "Схемо-орієнтоване витягування даних у `DocumentExtractor`",
+        "Спеціалізований парсинг XBRL/iXBRL, патентів USPTO, статей JATS і DocLang"
+      ]
+    },
+    {
+      "name": "Аудіо- та відеоконвеєри з ASR, ключовими кадрами та діаризацією",
+      "summary": "Мультимедійні файли (WAV, MP3, WebVTT, MP4, AVI, MOV, MKV, WebM) перетворюються на структуровані документи з транскриптом мовлення, діаризацією спікерів і репрезентативними кадрами.",
+      "howItWorks": "`AsrPipeline` підтримує моделі Whisper (`openai-whisper`, `mlx-whisper`), `mlx-audio` без залежності від PyTorch на macOS arm64 та `transformers` ASR. `VideoPipeline` додає вилучення ключових кадрів і опційну діаризацію спікерів (`resemblyzer`, `librosa`, `scikit-learn` через extra `format-video`).",
+      "files": [
+        "docling/pipeline/asr_pipeline.py",
+        "docling/pipeline/asr_mlx_audio.py",
+        "docling/pipeline/asr_transformers.py",
+        "docling/pipeline/video_pipeline.py"
+      ],
+      "highlights": [
+        "Підтримка аудіо (WAV, MP3, WebVTT) та відео (MP4, AVI, MOV, MKV, WebM)",
+        "Оптимізовані ASR-бекенди для Apple Silicon (`mlx-audio`/`mlx-whisper`) і CUDA/CPU",
+        "Виділення ключових кадрів і розпізнавання спікерів у `VideoPipeline`"
+      ]
+    },
+    {
+      "name": "Модульне пакування `docling-slim`, RAG-чанкінг, CLI та клієнт `docling-serve`",
+      "summary": "Легке ~50MB ядро `docling-slim` масштабується за рахунок опційних extras, вбудованого чанкінгу для RAG, CLI на Typer та клієнта для віддаленого сервера `docling-serve`.",
+      "howItWorks": "`pyproject.toml` поділяє залежності на ізольовані групи (`format-*`, `feat-ocr-*`, `models-*`, `feat-chunking`, `standard`, `all`). CLI `docling` і `docling-tools` керують локальною конвертацією, завантаженням моделей (`model_downloader.py`) і віддаленими завданнями (`convert-remote`) через HTTP/WebSocket-клієнт `docling/service_client/client.py`, доповнюючи готові інтеграції з LangChain, LlamaIndex, CrewAI, Haystack і MCP.",
+      "files": [
+        "pyproject.toml",
+        "docling/chunking/__init__.py",
+        "docling/cli/main.py",
+        "docling/cli/tools.py",
+        "docling/cli/remote.py",
+        "docling/service_client/client.py",
+        "docling/utils/model_downloader.py"
+      ],
+      "highlights": [
+        "Гранулярне встановлення залежностей через `docling-slim[...]` від 50 МБ бази до повного `all`",
+        "Чанкінг документів для RAG через `docling-core[chunking]` і прямі конектори до AI-фреймворків",
+        "CLI + клієнт `docling-serve` і підтримка MCP-сервера для підключення до агентів"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Модульна конвеєрна архітектура: `DocumentConverter` і `DocumentExtractor` маршрутизують вхідний ресурс до форматного бекенду (`docling/backend/*`) та відповідного конвеєра (`StandardPdfPipeline`, `ThreadedStandardPdfPipeline`, `VlmPipeline`, `AsrPipeline`, `VideoPipeline`, `SimplePipeline`). Конвеєри виконують підключувані стадії обробки (`docling/models/stages/*`) поверх локальних (PyTorch, ONNX Runtime, MLX) або віддалених (KServe v2, VLM API, `docling-serve`) рушіїв, повертаючи типізований `DoclingDocument`.",
+    "entryPoints": [
+      {
+        "path": "docling/document_converter.py",
+        "role": "Основний Python SDK `DocumentConverter` для конвертації документів усіх підтримуваних форматів"
+      },
+      {
+        "path": "docling/document_extractor.py",
+        "role": "Клас `DocumentExtractor` для структурованого витягування інформації з документів за шаблоном"
+      },
+      {
+        "path": "docling/cli/main.py",
+        "role": "Головний CLI `docling` для локальної та віддаленої конвертації документів"
+      },
+      {
+        "path": "docling/cli/tools.py",
+        "role": "Службовий CLI `docling-tools` (зокрема попереднє завантаження ваг моделей для офлайн-середовищ)"
+      },
+      {
+        "path": "docling/service_client/client.py",
+        "role": "Синхронний та асинхронний клієнт для взаємодії з API-сервером `docling-serve`"
+      }
+    ],
+    "components": [
+      {
+        "name": "Оркестрація конвертації, витягування та чанкінгу",
+        "role": "Приймає файли або URL, зіставляє формати з бекендами/опціями конвеєрів і керує моделлю `DoclingDocument` та розбиттям на RAG-чанки.",
+        "files": [
+          "docling/document_converter.py",
+          "docling/document_extractor.py",
+          "docling/chunking/__init__.py",
+          "docling/datamodel/document.py",
+          "docling/datamodel/pipeline_options.py"
+        ]
+      },
+      {
+        "name": "Конвеєри обробки (PDF, VLM, ASR, Video, Simple)",
+        "role": "Реалізують життєвий цикл перетворення документа: класичний багатоетапний або потоковий PDF-конвеєр, VLM, ASR для аудіо, відеоконвеєр і простий розмітковий конвеєр.",
+        "files": [
+          "docling/pipeline/standard_pdf_pipeline.py",
+          "docling/pipeline/threaded_standard_pdf_pipeline.py",
+          "docling/pipeline/vlm_pipeline.py",
+          "docling/pipeline/asr_pipeline.py",
+          "docling/pipeline/video_pipeline.py",
+          "docling/pipeline/extraction_vlm_pipeline.py",
+          "docling/pipeline/simple_pipeline.py"
+        ]
+      },
+      {
+        "name": "Бекенди форматів (PDF, Office, ODF, iWork, Web, XML)",
+        "role": "Читають сирі потоки байтів або DOM/XML-структури конкретних форматів і формують початкові сторінки/блоки для конвеєра.",
+        "files": [
+          "docling/backend/docling_parse_v4_backend.py",
+          "docling/backend/pypdfium2_backend.py",
+          "docling/backend/msword_backend.py",
+          "docling/backend/opendocument_backend.py",
+          "docling/backend/iwork_backend.py",
+          "docling/backend/xml/xbrl_backend.py",
+          "docling/backend/xml/jats_backend.py",
+          "docling/backend/xml/uspto_backend.py"
+        ]
+      },
+      {
+        "name": "Моделі етапів (верстка, таблиці, OCR, формули, діаграми)",
+        "role": "Виконують комп'ютерний зір та постобробку на сторінках документа: розмітку зон, розпізнавання тексту OCR, табличну сітку, порядок читання, формули/код і графіки.",
+        "files": [
+          "docling/models/stages/layout/layout_model.py",
+          "docling/models/stages/table_structure/table_structure_model.py",
+          "docling/models/stages/reading_order/readingorder_model.py",
+          "docling/models/stages/code_formula/code_formula_model.py",
+          "docling/models/stages/chart_extraction/granite_vision.py",
+          "docling/models/stages/picture_classifier/document_picture_classifier.py",
+          "docling/models/stages/ocr/rapid_ocr_model.py"
+        ]
+      },
+      {
+        "name": "VLM, екстракція, плагіни та рушії інференсу",
+        "role": "Забезпечують виконання VLM та моделей витягування поверх Transformers, MLX, vLLM або KServe v2, а також реєстрацію розширень через `pluggy`.",
+        "files": [
+          "docling/models/vlm_pipeline_models/hf_transformers_model.py",
+          "docling/models/vlm_pipeline_models/mlx_model.py",
+          "docling/models/vlm_pipeline_models/vllm_model.py",
+          "docling/models/extraction/nuextract_transformers_model.py",
+          "docling/models/inference_engines/common/kserve_v2_grpc.py",
+          "docling/models/plugins/defaults.py"
+        ]
+      },
+      {
+        "name": "CLI, завантаження моделей і клієнт `docling-serve`",
+        "role": "Надають інтерфейс командного рядка, керування кешем моделей Hugging Face Hub та клієнтський транспорт (REST/WebSocket) до віддаленого сервісу.",
+        "files": [
+          "docling/cli/main.py",
+          "docling/cli/tools.py",
+          "docling/cli/remote.py",
+          "docling/service_client/client.py",
+          "docling/service_client/_async_client.py",
+          "docling/utils/model_downloader.py"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Вхідний файл або URL визначається за форматом (`filetype` / розширення) у `DocumentConverter`, який підбирає відповідний бекенд і конвеєр згідно з `PipelineOptions`.",
+      "Для PDF і зображень витягуються текстові та геометричні шари (`docling-parse` / `pypdfium2`), виконується опційний OCR, детекція верстки, аналіз таблиць, порядку читання, формул, коду й графіків — або наскрізне перетворення через `VlmPipeline` (`GraniteDocling`).",
+      "Для офісних, веб-, XML-, аудіо- та відеоформатів спеціалізовані бекенди й ASR/Video-конвеєри збирають структуровані вузли в єдиний об'єкт `DoclingDocument` на базі Pydantic v2 (`docling-core`).",
+      "Готовий `DoclingDocument` експортується у Markdown, HTML, DocTags, WebVTT, DocLang або lossless JSON, або розбивається на чанки для RAG та інтегрується в LangChain, LlamaIndex, CrewAI, Haystack чи MCP."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "pyproject.toml",
+      "role": "Конфігурація пакета `docling-slim`, опційних extras (`format-*`, `feat-ocr-*`, `models-*`, `standard`, `all`) та інструментів розробки"
+    },
+    {
+      "path": "README.md",
+      "role": "Огляд підтримуваних форматів, швидкий старт CLI/Python SDK і посилання на технічний звіт та документацію"
+    },
+    {
+      "path": "Dockerfile",
+      "role": "Контейнерний образ `python:3.11-slim-bookworm` із попередньо завантаженими моделями (`DOCLING_ARTIFACTS_PATH`) для CPU-середовищ"
+    },
+    {
+      "path": "docling/document_converter.py",
+      "role": "Головний публічний фасад `DocumentConverter` для перетворення файлів і URL у `DoclingDocument`"
+    },
+    {
+      "path": "docling/document_extractor.py",
+      "role": "Публічний інтерфейс `DocumentExtractor` для витягування структурованих даних за схемою"
+    },
+    {
+      "path": "docling/pipeline/standard_pdf_pipeline.py",
+      "role": "Стандартний багатоетапний конвеєр глибокого розуміння PDF (верстка, OCR, таблиці, порядок читання, збагачення)"
+    },
+    {
+      "path": "docling/pipeline/vlm_pipeline.py",
+      "role": "Конвеєр обробки документів через Vision-Language моделі (зокрема `GraniteDocling`)"
+    },
+    {
+      "path": "docling/cli/main.py",
+      "role": "Інтерфейс командного рядка `docling` для конвертації документів із термінала"
+    },
+    {
+      "path": "docling/service_client/client.py",
+      "role": "Клієнтська бібліотека для віддаленого запуску завдань у `docling-serve`"
+    },
+    {
+      "path": "docling/models/plugins/defaults.py",
+      "role": "Реєстрація стандартних плагінів моделей (OCR, верстка, таблиці, опис зображень) через `pluggy`"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python",
+      "Pydantic v2",
+      "docling-core",
+      "docling-parse",
+      "pypdfium2",
+      "PyTorch",
+      "Hugging Face Transformers",
+      "ONNX Runtime",
+      "MLX (Apple Silicon)",
+      "RapidOCR / EasyOCR / Tesseract",
+      "Whisper / ASR",
+      "Typer & Rich",
+      "Playwright",
+      "Pluggy",
+      "Docker"
+    ],
+    "runtimes": [
+      "Python >=3.10,<4.0",
+      "Docker (python:3.11-slim-bookworm)"
+    ],
+    "packageManagers": [
+      "uv",
+      "pip",
+      "Hatchling"
+    ],
+    "services": [
+      "Hugging Face Hub (завантаження моделей)",
+      "docling-serve (віддалений REST/WebSocket API)",
+      "Triton / KServe v2 gRPC/HTTP",
+      "Інтеграції GenAI (LangChain, LlamaIndex, CrewAI, Haystack, MCP)"
+    ],
+    "envVars": [
+      {
+        "name": "DOCLING_ARTIFACTS_PATH",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "HF_HOME",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "OMP_NUM_THREADS",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

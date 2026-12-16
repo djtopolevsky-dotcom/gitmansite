@@ -1,0 +1,341 @@
+{
+  "slug": "tt-a1i-archify",
+  "repo": {
+    "fullName": "tt-a1i/archify",
+    "owner": "tt-a1i",
+    "name": "archify",
+    "url": "https://github.com/tt-a1i/archify",
+    "homepage": "https://archify.si",
+    "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+    "language": "JavaScript",
+    "license": "Apache-2.0",
+    "stars": 110692,
+    "topics": [
+      "agent-skills",
+      "ai-agents",
+      "architecture-diagram",
+      "claude-code",
+      "claude-skills",
+      "code-analysis",
+      "codex",
+      "coding-agents",
+      "deepseek-harness",
+      "developer-tools",
+      "diagrams",
+      "diagrams-as-code",
+      "dsh-plugin",
+      "flowchart",
+      "llm",
+      "mermaid",
+      "opencode",
+      "software-architecture",
+      "system-design",
+      "visualization"
+    ],
+    "defaultBranch": "main",
+    "commit": "3383334ae2d443457af080e4f611e94c26cf12a6",
+    "pushedAt": "2026-12-15T00:11:07Z",
+    "analyzedAt": "2026-12-15T13:29:00Z"
+  },
+  "summary": {
+    "headline": "Agent Skill (v3.3.5) і zero-dependency ESM-рендерер для Claude Code, Codex, Cursor, OpenCode, Copilot і DeepSeek Harness: перетворює ідеї, плани й кодові бази на 10 типів інтерактивних діаграм, односторінкові Explainer-відповіді, Architecture Diagnosis, Story-відео 1080p та PR-розбори.",
+    "overview": "tt-a1i/archify — це не універсальний графічний редактор чи тема для Mermaid, а контрактна агентна платформа перетворення технічного задуму на самодостатній інтерактивний HTML-артефакт. Агент описує схему у типізованому JSON IR, а вбудований CLI (`archify/bin/archify.mjs`) виконує атомарний конвеєр перевірки схеми, розмітки, маршрутів і зазорів, повертаючи структуровані repair receipts при помилках. Система містить 10 рендерерів діаграм, генератор Explainer-сторінок у 4 стилях, модуль статичного аналізу коду (`code-analysis` для JS/TS, Python, Java, Go, Rust, C/C++), режим керованих історій з експортом у 1080p/60fps WebM/MP4, Architecture Delta та компаньйон-скіл `archify-pr`.",
+    "category": "AI агенти",
+    "subcategory": "Agent Skill і zero-dependency рендерер інтерактивних діаграм (10 типів), односторінкових Explainer-відповідей, Architecture Diagnosis, Story-відео та PR-розборів",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Розробники, архітектори та технічні лідери, що документують системи або розбирають незнайомі репозиторії",
+      "Користувачі AI coding-агентів (Claude Code, Codex, Cursor, OpenCode, Copilot, Devin, DeepSeek Harness), які хочуть отримувати візуальні схеми й Explainer-сторінки",
+      "Команди для автоматизації огляду Pull Request / Merge Request через візуальні diff-діаграми (`archify-pr`)"
+    ],
+    "tags": [
+      "agent-skills",
+      "architecture-diagram",
+      "diagrams-as-code",
+      "explainer",
+      "code-analysis",
+      "pr-review",
+      "story-video",
+      "claude-code",
+      "cursor",
+      "javascript"
+    ]
+  },
+  "features": [
+    {
+      "name": "10 типів інтерактивних діаграм із типізованого JSON IR",
+      "summary": "Строга типізована генерація інтерактивних схем замість вільного малювання: від архітектурних карт і sequence-діаграм до ERD, класів і waterfall-трейсів.",
+      "howItWorks": "Згідно з контрактом `archify/SKILL.md` та JSON-схемами у `archify/schemas/`, агент формує типізований JSON IR для одного з 10 типів (`Architecture`, `Workflow`, `Sequence`, `Data Flow`, `Lifecycle`, `ERD`, `Class`, `Tree`, `Timeline`, `Waterfall`). Архітектурні діаграми підтримують `layout.mode: \"auto\"` (`automatic-placement.mjs`) із фіксацією авторських координат, інтерактивне трасування маршрутів (`#route=`), досяжності (`#focus=...&reach=upstream|downstream`) і ролей (`#lens=`), а також опційний профіль `deployment-ownership` і source-докази (`SRC n`) із прив'язкою до коміту.",
+      "files": [
+        "archify/SKILL.md",
+        "archify/renderers/architecture/render-architecture.mjs",
+        "archify/renderers/architecture/automatic-placement.mjs",
+        "archify/renderers/workflow/render-workflow.mjs",
+        "archify/renderers/sequence/render-sequence.mjs",
+        "archify/renderers/erd/render-erd.mjs",
+        "archify/schemas/architecture.schema.json",
+        "archify/schemas/common.schema.json"
+      ],
+      "highlights": [
+        "Всі 10 типів компілюються в один офлайновий HTML-файл без серверних залежностей",
+        "Підтримка інспекції шляхів, легенди (`?`), пошуку вузлів (`/`) та експорту PNG / Route Share Card / Reach Share Card"
+      ]
+    },
+    {
+      "name": "Односторінкові Explainer-відповіді у 4 стилях",
+      "summary": "Структурована HTML-сторінка з висновком на початку, секціями під кожне запитання, таблицями, графіками та синхронізованими з текстом діаграмами.",
+      "howItWorks": "Підсистема `archify/explainer/` (`parse.mjs`, `layout.mjs`, `render.mjs`, `validate.mjs`) приймає структуровану модель `explainer.schema.json`, поєднує текстові кроки з інтерактивними діаграмами (кроки підсвічують відповідні вузли схеми при читанні, а клік відкриває повний вьювер), додає пронумеровані джерела й сніпети коду з прив'язкою до коміту та упаковує результат через `page-bundle.mjs` у файл із 4 стилями, темною/світлою темою та експортом довгого PNG/WebP/JPG чи PDF.",
+      "files": [
+        "archify/explainer/parse.mjs",
+        "archify/explainer/layout.mjs",
+        "archify/explainer/render.mjs",
+        "archify/explainer/validate.mjs",
+        "archify/explainer/charts.mjs",
+        "archify/explainer/diagrams.mjs",
+        "archify/explainer/page-bundle.mjs",
+        "archify/schemas/explainer.schema.json"
+      ],
+      "highlights": [
+        "Гнучкі режими пропозиції в чаті: `offer` (за замовчуванням), `on-demand`, `proactive` або `always-on`",
+        "Можливість точкового уточнення окремої панелі в подальшому запиті до агента"
+      ]
+    },
+    {
+      "name": "Вбудований Architecture Diagnosis (статичний аналіз коду)",
+      "summary": "Аналізатор залежностей, циклів, зв'язності модулів і гарячих точок складності, що будує радіальну зоряну карту, 3D-модель та індикатори проблем на діаграмах.",
+      "howItWorks": "Модуль `archify/modules/code-analysis/` працює без додаткового встановлення зі скілу для JS/TS, Python, Java, Go, Rust, C і C++. Скрипти `analyze-run.mjs`, `drift.mjs` та `core/index.mjs` виявляють цикли залежностей, тісно зв'язані модулі, порушення шарової архітектури та вузькі місця, пов'язують кожну знахідку з рядками вихідного коду, формують офлайн HTML із 2D/3D Atlas-видами та підраховують кількість зауважень на вузлах архітектурної схеми.",
+      "files": [
+        "archify/modules/code-analysis/README.md",
+        "archify/modules/code-analysis/ARCHITECTURE.md",
+        "archify/modules/code-analysis/bin/analyze-run.mjs",
+        "archify/modules/code-analysis/bin/drift.mjs",
+        "archify/modules/code-analysis/bin/serve.mjs",
+        "archify/modules/code-analysis/core/index.mjs",
+        "archify/modules/code-analysis/core/diagnostics.mjs"
+      ],
+      "highlights": [
+        "Окремі задачі виправлення (fix tasks), готові до передачі назад coding-агенту",
+        "Перевірка дрейфу архітектури (`verify-drift.mjs`) відносно фактичної структури репозиторію"
+      ]
+    },
+    {
+      "name": "Story-відео 1080p/60fps, Architecture Delta та PR/MR Walkthrough (`archify-pr`)",
+      "summary": "Покрокові анімовані презентації з експортом у WebM/MP4, візуальне порівняння версій архітектури та автоматичний розбір змін у Pull/Merge Request.",
+      "howItWorks": "Модуль `archify/story/` (`cli.mjs`, `story-plan.mjs`, `choreography-plan.mjs`, `story-export.js`) додає до однієї або кількох діаграм керований сценарій із таймлайном і титрами та записує відео у 1080p / 60 fps. `archify/delta/architecture-delta.mjs` і команда `compare` візуалізують Before / Delta / After зміни, а супутній скіл `archify-pr` (`archify-pr/SKILL.md`, `archify/pr/attach.mjs`, `attach-gitlab.mjs`) маркує зміни прямо на схемі й прикріплює світлу/темну діаграми до PR/MR.",
+      "files": [
+        "archify/story/cli.mjs",
+        "archify/story/story-plan.mjs",
+        "archify/story/choreography-plan.mjs",
+        "archify/story/story-export.js",
+        "archify/delta/architecture-delta.mjs",
+        "archify-pr/SKILL.md",
+        "archify-pr/bin/archify-pr.mjs",
+        "archify/pr/attach.mjs",
+        "archify/pr/attach-gitlab.mjs"
+      ],
+      "highlights": [
+        "Хореографія кількох діаграм на спільній сцені в одному відео чи інтерактивній сторінці",
+        "`archify-pr` тихо ігнорує дрібні правки (доки, lockfile) і спрацьовує лише для суттєвих архітектурних diff'ів"
+      ]
+    },
+    {
+      "name": "Атомарний конвеєр `validate -> preview -> deliver` і repair receipts",
+      "summary": "Транзакційна доставка HTML-результату, де цільовий файл замінюється лише після проходження всіх перевірок геометрії, маршрутів і візуальної читабельності.",
+      "howItWorks": "CLI `archify/bin/archify.mjs` координує послідовність `validate` -> `preview` -> `deliver`. `validator.mjs` і `visual-check.mjs` перевіряють JSON-схему, SVG-розмітку, відсутність накладень тексту на стрілки та видають машиночитні коди правил із `supportedFixes` замість сирого стектрейсу. `preview.mjs` піднімає локальний loopback-перегляд, що зберігає останню валідну версію при збоях редагування, а `delivery-transaction.mjs` та `atomic-output.mjs` атомарно підміняють вихідний файл.",
+      "files": [
+        "archify/bin/archify.mjs",
+        "archify/bin/cli/delivery-command.mjs",
+        "archify/bin/cli/delivery-transaction.mjs",
+        "archify/bin/cli/compare-command.mjs",
+        "archify/bin/preview.mjs",
+        "archify/bin/visual-check.mjs",
+        "archify/renderers/shared/atomic-output.mjs",
+        "archify/renderers/shared/validator.mjs"
+      ],
+      "highlights": [
+        "Нуль тимчасового UI-стану в фінальних експортах і стабільна робота команди `guide` без зовнішніх залежностей",
+        "Фіксація провенансу та журналу доставки (`delivery-journal.mjs`, `delivery-provenance.mjs`)"
+      ]
+    },
+    {
+      "name": "Портативний HTML-вьювер, локалізація та крос-агентні інтеграції",
+      "summary": "Самодостатній офлайновий шаблон вьювера з перемикачем тем, багатомовністю UI і пакетами встановлення для провідних coding-агентів.",
+      "howItWorks": "Шаблон `archify/assets/template.html` вбудовує всю інтерактивну логіку, стилі, легенду, зум, Presentation Stage (`F`) та локалізацію UI (`archify/renderers/shared/i18n.mjs`, `archify/locales/manifest.json` для `en`, `zh-CN`, `zh-TW`, `es`, `ko`, `ar`, `ru` з можливістю перевизначення через `meta.translations`). Поширення підтримується через `npx skills`, `llms.txt`, інтеграцію `integrations/deepseek-harness/` (`@tt-a1i/archify-dsh`) та Hermes Agent.",
+      "files": [
+        "archify/assets/template.html",
+        "archify/renderers/shared/i18n.mjs",
+        "archify/locales/manifest.json",
+        "archify/brand-marks/catalog.json",
+        "integrations/deepseek-harness/README.md",
+        "integrations/deepseek-harness/lib/index.js",
+        "llms.txt"
+      ],
+      "highlights": [
+        "Миттєвий перегляд у будь-якому браузері без встановлення Archify",
+        "Підтримка фірмових іконок/бренд-марок (`brand-marks/catalog.json`) і прапорця вимкнення перевірки оновлень (`ARCHIFY_UPDATE_CHECK_DISABLED=1`)"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Zero-dependency модульна Node.js (ESM) система, спроєктована навколо стандартів Agent Skills: інструктивні документи `SKILL.md` спрямовують coding-агента на генерацію валідованого JSON IR згідно з JSON-схемами, після чого CLI-раннер виконує розкладку, роутинг, багаторівневу валідацію (схема, SVG-геометрія, зазори), рендеринг в автономний HTML/SVG та транзакційну доставку, доповнюючись окремими підмодулями `explainer`, `code-analysis`, `story`, `delta` та `pr`.",
+    "entryPoints": [
+      {
+        "path": "archify/SKILL.md",
+        "role": "Головна специфікація та правила виклику Agent Skill для генерації й перевірки діаграм і Explainer-сторінок"
+      },
+      {
+        "path": "archify/bin/archify.mjs",
+        "role": "Універсальний CLI (`guide`, `validate`, `preview`, `deliver`, `compare`, `doctor`, `demo`) з zero-dependency виконанням"
+      },
+      {
+        "path": "archify-pr/SKILL.md",
+        "role": "Супутній Agent Skill для автоматичного візуального розбору суттєвих змін у Pull/Merge Request"
+      },
+      {
+        "path": "archify-pr/bin/archify-pr.mjs",
+        "role": "CLI-раннер генерації й прикріплення PR/MR-діаграм"
+      },
+      {
+        "path": "archify/modules/code-analysis/bin/analyze-run.mjs",
+        "role": "Точка запуску модуля статичного аналізу Architecture Diagnosis"
+      },
+      {
+        "path": "archify/story/cli.mjs",
+        "role": "CLI-точка входу для побудови сценаріїв Story-режиму та відеоекспорту"
+      }
+    ],
+    "components": [
+      {
+        "name": "Diagram Renderers & Layout Engine",
+        "role": "Компіляція 10 типів діаграм (`architecture`, `workflow`, `sequence`, `dataflow`, `lifecycle`, `erd`, `class`, `tree`, `timeline`, `waterfall`) та авто-розміщення вузлів і маршрутів",
+        "files": [
+          "archify/renderers/architecture/render-architecture.mjs",
+          "archify/renderers/architecture/automatic-placement.mjs",
+          "archify/renderers/architecture/routing.mjs",
+          "archify/renderers/workflow/render-workflow.mjs",
+          "archify/renderers/erd/render-erd.mjs"
+        ]
+      },
+      {
+        "name": "Validation & Atomic Delivery Pipeline",
+        "role": "Валідація JSON IR і SVG/HTML геометрії з формуванням repair receipts, loopback `preview` та атомарний запис",
+        "files": [
+          "archify/bin/cli/delivery-command.mjs",
+          "archify/bin/cli/delivery-transaction.mjs",
+          "archify/bin/visual-check.mjs",
+          "archify/renderers/shared/validator.mjs",
+          "archify/renderers/shared/atomic-output.mjs"
+        ]
+      },
+      {
+        "name": "Explainer One-Page Generator",
+        "role": "Побудова структурованих односторінкових відповідей із синхронізованими кроками, графіками та цитатами",
+        "files": [
+          "archify/explainer/parse.mjs",
+          "archify/explainer/layout.mjs",
+          "archify/explainer/render.mjs",
+          "archify/explainer/page-bundle.mjs"
+        ]
+      },
+      {
+        "name": "Architecture Diagnosis (`code-analysis`)",
+        "role": "Мультимовний статичний аналіз залежностей, циклів і складності кодових баз (JS/TS, Python, Java, Go, Rust, C/C++)",
+        "files": [
+          "archify/modules/code-analysis/core/index.mjs",
+          "archify/modules/code-analysis/core/diagnostics.mjs",
+          "archify/modules/code-analysis/bin/drift.mjs"
+        ]
+      },
+      {
+        "name": "Story, Delta & PR Walkthrough",
+        "role": "Режими покрокової розповіді з 1080p відеоекспортом, порівняння версій архітектури та інтеграція з GitHub PR / GitLab MR",
+        "files": [
+          "archify/story/story-plan.mjs",
+          "archify/story/story-stage-html.mjs",
+          "archify/delta/architecture-delta.mjs",
+          "archify/pr/attach.mjs"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач описує ідею, питання, PR або просить проаналізувати репозиторій; coding-агент за інструкціями `archify/SKILL.md` обирає тип візуалізації (`guide`) і генерує типізований JSON IR за схемою з `archify/schemas/`.",
+      "2. `archify/bin/archify.mjs validate` перевіряє JSON-схему, компонування та відсутність колізій, повертаючи машиночитні `diagnostics[]` і `supportedFixes` для локального виправлення (до двох раундів).",
+      "3. Обраний рендерер (`archify/renderers/*` або `archify/explainer/`) будує SVG/інтерактивні панелі та вбудовує їх у самодостатній шаблон `archify/assets/template.html` із локалізацією (`i18n.mjs`) і бренд-марками.",
+      "4. Якщо активовані `code-analysis`, `story` або `archify-pr`, конвеєр збагачує вузли лічильниками проблем і посиланнями на код, додає таймлайн сценарію чи позначає архітектурну дельту.",
+      "5. `delivery-transaction.mjs` перевіряє фінального кандидата у тимчасовій директорії й атомарно оновлює цільовий HTML-файл (залишаючи попередню валідну копію недоторканою у разі помилки)."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Повний опис можливостей Archify, типів діаграм, Explainer, Code Analysis, Story та способів встановлення"
+    },
+    {
+      "path": "archify/SKILL.md",
+      "role": "Основний playbook-контракт Agent Skill для роботи AI-агентів із діаграмами та сторінками"
+    },
+    {
+      "path": "archify/bin/archify.mjs",
+      "role": "Головний CLI-інструмент валідації, локального прев'ю, порівняння та атомарної доставки"
+    },
+    {
+      "path": "archify/renderers/architecture/render-architecture.mjs",
+      "role": "Рендерер архітектурних діаграм із підтримкою auto-layout, маршрутів та лінз"
+    },
+    {
+      "path": "archify/explainer/render.mjs",
+      "role": "Рендерер односторінкових Explainer-відповідей у 4 візуальних стилях"
+    },
+    {
+      "path": "archify/modules/code-analysis/bin/analyze-run.mjs",
+      "role": "CLI-раннер статичного аналізу Architecture Diagnosis"
+    },
+    {
+      "path": "archify/story/cli.mjs",
+      "role": "Інструмент створення керованих Story-презентацій і експорту відео"
+    },
+    {
+      "path": "archify-pr/SKILL.md",
+      "role": "Компаньйон-скіл для візуального огляду Pull/Merge Request"
+    },
+    {
+      "path": "archify/assets/template.html",
+      "role": "Базовий автономний HTML-шаблон інтерактивного вьювера"
+    },
+    {
+      "path": "package.json",
+      "role": "Скрипти тестування репозиторію (`test:core`, `test:generated`, `test:full`, `test:browser`) та dev-залежності"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "JavaScript (ESM)",
+      "Node.js",
+      "HTML/SVG",
+      "JSON Schema (Ajv)",
+      "pnpm Workspaces",
+      "Agent Skills"
+    ],
+    "runtimes": [
+      "Node.js >=18 (у CI тестовано 18, 20, 22, 24)"
+    ],
+    "packageManagers": [
+      "pnpm"
+    ],
+    "services": [
+      "Claude Code / Codex / Cursor / OpenCode / GitHub Copilot / Devin / DeepSeek Harness / Hermes Agent"
+    ],
+    "envVars": [
+      {
+        "name": "ARCHIFY_UPDATE_CHECK_DISABLED",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "ARCHIFY_UPDATE_NOTICE_DISABLED",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>paperclipai/paperclip — опис функцій і архітектури</title>
+  <meta name="description" content="Open-source платформа оркестрації команд AI-агентів (Node.js + React + PostgreSQL + нативний Runner) з оргструктурою, цілями, атомарними завданнями, бюджетами, апрувалами, рутинами, скілами й MCP-контролем" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="paperclipai/paperclip — опис функцій і архітектури" />
+  <meta property="og:description" content="Open-source платформа оркестрації команд AI-агентів (Node.js + React + PostgreSQL + нативний Runner) з оргструктурою, цілями, атомарними завданнями, бюджетами, апрувалами, рутинами, скілами й MCP-контролем" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/paperclipai-paperclip/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/paperclipai-paperclip/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="paperclipai/paperclip — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Open-source платформа оркестрації команд AI-агентів (Node.js + React + PostgreSQL + нативний Runner) з оргструктурою, цілями, атомарними завданнями, бюджетами, апрувалами, рутинами, скілами й MCP-контролем" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Оркестрація автономних команд AI-агентів (Control Plane)</span></div>
+      <h1>paperclipai/paperclip</h1>
+      <p class="lead">Open-source платформа оркестрації команд AI-агентів (Node.js + React + PostgreSQL + нативний Runner) з оргструктурою, цілями, атомарними завданнями, бюджетами, апрувалами, рутинами, скілами й MCP-контролем</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: The open-source app everyone uses to manage agents at work</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 122 075</span>
+        <span class="badge">Гілка: master @ c009002</span>
+        <span class="badge">Проаналізовано: 15 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/paperclipai/paperclip" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://paperclip.ing" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Paperclip реалізує підхід «якщо OpenClaw — це співробітник, то Paperclip — це компанія» поверх чотирьох стовпів: Agentic Task Manager, Org Chart for Agents, Agent Employee Training та Agentic OS. Платформа координує довільних агентів (Claude Code, Codex, Cursor, Gemini CLI, OpenClaw, Hermes, Antigravity) через чергу пробуджень Heartbeat у PostgreSQL, підтримує мультиорганізаційну ізоляцію, швидкий локальний старт (`npx paperclipai@latest onboard --yes`) із вбудованим Postgres і розширювану систему плагінів та пісочниць.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Керівники й засновники, які будують автономні AI-організації з прозорою оргструктурою, бюджетами, цілями та контролем якості</li>
+            <li>Розробники, що координують десятки агентів (Claude Code, Codex, Cursor, OpenClaw, Gemini CLI) у спільних проєктах замість ручного перемикання вкладок термінала</li>
+            <li>Platform- та IT-команди, яким потрібен self-hosted control plane із мульти-організаційними межами, RBAC, сховищем секретів, ізольованими раннерами й аудитом подій</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#multi-agent</span><span class="tag">#orchestration</span><span class="tag">#control-plane</span><span class="tag">#org-chart</span><span class="tag">#governance</span><span class="tag">#budgets</span><span class="tag">#mcp</span><span class="tag">#nodejs</span><span class="tag">#react</span><span class="tag">#postgresql</span><span class="tag">#self-hosted</span><span class="tag">#openclaw</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Оргструктура, ієрархія цілей і таск-менеджер з атомарним чекаутом</h3>
+              </div>
+              <p>Змішана оргструктура для людей та агентів, прив&#39;язка кожного завдання до цілей компанії та атомарне блокування виконання для запобігання конфліктним запускам.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Тікети містять родовід цілей (`company → project → goal → parent`), першокласні блокуючі залежності, треди обговорень, вкладення, документи з прив&#39;язаними коментарями й артефактами. Атомарний checkout із lock-механізмом не дає двом запускам одночасно взяти одне завдання, а межі організацій і приватні проєкти ізолюють дані в межах одного інстансу.</div>
+              <ul class="clean-list">
+                <li>Змішаний Org Chart (люди + агенти) з ролями, посадами, підпорядкуванням і делегуванням</li>
+                <li>Атомарний чекаут завдань і збереження повного контексту обговорень між запусками</li>
+                <li>Незалежні організації (multi-company) та приватні завдання в одному розгортанні</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/services/issues.ts" target="_blank" rel="noreferrer">server/src/services/issues.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/services/agents.ts" target="_blank" rel="noreferrer">server/src/services/agents.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/routes/issues.ts" target="_blank" rel="noreferrer">server/src/routes/issues.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/routes/agents.ts" target="_blank" rel="noreferrer">server/src/routes/agents.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/routes/companies.ts" target="_blank" rel="noreferrer">server/src/routes/companies.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/realtime/live-events-ws.ts" target="_blank" rel="noreferrer">server/src/realtime/live-events-ws.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Черга пробуджень Heartbeat, адаптери BYOA (12+ агентів) і нативний Runner</h3>
+              </div>
+              <p>Черга пробуджень у базі даних координує запуск будь-яких локальних CLI-агентів, HTTP-ботів і хмарних пісочниць із відновленням сесій та авто-рекавері.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Сервіс `heartbeat.ts` об&#39;єднує сигнали пробудження (coalescing), перевіряє ліміти, готує робочий простір (git worktree або хмарну пісочницю на базі e2b, Cloudflare, Daytona, Modal, Kubernetes), ін&#39;єктує секрети й скіли та викликає адаптер (`claude-local`, `codex-local`, `cursor-local`, `gemini-local`, `openclaw-gateway`, `hermes-gateway`, `opencode-local`, `pi-local`, а також Grok/Kimi/Copilot/Antigravity) через нативний Runner.</div>
+              <ul class="clean-list">
+                <li>Адаптери для 12+ агентних середовищ і зовнішніх HTTP/webhook ботів</li>
+                <li>Відновлення стану сесій після перезапусків та обмежене авто-відновлення збоїв</li>
+                <li>Ізольовані робочі простори (git worktrees і провайдери sandbox-рантаймів)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/services/heartbeat.ts" target="_blank" rel="noreferrer">server/src/services/heartbeat.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/paperclip-runner/src/index.ts" target="_blank" rel="noreferrer">packages/paperclip-runner/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/adapters/claude-local/src/index.ts" target="_blank" rel="noreferrer">packages/adapters/claude-local/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/adapters/codex-local/src/index.ts" target="_blank" rel="noreferrer">packages/adapters/codex-local/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/adapters/cursor-local/src/index.ts" target="_blank" rel="noreferrer">packages/adapters/cursor-local/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/adapters/gemini-local/src/index.ts" target="_blank" rel="noreferrer">packages/adapters/gemini-local/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/adapters/openclaw-gateway/src/index.ts" target="_blank" rel="noreferrer">packages/adapters/openclaw-gateway/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/adapters/hermes-gateway/src/index.ts" target="_blank" rel="noreferrer">packages/adapters/hermes-gateway/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/adapters/opencode-local/src/index.ts" target="_blank" rel="noreferrer">packages/adapters/opencode-local/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/adapters/pi-local/src/index.ts" target="_blank" rel="noreferrer">packages/adapters/pi-local/src/index.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Управління витратами, бюджети, апрували та рутини за розкладом</h3>
+              </div>
+              <p>Контроль токенів і витрат із жорстким зупиненням при перевищенні лімітів, етапи погодження найму й дій, а також періодичні завдання за cron або вебхуками.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модулі обліку відстежують витрати в розрізі компанії, агента, проєкту, цілі, завдання, провайдера й моделі з порогами попереджень та hard stops. Політики governance забезпечують рев&#39;ю найму, планів і результатів роботи з версіонуванням конфігів і відкатом, а `routines.ts` запускає повторювані процеси за cron, API чи webhook.</div>
+              <ul class="clean-list">
+                <li>Деталізовані бюджети й автоматичні hard-stop при досягненні лімітів</li>
+                <li>Етапи апруву для найму, планів, викликів інструментів і завершення завдань</li>
+                <li>Періодичні рутини з політиками паралельності та catch-up</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/services/budgets.ts" target="_blank" rel="noreferrer">server/src/services/budgets.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/services/approvals.ts" target="_blank" rel="noreferrer">server/src/services/approvals.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/services/routines.ts" target="_blank" rel="noreferrer">server/src/services/routines.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/routes/costs.ts" target="_blank" rel="noreferrer">server/src/routes/costs.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/routes/approvals.ts" target="_blank" rel="noreferrer">server/src/routes/approvals.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/routes/routines.ts" target="_blank" rel="noreferrer">server/src/routes/routines.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">MCP Tool Gateway, підключені застосунки, секрети та відповідальна атрибуція</h3>
+              </div>
+              <p>Керований доступ агентів до зовнішніх сервісів та MCP-інструментів із розділенням прав людини й агента, шифрованими секретами та приватним доступом через Tailscale.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Підключення до GitHub, Notion, Railway або власного MCP-сервера регулюються гранульованими дозволами (`Allowed`, `Ask first`, `Off`), а спільні агенти можуть виконувати операції від імені відповідального користувача. Короткоживучі JWT запуску (`agent-auth-jwt.ts`), зашифровані корпоративні/персональні секрети та брокер `tailscale-https-broker` захищають продакшн- і віддалене керування.</div>
+              <ul class="clean-list">
+                <li>Контроль викликів інструментів (`Allowed` / `Ask first` / `Off`) і відповідальна атрибуція</li>
+                <li>Шифроване сховище секретів без копіювання значень у звичайні конфіги агентів</li>
+                <li>Два режими доступу (trusted local / authenticated) і брокер Tailscale HTTPS</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/mcp-server/src/index.ts" target="_blank" rel="noreferrer">packages/mcp-server/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/mcp-server/src/stdio.ts" target="_blank" rel="noreferrer">packages/mcp-server/src/stdio.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/mcp-server/src/tools.ts" target="_blank" rel="noreferrer">packages/mcp-server/src/tools.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/services/secrets.ts" target="_blank" rel="noreferrer">server/src/services/secrets.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/agent-auth-jwt.ts" target="_blank" rel="noreferrer">server/src/agent-auth-jwt.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/tailscale-https-broker/src/index.ts" target="_blank" rel="noreferrer">packages/tailscale-https-broker/src/index.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Skill Studio, каталоги готових команд і портативність компаній</h3>
+              </div>
+              <p>Вбудований менеджер скілів з тестами й версіонуванням, каталог готових AI-команд і експорт/імпорт цілих організацій без витоку секретів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `skills-catalog` ін&#39;єктує робочі інструкції в рантайм агентів, а Skill Studio зберігає тестові вхідні дані, евали й історію версій для відкату. `teams-catalog` розгортає готові команди (`core-exec-team`, `product-design`, `product-engineering`), а `company-portability.ts` експортує чи імпортує пакети компаній з очищенням секретів.</div>
+              <ul class="clean-list">
+                <li>Skill Studio: тестування скілів на збережених прикладах та історія ревізій</li>
+                <li>Каталог готових команд із ролями, скілами, проєктами та рутинами</li>
+                <li>Портативний експорт/імпорт організацій з очищенням секретів і контролем колізій</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/skills-catalog/src/index.ts" target="_blank" rel="noreferrer">packages/skills-catalog/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/teams-catalog/src/index.ts" target="_blank" rel="noreferrer">packages/teams-catalog/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/services/company-portability.ts" target="_blank" rel="noreferrer">server/src/services/company-portability.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/skills/paperclip/SKILL.md" target="_blank" rel="noreferrer">skills/paperclip/SKILL.md</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/skills/paperclip-create-agent/SKILL.md" target="_blank" rel="noreferrer">skills/paperclip-create-agent/SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Система плагінів, Agent Chat, мобільний UI, CLI та спостережуваність</h3>
+              </div>
+              <p>Ізольовані out-of-process плагіни, чат з агентами й CEO, адаптивний веб/мобільний UI, нульовий старт через CLI з вбудованим Postgres і телеметрія.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `plugin-loader.ts` і `@paperclipai/plugin-sdk` дають змогу розширювати платформу окремими процесами з власними задачами, інструментами й UI-вкладками. React 19 UI (адаптований під смартфони) підтримує Agent Chat і конектори Slack/Discord/Telegram/AgentMail, CLI (`npx paperclipai@latest onboard --yes` і `test-drive`) сам підіймає embedded Postgres, а сервер підтримує OpenTelemetry та Sentry.</div>
+              <ul class="clean-list">
+                <li>Out-of-process Plugin SDK з ізольованими воркерами та розширенням UI</li>
+                <li>Локальний запуск за одну команду (`onboard --yes` / `test-drive`) з embedded PostgreSQL</li>
+                <li>Мобільно-дружній React-інтерфейс, Agent Chat і опційна інтеграція OpenTelemetry / Sentry</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/services/plugin-loader.ts" target="_blank" rel="noreferrer">server/src/services/plugin-loader.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/plugins/sdk/src/index.ts" target="_blank" rel="noreferrer">packages/plugins/sdk/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/ui/src/App.tsx" target="_blank" rel="noreferrer">ui/src/App.tsx</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/cli/src/index.ts" target="_blank" rel="noreferrer">cli/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/cli/src/commands/onboard.ts" target="_blank" rel="noreferrer">cli/src/commands/onboard.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/cli/src/commands/run.ts" target="_blank" rel="noreferrer">cli/src/commands/run.ts</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Монорепозиторій на pnpm + Turborepo об&#39;єднує Node.js (`&gt;=24.11`) control-plane сервер (`server/`), шар PostgreSQL і міграцій (`packages/db`, з embedded Postgres для локального старту та зовнішнім Postgres для продакшену), веб/мобільний інтерфейс на React 19 + Vite (`ui/`), CLI (`cli/`), виділений двигун виконання (`packages/paperclip-runner`), 12+ адаптерів агентів (`packages/adapters/*`), MCP-сервер (`packages/mcp-server`), out-of-process Plugin SDK (`packages/plugins/sdk`) та каталоги скілів і команд.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/index.ts" target="_blank" rel="noreferrer">server/src/index.ts</a></td><td>Точка входу control-plane сервера Paperclip (HTTP API, WebSocket, черга Heartbeat та інтеграції)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/cli/src/index.ts" target="_blank" rel="noreferrer">cli/src/index.ts</a></td><td>CLI `paperclipai` для онбордингу, керування інстансом, `test-drive` і конфігурації</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/ui/src/main.tsx" target="_blank" rel="noreferrer">ui/src/main.tsx</a></td><td>Точка монтування веб- та мобільного React-застосунку</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/paperclip-runner/src/index.ts" target="_blank" rel="noreferrer">packages/paperclip-runner/src/index.ts</a></td><td>Рушій виконання сесій агентів, контрактів середовища та відновлення</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/mcp-server/src/index.ts" target="_blank" rel="noreferrer">packages/mcp-server/src/index.ts</a></td><td>Публічний вхід MCP-сервера для інтеграції інструментів Paperclip</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Control-Plane сервер, маршрути й Realtime (`server/src`)</strong>
+              <p style="margin-top:6px">Запускає HTTP/REST API, аутентифікацію, короткоживучі JWT агентів і трансляцію подій у реальному часі через WebSocket.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/index.ts" target="_blank" rel="noreferrer">server/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/app.ts" target="_blank" rel="noreferrer">server/src/app.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/config.ts" target="_blank" rel="noreferrer">server/src/config.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/agent-auth-jwt.ts" target="_blank" rel="noreferrer">server/src/agent-auth-jwt.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/realtime/live-events-ws.ts" target="_blank" rel="noreferrer">server/src/realtime/live-events-ws.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/routes/issues.ts" target="_blank" rel="noreferrer">server/src/routes/issues.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/routes/agents.ts" target="_blank" rel="noreferrer">server/src/routes/agents.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Сервіси оркестрації, бюджетів, апрувалів, рутин і секретів</strong>
+              <p style="margin-top:6px">Реалізують ядро бізнес-логіки: чергу пробуджень, життєвий цикл завдань, контроль витрат, погодження, розклади, секрети й експорт компаній.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/services/heartbeat.ts" target="_blank" rel="noreferrer">server/src/services/heartbeat.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/services/issues.ts" target="_blank" rel="noreferrer">server/src/services/issues.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/services/budgets.ts" target="_blank" rel="noreferrer">server/src/services/budgets.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/services/approvals.ts" target="_blank" rel="noreferrer">server/src/services/approvals.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/services/routines.ts" target="_blank" rel="noreferrer">server/src/services/routines.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/services/secrets.ts" target="_blank" rel="noreferrer">server/src/services/secrets.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/services/company-portability.ts" target="_blank" rel="noreferrer">server/src/services/company-portability.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Адаптери AI-агентів і нативний Runner</strong>
+              <p style="margin-top:6px">Інкапсулюють запуск і протоколи взаємодії для Claude Code, Codex, Cursor, Gemini CLI, OpenClaw, Hermes та інших середовищ.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/paperclip-runner/src/index.ts" target="_blank" rel="noreferrer">packages/paperclip-runner/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/adapters/claude-local/src/index.ts" target="_blank" rel="noreferrer">packages/adapters/claude-local/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/adapters/codex-local/src/index.ts" target="_blank" rel="noreferrer">packages/adapters/codex-local/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/adapters/cursor-local/src/index.ts" target="_blank" rel="noreferrer">packages/adapters/cursor-local/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/adapters/gemini-local/src/index.ts" target="_blank" rel="noreferrer">packages/adapters/gemini-local/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/adapters/openclaw-gateway/src/index.ts" target="_blank" rel="noreferrer">packages/adapters/openclaw-gateway/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/adapters/hermes-gateway/src/index.ts" target="_blank" rel="noreferrer">packages/adapters/hermes-gateway/src/index.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>База даних PostgreSQL, MCP-сервер і Tailscale-брокер</strong>
+              <p style="margin-top:6px">Забезпечують персистентне зберігання стану й аудит-логів, стандартний інтерфейс MCP і захищену приватну мережу.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/db/src/index.ts" target="_blank" rel="noreferrer">packages/db/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/db/src/client.ts" target="_blank" rel="noreferrer">packages/db/src/client.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/mcp-server/src/index.ts" target="_blank" rel="noreferrer">packages/mcp-server/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/mcp-server/src/stdio.ts" target="_blank" rel="noreferrer">packages/mcp-server/src/stdio.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/mcp-server/src/tools.ts" target="_blank" rel="noreferrer">packages/mcp-server/src/tools.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/tailscale-https-broker/src/index.ts" target="_blank" rel="noreferrer">packages/tailscale-https-broker/src/index.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Система плагінів, каталоги скілів і готових команд</strong>
+              <p style="margin-top:6px">Відповідають за завантаження out-of-process плагінів і постачання вбудованих скілів та шаблонів команд.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/services/plugin-loader.ts" target="_blank" rel="noreferrer">server/src/services/plugin-loader.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/plugins/sdk/src/index.ts" target="_blank" rel="noreferrer">packages/plugins/sdk/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/skills-catalog/src/index.ts" target="_blank" rel="noreferrer">packages/skills-catalog/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/teams-catalog/src/index.ts" target="_blank" rel="noreferrer">packages/teams-catalog/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/skills/paperclip/SKILL.md" target="_blank" rel="noreferrer">skills/paperclip/SKILL.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Веб-/мобільний React UI та CLI (`ui`, `cli`)</strong>
+              <p style="margin-top:6px">Надають панель керування компаніями й агентами у браузері або на телефоні та CLI для розгортання й адміністрування.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/ui/src/main.tsx" target="_blank" rel="noreferrer">ui/src/main.tsx</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/ui/src/App.tsx" target="_blank" rel="noreferrer">ui/src/App.tsx</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/cli/src/index.ts" target="_blank" rel="noreferrer">cli/src/index.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/cli/src/commands/onboard.ts" target="_blank" rel="noreferrer">cli/src/commands/onboard.ts</a><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/cli/src/commands/run.ts" target="_blank" rel="noreferrer">cli/src/commands/run.ts</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Користувач або періодична рутина створює завдання з прив&#39;язкою до проєкту й цілі компанії, або ставить задачу агенту через Agent Chat із передачею в тікет.</li>
+            <li>Сервіс Heartbeat (`server/src/services/heartbeat.ts`) ставить запит на пробудження у чергу PostgreSQL, перевіряє бюджетні ліміти, атомарно захоплює завдання, готує робочий простір (git worktree / sandbox) і передає скіли, секрети та короткоживучий JWT.</li>
+            <li>Відповідний адаптер (`claude-local`, `codex-local`, `openclaw-gateway`, `cursor-local` тощо) або `paperclip-runner` запускає сесію агента, а виклики зовнішніх систем проходять через керований MCP Tool Gateway із перевіркою дозволів і апрувалів.</li>
+            <li>Логи запусків, витрати токенів, артефакти та події активності фіксуються в PostgreSQL, миттєво оновлюються в React UI через WebSocket (`live-events-ws.ts`) і за потреби проходять етап рев&#39;ю людиною чи агентом-менеджером.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Кореневий маніфест скриптів розробки, збірки, міграцій БД, Vitest/Playwright і pnpm overrides</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/pnpm-workspace.yaml" target="_blank" rel="noreferrer">pnpm-workspace.yaml</a></td><td>Конфігурація workspace-пакетів (`packages/*`, `adapters/*`, `plugins/*`, `server`, `ui`, `cli`) і патчів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд чотирьох стовпів, підтримуваних агентів, архітектури, швидкого старту й дорожньої карти</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a></td><td>Мультистейдж-збірка продакшн-образу на `node:24.24.0-trixie-slim` із GitHub CLI, Tailscale і offline pnpm deps</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/index.ts" target="_blank" rel="noreferrer">server/src/index.ts</a></td><td>Головна точка входу серверної частини control plane</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/server/src/services/heartbeat.ts" target="_blank" rel="noreferrer">server/src/services/heartbeat.ts</a></td><td>Оркестратор пробуджень агентів, перевірки бюджетів, ін&#39;єкції контексту й виклику адаптерів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/db/src/index.ts" target="_blank" rel="noreferrer">packages/db/src/index.ts</a></td><td>Схеми, клієнт та міграції PostgreSQL (embedded і зовнішній)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/paperclip-runner/src/index.ts" target="_blank" rel="noreferrer">packages/paperclip-runner/src/index.ts</a></td><td>Ядро виконання завдань агентів, контрактів середовища і відновлення</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/packages/mcp-server/src/index.ts" target="_blank" rel="noreferrer">packages/mcp-server/src/index.ts</a></td><td>Реалізація MCP-сервера та інструментів доступу для зовнішніх клієнтів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/paperclipai/paperclip/blob/c009002c58a905c7d6c6949d72ae62f01620f857/cli/src/index.ts" target="_blank" rel="noreferrer">cli/src/index.ts</a></td><td>CLI-інтерфейс `paperclipai` (`onboard`, `test-drive`, `configure`, запуск сервісу)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Node.js</span> <span class="badge badge-accent" style="margin:2px">React 19</span> <span class="badge badge-accent" style="margin:2px">Vite</span> <span class="badge badge-accent" style="margin:2px">PostgreSQL (Embedded &amp; External)</span> <span class="badge badge-accent" style="margin:2px">Hono / WebSocket</span> <span class="badge badge-accent" style="margin:2px">ACP / acpx</span> <span class="badge badge-accent" style="margin:2px">MCP (Model Context Protocol)</span> <span class="badge badge-accent" style="margin:2px">Rust (Native Runner)</span> <span class="badge badge-accent" style="margin:2px">Playwright &amp; Vitest</span> <span class="badge badge-accent" style="margin:2px">Turborepo</span> <span class="badge badge-accent" style="margin:2px">OpenTelemetry &amp; Sentry (опційно)</span> <span class="badge badge-accent" style="margin:2px">Docker &amp; Tailscale</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js &gt;=24.11.0</code> <code>Docker (node:24.24.0-trixie-slim)</code> <code>Rust (для збірки нативного Runner із джерел)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pnpm 9.15+ (workspaces)</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">PostgreSQL (embedded-postgres локально або зовнішній PostgreSQL)</span> <span class="badge badge-sky" style="margin:2px">AI-агенти та провайдери (Claude Code, Codex, Cursor, Gemini CLI, OpenClaw, Hermes, OpenCode, Pi, Grok, Kimi, Copilot, Antigravity)</span> <span class="badge badge-sky" style="margin:2px">Хмарні пісочниці (e2b, Cloudflare, Daytona, Modal, Kubernetes)</span> <span class="badge badge-sky" style="margin:2px">Коннектори (GitHub, Notion, Railway, Slack, Discord, Telegram, AgentMail, MCP)</span> <span class="badge badge-sky" style="margin:2px">OpenTelemetry / Sentry / Tailscale (опційно)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>DATABASE_URL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PORT</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>BETTER_AUTH_SECRET</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PAPERCLIP_TOOL_ACTION_SIGNING_SECRET</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>ANTHROPIC_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OPENAI_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PAPERCLIP_RUNNER_BINARY</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OTEL_EXPORTER_OTLP_ENDPOINT</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>PAPERCLIP_TELEMETRY_DISABLED</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: paperclipai/paperclip (master @ c009002)</span>
+      <span>Останній коміт: 15 груд. 2026 р. · Зібрано: 15 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>
