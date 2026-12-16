@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>morluto/rea — опис функцій і архітектури</title>
+  <meta name="description" content="MCP-сервер, CLI та набір скілів для AI-агентів із реверс-інжинірингу програм, бінарників, сайтів і мобільних застосунків" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="morluto/rea — опис функцій і архітектури" />
+  <meta property="og:description" content="MCP-сервер, CLI та набір скілів для AI-агентів із реверс-інжинірингу програм, бінарників, сайтів і мобільних застосунків" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/morluto-rea/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/morluto-rea/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="morluto/rea — опис функцій і архітектури" />
+  <meta name="twitter:description" content="MCP-сервер, CLI та набір скілів для AI-агентів із реверс-інжинірингу програм, бінарників, сайтів і мобільних застосунків" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">AI-агентний реверс-інжиніринг та аналіз програм</span></div>
+      <h1>morluto/rea</h1>
+      <p class="lead">MCP-сервер, CLI та набір скілів для AI-агентів із реверс-інжинірингу програм, бінарників, сайтів і мобільних застосунків</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 501 186</span>
+        <span class="badge">Гілка: main @ cd2362a</span>
+        <span class="badge">Проаналізовано: 16 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/morluto/rea" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://rea.tools" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (4)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (8)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>REA (Reverse Engineer Anything, пакет rea-agents) підключає AI-агентів кодування (Claude Code, Codex, Cursor та інші MCP-хости) до інструментів статичного й динамічного аналізу програм без вихідного коду. Платформа об&#39;єднує декомпілятори нативних бінарників (Hopper, Ghidra, IDA, Rizin, Cutter), інструменти для JavaScript/Electron/V8, Android/JADX, .NET, прошивок, браузерної й мережевої телеметрії (mitmproxy, tshark/PCAP, Frida), а також формує доказові звіти й відтворювані RL-середовища на основі записаних сесій.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники, які досліджують роботу застосунків, ігор або сайтів за допомогою AI-агентів</li>
+            <li>Інженери з безпеки, аналітики бінарного коду та дослідники сумісності/архівування ПЗ</li>
+            <li>Автори AI-агентів і RL-середовищ, що потребують верифікованих доказів із реальних бінарників і мережевих трас</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#typescript</span><span class="tag">#mcp</span><span class="tag">#reverse-engineering</span><span class="tag">#agent-skills</span><span class="tag">#ghidra</span><span class="tag">#hopper</span><span class="tag">#ida</span><span class="tag">#frida</span><span class="tag">#electron</span><span class="tag">#cli</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">MCP-сервер доказів, CLI-інструментарій та інтеграція з AI-агентами</h3>
+              </div>
+              <p>Надає єдиний локальний MCP-сервер і CLI `rea-agents`, що повертають структуровані докази та обмеження висновків.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Команда `npx rea-agents setup` автоматично налаштовує підключення для підтримуваних агентів (Claude Code, Codex, Cursor) через маніфести .claude-plugin/plugin.json, .codex-plugin/plugin.json і .cursor-plugin/plugin.json та скіл .agents/skills/reverse-engineer-anything/SKILL.md. Сервер src/server/EvidenceMcpServer.ts та CLI src/cli.ts оркеструють сесії аналізу й експортують знімки доказів.</div>
+              <ul class="clean-list">
+                <li>Локальне виконання на машині користувача без завантаження програм у хмару</li>
+                <li>Діагностика готовності провайдерів і агентів через doctorRuntime.ts та mcpDoctor.ts</li>
+                <li>Контракти інструментів, сесій і промптів зафіксовані в docs/reference/mcp-contracts.md</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/main.ts" target="_blank" rel="noreferrer">src/main.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/cli.ts" target="_blank" rel="noreferrer">src/cli.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/server/EvidenceMcpServer.ts" target="_blank" rel="noreferrer">src/server/EvidenceMcpServer.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/mcpDoctor.ts" target="_blank" rel="noreferrer">src/mcpDoctor.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/.agents/skills/reverse-engineer-anything/SKILL.md" target="_blank" rel="noreferrer">.agents/skills/reverse-engineer-anything/SKILL.md</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/.codex-plugin/plugin.json" target="_blank" rel="noreferrer">.codex-plugin/plugin.json</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/.cursor-plugin/plugin.json" target="_blank" rel="noreferrer">.cursor-plugin/plugin.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Декомпіляція нативних бінарників (Hopper, Ghidra, IDA, Cutter, Rizin)</h3>
+              </div>
+              <p>Підключає професійні дизасемблери й декомпілятори через мости, повертаючи адреси, графи викликів і псевдокод.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Для кожного рушія існують спеціалізовані модулі координації та мости: src/hopper/ (bridge/hopper_bridge.py), src/ghidra/ (bridge/ghidra/ReaGhidraBridge.java), src/ida/ (bridge/ida/hexrays_queries.py) та bridge/cutter/rea_bridge.py. Життєвий цикл процесів і таймаути контролює src/providers/BridgeStartupCoordinator.ts, а результати приводяться до єдиних контрактів.</div>
+              <ul class="clean-list">
+                <li>Підтримка Windows, macOS і Linux (x64/ARM, включно з нативним аддоном для Windows)</li>
+                <li>Підтримка спеціалізованих форматів: Go, Rust, IL2CPP, Erlang, LabVIEW, UEFI та прошивок</li>
+                <li>Чітке розмежування ліцензій: REA працює лише з легально отриманими інструментами користувача</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/providers/BridgeStartupCoordinator.ts" target="_blank" rel="noreferrer">src/providers/BridgeStartupCoordinator.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/hopper/BridgeLauncher.ts" target="_blank" rel="noreferrer">src/hopper/BridgeLauncher.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/ghidra/GhidraAdmission.ts" target="_blank" rel="noreferrer">src/ghidra/GhidraAdmission.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/ida/IdaCallGraph.ts" target="_blank" rel="noreferrer">src/ida/IdaCallGraph.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/bridge/hopper_bridge.py" target="_blank" rel="noreferrer">bridge/hopper_bridge.py</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/bridge/ghidra/ReaGhidraBridge.java" target="_blank" rel="noreferrer">bridge/ghidra/ReaGhidraBridge.java</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/bridge/ida/hexrays_queries.py" target="_blank" rel="noreferrer">bridge/ida/hexrays_queries.py</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/bridge/cutter/rea_bridge.py" target="_blank" rel="noreferrer">bridge/cutter/rea_bridge.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Аналіз JavaScript, Electron, веб-бандлів, .NET та Android APK</h3>
+              </div>
+              <p>Інспектує десктопні Electron-застосунки, обфускований JS, збірки .NET, веб-сторінки та Android-пакети.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Воркери JavaScriptAnalysisWorker.ts у src/javascript/ розбирають скрипти, source maps та V8-артефакти; src/electron/ElectronFuseReader.ts читає конфігурацію Electron Fuses; src/dotnet/ManagedArtifactInspector.ts аналізує .NET-збірки; а src/android/ разом із bridge/android/ReaJadxBridge.java і src/composition/apktool.ts декомпілюють APK, маніфести й JNI-бібліотеки.</div>
+              <ul class="clean-list">
+                <li>Відстеження IPC-каналів Electron (від сторінки через preload до main-процесу)</li>
+                <li>Аналіз маніфестів Android, підписів APK і прогард-мапінгів</li>
+                <li>Підтримка смарт-контрактів EVM (third_party/evmole) та WebAssembly (WABT)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/javascript/analysis/JavaScriptAnalysisWorker.ts" target="_blank" rel="noreferrer">src/javascript/analysis/JavaScriptAnalysisWorker.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/electron/ElectronFuseReader.ts" target="_blank" rel="noreferrer">src/electron/ElectronFuseReader.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/dotnet/ManagedArtifactInspector.ts" target="_blank" rel="noreferrer">src/dotnet/ManagedArtifactInspector.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/android/AndroidManifestXml.ts" target="_blank" rel="noreferrer">src/android/AndroidManifestXml.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/composition/apktool.ts" target="_blank" rel="noreferrer">src/composition/apktool.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/bridge/android/ReaJadxBridge.java" target="_blank" rel="noreferrer">bridge/android/ReaJadxBridge.java</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Динамічне спостереження, перехоплення трафіку та RL-середовища</h3>
+              </div>
+              <p>Записує поведінку програм у реальному часі (Frida, LLDB, браузер, mitmproxy, PCAP) та будує практичні RL-середовища.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модулі src/frida/FridaInstrumentationManager.ts, bridge/native/rea_lldb_tracer.py, src/captures/TsharkCaptureProvider.ts, src/pcap/ і bridge/mitmproxy/capture.py фіксують виклики, HTTP/DNS-трафік і падіння. Окремі скрипти bridge/agentenv/ (capture.py, computer.py, solve.py) перетворюють записані веб-сесії або Linux-десктопи на локальні RL-тренажери для агентів.</div>
+              <ul class="clean-list">
+                <li>Відтворення веб-сценаріїв і мережевих записів без доступу до продакшену</li>
+                <li>Аналіз дампів падінь через pwntools і pwndbg (bridge/pwntools/, bridge/pwndbg/)</li>
+                <li>Інтеграція з інструментами інспекції нативного UI на macOS і Windows</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/frida/FridaInstrumentationManager.ts" target="_blank" rel="noreferrer">src/frida/FridaInstrumentationManager.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/captures/TsharkCaptureProvider.ts" target="_blank" rel="noreferrer">src/captures/TsharkCaptureProvider.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/browser/BrowserScenarioSessionPort.ts" target="_blank" rel="noreferrer">src/browser/BrowserScenarioSessionPort.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/bridge/native/rea_lldb_tracer.py" target="_blank" rel="noreferrer">bridge/native/rea_lldb_tracer.py</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/bridge/mitmproxy/capture.py" target="_blank" rel="noreferrer">bridge/mitmproxy/capture.py</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/bridge/agentenv/capture.py" target="_blank" rel="noreferrer">bridge/agentenv/capture.py</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/bridge/agentenv/solve.py" target="_blank" rel="noreferrer">bridge/agentenv/solve.py</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Ядро побудоване на TypeScript (ESM-пакет rea-agents для Node.js 22/24/26) із модульним поділом на провайдери аналізу в src/, мости до зовнішніх рушіїв на Python/Java/Swift у bridge/, платформені скіли/плагіни (.agents/, .claude-plugin/, .codex-plugin/, .cursor-plugin/) та документаційний портал website/.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/scripts/rea.mjs" target="_blank" rel="noreferrer">scripts/rea.mjs</a></td><td>Виконуваний CLI-запускач бінарників rea та rea-agents</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/main.ts" target="_blank" rel="noreferrer">src/main.ts</a></td><td>Головна точка входу сервера та командного раннера</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/cli.ts" target="_blank" rel="noreferrer">src/cli.ts</a></td><td>CLI-інтерфейс для автономного аналізу, налаштування агентів і роботи зі знімками</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/server/EvidenceMcpServer.ts" target="_blank" rel="noreferrer">src/server/EvidenceMcpServer.ts</a></td><td>Реалізація MCP-сервера, що надає інструменти дослідження й доказові відповіді AI-агентам</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/mcp.json" target="_blank" rel="noreferrer">mcp.json</a></td><td>Декларативний маніфест конфігурації MCP-сервера</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>MCP-сервер, CLI та діагностика</strong>
+              <p style="margin-top:6px">Реєстрація інструментів, маршрутизація команд, перевірка готовності середовища та управління сесіями</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/main.ts" target="_blank" rel="noreferrer">src/main.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/cli.ts" target="_blank" rel="noreferrer">src/cli.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/server/EvidenceMcpServer.ts" target="_blank" rel="noreferrer">src/server/EvidenceMcpServer.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/server/EvidenceMcpServerCore.ts" target="_blank" rel="noreferrer">src/server/EvidenceMcpServerCore.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/mcpDoctor.ts" target="_blank" rel="noreferrer">src/mcpDoctor.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/doctorRuntime.ts" target="_blank" rel="noreferrer">src/doctorRuntime.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Провайдери статичного й бінарного аналізу</strong>
+              <p style="margin-top:6px">Адаптери для Hopper, Ghidra, IDA, Rizin, Cutter, .NET, JavaScript, Electron, Android і прошивок</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/providers/BridgeStartupCoordinator.ts" target="_blank" rel="noreferrer">src/providers/BridgeStartupCoordinator.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/hopper/HopperAnalysisProfile.ts" target="_blank" rel="noreferrer">src/hopper/HopperAnalysisProfile.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/ghidra/GhidraAnalysisProfile.ts" target="_blank" rel="noreferrer">src/ghidra/GhidraAnalysisProfile.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/javascript/analysis/JavaScriptAnalysisWorker.ts" target="_blank" rel="noreferrer">src/javascript/analysis/JavaScriptAnalysisWorker.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/dotnet/ManagedArtifactInspector.ts" target="_blank" rel="noreferrer">src/dotnet/ManagedArtifactInspector.ts</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/firmware/FirmwareProvider.ts" target="_blank" rel="noreferrer">src/firmware/FirmwareProvider.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Мости (Bridges) та RL-середовища</strong>
+              <p style="margin-top:6px">Зовнішні скрипти й розширення на Python, Java і Swift для взаємодії з декомпіляторами, трасерами та ізольованими середовищами</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/bridge/hopper_bridge.py" target="_blank" rel="noreferrer">bridge/hopper_bridge.py</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/bridge/ghidra/ReaGhidraBridge.java" target="_blank" rel="noreferrer">bridge/ghidra/ReaGhidraBridge.java</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/bridge/ida/hexrays_queries.py" target="_blank" rel="noreferrer">bridge/ida/hexrays_queries.py</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/bridge/android/ReaJadxBridge.java" target="_blank" rel="noreferrer">bridge/android/ReaJadxBridge.java</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/bridge/native/ReaNativeUI.swift" target="_blank" rel="noreferrer">bridge/native/ReaNativeUI.swift</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/bridge/agentenv/computer.py" target="_blank" rel="noreferrer">bridge/agentenv/computer.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Скіли, плагіни та документація</strong>
+              <p style="margin-top:6px">Готові скіли й маніфести для Claude Code, Codex, Cursor, а також довідники та кейс-стаді</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/.agents/skills/reverse-engineer-anything/SKILL.md" target="_blank" rel="noreferrer">.agents/skills/reverse-engineer-anything/SKILL.md</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/.claude-plugin/marketplace.json" target="_blank" rel="noreferrer">.claude-plugin/marketplace.json</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/docs/getting-started/installation.md" target="_blank" rel="noreferrer">docs/getting-started/installation.md</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/docs/getting-started/cli.md" target="_blank" rel="noreferrer">docs/getting-started/cli.md</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/docs/reference/mcp-contracts.md" target="_blank" rel="noreferrer">docs/reference/mcp-contracts.md</a><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/docs/reference/supported-targets.md" target="_blank" rel="noreferrer">docs/reference/supported-targets.md</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач ставить питання AI-агенту (або запускає CLI scripts/rea.mjs / src/cli.ts) щодо бінарника, Electron-застосунку, APK чи веб-сайту.</li>
+            <li>2. EvidenceMcpServer (src/server/EvidenceMcpServer.ts) обирає відповідний провайдер і через BridgeStartupCoordinator запускає локальний міст (Hopper, Ghidra, IDA, JADX, Frida, JS-воркер або Tshark).</li>
+            <li>3. Провайдер витягує фактичні артефакти — адреси, інструкції, IPC-канали, AST/source maps, мережеві пакети — і фіксує межі достовірності.</li>
+            <li>4. Результати повертаються агенту в структурованому вигляді з доказами, які агент може перевірити повторними запитами або використати для реконструкції функції / RL-середовища.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Маніфест пакета rea-agents (v7.1.0), бінарники rea/rea-agents та перелік файлів дистрибуції</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Головна документація, приклади кейсів (Dino, Notion, Aegis, DX-Ball, TH04), ліцензійні застереження та швидкий старт</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/server/EvidenceMcpServer.ts" target="_blank" rel="noreferrer">src/server/EvidenceMcpServer.ts</a></td><td>Ядро MCP-сервера з контрактами доказів для AI-агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/src/cli.ts" target="_blank" rel="noreferrer">src/cli.ts</a></td><td>Командний інтерфейс запуску аналізу й керування знімками</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/.agents/skills/reverse-engineer-anything/SKILL.md" target="_blank" rel="noreferrer">.agents/skills/reverse-engineer-anything/SKILL.md</a></td><td>Основний скіл для AI-агентів із посиланнями на методики аналізу різних платформ</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/docs/reference/supported-targets.md" target="_blank" rel="noreferrer">docs/reference/supported-targets.md</a></td><td>Повний перелік підтримуваних цілей аналізу та вимог до провайдерів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/docs/reference/mcp-contracts.md" target="_blank" rel="noreferrer">docs/reference/mcp-contracts.md</a></td><td>Специфікація контрактів MCP-інструментів, сесій і згенерований каталог</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/morluto/rea/blob/cd2362a78f47c2233da267beb3cbf2af36e72076/DISCLAIMER.md" target="_blank" rel="noreferrer">DISCLAIMER.md</a></td><td>Правила відповідального та законного використання інструментів реверс-інжинірингу</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Node.js</span> <span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">Java</span> <span class="badge badge-accent" style="margin:2px">Swift</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js 24.22.1</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Model Context Protocol (MCP)</span> <span class="badge badge-sky" style="margin:2px">Ghidra</span> <span class="badge badge-sky" style="margin:2px">Hopper Disassembler</span> <span class="badge badge-sky" style="margin:2px">IDA Pro</span> <span class="badge badge-sky" style="margin:2px">Frida</span> <span class="badge badge-sky" style="margin:2px">mitmproxy</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: morluto/rea (main @ cd2362a)</span>
+      <span>Останній коміт: 16 груд. 2026 р. · Зібрано: 16 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

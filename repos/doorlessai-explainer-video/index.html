@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>doorlessai/explainer-video — опис функцій і архітектури</title>
+  <meta name="description" content="Детермінований Three.js / WebGL / Canvas рушій і Agent Skill для створення 1080p explainer-відео та 3D-презентацій у 132 стилях топових YouTube-каналів (Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO) із нульовими витратами на відео-API" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="doorlessai/explainer-video — опис функцій і архітектури" />
+  <meta property="og:description" content="Детермінований Three.js / WebGL / Canvas рушій і Agent Skill для створення 1080p explainer-відео та 3D-презентацій у 132 стилях топових YouTube-каналів (Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO) із нульовими витратами на відео-API" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/doorlessai-explainer-video/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/doorlessai-explainer-video/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="doorlessai/explainer-video — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Детермінований Three.js / WebGL / Canvas рушій і Agent Skill для створення 1080p explainer-відео та 3D-презентацій у 132 стилях топових YouTube-каналів (Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO) із нульовими витратами на відео-API" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="video">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Відео</span><span class="eyebrow" style="margin:0">Програмна генерація 3D/Canvas explainer-відео та Agent Skill</span></div>
+      <h1>doorlessai/explainer-video</h1>
+      <p class="lead">Детермінований Three.js / WebGL / Canvas рушій і Agent Skill для створення 1080p explainer-відео та 3D-презентацій у 132 стилях топових YouTube-каналів (Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO) із нульовими витратами на відео-API</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Recreate the visual styles of 100+ viral YouTube 3D &amp; animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown &amp; more) in pure Three.js &amp; Canvas code — $0 AI video cost. Skill for Claude Code, Codex, Antigravity &amp; Cursor.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">HTML</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 2 194</span>
+        <span class="badge">Гілка: main @ ed9397a</span>
+        <span class="badge">Проаналізовано: 16 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/doorlessai/explainer-video" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://doorlessai.github.io/explainer-video/" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Explainer Video поєднує 132 арт-режисовані шаблони у 8 колекціях (`16:9` і `9:16`), локальний браузерний рендеринг через Playwright/Chromium, автоматичну перевірку верстки `readcheck`, синтез озвучення (`edge-tts`) із процедурним Foley-звуком та зведенням у FFmpeg. Проєкт постачається як Agent Skill, MCP-сервер і студія для Claude Code, OpenAI Codex, Google Antigravity та Cursor.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Автори YouTube/Shorts та faceless-каналів, яким потрібна стабільна 1080p 3D- і motion-графіка з чітким текстом і точними цифрами без галюцинацій та витрат на Sora/Runway/Kling</li>
+            <li>Розробники й SaaS-засновники, що генерують 3D-тизери продуктів, інтерактивні тури та CLI-демо прямо з коду або опису репозиторію</li>
+            <li>Користувачі Claude Code, Codex, Cursor і Google Antigravity, які хочуть режисувати, рендерити та перевіряти відео через скіл і локальний MCP-сервер</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#explainer-video</span><span class="tag">#threejs</span><span class="tag">#webgl</span><span class="tag">#canvas</span><span class="tag">#playwright</span><span class="tag">#ffmpeg</span><span class="tag">#edge-tts</span><span class="tag">#agent-skills</span><span class="tag">#mcp</span><span class="tag">#motion-graphics</span><span class="tag">#youtube-automation</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">132 детерміновані 3D та Canvas-стилі у 8 колекціях (`16:9` і `9:16`)</h3>
+              </div>
+              <p>Бібліотека із 100+ стилів за мотивами вірусних YouTube-каналів і 32 шаблонів для SaaS-запусків, CLI-демо та вертикальних Shorts із нативним перекадруванням.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Кожен стиль (`styles/&lt;id&gt;/STYLE.md`) описує палітру, типографіку, камеру, світло й сцену поверх спільного runtime (`cinema.js`, `motion.js`, `shaders.js`, `physical-world.js`, `three-helpers.js`). Стилі охоплюють 8 колекцій — від `Product &amp; Launches` та `Viral Shorts` до інфографіки, 3D-інженерії, картографії, науки (`@kurzgesagt`, `@3blue1brown`, `@Vox`) і нуар-досьє (`@LEMMiNO`, `@fern-tv`), підтримуючи `1920×1080` і `1080×1920`.</div>
+              <ul class="clean-list">
+                <li>Чіткий векторний/3D-текст і точні графіки без типових помилок генеративних відео-моделей</li>
+                <li>Миттєва зміна тексту або даних шляхом повторного детермінованого рендеру</li>
+                <li>Нативна підтримка горизонтального (`16:9`) та вертикального (`9:16`) форматів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/styles/INDEX.md" target="_blank" rel="noreferrer">styles/INDEX.md</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/styles/kurzgesagt-cosmos/STYLE.md" target="_blank" rel="noreferrer">styles/kurzgesagt-cosmos/STYLE.md</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/styles/vox-halftone/STYLE.md" target="_blank" rel="noreferrer">styles/vox-halftone/STYLE.md</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/styles/llm-transformer-3d/STYLE.md" target="_blank" rel="noreferrer">styles/llm-transformer-3d/STYLE.md</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/styles/macbook-3d-showcase/STYLE.md" target="_blank" rel="noreferrer">styles/macbook-3d-showcase/STYLE.md</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/styles/wealth-scale-skyscraper/STYLE.md" target="_blank" rel="noreferrer">styles/wealth-scale-skyscraper/STYLE.md</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/runtime/cinema.js" target="_blank" rel="noreferrer">core/runtime/cinema.js</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/runtime/shaders.js" target="_blank" rel="noreferrer">core/runtime/shaders.js</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Локальний рендер у Chromium + автоматичний QA-контроль `readcheck`</h3>
+              </div>
+              <p>Покадровий рендер через `playwright-core` і Three.js з автоматичною перевіркою меж тексту, перекриттів і читабельності в обох співвідношеннях сторін.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `core/render/browser.mjs` і `core/render/render-video.mjs` запускають сцену (`stage.js`, `player.js`) у локальному headless Chromium, а `core/render/readcheck.mjs` інспектує кадри в `16:9` і `9:16` на вихід тексту за межі екрана й накладання елементів ще до фінального експорту MP4. Локальний сервер `server.mjs` надає живу галерею стилів і прев&#39;ю.</div>
+              <ul class="clean-list">
+                <li>Автоматичний аудит верстки `readcheck` у `16:9` та `9:16`</li>
+                <li>Відсутність витрат на зовнішні GPU-кластери чи хмарний рендеринг</li>
+                <li>Вбудована галерея прев&#39;ю на базі локального сервера</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/render/render-video.mjs" target="_blank" rel="noreferrer">core/render/render-video.mjs</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/render/readcheck.mjs" target="_blank" rel="noreferrer">core/render/readcheck.mjs</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/render/browser.mjs" target="_blank" rel="noreferrer">core/render/browser.mjs</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/render/server.mjs" target="_blank" rel="noreferrer">core/render/server.mjs</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/runtime/stage.js" target="_blank" rel="noreferrer">core/runtime/stage.js</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/runtime/player.js" target="_blank" rel="noreferrer">core/runtime/player.js</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Аудіоконвеєр: безкоштовний `edge-tts`, процедурний Foley та майстеринг `-14 LUFS`</h3>
+              </div>
+              <p>Автоматичне озвучення сценарію нейромережевим голосом, вирівнювання таймінгів сцен, синтез звукових ефектів і зведення в FFmpeg.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Python-модулі в `core/audio/` генерують голос через `edge-tts` (`tts_align.py`), синтезують процедурні Foley-ефекти (`synth_audio.py`) під рухи камери та акценти, а `mix_master.py` виконує мікшування й нормалізацію гучності (до `-14 LUFS`) разом із фінальною збіркою 1080p MP4 у `core/build-film.mjs`.</div>
+              <ul class="clean-list">
+                <li>Нульова вартість озвучення завдяки `edge-tts` і локальному синтезу Foley</li>
+                <li>Синхронізація тривалості сцен і титрів із таймінгами дикторського тексту</li>
+                <li>Фінальний майстеринг гучності `-14 LUFS` під стандарти YouTube і Shorts</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/audio/tts_align.py" target="_blank" rel="noreferrer">core/audio/tts_align.py</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/audio/synth_audio.py" target="_blank" rel="noreferrer">core/audio/synth_audio.py</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/audio/mix_master.py" target="_blank" rel="noreferrer">core/audio/mix_master.py</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/build-film.mjs" target="_blank" rel="noreferrer">core/build-film.mjs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Режим запуску продуктів та автоінгест GitHub-репозиторіїв</h3>
+              </div>
+              <p>Побудова 3D-презентацій для open-source і SaaS-продуктів із автоматичним витягуванням ключових фактів проєкту.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `core/repo-ingest.mjs` і `core/runtime/repo-payload.js` аналізують цільовий репозиторій і передають структуровані дані в 3D-шаблони запуску (наприклад `macbook-3d-showcase`, `saas-spatial-tour`, `github-3d-skyline`, `cli-terminal-launch`), формуючи персоналізований лаунч-трейлер.</div>
+              <ul class="clean-list">
+                <li>Один промпт для перетворення highlight&#39;ів репозиторію на 3D-відео</li>
+                <li>32 спеціалізовані шаблони для SaaS-продуктів, CLI-демо та оглядів коду</li>
+                <li>Підтримка інтерактивних 3D-мокапів пристроїв та просторових інтерфейсів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/repo-ingest.mjs" target="_blank" rel="noreferrer">core/repo-ingest.mjs</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/runtime/repo-payload.js" target="_blank" rel="noreferrer">core/runtime/repo-payload.js</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/scripts/build-launch-trailer.mjs" target="_blank" rel="noreferrer">core/scripts/build-launch-trailer.mjs</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/styles/saas-spatial-tour/STYLE.md" target="_blank" rel="noreferrer">styles/saas-spatial-tour/STYLE.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Agent Skill, MCP-сервер і студія `Explainer Studio`</h3>
+              </div>
+              <p>Повноцінна інтеграція з Claude Code, OpenAI Codex, Google Antigravity та Cursor через скіли, MCP-сервер і вбудовану панель студії.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Скіл `skills/explainer-video/SKILL.md` з довідниками (`director-playbook.md`, `retention-hooks.md`, `dual-aspect-qa.md`, `audio-tts-guide.md`, `style-catalog.md`) навчає агента режисурі й вибору стилю. `core/mcp/server.mjs` і `studio-app.html` запускають MCP-сервер та інтерактивну панель перегляду, а встановлення працює через `npx skills add doorlessai/explainer-video`, `agy plugin install .` або маніфести `.claude-plugin` / `.cursor-plugin`.</div>
+              <ul class="clean-list">
+                <li>Готовий режисерський плейбук і каталог стилів для AI-агентів</li>
+                <li>Локальний MCP-сервер та веб-інтерфейс `studio-app.html`</li>
+                <li>Встановлення однією командою через `skills.sh`, Claude Code, Codex, Cursor і Antigravity</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/skills/explainer-video/SKILL.md" target="_blank" rel="noreferrer">skills/explainer-video/SKILL.md</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/skills/explainer-video/references/director-playbook.md" target="_blank" rel="noreferrer">skills/explainer-video/references/director-playbook.md</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/skills/explainer-video/references/dual-aspect-qa.md" target="_blank" rel="noreferrer">skills/explainer-video/references/dual-aspect-qa.md</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/skills/explainer-video/scripts/quick-render.sh" target="_blank" rel="noreferrer">skills/explainer-video/scripts/quick-render.sh</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/mcp/server.mjs" target="_blank" rel="noreferrer">core/mcp/server.mjs</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/mcp/studio-app.html" target="_blank" rel="noreferrer">core/mcp/studio-app.html</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/.cursor-plugin/plugin.json" target="_blank" rel="noreferrer">.cursor-plugin/plugin.json</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Розширюваний CLI, runtime-примітиви та генерація каталогу</h3>
+              </div>
+              <p>Утиліти збірки каталогу, інтернаціоналізації README, візуальних карток і набір повторно використовуваних 3D/2D-примітивів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `core/cli.mjs` об&#39;єднує команди керування проєктом, `core/runtime/` надає готові компоненти (`primitives.js`, `cinema-fx.js`, `sketch-fx.js`, `motion.js`), а скрипти у `core/scripts/` автоматизують збірку каталогу (`build-catalog.mjs`), галереї, мультимовних README (9 мов у `docs/i18n/`) та тестування (`core/tests/run-all-tests.mjs`).</div>
+              <ul class="clean-list">
+                <li>Багата бібліотека Three.js, шейдерних, фізичних та скетч-примітивів</li>
+                <li>Повна автоматизація збірки карток, галереї та перекладів документації</li>
+                <li>Всі результати належать користувачу під ліцензією MIT без роялті</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/cli.mjs" target="_blank" rel="noreferrer">core/cli.mjs</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/runtime/primitives.js" target="_blank" rel="noreferrer">core/runtime/primitives.js</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/runtime/cinema-fx.js" target="_blank" rel="noreferrer">core/runtime/cinema-fx.js</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/runtime/sketch-fx.js" target="_blank" rel="noreferrer">core/runtime/sketch-fx.js</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/scripts/build-catalog.mjs" target="_blank" rel="noreferrer">core/scripts/build-catalog.mjs</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/scripts/build-gallery.mjs" target="_blank" rel="noreferrer">core/scripts/build-gallery.mjs</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/tests/run-all-tests.mjs" target="_blank" rel="noreferrer">core/tests/run-all-tests.mjs</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Модульна Node.js ESM-архітектура з поділом на три шари: бібліотека шаблонів `styles/` (132 арт-дирекції в Markdown), агентний інтерфейс (`skills/explainer-video/`, `core/mcp/`, маніфести `.claude-plugin`/`.cursor-plugin`) та рушій збірки й рендерингу `core/` (Three.js + WebGL + Canvas runtime у `core/runtime/`, рендер і QA у `core/render/` поверх `playwright-core`, Python/FFmpeg аудіоконвеєр у `core/audio/` та оркестратор `core/build-film.mjs`).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/cli.mjs" target="_blank" rel="noreferrer">core/cli.mjs</a></td><td>Основний бінарний CLI `explainer-video` для запуску сценаріїв і рендеру</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/build-film.mjs" target="_blank" rel="noreferrer">core/build-film.mjs</a></td><td>Оркестратор повного циклу збірки фільму: кадри, аудіо, озвучення та фінальний MP4</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/mcp/server.mjs" target="_blank" rel="noreferrer">core/mcp/server.mjs</a></td><td>Локальний MCP-сервер і бекенд студії для підключення coding-агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/render/render-video.mjs" target="_blank" rel="noreferrer">core/render/render-video.mjs</a></td><td>Скрипт покадрового рендерингу сцен у локальному Chromium через Playwright</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/skills/explainer-video/SKILL.md" target="_blank" rel="noreferrer">skills/explainer-video/SKILL.md</a></td><td>Точка входу Agent Skill для Claude Code, Codex, Antigravity та Cursor</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>3D / WebGL / Canvas Runtime (`core/runtime`)</strong>
+              <p style="margin-top:6px">Надає базові модулі камери, руху, шейдерів, фізичного світу, примітивів та плеєра сцен.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/runtime/cinema.js" target="_blank" rel="noreferrer">core/runtime/cinema.js</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/runtime/cinema-fx.js" target="_blank" rel="noreferrer">core/runtime/cinema-fx.js</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/runtime/motion.js" target="_blank" rel="noreferrer">core/runtime/motion.js</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/runtime/physical-world.js" target="_blank" rel="noreferrer">core/runtime/physical-world.js</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/runtime/primitives.js" target="_blank" rel="noreferrer">core/runtime/primitives.js</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/runtime/shaders.js" target="_blank" rel="noreferrer">core/runtime/shaders.js</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/runtime/stage.js" target="_blank" rel="noreferrer">core/runtime/stage.js</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/runtime/three-helpers.js" target="_blank" rel="noreferrer">core/runtime/three-helpers.js</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Рендеринг, QA-перевірка та галерея (`core/render`)</strong>
+              <p style="margin-top:6px">Запускають сцени в headless Chromium, перевіряють перекриття тексту (`readcheck`) та обслуговують локальну галерею.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/render/browser.mjs" target="_blank" rel="noreferrer">core/render/browser.mjs</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/render/render-video.mjs" target="_blank" rel="noreferrer">core/render/render-video.mjs</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/render/readcheck.mjs" target="_blank" rel="noreferrer">core/render/readcheck.mjs</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/render/server.mjs" target="_blank" rel="noreferrer">core/render/server.mjs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Аудіо-синтез, озвучення та мікшування (`core/audio`)</strong>
+              <p style="margin-top:6px">Забезпечують генерацію мовлення (`edge-tts`), таймінг-синхронізацію, процедурний Foley і майстеринг FFmpeg.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/audio/tts_align.py" target="_blank" rel="noreferrer">core/audio/tts_align.py</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/audio/synth_audio.py" target="_blank" rel="noreferrer">core/audio/synth_audio.py</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/audio/mix_master.py" target="_blank" rel="noreferrer">core/audio/mix_master.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Агентні скіли, MCP та плагіни</strong>
+              <p style="margin-top:6px">Дають AI-агентам інструменти вибору стилю, інгесту репозиторіїв, режисури та візуального прев&#39;ю.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/skills/explainer-video/SKILL.md" target="_blank" rel="noreferrer">skills/explainer-video/SKILL.md</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/skills/explainer-video/references/director-playbook.md" target="_blank" rel="noreferrer">skills/explainer-video/references/director-playbook.md</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/skills/explainer-video/references/style-catalog.md" target="_blank" rel="noreferrer">skills/explainer-video/references/style-catalog.md</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/mcp/server.mjs" target="_blank" rel="noreferrer">core/mcp/server.mjs</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/mcp/studio-app.html" target="_blank" rel="noreferrer">core/mcp/studio-app.html</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/repo-ingest.mjs" target="_blank" rel="noreferrer">core/repo-ingest.mjs</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/.cursor-plugin/plugin.json" target="_blank" rel="noreferrer">.cursor-plugin/plugin.json</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Каталог 132 стилів і скрипти збірки (`styles/`, `core/scripts`)</strong>
+              <p style="margin-top:6px">Зберігають описи 132 візуальних стилів та автоматизують генерацію каталогу, прев&#39;ю і документації.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/styles/INDEX.md" target="_blank" rel="noreferrer">styles/INDEX.md</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/styles/kurzgesagt-cosmos/STYLE.md" target="_blank" rel="noreferrer">styles/kurzgesagt-cosmos/STYLE.md</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/styles/vox-halftone/STYLE.md" target="_blank" rel="noreferrer">styles/vox-halftone/STYLE.md</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/styles/llm-transformer-3d/STYLE.md" target="_blank" rel="noreferrer">styles/llm-transformer-3d/STYLE.md</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/scripts/build-catalog.mjs" target="_blank" rel="noreferrer">core/scripts/build-catalog.mjs</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/scripts/build-gallery.mjs" target="_blank" rel="noreferrer">core/scripts/build-gallery.mjs</a><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/docs/ARCHITECTURE.md" target="_blank" rel="noreferrer">docs/ARCHITECTURE.md</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Користувач описує тему відео або передає репозиторій; coding-агент за інструкціями `SKILL.md` обирає стиль із 132 шаблонів та за потреби викликає `core/repo-ingest.mjs`.</li>
+            <li>Генерується сценарій і озвучення (`tts_align.py` через `edge-tts`) із процедурними звуковими ефектами (`synth_audio.py`), щоб зафіксувати точні таймінги сцен.</li>
+            <li>Сцена на Three.js / WebGL / Canvas рендериться локально в Chromium (`render-video.mjs` + `playwright-core`), а `readcheck.mjs` перевіряє відсутність накладень і виходу тексту за межі `16:9` та `9:16`.</li>
+            <li>`build-film.mjs` та `mix_master.py` зводять відеопотік, озвучення й Foley у FFmpeg (`-14 LUFS`), формуючи фінальний 1080p MP4 без зовнішніх відео-API.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Головний довідник проєкту, порівняння з AI-відеомоделями, каталог 132 стилів у 8 колекціях та швидкий старт</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Маніфест npm-пакета `explainer-video` (`three`, `playwright-core`), CLI-бінарника та скриптів рендеру/MCP/тестів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/docs/ARCHITECTURE.md" target="_blank" rel="noreferrer">docs/ARCHITECTURE.md</a></td><td>Документація внутрішньої будови рушія, runtime-шару й конвеєра збірки відео</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/skills/explainer-video/SKILL.md" target="_blank" rel="noreferrer">skills/explainer-video/SKILL.md</a></td><td>Основний Agent Skill для керування режисурою, стилями й рендерингом з AI-асистента</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/build-film.mjs" target="_blank" rel="noreferrer">core/build-film.mjs</a></td><td>Головний скрипт складання фінального відео з візуальних кадрів та аудіодоріжок</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/render/render-video.mjs" target="_blank" rel="noreferrer">core/render/render-video.mjs</a></td><td>Модуль покадрового захоплення Three.js/Canvas анімації в Chromium</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/render/readcheck.mjs" target="_blank" rel="noreferrer">core/render/readcheck.mjs</a></td><td>Автоматична QA-перевірка читабельності тексту й колізій у `16:9` та `9:16`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/mcp/server.mjs" target="_blank" rel="noreferrer">core/mcp/server.mjs</a></td><td>MCP-сервер і міст до інтерактивної студії `studio-app.html`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/core/audio/mix_master.py" target="_blank" rel="noreferrer">core/audio/mix_master.py</a></td><td>Фінальне зведення голосу, Foley-ефектів і нормалізація гучності через FFmpeg</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/doorlessai/explainer-video/blob/ed9397ac0e5b65c9c1f586845cf77d11e664e83c/styles/INDEX.md" target="_blank" rel="noreferrer">styles/INDEX.md</a></td><td>Повний індекс 132 візуальних стилів для швидкого вибору шаблону</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">JavaScript (ESM)</span> <span class="badge badge-accent" style="margin:2px">Three.js &amp; WebGL / GLSL Shaders</span> <span class="badge badge-accent" style="margin:2px">HTML5 Canvas &amp; CSS3</span> <span class="badge badge-accent" style="margin:2px">Playwright Core (Headless Chromium)</span> <span class="badge badge-accent" style="margin:2px">Python (edge-tts, аудіосинтез)</span> <span class="badge badge-accent" style="margin:2px">FFmpeg</span> <span class="badge badge-accent" style="margin:2px">MCP (Model Context Protocol)</span> <span class="badge badge-accent" style="margin:2px">Agent Skills (SKILL.md)</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js LTS</code> <code>Python 3 (для core/audio/)</code> <code>Chromium (via playwright-core)</code> <code>FFmpeg</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Microsoft Edge TTS (безкоштовний нейромережевий синтез мовлення)</span> <span class="badge badge-sky" style="margin:2px">Агентні середовища (Claude Code, OpenAI Codex, Google Antigravity, Cursor)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: doorlessai/explainer-video (main @ ed9397a)</span>
+      <span>Останній коміт: 16 груд. 2026 р. · Зібрано: 16 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

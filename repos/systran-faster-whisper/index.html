@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SYSTRAN/faster-whisper — опис функцій і архітектури</title>
+  <meta name="description" content="Швидка реалізація розпізнавання мовлення OpenAI Whisper на рушії CTranslate2 з 8-бітною квантизацією" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="SYSTRAN/faster-whisper — опис функцій і архітектури" />
+  <meta property="og:description" content="Швидка реалізація розпізнавання мовлення OpenAI Whisper на рушії CTranslate2 з 8-бітною квантизацією" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/systran-faster-whisper/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/systran-faster-whisper/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SYSTRAN/faster-whisper — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Швидка реалізація розпізнавання мовлення OpenAI Whisper на рушії CTranslate2 з 8-бітною квантизацією" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="other">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Інші</span><span class="eyebrow" style="margin:0">Розпізнавання мовлення (STT) та прискорений інференс</span></div>
+      <h1>SYSTRAN/faster-whisper</h1>
+      <p class="lead">Швидка реалізація розпізнавання мовлення OpenAI Whisper на рушії CTranslate2 з 8-бітною квантизацією</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Faster Whisper transcription with CTranslate2</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 27 554</span>
+        <span class="badge">Гілка: master @ 6cb639e</span>
+        <span class="badge">Проаналізовано: 16 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/SYSTRAN/faster-whisper" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (4)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (8)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>faster-whisper — це переписана реалізація моделей Whisper та Distil-Whisper на базі швидкого C++-рушія інференсу CTranslate2. Бібліотека працює до 4 разів швидше за оригінальний openai/whisper за тієї самої точності, споживає суттєво менше пам&#39;яті завдяки квантизації INT8/FP16 на CPU та GPU, декодує аудіо через PyAV без потреби у системному FFmpeg, підтримує пакетний інференс (BatchedInferencePipeline), пословні таймкоди та фільтрацію тиші через Silero VAD.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники голосових асистентів, систем транскрибації та субтитрування</li>
+            <li>ML-інженери, що розгортають Whisper у продакшені з обмеженим VRAM/RAM</li>
+            <li>Автори аудіо- й відеоконвеєрів на Python</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#python</span><span class="tag">#whisper</span><span class="tag">#ctranslate2</span><span class="tag">#speech-to-text</span><span class="tag">#quantization</span><span class="tag">#silero-vad</span><span class="tag">#onnxruntime</span><span class="tag">#pyav</span><span class="tag">#cuda</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Прискорений інференс Whisper і Distil-Whisper на CTranslate2</h3>
+              </div>
+              <p>Виконує транскрибацію до 4 разів швидше за openai/whisper із меншим споживанням VRAM/RAM та підтримкою FP16/INT8.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Клас WhisperModel у faster_whisper/transcribe.py завантажує сконвертовані моделі з Hugging Face Hub або локального диска (faster_whisper/utils.py) у рантайм CTranslate2. Підтримуються чекпоїнти Whisper (зокрема turbo та large-v3) і сумісні моделі Distil-Whisper (distil-large-v3), а генератор segments ледачо виконує декодування під час ітерації.</div>
+              <ul class="clean-list">
+                <li>Підтримка compute_type: float16, int8_float16, int8, float32 на CUDA та CPU</li>
+                <li>На тесті 13 хв аудіо (large-v2, CUDA): 59 с та 2926 МБ VRAM у INT8 проти 2 хв 23 с і 4708 МБ в openai/whisper</li>
+                <li>Окремий набір бенчмарків швидкості, пам&#39;яті та WER у каталозі benchmark/</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/__init__.py" target="_blank" rel="noreferrer">faster_whisper/__init__.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/transcribe.py" target="_blank" rel="noreferrer">faster_whisper/transcribe.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/utils.py" target="_blank" rel="noreferrer">faster_whisper/utils.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/tokenizer.py" target="_blank" rel="noreferrer">faster_whisper/tokenizer.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Пакетна транскрибація (BatchedInferencePipeline)</h3>
+              </div>
+              <p>Обробляє аудіо паралельними батчами для кратного прискорення на GPU та багатопотокових CPU.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> BatchedInferencePipeline у faster_whisper/transcribe.py виступає прямою заміною WhisperModel.transcribe із параметром batch_size. Конвеєр автоматично поєднується з VAD-фільтрацією, нарізає активні мовні фрагменти та передає їх у CTranslate2 єдиними батчами.</div>
+              <ul class="clean-list">
+                <li>Із batch_size=8 та INT8 на GPU транскрибує 13 хв аудіо за 16 секунд</li>
+                <li>VAD-фільтр увімкнений за замовчуванням у пакетному режимі</li>
+                <li>Сумісний інтерфейс виклику з базовим WhisperModel.transcribe</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/transcribe.py" target="_blank" rel="noreferrer">faster_whisper/transcribe.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/feature_extractor.py" target="_blank" rel="noreferrer">faster_whisper/feature_extractor.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/vad.py" target="_blank" rel="noreferrer">faster_whisper/vad.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Вбудований Silero VAD (ONNX) та пословні таймкоди</h3>
+              </div>
+              <p>Відфільтровує фрагменти без мовлення за допомогою Silero VAD v6 та повертає точні таймкоди кожного слова.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль faster_whisper/vad.py запускає вбудовану ONNX-модель faster_whisper/assets/silero_vad_v6.onnx через onnxruntime, вирізаючи тишу (за замовчуванням довшу за 2 секунди, з налаштуванням через vad_parameters). Опція word_timestamps=True обчислює часові межі для кожного слова в сегменті.</div>
+              <ul class="clean-list">
+                <li>Зменшує галюцинації моделі на довгих паузах і прискорює обробку тиші</li>
+                <li>Працює локально через onnxruntime без додаткових завантажень</li>
+                <li>Утиліта format_timestamp для форматування субтитрів SRT/VTT</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/vad.py" target="_blank" rel="noreferrer">faster_whisper/vad.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/assets/silero_vad_v6.onnx" target="_blank" rel="noreferrer">faster_whisper/assets/silero_vad_v6.onnx</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/transcribe.py" target="_blank" rel="noreferrer">faster_whisper/transcribe.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/utils.py" target="_blank" rel="noreferrer">faster_whisper/utils.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Декодування аудіо без системного FFmpeg (PyAV)</h3>
+              </div>
+              <p>Декодує mp3, flac, m4a, wav та інші формати безпосередньо в Python за допомогою PyAV.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> faster_whisper/audio.py реалізує функцію decode_audio поверх бібліотеки PyAV (av), яка вже містить у собі скомпільовані бібліотеки FFmpeg. Це усуває потребу встановлювати системний ffmpeg у Docker-образах або на Windows/Linux.</div>
+              <ul class="clean-list">
+                <li>Мінімальний список залежностей: ctranslate2, huggingface_hub, tokenizers, onnxruntime, av, tqdm</li>
+                <li>Готовий Dockerfile і приклад інференсу docker/infer.py</li>
+                <li>Набір тестових аудіо та автотестів для багатомовних і стерео-записів у tests/</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/audio.py" target="_blank" rel="noreferrer">faster_whisper/audio.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/feature_extractor.py" target="_blank" rel="noreferrer">faster_whisper/feature_extractor.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/requirements.txt" target="_blank" rel="noreferrer">requirements.txt</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/docker/Dockerfile" target="_blank" rel="noreferrer">docker/Dockerfile</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Компактна Python-бібліотека в пакеті faster_whisper/, що поєднує декодування аудіо (PyAV), виділення мел-спектрограм, сегментацію мовлення через Silero VAD (ONNX Runtime) та високошвидкісне декодування токенів у CTranslate2.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/__init__.py" target="_blank" rel="noreferrer">faster_whisper/__init__.py</a></td><td>Публічний API пакета: WhisperModel, BatchedInferencePipeline, decode_audio, available_models, download_model, format_timestamp</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/transcribe.py" target="_blank" rel="noreferrer">faster_whisper/transcribe.py</a></td><td>Реалізація класів WhisperModel і BatchedInferencePipeline, логіка декодування та пословних таймкодів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/docker/infer.py" target="_blank" rel="noreferrer">docker/infer.py</a></td><td>Приклад мінімального скрипту запуску транскрибації всередині Docker-контейнера</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Інференс та пакетний конвеєр</strong>
+              <p style="margin-top:6px">Оркестрація CTranslate2, керування beam search, контекстом, токенайзером і формуванням сегментів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/transcribe.py" target="_blank" rel="noreferrer">faster_whisper/transcribe.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/tokenizer.py" target="_blank" rel="noreferrer">faster_whisper/tokenizer.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/utils.py" target="_blank" rel="noreferrer">faster_whisper/utils.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/version.py" target="_blank" rel="noreferrer">faster_whisper/version.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Аудіо-обробка та VAD</strong>
+              <p style="margin-top:6px">Декодування медіафайлів через PyAV, обчислення ознак та фільтрація тиші через Silero VAD</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/audio.py" target="_blank" rel="noreferrer">faster_whisper/audio.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/feature_extractor.py" target="_blank" rel="noreferrer">faster_whisper/feature_extractor.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/vad.py" target="_blank" rel="noreferrer">faster_whisper/vad.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/assets/silero_vad_v6.onnx" target="_blank" rel="noreferrer">faster_whisper/assets/silero_vad_v6.onnx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Бенчмарки, тести та Docker</strong>
+              <p style="margin-top:6px">Вимірювання швидкості, пам&#39;яті та WER (YT Commons), модульні тести й контейнеризація</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/benchmark/speed_benchmark.py" target="_blank" rel="noreferrer">benchmark/speed_benchmark.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/benchmark/memory_benchmark.py" target="_blank" rel="noreferrer">benchmark/memory_benchmark.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/benchmark/wer_benchmark.py" target="_blank" rel="noreferrer">benchmark/wer_benchmark.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/tests/test_transcribe.py" target="_blank" rel="noreferrer">tests/test_transcribe.py</a><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/docker/Dockerfile" target="_blank" rel="noreferrer">docker/Dockerfile</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. decode_audio (audio.py) через PyAV перетворює вхідний аудіофайл або потік на 16 кГц моно-хвилю.</li>
+            <li>2. За увімкненого vad_filter (або у BatchedInferencePipeline) vad.py проганяє сигнал через silero_vad_v6.onnx і відбирає часові інтервали з мовленням.</li>
+            <li>3. feature_extractor.py будує лог-мел-спектрограми для вибраних фрагментів аудіо.</li>
+            <li>4. WhisperModel (transcribe.py) виконує енкодер-декодер інференс у CTranslate2 з обраною точністю (fp16, int8 тощо) та декодує токени через tokenizer.py.</li>
+            <li>5. Генератор віддає об&#39;єкти Segment (за потреби з пословними таймкодами) разом із метаданими TranscriptionInfo (визначена мова, ймовірність, тривалість).</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/transcribe.py" target="_blank" rel="noreferrer">faster_whisper/transcribe.py</a></td><td>Ядро бібліотеки: WhisperModel, BatchedInferencePipeline та весь цикл транскрибації</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/vad.py" target="_blank" rel="noreferrer">faster_whisper/vad.py</a></td><td>Інтеграція Silero VAD на базі ONNX Runtime для фільтрації тиші</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/audio.py" target="_blank" rel="noreferrer">faster_whisper/audio.py</a></td><td>Декодування аудіо через PyAV без залежності від системного FFmpeg</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/feature_extractor.py" target="_blank" rel="noreferrer">faster_whisper/feature_extractor.py</a></td><td>Екстрактор мел-спектрограм, сумісний із моделями Whisper</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/tokenizer.py" target="_blank" rel="noreferrer">faster_whisper/tokenizer.py</a></td><td>Токенізація та декодування багатомовних токенів і спецсимволів Whisper</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/utils.py" target="_blank" rel="noreferrer">faster_whisper/utils.py</a></td><td>Завантаження моделей із Hugging Face Hub та форматування таймкодів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/requirements.txt" target="_blank" rel="noreferrer">requirements.txt</a></td><td>Базові залежності рантайму (ctranslate2, huggingface_hub, tokenizers, onnxruntime, av)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Таблиці бенчмарків CPU/GPU, інструкції для CUDA 12 / cuDNN 9 та приклади використання</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">CTranslate2</span> <span class="badge badge-accent" style="margin:2px">ONNX Runtime</span> <span class="badge badge-accent" style="margin:2px">Docker</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python 3.9+</code> <code>CUDA 12 / cuDNN 9</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pip</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Hugging Face Hub</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: SYSTRAN/faster-whisper (master @ 6cb639e)</span>
+      <span>Останній коміт: 25 лист. 2026 р. · Зібрано: 16 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

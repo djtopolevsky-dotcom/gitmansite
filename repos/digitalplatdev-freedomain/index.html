@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DigitalPlatDev/FreeDomain — опис функцій і архітектури</title>
+  <meta name="description" content="Безкоштовна реєстрація доменів та практичний підручник із DNS, веб-деплою й експлуатації інфраструктури" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="DigitalPlatDev/FreeDomain — опис функцій і архітектури" />
+  <meta property="og:description" content="Безкоштовна реєстрація доменів та практичний підручник із DNS, веб-деплою й експлуатації інфраструктури" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/digitalplatdev-freedomain/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/digitalplatdev-freedomain/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DigitalPlatDev/FreeDomain — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Безкоштовна реєстрація доменів та практичний підручник із DNS, веб-деплою й експлуатації інфраструктури" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="other">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Інші</span><span class="eyebrow" style="margin:0">Освітні ресурси з DNS, доменів та веб-інфраструктури</span></div>
+      <h1>DigitalPlatDev/FreeDomain</h1>
+      <p class="lead">Безкоштовна реєстрація доменів та практичний підручник із DNS, веб-деплою й експлуатації інфраструктури</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Free domain registration and practical DNS learning resources for everyone.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Markdown</span>
+        <span class="badge">Ліцензія: AGPL-3.0</span>
+        <span class="badge">★ 211 332</span>
+        <span class="badge">Гілка: main @ 9c7c541</span>
+        <span class="badge">Проаналізовано: 16 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/DigitalPlatDev/FreeDomain" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://dashboard.digitalplat.org" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (4)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (8)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>DigitalPlat FreeDomain — це публічна інформаційна платформа та повноцінний книжковий навчальний курс для реєстрації безкоштовних доменів (.dpdns.org, .us.kg, .qzz.io, .xx.kg, .qd.je) і їх делегування на зовнішні авторитетні DNS-сервери (зокрема Cloudflare). Репозиторій чітко розділяє інструкції самої платформи DigitalPlat (реєстрація, продовження, підключення NS, API) та загальний підручник з інтернет-інфраструктури: від основ терміналу, DNS-записів і поштових MX/SPF/DKIM/DMARC до HTTPS, серверного гарденінгу, моніторингу та фінального практичного проєкту.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Початківці, студенти та розробники, яким потрібен безкоштовний домен для пет-проєктів</li>
+            <li>Самоучки, які вивчають DNS, делегування, HTTPS, email-записи та адміністрування Linux-серверів</li>
+            <li>Учасники open-source спільнот, що розгортають статичні чи динамічні сайти з нуля</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#dns</span><span class="tag">#free-domain</span><span class="tag">#documentation</span><span class="tag">#tutorial</span><span class="tag">#nameserver</span><span class="tag">#https</span><span class="tag">#devops</span><span class="tag">#education</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Реєстрація безкоштовних доменів та делегування NS (Категорія A)</h3>
+              </div>
+              <p>Описує роботу панелі DigitalPlat FreeDomain, доступні доменні зони, підключення зовнішніх nameserver-ів і роботу з API.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Розділи documents/tutorial/platform/ покроково пояснюють межі продукту (1.0-product-boundaries.md): DigitalPlat реєструє домен і делегує його на зовнішні NS, не підміняючи собою редактор DNS-зон. Інструкції охоплюють реєстрацію акаунта, вибір домену (.dpdns.org, .us.kg, .qzz.io, .xx.kg, .qd.je), налаштування NS (зокрема Cloudflare зі скріншотами), продовження терміну дії та безпечне використання API.</div>
+              <ul class="clean-list">
+                <li>Понад 500 000 зареєстрованих доменів на платформі з відкритим бекендом DigitalPlatDev/Domain-OSS</li>
+                <li>Чітке попередження про компрометацію старого Telegram-каналу та офіційні канали Discord / GitHub Discussions</li>
+                <li>Повний огляд панелі керування (dashboard-tour.md) і правил прийнятного використання</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/README.md" target="_blank" rel="noreferrer">README.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/domains/faq.md" target="_blank" rel="noreferrer">documents/domains/faq.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/domains/announcement.md" target="_blank" rel="noreferrer">documents/domains/announcement.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/platform/index.md" target="_blank" rel="noreferrer">documents/tutorial/platform/index.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/platform/1.0-product-boundaries.md" target="_blank" rel="noreferrer">documents/tutorial/platform/1.0-product-boundaries.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/platform/1.2-domain-registration.md" target="_blank" rel="noreferrer">documents/tutorial/platform/1.2-domain-registration.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/platform/1.3-connect-nameservers.md" target="_blank" rel="noreferrer">documents/tutorial/platform/1.3-connect-nameservers.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/platform/1.6-api-overview.md" target="_blank" rel="noreferrer">documents/tutorial/platform/1.6-api-overview.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Базовий курс із мереж, DNS та веб-деплою (Категорія B, частини 0–3)</h3>
+              </div>
+              <p>Проводить читача від принципів передачі даних і терміналу до налаштування DNS-записів, верстки сайту та увімкнення HTTPS.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Навчальний шлях у LEARN.md та documents/tutorial/ структурований як підручник: Part 0 (foundations/) закладає базу про мережу, командний рядок і локальну лабораторію; Part 2 (dns/) розбирає A/AAAA/CNAME/TXT-записи, піддомени, TTL і діагностику; Part 3 (website/) навчає створювати статичні й динамічні сайти, налаштовувати Linux-сервер, зворотний проксі, сертифікати HTTPS та кешування.</div>
+              <ul class="clean-list">
+                <li>Не вимагає попереднього досвіду роботи з DNS, терміналом чи серверами</li>
+                <li>Пояснює спершу ментальну модель («чому»), а потім конкретну процедуру («як»)</li>
+                <li>Використовує безпечні тестові імена та документаційні IP-діапазони</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/LEARN.md" target="_blank" rel="noreferrer">LEARN.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/BOOK_PLAN.md" target="_blank" rel="noreferrer">documents/tutorial/BOOK_PLAN.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/index.md" target="_blank" rel="noreferrer">documents/tutorial/index.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/foundations/index.md" target="_blank" rel="noreferrer">documents/tutorial/foundations/index.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/dns/index.md" target="_blank" rel="noreferrer">documents/tutorial/dns/index.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/dns/2.1-record-types.md" target="_blank" rel="noreferrer">documents/tutorial/dns/2.1-record-types.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/website/index.md" target="_blank" rel="noreferrer">documents/tutorial/website/index.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/website/3.6-https.md" target="_blank" rel="noreferrer">documents/tutorial/website/3.6-https.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Поштовий DNS, експлуатація, безпека та розширена архітектура (частини 4–6)</h3>
+              </div>
+              <p>Навчає налаштуванню поштових записів, безпеці акаунтів, бекапам, моніторингу, self-hosted DNS та автоматизації.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модулі email/ (4.1-email-dns.md, 4.2-service-records.md) охоплюють MX, SPF, DKIM, DMARC і сервісні TXT-записи. Частина operations/ описує міграцію NS без простоїв, захист даних реєстрації, бекапи, реагування на інциденти та гарденінг сервера, а advanced/ висвітлює API-автоматизацію, self-hosted DNS, архітектурні патерни та планування ємності.</div>
+              <ul class="clean-list">
+                <li>Практичні процедури перевірки змін та планування відкату (rollback)</li>
+                <li>Окремі глосарій, довідник команд і перелік першоджерел</li>
+                <li>Детальні інструкції з безпеки акаунтів та реагування на зловживання</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/email/4.1-email-dns.md" target="_blank" rel="noreferrer">documents/tutorial/email/4.1-email-dns.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/operations/index.md" target="_blank" rel="noreferrer">documents/tutorial/operations/index.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/operations/5.3-migrate-nameservers.md" target="_blank" rel="noreferrer">documents/tutorial/operations/5.3-migrate-nameservers.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/operations/5.9-server-hardening.md" target="_blank" rel="noreferrer">documents/tutorial/operations/5.9-server-hardening.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/advanced/index.md" target="_blank" rel="noreferrer">documents/tutorial/advanced/index.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/advanced/6.1-api-automation.md" target="_blank" rel="noreferrer">documents/tutorial/advanced/6.1-api-automation.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/advanced/6.2-self-hosted-dns.md" target="_blank" rel="noreferrer">documents/tutorial/advanced/6.2-self-hosted-dns.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Інтегрований Capstone-проєкт та практичні додатки (частина 7 + Appendices)</h3>
+              </div>
+              <p>Об&#39;єднує весь цикл у фінальному проєкті від ідеї до робочого HTTPS-сайту з робочим зошитом і деревами усунення несправностей.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> У documents/tutorial/capstone/ читач виконує наскрізний проєкт: складає бриф, збирає й тестує сайт, реєструє та делегує домен у DigitalPlat, налаштовує зовнішній DNS, деплоїть сервіс з HTTPS та перевіряє його за критеріями приймання. Додатки в appendices/ містять робочий зошит (workbook.md), відповіді, чеклісти, шаблони та дерева діагностики збоїв.</div>
+              <ul class="clean-list">
+                <li>Готові чеклісти та шаблони для повторного використання в реальних проєктах</li>
+                <li>Дерева рішень для швидкої діагностики помилок DNS, TLS і веб-сервера</li>
+                <li>Самоперевірка за допомогою вправ і зразків відповідей у answers.md</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/capstone/index.md" target="_blank" rel="noreferrer">documents/tutorial/capstone/index.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/capstone/7.1-project-brief.md" target="_blank" rel="noreferrer">documents/tutorial/capstone/7.1-project-brief.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/capstone/7.3-register-and-deploy.md" target="_blank" rel="noreferrer">documents/tutorial/capstone/7.3-register-and-deploy.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/capstone/7.5-final-acceptance.md" target="_blank" rel="noreferrer">documents/tutorial/capstone/7.5-final-acceptance.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/appendices/index.md" target="_blank" rel="noreferrer">documents/tutorial/appendices/index.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/appendices/workbook.md" target="_blank" rel="noreferrer">documents/tutorial/appendices/workbook.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/appendices/troubleshooting-trees.md" target="_blank" rel="noreferrer">documents/tutorial/appendices/troubleshooting-trees.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/appendices/checklists-and-templates.md" target="_blank" rel="noreferrer">documents/tutorial/appendices/checklists-and-templates.md</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Репозиторій організовано як багаторівневу Markdown-бібліотеку знань: кореневі оглядові документи (README.md, LEARN.md) ведуть до довідки платформи (documents/domains/) та структурованого 8-модульного підручника (documents/tutorial/) з графічними ілюстраціями й додатками.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Головна сторінка проєкту з описом місії, доступних доменних зон, посиланнями на панель реєстрації та правилами безпеки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/LEARN.md" target="_blank" rel="noreferrer">LEARN.md</a></td><td>Наскрізний путівник навчальним курсом із чітким розмежуванням Категорії A (платформа) та Категорії B (підручник)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/index.md" target="_blank" rel="noreferrer">documents/tutorial/index.md</a></td><td>Головний індекс усіх частин та розділів практичного курсу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/domains/faq.md" target="_blank" rel="noreferrer">documents/domains/faq.md</a></td><td>Часті запитання щодо реєстрації, продовження, обмежень та усунення типових проблем</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Документація платформи та FAQ</strong>
+              <p style="margin-top:6px">Офіційні оголошення, відповіді на запитання, правила спільноти та посібники по кабінету DigitalPlat</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/domains/announcement.md" target="_blank" rel="noreferrer">documents/domains/announcement.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/domains/faq.md" target="_blank" rel="noreferrer">documents/domains/faq.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/platform/dashboard-tour.md" target="_blank" rel="noreferrer">documents/tutorial/platform/dashboard-tour.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/platform/project-overview.md" target="_blank" rel="noreferrer">documents/tutorial/platform/project-overview.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/platform/1.4-status-and-renewal.md" target="_blank" rel="noreferrer">documents/tutorial/platform/1.4-status-and-renewal.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/platform/1.5-account-and-policies.md" target="_blank" rel="noreferrer">documents/tutorial/platform/1.5-account-and-policies.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Технічний підручник (Foundations, DNS, Website, Email)</strong>
+              <p style="margin-top:6px">Теоретична й практична база роботи інтернету, DNS, HTML/CSS, Linux-серверів, HTTPS і електронної пошти</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/foundations/0.6-domain-and-dns.md" target="_blank" rel="noreferrer">documents/tutorial/foundations/0.6-domain-and-dns.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/dns/2.0-delegation.md" target="_blank" rel="noreferrer">documents/tutorial/dns/2.0-delegation.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/dns/2.3-ttl-and-propagation.md" target="_blank" rel="noreferrer">documents/tutorial/dns/2.3-ttl-and-propagation.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/website/3.5-deploy-and-connect.md" target="_blank" rel="noreferrer">documents/tutorial/website/3.5-deploy-and-connect.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/email/4.2-service-records.md" target="_blank" rel="noreferrer">documents/tutorial/email/4.2-service-records.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Операції, архітектура, Capstone та додатки</strong>
+              <p style="margin-top:6px">Експлуатаційні практики, автоматизація, інтегрований фінальний проєкт і шаблони перевірок</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/operations/5.7-backups-and-restoration.md" target="_blank" rel="noreferrer">documents/tutorial/operations/5.7-backups-and-restoration.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/operations/5.8-monitoring-and-incidents.md" target="_blank" rel="noreferrer">documents/tutorial/operations/5.8-monitoring-and-incidents.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/advanced/6.4-architecture-patterns.md" target="_blank" rel="noreferrer">documents/tutorial/advanced/6.4-architecture-patterns.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/capstone/7.2-build-and-test.md" target="_blank" rel="noreferrer">documents/tutorial/capstone/7.2-build-and-test.md</a><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/appendices/answers.md" target="_blank" rel="noreferrer">documents/tutorial/appendices/answers.md</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач знайомиться з межами продукту в README.md та LEARN.md і реєструє безкоштовний домен на dash.domain.digitalplat.org.</li>
+            <li>2. За інструкціями розділу platform/ (1.1–1.3) домен делегується на зовнішні авторитетні DNS-сервери (наприклад, Cloudflare).</li>
+            <li>3. У модулях dns/ і website/ налаштовуються ресурсні записи, розгортається веб-сервер і підключається HTTPS.</li>
+            <li>4. Розділи email/, operations/, advanced/ та capstone/ допомагають додати поштові записи, налаштувати моніторинг, резервні копії й довести проєкт до фінального приймання.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд проєкту DigitalPlat FreeDomain, доступні зони та посилання на зовнішній код DigitalPlatDev/Domain-OSS</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/LEARN.md" target="_blank" rel="noreferrer">LEARN.md</a></td><td>Карта навчання від реєстрації домену до розгортання та експлуатації веб-сервісу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/BOOK_PLAN.md" target="_blank" rel="noreferrer">documents/tutorial/BOOK_PLAN.md</a></td><td>Архітектурний план підручника, редакційні принципи та стандарти завершеності</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/index.md" target="_blank" rel="noreferrer">documents/tutorial/index.md</a></td><td>Індекс усіх розділів навчального курсу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/domains/faq.md" target="_blank" rel="noreferrer">documents/domains/faq.md</a></td><td>Офіційний FAQ щодо доменів і політик платформи</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/platform/1.0-product-boundaries.md" target="_blank" rel="noreferrer">documents/tutorial/platform/1.0-product-boundaries.md</a></td><td>Пояснення розподілу відповідальності між реєстратором DigitalPlat та зовнішнім DNS</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/documents/tutorial/appendices/troubleshooting-trees.md" target="_blank" rel="noreferrer">documents/tutorial/appendices/troubleshooting-trees.md</a></td><td>Дерева діагностики помилок DNS, сайту та пошти</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/DigitalPlatDev/FreeDomain/blob/9c7c54110705760267b07b6e6a6d406d1172a1bf/CONTRIBUTING.md" target="_blank" rel="noreferrer">CONTRIBUTING.md</a></td><td>Правила внесення змін і покращень до документації репозиторію</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Markdown</span></td></tr>
+                <tr><th>Рантайми</th><td>—</td></tr>
+                <tr><th>Пакетні менеджери</th><td>—</td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">DigitalPlat FreeDomain Dashboard</span> <span class="badge badge-sky" style="margin:2px">Cloudflare DNS</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: DigitalPlatDev/FreeDomain (main @ 9c7c541)</span>
+      <span>Останній коміт: 12 серп. 2026 р. · Зібрано: 16 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

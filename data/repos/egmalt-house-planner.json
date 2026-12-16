@@ -1,0 +1,312 @@
+{
+  "slug": "egmalt-house-planner",
+  "repo": {
+    "fullName": "egmalt/house-planner",
+    "owner": "egmalt",
+    "name": "house-planner",
+    "url": "https://github.com/egmalt/house-planner",
+    "homepage": "https://app.homedesignsai.pro",
+    "description": "Self-hosted house planner: true-scale 2D floor plan, 3D, satellite map overlay, sewer, electrical, water and underfloor heating with calculations, priced bill of materials. React + PHP, no database. By the team behind homedesignsai.pro",
+    "language": "TypeScript",
+    "license": "MIT",
+    "stars": 436,
+    "topics": [
+      "3d",
+      "architecture",
+      "bill-of-materials",
+      "cad",
+      "construction",
+      "electrical-design",
+      "floor-plan",
+      "floorplan-editor",
+      "home-design",
+      "house-planner",
+      "konva",
+      "maplibre",
+      "php",
+      "plumbing",
+      "react",
+      "react-three-fiber",
+      "self-hosted",
+      "threejs",
+      "typescript",
+      "underfloor-heating"
+    ],
+    "defaultBranch": "main",
+    "commit": "5c91280da6c5cc84c1a534ef80ddafb64a6b5baa",
+    "pushedAt": "2026-10-01T09:56:34Z",
+    "analyzedAt": "2026-12-16T12:16:00Z"
+  },
+  "summary": {
+    "headline": "Self-hosted 2D/3D-планувальник приватного будинку з інженерними мережами, супутниковою картою та кошторисом без БД",
+    "overview": "House Planner — це автономний веб-застосунок на React 19, TypeScript і легкому PHP 8 API без бази даних (зберігання у версіонованих JSON-файлах). Інструмент дозволяє креслити план будинку в реальному масштабі (у міліметрах) на базі Konva, переглядати 3D-модель у Three.js / React Three Fiber з RAL-палітрою та меблями GLB, накладати план на супутникову карту MapLibre з GeoJSON-ділянкою, проєктувати каналізацію, електрику, водопостачання й теплу підлогу з інженерними розрахунками, а також автоматично формувати кошторис матеріалів.",
+    "category": "Інші",
+    "subcategory": "Self-hosted CAD-планувальник будинку та інженерних мереж",
+    "categoryKey": "other",
+    "audience": [
+      "Власники приватних ділянок і забудовники, які планують будинок та комунікації",
+      "Інженери й проєктувальники, що шукають легкий open-source 2D/3D-планувальник",
+      "Розробники, які редагують плани будівель через структурований JSON або AI-асистента"
+    ],
+    "tags": [
+      "typescript",
+      "react",
+      "threejs",
+      "konva",
+      "maplibre",
+      "php",
+      "self-hosted",
+      "cad",
+      "house-planner",
+      "bill-of-materials"
+    ]
+  },
+  "features": [
+    {
+      "name": "Точний 2D-редактор плану в міліметрах та аналітика площ",
+      "summary": "Креслить стіни, отвори, зони ділянки та меблі в реальному масштабі з прив'язкою до сітки, розмірними лініями й підрахунком площі кімнат.",
+      "howItWorks": "Сцена на базі Konva (src/canvas/PlanCanvas.tsx) відображає стіни (WallShape.tsx), двері/вікна (OpeningShape.tsx), зони ділянки (ZoneShape.tsx), лінійки та розміри. Модуль src/canvas/snap.ts забезпечує прив'язку до кінців стін і сітки 100 мм, src/stats/rooms.ts автоматично визначає контури кімнат і рахує чисту й житлову площу, а Zustand + zundo в src/store/planStore.ts відповідають за undo/redo.",
+      "files": [
+        "src/canvas/PlanCanvas.tsx",
+        "src/canvas/WallShape.tsx",
+        "src/canvas/OpeningShape.tsx",
+        "src/canvas/snap.ts",
+        "src/stats/rooms.ts",
+        "src/store/planStore.ts"
+      ],
+      "highlights": [
+        "Поворот вигляду з кроком 15°, інструмент вимірювання (M) та виділення всієї будівлі (B)",
+        "Каталог 2D-символів і 3D-меблів GLB із реальними габаритами (src/furniture/)",
+        "Синхронізована схема даних на базі Zod (src/model/schema.ts)"
+      ]
+    },
+    {
+      "name": "Інтерактивний 3D-перегляд на Three.js та React Three Fiber",
+      "summary": "Будує 3D-модель будинку з вирізами під вікна/двері, текстурами матеріалів, RAL-кольорами та режимами низьких стін.",
+      "howItWorks": "Компонент src/view3d/Scene.tsx і геометрія src/view3d/geometry.ts генерують тривимірні стіни, прорізи (через three-bvh-csg) та меблі (src/furniture/Model3D.tsx). Користувач може перемикати вигляд Model і Materials (src/view3d/looks.ts), підбирати кольори з палітри RAL (src/view3d/ral.ts) і вмикати низькі стіни для огляду планування зверху.",
+      "files": [
+        "src/view3d/index.tsx",
+        "src/view3d/Scene.tsx",
+        "src/view3d/geometry.ts",
+        "src/view3d/looks.ts",
+        "src/view3d/ral.ts",
+        "src/furniture/Model3D.tsx"
+      ],
+      "highlights": [
+        "Підтримка ізометричної, верхньої та фронтальної камер",
+        "Постобробка та окклюзія (n8ao / @react-three/postprocessing)",
+        "Єдина геометрія з 2D-плану в міліметрах без дублювання даних"
+      ]
+    },
+    {
+      "name": "Прив'язка до супутникової карти MapLibre та GeoJSON-ділянок",
+      "summary": "Накладає план будинку на супутникові знімки за координатами та відображає межі кадастрової ділянки й сусідів.",
+      "howItWorks": "Модуль src/map/ (SatelliteUnderlay.tsx, geo.ts, UnderlayAlign.tsx) використовує MapLibre GL і proj4 для геоприв'язки координат плану (lat/lng і кут повороту) та суміщення з GeoJSON-межами (public/data/parcel.geojson). Підтримується ручне вирівнювання підкладки та серверне блокування меж ділянки.",
+      "files": [
+        "src/map/index.tsx",
+        "src/map/SatelliteUnderlay.tsx",
+        "src/map/UnderlayAlign.tsx",
+        "src/map/geo.ts",
+        "public/data/parcel.geojson"
+      ],
+      "highlights": [
+        "Відображення меж ділянки та сусідніх наділів поверх супутника",
+        "Розрахунок площі забудови (building footprint) та відсотка покриття ділянки",
+        "Можливість заблокувати юридичні межі на боці сервера"
+      ]
+    },
+    {
+      "name": "Чотири шари інженерних мереж із розрахунками",
+      "summary": "Проєктує каналізацію, електрику, водопостачання та водяну теплу підлогу з автоматичним трасуванням і перевіркою норм.",
+      "howItWorks": "Кожна мережа реалізована як окремий шар у src/networks/: каналізація (sewerCalc.ts, sewerTrace.ts) рахує ухили й відмітки до септика; електрика (src/networks/electric/calc.ts, route.ts) автотрасує лінії по стінах, підбирає автомати/УЗО й перевіряє падіння напруги та мокрі зони; водопостачання (waterCalc.ts, waterTrace.ts) розводить колектори до сантехніки; тепла підлога (src/networks/heating/layout.ts, calc.ts) розкладає контури з обмеженням 80 м і балансуванням.",
+      "files": [
+        "src/networks/sewerCalc.ts",
+        "src/networks/waterCalc.ts",
+        "src/networks/electric/calc.ts",
+        "src/networks/electric/route.ts",
+        "src/networks/heating/layout.ts",
+        "src/networks/heating/calc.ts"
+      ],
+      "highlights": [
+        "Довідкові перевірки за будівельними нормами (СП, ПУЭ, СанПиН, ГОСТ)",
+        "Автоматичний розрахунок довжин труб, кабелів, фітингів і тепловидачі",
+        "Кожен шар одразу передає позиції в загальний кошторис"
+      ]
+    },
+    {
+      "name": "Кошторис матеріалів, JSON-версіонування та інтеграція з LLM",
+      "summary": "Формує деталізовану специфікацію матеріалів із цінами з каталогу, зберігає історію версій у JSON і підтримує правки через LLM.",
+      "howItWorks": "Модуль src/estimate/ (index.tsx, rows.ts, csv.ts) поєднує обсяги з 2D-плану та мереж із прайсом public/data/catalog.json, підтримує відмітки «куплено», друк на A4 та експорт у CSV. На сервері PHP API (public/api/plan.php, setup.php) зберігає плани як версіоновані JSON-файли з оптимістичним блокуванням (If-Match / 409), а скрипти scripts/plan-pull.sh, plan-validate.mts та plan-push.sh дозволяють редагувати план через AI-асистента.",
+      "files": [
+        "src/estimate/index.tsx",
+        "src/estimate/rows.ts",
+        "src/estimate/csv.ts",
+        "public/data/catalog.json",
+        "public/api/plan.php",
+        "public/api/setup.php",
+        "scripts/plan-pull.sh",
+        "scripts/plan-push.sh",
+        "scripts/plan-validate.mts"
+      ],
+      "highlights": [
+        "Розгортання на будь-якому PHP 8.1+ хостингу без бази даних і Node.js на сервері або через Docker",
+        "Захист файлів даних cookie-авторизацією, режим лише читання для смартфонів",
+        "Іменовані знімки (snapshots) та безпечна паралельна робота через If-Match"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Застосунок розділений на клієнтську SPA на React 19 + TypeScript (збирається Vite у статику dist/) та легкий PHP 8 бекенд (public/api/), який працює без БД поверх файлового сховища JSON-версій з блокуванням flock.",
+    "entryPoints": [
+      {
+        "path": "src/main.tsx",
+        "role": "Точка входу клієнтського React-застосунку та ініціалізація i18n"
+      },
+      {
+        "path": "src/App.tsx",
+        "role": "Кореневий компонент, перемикач вкладок (2D-план, 3D, мережі, кошторис, інфо) та синхронізація із сервером"
+      },
+      {
+        "path": "public/api/plan.php",
+        "role": "PHP-ендпоїнт читання/запису поточного плану, версій та снапшотів з If-Match перевіркою"
+      },
+      {
+        "path": "public/api/setup.php",
+        "role": "Майстер початкового налаштування пароля та ініціалізації файлового сховища"
+      },
+      {
+        "path": "scripts/plan-validate.mts",
+        "role": "CLI-валідатор JSON-плану за Zod-схемою"
+      }
+    ],
+    "components": [
+      {
+        "name": "Модель даних та стан",
+        "role": "Zod-схема плану в міліметрах, геометрія, редагування та Zustand-стор з історією змін",
+        "files": [
+          "src/model/schema.ts",
+          "src/model/geometry.ts",
+          "src/model/edit.ts",
+          "src/store/planStore.ts",
+          "src/storage/server.ts"
+        ]
+      },
+      {
+        "name": "2D-креслення, 3D та Карта",
+        "role": "Редактор Konva, тривимірна сцена React Three Fiber / Three.js та супутникова підкладка MapLibre",
+        "files": [
+          "src/canvas/PlanCanvas.tsx",
+          "src/view3d/Scene.tsx",
+          "src/map/SatelliteUnderlay.tsx",
+          "src/furniture/models.ts"
+        ]
+      },
+      {
+        "name": "Інженерні мережі та Кошторис",
+        "role": "Спеціалізовані редактори й розрахункові рушії каналізації, електрики, води, опалення та специфікації матеріалів",
+        "files": [
+          "src/networks/registry.ts",
+          "src/networks/electric/index.ts",
+          "src/networks/heating/index.ts",
+          "src/estimate/index.tsx"
+        ]
+      },
+      {
+        "name": "PHP API та Інфраструктура",
+        "role": "Безбазове серверне сховище, авторизація, Docker-конфігурація та скрипти деплою й роботи з планом",
+        "files": [
+          "public/api/plan.php",
+          "public/api/login.php",
+          "public/api/_lib.php",
+          "Dockerfile",
+          "docker-compose.yml",
+          "scripts/deploy.sh"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Клієнт завантажує поточний JSON-план через public/api/plan.php (src/storage/server.ts) та валідує його за src/model/schema.ts.",
+      "2. Редагування у 2D-редакторі або шарах інженерних мереж оновлює Zustand-стор (planStore.ts) із підтримкою undo/redo через zundo.",
+      "3. 3D-сцена (view3d/Scene.tsx), супутникова карта (map/SatelliteUnderlay.tsx), статистика площ (stats/rooms.ts) та кошторис (estimate/rows.ts) реактивно перераховуються з єдиного JSON-плану.",
+      "4. При збереженні клієнт надсилає JSON на public/api/plan.php із заголовком If-Match; PHP-сервер атомарно записує нову версію з flock."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "package.json",
+      "role": "Залежності React 19, Konva, Three.js, MapLibre, Zod та скрипти розробки/збірки"
+    },
+    {
+      "path": "README.md",
+      "role": "Повний опис можливостей, інструкції запуску в Docker/dev/shared hosting та дорожня карта"
+    },
+    {
+      "path": "src/model/schema.ts",
+      "role": "Єдине джерело істини для структури JSON-плану будинку в міліметрах"
+    },
+    {
+      "path": "src/canvas/PlanCanvas.tsx",
+      "role": "Головний 2D-редактор креслень на базі Konva"
+    },
+    {
+      "path": "src/view3d/Scene.tsx",
+      "role": "3D-візуалізація будинку, стін, прорізів і меблів у Three.js"
+    },
+    {
+      "path": "src/networks/heating/layout.ts",
+      "role": "Алгоритм автоматичної розкладки контурів водяної теплої підлоги"
+    },
+    {
+      "path": "public/api/plan.php",
+      "role": "REST-обробник зберігання, версіонування та снапшотів плану без БД"
+    },
+    {
+      "path": "docs/plan-format.md",
+      "role": "Детальна документація формату JSON-плану"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "React",
+      "Vite",
+      "Three.js",
+      "Konva",
+      "MapLibre GL",
+      "PHP",
+      "Docker"
+    ],
+    "runtimes": [
+      "Node.js 22",
+      "PHP 8.1+"
+    ],
+    "packageManagers": [
+      "npm"
+    ],
+    "services": [
+      "Apache / LiteSpeed"
+    ],
+    "envVars": [
+      {
+        "name": "DEPLOY_URL",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DEPLOY_METHOD",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DEPLOY_SSH",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DEPLOY_PATH",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

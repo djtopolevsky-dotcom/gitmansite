@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>gitroomhq/postiz-app — опис функцій і архітектури</title>
+  <meta name="description" content="Агентна open-source платформа планування, автоматизації та аналітики контенту для соціальних мереж" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="gitroomhq/postiz-app — опис функцій і архітектури" />
+  <meta property="og:description" content="Агентна open-source платформа планування, автоматизації та аналітики контенту для соціальних мереж" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/gitroomhq-postiz-app/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/gitroomhq-postiz-app/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="gitroomhq/postiz-app — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Агентна open-source платформа планування, автоматизації та аналітики контенту для соціальних мереж" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Агентна автоматизація контенту та соціальних мереж</span></div>
+      <h1>gitroomhq/postiz-app</h1>
+      <p class="lead">Агентна open-source платформа планування, автоматизації та аналітики контенту для соціальних мереж</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: 📨 The ultimate agentic social media scheduling tool 🤖</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: AGPL-3.0</span>
+        <span class="badge">★ 43 868</span>
+        <span class="badge">Гілка: main @ 1a298a3</span>
+        <span class="badge">Проаналізовано: 16 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/gitroomhq/postiz-app" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://postiz.com" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (5)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (8)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Postiz — це self-hosted та хмарна (Postiz Cloud) платформа керування соціальними мережами на базі Next.js, NestJS, Prisma (PostgreSQL), Redis і Temporal. Вона поєднує крос-постинг і календар публікацій для 14+ платформ (Instagram, YouTube, TikTok, LinkedIn, X, Reddit, Threads, Bluesky, Mastodon, Discord, Slack тощо), AI Copilot та Smart Agent на базі Mastra й LangGraph, вбудований MCP-інтерфейс, AI-кліпінг і генерацію відео/зображень, командну співпрацю, аналітику, Public API з Node.js SDK та інтеграції з n8n і Make.com.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Маркетингові команди, SMM-агенції та контент-кріейтори</li>
+            <li>Розробники AI-агентів, які підключають публікацію контенту через MCP, CLI або SDK</li>
+            <li>Команди, що шукають self-hosted альтернативу Buffer / Hootsuite на власній інфраструктурі</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#typescript</span><span class="tag">#nextjs</span><span class="tag">#nestjs</span><span class="tag">#prisma</span><span class="tag">#temporal</span><span class="tag">#mcp</span><span class="tag">#mastra</span><span class="tag">#langgraph</span><span class="tag">#social-media</span><span class="tag">#automation</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Крос-постинг, календар та інтеграції з 14+ соцмережами</h3>
+              </div>
+              <p>Планує та публікує пости, треди, коментарі й затримки в Instagram, YouTube, TikTok, X, LinkedIn, Reddit, Threads, Bluesky, Mastodon, Discord, Slack та інші мережі.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Менеджер інтеграцій libraries/nestjs-libraries/src/integrations/integration.manager.ts об&#39;єднує провайдерів за єдиним інтерфейсом social.integrations.interface.ts. Контролери apps/backend/src/api/routes/posts.controller.ts, integrations.controller.ts і sets.controller.ts приймають розклад публікацій, а оркестратор apps/orchestrator/ виконує відкладені та повторювані публікації через Temporal.</div>
+              <ul class="clean-list">
+                <li>Календарний перегляд, повторні пости, набори (sets), підписи та RSS автопостинг</li>
+                <li>Вбудовані й глобальні plugs, клієнтські групи та командне коментування</li>
+                <li>Розширення для браузера apps/extension/ для додаткових cookie-провайдерів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/libraries/nestjs-libraries/src/integrations/integration.manager.ts" target="_blank" rel="noreferrer">libraries/nestjs-libraries/src/integrations/integration.manager.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/libraries/nestjs-libraries/src/integrations/social/social.integrations.interface.ts" target="_blank" rel="noreferrer">libraries/nestjs-libraries/src/integrations/social/social.integrations.interface.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/backend/src/api/routes/posts.controller.ts" target="_blank" rel="noreferrer">apps/backend/src/api/routes/posts.controller.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/backend/src/api/routes/integrations.controller.ts" target="_blank" rel="noreferrer">apps/backend/src/api/routes/integrations.controller.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/backend/src/api/routes/sets.controller.ts" target="_blank" rel="noreferrer">apps/backend/src/api/routes/sets.controller.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/orchestrator/src/activities/post.activity.ts" target="_blank" rel="noreferrer">apps/orchestrator/src/activities/post.activity.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">AI Copilot, Smart Agent та агентний граф на Mastra й LangGraph</h3>
+              </div>
+              <p>Дозволяє керувати плануванням і створенням контенту через вбудованого Smart Agent та зовнішніх AI-агентів (Claude, ChatGPT, Codex, Cursor, Hermes).</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модулі libraries/nestjs-libraries/src/chat/mastra.service.ts, load.tools.service.ts та mcp.relay.service.ts підключають агентні інструменти через Mastra та Model Context Protocol, а libraries/nestjs-libraries/src/agent/agent.graph.service.ts реалізує граф агентних задач на LangGraph. На бекенді запити обслуговує apps/backend/src/api/routes/copilot.controller.ts, а на фронтенді — CopilotKit і сторінки apps/frontend/src/app/(app)/(site)/agents/.</div>
+              <ul class="clean-list">
+                <li>Підтримка MCP-сервера, AI Agents CLI та конекторів для провідних агентних клієнтів</li>
+                <li>Генерація текстів, ідей, зображень і підбір тегів із власним OpenAI/LLM-ключем або в хмарі</li>
+                <li>Наявний CLI-таск apps/commands/src/tasks/agent.run.ts для запуску агентних сценаріїв</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/libraries/nestjs-libraries/src/chat/mastra.service.ts" target="_blank" rel="noreferrer">libraries/nestjs-libraries/src/chat/mastra.service.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/libraries/nestjs-libraries/src/chat/mcp.relay.service.ts" target="_blank" rel="noreferrer">libraries/nestjs-libraries/src/chat/mcp.relay.service.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/libraries/nestjs-libraries/src/chat/load.tools.service.ts" target="_blank" rel="noreferrer">libraries/nestjs-libraries/src/chat/load.tools.service.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/libraries/nestjs-libraries/src/agent/agent.graph.service.ts" target="_blank" rel="noreferrer">libraries/nestjs-libraries/src/agent/agent.graph.service.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/backend/src/api/routes/copilot.controller.ts" target="_blank" rel="noreferrer">apps/backend/src/api/routes/copilot.controller.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/frontend/src/app/(app)/(site)/agents/page.tsx" target="_blank" rel="noreferrer">apps/frontend/src/app/(app)/(site)/agents/page.tsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Надійні Temporal-воркфлоу, автопостинг та автоматизації</h3>
+              </div>
+              <p>Оркеструє складні фонові процеси — від автопостингу та вебхуків до відео-кліпінгу й email-дайджестів — на базі Temporal.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Окремий сервіс apps/orchestrator/src/main.ts запускає Temporal-воркери з воркфлоу automation.workflow.ts, autopost.workflow.ts, clipping.workflow.ts та digest.email.workflow.v2.ts. Активності в apps/orchestrator/src/activities/ виконують ідемпотентні кроки публікації, обробки медіа та викликів зовнішніх API, що гарантує відновлення після збоїв.</div>
+              <ul class="clean-list">
+                <li>Стійке до перезапусків виконання довготривалих сценаріїв публікації</li>
+                <li>Регулярне оновлення OAuth-токенів і шифрування секретів через воркфлоу</li>
+                <li>Інтеграція з n8n, Make.com і Zapier через вебхуки та тригери</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/orchestrator/src/main.ts" target="_blank" rel="noreferrer">apps/orchestrator/src/main.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/orchestrator/src/workflows/automation.workflow.ts" target="_blank" rel="noreferrer">apps/orchestrator/src/workflows/automation.workflow.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/orchestrator/src/workflows/autopost.workflow.ts" target="_blank" rel="noreferrer">apps/orchestrator/src/workflows/autopost.workflow.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/orchestrator/src/workflows/clipping.workflow.ts" target="_blank" rel="noreferrer">apps/orchestrator/src/workflows/clipping.workflow.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/orchestrator/src/workflows/digest.email.workflow.v2.ts" target="_blank" rel="noreferrer">apps/orchestrator/src/workflows/digest.email.workflow.v2.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/backend/src/api/routes/automations.controller.ts" target="_blank" rel="noreferrer">apps/backend/src/api/routes/automations.controller.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/backend/src/api/routes/autopost.controller.ts" target="_blank" rel="noreferrer">apps/backend/src/api/routes/autopost.controller.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">AI-кліпінг, генерація відео й медіа-менеджмент</h3>
+              </div>
+              <p>Нарізає короткі кліпи з довгих відео, генерує медіаконтент і підключає сторонні відео-сервіси на кшталт HeyGen та ReelFarm.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Менеджер медіа та відео libraries/nestjs-libraries/src/videos/video.manager.ts працює разом із провайдерами сторонніх сервісів у libraries/nestjs-libraries/src/3rdparties/ (heygen.provider.ts, reelfarm.provider.ts, hubspot.provider.ts). Ендпоїнти apps/backend/src/api/routes/clipping.controller.ts і media.controller.ts керують завантаженням файлів (зокрема в Cloudflare R2 / S3) та нарізкою відео.</div>
+              <ul class="clean-list">
+                <li>Підтримка Cloudflare R2 / S3-сумісного сховища для медіафайлів</li>
+                <li>Вбудовані віджети та сторінка керування медіабібліотекою</li>
+                <li>Можливість підключати власні AI-провайдери для генерації зображень і відео</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/libraries/nestjs-libraries/src/videos/video.manager.ts" target="_blank" rel="noreferrer">libraries/nestjs-libraries/src/videos/video.manager.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/libraries/nestjs-libraries/src/3rdparties/heygen/heygen.provider.ts" target="_blank" rel="noreferrer">libraries/nestjs-libraries/src/3rdparties/heygen/heygen.provider.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/libraries/nestjs-libraries/src/3rdparties/reelfarm/reelfarm.provider.ts" target="_blank" rel="noreferrer">libraries/nestjs-libraries/src/3rdparties/reelfarm/reelfarm.provider.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/backend/src/api/routes/clipping.controller.ts" target="_blank" rel="noreferrer">apps/backend/src/api/routes/clipping.controller.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/backend/src/api/routes/media.controller.ts" target="_blank" rel="noreferrer">apps/backend/src/api/routes/media.controller.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/orchestrator/src/activities/video.activity.ts" target="_blank" rel="noreferrer">apps/orchestrator/src/activities/video.activity.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Public API, Node.js SDK, аналітика та командна робота</h3>
+              </div>
+              <p>Надає публічний REST API, офіційний TypeScript/Node.js SDK, детальну аналітику каналів і систему білінгу та ролей.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Публічні маршрути зібрані в apps/backend/src/public-api/public.api.module.ts (зокрема v1/public.integrations.controller.ts), а пакет apps/sdk/ публікується в npm як @postiz/node. Аналітика, вебхуки та моніторинг працюють через відповідні NestJS-контролери, зберігаючи всі сутності в PostgreSQL через Prisma-схему.</div>
+              <ul class="clean-list">
+                <li>Повнофункціональна open-source версія без штучного обмеження фіч (ліцензія AGPL-3.0)</li>
+                <li>Готові конфіги для розгортання через Docker Compose, Railway або Coolify</li>
+                <li>Підтримка мультиорганізацій, модерації, білінгу (Stripe) та сповіщень (Resend)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/backend/src/public-api/public.api.module.ts" target="_blank" rel="noreferrer">apps/backend/src/public-api/public.api.module.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/backend/src/public-api/routes/v1/public.integrations.controller.ts" target="_blank" rel="noreferrer">apps/backend/src/public-api/routes/v1/public.integrations.controller.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/sdk/src/index.ts" target="_blank" rel="noreferrer">apps/sdk/src/index.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/backend/src/api/routes/analytics.controller.ts" target="_blank" rel="noreferrer">apps/backend/src/api/routes/analytics.controller.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/backend/src/api/routes/webhooks.controller.ts" target="_blank" rel="noreferrer">apps/backend/src/api/routes/webhooks.controller.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/libraries/nestjs-libraries/src/database/prisma/schema.prisma" target="_blank" rel="noreferrer">libraries/nestjs-libraries/src/database/prisma/schema.prisma</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Репозиторій побудований як pnpm-монорепозиторій із застосунками в apps/ (frontend на Next.js, backend на NestJS, orchestrator на Temporal, CLI commands, розширення extension та Node.js SDK) і спільними бібліотеками в libraries/ (бізнес-логіка NestJS, Prisma ORM, Mastra/LangGraph-агенти, інтеграції соцмереж та React-компоненти).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/backend/src/main.ts" target="_blank" rel="noreferrer">apps/backend/src/main.ts</a></td><td>Точка входу основного API-сервера NestJS (REST, Public API, авторизація, Copilot)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/orchestrator/src/main.ts" target="_blank" rel="noreferrer">apps/orchestrator/src/main.ts</a></td><td>Точка входу Temporal-воркера для виконання воркфлоу публікацій, автопостингу та кліпінгу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/frontend/src/app/(app)/(site)/launches/page.tsx" target="_blank" rel="noreferrer">apps/frontend/src/app/(app)/(site)/launches/page.tsx</a></td><td>Головний інтерфейс календаря й планування запусків у Next.js</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/commands/src/main.ts" target="_blank" rel="noreferrer">apps/commands/src/main.ts</a></td><td>CLI-сервіс для фонових команд, оновлення токенів і запуску агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/sdk/src/index.ts" target="_blank" rel="noreferrer">apps/sdk/src/index.ts</a></td><td>Точка входу офіційного Node.js SDK (@postiz/node) для Public API</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Backend API (apps/backend)</strong>
+              <p style="margin-top:6px">Обробка HTTP-запитів, OAuth-авторизація соцмереж, публікації, аналітика, білінг та Public API v1</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/backend/src/main.ts" target="_blank" rel="noreferrer">apps/backend/src/main.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/backend/src/app.module.ts" target="_blank" rel="noreferrer">apps/backend/src/app.module.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/backend/src/api/api.module.ts" target="_blank" rel="noreferrer">apps/backend/src/api/api.module.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/backend/src/public-api/public.api.module.ts" target="_blank" rel="noreferrer">apps/backend/src/public-api/public.api.module.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Temporal Orchestrator (apps/orchestrator)</strong>
+              <p style="margin-top:6px">Надійне виконання відкладених постів, автоматизацій, відеообробки та email-дайджестів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/orchestrator/src/main.ts" target="_blank" rel="noreferrer">apps/orchestrator/src/main.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/orchestrator/src/app.module.ts" target="_blank" rel="noreferrer">apps/orchestrator/src/app.module.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/orchestrator/src/workflows/autopost.workflow.ts" target="_blank" rel="noreferrer">apps/orchestrator/src/workflows/autopost.workflow.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/orchestrator/src/activities/integrations.activity.ts" target="_blank" rel="noreferrer">apps/orchestrator/src/activities/integrations.activity.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Frontend &amp; Browser Extension (apps/frontend, apps/extension)</strong>
+              <p style="margin-top:6px">Веб-інтерфейс на Next.js/React із Tiptap-редактором і CopilotKit, а також Chrome-розширення</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/frontend/src/app/(app)/(site)/layout.tsx" target="_blank" rel="noreferrer">apps/frontend/src/app/(app)/(site)/layout.tsx</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/frontend/src/app/(app)/(site)/agents/page.tsx" target="_blank" rel="noreferrer">apps/frontend/src/app/(app)/(site)/agents/page.tsx</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/frontend/src/app/(app)/(site)/automations/page.tsx" target="_blank" rel="noreferrer">apps/frontend/src/app/(app)/(site)/automations/page.tsx</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/extension/src/background.ts" target="_blank" rel="noreferrer">apps/extension/src/background.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Спільні бібліотеки та БД (libraries/nestjs-libraries)</strong>
+              <p style="margin-top:6px">Prisma-моделі PostgreSQL, інтеграції соцмереж, Mastra/LangGraph-агенти, OpenAI та відео-менеджер</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/libraries/nestjs-libraries/src/database/prisma/schema.prisma" target="_blank" rel="noreferrer">libraries/nestjs-libraries/src/database/prisma/schema.prisma</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/libraries/nestjs-libraries/src/integrations/integration.manager.ts" target="_blank" rel="noreferrer">libraries/nestjs-libraries/src/integrations/integration.manager.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/libraries/nestjs-libraries/src/chat/mastra.service.ts" target="_blank" rel="noreferrer">libraries/nestjs-libraries/src/chat/mastra.service.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/libraries/nestjs-libraries/src/agent/agent.graph.service.ts" target="_blank" rel="noreferrer">libraries/nestjs-libraries/src/agent/agent.graph.service.ts</a><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/libraries/nestjs-libraries/src/openai/openai.service.ts" target="_blank" rel="noreferrer">libraries/nestjs-libraries/src/openai/openai.service.ts</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач у Next.js-інтерфейсі (або зовнішній агент через MCP / Public API / @postiz/node SDK) створює пост, медіа або автоматизацію.</li>
+            <li>2. apps/backend зберігає дані в PostgreSQL через Prisma, кешує стани в Redis та завантажує медіа в S3 / Cloudflare R2.</li>
+            <li>3. Для відкладених публікацій, автопостингу чи AI-кліпінгу бекенд запускає відповідний Temporal-воркфлоу в apps/orchestrator.</li>
+            <li>4. У призначений час воркер виконує активність через integration.manager.ts і надсилає контент в офіційні OAuth API соцмереж.</li>
+            <li>5. Статуси доставки, аналітика та сповіщення зберігаються в БД, транслюються через вебхуки й відображаються в дашборді.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Кореневий маніфест монорепозиторію зі скриптами збірки, запуску, Prisma та тестування</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Документація продукту, порівняння Postiz Cloud і self-hosted версії та список інтеграцій</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/docker-compose.yaml" target="_blank" rel="noreferrer">docker-compose.yaml</a></td><td>Конфігурація розгортання Postiz разом із PostgreSQL, Redis та Temporal</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/libraries/nestjs-libraries/src/database/prisma/schema.prisma" target="_blank" rel="noreferrer">libraries/nestjs-libraries/src/database/prisma/schema.prisma</a></td><td>Повна схема бази даних PostgreSQL для користувачів, постів, каналів, аналітики й агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/libraries/nestjs-libraries/src/integrations/integration.manager.ts" target="_blank" rel="noreferrer">libraries/nestjs-libraries/src/integrations/integration.manager.ts</a></td><td>Реєстр і диспетчер усіх підключених соціальних платформ</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/libraries/nestjs-libraries/src/chat/mastra.service.ts" target="_blank" rel="noreferrer">libraries/nestjs-libraries/src/chat/mastra.service.ts</a></td><td>Сервіс AI-агента та інтеграції з інструментами й MCP на базі Mastra</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/backend/src/main.ts" target="_blank" rel="noreferrer">apps/backend/src/main.ts</a></td><td>Запуск NestJS-сервера з API та інтеграційними ендпоїнтами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/gitroomhq/postiz-app/blob/1a298a3f002df142afe0cf9cbc739c5e471dd88a/apps/orchestrator/src/main.ts" target="_blank" rel="noreferrer">apps/orchestrator/src/main.ts</a></td><td>Запуск Temporal-воркерів для фонового планування й автоматизацій</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Node.js</span> <span class="badge badge-accent" style="margin:2px">Next.js</span> <span class="badge badge-accent" style="margin:2px">NestJS</span> <span class="badge badge-accent" style="margin:2px">React</span> <span class="badge badge-accent" style="margin:2px">Prisma</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js 22.23.4</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pnpm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">PostgreSQL</span> <span class="badge badge-sky" style="margin:2px">Redis</span> <span class="badge badge-sky" style="margin:2px">Temporal</span> <span class="badge badge-sky" style="margin:2px">Cloudflare R2</span> <span class="badge badge-sky" style="margin:2px">Elasticsearch / OpenSearch</span> <span class="badge badge-sky" style="margin:2px">Stripe</span> <span class="badge badge-sky" style="margin:2px">Resend</span> <span class="badge badge-sky" style="margin:2px">Model Context Protocol (MCP)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>DATABASE_URL</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>REDIS_URL</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>JWT_SECRET</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>FRONTEND_URL</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>NEXT_PUBLIC_BACKEND_URL</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>BACKEND_INTERNAL_URL</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>STORAGE_PROVIDER</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>CLOUDFLARE_ACCESS_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>CLOUDFLARE_SECRET_ACCESS_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: gitroomhq/postiz-app (main @ 1a298a3)</span>
+      <span>Останній коміт: 16 груд. 2026 р. · Зібрано: 16 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

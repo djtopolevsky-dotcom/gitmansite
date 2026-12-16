@@ -1,0 +1,248 @@
+{
+  "slug": "derv82-wifit3",
+  "repo": {
+    "fullName": "derv82/wifit3",
+    "owner": "derv82",
+    "name": "wifit3",
+    "url": "https://github.com/derv82/wifit3",
+    "homepage": null,
+    "description": "Wifite but USB-only & cross-platform.",
+    "language": "Python",
+    "license": "GPL-2.0",
+    "stars": 4188,
+    "topics": [
+      "cross-platform",
+      "userland",
+      "wifi-scanner",
+      "wifi-security",
+      "wireless-security"
+    ],
+    "defaultBranch": "master",
+    "commit": "6f1289c5c3c47ba3930275adf6501f59ac6f2d89",
+    "pushedAt": "2026-12-16T04:32:14Z",
+    "analyzedAt": "2026-12-16T13:27:00Z"
+  },
+  "summary": {
+    "headline": "Кросплатформний USB-аудитор Wi-Fi у user-space на чистому Python без залежності від драйверів ОС та aircrack-ng",
+    "overview": "wifit3 — це автономний TUI-інструмент аудиту бездротових мереж (Linux, Windows, macOS, а також порт для Android/Termux), що працює напряму з USB Wi-Fi адаптерами через PyUSB/libusb. Замість системного Wi-Fi стека та зовнішніх утиліт на кшталт aircrack-ng чи reaver проєкт містить власні міні-драйвери на Python (порти драйверів ядра Linux для 25+ чипсетів Atheros, MediaTek, Realtek і Ralink), вбудований 802.11-парсер, багатокарткове сканування, захоплення хендшейків/PMKID, атаки WPS/WEP, інтерактивний Textual TUI і сховище Vault із підтримкою CPU/Hashcat/Hashtopolis.",
+    "category": "Інші",
+    "subcategory": "Кросплатформні інструменти аудиту Wi-Fi та USB-драйвери",
+    "categoryKey": "other",
+    "audience": [
+      "Фахівці з безпеки бездротових мереж і пентестери (лише для авторизованого аудиту)",
+      "Дослідники Linux-драйверів Wi-Fi та низькорівневих USB-протоколів",
+      "Користувачі Windows/macOS/Linux, які хочуть запускати аудит без налаштування kernel-модулів"
+    ],
+    "tags": [
+      "python",
+      "wifi-security",
+      "pyusb",
+      "textual",
+      "userland",
+      "cross-platform",
+      "802.11",
+      "wps",
+      "pmkid",
+      "hashcat"
+    ]
+  },
+  "features": [
+    {
+      "name": "User-space USB міні-драйвери та одноразове налаштування адаптера",
+      "summary": "Керує USB Wi-Fi адаптерами напряму через bulk/control-трансфери libusb в обхід системного Wi-Fi стека та обмежень NDIS/ядра.",
+      "howItWorks": "Модулі src/wifit3/chips/ (driver.py, products.py, rx_reader.py) реалізують легковагові Python-порти драйверів ядра Linux для чипсетів Atheros AR9271, MediaTek (MT7601U–MT7925U), Realtek (RTL8187–RTL8922AU) та Ralink. Підсистема src/wifit3/device/ (manager.py, backend.py, windows_pnp.py) і src/wifit3/setup/ (linux.py, macos.py, windows.py) автоматизують прив'язку WinUSB на Windows або udev/modprobe на Linux та повернення драйвера при видаленні.",
+      "files": [
+        "src/wifit3/chips/driver.py",
+        "src/wifit3/chips/products.py",
+        "src/wifit3/chips/rx_reader.py",
+        "src/wifit3/device/manager.py",
+        "src/wifit3/device/windows_pnp.py",
+        "src/wifit3/setup/linux.py",
+        "src/wifit3/setup/windows.py",
+        "docs/SUPPORTED-HARDWARE.md"
+      ],
+      "highlights": [
+        "Підтримка 25+ популярних USB-чипсетів у діапазонах 2.4 та 5 ГГц",
+        "Налаштування WinUSB/udev в один клік зі стартового екрана та чистий відкат",
+        "Документована методологія портування драйверів із захопленням usbmon (docs/porting/METHODOLOGY.md)"
+      ]
+    },
+    {
+      "name": "Багатокартковий сканер 802.11, фінгерпринтинг і деклоакінг",
+      "summary": "Сканує 2.4/5 ГГц канали на кількох адаптерах одночасно, визначає вендорів, стан захисту та приховані SSID.",
+      "howItWorks": "Агрегатор src/wifit3/wlan/array.py та інтерфейси (interface.py, channels.py) координують стрибки по каналах (включно з DFS) між кількома USB-картами й виділяють окрему карту під ін'єкцію. Парсер 802.11 (src/wifit3/dot11/parser.py, ie.py, pmf.py) визначає WPA2/WPA3-Enterprise, PMF, режими SAE transition, вендорні теги WPS M1 та виявляє приховані SSID (campaigns/decloak.py).",
+      "files": [
+        "src/wifit3/wlan/array.py",
+        "src/wifit3/wlan/channels.py",
+        "src/wifit3/wlan/interface.py",
+        "src/wifit3/dot11/parser.py",
+        "src/wifit3/dot11/pmf.py",
+        "src/wifit3/campaigns/decloak.py",
+        "src/wifit3/watchers/ap_watcher.py"
+      ],
+      "highlights": [
+        "Одночасне захоплення пакетів із кількох карт і дедуплікація фреймів (dedupe.py)",
+        "Автоматичне виявлення Broadcom-роутерів, вразливих до WPSplinter",
+        "Дашборд інтенсивності beacon, data, injection та deauth пакетів у реальному часі"
+      ]
+    },
+    {
+      "name": "Захоплення WPA/WPA2/PMKID, EvilTwin WPA3, WPS та WEP",
+      "summary": "Повний набір автономних кампаній захоплення ключів і перевірки WPS/WEP без зовнішніх бінарників.",
+      "howItWorks": "Кампанії в src/wifit3/campaigns/ реалізують пасивне та активне захоплення WPA/WPA2 хендшейків (deauth.py, з експортом .pcap і .hc22000), збір PMKID (pmkid.py), експериментальний EvilTwin WPA3 downgrade через CSA/BTM (saenguine.py), а також відновлення WPS через PixieDust, PushButton (pbc.py) й відновлення PIN-брутфорсу (pin.py). Для WEP реалізовано чистий Python-стек ARP replay, ChopChop, Fake Auth та PTW (src/wifit3/crack/wep.py).",
+      "files": [
+        "src/wifit3/campaigns/campaign.py",
+        "src/wifit3/campaigns/deauth.py",
+        "src/wifit3/campaigns/pmkid.py",
+        "src/wifit3/campaigns/pbc.py",
+        "src/wifit3/campaigns/pin.py",
+        "src/wifit3/campaigns/saenguine.py",
+        "src/wifit3/crack/wep.py"
+      ],
+      "highlights": [
+        "Валідація придатних до злому пар хендшейків (WPA1, PSK-SHA256, FT-PSK 802.11r)",
+        "Офлайн-відновлення WPS PixieDust (Null/Static Secret, Ralink, RTL819x, eCos PRNG)",
+        "Експорт безпосередньо у формати .pcap та .hc22000 (hc22000_format.py)"
+      ]
+    },
+    {
+      "name": "Textual TUI, сховище Vault та вбудований крекінг паролів",
+      "summary": "Надає інтерактивний термінальний інтерфейс, базу захоплень Vault і підтримку CPU/Hashcat/Hashtopolis.",
+      "howItWorks": "Інтерфейс на Textual і Rich (src/wifit3/ui/app.py, ap_table.py, focus_model.py, themes.py) відображає таблицю точок доступу, фокус на цілі та логи пакетів. Менеджер src/wifit3/vault/manager.py зберігає захоплення й статус PSK по кожній точці доступу, а src/wifit3/crack/ (wpa_psk.py, handshake.py, default_psks.py) запускає вбудований CPU-підбір або Hashcat/Hashtopolis із запам'ятовуванням перевірених словників.",
+      "files": [
+        "src/wifit3/ui/app.py",
+        "src/wifit3/ui/ap_table.py",
+        "src/wifit3/ui/themes.py",
+        "src/wifit3/vault/manager.py",
+        "src/wifit3/crack/wpa_psk.py",
+        "src/wifit3/crack/hc22000_format.py",
+        "src/wifit3/crack/default_psks.py"
+      ],
+      "highlights": [
+        "Вбудовані словники типових паролів, варіантів SSID та BSSID-патернів",
+        "Перевірка знайдених ключів проти живої точки доступу прямо з Vault",
+        "Упаковка в автономні бінарники для Windows, Linux x64/arm64 і macOS через PyInstaller"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Проєкт побудовано як шаруватий Python-застосунок: нижній рівень (device/ + chips/) працює з USB через libusb/PyUSB; середній (wlan/ + dot11/) формує багатокартковий 802.11-стек; верхній (campaigns/ + crack/ + vault/ + ui/) керує сценаріями аудиту, підбором ключів і Textual TUI.",
+    "entryPoints": [
+      {
+        "path": "src/wifit3/__main__.py",
+        "role": "Головна точка входу CLI/TUI-застосунку wifit3"
+      },
+      {
+        "path": "src/wifit3/ui/app.py",
+        "role": "Кореневий Textual-застосунок з екранами вибору адаптера, сканера, фокусу на цілі та Vault"
+      },
+      {
+        "path": "src/wifit3/device/manager.py",
+        "role": "Виявлення підтримуваних USB Wi-Fi пристроїв і керування їх підключенням"
+      }
+    ],
+    "components": [
+      {
+        "name": "USB і міні-драйвери чипсетів",
+        "role": "Пряма робота з регістрами адаптерів, прийом/ін'єкція фреймів і кросплатформне налаштування драйверів",
+        "files": [
+          "src/wifit3/chips/driver.py",
+          "src/wifit3/chips/products.py",
+          "src/wifit3/device/backend.py",
+          "src/wifit3/setup/base.py"
+        ]
+      },
+      {
+        "name": "802.11 стек та багатокартковий менеджер",
+        "role": "Парсинг і генерація кадрів 802.11, агрегація карт, перемикання каналів та спостереження за AP",
+        "files": [
+          "src/wifit3/wlan/array.py",
+          "src/wifit3/wlan/interface.py",
+          "src/wifit3/dot11/parser.py",
+          "src/wifit3/dot11/eapol.py",
+          "src/wifit3/watchers/ap_watcher.py"
+        ]
+      },
+      {
+        "name": "Кампанії, крекінг і сховище",
+        "role": "Сценарії захоплення хендшейків/PMKID/WPS/WEP, криптографічна перевірка й Vault-менеджер",
+        "files": [
+          "src/wifit3/campaigns/campaign.py",
+          "src/wifit3/crack/handshake.py",
+          "src/wifit3/crack/sae.py",
+          "src/wifit3/vault/manager.py"
+        ]
+      },
+      {
+        "name": "Textual TUI",
+        "role": "Термінальний інтерфейс користувача, таблиці мереж, теми, графіки сигналів та діалоги",
+        "files": [
+          "src/wifit3/ui/app.py",
+          "src/wifit3/ui/ap_table.py",
+          "src/wifit3/ui/capture_log.py",
+          "src/wifit3/ui/signal_bar.py"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. device/manager.py знаходить сумісні USB Wi-Fi адаптери за VID/PID (chips/products.py) та за потреби через setup/ налаштовує libusb/WinUSB або udev.",
+      "2. wlan/array.py відкриває обрані адаптери в monitor mode, керує channel-hopping і передає сирі USB-пакети через chips/rx_reader.py.",
+      "3. dot11/parser.py декодує beacon, probe, EAPOL та WPS-фрейми, оновлюючи стан точок доступу і клієнтів у watchers/ap_watcher.py та TUI.",
+      "4. Обрані користувачем кампанії (campaigns/) формують та ін'єктують 802.11-фрейми (deauth, асоціація, WPS, WEP) і зберігають валідні захоплення у vault/manager.py.",
+      "5. Модулі crack/ експортують .pcap / .hc22000 і запускають CPU- або Hashcat/Hashtopolis-перевірку паролів, оновлюючи статус PSK у Vault."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "pyproject.toml",
+      "role": "Конфігурація пакета, залежності (pyusb, libusb-package, textual, rich) та налаштування pytest/ruff"
+    },
+    {
+      "path": "README.md",
+      "role": "Огляд можливостей, таблиця підтримуваних чипсетів і адаптерів, інструкції запуску та дисклеймер"
+    },
+    {
+      "path": "src/wifit3/__main__.py",
+      "role": "Точка входу запуску wifit3"
+    },
+    {
+      "path": "src/wifit3/ui/app.py",
+      "role": "Головний Textual TUI інтерфейс сканера, фокусу та Vault"
+    },
+    {
+      "path": "src/wifit3/chips/driver.py",
+      "role": "Базовий інтерфейс user-space USB-драйверів Wi-Fi чипсетів"
+    },
+    {
+      "path": "src/wifit3/dot11/parser.py",
+      "role": "Парсер кадрів 802.11, інформаційних елементів та параметрів шифрування"
+    },
+    {
+      "path": "src/wifit3/vault/manager.py",
+      "role": "Сховище захоплених хендшейків, PMKID і підібраних ключів"
+    },
+    {
+      "path": "docs/SUPPORTED-HARDWARE.md",
+      "role": "Детальний довідник сумісних USB-адаптерів та їх обмежень"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python",
+      "Textual",
+      "PyUSB",
+      "libusb"
+    ],
+    "runtimes": [
+      "Python >=3.11"
+    ],
+    "packageManagers": [
+      "uv"
+    ],
+    "services": [
+      "Hashcat",
+      "Hashtopolis"
+    ],
+    "envVars": []
+  }
+}

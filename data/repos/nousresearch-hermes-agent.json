@@ -1,0 +1,341 @@
+{
+  "slug": "nousresearch-hermes-agent",
+  "repo": {
+    "fullName": "NousResearch/hermes-agent",
+    "owner": "NousResearch",
+    "name": "hermes-agent",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "homepage": "https://hermesagent.com",
+    "description": "The agent that grows with you",
+    "language": "Python",
+    "license": "NOASSERTION",
+    "stars": 273299,
+    "topics": [
+      "ai",
+      "ai-agent",
+      "ai-agents",
+      "anthropic",
+      "chatgpt",
+      "claude",
+      "claude-code",
+      "codex",
+      "hermes",
+      "hermes-agent",
+      "llm",
+      "nous-research",
+      "openai"
+    ],
+    "defaultBranch": "main",
+    "commit": "b692dd169daf51821ea42d57d12e4f5aa5402f41",
+    "pushedAt": "2026-12-16T09:38:47Z",
+    "analyzedAt": "2026-12-16T11:46:00Z"
+  },
+  "summary": {
+    "headline": "Самооновлений AI-агент від Nous Research із замкненим циклом навчання, навичками, пам'яттю та шлюзом месенджерів",
+    "overview": "Hermes Agent — це універсальний автономний AI-агент на Python і TypeScript, який створює та вдосконалює скіли з власного досвіду, веде довготривалу пам'ять із пошуком FTS5 по минулих сесіях і підтримує діалектичне моделювання користувача (Honcho). Агент працює з будь-якими LLM-провайдерами (Nous Portal, OpenRouter, OpenAI, Anthropic тощо), доступний через термінальний TUI, веб-інтерфейс, десктопний застосунок та єдиний шлюз месенджерів (Telegram, Discord, Slack, WhatsApp, Signal), а також підтримує cron-автоматизації, делегування сабагентам і виконання коду в локальному, Docker, SSH, Modal, Daytona або Vercel Sandbox середовищі.",
+    "category": "AI агенти",
+    "subcategory": "Автономні самонавчальні AI-агенти та платформи",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Розробники автономних AI-агентів та персональних асистентів",
+      "Дослідники LLM, генерації траєкторій та навчання з досвіду",
+      "Інженери автоматизації, що розгортають агентів на VPS, GPU-кластерах або serverless"
+    ],
+    "tags": [
+      "python",
+      "ai-agent",
+      "skills",
+      "memory",
+      "fts5",
+      "mcp",
+      "cron",
+      "tui",
+      "messaging-gateway",
+      "sandbox"
+    ]
+  },
+  "features": [
+    {
+      "name": "Замкнений цикл навчання, скіли та крос-сесійна пам'ять",
+      "summary": "Автономно створює скіли після складних завдань, оновлює їх у процесі роботи та зберігає знання й історію діалогів між сесіями.",
+      "howItWorks": "Модулі agent/memory_manager.py та tools/memory_tool.py керують кураторською пам'яттю агента й періодичними нагадуваннями про збереження фактів, а persistence/conversation/search.py реалізує FTS5-пошук із LLM-сумаризацією минулих розмов. Скіли, сумісні зі стандартом agentskills.io, керуються через tools/skills_tool.py та agent/skill_commands.py.",
+      "files": [
+        "agent/memory_manager.py",
+        "agent/skill_commands.py",
+        "tools/memory_tool.py",
+        "tools/skills_tool.py",
+        "persistence/conversation/search.py",
+        "persistence/conversation/sessions.py"
+      ],
+      "highlights": [
+        "Сумісність із відкритим стандартом навичок agentskills.io та Skills Hub",
+        "Підтримка Honcho для побудови моделі користувача між сесіями",
+        "Міграція налаштувань, пам'яті та скілів із OpenClaw, Claude Code, Codex CLI та Cursor"
+      ]
+    },
+    {
+      "name": "Багатоканальний шлюз месенджерів, TUI, Web та Desktop",
+      "summary": "Поєднує повноцінний термінальний інтерфейс, веб-дашборд, десктоп-додаток і єдиний gateway-процес для месенджерів.",
+      "howItWorks": "Запуск `hermes` відкриває термінальний UI (cli.py, ui-tui/, tui_gateway/), тоді як `hermes gateway` піднімає gateway/run.py і gateway/platforms/api_server.py для одночасної роботи в Telegram, Discord, Slack, WhatsApp і Signal із транскрибацією голосових повідомлень (speech/) та спільними slash-командами. Окремо в репозиторії реалізовані веб-інтерфейс (web/) і десктоп-версія (apps/desktop/).",
+      "files": [
+        "cli.py",
+        "gateway/run.py",
+        "gateway/platforms/__init__.py",
+        "gateway/platforms/api_server.py",
+        "ui-tui/package.json",
+        "web/src/App.tsx",
+        "apps/desktop/package.json",
+        "speech/synthesis/providers.py"
+      ],
+      "highlights": [
+        "Безперервність діалогу між CLI та мобільними месенджерами",
+        "Автодоповнення slash-команд, потоковий вивід інструментів, переривання та /undo",
+        "Підтримка OpenAI-сумісних API-маршрутів у gateway/platforms/api_server_openai_routes.py"
+      ]
+    },
+    {
+      "name": "Шість бекендів виконання та безпечна ізоляція",
+      "summary": "Запускає команди локально, у Docker, через SSH або на serverless-платформах Modal, Daytona та Vercel Sandbox.",
+      "howItWorks": "Шар terminal_backends/ уніфікує роботу термінальних інструментів (tools/terminal_tool.py) поверх різних середовищ виконання: local.py, docker.py, ssh.py, modal.py та daytona.py. Serverless-бекенди дозволяють середовищу агента засинати під час простою та прокидатися за запитом без витрат на постійний сервер.",
+      "files": [
+        "terminal_backends/backends.py",
+        "terminal_backends/local.py",
+        "terminal_backends/docker.py",
+        "terminal_backends/ssh.py",
+        "terminal_backends/modal.py",
+        "terminal_backends/daytona.py",
+        "tools/terminal_tool.py"
+      ],
+      "highlights": [
+        "Контроль схвалення команд, ізоляція контейнерів і перевірка монтування в Docker",
+        "Підтримка локального запуску на Windows (нативно), Linux, macOS, WSL2 та Android/Termux",
+        "Окремі плагінні бекенди включно з Singularity/Apptainer"
+      ]
+    },
+    {
+      "name": "Делегування сабагентам, MCP та RPC-скрипти",
+      "summary": "Паралелізує складні задачі через ізольованих сабагентів, підключає будь-які MCP-сервери та виконує Python-скрипти через RPC.",
+      "howItWorks": "Інструмент tools/delegate_task_tool.py породжує ізольованих сабагентів із власними лімітами й моделями, а tools/code_execution_tool.py дозволяє згортати багатокрокові конвеєри в Python-скрипти з викликами інструментів через RPC із мінімальною витратою контексту. Інтеграція з Model Context Protocol реалізована в tools/mcp/manager.py та tools/mcp/connection.py, а acp_adapter/ забезпечує сумісність з ACP.",
+      "files": [
+        "tools/delegate_task_tool.py",
+        "tools/code_execution_tool.py",
+        "tools/mcp/manager.py",
+        "tools/mcp/connection.py",
+        "acp_adapter/server.py",
+        "agent/acp_client.py"
+      ],
+      "highlights": [
+        "Понад 40 вбудованих інструментів включно з браузерною автоматизацією (tools/browser_tool.py)",
+        "Підтримка OAuth-авторизації та політик доступу для MCP-серверів",
+        "Гнучка маршрутизація моделей для сабагентів без прив'язки до одного вендора"
+      ]
+    },
+    {
+      "name": "Cron-автоматизації та пакетна генерація траєкторій",
+      "summary": "Виконує регулярні задачі за розкладом із доставкою в обраний канал та генерує батч-траєкторії для досліджень і тренування моделей.",
+      "howItWorks": "Планувальник cron/scheduler.py та менеджер задач cron/jobs.py разом із tools/cronjob_tools.py запускають регулярні звіти, бекапи та аудити за описом природною мовою й доставляють результати в CLI або месенджери. Для ML-досліджень передбачено batch_runner.py, який формує й стискає траєкторії викликів інструментів.",
+      "files": [
+        "cron/scheduler.py",
+        "cron/jobs.py",
+        "hermes_cli/cron.py",
+        "tools/cronjob_tools.py",
+        "batch_runner.py"
+      ],
+      "highlights": [
+        "Автономні щоденні звіти, нічні резервні копії та щотижневі перевірки",
+        "Черга доставки та контроль виконання запланованих завдань",
+        "Інструменти для збору й стиснення навчальних траєкторій tool-calling моделей"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Ядро агента написане на Python (run_agent.py, agent/, tools/, gateway/, cron/, terminal_backends/, persistence/) і керується через уніфікований CLI (hermes_cli/), тоді як сучасний термінальний UI (ui-tui/), веб-консоль (web/) і настільний застосунок (apps/desktop/) побудовані в pnpm-воркспейсі на TypeScript/React.",
+    "entryPoints": [
+      {
+        "path": "run_agent.py",
+        "role": "Основний цикл виконання AI-агента, виклик інструментів та оркестрація діалогу"
+      },
+      {
+        "path": "cli.py",
+        "role": "Інтерактивний термінальний клієнт і обробник команд інтерфейсу користувача"
+      },
+      {
+        "path": "hermes_cli/main.py",
+        "role": "Головний CLI-роутер підкоманд (model, tools, config, gateway, setup, update, doctor)"
+      },
+      {
+        "path": "gateway/run.py",
+        "role": "Точка входу фонового шлюзу месенджерів та HTTP API-сервера"
+      },
+      {
+        "path": "web/src/App.tsx",
+        "role": "Кореневий компонент веб-інтерфейсу керування агентом"
+      }
+    ],
+    "components": [
+      {
+        "name": "Ядро агента та інструменти",
+        "role": "Побудова промптів, цикл міркування, керування пам'яттю, скілами, браузером, кодом та делегуванням",
+        "files": [
+          "run_agent.py",
+          "model_tools.py",
+          "agent/prompt_builder.py",
+          "agent/memory_manager.py",
+          "tools/skills_tool.py",
+          "tools/browser_tool.py"
+        ]
+      },
+      {
+        "name": "Шлюз, планувальник і персистентність",
+        "role": "Прийом повідомлень із платформ, API-сервер, cron-розклад та SQLite/FTS5-сховище сесій",
+        "files": [
+          "gateway/run.py",
+          "gateway/platforms/api_server.py",
+          "cron/scheduler.py",
+          "hermes_state.py",
+          "persistence/conversation/search.py",
+          "persistence/conversation/sessions.py"
+        ]
+      },
+      {
+        "name": "Термінальні бекенди та провайдери",
+        "role": "Абстракція виконання команд (local, Docker, SSH, Modal, Daytona) та підключення LLM-провайдерів і MCP",
+        "files": [
+          "terminal_backends/backends.py",
+          "terminal_backends/docker.py",
+          "terminal_backends/modal.py",
+          "providers/base.py",
+          "tools/mcp/manager.py"
+        ]
+      },
+      {
+        "name": "Інтерфейси (TUI, Web, Desktop)",
+        "role": "Монорепозиторій TypeScript-інтерфейсів для терміналу, браузера та десктопу",
+        "files": [
+          "package.json",
+          "ui-tui/package.json",
+          "tui_gateway/agent_factory.py",
+          "web/package.json",
+          "apps/desktop/package.json"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач взаємодіє з агентом через CLI/TUI (cli.py, ui-tui/) або надсилає повідомлення через Telegram, Discord, Slack, WhatsApp чи Signal до gateway/run.py.",
+      "2. agent/prompt_builder.py збирає системний контекст, підтягує релевантні записи з пам'яті (agent/memory_manager.py), минулих сесій (persistence/conversation/search.py) та активних скілів.",
+      "3. run_agent.py звертається до обраного LLM-провайдера (Nous Portal, OpenRouter, OpenAI, Anthropic тощо) і виконує tool-calls через model_tools.py.",
+      "4. Системні команди маршрутизуються в обраний бекенд із terminal_backends/ (локально, Docker, SSH, Modal або Daytona), а зовнішні можливості підключаються через tools/mcp/manager.py.",
+      "5. Після завершення задачі агент зберігає стан у persistence/, за потреби оновлює пам'ять або скіли та повертає відповідь у вихідний канал чи доставляє результат cron-завдання."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Головний опис можливостей, швидке встановлення та довідник команд Hermes Agent"
+    },
+    {
+      "path": "pyproject.toml",
+      "role": "Конфігурація Python-проєкту та жорстко зафіксовані залежності ядра"
+    },
+    {
+      "path": "package.json",
+      "role": "Кореневий маніфест Node.js/pnpm-воркспейсу для інтерфейсів web, ui-tui та desktop"
+    },
+    {
+      "path": "run_agent.py",
+      "role": "Ключовий модуль запуску та оркестрації циклу AI-агента"
+    },
+    {
+      "path": "hermes_cli/main.py",
+      "role": "Точка входу CLI-інструментарію керування моделями, шлюзом, конфігом та діагностикою"
+    },
+    {
+      "path": "gateway/platforms/api_server.py",
+      "role": "HTTP API та OpenAI-сумісний сервер для інтеграції месенджерів і клієнтів"
+    },
+    {
+      "path": "agent/memory_manager.py",
+      "role": "Підсистема довготривалої пам'яті та збереження знань між сесіями"
+    },
+    {
+      "path": "terminal_backends/backends.py",
+      "role": "Диспетчер локальних, контейнерних і хмарних sandbox-середовищ"
+    },
+    {
+      "path": "Dockerfile",
+      "role": "Контейнерний образ для розгортання агента на серверах і в кластерах"
+    },
+    {
+      "path": "SOUL.md",
+      "role": "Опис персони й базових принципів поведінки агента"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python",
+      "Node.js",
+      "TypeScript",
+      "React",
+      "Docker"
+    ],
+    "runtimes": [
+      "Python 3.14",
+      "Node.js 26"
+    ],
+    "packageManagers": [
+      "uv",
+      "pnpm"
+    ],
+    "services": [
+      "PostgreSQL",
+      "Nous Portal",
+      "OpenRouter",
+      "Modal",
+      "Daytona",
+      "Vercel Sandbox",
+      "Honcho"
+    ],
+    "envVars": [
+      {
+        "name": "BROWSERBASE_PROXIES",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "BROWSERBASE_ADVANCED_STEALTH",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "BROWSER_SESSION_TIMEOUT",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "BROWSER_INACTIVITY_TIMEOUT",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "WEB_TOOLS_DEBUG",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "VISION_TOOLS_DEBUG",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "MOA_TOOLS_DEBUG",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "IMAGE_TOOLS_DEBUG",
+        "secret": false,
+        "optional": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "slug": "mksglu-context-mode",
+  "repo": {
+    "fullName": "mksglu/context-mode",
+    "owner": "mksglu",
+    "name": "context-mode",
+    "url": "https://github.com/mksglu/context-mode",
+    "homepage": "https://contextmode.ai",
+    "description": "Free, local plugin that keeps tool output out of your agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+    "language": "JavaScript",
+    "license": "NOASSERTION",
+    "stars": 41486,
+    "topics": [
+      "antigravity",
+      "claude",
+      "claude-code",
+      "claude-code-hooks",
+      "claude-code-plugins",
+      "claude-code-skill",
+      "codex",
+      "codex-cli",
+      "context-mode",
+      "copilot",
+      "cursor-plugin",
+      "kiro",
+      "mcp",
+      "mcp-server",
+      "mcp-tools",
+      "openclaw",
+      "opencode",
+      "pi-agent",
+      "skills",
+      "zed-extension"
+    ],
+    "defaultBranch": "main",
+    "commit": "b149b2aded091deddcdff8f1a926ebaa58d45beb",
+    "pushedAt": "2026-12-16T07:06:36Z",
+    "analyzedAt": "2026-12-16T11:12:00.000Z"
+  },
+  "summary": {
+    "headline": "Безкоштовний локальний MCP-плагін, хуки й пісочниця для 11 AI coding-агентів із SQLite FTS5 пошуком та відновленням сесій, що скорочує обсяг виводу інструментів у контекстному вікні на 99.4%",
+    "overview": "Context Mode перехоплює великі виводи команд, читання файлів і веб-запитів через хуки `PreToolUse` / `PostToolUse`, виконує скрипти в локальній пісочниці (Code Mode) та зберігає повні результати в локальній базі `~/.context-mode/<проєкт>/context.db` на базі вбудованого `node:sqlite` з подвійним FTS5-індексом. Агент отримує лише компактний результат або релевантні фрагменти через `ctx_search`, а після стиснення контексту миттєво відновлює стан сесії через `ctx_resume` — без телеметрії та повністю офлайн після встановлення.",
+    "category": "AI агенти",
+    "subcategory": "Оптимізація контекстного вікна, пісочниця та MCP для coding-агентів",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Розробники, що працюють у довгих сесіях із Claude Code, Codex, Gemini CLI, OpenCode, Pi, Copilot CLI, Cursor/VS Code або ZCode й стикаються зі швидким переповненням контексту логами, тестами та великими файлами",
+      "Команди, яким потрібне локальне рішення з нульовою телеметрією для економії токенів і збереження пам'яті проєкту без відправлення сирих виводів у хмарні сервіси",
+      "Інженери AI-інфраструктури, що проєктують MCP-інструменти, перехоплення хуків і механізми компакції стану агентів"
+    ],
+    "tags": [
+      "context-window",
+      "mcp",
+      "sqlite-fts5",
+      "sandbox",
+      "code-mode",
+      "hooks",
+      "claude-code",
+      "codex",
+      "zero-telemetry",
+      "nodejs"
+    ]
+  },
+  "features": [
+    {
+      "name": "Перехоплення великих виводів через хуки `PreToolUse` / `PostToolUse`",
+      "summary": "Автоматичне перенаправлення об'ємних `Read`, `WebFetch`, `curl`/`wget` і shell-дампів у пісочницю або локальний індекс замість прямого вкидання в контекст.",
+      "howItWorks": "`PreToolUse` (`dispatch.ts`, `decide.ts`, `read-deny.ts`) перевіряє виклики за фіксованим порядком: список заборон, `WebFetch`, `curl`/`wget`, HTTP/білд-команди та повне читання файлів понад `OUTPUT_CAP` (16 384 Б), пропонуючи точний виклик `ctx_execute` або `ctx_index` + `ctx_search`. `PostToolUse` для результатів понад `REPLACE_TRIGGER_BYTES` (4 096 Б) індексує повний вивід і повертає лише релевантні чанки. При будь-якому збої хук fail-open повертає `exit 0` із записом у `hook-errors.log`.",
+      "files": [
+        "src/core/hooks/dispatch.ts",
+        "src/core/hooks/fallback.ts",
+        "src/core/policy/decide.ts",
+        "src/core/policy/read-deny.ts",
+        "src/prompt/hooks/read-deny.md"
+      ],
+      "highlights": [
+        "Затримка хука 7.5–12.3 мс; читання з діапазоном рядків пропускаються без блокування",
+        "Медіанна економія на перенаправленні хуків — 99.8% байтів (бенчмарк 2026-11-01)",
+        "Безпечний `fallback.ts`: помилка хука ніколи не зупиняє роботу агента"
+      ]
+    },
+    {
+      "name": "Code Mode і локальна пісочниця (`ctx_execute`, `ctx_batch`)",
+      "summary": "Агент передає короткий скрипт для локальної обробки даних або серії команд, і в контекст потрапляє лише стислий вивід скрипта чи збіги пошуку.",
+      "howItWorks": "`ctx_execute` (`execute.ts`) записує скрипт у тимчасову теку й запускає рантайм у каталозі проєкту з очищеним середовищем (без preload-змінних на кшталт `NODE_OPTIONS`) і таймаутом `EXEC_TIMEOUT_MS` (600 000 мс із повним завершенням дерева процесів). `ctx_batch` (`batch.ts`) виконує пакет команд, індексує весь лог і одразу повертає релевантні фрагменти за запитами.",
+      "files": [
+        "src/core/tools/execute.ts",
+        "src/core/tools/batch.ts",
+        "src/core/sandbox/env.ts",
+        "src/core/sandbox/kill.ts",
+        "src/core/sandbox/runtimes.ts"
+      ],
+      "highlights": [
+        "Обробка 1 МБ JSON або 288 КБ лінтер-логів у кілька сотень байтів відповіді (99.5% економії)",
+        "Підтримка правил `Bash` deny/ask у Claude Code і OpenCode для команд усередині коду",
+        "Повне прибирання дочірніх процесів (`taskkill /F /T` на Windows) по таймауту"
+      ]
+    },
+    {
+      "name": "Двотабличний SQLite FTS5 пошук із BM25 + Reciprocal Rank Fusion (`ctx_index`, `ctx_search`)",
+      "summary": "Локальна індексація файлів, URL і великих виводів на базі вбудованого `node:sqlite` із субмілісекундним гібридним пошуком.",
+      "howItWorks": "Кожен вивід розбивається на чанки до `MAX_CHUNK_BYTES` (4 096 Б) зі збереженням меж Markdown-секцій і блоків коду, після чого потрапляє у дві таблиці SQLite FTS5 (`fts.ts`): таблицю зі стемінгом Портера для слів і триграмну таблицю для шляхів та ідентифікаторів. `ctx_search` (`search.ts`) ранжує обидві вибірки за BM25, об'єднує через RRF (`RRF_K = 60`), виправляє одруківки та обмежує сніпети до 800 Б.",
+      "files": [
+        "src/core/store/db.ts",
+        "src/core/store/fts.ts",
+        "src/core/index/chunk.ts",
+        "src/core/tools/index.ts",
+        "src/core/tools/search.ts"
+      ],
+      "highlights": [
+        "Ізольована база `~/.context-mode` на проєкт у WAL-режимі без зовнішніх БД",
+        "Медіанний час пошуку 1.62 мс; швидкість індексації ~150 мс/МБ",
+        "Безпечне завантаження вебсторінок (`fetch.ts`) із блокуванням приватних/link-local IP"
+      ]
+    },
+    {
+      "name": "Неперервність сесій і миттєве відновлення після компакції (`ctx_resume`)",
+      "summary": "Журнал подій фіксує промпти, правки, команди й помилки, зберігаючи компактний знімок стану (до 2 048 Б) після стиснення контексту.",
+      "howItWorks": "Підсистема журналювання та компакції (`src/core/journal/*`, `src/core/compaction/*`) ранжує й рендерить ключові події сесії у блок стану обсягом до `STATE_BUDGET` (2 048 Б) з посиланнями `ctx_resume(seq)` на повні записи, а на наступному кроці автоматично підтягує релевантні рядки журналу за BM25.",
+      "files": [
+        "src/core/tools/resume.ts",
+        "src/core/compaction/candidates.ts",
+        "src/core/compaction/score.ts",
+        "src/core/compaction/render.ts",
+        "src/core/compaction/recall.ts",
+        "src/core/journal/append.ts"
+      ],
+      "highlights": [
+        "442 КБ транскрипту сесії відновлюються через 2 КБ знімок `ctx_resume`",
+        "Детальні записи доступні за порядковим номером `seq` або через `ctx_search`",
+        "Підтримка індексування та пошуку проєктної пам'яті (`AGENTS.md`)"
+      ]
+    },
+    {
+      "name": "Діагностика, статистика економії, оновлення та нульова телеметрія (`ctx_stats`, `ctx_doctor`, `ctx_purge`)",
+      "summary": "Повний набір службових інструментів та скілів (`/ctx-stats`, `/ctx-doctor`, `/ctx-upgrade`) із гарантованою приватністю і захистом секретів.",
+      "howItWorks": "`ctx_stats` показує точний баланс збережених байтів і токенів; `ctx_doctor` перевіряє оточення, хуки, конфіги та маскує секрети (API-ключі, токени GitHub/Slack/AWS) перед друком; `ctx_purge` видаляє індексовані дані по сесії, джерелу або проєкту. Guard-тест `D-PRIVACY-NET-1` сканує код на будь-які мережеві виклики для гарантії нульової телеметрії.",
+      "files": [
+        "src/core/tools/stats.ts",
+        "src/core/tools/doctor.ts",
+        "src/core/tools/upgrade.ts",
+        "src/core/tools/purge.ts",
+        "src/core/sandbox/fetch.ts",
+        "src/core/ops/doctor-env.ts",
+        "tests/0008-enforcement.test.mjs"
+      ],
+      "highlights": [
+        "0 байтів телеметрії: уся аналітика та індекси залишаються локально",
+        "Автоматичне маскування чутливих токенів у звітах `/ctx-doctor`",
+        "Автономна перевірка 9 MCP-інструментів та 3 вбудованих скілів"
+      ]
+    },
+    {
+      "name": "Підтримка 11 AI coding-агентів: адаптери, плагіни та `context-mode setup`",
+      "summary": "Уніфіковане ядро працює в Claude Code, Codex, Gemini CLI, Qwen Code, Pi, OMP, OpenCode, Copilot CLI, Kiro, VS Code (Copilot) і ZCode.",
+      "howItWorks": "Окремі адаптери (`src/adapters/*`) та система встановлення (`src/setup/engine.ts`) генерують і перевіряють нативні конфіги MCP, хуки (через пакет плагіна, хук-файли або внутрішні обробники подій агента) і скіли `ctx-doctor` / `ctx-stats` / `ctx-upgrade`, зберігаючи резервну копію конфігурації й підтримуючи безпечний відкат (`setup --remove`).",
+      "files": [
+        "src/setup/engine.ts",
+        "src/adapters/claude-code.ts",
+        "src/adapters/codex.ts",
+        "src/adapters/gemini.ts",
+        "src/adapters/opencode.ts",
+        "src/adapters/pi.ts",
+        "src/adapters/vscode.ts",
+        "skills/ctx-stats/SKILL.md"
+      ],
+      "highlights": [
+        "Підтримка 11 популярних coding-агентів із CI-верифікацією на Linux, macOS та Windows",
+        "Нативні маніфести плагінів і маркетплейсів (`.claude-plugin`, `.codex-plugin`, `plugins/`)",
+        "Ідемпотентний `context-mode setup` із планом змін і відновленням конфігів"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Ядро на TypeScript (`src/core/*`) компілюється `build/build.mjs` (через `esbuild`) у дистрибутивні точки входу для MCP-сервера (`src/entries/server.ts`), обробника хуків (`src/entries/hook.ts`), CLI (`src/entries/cli.ts`) і плагінів OpenCode/Pi/OMP. Усі дев'ять MCP-інструментів (`src/core/tools/*`), політики перехоплення (`src/core/policy/*`), пісочниця (`src/core/sandbox/*`), локальний індекс на `node:sqlite` FTS5 (`src/core/store/*`) і рушій компакції (`src/core/compaction/*`) ізольовані від агент-специфічних адаптерів (`src/adapters/*`, `src/setup/*`).",
+    "entryPoints": [
+      {
+        "path": "src/entries/server.ts",
+        "role": "Точка входу локального MCP-сервера, що експонує 9 інструментів `ctx_*`"
+      },
+      {
+        "path": "src/entries/hook.ts",
+        "role": "Вхідна точка виконання хуків `SessionStart`, `PreToolUse`, `PostToolUse` та ін."
+      },
+      {
+        "path": "src/entries/cli.ts",
+        "role": "CLI-інтерфейс `context-mode` (`setup`, `doctor`, `upgrade`)"
+      },
+      {
+        "path": "src/entries/opencode.ts",
+        "role": "Адаптер вбудованого плагіна для OpenCode із внутрішніми обробниками подій"
+      },
+      {
+        "path": "src/entries/pi.ts",
+        "role": "Адаптер плагіна для Pi-агента з вбудованими `ctx_*` інструментами"
+      }
+    ],
+    "components": [
+      {
+        "name": "Хуки й політики перехоплення (`src/core/hooks`, `src/core/policy`)",
+        "role": "Аналізують виклики інструментів перед і після виконання, перенаправляють великі виводи та забезпечують fail-open захист.",
+        "files": [
+          "src/core/hooks/dispatch.ts",
+          "src/core/hooks/decision.ts",
+          "src/core/hooks/fallback.ts",
+          "src/core/policy/decide.ts",
+          "src/core/policy/read-deny.ts",
+          "src/core/policy/powershell.ts"
+        ]
+      },
+      {
+        "name": "Пісочниця та MCP-інструменти (`src/core/sandbox`, `src/core/tools`)",
+        "role": "Виконують скрипти Code Mode в ізольованому підпроцесі, пакетні команди, індексацію, пошук, статистику та діагностику.",
+        "files": [
+          "src/core/tools/registry.ts",
+          "src/core/tools/execute.ts",
+          "src/core/tools/batch.ts",
+          "src/core/tools/index.ts",
+          "src/core/tools/search.ts",
+          "src/core/tools/stats.ts",
+          "src/core/tools/doctor.ts",
+          "src/core/sandbox/fetch.ts",
+          "src/core/sandbox/env.ts"
+        ]
+      },
+      {
+        "name": "SQLite FTS5 сховище, журнал і компакція (`src/core/store`, `src/core/compaction`)",
+        "role": "Керують локальною БД `~/.context-mode`, індексами Porter + trigram, RRF-пошуком, журналом подій і знімками стану.",
+        "files": [
+          "src/core/store/db.ts",
+          "src/core/store/fts.ts",
+          "src/core/index/chunk.ts",
+          "src/core/journal/append.ts",
+          "src/core/compaction/candidates.ts",
+          "src/core/compaction/score.ts",
+          "src/core/compaction/render.ts",
+          "src/core/tools/resume.ts"
+        ]
+      },
+      {
+        "name": "Адаптери 11 агентів і система налаштування (`src/adapters`, `src/setup`)",
+        "role": "Інтегрують MCP, хуки й скіли в конфіги та маркетплейси підтримуваних coding-агентів.",
+        "files": [
+          "src/cli/commands.ts",
+          "src/setup/engine.ts",
+          "src/setup/registry.ts",
+          "src/adapters/claude-code.ts",
+          "src/adapters/codex.ts",
+          "src/adapters/gemini.ts",
+          "src/adapters/copilot-cli.ts",
+          "src/adapters/vscode.ts"
+        ]
+      },
+      {
+        "name": "Скіли, маніфести плагінів і система збірки/тестів",
+        "role": "Містять скіли `ctx-stats`/`ctx-doctor`/`ctx-upgrade`, пакетні маніфести, esbuild-збірку та бенчмарк-аудит.",
+        "files": [
+          "package.json",
+          "build/build.mjs",
+          "skills/ctx-stats/SKILL.md",
+          "skills/ctx-doctor/SKILL.md",
+          "skills/ctx-upgrade/SKILL.md",
+          ".claude-plugin/plugin.json",
+          ".codex-plugin/plugin.json"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Агент запускає інструмент (`Read`, `WebFetch`, `Bash`/`curl`), і хук `PreToolUse` (`dispatch.ts` / `decide.ts`) оцінює розмір та тип операції перед виконанням.",
+      "Великий запит перенаправляється в `ctx_execute` (локальний запуск скрипта Code Mode з поверненням лише `stdout` у межах `OUTPUT_CAP`) або в `ctx_index`, який розбиває вміст на чанки до 4 КБ і записує у Porter + trigram таблиці SQLite FTS5 (`context.db`).",
+      "Якщо інструмент хоста відпрацював напряму й повернув понад 4 КБ, `PostToolUse` автоматично індексує повний результат і підставляє агенту лише релевантні фрагменти з підказкою для `ctx_search` (BM25 + RRF).",
+      "Усі дії записуються в локальний журнал: після стиснення контексту `ctx_resume` повертає компактний state-блок (до 2 КБ), а на наступному промпті BM25 підтягує релевантні події з журналу."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Детальна документація механізмів економії контексту, бенчмарків (99.4% економії), 11 агентів, 9 MCP-інструментів та моделі приватності"
+    },
+    {
+      "path": "package.json",
+      "role": "Маніфест пакета `context-mode` з вимогою `node >=24.15.0`, MCP SDK, `esbuild` і скриптами збірки/гейтів"
+    },
+    {
+      "path": "src/entries/server.ts",
+      "role": "Вхідна точка MCP-сервера, що обслуговує інструменти `ctx_execute`, `ctx_batch`, `ctx_index`, `ctx_search`, `ctx_resume` тощо"
+    },
+    {
+      "path": "src/entries/hook.ts",
+      "role": "Раннер хуків життєвого циклу сесій та перехоплення інструментів"
+    },
+    {
+      "path": "src/core/policy/decide.ts",
+      "role": "Дерево рішень перехоплення викликів інструментів і формування підказок для агента"
+    },
+    {
+      "path": "src/core/tools/execute.ts",
+      "role": "Реалізація локальної пісочниці `ctx_execute` для Code Mode із таймаутами й санітизацією env"
+    },
+    {
+      "path": "src/core/store/fts.ts",
+      "role": "Індексація та гібридний BM25 + RRF пошук поверх Porter-стемінгу й триграм у SQLite FTS5"
+    },
+    {
+      "path": "src/core/compaction/render.ts",
+      "role": "Формування компактного state-блоку (до 2048 Б) для відновлення сесії після компакції"
+    },
+    {
+      "path": "src/setup/engine.ts",
+      "role": "Автоматичне налаштування, бекап і відновлення конфігів для 11 coding-агентів"
+    },
+    {
+      "path": "build/build.mjs",
+      "role": "Скрипт esbuild-збірки релізних артефактів і плагінів"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "JavaScript / TypeScript (ESM)",
+      "Node.js (>=24.15.0)",
+      "node:sqlite (SQLite FTS5, WAL)",
+      "MCP (@modelcontextprotocol/sdk)",
+      "BM25 + Reciprocal Rank Fusion",
+      "esbuild",
+      "Zod",
+      "htmlparser2",
+      "@clack/prompts"
+    ],
+    "runtimes": [
+      "Node.js >=24.15.0",
+      "Git Bash (на Windows для shell-інструментів)"
+    ],
+    "packageManagers": [
+      "npm"
+    ],
+    "services": [
+      "11 локальних AI coding-агентів (Claude Code, Codex, Gemini CLI, Qwen Code, Pi, OMP, OpenCode, Copilot CLI, Kiro, VS Code Copilot, ZCode)",
+      "npm registry / GitHub Releases (лише при перевірці версії або оновленні)",
+      "Context Mode Gateway (окремий опційний платний хмарний сервіс)"
+    ],
+    "envVars": [
+      {
+        "name": "GEMINI_CLI_TRUST_WORKSPACE",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

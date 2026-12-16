@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>egmalt/house-planner — опис функцій і архітектури</title>
+  <meta name="description" content="Self-hosted 2D/3D-планувальник приватного будинку з інженерними мережами, супутниковою картою та кошторисом без БД" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="egmalt/house-planner — опис функцій і архітектури" />
+  <meta property="og:description" content="Self-hosted 2D/3D-планувальник приватного будинку з інженерними мережами, супутниковою картою та кошторисом без БД" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/egmalt-house-planner/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/egmalt-house-planner/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="egmalt/house-planner — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Self-hosted 2D/3D-планувальник приватного будинку з інженерними мережами, супутниковою картою та кошторисом без БД" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="other">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Інші</span><span class="eyebrow" style="margin:0">Self-hosted CAD-планувальник будинку та інженерних мереж</span></div>
+      <h1>egmalt/house-planner</h1>
+      <p class="lead">Self-hosted 2D/3D-планувальник приватного будинку з інженерними мережами, супутниковою картою та кошторисом без БД</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Self-hosted house planner: true-scale 2D floor plan, 3D, satellite map overlay, sewer, electrical, water and underfloor heating with calculations, priced bill of materials. React + PHP, no database. By the team behind homedesignsai.pro</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 436</span>
+        <span class="badge">Гілка: main @ 5c91280</span>
+        <span class="badge">Проаналізовано: 16 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/egmalt/house-planner" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://app.homedesignsai.pro" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (5)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (8)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>House Planner — це автономний веб-застосунок на React 19, TypeScript і легкому PHP 8 API без бази даних (зберігання у версіонованих JSON-файлах). Інструмент дозволяє креслити план будинку в реальному масштабі (у міліметрах) на базі Konva, переглядати 3D-модель у Three.js / React Three Fiber з RAL-палітрою та меблями GLB, накладати план на супутникову карту MapLibre з GeoJSON-ділянкою, проєктувати каналізацію, електрику, водопостачання й теплу підлогу з інженерними розрахунками, а також автоматично формувати кошторис матеріалів.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Власники приватних ділянок і забудовники, які планують будинок та комунікації</li>
+            <li>Інженери й проєктувальники, що шукають легкий open-source 2D/3D-планувальник</li>
+            <li>Розробники, які редагують плани будівель через структурований JSON або AI-асистента</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#typescript</span><span class="tag">#react</span><span class="tag">#threejs</span><span class="tag">#konva</span><span class="tag">#maplibre</span><span class="tag">#php</span><span class="tag">#self-hosted</span><span class="tag">#cad</span><span class="tag">#house-planner</span><span class="tag">#bill-of-materials</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Точний 2D-редактор плану в міліметрах та аналітика площ</h3>
+              </div>
+              <p>Креслить стіни, отвори, зони ділянки та меблі в реальному масштабі з прив&#39;язкою до сітки, розмірними лініями й підрахунком площі кімнат.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Сцена на базі Konva (src/canvas/PlanCanvas.tsx) відображає стіни (WallShape.tsx), двері/вікна (OpeningShape.tsx), зони ділянки (ZoneShape.tsx), лінійки та розміри. Модуль src/canvas/snap.ts забезпечує прив&#39;язку до кінців стін і сітки 100 мм, src/stats/rooms.ts автоматично визначає контури кімнат і рахує чисту й житлову площу, а Zustand + zundo в src/store/planStore.ts відповідають за undo/redo.</div>
+              <ul class="clean-list">
+                <li>Поворот вигляду з кроком 15°, інструмент вимірювання (M) та виділення всієї будівлі (B)</li>
+                <li>Каталог 2D-символів і 3D-меблів GLB із реальними габаритами (src/furniture/)</li>
+                <li>Синхронізована схема даних на базі Zod (src/model/schema.ts)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/canvas/PlanCanvas.tsx" target="_blank" rel="noreferrer">src/canvas/PlanCanvas.tsx</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/canvas/WallShape.tsx" target="_blank" rel="noreferrer">src/canvas/WallShape.tsx</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/canvas/OpeningShape.tsx" target="_blank" rel="noreferrer">src/canvas/OpeningShape.tsx</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/canvas/snap.ts" target="_blank" rel="noreferrer">src/canvas/snap.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/stats/rooms.ts" target="_blank" rel="noreferrer">src/stats/rooms.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/store/planStore.ts" target="_blank" rel="noreferrer">src/store/planStore.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Інтерактивний 3D-перегляд на Three.js та React Three Fiber</h3>
+              </div>
+              <p>Будує 3D-модель будинку з вирізами під вікна/двері, текстурами матеріалів, RAL-кольорами та режимами низьких стін.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Компонент src/view3d/Scene.tsx і геометрія src/view3d/geometry.ts генерують тривимірні стіни, прорізи (через three-bvh-csg) та меблі (src/furniture/Model3D.tsx). Користувач може перемикати вигляд Model і Materials (src/view3d/looks.ts), підбирати кольори з палітри RAL (src/view3d/ral.ts) і вмикати низькі стіни для огляду планування зверху.</div>
+              <ul class="clean-list">
+                <li>Підтримка ізометричної, верхньої та фронтальної камер</li>
+                <li>Постобробка та окклюзія (n8ao / @react-three/postprocessing)</li>
+                <li>Єдина геометрія з 2D-плану в міліметрах без дублювання даних</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/view3d/index.tsx" target="_blank" rel="noreferrer">src/view3d/index.tsx</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/view3d/Scene.tsx" target="_blank" rel="noreferrer">src/view3d/Scene.tsx</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/view3d/geometry.ts" target="_blank" rel="noreferrer">src/view3d/geometry.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/view3d/looks.ts" target="_blank" rel="noreferrer">src/view3d/looks.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/view3d/ral.ts" target="_blank" rel="noreferrer">src/view3d/ral.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/furniture/Model3D.tsx" target="_blank" rel="noreferrer">src/furniture/Model3D.tsx</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Прив&#39;язка до супутникової карти MapLibre та GeoJSON-ділянок</h3>
+              </div>
+              <p>Накладає план будинку на супутникові знімки за координатами та відображає межі кадастрової ділянки й сусідів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль src/map/ (SatelliteUnderlay.tsx, geo.ts, UnderlayAlign.tsx) використовує MapLibre GL і proj4 для геоприв&#39;язки координат плану (lat/lng і кут повороту) та суміщення з GeoJSON-межами (public/data/parcel.geojson). Підтримується ручне вирівнювання підкладки та серверне блокування меж ділянки.</div>
+              <ul class="clean-list">
+                <li>Відображення меж ділянки та сусідніх наділів поверх супутника</li>
+                <li>Розрахунок площі забудови (building footprint) та відсотка покриття ділянки</li>
+                <li>Можливість заблокувати юридичні межі на боці сервера</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/map/index.tsx" target="_blank" rel="noreferrer">src/map/index.tsx</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/map/SatelliteUnderlay.tsx" target="_blank" rel="noreferrer">src/map/SatelliteUnderlay.tsx</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/map/UnderlayAlign.tsx" target="_blank" rel="noreferrer">src/map/UnderlayAlign.tsx</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/map/geo.ts" target="_blank" rel="noreferrer">src/map/geo.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/public/data/parcel.geojson" target="_blank" rel="noreferrer">public/data/parcel.geojson</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Чотири шари інженерних мереж із розрахунками</h3>
+              </div>
+              <p>Проєктує каналізацію, електрику, водопостачання та водяну теплу підлогу з автоматичним трасуванням і перевіркою норм.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Кожна мережа реалізована як окремий шар у src/networks/: каналізація (sewerCalc.ts, sewerTrace.ts) рахує ухили й відмітки до септика; електрика (src/networks/electric/calc.ts, route.ts) автотрасує лінії по стінах, підбирає автомати/УЗО й перевіряє падіння напруги та мокрі зони; водопостачання (waterCalc.ts, waterTrace.ts) розводить колектори до сантехніки; тепла підлога (src/networks/heating/layout.ts, calc.ts) розкладає контури з обмеженням 80 м і балансуванням.</div>
+              <ul class="clean-list">
+                <li>Довідкові перевірки за будівельними нормами (СП, ПУЭ, СанПиН, ГОСТ)</li>
+                <li>Автоматичний розрахунок довжин труб, кабелів, фітингів і тепловидачі</li>
+                <li>Кожен шар одразу передає позиції в загальний кошторис</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/networks/sewerCalc.ts" target="_blank" rel="noreferrer">src/networks/sewerCalc.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/networks/waterCalc.ts" target="_blank" rel="noreferrer">src/networks/waterCalc.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/networks/electric/calc.ts" target="_blank" rel="noreferrer">src/networks/electric/calc.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/networks/electric/route.ts" target="_blank" rel="noreferrer">src/networks/electric/route.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/networks/heating/layout.ts" target="_blank" rel="noreferrer">src/networks/heating/layout.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/networks/heating/calc.ts" target="_blank" rel="noreferrer">src/networks/heating/calc.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Кошторис матеріалів, JSON-версіонування та інтеграція з LLM</h3>
+              </div>
+              <p>Формує деталізовану специфікацію матеріалів із цінами з каталогу, зберігає історію версій у JSON і підтримує правки через LLM.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль src/estimate/ (index.tsx, rows.ts, csv.ts) поєднує обсяги з 2D-плану та мереж із прайсом public/data/catalog.json, підтримує відмітки «куплено», друк на A4 та експорт у CSV. На сервері PHP API (public/api/plan.php, setup.php) зберігає плани як версіоновані JSON-файли з оптимістичним блокуванням (If-Match / 409), а скрипти scripts/plan-pull.sh, plan-validate.mts та plan-push.sh дозволяють редагувати план через AI-асистента.</div>
+              <ul class="clean-list">
+                <li>Розгортання на будь-якому PHP 8.1+ хостингу без бази даних і Node.js на сервері або через Docker</li>
+                <li>Захист файлів даних cookie-авторизацією, режим лише читання для смартфонів</li>
+                <li>Іменовані знімки (snapshots) та безпечна паралельна робота через If-Match</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/estimate/index.tsx" target="_blank" rel="noreferrer">src/estimate/index.tsx</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/estimate/rows.ts" target="_blank" rel="noreferrer">src/estimate/rows.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/estimate/csv.ts" target="_blank" rel="noreferrer">src/estimate/csv.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/public/data/catalog.json" target="_blank" rel="noreferrer">public/data/catalog.json</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/public/api/plan.php" target="_blank" rel="noreferrer">public/api/plan.php</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/public/api/setup.php" target="_blank" rel="noreferrer">public/api/setup.php</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/scripts/plan-pull.sh" target="_blank" rel="noreferrer">scripts/plan-pull.sh</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/scripts/plan-push.sh" target="_blank" rel="noreferrer">scripts/plan-push.sh</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/scripts/plan-validate.mts" target="_blank" rel="noreferrer">scripts/plan-validate.mts</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Застосунок розділений на клієнтську SPA на React 19 + TypeScript (збирається Vite у статику dist/) та легкий PHP 8 бекенд (public/api/), який працює без БД поверх файлового сховища JSON-версій з блокуванням flock.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/main.tsx" target="_blank" rel="noreferrer">src/main.tsx</a></td><td>Точка входу клієнтського React-застосунку та ініціалізація i18n</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/App.tsx" target="_blank" rel="noreferrer">src/App.tsx</a></td><td>Кореневий компонент, перемикач вкладок (2D-план, 3D, мережі, кошторис, інфо) та синхронізація із сервером</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/public/api/plan.php" target="_blank" rel="noreferrer">public/api/plan.php</a></td><td>PHP-ендпоїнт читання/запису поточного плану, версій та снапшотів з If-Match перевіркою</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/public/api/setup.php" target="_blank" rel="noreferrer">public/api/setup.php</a></td><td>Майстер початкового налаштування пароля та ініціалізації файлового сховища</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/scripts/plan-validate.mts" target="_blank" rel="noreferrer">scripts/plan-validate.mts</a></td><td>CLI-валідатор JSON-плану за Zod-схемою</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Модель даних та стан</strong>
+              <p style="margin-top:6px">Zod-схема плану в міліметрах, геометрія, редагування та Zustand-стор з історією змін</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/model/schema.ts" target="_blank" rel="noreferrer">src/model/schema.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/model/geometry.ts" target="_blank" rel="noreferrer">src/model/geometry.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/model/edit.ts" target="_blank" rel="noreferrer">src/model/edit.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/store/planStore.ts" target="_blank" rel="noreferrer">src/store/planStore.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/storage/server.ts" target="_blank" rel="noreferrer">src/storage/server.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>2D-креслення, 3D та Карта</strong>
+              <p style="margin-top:6px">Редактор Konva, тривимірна сцена React Three Fiber / Three.js та супутникова підкладка MapLibre</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/canvas/PlanCanvas.tsx" target="_blank" rel="noreferrer">src/canvas/PlanCanvas.tsx</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/view3d/Scene.tsx" target="_blank" rel="noreferrer">src/view3d/Scene.tsx</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/map/SatelliteUnderlay.tsx" target="_blank" rel="noreferrer">src/map/SatelliteUnderlay.tsx</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/furniture/models.ts" target="_blank" rel="noreferrer">src/furniture/models.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Інженерні мережі та Кошторис</strong>
+              <p style="margin-top:6px">Спеціалізовані редактори й розрахункові рушії каналізації, електрики, води, опалення та специфікації матеріалів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/networks/registry.ts" target="_blank" rel="noreferrer">src/networks/registry.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/networks/electric/index.ts" target="_blank" rel="noreferrer">src/networks/electric/index.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/networks/heating/index.ts" target="_blank" rel="noreferrer">src/networks/heating/index.ts</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/estimate/index.tsx" target="_blank" rel="noreferrer">src/estimate/index.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>PHP API та Інфраструктура</strong>
+              <p style="margin-top:6px">Безбазове серверне сховище, авторизація, Docker-конфігурація та скрипти деплою й роботи з планом</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/public/api/plan.php" target="_blank" rel="noreferrer">public/api/plan.php</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/public/api/login.php" target="_blank" rel="noreferrer">public/api/login.php</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/public/api/_lib.php" target="_blank" rel="noreferrer">public/api/_lib.php</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/docker-compose.yml" target="_blank" rel="noreferrer">docker-compose.yml</a><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/scripts/deploy.sh" target="_blank" rel="noreferrer">scripts/deploy.sh</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Клієнт завантажує поточний JSON-план через public/api/plan.php (src/storage/server.ts) та валідує його за src/model/schema.ts.</li>
+            <li>2. Редагування у 2D-редакторі або шарах інженерних мереж оновлює Zustand-стор (planStore.ts) із підтримкою undo/redo через zundo.</li>
+            <li>3. 3D-сцена (view3d/Scene.tsx), супутникова карта (map/SatelliteUnderlay.tsx), статистика площ (stats/rooms.ts) та кошторис (estimate/rows.ts) реактивно перераховуються з єдиного JSON-плану.</li>
+            <li>4. При збереженні клієнт надсилає JSON на public/api/plan.php із заголовком If-Match; PHP-сервер атомарно записує нову версію з flock.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Залежності React 19, Konva, Three.js, MapLibre, Zod та скрипти розробки/збірки</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Повний опис можливостей, інструкції запуску в Docker/dev/shared hosting та дорожня карта</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/model/schema.ts" target="_blank" rel="noreferrer">src/model/schema.ts</a></td><td>Єдине джерело істини для структури JSON-плану будинку в міліметрах</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/canvas/PlanCanvas.tsx" target="_blank" rel="noreferrer">src/canvas/PlanCanvas.tsx</a></td><td>Головний 2D-редактор креслень на базі Konva</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/view3d/Scene.tsx" target="_blank" rel="noreferrer">src/view3d/Scene.tsx</a></td><td>3D-візуалізація будинку, стін, прорізів і меблів у Three.js</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/src/networks/heating/layout.ts" target="_blank" rel="noreferrer">src/networks/heating/layout.ts</a></td><td>Алгоритм автоматичної розкладки контурів водяної теплої підлоги</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/public/api/plan.php" target="_blank" rel="noreferrer">public/api/plan.php</a></td><td>REST-обробник зберігання, версіонування та снапшотів плану без БД</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/egmalt/house-planner/blob/5c91280da6c5cc84c1a534ef80ddafb64a6b5baa/docs/plan-format.md" target="_blank" rel="noreferrer">docs/plan-format.md</a></td><td>Детальна документація формату JSON-плану</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">React</span> <span class="badge badge-accent" style="margin:2px">Vite</span> <span class="badge badge-accent" style="margin:2px">Three.js</span> <span class="badge badge-accent" style="margin:2px">Konva</span> <span class="badge badge-accent" style="margin:2px">MapLibre GL</span> <span class="badge badge-accent" style="margin:2px">PHP</span> <span class="badge badge-accent" style="margin:2px">Docker</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js 22</code> <code>PHP 8.1+</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Apache / LiteSpeed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>DEPLOY_URL</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DEPLOY_METHOD</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DEPLOY_SSH</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DEPLOY_PATH</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: egmalt/house-planner (main @ 5c91280)</span>
+      <span>Останній коміт: 1 жовт. 2026 р. · Зібрано: 16 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

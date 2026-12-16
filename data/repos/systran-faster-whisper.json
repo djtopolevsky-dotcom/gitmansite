@@ -1,0 +1,226 @@
+{
+  "slug": "systran-faster-whisper",
+  "repo": {
+    "fullName": "SYSTRAN/faster-whisper",
+    "owner": "SYSTRAN",
+    "name": "faster-whisper",
+    "url": "https://github.com/SYSTRAN/faster-whisper",
+    "homepage": null,
+    "description": "Faster Whisper transcription with CTranslate2",
+    "language": "Python",
+    "license": "MIT",
+    "stars": 27554,
+    "topics": [
+      "deep-learning",
+      "inference",
+      "openai",
+      "quantization",
+      "speech-recognition",
+      "speech-to-text",
+      "transformer",
+      "whisper"
+    ],
+    "defaultBranch": "master",
+    "commit": "6cb639e70786aea42b9233006ae60eaf07190bdb",
+    "pushedAt": "2026-11-25T18:03:50Z",
+    "analyzedAt": "2026-12-16T11:52:00Z"
+  },
+  "summary": {
+    "headline": "Швидка реалізація розпізнавання мовлення OpenAI Whisper на рушії CTranslate2 з 8-бітною квантизацією",
+    "overview": "faster-whisper — це переписана реалізація моделей Whisper та Distil-Whisper на базі швидкого C++-рушія інференсу CTranslate2. Бібліотека працює до 4 разів швидше за оригінальний openai/whisper за тієї самої точності, споживає суттєво менше пам'яті завдяки квантизації INT8/FP16 на CPU та GPU, декодує аудіо через PyAV без потреби у системному FFmpeg, підтримує пакетний інференс (BatchedInferencePipeline), пословні таймкоди та фільтрацію тиші через Silero VAD.",
+    "category": "Інші",
+    "subcategory": "Розпізнавання мовлення (STT) та прискорений інференс",
+    "categoryKey": "other",
+    "audience": [
+      "Розробники голосових асистентів, систем транскрибації та субтитрування",
+      "ML-інженери, що розгортають Whisper у продакшені з обмеженим VRAM/RAM",
+      "Автори аудіо- й відеоконвеєрів на Python"
+    ],
+    "tags": [
+      "python",
+      "whisper",
+      "ctranslate2",
+      "speech-to-text",
+      "quantization",
+      "silero-vad",
+      "onnxruntime",
+      "pyav",
+      "cuda"
+    ]
+  },
+  "features": [
+    {
+      "name": "Прискорений інференс Whisper і Distil-Whisper на CTranslate2",
+      "summary": "Виконує транскрибацію до 4 разів швидше за openai/whisper із меншим споживанням VRAM/RAM та підтримкою FP16/INT8.",
+      "howItWorks": "Клас WhisperModel у faster_whisper/transcribe.py завантажує сконвертовані моделі з Hugging Face Hub або локального диска (faster_whisper/utils.py) у рантайм CTranslate2. Підтримуються чекпоїнти Whisper (зокрема turbo та large-v3) і сумісні моделі Distil-Whisper (distil-large-v3), а генератор segments ледачо виконує декодування під час ітерації.",
+      "files": [
+        "faster_whisper/__init__.py",
+        "faster_whisper/transcribe.py",
+        "faster_whisper/utils.py",
+        "faster_whisper/tokenizer.py"
+      ],
+      "highlights": [
+        "Підтримка compute_type: float16, int8_float16, int8, float32 на CUDA та CPU",
+        "На тесті 13 хв аудіо (large-v2, CUDA): 59 с та 2926 МБ VRAM у INT8 проти 2 хв 23 с і 4708 МБ в openai/whisper",
+        "Окремий набір бенчмарків швидкості, пам'яті та WER у каталозі benchmark/"
+      ]
+    },
+    {
+      "name": "Пакетна транскрибація (BatchedInferencePipeline)",
+      "summary": "Обробляє аудіо паралельними батчами для кратного прискорення на GPU та багатопотокових CPU.",
+      "howItWorks": "BatchedInferencePipeline у faster_whisper/transcribe.py виступає прямою заміною WhisperModel.transcribe із параметром batch_size. Конвеєр автоматично поєднується з VAD-фільтрацією, нарізає активні мовні фрагменти та передає їх у CTranslate2 єдиними батчами.",
+      "files": [
+        "faster_whisper/transcribe.py",
+        "faster_whisper/feature_extractor.py",
+        "faster_whisper/vad.py"
+      ],
+      "highlights": [
+        "Із batch_size=8 та INT8 на GPU транскрибує 13 хв аудіо за 16 секунд",
+        "VAD-фільтр увімкнений за замовчуванням у пакетному режимі",
+        "Сумісний інтерфейс виклику з базовим WhisperModel.transcribe"
+      ]
+    },
+    {
+      "name": "Вбудований Silero VAD (ONNX) та пословні таймкоди",
+      "summary": "Відфільтровує фрагменти без мовлення за допомогою Silero VAD v6 та повертає точні таймкоди кожного слова.",
+      "howItWorks": "Модуль faster_whisper/vad.py запускає вбудовану ONNX-модель faster_whisper/assets/silero_vad_v6.onnx через onnxruntime, вирізаючи тишу (за замовчуванням довшу за 2 секунди, з налаштуванням через vad_parameters). Опція word_timestamps=True обчислює часові межі для кожного слова в сегменті.",
+      "files": [
+        "faster_whisper/vad.py",
+        "faster_whisper/assets/silero_vad_v6.onnx",
+        "faster_whisper/transcribe.py",
+        "faster_whisper/utils.py"
+      ],
+      "highlights": [
+        "Зменшує галюцинації моделі на довгих паузах і прискорює обробку тиші",
+        "Працює локально через onnxruntime без додаткових завантажень",
+        "Утиліта format_timestamp для форматування субтитрів SRT/VTT"
+      ]
+    },
+    {
+      "name": "Декодування аудіо без системного FFmpeg (PyAV)",
+      "summary": "Декодує mp3, flac, m4a, wav та інші формати безпосередньо в Python за допомогою PyAV.",
+      "howItWorks": "faster_whisper/audio.py реалізує функцію decode_audio поверх бібліотеки PyAV (av), яка вже містить у собі скомпільовані бібліотеки FFmpeg. Це усуває потребу встановлювати системний ffmpeg у Docker-образах або на Windows/Linux.",
+      "files": [
+        "faster_whisper/audio.py",
+        "faster_whisper/feature_extractor.py",
+        "requirements.txt",
+        "docker/Dockerfile"
+      ],
+      "highlights": [
+        "Мінімальний список залежностей: ctranslate2, huggingface_hub, tokenizers, onnxruntime, av, tqdm",
+        "Готовий Dockerfile і приклад інференсу docker/infer.py",
+        "Набір тестових аудіо та автотестів для багатомовних і стерео-записів у tests/"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Компактна Python-бібліотека в пакеті faster_whisper/, що поєднує декодування аудіо (PyAV), виділення мел-спектрограм, сегментацію мовлення через Silero VAD (ONNX Runtime) та високошвидкісне декодування токенів у CTranslate2.",
+    "entryPoints": [
+      {
+        "path": "faster_whisper/__init__.py",
+        "role": "Публічний API пакета: WhisperModel, BatchedInferencePipeline, decode_audio, available_models, download_model, format_timestamp"
+      },
+      {
+        "path": "faster_whisper/transcribe.py",
+        "role": "Реалізація класів WhisperModel і BatchedInferencePipeline, логіка декодування та пословних таймкодів"
+      },
+      {
+        "path": "docker/infer.py",
+        "role": "Приклад мінімального скрипту запуску транскрибації всередині Docker-контейнера"
+      }
+    ],
+    "components": [
+      {
+        "name": "Інференс та пакетний конвеєр",
+        "role": "Оркестрація CTranslate2, керування beam search, контекстом, токенайзером і формуванням сегментів",
+        "files": [
+          "faster_whisper/transcribe.py",
+          "faster_whisper/tokenizer.py",
+          "faster_whisper/utils.py",
+          "faster_whisper/version.py"
+        ]
+      },
+      {
+        "name": "Аудіо-обробка та VAD",
+        "role": "Декодування медіафайлів через PyAV, обчислення ознак та фільтрація тиші через Silero VAD",
+        "files": [
+          "faster_whisper/audio.py",
+          "faster_whisper/feature_extractor.py",
+          "faster_whisper/vad.py",
+          "faster_whisper/assets/silero_vad_v6.onnx"
+        ]
+      },
+      {
+        "name": "Бенчмарки, тести та Docker",
+        "role": "Вимірювання швидкості, пам'яті та WER (YT Commons), модульні тести й контейнеризація",
+        "files": [
+          "benchmark/speed_benchmark.py",
+          "benchmark/memory_benchmark.py",
+          "benchmark/wer_benchmark.py",
+          "tests/test_transcribe.py",
+          "docker/Dockerfile"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. decode_audio (audio.py) через PyAV перетворює вхідний аудіофайл або потік на 16 кГц моно-хвилю.",
+      "2. За увімкненого vad_filter (або у BatchedInferencePipeline) vad.py проганяє сигнал через silero_vad_v6.onnx і відбирає часові інтервали з мовленням.",
+      "3. feature_extractor.py будує лог-мел-спектрограми для вибраних фрагментів аудіо.",
+      "4. WhisperModel (transcribe.py) виконує енкодер-декодер інференс у CTranslate2 з обраною точністю (fp16, int8 тощо) та декодує токени через tokenizer.py.",
+      "5. Генератор віддає об'єкти Segment (за потреби з пословними таймкодами) разом із метаданими TranscriptionInfo (визначена мова, ймовірність, тривалість)."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "faster_whisper/transcribe.py",
+      "role": "Ядро бібліотеки: WhisperModel, BatchedInferencePipeline та весь цикл транскрибації"
+    },
+    {
+      "path": "faster_whisper/vad.py",
+      "role": "Інтеграція Silero VAD на базі ONNX Runtime для фільтрації тиші"
+    },
+    {
+      "path": "faster_whisper/audio.py",
+      "role": "Декодування аудіо через PyAV без залежності від системного FFmpeg"
+    },
+    {
+      "path": "faster_whisper/feature_extractor.py",
+      "role": "Екстрактор мел-спектрограм, сумісний із моделями Whisper"
+    },
+    {
+      "path": "faster_whisper/tokenizer.py",
+      "role": "Токенізація та декодування багатомовних токенів і спецсимволів Whisper"
+    },
+    {
+      "path": "faster_whisper/utils.py",
+      "role": "Завантаження моделей із Hugging Face Hub та форматування таймкодів"
+    },
+    {
+      "path": "requirements.txt",
+      "role": "Базові залежності рантайму (ctranslate2, huggingface_hub, tokenizers, onnxruntime, av)"
+    },
+    {
+      "path": "README.md",
+      "role": "Таблиці бенчмарків CPU/GPU, інструкції для CUDA 12 / cuDNN 9 та приклади використання"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Python",
+      "CTranslate2",
+      "ONNX Runtime",
+      "Docker"
+    ],
+    "runtimes": [
+      "Python 3.9+",
+      "CUDA 12 / cuDNN 9"
+    ],
+    "packageManagers": [
+      "pip"
+    ],
+    "services": [
+      "Hugging Face Hub"
+    ],
+    "envVars": []
+  }
+}

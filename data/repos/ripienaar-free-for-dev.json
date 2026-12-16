@@ -1,0 +1,173 @@
+{
+  "slug": "ripienaar-free-for-dev",
+  "repo": {
+    "fullName": "ripienaar/free-for-dev",
+    "owner": "ripienaar",
+    "name": "free-for-dev",
+    "url": "https://github.com/ripienaar/free-for-dev",
+    "homepage": "https://free-for.dev/",
+    "description": "A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev",
+    "language": "HTML",
+    "license": null,
+    "stars": 145648,
+    "topics": [
+      "awesome-list",
+      "free-for-developers"
+    ],
+    "defaultBranch": "master",
+    "commit": "01badaa2e09f0429911aeb241a9714544f5b2873",
+    "pushedAt": "2026-12-16T02:22:52Z",
+    "analyzedAt": "2026-12-16T12:05:00Z"
+  },
+  "summary": {
+    "headline": "Курований каталог хмарних SaaS, PaaS та IaaS сервісів із постійними безкоштовними тарифами для розробників і DevOps",
+    "overview": "free-for-dev — це створений зусиллями понад 1600 контриб'юторів довідник сервісів (SaaS, PaaS, IaaS, керованих БД, CI/CD, CDN, моніторингу, GenAI, DNS, email, безпеки та хостингу), що надають повноцінні безкоштовні плани для розробників та інфраструктурних інженерів. Проєкт принципово фокусується лише на *as-a-Service* рішеннях із тривалим безкоштовним тарифом (не менше року для обмежених у часі планів) і без платного обмеження TLS, а також має веб-версію на Docsify за адресою free-for.dev.",
+    "category": "Інші",
+    "subcategory": "Каталоги безкоштовних хмарних сервісів для розробників",
+    "categoryKey": "other",
+    "audience": [
+      "Розробники, open-source автори та стартапи на ранній стадії",
+      "DevOps-інженери та системні адміністратори, що підбирають інфраструктурні сервіси",
+      "Команди, які тестують хмарні архітектури без початкових витрат"
+    ],
+    "tags": [
+      "awesome-list",
+      "free-tier",
+      "saas",
+      "paas",
+      "iaas",
+      "devops",
+      "cloud",
+      "docsify"
+    ]
+  },
+  "features": [
+    {
+      "name": "Каталог Always-Free лімітів найбільших хмар і 55+ категорій сервісів",
+      "summary": "Збирає точні квоти безкоштовних тарифів провідних хмарних провайдерів (GCP, AWS, Azure, Oracle Cloud, IBM, Cloudflare, Zoho) та десятків вузькоспеціалізованих категорій.",
+      "howItWorks": "Файл README.md структуровано за 55+ тематичними розділами — від Major Cloud Providers, BaaS, CDN, CI/CD, Managed Data Services і Generative AI до моніторингу, логування, пошти, безпеки/PKI та тунелювання. Для кожного сервісу наведено конкретні ліміти запитів, пам'яті, сховища та трафіку.",
+      "files": [
+        "README.md"
+      ],
+      "highlights": [
+        "Включає лише *as-a-Service* пропозиції (без self-hosted ПЗ)",
+        "Обов'язкова вимога: реальний free tier (не тріал) щонайменше на 1 рік і наявність безкоштовного TLS",
+        "Оперативно оновлюється спільнотою при зміні або закритті тарифів"
+      ]
+    },
+    {
+      "name": "Веб-сайт на базі Docsify із темною темою та пошуком",
+      "summary": "Перетворює README.md на швидкий інтерактивний сайт free-for.dev без серверного рендерингу.",
+      "howItWorks": "index.html підключає Docsify і плагін docsify-darklight-theme з CDN, підвантажує README.md у браузері, додає миттєвий клієнтський пошук по всьому списку та прив'язується до кастомного домену через CNAME.",
+      "files": [
+        "index.html",
+        "CNAME",
+        "logo.webp"
+      ],
+      "highlights": [
+        "Нульовий крок збірки: сайт рендериться напряму з README.md",
+        "Перемикання світлої та темної теми оформлення",
+        "Вбудований повнотекстовий пошук по всіх сервісах і квотах"
+      ]
+    },
+    {
+      "name": "Сувора модерація якості та правила подання змін",
+      "summary": "Фільтрує спам, дублікати й AI-згенеровані правки через чіткі критерії відбору та шаблон Pull Request.",
+      "howItWorks": "CONTRIBUTING.md і .github/PULL_REQUEST_TEMPLATE.md задають перелік категорій, які не приймаються (звичайний cPanel PHP+MySQL хостинг, клони сервісів, тимчасова пошта, суто клієнтські утиліти, базові HTTP-пінгери), та вимагають ручного заповнення чекліста PR без використання AI-генерації.",
+      "files": [
+        "CONTRIBUTING.md",
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        "CODE_OF_CONDUCT.md",
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "highlights": [
+        "Окремі інструкції AGENTS.md і CLAUDE.md для AI-інструментів у репозиторії",
+        "Автоматичне закриття PR, що порушують шаблон або містять AI-генеровані описи",
+        "Прозора політика підтримки якості списку понад 1600 контриб'юторами"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Мінімалістичний статичний веб-проєкт, де єдиним джерелом даних виступає структурований Markdown-файл README.md, а клієнтський рендеринг і пошук забезпечує index.html на базі Docsify.",
+    "entryPoints": [
+      {
+        "path": "README.md",
+        "role": "Основний каталог SaaS, PaaS і IaaS сервісів із безкоштовними тарифами та змістом категорій"
+      },
+      {
+        "path": "index.html",
+        "role": "SPA-оболонка на Docsify, яка рендерить README.md у браузері для сайту free-for.dev"
+      }
+    ],
+    "components": [
+      {
+        "name": "База знань сервісів",
+        "role": "Зберігання категоризованого списку сервісів, лімітів безкоштовних тарифів і умов участі",
+        "files": [
+          "README.md"
+        ]
+      },
+      {
+        "name": "Веб-вітрина Docsify",
+        "role": "Клієнтський рендеринг, пошук, світла/темна тема та налаштування домену",
+        "files": [
+          "index.html",
+          "CNAME",
+          "logo.webp"
+        ]
+      },
+      {
+        "name": "Регламент контрибуцій",
+        "role": "Критерії прийняття сервісів, правила оформлення PR та кодекс поведінки",
+        "files": [
+          "CONTRIBUTING.md",
+          ".github/PULL_REQUEST_TEMPLATE.md",
+          "CODE_OF_CONDUCT.md"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Контриб'ютори додають або оновлюють записи про сервіси в README.md через Pull Request згідно з критеріями CONTRIBUTING.md.",
+      "2. Користувач відкриває free-for.dev (index.html), де Docsify завантажує актуальний README.md та індексує його для клієнтського пошуку.",
+      "3. Розробник швидко знаходить потрібний хмарний сервіс або порівнює безкоштовні ліміти за категоріями."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Повний перелік безкоштовних SaaS/PaaS/IaaS сервісів і квот найбільших хмарних провайдерів"
+    },
+    {
+      "path": "index.html",
+      "role": "Конфігурація Docsify-сайту з пошуком, темою оформлення та аналітикою"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "role": "Правила відбору сервісів і вимоги до Pull Request"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "role": "Обов'язковий чекліст для додавання нових сервісів"
+    },
+    {
+      "path": "CNAME",
+      "role": "Прив'язка кастомного домену free-for.dev для GitHub Pages"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "HTML",
+      "Markdown",
+      "Docsify"
+    ],
+    "runtimes": [],
+    "packageManagers": [],
+    "services": [
+      "GitHub Pages",
+      "jsDelivr CDN",
+      "Google Analytics"
+    ],
+    "envVars": []
+  }
+}

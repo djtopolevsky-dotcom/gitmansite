@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>derv82/wifit3 — опис функцій і архітектури</title>
+  <meta name="description" content="Кросплатформний USB-аудитор Wi-Fi у user-space на чистому Python без залежності від драйверів ОС та aircrack-ng" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="derv82/wifit3 — опис функцій і архітектури" />
+  <meta property="og:description" content="Кросплатформний USB-аудитор Wi-Fi у user-space на чистому Python без залежності від драйверів ОС та aircrack-ng" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/derv82-wifit3/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/derv82-wifit3/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="derv82/wifit3 — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Кросплатформний USB-аудитор Wi-Fi у user-space на чистому Python без залежності від драйверів ОС та aircrack-ng" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="other">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Інші</span><span class="eyebrow" style="margin:0">Кросплатформні інструменти аудиту Wi-Fi та USB-драйвери</span></div>
+      <h1>derv82/wifit3</h1>
+      <p class="lead">Кросплатформний USB-аудитор Wi-Fi у user-space на чистому Python без залежності від драйверів ОС та aircrack-ng</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Wifite but USB-only &amp; cross-platform.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: GPL-2.0</span>
+        <span class="badge">★ 4 188</span>
+        <span class="badge">Гілка: master @ 6f1289c</span>
+        <span class="badge">Проаналізовано: 16 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/derv82/wifit3" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (4)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (8)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>wifit3 — це автономний TUI-інструмент аудиту бездротових мереж (Linux, Windows, macOS, а також порт для Android/Termux), що працює напряму з USB Wi-Fi адаптерами через PyUSB/libusb. Замість системного Wi-Fi стека та зовнішніх утиліт на кшталт aircrack-ng чи reaver проєкт містить власні міні-драйвери на Python (порти драйверів ядра Linux для 25+ чипсетів Atheros, MediaTek, Realtek і Ralink), вбудований 802.11-парсер, багатокарткове сканування, захоплення хендшейків/PMKID, атаки WPS/WEP, інтерактивний Textual TUI і сховище Vault із підтримкою CPU/Hashcat/Hashtopolis.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Фахівці з безпеки бездротових мереж і пентестери (лише для авторизованого аудиту)</li>
+            <li>Дослідники Linux-драйверів Wi-Fi та низькорівневих USB-протоколів</li>
+            <li>Користувачі Windows/macOS/Linux, які хочуть запускати аудит без налаштування kernel-модулів</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#python</span><span class="tag">#wifi-security</span><span class="tag">#pyusb</span><span class="tag">#textual</span><span class="tag">#userland</span><span class="tag">#cross-platform</span><span class="tag">#802.11</span><span class="tag">#wps</span><span class="tag">#pmkid</span><span class="tag">#hashcat</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">User-space USB міні-драйвери та одноразове налаштування адаптера</h3>
+              </div>
+              <p>Керує USB Wi-Fi адаптерами напряму через bulk/control-трансфери libusb в обхід системного Wi-Fi стека та обмежень NDIS/ядра.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модулі src/wifit3/chips/ (driver.py, products.py, rx_reader.py) реалізують легковагові Python-порти драйверів ядра Linux для чипсетів Atheros AR9271, MediaTek (MT7601U–MT7925U), Realtek (RTL8187–RTL8922AU) та Ralink. Підсистема src/wifit3/device/ (manager.py, backend.py, windows_pnp.py) і src/wifit3/setup/ (linux.py, macos.py, windows.py) автоматизують прив&#39;язку WinUSB на Windows або udev/modprobe на Linux та повернення драйвера при видаленні.</div>
+              <ul class="clean-list">
+                <li>Підтримка 25+ популярних USB-чипсетів у діапазонах 2.4 та 5 ГГц</li>
+                <li>Налаштування WinUSB/udev в один клік зі стартового екрана та чистий відкат</li>
+                <li>Документована методологія портування драйверів із захопленням usbmon (docs/porting/METHODOLOGY.md)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/chips/driver.py" target="_blank" rel="noreferrer">src/wifit3/chips/driver.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/chips/products.py" target="_blank" rel="noreferrer">src/wifit3/chips/products.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/chips/rx_reader.py" target="_blank" rel="noreferrer">src/wifit3/chips/rx_reader.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/device/manager.py" target="_blank" rel="noreferrer">src/wifit3/device/manager.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/device/windows_pnp.py" target="_blank" rel="noreferrer">src/wifit3/device/windows_pnp.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/setup/linux.py" target="_blank" rel="noreferrer">src/wifit3/setup/linux.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/setup/windows.py" target="_blank" rel="noreferrer">src/wifit3/setup/windows.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/docs/SUPPORTED-HARDWARE.md" target="_blank" rel="noreferrer">docs/SUPPORTED-HARDWARE.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Багатокартковий сканер 802.11, фінгерпринтинг і деклоакінг</h3>
+              </div>
+              <p>Сканує 2.4/5 ГГц канали на кількох адаптерах одночасно, визначає вендорів, стан захисту та приховані SSID.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Агрегатор src/wifit3/wlan/array.py та інтерфейси (interface.py, channels.py) координують стрибки по каналах (включно з DFS) між кількома USB-картами й виділяють окрему карту під ін&#39;єкцію. Парсер 802.11 (src/wifit3/dot11/parser.py, ie.py, pmf.py) визначає WPA2/WPA3-Enterprise, PMF, режими SAE transition, вендорні теги WPS M1 та виявляє приховані SSID (campaigns/decloak.py).</div>
+              <ul class="clean-list">
+                <li>Одночасне захоплення пакетів із кількох карт і дедуплікація фреймів (dedupe.py)</li>
+                <li>Автоматичне виявлення Broadcom-роутерів, вразливих до WPSplinter</li>
+                <li>Дашборд інтенсивності beacon, data, injection та deauth пакетів у реальному часі</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/wlan/array.py" target="_blank" rel="noreferrer">src/wifit3/wlan/array.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/wlan/channels.py" target="_blank" rel="noreferrer">src/wifit3/wlan/channels.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/wlan/interface.py" target="_blank" rel="noreferrer">src/wifit3/wlan/interface.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/dot11/parser.py" target="_blank" rel="noreferrer">src/wifit3/dot11/parser.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/dot11/pmf.py" target="_blank" rel="noreferrer">src/wifit3/dot11/pmf.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/campaigns/decloak.py" target="_blank" rel="noreferrer">src/wifit3/campaigns/decloak.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/watchers/ap_watcher.py" target="_blank" rel="noreferrer">src/wifit3/watchers/ap_watcher.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Захоплення WPA/WPA2/PMKID, EvilTwin WPA3, WPS та WEP</h3>
+              </div>
+              <p>Повний набір автономних кампаній захоплення ключів і перевірки WPS/WEP без зовнішніх бінарників.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Кампанії в src/wifit3/campaigns/ реалізують пасивне та активне захоплення WPA/WPA2 хендшейків (deauth.py, з експортом .pcap і .hc22000), збір PMKID (pmkid.py), експериментальний EvilTwin WPA3 downgrade через CSA/BTM (saenguine.py), а також відновлення WPS через PixieDust, PushButton (pbc.py) й відновлення PIN-брутфорсу (pin.py). Для WEP реалізовано чистий Python-стек ARP replay, ChopChop, Fake Auth та PTW (src/wifit3/crack/wep.py).</div>
+              <ul class="clean-list">
+                <li>Валідація придатних до злому пар хендшейків (WPA1, PSK-SHA256, FT-PSK 802.11r)</li>
+                <li>Офлайн-відновлення WPS PixieDust (Null/Static Secret, Ralink, RTL819x, eCos PRNG)</li>
+                <li>Експорт безпосередньо у формати .pcap та .hc22000 (hc22000_format.py)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/campaigns/campaign.py" target="_blank" rel="noreferrer">src/wifit3/campaigns/campaign.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/campaigns/deauth.py" target="_blank" rel="noreferrer">src/wifit3/campaigns/deauth.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/campaigns/pmkid.py" target="_blank" rel="noreferrer">src/wifit3/campaigns/pmkid.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/campaigns/pbc.py" target="_blank" rel="noreferrer">src/wifit3/campaigns/pbc.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/campaigns/pin.py" target="_blank" rel="noreferrer">src/wifit3/campaigns/pin.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/campaigns/saenguine.py" target="_blank" rel="noreferrer">src/wifit3/campaigns/saenguine.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/crack/wep.py" target="_blank" rel="noreferrer">src/wifit3/crack/wep.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Textual TUI, сховище Vault та вбудований крекінг паролів</h3>
+              </div>
+              <p>Надає інтерактивний термінальний інтерфейс, базу захоплень Vault і підтримку CPU/Hashcat/Hashtopolis.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Інтерфейс на Textual і Rich (src/wifit3/ui/app.py, ap_table.py, focus_model.py, themes.py) відображає таблицю точок доступу, фокус на цілі та логи пакетів. Менеджер src/wifit3/vault/manager.py зберігає захоплення й статус PSK по кожній точці доступу, а src/wifit3/crack/ (wpa_psk.py, handshake.py, default_psks.py) запускає вбудований CPU-підбір або Hashcat/Hashtopolis із запам&#39;ятовуванням перевірених словників.</div>
+              <ul class="clean-list">
+                <li>Вбудовані словники типових паролів, варіантів SSID та BSSID-патернів</li>
+                <li>Перевірка знайдених ключів проти живої точки доступу прямо з Vault</li>
+                <li>Упаковка в автономні бінарники для Windows, Linux x64/arm64 і macOS через PyInstaller</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/ui/app.py" target="_blank" rel="noreferrer">src/wifit3/ui/app.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/ui/ap_table.py" target="_blank" rel="noreferrer">src/wifit3/ui/ap_table.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/ui/themes.py" target="_blank" rel="noreferrer">src/wifit3/ui/themes.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/vault/manager.py" target="_blank" rel="noreferrer">src/wifit3/vault/manager.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/crack/wpa_psk.py" target="_blank" rel="noreferrer">src/wifit3/crack/wpa_psk.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/crack/hc22000_format.py" target="_blank" rel="noreferrer">src/wifit3/crack/hc22000_format.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/crack/default_psks.py" target="_blank" rel="noreferrer">src/wifit3/crack/default_psks.py</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Проєкт побудовано як шаруватий Python-застосунок: нижній рівень (device/ + chips/) працює з USB через libusb/PyUSB; середній (wlan/ + dot11/) формує багатокартковий 802.11-стек; верхній (campaigns/ + crack/ + vault/ + ui/) керує сценаріями аудиту, підбором ключів і Textual TUI.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/__main__.py" target="_blank" rel="noreferrer">src/wifit3/__main__.py</a></td><td>Головна точка входу CLI/TUI-застосунку wifit3</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/ui/app.py" target="_blank" rel="noreferrer">src/wifit3/ui/app.py</a></td><td>Кореневий Textual-застосунок з екранами вибору адаптера, сканера, фокусу на цілі та Vault</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/device/manager.py" target="_blank" rel="noreferrer">src/wifit3/device/manager.py</a></td><td>Виявлення підтримуваних USB Wi-Fi пристроїв і керування їх підключенням</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>USB і міні-драйвери чипсетів</strong>
+              <p style="margin-top:6px">Пряма робота з регістрами адаптерів, прийом/ін&#39;єкція фреймів і кросплатформне налаштування драйверів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/chips/driver.py" target="_blank" rel="noreferrer">src/wifit3/chips/driver.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/chips/products.py" target="_blank" rel="noreferrer">src/wifit3/chips/products.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/device/backend.py" target="_blank" rel="noreferrer">src/wifit3/device/backend.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/setup/base.py" target="_blank" rel="noreferrer">src/wifit3/setup/base.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>802.11 стек та багатокартковий менеджер</strong>
+              <p style="margin-top:6px">Парсинг і генерація кадрів 802.11, агрегація карт, перемикання каналів та спостереження за AP</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/wlan/array.py" target="_blank" rel="noreferrer">src/wifit3/wlan/array.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/wlan/interface.py" target="_blank" rel="noreferrer">src/wifit3/wlan/interface.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/dot11/parser.py" target="_blank" rel="noreferrer">src/wifit3/dot11/parser.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/dot11/eapol.py" target="_blank" rel="noreferrer">src/wifit3/dot11/eapol.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/watchers/ap_watcher.py" target="_blank" rel="noreferrer">src/wifit3/watchers/ap_watcher.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Кампанії, крекінг і сховище</strong>
+              <p style="margin-top:6px">Сценарії захоплення хендшейків/PMKID/WPS/WEP, криптографічна перевірка й Vault-менеджер</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/campaigns/campaign.py" target="_blank" rel="noreferrer">src/wifit3/campaigns/campaign.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/crack/handshake.py" target="_blank" rel="noreferrer">src/wifit3/crack/handshake.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/crack/sae.py" target="_blank" rel="noreferrer">src/wifit3/crack/sae.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/vault/manager.py" target="_blank" rel="noreferrer">src/wifit3/vault/manager.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Textual TUI</strong>
+              <p style="margin-top:6px">Термінальний інтерфейс користувача, таблиці мереж, теми, графіки сигналів та діалоги</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/ui/app.py" target="_blank" rel="noreferrer">src/wifit3/ui/app.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/ui/ap_table.py" target="_blank" rel="noreferrer">src/wifit3/ui/ap_table.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/ui/capture_log.py" target="_blank" rel="noreferrer">src/wifit3/ui/capture_log.py</a><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/ui/signal_bar.py" target="_blank" rel="noreferrer">src/wifit3/ui/signal_bar.py</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. device/manager.py знаходить сумісні USB Wi-Fi адаптери за VID/PID (chips/products.py) та за потреби через setup/ налаштовує libusb/WinUSB або udev.</li>
+            <li>2. wlan/array.py відкриває обрані адаптери в monitor mode, керує channel-hopping і передає сирі USB-пакети через chips/rx_reader.py.</li>
+            <li>3. dot11/parser.py декодує beacon, probe, EAPOL та WPS-фрейми, оновлюючи стан точок доступу і клієнтів у watchers/ap_watcher.py та TUI.</li>
+            <li>4. Обрані користувачем кампанії (campaigns/) формують та ін&#39;єктують 802.11-фрейми (deauth, асоціація, WPS, WEP) і зберігають валідні захоплення у vault/manager.py.</li>
+            <li>5. Модулі crack/ експортують .pcap / .hc22000 і запускають CPU- або Hashcat/Hashtopolis-перевірку паролів, оновлюючи статус PSK у Vault.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/pyproject.toml" target="_blank" rel="noreferrer">pyproject.toml</a></td><td>Конфігурація пакета, залежності (pyusb, libusb-package, textual, rich) та налаштування pytest/ruff</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд можливостей, таблиця підтримуваних чипсетів і адаптерів, інструкції запуску та дисклеймер</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/__main__.py" target="_blank" rel="noreferrer">src/wifit3/__main__.py</a></td><td>Точка входу запуску wifit3</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/ui/app.py" target="_blank" rel="noreferrer">src/wifit3/ui/app.py</a></td><td>Головний Textual TUI інтерфейс сканера, фокусу та Vault</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/chips/driver.py" target="_blank" rel="noreferrer">src/wifit3/chips/driver.py</a></td><td>Базовий інтерфейс user-space USB-драйверів Wi-Fi чипсетів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/dot11/parser.py" target="_blank" rel="noreferrer">src/wifit3/dot11/parser.py</a></td><td>Парсер кадрів 802.11, інформаційних елементів та параметрів шифрування</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/src/wifit3/vault/manager.py" target="_blank" rel="noreferrer">src/wifit3/vault/manager.py</a></td><td>Сховище захоплених хендшейків, PMKID і підібраних ключів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/derv82/wifit3/blob/6f1289c5c3c47ba3930275adf6501f59ac6f2d89/docs/SUPPORTED-HARDWARE.md" target="_blank" rel="noreferrer">docs/SUPPORTED-HARDWARE.md</a></td><td>Детальний довідник сумісних USB-адаптерів та їх обмежень</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">Textual</span> <span class="badge badge-accent" style="margin:2px">PyUSB</span> <span class="badge badge-accent" style="margin:2px">libusb</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python &gt;=3.11</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>uv</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Hashcat</span> <span class="badge badge-sky" style="margin:2px">Hashtopolis</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: derv82/wifit3 (master @ 6f1289c)</span>
+      <span>Останній коміт: 16 груд. 2026 р. · Зібрано: 16 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

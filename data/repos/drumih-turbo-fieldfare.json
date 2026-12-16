@@ -1,0 +1,262 @@
+{
+  "slug": "drumih-turbo-fieldfare",
+  "repo": {
+    "fullName": "drumih/turbo-fieldfare",
+    "owner": "drumih",
+    "name": "turbo-fieldfare",
+    "url": "https://github.com/drumih/turbo-fieldfare",
+    "homepage": null,
+    "description": "Gemma 4 26B-A4B inference in ~2 GB of RAM on any M-series MacBook",
+    "language": "Swift",
+    "license": "Apache-2.0",
+    "stars": 7502,
+    "topics": [
+      "apple-silicon",
+      "gemma",
+      "gemma4",
+      "gemma4-26b-a4b",
+      "gpgpu",
+      "llm",
+      "llm-inference",
+      "local-ai",
+      "macos",
+      "metal",
+      "on-device-ai",
+      "on-device-llm",
+      "swift"
+    ],
+    "defaultBranch": "main",
+    "commit": "f24e598528b19331eca79d79e7c5150832362bb7",
+    "pushedAt": "2026-11-24T08:47:59Z",
+    "analyzedAt": "2026-12-16T13:32:00Z"
+  },
+  "summary": {
+    "headline": "Спеціалізований Swift + Metal 4 рантайм для запуску Gemma 4 26B-A4B у ~2 ГБ RAM на будь-якому MacBook серії M",
+    "overview": "TurboFieldfare дозволяє запускати мультимодальну MoE-модель Gemma 4 26B-A4B IT (26 млрд параметрів, ~3.88 млрд активних на токен) навіть на базових Mac з 8 ГБ оперативної пам'яті. Замість завантаження всіх 14.3 ГБ ваг у RAM рушій тримає в пам'яті лише спільне ядро (1.35 ГБ) і FP16 KV-кеш, а потрібні експерти підвантажує потоково з SSD через pread та Metal-ядра. Проєкт не є обгорткою над MLX чи llama.cpp: це власний стек на Swift 6.2 і Metal 4 із нативним Mac-застосунком, CLI, OpenAI-сумісним локальним сервером і потоковим перепакувальником моделі `.gturbo`.",
+    "category": "Інші",
+    "subcategory": "Локальний LLM-інференс на Apple Silicon (Swift + Metal)",
+    "categoryKey": "other",
+    "audience": [
+      "Власники Mac з Apple Silicon (зокрема базових моделей з 8 ГБ RAM), які хочуть запускати великі MoE-моделі локально",
+      "Інженери GPU-обчислень і Metal, що вивчають квантовані ядра, ф'юзинг та SSD-стрімінг експертів",
+      "Розробники локальних AI-застосунків, яким потрібен OpenAI-сумісний Chat Completions сервер на macOS"
+    ],
+    "tags": [
+      "swift",
+      "metal",
+      "apple-silicon",
+      "gemma4",
+      "moe",
+      "llm-inference",
+      "on-device-ai",
+      "ssd-streaming",
+      "macos"
+    ]
+  },
+  "features": [
+    {
+      "name": "Потоковий SSD-стрімінг MoE-експертів у бюджеті ~2 ГБ RAM",
+      "summary": "Утримує в пам'яті лише спільне ядро (~1.35 ГБ) та KV-кеш, а маршрутизованих 4-бітних експертів дочитує з диска на вимогу.",
+      "howItWorks": "Сховище моделі формату .gturbo розділяє резидентний індекс (ResidentBuffer.swift, ResidentIndex.swift) і упакованих експертів (PackedExpertsLayout.swift). Під час генерації токена ExpertStreamer.swift / PreadExpertStreamer.swift та NextLayerExpertPrefetcher.swift підвантажують лише активних експертів наступного шару з SSD із використанням підказок ядра macOS (RDAdvice.swift).",
+      "files": [
+        "Sources/TurboFieldfare/Infrastructure/Streaming/ExpertStreamer.swift",
+        "Sources/TurboFieldfare/Infrastructure/Streaming/PreadExpertStreamer.swift",
+        "Sources/TurboFieldfare/Infrastructure/Streaming/RDAdvice.swift",
+        "Sources/TurboFieldfare/Infrastructure/ModelIO/ResidentBuffer.swift",
+        "Sources/TurboFieldfare/Infrastructure/ModelIO/PackedExpertsLayout.swift",
+        "Sources/TurboFieldfare/Runtime/Inference/NextLayerExpertPrefetcher.swift"
+      ],
+      "highlights": [
+        "5.5–6.8 tok/s на 8 ГБ M2 MacBook Air (із увімкненим prefetch) та 35.3–39.2 tok/s на M5 Pro",
+        "103 задокументовані експерименти оптимізації I/O, кешу й ядер у docs/experiments/EXPERIMENT_INVENTORY.md",
+        "Підтримка 4-бітних ваг (MLX affine group 64) та 8-бітного роутера"
+      ]
+    },
+    {
+      "name": "Власні Metal 4 ядра, ф'юзинг та підтримка зображень (Vision Tower)",
+      "summary": "Реалізує спеціалізовані Metal-шейдери для префілу, декодування INT4/INT8, уваги, RMSNorm/RoPE і мультимодального аналізу зображень.",
+      "howItWorks": "Низькорівневі шейдери в Sources/TurboFieldfare/Metal/ (prefill.metal, moe.metal, attention.metal, dequant_int4.metal, fused.metal, tensorops.metal, vision.metal) керуються Swift-обгортками з Sources/TurboFieldfare/Kernels/. Підсистема зору (Runtime/Vision/) попередньо масштабує зображення (Gemma4ImagePreprocessor.swift) і запускає окремий компаньйонний пакет ваг gemma4.vision.gturbo на Mac з M2+.",
+      "files": [
+        "Sources/TurboFieldfare/Infrastructure/Metal/MetalContext.swift",
+        "Sources/TurboFieldfare/Metal/MoE/moe.metal",
+        "Sources/TurboFieldfare/Metal/Quant/dequant_int4.metal",
+        "Sources/TurboFieldfare/Metal/Fusions/fused.metal",
+        "Sources/TurboFieldfare/Metal/Vision/vision.metal",
+        "Sources/TurboFieldfare/Kernels/MoE/MoE.swift",
+        "Sources/TurboFieldfare/Runtime/Vision/VisionRuntime.swift"
+      ],
+      "highlights": [
+        "Ф'юзинг пост-уваги, епілогів QKV та LM-head ланцюга для зменшення кількості проходів пам'яті",
+        "Мультимодальний префіл із контролем бюджету візуальних токенів (VisionImageTokenBudget.swift)",
+        "Чистий запуск без зовнішніх бібліотек на кшталт MLX або llama.cpp"
+      ]
+    },
+    {
+      "name": "Потоковий інсталятор `.gturbo` без дублювання 15 ГБ на диску",
+      "summary": "Завантажує потрібні діапазони байтів із Hugging Face та одразу перепаковує їх у формат `.gturbo` з SHA-256 перевіркою.",
+      "howItWorks": "Утиліта TurboFieldfareRepack (Sources/TurboFieldfareRepack/Command/main.swift, GTurboEncoders.swift, GTurboLayoutValidator.swift) робить HTTP range-запити до зафіксованої ревізії моделі й формує структуру .gturbo на льоту, уникаючи зберігання двох копій моделі. Цілісність підтверджується через Sha256Verifier.swift і VerifiedInstallReceipt.swift.",
+      "files": [
+        "Sources/TurboFieldfareRepack/Command/main.swift",
+        "Sources/TurboFieldfareRepack/Core/Format/GTurboEncoders.swift",
+        "Sources/TurboFieldfareRepack/Core/Format/GTurboLayoutValidator.swift",
+        "Sources/TurboFieldfareFormat/GTurboFormatV1.swift",
+        "Sources/TurboFieldfare/Infrastructure/ModelIO/Sha256Verifier.swift",
+        "Sources/TurboFieldfare/Infrastructure/ModelIO/VerifiedInstallReceipt.swift"
+      ],
+      "highlights": [
+        "Підсумковий розмір текстової моделі — ~14.3 ГБ, опціонального пакета зображень — ~1.1 ГБ",
+        "Можливість повторного використання вже встановленої директорії .gturbo",
+        "Автоматична перевірка маніфесту та контрольних сум перед допуском до інференсу"
+      ]
+    },
+    {
+      "name": "Нативний Mac-застосунок, CLI та OpenAI-сумісний сервер",
+      "summary": "Пропонує повноцінний SwiftUI-клієнт із ізольованим сервісом декодування, консольний чат та локальний HTTP-сервер із tool calling.",
+      "howItWorks": "TurboFieldfareMacApp.swift надає чат з історією, рендерингом LaTeX, контролем параметрів семплінгу, KV-кешу та телеметрією в реальному часі, спілкуючись через Unix-сокет (DecodeUnixSocket.swift) із фоновим процесом TurboFieldfareDecodeService. Для автоматизації передбачені TurboFieldfareCLI та локальний HTTP-сервер TurboFieldfareServer (HTTPServer.swift) з підтримкою OpenAI Chat Completions і викликів функцій.",
+      "files": [
+        "Sources/TurboFieldfareApp/Mac/App/TurboFieldfareMacApp.swift",
+        "Sources/TurboFieldfareApp/Mac/App/RootView.swift",
+        "Sources/TurboFieldfareDecodeService/Entry.swift",
+        "Sources/TurboFieldfareDecodeProtocol/DecodeUnixSocket.swift",
+        "Sources/TurboFieldfareCLI/Command/main.swift",
+        "Sources/TurboFieldfareServer/Command/main.swift",
+        "Sources/TurboFieldfareServer/Core/HTTPServer.swift"
+      ],
+      "highlights": [
+        "Скрипт Scripts/build_app.sh збирає готовий бандл dist/TurboFieldfare.app без Apple Developer акаунта",
+        "Loopback-сервер підтримує оголошення function-tools і повертає tool calls клієнту",
+        "Налаштування температури, Top-K/Top-P, довжини контексту, слотів кешу експертів і prefetch"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Swift Package (Package.swift) об'єднує 6 продуктів: базову бібліотеку рушія TurboFieldfare, спільний формат TurboFieldfareFormat, потоковий інсталятор TurboFieldfareRepack, ізольований сервіс декодування TurboFieldfareDecodeService, нативний Mac-додаток TurboFieldfareMac, CLI та OpenAI-сервер.",
+    "entryPoints": [
+      {
+        "path": "Sources/TurboFieldfareApp/Mac/App/TurboFieldfareMacApp.swift",
+        "role": "Точка входу нативного SwiftUI-застосунку для macOS 26+"
+      },
+      {
+        "path": "Sources/TurboFieldfareDecodeService/Entry.swift",
+        "role": "Ізольований сервіс володіння моделлю та Metal-контекстом для Mac-додатка"
+      },
+      {
+        "path": "Sources/TurboFieldfareCLI/Command/main.swift",
+        "role": "CLI-інтерфейс для інструкційного чату та raw completion"
+      },
+      {
+        "path": "Sources/TurboFieldfareServer/Command/main.swift",
+        "role": "Локальний OpenAI-сумісний Chat Completions сервер"
+      },
+      {
+        "path": "Sources/TurboFieldfareRepack/Command/main.swift",
+        "role": "Потоковий завантажувач та верифікатор формату .gturbo"
+      }
+    ],
+    "components": [
+      {
+        "name": "Рантайм інференсу та токенізації",
+        "role": "Управління циклом генерації, префілом, KV-кешем, семплером, мультимодальним рендерингом і парсингом tool calls",
+        "files": [
+          "Sources/TurboFieldfare/Runtime/Generation/Generator.swift",
+          "Sources/TurboFieldfare/Runtime/Inference/Model.swift",
+          "Sources/TurboFieldfare/Runtime/Inference/RealForwardRunner.swift",
+          "Sources/TurboFieldfare/Runtime/KVCache/KVCacheManager.swift",
+          "Sources/TurboFieldfare/Tokenization/Tokenizer.swift",
+          "Sources/TurboFieldfare/Tokenization/GemmaToolCallParser.swift"
+        ]
+      },
+      {
+        "name": "Metal-ядра та шейдери",
+        "role": "GPGPU-реалізація MoE, деквантизації INT4/INT8, уваги, RoPE, RMSNorm, тензорних операцій та vision tower",
+        "files": [
+          "Sources/TurboFieldfare/Infrastructure/Metal/MetalContext.swift",
+          "Sources/TurboFieldfare/Kernels/Attention/Attention.swift",
+          "Sources/TurboFieldfare/Kernels/Quant/DequantInt4GEMV.swift",
+          "Sources/TurboFieldfare/Kernels/TensorCore/MPPPrefillInt4QMM.swift",
+          "Sources/TurboFieldfare/Metal/Prefill/prefill.metal"
+        ]
+      },
+      {
+        "name": "Потокове введення/виведення та формат .gturbo",
+        "role": "Читання маніфестів, резидентних буферів, префетчинг і pread-стрімінг експертів із SSD",
+        "files": [
+          "Sources/TurboFieldfare/Infrastructure/ModelIO/ManifestReader.swift",
+          "Sources/TurboFieldfare/Infrastructure/Streaming/PreadExpertStreamer.swift",
+          "Sources/TurboFieldfareFormat/GTurboManifestV1.swift",
+          "Sources/TurboFieldfareFormat/GTurboResidentIndexV1.swift"
+        ]
+      },
+      {
+        "name": "Клієнти та валідація",
+        "role": "SwiftUI Mac App, IPC-протокол декодування, HTTP-сервер і набір референсних тестів точності",
+        "files": [
+          "Sources/TurboFieldfareApp/Mac/App/RootView.swift",
+          "Sources/TurboFieldfareDecodeProtocol/DecodeProtocol.swift",
+          "Sources/TurboFieldfareServer/Core/HTTPServer.swift",
+          "Sources/TurboFieldfareValidation/Support/Reference/Attention/Attention.swift"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. TurboFieldfareRepack потоково завантажує байтові діапазони з Hugging Face і формує валідовану директорію .gturbo (~14.3 ГБ).",
+      "2. Під час запуску Model.swift завантажує в RAM лише 1.35 ГБ спільного ядра (ResidentBuffer) та ініціалізує FP16 KV-кеш (KVCacheManager).",
+      "3. Токенізатор (Tokenizer.swift) і префіл-рушій (PrefillAttention / VisionRuntime) обробляють текстовий і візуальний вхід користувача.",
+      "4. На кожному шарі роутер визначає активних експертів, PreadExpertStreamer підвантажує їхні INT4-блоки з SSD, а Metal-ядра обчислюють логіти.",
+      "5. Sampler.swift та Detokenizer.swift повертають токени через Unix-сокет у Mac App, у термінал CLI або у відповідь OpenAI HTTP-сервера."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "Package.swift",
+      "role": "Опис Swift-пакета, цільових таргетів (Mac App, CLI, Server, Repack, DecodeService) і залежностей"
+    },
+    {
+      "path": "README.md",
+      "role": "Головна документація, архітектурний огляд, бенчмарки M2/M5 та інструкції запуску"
+    },
+    {
+      "path": "Sources/TurboFieldfare/Runtime/Inference/Model.swift",
+      "role": "Основна модель інференсу Gemma 4 26B-A4B із розділенням резидентних ваг і стрімінгових експертів"
+    },
+    {
+      "path": "Sources/TurboFieldfare/Infrastructure/Streaming/PreadExpertStreamer.swift",
+      "role": "Потокове читання потрібних експертів із SSD через pread без перевищення ліміту пам'яті"
+    },
+    {
+      "path": "Sources/TurboFieldfare/Metal/MoE/moe.metal",
+      "role": "Metal-ядра для маршрутизованих і спільних MoE-експертів"
+    },
+    {
+      "path": "docs/SYSTEM_DESIGN.md",
+      "role": "Детальний опис системного дизайну, бюджету пам'яті та роботи vision tower"
+    },
+    {
+      "path": "docs/BENCHMARKS.md",
+      "role": "Методика й результати замірів швидкості генерації на різних Mac"
+    },
+    {
+      "path": "Scripts/build_app.sh",
+      "role": "Скрипт збірки та підпису готового застосунку dist/TurboFieldfare.app"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Swift",
+      "Metal",
+      "SwiftUI"
+    ],
+    "runtimes": [
+      "Swift 6.2",
+      "macOS 26+",
+      "Metal 4"
+    ],
+    "packageManagers": [
+      "Swift Package Manager"
+    ],
+    "services": [
+      "Hugging Face Hub"
+    ],
+    "envVars": []
+  }
+}

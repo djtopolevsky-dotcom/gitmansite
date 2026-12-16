@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OffGridPete/Fieldwatch — опис функцій і архітектури</title>
+  <meta name="description" content="Пасивний офлайн-спостерігач Wi-Fi та Bluetooth LE для Android із бібліотекою 250+ радіосигнатур, картою й виявленням аномалій" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="OffGridPete/Fieldwatch — опис функцій і архітектури" />
+  <meta property="og:description" content="Пасивний офлайн-спостерігач Wi-Fi та Bluetooth LE для Android із бібліотекою 250+ радіосигнатур, картою й виявленням аномалій" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/offgridpete-fieldwatch/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/offgridpete-fieldwatch/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OffGridPete/Fieldwatch — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Пасивний офлайн-спостерігач Wi-Fi та Bluetooth LE для Android із бібліотекою 250+ радіосигнатур, картою й виявленням аномалій" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="other">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Інші</span><span class="eyebrow" style="margin:0">Пасивний радіомоніторинг Wi-Fi та BLE для Android</span></div>
+      <h1>OffGridPete/Fieldwatch</h1>
+      <p class="lead">Пасивний офлайн-спостерігач Wi-Fi та Bluetooth LE для Android із бібліотекою 250+ радіосигнатур, картою й виявленням аномалій</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Receive-only Wi-Fi and Bluetooth LE observer for Android. MIT.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Kotlin</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 5 207</span>
+        <span class="badge">Гілка: main @ a819485</span>
+        <span class="badge">Проаналізовано: 16 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/OffGridPete/Fieldwatch" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (4)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (8)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Fieldwatch — це повністю пасивний (receive-only) Android-застосунок на Kotlin без зовнішнього бекенду, акаунтів, реклами та додаткових USB-донглів. Він фіксує Wi-Fi точки доступу, Bluetooth LE-пристрої, сигнали дронів Remote ID, супутникові GNSS-відхилення та зміни стільникових веж у межах ОС Android, розпізнає понад 250 радіосигнатур (стандарту RSI-1), будує офлайн-маршрути на карті, дозволяє вистежувати BLE-джерело за гучністю сигналу (Hunt) та формує звіти й PDF-дебрифи прямо на телефоні.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Дослідники радіоефіру та фахівці з приватності, яким потрібен офлайн-моніторинг без додаткового заліза</li>
+            <li>Користувачі Android, що перевіряють оточення на трекери, невідомі камери чи аномалії зв&#39;язку</li>
+            <li>Розробники на Kotlin/Android, які вивчають декодування BLE-реклами, Remote ID та роботу з офлайн-картами</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#kotlin</span><span class="tag">#android</span><span class="tag">#wifi</span><span class="tag">#bluetooth-le</span><span class="tag">#rf-monitoring</span><span class="tag">#offline-maps</span><span class="tag">#remote-id</span><span class="tag">#privacy</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Бібліотека 250+ радіосигнатур (RSI-1) та декодування BLE/Wi-Fi</h3>
+              </div>
+              <p>Розпізнає виробників, класи пристроїв, BLE-трекери, розумний дім (Matter, HomeKit, BTHome, Fast Pair) та дозволяє додавати власні сигнатури.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Декодери domain/AdvPayloadDecoder.kt, OuiLookup.kt та RadioDb.kt зіставляють MAC/OUI та рекламні пакети BLE з вбудованою базою app/src/main/assets/lookups/radiodb.bin і каталогом сигнатур стандарту Radio Signature Interchange (dist/fieldwatch-signatures.rsi). Підтримується розпізнавання Matter, HomeKit, FastPair, BTHome та користувацькі закладки з алертами.</div>
+              <ul class="clean-list">
+                <li>Експорт та імпорт власних сигнатур і налаштувань</li>
+                <li>Фільтрація за типом радіо, рівнем сигналу, новизною або супроводом у русі (FilterEngine.kt)</li>
+                <li>Технічна специфікація підходу описана в docs/papers/Fieldwatch_Scanning_and_Signatures.pdf</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/AdvPayloadDecoder.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/AdvPayloadDecoder.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/DefaultCatalog.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/DefaultCatalog.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/RadioDb.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/RadioDb.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/OuiLookup.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/OuiLookup.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/Matter.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/Matter.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/FastPair.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/FastPair.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/dist/fieldwatch-signatures.rsi" target="_blank" rel="noreferrer">dist/fieldwatch-signatures.rsi</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/assets/lookups/radiodb.bin" target="_blank" rel="noreferrer">app/src/main/assets/lookups/radiodb.bin</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Детектори аномалій: трекери, BLE-флуди, дрони, GNSS та стільникові вежі</h3>
+              </div>
+              <p>Попереджає про можливе стеження тегів, сплески нових BLE-адрес, дрони з Remote ID, перешкоди GPS, підміну довіреного Wi-Fi та незвичні стільникові вежі.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Доменні модулі аналізують локальні спостереження без передачі на сервер: PairingFlood.kt виявляє сплески нових BLE-адрес однакової гучності; OpenDroneId.kt, RemoteIdSwarm.kt та FrenchRid.kt відстежують дрони в заданому периметрі (100 м – 1 км); GnssInterference.kt фіксує аномалії GPS; CellWatch.kt — нові стільникові вежі в локації; TrustedNetworkStore.kt — зміни BSSID або рівня сигналу довірених Wi-Fi мереж; TrackerPassFile.kt — тривалу присутність відокремлених тегів.</div>
+              <ul class="clean-list">
+                <li>П&#39;ять окремих технічних статей у docs/papers/ чесно пояснюють межі інтерпретації кожного сигналу</li>
+                <li>Алертер Alerter.kt може працювати автономно без обов&#39;язкових сповіщень</li>
+                <li>Суворе розмежування гіпотез спостереження та юридичних фактів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/PairingFlood.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/PairingFlood.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/OpenDroneId.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/OpenDroneId.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/RemoteIdSwarm.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/RemoteIdSwarm.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/GnssInterference.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/GnssInterference.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/CellWatch.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/CellWatch.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/data/TrustedNetworkStore.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/data/TrustedNetworkStore.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/data/TrackerPassFile.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/data/TrackerPassFile.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/alert/Alerter.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/alert/Alerter.kt</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Жива карта, офлайн-карти, режим Hunt і відомі камери</h3>
+              </div>
+              <p>Відображає пройдені маршрути, почуті радіопристрої, списки камер/сенсорів на карті та теплову хмару сигналу для пошуку BLE-джерела.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Підсистема карти (data/OfflineMaps.kt, data/PathTiles.kt, domain/Geo.kt) накладає трек руху, виявлені пристрої й збережені списки камер/сенсорів (data/FlockFiles.kt, domain/FlockCameras.kt, dist/fieldwatch-sensors.geojson.gz). Режим Hunt (domain/Hunt.kt, ui/component/HuntHeatMap.kt) будує теплову хмару гучності RSSI для наближення до BLE-пристрою.</div>
+              <ul class="clean-list">
+                <li>Повна робота в польових умовах без інтернету</li>
+                <li>Режим приватності маскує екран і звіти, залишаючи координати лише в локальних логах</li>
+                <li>Підтримка MGRS-координат (domain/Mgrs.kt) та ліній покриття</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/data/OfflineMaps.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/data/OfflineMaps.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/data/PathTiles.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/data/PathTiles.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/data/FlockFiles.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/data/FlockFiles.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/Hunt.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/Hunt.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/ui/component/HuntHeatMap.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/ui/component/HuntHeatMap.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/dist/fieldwatch-sensors.geojson.gz" target="_blank" rel="noreferrer">dist/fieldwatch-sensors.geojson.gz</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Звіти (Sit), порівняння, PDF-дебрифи та автоматизація</h3>
+              </div>
+              <p>Зберігає сесії спостереження (sit), порівнює їх між собою, експортує у PDF/CSV/GeoJSON і підтримує фоновий сервіс.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Сховище data/SitStore.kt та LogStore.kt веде журнал сесій, domain/DebriefReport.kt і data/DebriefPdf.kt генерують підсумкові дебрифи й файли експорту (GeoExport.kt, CandidateExport.kt), а AutomationService.kt та ScanBootReceiver.kt забезпечують фонове сканування й автозапуск. Оновлення перевіряються напряму через GitHub (AppUpdateClient.kt).</div>
+              <ul class="clean-list">
+                <li>Понад 25 мовних локалізацій в app/src/main/assets/lang/</li>
+                <li>Готові APK, інструкція та детальний User Manual прямо у dist/</li>
+                <li>Підписані релізи та підтримка оновлень через Obtainium</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/data/SitStore.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/data/SitStore.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/data/DebriefPdf.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/data/DebriefPdf.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/DebriefReport.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/DebriefReport.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/GeoExport.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/GeoExport.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/AutomationService.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/AutomationService.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/data/AppUpdateClient.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/data/AppUpdateClient.kt</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Нативний Android-застосунок на Kotlin (app/build.gradle.kts) із чітким поділом на шар даних (data/), доменну логіку декодування й виявлення аномалій (domain/), систему сповіщень (alert/), фонові сервіси (AutomationService) та декларативний UI (ui/).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/FieldwatchApp.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/FieldwatchApp.kt</a></td><td>Клас Application для ініціалізації локальних сховищ, мов і конфігурації</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/MainActivity.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/MainActivity.kt</a></td><td>Головна Activity, точка входу UI та керування дозволами Android</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/AutomationService.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/AutomationService.kt</a></td><td>Фоновий Foreground Service для безперервного пасивного сканування з вимкненим екраном</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/AndroidManifest.xml" target="_blank" rel="noreferrer">app/src/main/AndroidManifest.xml</a></td><td>Оголошення дозволів Wi-Fi, BLE, локації, сервісів і ресиверів автозапуску</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Доменний аналіз і декодери</strong>
+              <p style="margin-top:6px">Декодування BLE-реклами, OUI, Remote ID, Matter/HomeKit, фільтрація, Hunt-теплокарта та виявлення загроз</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/AdvPayloadDecoder.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/AdvPayloadDecoder.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/FilterEngine.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/FilterEngine.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/OpenDroneId.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/OpenDroneId.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/PairingFlood.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/PairingFlood.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/GnssInterference.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/GnssInterference.kt</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Локальні сховища та експорт</strong>
+              <p style="margin-top:6px">Збереження пристроїв, сесій (sit), логів, офлайн-карт, довірених мереж та генерація PDF/GeoJSON</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/data/DeviceStore.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/data/DeviceStore.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/data/SitStore.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/data/SitStore.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/data/OfflineMaps.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/data/OfflineMaps.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/data/DebriefPdf.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/data/DebriefPdf.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/data/ConfigStore.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/data/ConfigStore.kt</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Інтерфейс користувача та алерти</strong>
+              <p style="margin-top:6px">ViewModel, екрани карти, Hunt-радара, фільтрів, сигнатур і підсистема сповіщень</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/ui/FieldwatchAppUi.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/ui/FieldwatchAppUi.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/ui/FieldwatchViewModel.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/ui/FieldwatchViewModel.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/ui/component/HuntHeatMap.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/ui/component/HuntHeatMap.kt</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/alert/Alerter.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/alert/Alerter.kt</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Дистрибуція, каталоги й документація</strong>
+              <p style="margin-top:6px">Готовий APK, бази сигнатур RSI, GeoJSON-сенсори, посібник користувача та технічні статті</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/dist/Fieldwatch.apk" target="_blank" rel="noreferrer">dist/Fieldwatch.apk</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/dist/Fieldwatch_User_Manual.pdf" target="_blank" rel="noreferrer">dist/Fieldwatch_User_Manual.pdf</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/dist/fieldwatch-signatures.rsi" target="_blank" rel="noreferrer">dist/fieldwatch-signatures.rsi</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/docs/papers/Fieldwatch_Scanning_and_Signatures.pdf" target="_blank" rel="noreferrer">docs/papers/Fieldwatch_Scanning_and_Signatures.pdf</a><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/docs/papers/Fieldwatch_GNSS_Monitoring.pdf" target="_blank" rel="noreferrer">docs/papers/Fieldwatch_GNSS_Monitoring.pdf</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Android-сканери та сенсори передають пасивні події Wi-Fi, Bluetooth LE, GNSS та стільникових веж у сервіс збору.</li>
+            <li>2. Декодери domain/ зіставляють пакети з локальною базою radiodb.bin та сигнатурами fieldwatch-signatures.rsi, визначаючи тип і виробника.</li>
+            <li>3. Рушій правил аналізує флуди, периметр Remote ID, зсуви GNSS, невідомі вежі та тривалість супроводу тегів, формуючи події для Alerter.kt.</li>
+            <li>4. Спостереження зберігаються локально в DeviceStore / SitStore, візуалізуються на карті в FieldwatchAppUi.kt та за потреби експортуються в PDF/GeoJSON.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/build.gradle.kts" target="_blank" rel="noreferrer">app/build.gradle.kts</a></td><td>Gradle-конфігурація Android-застосунку та залежностей</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд функціоналу, скріншоти, технічні статті, правила безпеки та інструкція встановлення</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/MainActivity.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/MainActivity.kt</a></td><td>Головна точка входу UI Android-застосунку</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/ui/FieldwatchViewModel.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/ui/FieldwatchViewModel.kt</a></td><td>Стан інтерфейсу, фільтри та взаємодія з доменом і сховищами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/app/src/main/java/app/fieldwatch/domain/FilterEngine.kt" target="_blank" rel="noreferrer">app/src/main/java/app/fieldwatch/domain/FilterEngine.kt</a></td><td>Рушій фільтрації радіопристроїв за сигналом, типом, рухом і новизною</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/dist/Fieldwatch.apk" target="_blank" rel="noreferrer">dist/Fieldwatch.apk</a></td><td>Офіційна зібрана версія APK для прямого встановлення на Android 10+</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/dist/Fieldwatch_User_Manual.pdf" target="_blank" rel="noreferrer">dist/Fieldwatch_User_Manual.pdf</a></td><td>Повний посібник користувача Fieldwatch</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/OffGridPete/Fieldwatch/blob/a819485cd8183848a015c4c92efb50a9c1ed0b2a/CHANGELOG.md" target="_blank" rel="noreferrer">CHANGELOG.md</a></td><td>Історія змін і випусків застосунку</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Kotlin</span> <span class="badge badge-accent" style="margin:2px">Android</span> <span class="badge badge-accent" style="margin:2px">Gradle</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Android 10+</code> <code>JDK</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>Gradle</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">GitHub Releases</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: OffGridPete/Fieldwatch (main @ a819485)</span>
+      <span>Останній коміт: 10 груд. 2026 р. · Зібрано: 16 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

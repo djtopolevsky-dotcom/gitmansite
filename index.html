@@ -33,8 +33,8 @@
         <span>Довідник репозиторіїв</span>
       </a>
       <div class="top-meta">
-        <span>Вивчено проєктів: <strong>76</strong></span>
-        <span>Оновлено: 15 груд. 2026 р.</span>
+        <span>Вивчено проєктів: <strong>92</strong></span>
+        <span>Оновлено: 16 груд. 2026 р.</span>
       </div>
     </div>
   </header>
@@ -49,19 +49,291 @@
     <section class="controls" aria-label="Пошук та фільтри">
       <div class="search-row">
         <input id="repo-search" class="search-input" type="search" placeholder="Пошук за назвою, описом, тегом або технологією…" autocomplete="off" />
-        <div class="count-pill">Показано: <span id="visible-count">76</span> / 76</div>
+        <div class="count-pill">Показано: <span id="visible-count">92</span> / 92</div>
       </div>
       <div class="filter-row">
         <span class="filter-label">Мова:</span>
-        <button type="button" class="chip-btn" data-filter-lang="C++" aria-pressed="false">C++</button><button type="button" class="chip-btn" data-filter-lang="Go" aria-pressed="false">Go</button><button type="button" class="chip-btn" data-filter-lang="HTML" aria-pressed="false">HTML</button><button type="button" class="chip-btn" data-filter-lang="JavaScript" aria-pressed="false">JavaScript</button><button type="button" class="chip-btn" data-filter-lang="Python" aria-pressed="false">Python</button><button type="button" class="chip-btn" data-filter-lang="Ruby" aria-pressed="false">Ruby</button><button type="button" class="chip-btn" data-filter-lang="Rust" aria-pressed="false">Rust</button><button type="button" class="chip-btn" data-filter-lang="Shell" aria-pressed="false">Shell</button><button type="button" class="chip-btn" data-filter-lang="TypeScript" aria-pressed="false">TypeScript</button>
+        <button type="button" class="chip-btn" data-filter-lang="C++" aria-pressed="false">C++</button><button type="button" class="chip-btn" data-filter-lang="Go" aria-pressed="false">Go</button><button type="button" class="chip-btn" data-filter-lang="HTML" aria-pressed="false">HTML</button><button type="button" class="chip-btn" data-filter-lang="JavaScript" aria-pressed="false">JavaScript</button><button type="button" class="chip-btn" data-filter-lang="Kotlin" aria-pressed="false">Kotlin</button><button type="button" class="chip-btn" data-filter-lang="Markdown" aria-pressed="false">Markdown</button><button type="button" class="chip-btn" data-filter-lang="Python" aria-pressed="false">Python</button><button type="button" class="chip-btn" data-filter-lang="Ruby" aria-pressed="false">Ruby</button><button type="button" class="chip-btn" data-filter-lang="Rust" aria-pressed="false">Rust</button><button type="button" class="chip-btn" data-filter-lang="Shell" aria-pressed="false">Shell</button><button type="button" class="chip-btn" data-filter-lang="Swift" aria-pressed="false">Swift</button><button type="button" class="chip-btn" data-filter-lang="TypeScript" aria-pressed="false">TypeScript</button>
       </div>
       <div class="filter-row">
         <span class="filter-label">Категорія:</span>
-        <button type="button" class="chip-btn" data-filter-cat="AI агенти" data-cat-key="ai-agents" aria-pressed="false">AI агенти <span class="chip-count">33</span></button><button type="button" class="chip-btn" data-filter-cat="Відео" data-cat-key="video" aria-pressed="false">Відео <span class="chip-count">24</span></button><button type="button" class="chip-btn" data-filter-cat="Дизайн і графіка" data-cat-key="design" aria-pressed="false">Дизайн і графіка <span class="chip-count">7</span></button><button type="button" class="chip-btn" data-filter-cat="UI / Веб" data-cat-key="ui-web" aria-pressed="false">UI / Веб <span class="chip-count">6</span></button><button type="button" class="chip-btn" data-filter-cat="Аналітика" data-cat-key="analytics" aria-pressed="false">Аналітика <span class="chip-count">3</span></button><button type="button" class="chip-btn" data-filter-cat="Аудіо та голос" data-cat-key="audio" aria-pressed="false">Аудіо та голос <span class="chip-count">3</span></button>
+        <button type="button" class="chip-btn" data-filter-cat="AI агенти" data-cat-key="ai-agents" aria-pressed="false">AI агенти <span class="chip-count">40</span></button><button type="button" class="chip-btn" data-filter-cat="Відео" data-cat-key="video" aria-pressed="false">Відео <span class="chip-count">25</span></button><button type="button" class="chip-btn" data-filter-cat="Інші" data-cat-key="other" aria-pressed="false">Інші <span class="chip-count">8</span></button><button type="button" class="chip-btn" data-filter-cat="Дизайн і графіка" data-cat-key="design" aria-pressed="false">Дизайн і графіка <span class="chip-count">7</span></button><button type="button" class="chip-btn" data-filter-cat="UI / Веб" data-cat-key="ui-web" aria-pressed="false">UI / Веб <span class="chip-count">6</span></button><button type="button" class="chip-btn" data-filter-cat="Аналітика" data-cat-key="analytics" aria-pressed="false">Аналітика <span class="chip-count">3</span></button><button type="button" class="chip-btn" data-filter-cat="Аудіо та голос" data-cat-key="audio" aria-pressed="false">Аудіо та голос <span class="chip-count">3</span></button>
       </div>
     </section>
 
     <section class="grid" aria-label="Список вивчених репозиторіїв">
+      <a class="repo-card" href="repos/drumih-turbo-fieldfare/index.html" data-search="drumih/turbo-fieldfare спеціалізований swift + metal 4 рантайм для запуску gemma 4 26b-a4b у ~2 гб ram на будь-якому macbook серії m turbofieldfare дозволяє запускати мультимодальну moe-модель gemma 4 26b-a4b it (26 млрд параметрів, ~3.88 млрд активних на токен) навіть на базових mac з 8 гб оперативної пам&#39;яті. замість завантаження всіх 14.3 гб ваг у ram рушій тримає в пам&#39;яті лише спільне ядро (1.35 гб) і fp16 kv-кеш, а потрібні експерти підвантажує потоково з ssd через pread та metal-ядра. проєкт не є обгорткою над mlx чи llama.cpp: це власний стек на swift 6.2 і metal 4 із нативним mac-застосунком, cli, openai-сумісним локальним сервером і потоковим перепакувальником моделі `.gturbo`. інші локальний llm-інференс на apple silicon (swift + metal) swift swift metal swiftui swift metal apple-silicon gemma4 moe llm-inference on-device-ai ssd-streaming macos" data-lang="Swift" data-category="Інші" data-cat-key="other">
+  <div class="card-head">
+    <h2 class="card-title">drumih/turbo-fieldfare</h2>
+    <span class="badge badge-sky">Swift</span>
+  </div>
+  <p class="card-headline">Спеціалізований Swift + Metal 4 рантайм для запуску Gemma 4 26B-A4B у ~2 ГБ RAM на будь-якому MacBook серії M</p>
+  <p class="card-overview">TurboFieldfare дозволяє запускати мультимодальну MoE-модель Gemma 4 26B-A4B IT (26 млрд параметрів, ~3.88 млрд активних на токен) навіть на базових Mac з 8 ГБ оперативної пам&#39;яті. Замість завантаження всіх 14.3 ГБ ваг у RAM рушій тримає в пам&#39;яті лише спільне ядро (1.35 ГБ) і FP16 KV-кеш, а потрібні експерти підвантажує потоково з SSD через pread та Metal-ядра. Проєкт не є обгорткою над MLX чи llama.cpp: це власний стек на Swift 6.2 і Metal 4 із нативним Mac-застосунком, CLI, OpenAI-сумісним локальним сервером і потоковим перепакувальником моделі `.gturbo`.</p>
+  <div class="tag-list">
+    <span class="badge badge-cat">Інші</span>
+    <span class="tag">swift</span><span class="tag">metal</span><span class="tag">apple-silicon</span><span class="tag">gemma4</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 7 502</span>
+    <span>Функцій: 4</span>
+    <span>16 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/offgridpete-fieldwatch/index.html" data-search="offgridpete/fieldwatch пасивний офлайн-спостерігач wi-fi та bluetooth le для android із бібліотекою 250+ радіосигнатур, картою й виявленням аномалій fieldwatch — це повністю пасивний (receive-only) android-застосунок на kotlin без зовнішнього бекенду, акаунтів, реклами та додаткових usb-донглів. він фіксує wi-fi точки доступу, bluetooth le-пристрої, сигнали дронів remote id, супутникові gnss-відхилення та зміни стільникових веж у межах ос android, розпізнає понад 250 радіосигнатур (стандарту rsi-1), будує офлайн-маршрути на карті, дозволяє вистежувати ble-джерело за гучністю сигналу (hunt) та формує звіти й pdf-дебрифи прямо на телефоні. інші пасивний радіомоніторинг wi-fi та ble для android kotlin kotlin android gradle kotlin android wifi bluetooth-le rf-monitoring offline-maps remote-id privacy" data-lang="Kotlin" data-category="Інші" data-cat-key="other">
+  <div class="card-head">
+    <h2 class="card-title">OffGridPete/Fieldwatch</h2>
+    <span class="badge badge-sky">Kotlin</span>
+  </div>
+  <p class="card-headline">Пасивний офлайн-спостерігач Wi-Fi та Bluetooth LE для Android із бібліотекою 250+ радіосигнатур, картою й виявленням аномалій</p>
+  <p class="card-overview">Fieldwatch — це повністю пасивний (receive-only) Android-застосунок на Kotlin без зовнішнього бекенду, акаунтів, реклами та додаткових USB-донглів. Він фіксує Wi-Fi точки доступу, Bluetooth LE-пристрої, сигнали дронів Remote ID, супутникові GNSS-відхилення та зміни стільникових веж у межах ОС Android, розпізнає понад 250 радіосигнатур (стандарту RSI-1), будує офлайн-маршрути на карті, дозволяє вистежувати BLE-джерело за гучністю сигналу (Hunt) та формує звіти й PDF-дебрифи прямо на телефоні.</p>
+  <div class="tag-list">
+    <span class="badge badge-cat">Інші</span>
+    <span class="tag">kotlin</span><span class="tag">android</span><span class="tag">wifi</span><span class="tag">bluetooth-le</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 5 207</span>
+    <span>Функцій: 4</span>
+    <span>16 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/derv82-wifit3/index.html" data-search="derv82/wifit3 кросплатформний usb-аудитор wi-fi у user-space на чистому python без залежності від драйверів ос та aircrack-ng wifit3 — це автономний tui-інструмент аудиту бездротових мереж (linux, windows, macos, а також порт для android/termux), що працює напряму з usb wi-fi адаптерами через pyusb/libusb. замість системного wi-fi стека та зовнішніх утиліт на кшталт aircrack-ng чи reaver проєкт містить власні міні-драйвери на python (порти драйверів ядра linux для 25+ чипсетів atheros, mediatek, realtek і ralink), вбудований 802.11-парсер, багатокарткове сканування, захоплення хендшейків/pmkid, атаки wps/wep, інтерактивний textual tui і сховище vault із підтримкою cpu/hashcat/hashtopolis. інші кросплатформні інструменти аудиту wi-fi та usb-драйвери python python textual pyusb libusb python wifi-security pyusb textual userland cross-platform 802.11 wps pmkid hashcat" data-lang="Python" data-category="Інші" data-cat-key="other">
+  <div class="card-head">
+    <h2 class="card-title">derv82/wifit3</h2>
+    <span class="badge badge-sky">Python</span>
+  </div>
+  <p class="card-headline">Кросплатформний USB-аудитор Wi-Fi у user-space на чистому Python без залежності від драйверів ОС та aircrack-ng</p>
+  <p class="card-overview">wifit3 — це автономний TUI-інструмент аудиту бездротових мереж (Linux, Windows, macOS, а також порт для Android/Termux), що працює напряму з USB Wi-Fi адаптерами через PyUSB/libusb. Замість системного Wi-Fi стека та зовнішніх утиліт на кшталт aircrack-ng чи reaver проєкт містить власні міні-драйвери на Python (порти драйверів ядра Linux для 25+ чипсетів Atheros, MediaTek, Realtek і Ralink), вбудований 802.11-парсер, багатокарткове сканування, захоплення хендшейків/PMKID, атаки WPS/WEP, інтерактивний Textual TUI і сховище Vault із підтримкою CPU/Hashcat/Hashtopolis.</p>
+  <div class="tag-list">
+    <span class="badge badge-cat">Інші</span>
+    <span class="tag">python</span><span class="tag">wifi-security</span><span class="tag">pyusb</span><span class="tag">textual</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 4 188</span>
+    <span>Функцій: 4</span>
+    <span>16 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/morluto-rea/index.html" data-search="morluto/rea mcp-сервер, cli та набір скілів для ai-агентів із реверс-інжинірингу програм, бінарників, сайтів і мобільних застосунків rea (reverse engineer anything, пакет rea-agents) підключає ai-агентів кодування (claude code, codex, cursor та інші mcp-хости) до інструментів статичного й динамічного аналізу програм без вихідного коду. платформа об&#39;єднує декомпілятори нативних бінарників (hopper, ghidra, ida, rizin, cutter), інструменти для javascript/electron/v8, android/jadx, .net, прошивок, браузерної й мережевої телеметрії (mitmproxy, tshark/pcap, frida), а також формує доказові звіти й відтворювані rl-середовища на основі записаних сесій. ai агенти ai-агентний реверс-інжиніринг та аналіз програм typescript typescript node.js python java swift typescript mcp reverse-engineering agent-skills ghidra hopper ida frida electron cli" data-lang="TypeScript" data-category="AI агенти" data-cat-key="ai-agents">
+  <div class="card-head">
+    <h2 class="card-title">morluto/rea</h2>
+    <span class="badge badge-sky">TypeScript</span>
+  </div>
+  <p class="card-headline">MCP-сервер, CLI та набір скілів для AI-агентів із реверс-інжинірингу програм, бінарників, сайтів і мобільних застосунків</p>
+  <p class="card-overview">REA (Reverse Engineer Anything, пакет rea-agents) підключає AI-агентів кодування (Claude Code, Codex, Cursor та інші MCP-хости) до інструментів статичного й динамічного аналізу програм без вихідного коду. Платформа об&#39;єднує декомпілятори нативних бінарників (Hopper, Ghidra, IDA, Rizin, Cutter), інструменти для JavaScript/Electron/V8, Android/JADX, .NET, прошивок, браузерної й мережевої телеметрії (mitmproxy, tshark/PCAP, Frida), а також формує доказові звіти й відтворювані RL-середовища на основі записаних сесій.</p>
+  <div class="tag-list">
+    <span class="badge badge-cat">AI агенти</span>
+    <span class="tag">typescript</span><span class="tag">mcp</span><span class="tag">reverse-engineering</span><span class="tag">agent-skills</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 501 186</span>
+    <span>Функцій: 4</span>
+    <span>16 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/egmalt-house-planner/index.html" data-search="egmalt/house-planner self-hosted 2d/3d-планувальник приватного будинку з інженерними мережами, супутниковою картою та кошторисом без бд house planner — це автономний веб-застосунок на react 19, typescript і легкому php 8 api без бази даних (зберігання у версіонованих json-файлах). інструмент дозволяє креслити план будинку в реальному масштабі (у міліметрах) на базі konva, переглядати 3d-модель у three.js / react three fiber з ral-палітрою та меблями glb, накладати план на супутникову карту maplibre з geojson-ділянкою, проєктувати каналізацію, електрику, водопостачання й теплу підлогу з інженерними розрахунками, а також автоматично формувати кошторис матеріалів. інші self-hosted cad-планувальник будинку та інженерних мереж typescript typescript react vite three.js konva maplibre gl php docker typescript react threejs konva maplibre php self-hosted cad house-planner bill-of-materials" data-lang="TypeScript" data-category="Інші" data-cat-key="other">
+  <div class="card-head">
+    <h2 class="card-title">egmalt/house-planner</h2>
+    <span class="badge badge-sky">TypeScript</span>
+  </div>
+  <p class="card-headline">Self-hosted 2D/3D-планувальник приватного будинку з інженерними мережами, супутниковою картою та кошторисом без БД</p>
+  <p class="card-overview">House Planner — це автономний веб-застосунок на React 19, TypeScript і легкому PHP 8 API без бази даних (зберігання у версіонованих JSON-файлах). Інструмент дозволяє креслити план будинку в реальному масштабі (у міліметрах) на базі Konva, переглядати 3D-модель у Three.js / React Three Fiber з RAL-палітрою та меблями GLB, накладати план на супутникову карту MapLibre з GeoJSON-ділянкою, проєктувати каналізацію, електрику, водопостачання й теплу підлогу з інженерними розрахунками, а також автоматично формувати кошторис матеріалів.</p>
+  <div class="tag-list">
+    <span class="badge badge-cat">Інші</span>
+    <span class="tag">typescript</span><span class="tag">react</span><span class="tag">threejs</span><span class="tag">konva</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 436</span>
+    <span>Функцій: 5</span>
+    <span>16 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/ripienaar-free-for-dev/index.html" data-search="ripienaar/free-for-dev курований каталог хмарних saas, paas та iaas сервісів із постійними безкоштовними тарифами для розробників і devops free-for-dev — це створений зусиллями понад 1600 контриб&#39;юторів довідник сервісів (saas, paas, iaas, керованих бд, ci/cd, cdn, моніторингу, genai, dns, email, безпеки та хостингу), що надають повноцінні безкоштовні плани для розробників та інфраструктурних інженерів. проєкт принципово фокусується лише на *as-a-service* рішеннях із тривалим безкоштовним тарифом (не менше року для обмежених у часі планів) і без платного обмеження tls, а також має веб-версію на docsify за адресою free-for.dev. інші каталоги безкоштовних хмарних сервісів для розробників html html markdown docsify awesome-list free-tier saas paas iaas devops cloud docsify" data-lang="HTML" data-category="Інші" data-cat-key="other">
+  <div class="card-head">
+    <h2 class="card-title">ripienaar/free-for-dev</h2>
+    <span class="badge badge-sky">HTML</span>
+  </div>
+  <p class="card-headline">Курований каталог хмарних SaaS, PaaS та IaaS сервісів із постійними безкоштовними тарифами для розробників і DevOps</p>
+  <p class="card-overview">free-for-dev — це створений зусиллями понад 1600 контриб&#39;юторів довідник сервісів (SaaS, PaaS, IaaS, керованих БД, CI/CD, CDN, моніторингу, GenAI, DNS, email, безпеки та хостингу), що надають повноцінні безкоштовні плани для розробників та інфраструктурних інженерів. Проєкт принципово фокусується лише на *as-a-Service* рішеннях із тривалим безкоштовним тарифом (не менше року для обмежених у часі планів) і без платного обмеження TLS, а також має веб-версію на Docsify за адресою free-for.dev.</p>
+  <div class="tag-list">
+    <span class="badge badge-cat">Інші</span>
+    <span class="tag">awesome-list</span><span class="tag">free-tier</span><span class="tag">saas</span><span class="tag">paas</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 145 648</span>
+    <span>Функцій: 3</span>
+    <span>16 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/digitalplatdev-freedomain/index.html" data-search="digitalplatdev/freedomain безкоштовна реєстрація доменів та практичний підручник із dns, веб-деплою й експлуатації інфраструктури digitalplat freedomain — це публічна інформаційна платформа та повноцінний книжковий навчальний курс для реєстрації безкоштовних доменів (.dpdns.org, .us.kg, .qzz.io, .xx.kg, .qd.je) і їх делегування на зовнішні авторитетні dns-сервери (зокрема cloudflare). репозиторій чітко розділяє інструкції самої платформи digitalplat (реєстрація, продовження, підключення ns, api) та загальний підручник з інтернет-інфраструктури: від основ терміналу, dns-записів і поштових mx/spf/dkim/dmarc до https, серверного гарденінгу, моніторингу та фінального практичного проєкту. інші освітні ресурси з dns, доменів та веб-інфраструктури markdown markdown dns free-domain documentation tutorial nameserver https devops education" data-lang="Markdown" data-category="Інші" data-cat-key="other">
+  <div class="card-head">
+    <h2 class="card-title">DigitalPlatDev/FreeDomain</h2>
+    <span class="badge badge-sky">Markdown</span>
+  </div>
+  <p class="card-headline">Безкоштовна реєстрація доменів та практичний підручник із DNS, веб-деплою й експлуатації інфраструктури</p>
+  <p class="card-overview">DigitalPlat FreeDomain — це публічна інформаційна платформа та повноцінний книжковий навчальний курс для реєстрації безкоштовних доменів (.dpdns.org, .us.kg, .qzz.io, .xx.kg, .qd.je) і їх делегування на зовнішні авторитетні DNS-сервери (зокрема Cloudflare). Репозиторій чітко розділяє інструкції самої платформи DigitalPlat (реєстрація, продовження, підключення NS, API) та загальний підручник з інтернет-інфраструктури: від основ терміналу, DNS-записів і поштових MX/SPF/DKIM/DMARC до HTTPS, серверного гарденінгу, моніторингу та фінального практичного проєкту.</p>
+  <div class="tag-list">
+    <span class="badge badge-cat">Інші</span>
+    <span class="tag">dns</span><span class="tag">free-domain</span><span class="tag">documentation</span><span class="tag">tutorial</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 211 332</span>
+    <span>Функцій: 4</span>
+    <span>16 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/awesome-selfhosted-awesome-selfhosted/index.html" data-search="awesome-selfhosted/awesome-selfhosted найбільший курований довідник вільного self-hosted програмного забезпечення для власних серверів awesome-selfhosted — це структурований каталог вільних (free software) мережевих сервісів і веб-застосунків, які можна розгорнути на власному сервері замість сторонніх saas-платформ. репозиторій містить понад 90 тематичних категорій — від аналітики, автоматизації та genai до медіа-стрімінгу, пошти, вікі, парольних менеджерів, vpn і інструментів розробки — із зазначенням ліцензій, технологічного стеку (docker, go, python, node.js, rust тощо) та попереджень про анти-фічі. інші куровані каталоги та довідники self-hosted пз  markdown self-hosted awesome-list free-software privacy open-source homelab docker catalog" data-lang="" data-category="Інші" data-cat-key="other">
+  <div class="card-head">
+    <h2 class="card-title">awesome-selfhosted/awesome-selfhosted</h2>
+    
+  </div>
+  <p class="card-headline">Найбільший курований довідник вільного self-hosted програмного забезпечення для власних серверів</p>
+  <p class="card-overview">awesome-selfhosted — це структурований каталог вільних (Free Software) мережевих сервісів і веб-застосунків, які можна розгорнути на власному сервері замість сторонніх SaaS-платформ. Репозиторій містить понад 90 тематичних категорій — від аналітики, автоматизації та GenAI до медіа-стрімінгу, пошти, вікі, парольних менеджерів, VPN і інструментів розробки — із зазначенням ліцензій, технологічного стеку (Docker, Go, Python, Node.js, Rust тощо) та попереджень про анти-фічі.</p>
+  <div class="tag-list">
+    <span class="badge badge-cat">Інші</span>
+    <span class="tag">self-hosted</span><span class="tag">awesome-list</span><span class="tag">free-software</span><span class="tag">privacy</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 346 698</span>
+    <span>Функцій: 3</span>
+    <span>16 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/systran-faster-whisper/index.html" data-search="systran/faster-whisper швидка реалізація розпізнавання мовлення openai whisper на рушії ctranslate2 з 8-бітною квантизацією faster-whisper — це переписана реалізація моделей whisper та distil-whisper на базі швидкого c++-рушія інференсу ctranslate2. бібліотека працює до 4 разів швидше за оригінальний openai/whisper за тієї самої точності, споживає суттєво менше пам&#39;яті завдяки квантизації int8/fp16 на cpu та gpu, декодує аудіо через pyav без потреби у системному ffmpeg, підтримує пакетний інференс (batchedinferencepipeline), пословні таймкоди та фільтрацію тиші через silero vad. інші розпізнавання мовлення (stt) та прискорений інференс python python ctranslate2 onnx runtime docker python whisper ctranslate2 speech-to-text quantization silero-vad onnxruntime pyav cuda" data-lang="Python" data-category="Інші" data-cat-key="other">
+  <div class="card-head">
+    <h2 class="card-title">SYSTRAN/faster-whisper</h2>
+    <span class="badge badge-sky">Python</span>
+  </div>
+  <p class="card-headline">Швидка реалізація розпізнавання мовлення OpenAI Whisper на рушії CTranslate2 з 8-бітною квантизацією</p>
+  <p class="card-overview">faster-whisper — це переписана реалізація моделей Whisper та Distil-Whisper на базі швидкого C++-рушія інференсу CTranslate2. Бібліотека працює до 4 разів швидше за оригінальний openai/whisper за тієї самої точності, споживає суттєво менше пам&#39;яті завдяки квантизації INT8/FP16 на CPU та GPU, декодує аудіо через PyAV без потреби у системному FFmpeg, підтримує пакетний інференс (BatchedInferencePipeline), пословні таймкоди та фільтрацію тиші через Silero VAD.</p>
+  <div class="tag-list">
+    <span class="badge badge-cat">Інші</span>
+    <span class="tag">python</span><span class="tag">whisper</span><span class="tag">ctranslate2</span><span class="tag">speech-to-text</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 27 554</span>
+    <span>Функцій: 4</span>
+    <span>16 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/gitroomhq-postiz-app/index.html" data-search="gitroomhq/postiz-app агентна open-source платформа планування, автоматизації та аналітики контенту для соціальних мереж postiz — це self-hosted та хмарна (postiz cloud) платформа керування соціальними мережами на базі next.js, nestjs, prisma (postgresql), redis і temporal. вона поєднує крос-постинг і календар публікацій для 14+ платформ (instagram, youtube, tiktok, linkedin, x, reddit, threads, bluesky, mastodon, discord, slack тощо), ai copilot та smart agent на базі mastra й langgraph, вбудований mcp-інтерфейс, ai-кліпінг і генерацію відео/зображень, командну співпрацю, аналітику, public api з node.js sdk та інтеграції з n8n і make.com. ai агенти агентна автоматизація контенту та соціальних мереж typescript typescript node.js next.js nestjs react prisma typescript nextjs nestjs prisma temporal mcp mastra langgraph social-media automation" data-lang="TypeScript" data-category="AI агенти" data-cat-key="ai-agents">
+  <div class="card-head">
+    <h2 class="card-title">gitroomhq/postiz-app</h2>
+    <span class="badge badge-sky">TypeScript</span>
+  </div>
+  <p class="card-headline">Агентна open-source платформа планування, автоматизації та аналітики контенту для соціальних мереж</p>
+  <p class="card-overview">Postiz — це self-hosted та хмарна (Postiz Cloud) платформа керування соціальними мережами на базі Next.js, NestJS, Prisma (PostgreSQL), Redis і Temporal. Вона поєднує крос-постинг і календар публікацій для 14+ платформ (Instagram, YouTube, TikTok, LinkedIn, X, Reddit, Threads, Bluesky, Mastodon, Discord, Slack тощо), AI Copilot та Smart Agent на базі Mastra й LangGraph, вбудований MCP-інтерфейс, AI-кліпінг і генерацію відео/зображень, командну співпрацю, аналітику, Public API з Node.js SDK та інтеграції з n8n і Make.com.</p>
+  <div class="tag-list">
+    <span class="badge badge-cat">AI агенти</span>
+    <span class="tag">typescript</span><span class="tag">nextjs</span><span class="tag">nestjs</span><span class="tag">prisma</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 43 868</span>
+    <span>Функцій: 5</span>
+    <span>16 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/nousresearch-hermes-agent/index.html" data-search="nousresearch/hermes-agent самооновлений ai-агент від nous research із замкненим циклом навчання, навичками, пам&#39;яттю та шлюзом месенджерів hermes agent — це універсальний автономний ai-агент на python і typescript, який створює та вдосконалює скіли з власного досвіду, веде довготривалу пам&#39;ять із пошуком fts5 по минулих сесіях і підтримує діалектичне моделювання користувача (honcho). агент працює з будь-якими llm-провайдерами (nous portal, openrouter, openai, anthropic тощо), доступний через термінальний tui, веб-інтерфейс, десктопний застосунок та єдиний шлюз месенджерів (telegram, discord, slack, whatsapp, signal), а також підтримує cron-автоматизації, делегування сабагентам і виконання коду в локальному, docker, ssh, modal, daytona або vercel sandbox середовищі. ai агенти автономні самонавчальні ai-агенти та платформи python python node.js typescript react docker python ai-agent skills memory fts5 mcp cron tui messaging-gateway sandbox" data-lang="Python" data-category="AI агенти" data-cat-key="ai-agents">
+  <div class="card-head">
+    <h2 class="card-title">NousResearch/hermes-agent</h2>
+    <span class="badge badge-sky">Python</span>
+  </div>
+  <p class="card-headline">Самооновлений AI-агент від Nous Research із замкненим циклом навчання, навичками, пам&#39;яттю та шлюзом месенджерів</p>
+  <p class="card-overview">Hermes Agent — це універсальний автономний AI-агент на Python і TypeScript, який створює та вдосконалює скіли з власного досвіду, веде довготривалу пам&#39;ять із пошуком FTS5 по минулих сесіях і підтримує діалектичне моделювання користувача (Honcho). Агент працює з будь-якими LLM-провайдерами (Nous Portal, OpenRouter, OpenAI, Anthropic тощо), доступний через термінальний TUI, веб-інтерфейс, десктопний застосунок та єдиний шлюз месенджерів (Telegram, Discord, Slack, WhatsApp, Signal), а також підтримує cron-автоматизації, делегування сабагентам і виконання коду в локальному, Docker, SSH, Modal, Daytona або Vercel Sandbox середовищі.</p>
+  <div class="tag-list">
+    <span class="badge badge-cat">AI агенти</span>
+    <span class="tag">python</span><span class="tag">ai-agent</span><span class="tag">skills</span><span class="tag">memory</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 273 299</span>
+    <span>Функцій: 5</span>
+    <span>16 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/alexsjones-llmfit/index.html" data-search="alexsjones/llmfit rust-інструмент для підбору, оцінки сумісності та планування запуску локальних llm під конкретне залізо llmfit автоматично визначає параметри cpu, системної пам&#39;яті та gpu (через nvidia-smi, rocm-smi, apple silicon unified memory, intel arc і sysfs), після чого розраховує сумісність, оптимальну квантизацію (gguf/mlx), очікувану швидкість генерації (tok/s) та оцінку якості для сотень моделей. проєкт поєднує інтерактивний tui, класичний cli з json-виводом, rest api і веб-інтерфейс, настільний застосунок на tauri, режим планування кластера (включно з kubernetes і ray), реальний бенчмаркінг через ollama/llama.cpp, mcp-сервер і скіл для ai-агентів. ai агенти інструменти підбору та запуску локальних llm rust rust react tauri python docker nix rust llm gguf mlx hardware-detection quantization tui tauri mcp kubernetes" data-lang="Rust" data-category="AI агенти" data-cat-key="ai-agents">
+  <div class="card-head">
+    <h2 class="card-title">AlexsJones/llmfit</h2>
+    <span class="badge badge-sky">Rust</span>
+  </div>
+  <p class="card-headline">Rust-інструмент для підбору, оцінки сумісності та планування запуску локальних LLM під конкретне залізо</p>
+  <p class="card-overview">llmfit автоматично визначає параметри CPU, системної пам&#39;яті та GPU (через nvidia-smi, rocm-smi, Apple Silicon Unified Memory, Intel Arc і sysfs), після чого розраховує сумісність, оптимальну квантизацію (GGUF/MLX), очікувану швидкість генерації (tok/s) та оцінку якості для сотень моделей. Проєкт поєднує інтерактивний TUI, класичний CLI з JSON-виводом, REST API і веб-інтерфейс, настільний застосунок на Tauri, режим планування кластера (включно з Kubernetes і Ray), реальний бенчмаркінг через Ollama/llama.cpp, MCP-сервер і скіл для AI-агентів.</p>
+  <div class="tag-list">
+    <span class="badge badge-cat">AI агенти</span>
+    <span class="tag">rust</span><span class="tag">llm</span><span class="tag">gguf</span><span class="tag">mlx</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 41 215</span>
+    <span>Функцій: 6</span>
+    <span>16 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/doorlessai-explainer-video/index.html" data-search="doorlessai/explainer-video детермінований three.js / webgl / canvas рушій і agent skill для створення 1080p explainer-відео та 3d-презентацій у 132 стилях топових youtube-каналів (vox, kurzgesagt, fern, 3blue1brown, lemmino) із нульовими витратами на відео-api explainer video поєднує 132 арт-режисовані шаблони у 8 колекціях (`16:9` і `9:16`), локальний браузерний рендеринг через playwright/chromium, автоматичну перевірку верстки `readcheck`, синтез озвучення (`edge-tts`) із процедурним foley-звуком та зведенням у ffmpeg. проєкт постачається як agent skill, mcp-сервер і студія для claude code, openai codex, google antigravity та cursor. відео програмна генерація 3d/canvas explainer-відео та agent skill html javascript (esm) three.js &amp; webgl / glsl shaders html5 canvas &amp; css3 playwright core (headless chromium) python (edge-tts, аудіосинтез) ffmpeg mcp (model context protocol) agent skills (skill.md) explainer-video threejs webgl canvas playwright ffmpeg edge-tts agent-skills mcp motion-graphics youtube-automation" data-lang="HTML" data-category="Відео" data-cat-key="video">
+  <div class="card-head">
+    <h2 class="card-title">doorlessai/explainer-video</h2>
+    <span class="badge badge-sky">HTML</span>
+  </div>
+  <p class="card-headline">Детермінований Three.js / WebGL / Canvas рушій і Agent Skill для створення 1080p explainer-відео та 3D-презентацій у 132 стилях топових YouTube-каналів (Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO) із нульовими витратами на відео-API</p>
+  <p class="card-overview">Explainer Video поєднує 132 арт-режисовані шаблони у 8 колекціях (`16:9` і `9:16`), локальний браузерний рендеринг через Playwright/Chromium, автоматичну перевірку верстки `readcheck`, синтез озвучення (`edge-tts`) із процедурним Foley-звуком та зведенням у FFmpeg. Проєкт постачається як Agent Skill, MCP-сервер і студія для Claude Code, OpenAI Codex, Google Antigravity та Cursor.</p>
+  <div class="tag-list">
+    <span class="badge badge-cat">Відео</span>
+    <span class="tag">explainer-video</span><span class="tag">threejs</span><span class="tag">webgl</span><span class="tag">canvas</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 2 194</span>
+    <span>Функцій: 6</span>
+    <span>16 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/magnitudedev-magnitude/index.html" data-search="magnitudedev/magnitude open-source rust-рушій локального інференсу великих moe-моделей із розподілом ваг між gpu vram, ram і nvme ssd, автокомпільованими ядрами, спекулятивним декодуванням та підключенням в один клік до coding-агентів magnitude дозволяє запускати великі розріджені moe-моделі gguf із hugging face на звичайних mac і пк (apple silicon, nvidia, amd, intel або лише cpu), тримаючи спільні шари й гарячі експерти у vram, наступний рівень у ram та решту на nvme ssd із передбаченням і передзавантаженням без зношування флеш-пам&#39;яті. рушій автоматично профілює залізо, компілює кастомні ядра seismic під конкретну модель і чип, підтримує спільний prefix-кеш для паралельних агентів і в один клік підключає pi, opencode, hermes, openclaw, codex, claude code, oh my pi та cline. ai агенти локальний інференс-рушій llm/moe (gpu/ram/ssd) та конектори ai-агентів rust rust (1.91.1) typescript bun &amp; node.js 24 electron react &amp; vite effect gguf / ggml seismic kernels (metal / cuda / vulkan / cpu) speculative decoding openapi / turborepo docker inference-engine rust moe gguf local-llm speculative-decoding apple-silicon cuda vulkan ai-agents electron" data-lang="Rust" data-category="AI агенти" data-cat-key="ai-agents">
+  <div class="card-head">
+    <h2 class="card-title">magnitudedev/magnitude</h2>
+    <span class="badge badge-sky">Rust</span>
+  </div>
+  <p class="card-headline">Open-source Rust-рушій локального інференсу великих MoE-моделей із розподілом ваг між GPU VRAM, RAM і NVMe SSD, автокомпільованими ядрами, спекулятивним декодуванням та підключенням в один клік до coding-агентів</p>
+  <p class="card-overview">Magnitude дозволяє запускати великі розріджені MoE-моделі GGUF із Hugging Face на звичайних Mac і ПК (Apple Silicon, NVIDIA, AMD, Intel або лише CPU), тримаючи спільні шари й гарячі експерти у VRAM, наступний рівень у RAM та решту на NVMe SSD із передбаченням і передзавантаженням без зношування флеш-пам&#39;яті. Рушій автоматично профілює залізо, компілює кастомні ядра Seismic під конкретну модель і чип, підтримує спільний prefix-кеш для паралельних агентів і в один клік підключає Pi, OpenCode, Hermes, OpenClaw, Codex, Claude Code, Oh My Pi та Cline.</p>
+  <div class="tag-list">
+    <span class="badge badge-cat">AI агенти</span>
+    <span class="tag">inference-engine</span><span class="tag">rust</span><span class="tag">moe</span><span class="tag">gguf</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 20 790</span>
+    <span>Функцій: 6</span>
+    <span>16 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/mksglu-context-mode/index.html" data-search="mksglu/context-mode безкоштовний локальний mcp-плагін, хуки й пісочниця для 11 ai coding-агентів із sqlite fts5 пошуком та відновленням сесій, що скорочує обсяг виводу інструментів у контекстному вікні на 99.4% context mode перехоплює великі виводи команд, читання файлів і веб-запитів через хуки `pretooluse` / `posttooluse`, виконує скрипти в локальній пісочниці (code mode) та зберігає повні результати в локальній базі `~/.context-mode/&lt;проєкт&gt;/context.db` на базі вбудованого `node:sqlite` з подвійним fts5-індексом. агент отримує лише компактний результат або релевантні фрагменти через `ctx_search`, а після стиснення контексту миттєво відновлює стан сесії через `ctx_resume` — без телеметрії та повністю офлайн після встановлення. ai агенти оптимізація контекстного вікна, пісочниця та mcp для coding-агентів javascript javascript / typescript (esm) node.js (&gt;=24.15.0) node:sqlite (sqlite fts5, wal) mcp (@modelcontextprotocol/sdk) bm25 + reciprocal rank fusion esbuild zod htmlparser2 @clack/prompts context-window mcp sqlite-fts5 sandbox code-mode hooks claude-code codex zero-telemetry nodejs" data-lang="JavaScript" data-category="AI агенти" data-cat-key="ai-agents">
+  <div class="card-head">
+    <h2 class="card-title">mksglu/context-mode</h2>
+    <span class="badge badge-sky">JavaScript</span>
+  </div>
+  <p class="card-headline">Безкоштовний локальний MCP-плагін, хуки й пісочниця для 11 AI coding-агентів із SQLite FTS5 пошуком та відновленням сесій, що скорочує обсяг виводу інструментів у контекстному вікні на 99.4%</p>
+  <p class="card-overview">Context Mode перехоплює великі виводи команд, читання файлів і веб-запитів через хуки `PreToolUse` / `PostToolUse`, виконує скрипти в локальній пісочниці (Code Mode) та зберігає повні результати в локальній базі `~/.context-mode/&lt;проєкт&gt;/context.db` на базі вбудованого `node:sqlite` з подвійним FTS5-індексом. Агент отримує лише компактний результат або релевантні фрагменти через `ctx_search`, а після стиснення контексту миттєво відновлює стан сесії через `ctx_resume` — без телеметрії та повністю офлайн після встановлення.</p>
+  <div class="tag-list">
+    <span class="badge badge-cat">AI агенти</span>
+    <span class="tag">context-window</span><span class="tag">mcp</span><span class="tag">sqlite-fts5</span><span class="tag">sandbox</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 41 486</span>
+    <span>Функцій: 6</span>
+    <span>16 груд. 2026 р.</span>
+  </div>
+</a>
+      <a class="repo-card" href="repos/fei-craft-ds-bot/index.html" data-search="fei-craft/ds-bot команда довгоживучих ai-ботів поверх deepseek harness (плагін dsh і десктопний electron-застосунок) із головним ботом chief, груповими чатами, локальними агентами, ізольованим браузером, computer use, e2e-мобільним/веб-доступом, im-мостами та локальним api/mcp ds bot перетворює deepseek harness (dsh) на мультиагентну команду довгоживучих ботів із безперервними діалогами, довгостроковою пам&#39;яттю, груповими чатами та режимом цілей (`/goal`), де кожен бот зберігає власний профіль, робочу теку й права доступу. проєкт доступний як автономний electron-застосунок (windows, macos, linux із вбудованим dsh і входом через chatgpt або api-ключі), як плагін для dsh desktop/web і як docker-сервіс, доповнений e2e-шифрованим мобільним/веб-клієнтом (noise ik) та суворою моделлю безпеки плагінів і секретів. ai агенти мультиагентна команда ботів для deepseek harness javascript javascript (esm) typescript node.js (&gt;=22.19) electron 44 react 19 vite 8 &amp; esbuild deepseek harness (dsh) &amp; cordis mcp (model context protocol) expo / react native (mobile &amp; web remote) noise ik / x25519 / aes-256-gcm (e2ee) sqlite fts docker multi-agent deepseek-harness electron group-chat mcp computer-use browser-automation e2ee mobile docker javascript" data-lang="JavaScript" data-category="AI агенти" data-cat-key="ai-agents">
+  <div class="card-head">
+    <h2 class="card-title">Fei-Craft/DS-Bot</h2>
+    <span class="badge badge-sky">JavaScript</span>
+  </div>
+  <p class="card-headline">Команда довгоживучих AI-ботів поверх DeepSeek Harness (плагін DSH і десктопний Electron-застосунок) із головним ботом Chief, груповими чатами, локальними агентами, ізольованим браузером, computer use, E2E-мобільним/веб-доступом, IM-мостами та локальним API/MCP</p>
+  <p class="card-overview">DS Bot перетворює DeepSeek Harness (DSH) на мультиагентну команду довгоживучих ботів із безперервними діалогами, довгостроковою пам&#39;яттю, груповими чатами та режимом цілей (`/goal`), де кожен бот зберігає власний профіль, робочу теку й права доступу. Проєкт доступний як автономний Electron-застосунок (Windows, macOS, Linux із вбудованим DSH і входом через ChatGPT або API-ключі), як плагін для DSH Desktop/Web і як Docker-сервіс, доповнений E2E-шифрованим мобільним/веб-клієнтом (Noise IK) та суворою моделлю безпеки плагінів і секретів.</p>
+  <div class="tag-list">
+    <span class="badge badge-cat">AI агенти</span>
+    <span class="tag">multi-agent</span><span class="tag">deepseek-harness</span><span class="tag">electron</span><span class="tag">group-chat</span>
+  </div>
+  <div class="card-foot">
+    <span>★ 10 535</span>
+    <span>Функцій: 6</span>
+    <span>16 груд. 2026 р.</span>
+  </div>
+</a>
       <a class="repo-card" href="repos/nandhakishorm-laya/index.html" data-search="nandhakishorm/laya локальний неавторегресійний system 1 рушій прийняття рішень (embedding space) для ai-агентів: типізовані `choice`, `score` та `noul` за один forward pass із каліброваними ймовірностями, конформними множинами, `abstain`/`route` і підтримкою тексту, зображень, аудіо й відео laya поєднує швидкі modernbert-енкодери (`laya`, `laya-multilingual` на 100+ мовах, `laya-typed-decisions`) і фізико-орієнтований рушій `vegaml` (`laya.agent(vegaml=true)` до 73 728 токенів, зображень, аудіо та відео з безградієнтним `fit`/`calibrate`). розумний `router` обирає оптимальний чекпоїнт на кожен запит, а екосистема включає http-сервіс на fastapi, mcp-сервер, інтеграції з агентними фреймворками й нативні onnx sdk на rust, typescript, go, java, c++ та .net. ai агенти system 1 рушій типізованих рішень і маршрутизації для ai-агентів python python pytorch hugging face transformers modernbert vegaml onnx / onnx runtime tilelang (gpu kernels) fastapi &amp; uvicorn mcp (model context protocol) pydantic &amp; cryptography (ed25519) rust / typescript / go / java / c++ / .net sdks docker &amp; nix decision-engine system-1 routing calibration conformal-prediction modernbert vegaml multimodal onnx mcp python pytorch" data-lang="Python" data-category="AI агенти" data-cat-key="ai-agents">
   <div class="card-head">
     <h2 class="card-title">NandhaKishorM/laya</h2>

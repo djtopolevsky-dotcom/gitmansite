@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>drumih/turbo-fieldfare — опис функцій і архітектури</title>
+  <meta name="description" content="Спеціалізований Swift + Metal 4 рантайм для запуску Gemma 4 26B-A4B у ~2 ГБ RAM на будь-якому MacBook серії M" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="drumih/turbo-fieldfare — опис функцій і архітектури" />
+  <meta property="og:description" content="Спеціалізований Swift + Metal 4 рантайм для запуску Gemma 4 26B-A4B у ~2 ГБ RAM на будь-якому MacBook серії M" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/drumih-turbo-fieldfare/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/drumih-turbo-fieldfare/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="drumih/turbo-fieldfare — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Спеціалізований Swift + Metal 4 рантайм для запуску Gemma 4 26B-A4B у ~2 ГБ RAM на будь-якому MacBook серії M" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="other">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Інші</span><span class="eyebrow" style="margin:0">Локальний LLM-інференс на Apple Silicon (Swift + Metal)</span></div>
+      <h1>drumih/turbo-fieldfare</h1>
+      <p class="lead">Спеціалізований Swift + Metal 4 рантайм для запуску Gemma 4 26B-A4B у ~2 ГБ RAM на будь-якому MacBook серії M</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Gemma 4 26B-A4B inference in ~2 GB of RAM on any M-series MacBook</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Swift</span>
+        <span class="badge">Ліцензія: Apache-2.0</span>
+        <span class="badge">★ 7 502</span>
+        <span class="badge">Гілка: main @ f24e598</span>
+        <span class="badge">Проаналізовано: 16 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/drumih/turbo-fieldfare" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (4)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (8)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>TurboFieldfare дозволяє запускати мультимодальну MoE-модель Gemma 4 26B-A4B IT (26 млрд параметрів, ~3.88 млрд активних на токен) навіть на базових Mac з 8 ГБ оперативної пам&#39;яті. Замість завантаження всіх 14.3 ГБ ваг у RAM рушій тримає в пам&#39;яті лише спільне ядро (1.35 ГБ) і FP16 KV-кеш, а потрібні експерти підвантажує потоково з SSD через pread та Metal-ядра. Проєкт не є обгорткою над MLX чи llama.cpp: це власний стек на Swift 6.2 і Metal 4 із нативним Mac-застосунком, CLI, OpenAI-сумісним локальним сервером і потоковим перепакувальником моделі `.gturbo`.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Власники Mac з Apple Silicon (зокрема базових моделей з 8 ГБ RAM), які хочуть запускати великі MoE-моделі локально</li>
+            <li>Інженери GPU-обчислень і Metal, що вивчають квантовані ядра, ф&#39;юзинг та SSD-стрімінг експертів</li>
+            <li>Розробники локальних AI-застосунків, яким потрібен OpenAI-сумісний Chat Completions сервер на macOS</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#swift</span><span class="tag">#metal</span><span class="tag">#apple-silicon</span><span class="tag">#gemma4</span><span class="tag">#moe</span><span class="tag">#llm-inference</span><span class="tag">#on-device-ai</span><span class="tag">#ssd-streaming</span><span class="tag">#macos</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Потоковий SSD-стрімінг MoE-експертів у бюджеті ~2 ГБ RAM</h3>
+              </div>
+              <p>Утримує в пам&#39;яті лише спільне ядро (~1.35 ГБ) та KV-кеш, а маршрутизованих 4-бітних експертів дочитує з диска на вимогу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Сховище моделі формату .gturbo розділяє резидентний індекс (ResidentBuffer.swift, ResidentIndex.swift) і упакованих експертів (PackedExpertsLayout.swift). Під час генерації токена ExpertStreamer.swift / PreadExpertStreamer.swift та NextLayerExpertPrefetcher.swift підвантажують лише активних експертів наступного шару з SSD із використанням підказок ядра macOS (RDAdvice.swift).</div>
+              <ul class="clean-list">
+                <li>5.5–6.8 tok/s на 8 ГБ M2 MacBook Air (із увімкненим prefetch) та 35.3–39.2 tok/s на M5 Pro</li>
+                <li>103 задокументовані експерименти оптимізації I/O, кешу й ядер у docs/experiments/EXPERIMENT_INVENTORY.md</li>
+                <li>Підтримка 4-бітних ваг (MLX affine group 64) та 8-бітного роутера</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Infrastructure/Streaming/ExpertStreamer.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Infrastructure/Streaming/ExpertStreamer.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Infrastructure/Streaming/PreadExpertStreamer.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Infrastructure/Streaming/PreadExpertStreamer.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Infrastructure/Streaming/RDAdvice.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Infrastructure/Streaming/RDAdvice.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Infrastructure/ModelIO/ResidentBuffer.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Infrastructure/ModelIO/ResidentBuffer.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Infrastructure/ModelIO/PackedExpertsLayout.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Infrastructure/ModelIO/PackedExpertsLayout.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Runtime/Inference/NextLayerExpertPrefetcher.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Runtime/Inference/NextLayerExpertPrefetcher.swift</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Власні Metal 4 ядра, ф&#39;юзинг та підтримка зображень (Vision Tower)</h3>
+              </div>
+              <p>Реалізує спеціалізовані Metal-шейдери для префілу, декодування INT4/INT8, уваги, RMSNorm/RoPE і мультимодального аналізу зображень.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Низькорівневі шейдери в Sources/TurboFieldfare/Metal/ (prefill.metal, moe.metal, attention.metal, dequant_int4.metal, fused.metal, tensorops.metal, vision.metal) керуються Swift-обгортками з Sources/TurboFieldfare/Kernels/. Підсистема зору (Runtime/Vision/) попередньо масштабує зображення (Gemma4ImagePreprocessor.swift) і запускає окремий компаньйонний пакет ваг gemma4.vision.gturbo на Mac з M2+.</div>
+              <ul class="clean-list">
+                <li>Ф&#39;юзинг пост-уваги, епілогів QKV та LM-head ланцюга для зменшення кількості проходів пам&#39;яті</li>
+                <li>Мультимодальний префіл із контролем бюджету візуальних токенів (VisionImageTokenBudget.swift)</li>
+                <li>Чистий запуск без зовнішніх бібліотек на кшталт MLX або llama.cpp</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Infrastructure/Metal/MetalContext.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Infrastructure/Metal/MetalContext.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Metal/MoE/moe.metal" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Metal/MoE/moe.metal</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Metal/Quant/dequant_int4.metal" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Metal/Quant/dequant_int4.metal</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Metal/Fusions/fused.metal" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Metal/Fusions/fused.metal</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Metal/Vision/vision.metal" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Metal/Vision/vision.metal</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Kernels/MoE/MoE.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Kernels/MoE/MoE.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Runtime/Vision/VisionRuntime.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Runtime/Vision/VisionRuntime.swift</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Потоковий інсталятор `.gturbo` без дублювання 15 ГБ на диску</h3>
+              </div>
+              <p>Завантажує потрібні діапазони байтів із Hugging Face та одразу перепаковує їх у формат `.gturbo` з SHA-256 перевіркою.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Утиліта TurboFieldfareRepack (Sources/TurboFieldfareRepack/Command/main.swift, GTurboEncoders.swift, GTurboLayoutValidator.swift) робить HTTP range-запити до зафіксованої ревізії моделі й формує структуру .gturbo на льоту, уникаючи зберігання двох копій моделі. Цілісність підтверджується через Sha256Verifier.swift і VerifiedInstallReceipt.swift.</div>
+              <ul class="clean-list">
+                <li>Підсумковий розмір текстової моделі — ~14.3 ГБ, опціонального пакета зображень — ~1.1 ГБ</li>
+                <li>Можливість повторного використання вже встановленої директорії .gturbo</li>
+                <li>Автоматична перевірка маніфесту та контрольних сум перед допуском до інференсу</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareRepack/Command/main.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareRepack/Command/main.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareRepack/Core/Format/GTurboEncoders.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareRepack/Core/Format/GTurboEncoders.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareRepack/Core/Format/GTurboLayoutValidator.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareRepack/Core/Format/GTurboLayoutValidator.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareFormat/GTurboFormatV1.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareFormat/GTurboFormatV1.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Infrastructure/ModelIO/Sha256Verifier.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Infrastructure/ModelIO/Sha256Verifier.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Infrastructure/ModelIO/VerifiedInstallReceipt.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Infrastructure/ModelIO/VerifiedInstallReceipt.swift</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Нативний Mac-застосунок, CLI та OpenAI-сумісний сервер</h3>
+              </div>
+              <p>Пропонує повноцінний SwiftUI-клієнт із ізольованим сервісом декодування, консольний чат та локальний HTTP-сервер із tool calling.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> TurboFieldfareMacApp.swift надає чат з історією, рендерингом LaTeX, контролем параметрів семплінгу, KV-кешу та телеметрією в реальному часі, спілкуючись через Unix-сокет (DecodeUnixSocket.swift) із фоновим процесом TurboFieldfareDecodeService. Для автоматизації передбачені TurboFieldfareCLI та локальний HTTP-сервер TurboFieldfareServer (HTTPServer.swift) з підтримкою OpenAI Chat Completions і викликів функцій.</div>
+              <ul class="clean-list">
+                <li>Скрипт Scripts/build_app.sh збирає готовий бандл dist/TurboFieldfare.app без Apple Developer акаунта</li>
+                <li>Loopback-сервер підтримує оголошення function-tools і повертає tool calls клієнту</li>
+                <li>Налаштування температури, Top-K/Top-P, довжини контексту, слотів кешу експертів і prefetch</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareApp/Mac/App/TurboFieldfareMacApp.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareApp/Mac/App/TurboFieldfareMacApp.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareApp/Mac/App/RootView.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareApp/Mac/App/RootView.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareDecodeService/Entry.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareDecodeService/Entry.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareDecodeProtocol/DecodeUnixSocket.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareDecodeProtocol/DecodeUnixSocket.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareCLI/Command/main.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareCLI/Command/main.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareServer/Command/main.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareServer/Command/main.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareServer/Core/HTTPServer.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareServer/Core/HTTPServer.swift</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Swift Package (Package.swift) об&#39;єднує 6 продуктів: базову бібліотеку рушія TurboFieldfare, спільний формат TurboFieldfareFormat, потоковий інсталятор TurboFieldfareRepack, ізольований сервіс декодування TurboFieldfareDecodeService, нативний Mac-додаток TurboFieldfareMac, CLI та OpenAI-сервер.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareApp/Mac/App/TurboFieldfareMacApp.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareApp/Mac/App/TurboFieldfareMacApp.swift</a></td><td>Точка входу нативного SwiftUI-застосунку для macOS 26+</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareDecodeService/Entry.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareDecodeService/Entry.swift</a></td><td>Ізольований сервіс володіння моделлю та Metal-контекстом для Mac-додатка</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareCLI/Command/main.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareCLI/Command/main.swift</a></td><td>CLI-інтерфейс для інструкційного чату та raw completion</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareServer/Command/main.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareServer/Command/main.swift</a></td><td>Локальний OpenAI-сумісний Chat Completions сервер</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareRepack/Command/main.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareRepack/Command/main.swift</a></td><td>Потоковий завантажувач та верифікатор формату .gturbo</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Рантайм інференсу та токенізації</strong>
+              <p style="margin-top:6px">Управління циклом генерації, префілом, KV-кешем, семплером, мультимодальним рендерингом і парсингом tool calls</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Runtime/Generation/Generator.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Runtime/Generation/Generator.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Runtime/Inference/Model.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Runtime/Inference/Model.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Runtime/Inference/RealForwardRunner.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Runtime/Inference/RealForwardRunner.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Runtime/KVCache/KVCacheManager.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Runtime/KVCache/KVCacheManager.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Tokenization/Tokenizer.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Tokenization/Tokenizer.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Tokenization/GemmaToolCallParser.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Tokenization/GemmaToolCallParser.swift</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Metal-ядра та шейдери</strong>
+              <p style="margin-top:6px">GPGPU-реалізація MoE, деквантизації INT4/INT8, уваги, RoPE, RMSNorm, тензорних операцій та vision tower</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Infrastructure/Metal/MetalContext.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Infrastructure/Metal/MetalContext.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Kernels/Attention/Attention.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Kernels/Attention/Attention.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Kernels/Quant/DequantInt4GEMV.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Kernels/Quant/DequantInt4GEMV.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Kernels/TensorCore/MPPPrefillInt4QMM.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Kernels/TensorCore/MPPPrefillInt4QMM.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Metal/Prefill/prefill.metal" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Metal/Prefill/prefill.metal</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Потокове введення/виведення та формат .gturbo</strong>
+              <p style="margin-top:6px">Читання маніфестів, резидентних буферів, префетчинг і pread-стрімінг експертів із SSD</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Infrastructure/ModelIO/ManifestReader.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Infrastructure/ModelIO/ManifestReader.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Infrastructure/Streaming/PreadExpertStreamer.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Infrastructure/Streaming/PreadExpertStreamer.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareFormat/GTurboManifestV1.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareFormat/GTurboManifestV1.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareFormat/GTurboResidentIndexV1.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareFormat/GTurboResidentIndexV1.swift</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Клієнти та валідація</strong>
+              <p style="margin-top:6px">SwiftUI Mac App, IPC-протокол декодування, HTTP-сервер і набір референсних тестів точності</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareApp/Mac/App/RootView.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareApp/Mac/App/RootView.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareDecodeProtocol/DecodeProtocol.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareDecodeProtocol/DecodeProtocol.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareServer/Core/HTTPServer.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareServer/Core/HTTPServer.swift</a><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfareValidation/Support/Reference/Attention/Attention.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfareValidation/Support/Reference/Attention/Attention.swift</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. TurboFieldfareRepack потоково завантажує байтові діапазони з Hugging Face і формує валідовану директорію .gturbo (~14.3 ГБ).</li>
+            <li>2. Під час запуску Model.swift завантажує в RAM лише 1.35 ГБ спільного ядра (ResidentBuffer) та ініціалізує FP16 KV-кеш (KVCacheManager).</li>
+            <li>3. Токенізатор (Tokenizer.swift) і префіл-рушій (PrefillAttention / VisionRuntime) обробляють текстовий і візуальний вхід користувача.</li>
+            <li>4. На кожному шарі роутер визначає активних експертів, PreadExpertStreamer підвантажує їхні INT4-блоки з SSD, а Metal-ядра обчислюють логіти.</li>
+            <li>5. Sampler.swift та Detokenizer.swift повертають токени через Unix-сокет у Mac App, у термінал CLI або у відповідь OpenAI HTTP-сервера.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Package.swift" target="_blank" rel="noreferrer">Package.swift</a></td><td>Опис Swift-пакета, цільових таргетів (Mac App, CLI, Server, Repack, DecodeService) і залежностей</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Головна документація, архітектурний огляд, бенчмарки M2/M5 та інструкції запуску</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Runtime/Inference/Model.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Runtime/Inference/Model.swift</a></td><td>Основна модель інференсу Gemma 4 26B-A4B із розділенням резидентних ваг і стрімінгових експертів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Infrastructure/Streaming/PreadExpertStreamer.swift" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Infrastructure/Streaming/PreadExpertStreamer.swift</a></td><td>Потокове читання потрібних експертів із SSD через pread без перевищення ліміту пам&#39;яті</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Metal/MoE/moe.metal" target="_blank" rel="noreferrer">Sources/TurboFieldfare/Metal/MoE/moe.metal</a></td><td>Metal-ядра для маршрутизованих і спільних MoE-експертів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/docs/SYSTEM_DESIGN.md" target="_blank" rel="noreferrer">docs/SYSTEM_DESIGN.md</a></td><td>Детальний опис системного дизайну, бюджету пам&#39;яті та роботи vision tower</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/docs/BENCHMARKS.md" target="_blank" rel="noreferrer">docs/BENCHMARKS.md</a></td><td>Методика й результати замірів швидкості генерації на різних Mac</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Scripts/build_app.sh" target="_blank" rel="noreferrer">Scripts/build_app.sh</a></td><td>Скрипт збірки та підпису готового застосунку dist/TurboFieldfare.app</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Swift</span> <span class="badge badge-accent" style="margin:2px">Metal</span> <span class="badge badge-accent" style="margin:2px">SwiftUI</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Swift 6.2</code> <code>macOS 26+</code> <code>Metal 4</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>Swift Package Manager</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Hugging Face Hub</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: drumih/turbo-fieldfare (main @ f24e598)</span>
+      <span>Останній коміт: 24 лист. 2026 р. · Зібрано: 16 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

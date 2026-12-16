@@ -1,0 +1,327 @@
+{
+  "slug": "magnitudedev-magnitude",
+  "repo": {
+    "fullName": "magnitudedev/magnitude",
+    "owner": "magnitudedev",
+    "name": "magnitude",
+    "url": "https://github.com/magnitudedev/magnitude",
+    "homepage": "https://magnitude.dev",
+    "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "stars": 20790,
+    "topics": [],
+    "defaultBranch": "main",
+    "commit": "56b0ae285b10c710cef72d773b55c0ee74932c3e",
+    "pushedAt": "2026-12-16T04:39:50Z",
+    "analyzedAt": "2026-12-16T11:22:00.000Z"
+  },
+  "summary": {
+    "headline": "Open-source Rust-рушій локального інференсу великих MoE-моделей із розподілом ваг між GPU VRAM, RAM і NVMe SSD, автокомпільованими ядрами, спекулятивним декодуванням та підключенням в один клік до coding-агентів",
+    "overview": "Magnitude дозволяє запускати великі розріджені MoE-моделі GGUF із Hugging Face на звичайних Mac і ПК (Apple Silicon, NVIDIA, AMD, Intel або лише CPU), тримаючи спільні шари й гарячі експерти у VRAM, наступний рівень у RAM та решту на NVMe SSD із передбаченням і передзавантаженням без зношування флеш-пам'яті. Рушій автоматично профілює залізо, компілює кастомні ядра Seismic під конкретну модель і чип, підтримує спільний prefix-кеш для паралельних агентів і в один клік підключає Pi, OpenCode, Hermes, OpenClaw, Codex, Claude Code, Oh My Pi та Cline.",
+    "category": "AI агенти",
+    "subcategory": "Локальний інференс-рушій LLM/MoE (GPU/RAM/SSD) та конектори AI-агентів",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Розробники, які хочуть запускати великі open-weight MoE-моделі (Qwen, DeepSeek тощо) локально на Mac чи ПК без дорогого серверного GPU-кластера",
+      "Користувачі AI coding-агентів (Claude Code, Codex, OpenCode, Pi, Hermes, OpenClaw, Cline), яким потрібен швидкий приватний бекенд із гнучким KV-кешем і нульовою вартістю токенів",
+      "Інженери ML-інфраструктури, що досліджують багаторівневе стрімінг-розміщення MoE, спекулятивне декодування, CP-SAT планування і власні GPU/CPU-ядра на Rust"
+    ],
+    "tags": [
+      "inference-engine",
+      "rust",
+      "moe",
+      "gguf",
+      "local-llm",
+      "speculative-decoding",
+      "apple-silicon",
+      "cuda",
+      "vulkan",
+      "ai-agents",
+      "electron"
+    ]
+  },
+  "features": [
+    {
+      "name": "Багаторівневий MoE-інференс через GPU VRAM, RAM і NVMe SSD",
+      "summary": "Розподіл розріджених MoE-моделей (де активується ~5% експертів на токен) між відеопам'яттю, оперативною пам'яттю та прямим читанням із SSD без OS-свопу.",
+      "howItWorks": "Рушій аналізує архітектуру GGUF (`artifacts/src/gguf.rs`) і профілює доступні ресурси (`assessment.rs`, `cost-model`). Спільні шари й найчастіші експерти розміщуються у VRAM, другий ешелон — у системній RAM, а решта — на NVMe SSD через пряме некешоване read-only читання (нульовий знос флешу). На кожному токені рушій передбачає й заздалегідь підтягує потрібних експертів з SSD в RAM і VRAM.",
+      "files": [
+        "inference/engine/src/assessment.rs",
+        "inference/engine/artifacts/src/gguf.rs",
+        "inference/engine/cost-model/src/bank.rs",
+        "inference/engine/cost-model/src/expert_lines.rs",
+        "inference/engine/executor/src/assessment/assess.rs"
+      ],
+      "highlights": [
+        "Запуск моделей, що перевищують обсяг VRAM і навіть RAM, на звичайних ноутбуках і ПК",
+        "Пряме некешоване читання SSD (read-only, без зносу накопичувача й без системного свопу)",
+        "Автоматичне профілювання машини та рекомендації найкращих моделей перед завантаженням"
+      ]
+    },
+    {
+      "name": "Автокомпільовані ядра Seismic, спекулятивне декодування та власні бекенди",
+      "summary": "Замість універсальних повільних ядер Magnitude автоматично формує та компілює ядра під конкретну модель і ваш чип, поєднуючи їх зі спекулятивним декодуванням.",
+      "howItWorks": "Підсистема `inference/seismic` і `inference/service/kernel-formation` генерують і оптимізують ядра (Metal на Apple Silicon, CUDA/NVRTC, Vulkan, CPU) під час встановлення моделі. Підсистема `generation/` (`acceptance.rs`, `decode_pass_plan.rs`, `dflash.rs`, `draft_budget.rs`) підбирає оптимальний drafter для спекулятивного декодування, а `inference/solver/` вирішує задачі планування розміщення.",
+      "files": [
+        "inference/engine/kernels/kernels/attention.seismic",
+        "inference/seismic/api/src/contract.rs",
+        "inference/service/kernel-formation/src/forming.rs",
+        "inference/engine/generation/src/dflash.rs",
+        "inference/engine/generation/src/decode_pass_plan.rs",
+        "inference/solver/Cargo.toml"
+      ],
+      "highlights": [
+        "Апаратно-адаптивні ядра для Apple Silicon, NVIDIA CUDA, AMD/Intel (Vulkan) та CPU",
+        "Вбудоване спекулятивне декодування з автоматичним підбором drafter-моделі",
+        "Підтримка довільних GGUF-квантувань і fine-tunes з Hugging Face для підтримуваних сімейств"
+      ]
+    },
+    {
+      "name": "Спільний Prefix Cache та гнучка KV-пам'ять для паралельних агентів",
+      "summary": "Архітектура планувальника оптимізована під одночасну роботу кількох AI-агентів зі спільними системними промптами та динамічним стисненням неактивної KV-пам'яті.",
+      "howItWorks": "`inference/engine/scheduler/` реалізує політики планування, облік префіксного кешу (`prefix_cache.rs`) і перерозподіл KV-бюджетів між активними сесіями. Коли сесія простоює, обсяг KV-пам'яті динамічно зменшується, щоб комп'ютер залишався чутливим.",
+      "files": [
+        "inference/engine/scheduler/src/policy.rs",
+        "inference/engine/scheduler/src/prefix_cache.rs",
+        "inference/engine/scheduler/src/domain.rs",
+        "inference/engine/serving/src/engine.rs"
+      ],
+      "highlights": [
+        "Перевикористання KV-префіксів між паралельними запитами coding-агентів",
+        "Динамічне вивільнення KV-пам'яті при простої сесій",
+        "Асинхронний сервер інференсу з OpenAPI-контрактами й Anthropic/OpenAI-сумісними адаптерами"
+      ]
+    },
+    {
+      "name": "Підключення 8+ AI-агентів в один клік та OpenAI-сумісний API",
+      "summary": "Готові конектори автоматично прописують локальні моделі у Pi, OpenCode, Hermes, OpenClaw, Codex, Claude Code, Oh My Pi та Cline.",
+      "howItWorks": "`packages/harness-connections/src/connectors/` містить інтегратори для кожного агента, а `integrations/pi/` надає нативне розширення для Pi (команди, прогрес, онбординг, налаштування). Інші клієнти працюють через локальний OpenAI/Anthropic-сумісний API сервера інференсу (`inference/engine/serving/`).",
+      "files": [
+        "packages/harness-connections/src/connectors/claude-code.ts",
+        "packages/harness-connections/src/connectors/codex.ts",
+        "packages/harness-connections/src/connectors/hermes.ts",
+        "packages/harness-connections/src/connectors/openclaw.ts",
+        "packages/harness-connections/src/connectors/cline.ts",
+        "packages/harness-connections/src/connectors/oh-my-pi.ts",
+        "integrations/pi/extensions/magnitude.ts"
+      ],
+      "highlights": [
+        "Zero-config інтеграція з найпопулярнішими термінальними та IDE coding-агентами",
+        "Повна приватність: промпти, файли й моделі не залишають машину користувача",
+        "Нульова вартість токенів і робота без інтернету після завантаження моделі"
+      ]
+    },
+    {
+      "name": "Десктопний застосунок (Electron), веб-UI, CLI та Docker",
+      "summary": "Кросплатформні інсталятори для macOS, Windows і Linux, headless CLI-сервер, веб-інтерфейс чату та контейнерна збірка.",
+      "howItWorks": "`desktop/` на Electron + Vite обгортає клієнтський веб-інтерфейс (`web/src/app.tsx`) та керує фоновим Rust-сервісом інференсу через типізований RPC (`desktop-rpc.ts`). Headless CLI (`cli/src/index.ts`) і `packaging/docker/Dockerfile` дозволяють розгортати Magnitude на серверах і в контейнерах, а `packages/icn-protocol/` генерує клієнтські TypeScript-схеми з OpenAPI специфікації Rust-сервісу.",
+      "files": [
+        "desktop/src/main.ts",
+        "desktop/src/desktop-rpc.ts",
+        "web/src/app.tsx",
+        "web/src/components/chat.tsx",
+        "cli/src/index.ts",
+        "packages/icn/src/client.ts",
+        "packages/icn-protocol/src/generated/client.ts",
+        "packaging/docker/Dockerfile"
+      ],
+      "highlights": [
+        "Готові пакети `.dmg`, `.exe` (x64/ARM64), `.deb`, `.rpm`, `.pkg.tar.zst` та Docker",
+        "Єдиний типізований протокол `icn-protocol`, згенерований з OpenAPI Rust-сервера",
+        "Вбудований агентний стек `packages/agent` та `packages/providers` поверх Effect"
+      ]
+    },
+    {
+      "name": "Каталог моделей, апаратна матриця й типізована телеметрія/трасування",
+      "summary": "Кураторський каталог протестованих сімейств моделей, інструменти аудиту заліза та локальна панель трасування.",
+      "howItWorks": "`inference/catalog/models.json` і `models.lock.json` містять перевірені моделі та параметри планувальника (`planner_bundle.rs`), `assets/hardware/` фіксує факти й оптимізації на десятках реальних Mac/GPU-конфігурацій, а скрипти у `package.json` надають дашборд трасування (`packages/tracing`) і `evals` (`tbench`).",
+      "files": [
+        "inference/catalog/models.json",
+        "inference/catalog/planner_bundle.rs",
+        "inference/service/catalog-tool/src/main.rs",
+        "packages/icn/src/hardware/index.ts",
+        "packages/icn/src/hugging-face/index.ts",
+        "package.json"
+      ],
+      "highlights": [
+        "Оцінка сумісності та очікуваної швидкості під конкретний CPU/GPU/RAM/SSD",
+        "Пряме завантаження GGUF-артефактів із Hugging Face",
+        "Вбудовані бенчмарки, оцінювання `tbench` і локальний tracing-дашборд"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Дворівневий монорепозиторій (Bun + Turborepo + Rust Cargo workspace): нижній рівень (`inference/`) — високопродуктивний рушій інференсу на Rust із підсистемами GGUF-артефактів, апаратної оцінки, cost-моделі, автоформації ядер (`seismic`, `kernel-formation`), планувальника KV/префіксів, спекулятивного декодування та HTTP/OpenAPI-сервера (`magnitude-service-server`); верхній рівень — TypeScript-екосистема на Effect (`packages/icn`, `packages/icn-protocol`, `packages/agent`, `packages/harness-connections`, `cli/`, `web/`, `desktop/`), що надає клієнти, конектори до 8+ агентів, CLI та Electron-застосунок.",
+    "entryPoints": [
+      {
+        "path": "inference/service/server/src/main.rs",
+        "role": "Головний Rust-бінарник локального сервісу інференсу (`magnitude-service-server`)"
+      },
+      {
+        "path": "inference/engine/src/bin/magnitude-assess.rs",
+        "role": "Утиліта оцінки апаратних можливостей машини та підбору параметрів моделі"
+      },
+      {
+        "path": "cli/src/index.ts",
+        "role": "Точка входу CLI Magnitude (headless-режим, запуск моделей, конектори)"
+      },
+      {
+        "path": "desktop/src/main.ts",
+        "role": "Головний процес Electron-застосунку для macOS, Windows і Linux"
+      },
+      {
+        "path": "web/src/app.tsx",
+        "role": "Кореневий React-інтерфейс керування моделями, чатами й підключеннями"
+      }
+    ],
+    "components": [
+      {
+        "name": "Рушій інференсу та стрімінгу MoE (`inference/engine`)",
+        "role": "Реалізує парсинг GGUF, апаратний асесмент, cost-модель банків пам'яті, планування KV/prefix-кешу, спекулятивне декодування і виконання.",
+        "files": [
+          "inference/Cargo.toml",
+          "inference/engine/Cargo.toml",
+          "inference/engine/src/assessment.rs",
+          "inference/engine/artifacts/src/gguf.rs",
+          "inference/engine/cost-model/src/bank.rs",
+          "inference/engine/scheduler/src/prefix_cache.rs",
+          "inference/engine/generation/src/dflash.rs",
+          "inference/engine/serving/src/engine.rs"
+        ]
+      },
+      {
+        "name": "Ядра Seismic, формування ядер і солвер (`inference/seismic`, `kernel-formation`, `solver`)",
+        "role": "Компілюють спеціалізовані обчислювальні ядра під конкретний чип/модель та розв'язують задачі оптимального розміщення тензорів.",
+        "files": [
+          "inference/engine/kernels/kernels/attention.seismic",
+          "inference/seismic/api/src/contract.rs",
+          "inference/service/kernel-formation/src/forming.rs",
+          "inference/solver/Cargo.toml",
+          "inference/ggml/src/lib.rs"
+        ]
+      },
+      {
+        "name": "Сервер інференсу, OpenAPI-контракти й каталог моделей (`inference/service`, `catalog`)",
+        "role": "Підіймають HTTP API, експортують OpenAPI-схеми та керують lock-файлом моделей і пресетами планувальника.",
+        "files": [
+          "inference/service/server/src/main.rs",
+          "inference/service/api/src/bin/export-openapi.rs",
+          "inference/service/catalog-tool/src/main.rs",
+          "inference/catalog/models.json",
+          "inference/catalog/planner_bundle.rs"
+        ]
+      },
+      {
+        "name": "TypeScript SDK, протокол ICN і конектори агентів (`packages/`)",
+        "role": "Зв'язують клієнти з Rust-сервісом через автогенерований протокол і підключають Pi, OpenCode, Hermes, OpenClaw, Codex, Claude Code й Cline.",
+        "files": [
+          "packages/icn/src/client.ts",
+          "packages/icn/src/hardware/index.ts",
+          "packages/icn-protocol/src/generated/client.ts",
+          "packages/harness-connections/src/connectors/claude-code.ts",
+          "packages/harness-connections/src/connectors/codex.ts",
+          "packages/harness-connections/src/connectors/hermes.ts",
+          "integrations/pi/extensions/magnitude.ts"
+        ]
+      },
+      {
+        "name": "Клієнтські інтерфейси, CLI та контейнери (`desktop/`, `web/`, `cli/`, `packaging/`)",
+        "role": "Забезпечують десктопний застосунок Electron, веб-UI, термінальний CLI і Docker-образ.",
+        "files": [
+          "desktop/src/main.ts",
+          "desktop/src/desktop-rpc.ts",
+          "web/src/app.tsx",
+          "web/src/components/chat.tsx",
+          "cli/src/index.ts",
+          "packaging/docker/Dockerfile"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Апаратний профайлер (`assessment.rs`) вимірює доступні GPU VRAM, системну RAM та швидкість NVMe SSD і будує cost-модель розміщення шарів і експертів обраної GGUF-моделі.",
+      "Під час завантаження моделі підсистема `kernel-formation` / `seismic` компілює оптимізовані обчислювальні ядра під конкретну комбінацію моделі й чипа.",
+      "При генерації кожного токена планувальник (`scheduler`) використовує спільний prefix-кеш, визначає потрібних ~5% експертів MoE, заздалегідь підтягує їх з SSD/RAM у VRAM через пряме некешоване читання та прискорює видачу спекулятивним декодуванням.",
+      "Готові токени віддаються через локальний HTTP API (`inference/service/server`) у десктопний/веб-UI або напряму в підключені coding-агенти (Claude Code, Codex, OpenCode, Pi, Hermes, Cline) без виходу даних за межі комп'ютера."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Огляд архітектури GPU+RAM+SSD, інсталяції для macOS/Windows/Linux/Docker, сумісних агентів і FAQ"
+    },
+    {
+      "path": "package.json",
+      "role": "Кореневий маніфест Bun/Turborepo монорепозиторію з командами збірки, генерації `icn-protocol` і Rust-інференсу"
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "role": "Фіксація версії Rust-тулчейну (`1.91.1`) для збірки рушія інференсу"
+    },
+    {
+      "path": "inference/Cargo.toml",
+      "role": "Маніфест Rust workspace (рушій, ядра, сервер, солвер, каталог-інструменти)"
+    },
+    {
+      "path": "inference/service/server/src/main.rs",
+      "role": "Локальний сервер інференсу, що обслуговує моделі й надає OpenAI/Anthropic-сумісний API"
+    },
+    {
+      "path": "inference/engine/src/assessment.rs",
+      "role": "Оцінювач апаратного забезпечення та планування розміщення MoE-експертів по рівнях пам'яті"
+    },
+    {
+      "path": "inference/engine/scheduler/src/prefix_cache.rs",
+      "role": "Керування спільним prefix-кешем для одночасних сесій AI-агентів"
+    },
+    {
+      "path": "packages/icn/src/client.ts",
+      "role": "TypeScript-клієнт для взаємодії CLI та Desktop-застосунку з локальним рушієм інференсу"
+    },
+    {
+      "path": "desktop/src/main.ts",
+      "role": "Головний процес Electron-оболонки з інтеграцією нативного сервісу й автооновлень"
+    },
+    {
+      "path": "cli/src/index.ts",
+      "role": "Точка входу термінального CLI Magnitude"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Rust (1.91.1)",
+      "TypeScript",
+      "Bun & Node.js 24",
+      "Electron",
+      "React & Vite",
+      "Effect",
+      "GGUF / GGML",
+      "Seismic Kernels (Metal / CUDA / Vulkan / CPU)",
+      "Speculative Decoding",
+      "OpenAPI / Turborepo",
+      "Docker"
+    ],
+    "runtimes": [
+      "Rust 1.91.1",
+      "Bun 1.4.2",
+      "Node.js 24",
+      "Electron"
+    ],
+    "packageManagers": [
+      "Cargo",
+      "Bun"
+    ],
+    "services": [
+      "Hugging Face Hub (завантаження GGUF-моделей)",
+      "Локальні AI-агенти (Pi, OpenCode, Hermes, OpenClaw, Codex, Claude Code, Oh My Pi, Cline)",
+      "OpenTelemetry (опційне локальне трасування)"
+    ],
+    "envVars": [
+      {
+        "name": "MAGNITUDE_USE_LOCAL",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

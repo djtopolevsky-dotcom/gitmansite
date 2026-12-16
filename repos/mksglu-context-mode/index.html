@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mksglu/context-mode — опис функцій і архітектури</title>
+  <meta name="description" content="Безкоштовний локальний MCP-плагін, хуки й пісочниця для 11 AI coding-агентів із SQLite FTS5 пошуком та відновленням сесій, що скорочує обсяг виводу інструментів у контекстному вікні на 99.4%" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="mksglu/context-mode — опис функцій і архітектури" />
+  <meta property="og:description" content="Безкоштовний локальний MCP-плагін, хуки й пісочниця для 11 AI coding-агентів із SQLite FTS5 пошуком та відновленням сесій, що скорочує обсяг виводу інструментів у контекстному вікні на 99.4%" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/mksglu-context-mode/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/mksglu-context-mode/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="mksglu/context-mode — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Безкоштовний локальний MCP-плагін, хуки й пісочниця для 11 AI coding-агентів із SQLite FTS5 пошуком та відновленням сесій, що скорочує обсяг виводу інструментів у контекстному вікні на 99.4%" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Оптимізація контекстного вікна, пісочниця та MCP для coding-агентів</span></div>
+      <h1>mksglu/context-mode</h1>
+      <p class="lead">Безкоштовний локальний MCP-плагін, хуки й пісочниця для 11 AI coding-агентів із SQLite FTS5 пошуком та відновленням сесій, що скорочує обсяг виводу інструментів у контекстному вікні на 99.4%</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Free, local plugin that keeps tool output out of your agent&#39;s context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">JavaScript</span>
+        <span class="badge">Ліцензія: NOASSERTION</span>
+        <span class="badge">★ 41 486</span>
+        <span class="badge">Гілка: main @ b149b2a</span>
+        <span class="badge">Проаналізовано: 16 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/mksglu/context-mode" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://contextmode.ai" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Context Mode перехоплює великі виводи команд, читання файлів і веб-запитів через хуки `PreToolUse` / `PostToolUse`, виконує скрипти в локальній пісочниці (Code Mode) та зберігає повні результати в локальній базі `~/.context-mode/&lt;проєкт&gt;/context.db` на базі вбудованого `node:sqlite` з подвійним FTS5-індексом. Агент отримує лише компактний результат або релевантні фрагменти через `ctx_search`, а після стиснення контексту миттєво відновлює стан сесії через `ctx_resume` — без телеметрії та повністю офлайн після встановлення.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники, що працюють у довгих сесіях із Claude Code, Codex, Gemini CLI, OpenCode, Pi, Copilot CLI, Cursor/VS Code або ZCode й стикаються зі швидким переповненням контексту логами, тестами та великими файлами</li>
+            <li>Команди, яким потрібне локальне рішення з нульовою телеметрією для економії токенів і збереження пам&#39;яті проєкту без відправлення сирих виводів у хмарні сервіси</li>
+            <li>Інженери AI-інфраструктури, що проєктують MCP-інструменти, перехоплення хуків і механізми компакції стану агентів</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#context-window</span><span class="tag">#mcp</span><span class="tag">#sqlite-fts5</span><span class="tag">#sandbox</span><span class="tag">#code-mode</span><span class="tag">#hooks</span><span class="tag">#claude-code</span><span class="tag">#codex</span><span class="tag">#zero-telemetry</span><span class="tag">#nodejs</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Перехоплення великих виводів через хуки `PreToolUse` / `PostToolUse`</h3>
+              </div>
+              <p>Автоматичне перенаправлення об&#39;ємних `Read`, `WebFetch`, `curl`/`wget` і shell-дампів у пісочницю або локальний індекс замість прямого вкидання в контекст.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `PreToolUse` (`dispatch.ts`, `decide.ts`, `read-deny.ts`) перевіряє виклики за фіксованим порядком: список заборон, `WebFetch`, `curl`/`wget`, HTTP/білд-команди та повне читання файлів понад `OUTPUT_CAP` (16 384 Б), пропонуючи точний виклик `ctx_execute` або `ctx_index` + `ctx_search`. `PostToolUse` для результатів понад `REPLACE_TRIGGER_BYTES` (4 096 Б) індексує повний вивід і повертає лише релевантні чанки. При будь-якому збої хук fail-open повертає `exit 0` із записом у `hook-errors.log`.</div>
+              <ul class="clean-list">
+                <li>Затримка хука 7.5–12.3 мс; читання з діапазоном рядків пропускаються без блокування</li>
+                <li>Медіанна економія на перенаправленні хуків — 99.8% байтів (бенчмарк 2026-11-01)</li>
+                <li>Безпечний `fallback.ts`: помилка хука ніколи не зупиняє роботу агента</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/hooks/dispatch.ts" target="_blank" rel="noreferrer">src/core/hooks/dispatch.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/hooks/fallback.ts" target="_blank" rel="noreferrer">src/core/hooks/fallback.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/policy/decide.ts" target="_blank" rel="noreferrer">src/core/policy/decide.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/policy/read-deny.ts" target="_blank" rel="noreferrer">src/core/policy/read-deny.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/prompt/hooks/read-deny.md" target="_blank" rel="noreferrer">src/prompt/hooks/read-deny.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Code Mode і локальна пісочниця (`ctx_execute`, `ctx_batch`)</h3>
+              </div>
+              <p>Агент передає короткий скрипт для локальної обробки даних або серії команд, і в контекст потрапляє лише стислий вивід скрипта чи збіги пошуку.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `ctx_execute` (`execute.ts`) записує скрипт у тимчасову теку й запускає рантайм у каталозі проєкту з очищеним середовищем (без preload-змінних на кшталт `NODE_OPTIONS`) і таймаутом `EXEC_TIMEOUT_MS` (600 000 мс із повним завершенням дерева процесів). `ctx_batch` (`batch.ts`) виконує пакет команд, індексує весь лог і одразу повертає релевантні фрагменти за запитами.</div>
+              <ul class="clean-list">
+                <li>Обробка 1 МБ JSON або 288 КБ лінтер-логів у кілька сотень байтів відповіді (99.5% економії)</li>
+                <li>Підтримка правил `Bash` deny/ask у Claude Code і OpenCode для команд усередині коду</li>
+                <li>Повне прибирання дочірніх процесів (`taskkill /F /T` на Windows) по таймауту</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/tools/execute.ts" target="_blank" rel="noreferrer">src/core/tools/execute.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/tools/batch.ts" target="_blank" rel="noreferrer">src/core/tools/batch.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/sandbox/env.ts" target="_blank" rel="noreferrer">src/core/sandbox/env.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/sandbox/kill.ts" target="_blank" rel="noreferrer">src/core/sandbox/kill.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/sandbox/runtimes.ts" target="_blank" rel="noreferrer">src/core/sandbox/runtimes.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Двотабличний SQLite FTS5 пошук із BM25 + Reciprocal Rank Fusion (`ctx_index`, `ctx_search`)</h3>
+              </div>
+              <p>Локальна індексація файлів, URL і великих виводів на базі вбудованого `node:sqlite` із субмілісекундним гібридним пошуком.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Кожен вивід розбивається на чанки до `MAX_CHUNK_BYTES` (4 096 Б) зі збереженням меж Markdown-секцій і блоків коду, після чого потрапляє у дві таблиці SQLite FTS5 (`fts.ts`): таблицю зі стемінгом Портера для слів і триграмну таблицю для шляхів та ідентифікаторів. `ctx_search` (`search.ts`) ранжує обидві вибірки за BM25, об&#39;єднує через RRF (`RRF_K = 60`), виправляє одруківки та обмежує сніпети до 800 Б.</div>
+              <ul class="clean-list">
+                <li>Ізольована база `~/.context-mode` на проєкт у WAL-режимі без зовнішніх БД</li>
+                <li>Медіанний час пошуку 1.62 мс; швидкість індексації ~150 мс/МБ</li>
+                <li>Безпечне завантаження вебсторінок (`fetch.ts`) із блокуванням приватних/link-local IP</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/store/db.ts" target="_blank" rel="noreferrer">src/core/store/db.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/store/fts.ts" target="_blank" rel="noreferrer">src/core/store/fts.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/index/chunk.ts" target="_blank" rel="noreferrer">src/core/index/chunk.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/tools/index.ts" target="_blank" rel="noreferrer">src/core/tools/index.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/tools/search.ts" target="_blank" rel="noreferrer">src/core/tools/search.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Неперервність сесій і миттєве відновлення після компакції (`ctx_resume`)</h3>
+              </div>
+              <p>Журнал подій фіксує промпти, правки, команди й помилки, зберігаючи компактний знімок стану (до 2 048 Б) після стиснення контексту.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Підсистема журналювання та компакції (`src/core/journal/*`, `src/core/compaction/*`) ранжує й рендерить ключові події сесії у блок стану обсягом до `STATE_BUDGET` (2 048 Б) з посиланнями `ctx_resume(seq)` на повні записи, а на наступному кроці автоматично підтягує релевантні рядки журналу за BM25.</div>
+              <ul class="clean-list">
+                <li>442 КБ транскрипту сесії відновлюються через 2 КБ знімок `ctx_resume`</li>
+                <li>Детальні записи доступні за порядковим номером `seq` або через `ctx_search`</li>
+                <li>Підтримка індексування та пошуку проєктної пам&#39;яті (`AGENTS.md`)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/tools/resume.ts" target="_blank" rel="noreferrer">src/core/tools/resume.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/compaction/candidates.ts" target="_blank" rel="noreferrer">src/core/compaction/candidates.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/compaction/score.ts" target="_blank" rel="noreferrer">src/core/compaction/score.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/compaction/render.ts" target="_blank" rel="noreferrer">src/core/compaction/render.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/compaction/recall.ts" target="_blank" rel="noreferrer">src/core/compaction/recall.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/journal/append.ts" target="_blank" rel="noreferrer">src/core/journal/append.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Діагностика, статистика економії, оновлення та нульова телеметрія (`ctx_stats`, `ctx_doctor`, `ctx_purge`)</h3>
+              </div>
+              <p>Повний набір службових інструментів та скілів (`/ctx-stats`, `/ctx-doctor`, `/ctx-upgrade`) із гарантованою приватністю і захистом секретів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `ctx_stats` показує точний баланс збережених байтів і токенів; `ctx_doctor` перевіряє оточення, хуки, конфіги та маскує секрети (API-ключі, токени GitHub/Slack/AWS) перед друком; `ctx_purge` видаляє індексовані дані по сесії, джерелу або проєкту. Guard-тест `D-PRIVACY-NET-1` сканує код на будь-які мережеві виклики для гарантії нульової телеметрії.</div>
+              <ul class="clean-list">
+                <li>0 байтів телеметрії: уся аналітика та індекси залишаються локально</li>
+                <li>Автоматичне маскування чутливих токенів у звітах `/ctx-doctor`</li>
+                <li>Автономна перевірка 9 MCP-інструментів та 3 вбудованих скілів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/tools/stats.ts" target="_blank" rel="noreferrer">src/core/tools/stats.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/tools/doctor.ts" target="_blank" rel="noreferrer">src/core/tools/doctor.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/tools/upgrade.ts" target="_blank" rel="noreferrer">src/core/tools/upgrade.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/tools/purge.ts" target="_blank" rel="noreferrer">src/core/tools/purge.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/sandbox/fetch.ts" target="_blank" rel="noreferrer">src/core/sandbox/fetch.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/ops/doctor-env.ts" target="_blank" rel="noreferrer">src/core/ops/doctor-env.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/tests/0008-enforcement.test.mjs" target="_blank" rel="noreferrer">tests/0008-enforcement.test.mjs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Підтримка 11 AI coding-агентів: адаптери, плагіни та `context-mode setup`</h3>
+              </div>
+              <p>Уніфіковане ядро працює в Claude Code, Codex, Gemini CLI, Qwen Code, Pi, OMP, OpenCode, Copilot CLI, Kiro, VS Code (Copilot) і ZCode.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Окремі адаптери (`src/adapters/*`) та система встановлення (`src/setup/engine.ts`) генерують і перевіряють нативні конфіги MCP, хуки (через пакет плагіна, хук-файли або внутрішні обробники подій агента) і скіли `ctx-doctor` / `ctx-stats` / `ctx-upgrade`, зберігаючи резервну копію конфігурації й підтримуючи безпечний відкат (`setup --remove`).</div>
+              <ul class="clean-list">
+                <li>Підтримка 11 популярних coding-агентів із CI-верифікацією на Linux, macOS та Windows</li>
+                <li>Нативні маніфести плагінів і маркетплейсів (`.claude-plugin`, `.codex-plugin`, `plugins/`)</li>
+                <li>Ідемпотентний `context-mode setup` із планом змін і відновленням конфігів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/setup/engine.ts" target="_blank" rel="noreferrer">src/setup/engine.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/adapters/claude-code.ts" target="_blank" rel="noreferrer">src/adapters/claude-code.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/adapters/codex.ts" target="_blank" rel="noreferrer">src/adapters/codex.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/adapters/gemini.ts" target="_blank" rel="noreferrer">src/adapters/gemini.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/adapters/opencode.ts" target="_blank" rel="noreferrer">src/adapters/opencode.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/adapters/pi.ts" target="_blank" rel="noreferrer">src/adapters/pi.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/adapters/vscode.ts" target="_blank" rel="noreferrer">src/adapters/vscode.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/skills/ctx-stats/SKILL.md" target="_blank" rel="noreferrer">skills/ctx-stats/SKILL.md</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Ядро на TypeScript (`src/core/*`) компілюється `build/build.mjs` (через `esbuild`) у дистрибутивні точки входу для MCP-сервера (`src/entries/server.ts`), обробника хуків (`src/entries/hook.ts`), CLI (`src/entries/cli.ts`) і плагінів OpenCode/Pi/OMP. Усі дев&#39;ять MCP-інструментів (`src/core/tools/*`), політики перехоплення (`src/core/policy/*`), пісочниця (`src/core/sandbox/*`), локальний індекс на `node:sqlite` FTS5 (`src/core/store/*`) і рушій компакції (`src/core/compaction/*`) ізольовані від агент-специфічних адаптерів (`src/adapters/*`, `src/setup/*`).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/entries/server.ts" target="_blank" rel="noreferrer">src/entries/server.ts</a></td><td>Точка входу локального MCP-сервера, що експонує 9 інструментів `ctx_*`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/entries/hook.ts" target="_blank" rel="noreferrer">src/entries/hook.ts</a></td><td>Вхідна точка виконання хуків `SessionStart`, `PreToolUse`, `PostToolUse` та ін.</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/entries/cli.ts" target="_blank" rel="noreferrer">src/entries/cli.ts</a></td><td>CLI-інтерфейс `context-mode` (`setup`, `doctor`, `upgrade`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/entries/opencode.ts" target="_blank" rel="noreferrer">src/entries/opencode.ts</a></td><td>Адаптер вбудованого плагіна для OpenCode із внутрішніми обробниками подій</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/entries/pi.ts" target="_blank" rel="noreferrer">src/entries/pi.ts</a></td><td>Адаптер плагіна для Pi-агента з вбудованими `ctx_*` інструментами</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Хуки й політики перехоплення (`src/core/hooks`, `src/core/policy`)</strong>
+              <p style="margin-top:6px">Аналізують виклики інструментів перед і після виконання, перенаправляють великі виводи та забезпечують fail-open захист.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/hooks/dispatch.ts" target="_blank" rel="noreferrer">src/core/hooks/dispatch.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/hooks/decision.ts" target="_blank" rel="noreferrer">src/core/hooks/decision.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/hooks/fallback.ts" target="_blank" rel="noreferrer">src/core/hooks/fallback.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/policy/decide.ts" target="_blank" rel="noreferrer">src/core/policy/decide.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/policy/read-deny.ts" target="_blank" rel="noreferrer">src/core/policy/read-deny.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/policy/powershell.ts" target="_blank" rel="noreferrer">src/core/policy/powershell.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Пісочниця та MCP-інструменти (`src/core/sandbox`, `src/core/tools`)</strong>
+              <p style="margin-top:6px">Виконують скрипти Code Mode в ізольованому підпроцесі, пакетні команди, індексацію, пошук, статистику та діагностику.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/tools/registry.ts" target="_blank" rel="noreferrer">src/core/tools/registry.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/tools/execute.ts" target="_blank" rel="noreferrer">src/core/tools/execute.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/tools/batch.ts" target="_blank" rel="noreferrer">src/core/tools/batch.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/tools/index.ts" target="_blank" rel="noreferrer">src/core/tools/index.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/tools/search.ts" target="_blank" rel="noreferrer">src/core/tools/search.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/tools/stats.ts" target="_blank" rel="noreferrer">src/core/tools/stats.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/tools/doctor.ts" target="_blank" rel="noreferrer">src/core/tools/doctor.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/sandbox/fetch.ts" target="_blank" rel="noreferrer">src/core/sandbox/fetch.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/sandbox/env.ts" target="_blank" rel="noreferrer">src/core/sandbox/env.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>SQLite FTS5 сховище, журнал і компакція (`src/core/store`, `src/core/compaction`)</strong>
+              <p style="margin-top:6px">Керують локальною БД `~/.context-mode`, індексами Porter + trigram, RRF-пошуком, журналом подій і знімками стану.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/store/db.ts" target="_blank" rel="noreferrer">src/core/store/db.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/store/fts.ts" target="_blank" rel="noreferrer">src/core/store/fts.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/index/chunk.ts" target="_blank" rel="noreferrer">src/core/index/chunk.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/journal/append.ts" target="_blank" rel="noreferrer">src/core/journal/append.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/compaction/candidates.ts" target="_blank" rel="noreferrer">src/core/compaction/candidates.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/compaction/score.ts" target="_blank" rel="noreferrer">src/core/compaction/score.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/compaction/render.ts" target="_blank" rel="noreferrer">src/core/compaction/render.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/tools/resume.ts" target="_blank" rel="noreferrer">src/core/tools/resume.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Адаптери 11 агентів і система налаштування (`src/adapters`, `src/setup`)</strong>
+              <p style="margin-top:6px">Інтегрують MCP, хуки й скіли в конфіги та маркетплейси підтримуваних coding-агентів.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/cli/commands.ts" target="_blank" rel="noreferrer">src/cli/commands.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/setup/engine.ts" target="_blank" rel="noreferrer">src/setup/engine.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/setup/registry.ts" target="_blank" rel="noreferrer">src/setup/registry.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/adapters/claude-code.ts" target="_blank" rel="noreferrer">src/adapters/claude-code.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/adapters/codex.ts" target="_blank" rel="noreferrer">src/adapters/codex.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/adapters/gemini.ts" target="_blank" rel="noreferrer">src/adapters/gemini.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/adapters/copilot-cli.ts" target="_blank" rel="noreferrer">src/adapters/copilot-cli.ts</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/adapters/vscode.ts" target="_blank" rel="noreferrer">src/adapters/vscode.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Скіли, маніфести плагінів і система збірки/тестів</strong>
+              <p style="margin-top:6px">Містять скіли `ctx-stats`/`ctx-doctor`/`ctx-upgrade`, пакетні маніфести, esbuild-збірку та бенчмарк-аудит.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/package.json" target="_blank" rel="noreferrer">package.json</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/build/build.mjs" target="_blank" rel="noreferrer">build/build.mjs</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/skills/ctx-stats/SKILL.md" target="_blank" rel="noreferrer">skills/ctx-stats/SKILL.md</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/skills/ctx-doctor/SKILL.md" target="_blank" rel="noreferrer">skills/ctx-doctor/SKILL.md</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/skills/ctx-upgrade/SKILL.md" target="_blank" rel="noreferrer">skills/ctx-upgrade/SKILL.md</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/.codex-plugin/plugin.json" target="_blank" rel="noreferrer">.codex-plugin/plugin.json</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Агент запускає інструмент (`Read`, `WebFetch`, `Bash`/`curl`), і хук `PreToolUse` (`dispatch.ts` / `decide.ts`) оцінює розмір та тип операції перед виконанням.</li>
+            <li>Великий запит перенаправляється в `ctx_execute` (локальний запуск скрипта Code Mode з поверненням лише `stdout` у межах `OUTPUT_CAP`) або в `ctx_index`, який розбиває вміст на чанки до 4 КБ і записує у Porter + trigram таблиці SQLite FTS5 (`context.db`).</li>
+            <li>Якщо інструмент хоста відпрацював напряму й повернув понад 4 КБ, `PostToolUse` автоматично індексує повний результат і підставляє агенту лише релевантні фрагменти з підказкою для `ctx_search` (BM25 + RRF).</li>
+            <li>Усі дії записуються в локальний журнал: після стиснення контексту `ctx_resume` повертає компактний state-блок (до 2 КБ), а на наступному промпті BM25 підтягує релевантні події з журналу.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Детальна документація механізмів економії контексту, бенчмарків (99.4% економії), 11 агентів, 9 MCP-інструментів та моделі приватності</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Маніфест пакета `context-mode` з вимогою `node &gt;=24.15.0`, MCP SDK, `esbuild` і скриптами збірки/гейтів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/entries/server.ts" target="_blank" rel="noreferrer">src/entries/server.ts</a></td><td>Вхідна точка MCP-сервера, що обслуговує інструменти `ctx_execute`, `ctx_batch`, `ctx_index`, `ctx_search`, `ctx_resume` тощо</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/entries/hook.ts" target="_blank" rel="noreferrer">src/entries/hook.ts</a></td><td>Раннер хуків життєвого циклу сесій та перехоплення інструментів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/policy/decide.ts" target="_blank" rel="noreferrer">src/core/policy/decide.ts</a></td><td>Дерево рішень перехоплення викликів інструментів і формування підказок для агента</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/tools/execute.ts" target="_blank" rel="noreferrer">src/core/tools/execute.ts</a></td><td>Реалізація локальної пісочниці `ctx_execute` для Code Mode із таймаутами й санітизацією env</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/store/fts.ts" target="_blank" rel="noreferrer">src/core/store/fts.ts</a></td><td>Індексація та гібридний BM25 + RRF пошук поверх Porter-стемінгу й триграм у SQLite FTS5</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/core/compaction/render.ts" target="_blank" rel="noreferrer">src/core/compaction/render.ts</a></td><td>Формування компактного state-блоку (до 2048 Б) для відновлення сесії після компакції</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/src/setup/engine.ts" target="_blank" rel="noreferrer">src/setup/engine.ts</a></td><td>Автоматичне налаштування, бекап і відновлення конфігів для 11 coding-агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/mksglu/context-mode/blob/b149b2aded091deddcdff8f1a926ebaa58d45beb/build/build.mjs" target="_blank" rel="noreferrer">build/build.mjs</a></td><td>Скрипт esbuild-збірки релізних артефактів і плагінів</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">JavaScript / TypeScript (ESM)</span> <span class="badge badge-accent" style="margin:2px">Node.js (&gt;=24.15.0)</span> <span class="badge badge-accent" style="margin:2px">node:sqlite (SQLite FTS5, WAL)</span> <span class="badge badge-accent" style="margin:2px">MCP (@modelcontextprotocol/sdk)</span> <span class="badge badge-accent" style="margin:2px">BM25 + Reciprocal Rank Fusion</span> <span class="badge badge-accent" style="margin:2px">esbuild</span> <span class="badge badge-accent" style="margin:2px">Zod</span> <span class="badge badge-accent" style="margin:2px">htmlparser2</span> <span class="badge badge-accent" style="margin:2px">@clack/prompts</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js &gt;=24.15.0</code> <code>Git Bash (на Windows для shell-інструментів)</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">11 локальних AI coding-агентів (Claude Code, Codex, Gemini CLI, Qwen Code, Pi, OMP, OpenCode, Copilot CLI, Kiro, VS Code Copilot, ZCode)</span> <span class="badge badge-sky" style="margin:2px">npm registry / GitHub Releases (лише при перевірці версії або оновленні)</span> <span class="badge badge-sky" style="margin:2px">Context Mode Gateway (окремий опційний платний хмарний сервіс)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>GEMINI_CLI_TRUST_WORKSPACE</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: mksglu/context-mode (main @ b149b2a)</span>
+      <span>Останній коміт: 16 груд. 2026 р. · Зібрано: 16 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

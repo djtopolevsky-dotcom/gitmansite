@@ -1,0 +1,172 @@
+{
+  "slug": "awesome-selfhosted-awesome-selfhosted",
+  "repo": {
+    "fullName": "awesome-selfhosted/awesome-selfhosted",
+    "owner": "awesome-selfhosted",
+    "name": "awesome-selfhosted",
+    "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+    "homepage": "https://awesome-selfhosted.net/",
+    "description": "A list of Free Software network services and web applications which can be hosted on your own servers",
+    "language": null,
+    "license": "NOASSERTION",
+    "stars": 346698,
+    "topics": [
+      "awesome",
+      "awesome-list",
+      "cloud",
+      "free-software",
+      "hosting",
+      "privacy",
+      "self-hosted",
+      "selfhosted"
+    ],
+    "defaultBranch": "master",
+    "commit": "8e8acc9bb0161c8f17b5a0da57432571eb68bff8",
+    "pushedAt": "2026-12-15T19:52:56Z",
+    "analyzedAt": "2026-12-16T11:56:00Z"
+  },
+  "summary": {
+    "headline": "Найбільший курований довідник вільного self-hosted програмного забезпечення для власних серверів",
+    "overview": "awesome-selfhosted — це структурований каталог вільних (Free Software) мережевих сервісів і веб-застосунків, які можна розгорнути на власному сервері замість сторонніх SaaS-платформ. Репозиторій містить понад 90 тематичних категорій — від аналітики, автоматизації та GenAI до медіа-стрімінгу, пошти, вікі, парольних менеджерів, VPN і інструментів розробки — із зазначенням ліцензій, технологічного стеку (Docker, Go, Python, Node.js, Rust тощо) та попереджень про анти-фічі.",
+    "category": "Інші",
+    "subcategory": "Куровані каталоги та довідники self-hosted ПЗ",
+    "categoryKey": "other",
+    "audience": [
+      "Системні адміністратори, DevOps-інженери та власники homelab-серверів",
+      "Розробники, що шукають open-source альтернативи SaaS-сервісам",
+      "Користувачі, які дбають про приватність та контроль над власними даними"
+    ],
+    "tags": [
+      "self-hosted",
+      "awesome-list",
+      "free-software",
+      "privacy",
+      "open-source",
+      "homelab",
+      "docker",
+      "catalog"
+    ]
+  },
+  "features": [
+    {
+      "name": "Тематичний каталог Free Software у 90+ категоріях",
+      "summary": "Систематизує сотні мережевих сервісів і веб-додатків із посиланнями на сайти, демо, вихідний код, ліцензії та стек.",
+      "howItWorks": "Головний файл README.md містить ієрархічний зміст із секціями на кшталт Analytics, Automation, Communication, Document Management, Generative Artificial Intelligence (GenAI), Media Streaming, Monitoring, Password Managers, Software Development та Wikis. Кожен запис супроводжується коротким описом, тегами ліцензії та стеку розгортання.",
+      "files": [
+        "README.md"
+      ],
+      "highlights": [
+        "Додаткова веб-версія каталогу з фільтрацією на awesome-selfhosted.net",
+        "Перехресні посилання між спорідненими категоріями",
+        "Включення альтернативних клієнтів і зовнішніх спільнотних каталогів"
+      ]
+    },
+    {
+      "name": "Контроль ліцензій та маркування анти-фіч",
+      "summary": "Чітко відокремлює вільне ПЗ від пропрієтарних рішень і позначає залежність від зовнішніх сервісів.",
+      "howItWorks": "У README.md наведено повний перелік допустимих SPDX-ліцензій (AGPL-3.0, MIT, GPL-3.0, Apache-2.0, MPL-2.0 тощо) та символ попередження ⚠ для проєктів, що залежать від зовнішнього пропрієтарного сервісу. Невільне ПЗ винесене в окремий каталог non-free.md із застереженням щодо обмежень ліцензій.",
+      "files": [
+        "README.md",
+        "non-free.md",
+        "LICENSE"
+      ],
+      "highlights": [
+        "Окремий розділ List of Licenses із посиланнями на офіційні тексти SPDX",
+        "Прозоре попередження про vendor lock-in і передачу даних третім сторонам у non-free.md",
+        "Контент самого списку розповсюджується за ліцензією CC-BY-SA-3.0"
+      ]
+    },
+    {
+      "name": "Автоматизована перевірка актуальності та спільнотна підтримка",
+      "summary": "Підтримує якість посилань і актуальність проєктів через автоматичні перевірки та стандартизований процес внеску.",
+      "howItWorks": "Репозиторій працює у зв'язці з проєктом awesome-selfhosted-data, де GitHub Actions перевіряють биті посилання (check-dead-links) та непідтримувані проєкти (check-unmaintained-projects). Шаблони .github/ISSUE_TEMPLATE/config.yml та .github/PULL_REQUEST_TEMPLATE.md спрямовують контриб'юторів до централізованих правил внеску.",
+      "files": [
+        ".github/ISSUE_TEMPLATE/config.yml",
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        "README.md"
+      ],
+      "highlights": [
+        "Регулярний моніторинг працездатності посилань і статусу підтримки",
+        "Єдині правила додавання та оновлення записів для контриб'юторів",
+        "Спрощена навігація між Legacy Markdown та HTML-порталом"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Репозиторій є документованою вітриною даних у форматі Markdown (README.md для вільного ПЗ та non-free.md для невільного), що генерується й перевіряється на основі структурованого сховища awesome-selfhosted-data.",
+    "entryPoints": [
+      {
+        "path": "README.md",
+        "role": "Основний каталог вільних self-hosted сервісів, зміст категорій, список ліцензій і зовнішніх ресурсів"
+      },
+      {
+        "path": "non-free.md",
+        "role": "Окремий перелік невільних або обмежено ліцензованих self-hosted програм"
+      }
+    ],
+    "components": [
+      {
+        "name": "Каталог вільного ПЗ",
+        "role": "Зміст, тематичні категорії, описи сервісів, ліцензії, анти-фічі та посилання на спільноти",
+        "files": [
+          "README.md",
+          "_static/awesome.png",
+          "LICENSE"
+        ]
+      },
+      {
+        "name": "Каталог невільного ПЗ",
+        "role": "Структурований за тими самими категоріями перелік рішень, що не відповідають критеріям Free Software",
+        "files": [
+          "non-free.md"
+        ]
+      },
+      {
+        "name": "Шаблони внеску та підтримки",
+        "role": "Перенаправлення issue та Pull Request до правил awesome-selfhosted-data",
+        "files": [
+          ".github/ISSUE_TEMPLATE/config.yml",
+          ".github/PULL_REQUEST_TEMPLATE.md"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Контриб'ютори пропонують нові проєкти або оновлення через репозиторій awesome-selfhosted-data згідно з правилами внеску.",
+      "2. Автоматизовані GitHub Actions перевіряють доступність URL, ліцензії та активність підтримки проєктів.",
+      "3. Перевірені дані рендеряться у Markdown-документи README.md (Free Software) та non-free.md (Non-Free), а також на веб-портал awesome-selfhosted.net."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Повний каталог вільних self-hosted застосунків, індекс категорій, довідник ліцензій та зовнішніх посилань"
+    },
+    {
+      "path": "non-free.md",
+      "role": "Додатковий список self-hosted проєктів із невільними ліцензіями"
+    },
+    {
+      "path": "LICENSE",
+      "role": "Текст ліцензії Creative Commons Attribution-ShareAlike 3.0 Unported"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "role": "Шаблон Pull Request із правилами подання змін"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "role": "Конфігурація шаблонів звернень для координації з awesome-selfhosted-data"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Markdown"
+    ],
+    "runtimes": [],
+    "packageManagers": [],
+    "services": [
+      "GitHub Actions"
+    ],
+    "envVars": []
+  }
+}

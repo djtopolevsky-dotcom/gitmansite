@@ -1,0 +1,371 @@
+{
+  "slug": "fei-craft-ds-bot",
+  "repo": {
+    "fullName": "Fei-Craft/DS-Bot",
+    "owner": "Fei-Craft",
+    "name": "DS-Bot",
+    "url": "https://github.com/Fei-Craft/DS-Bot",
+    "homepage": "https://dsbot.app",
+    "description": "A team of long-lived bots for DeepSeek Harness, with main bots, bot-to-bot messages and group chats.",
+    "language": "JavaScript",
+    "license": "Apache-2.0",
+    "stars": 10535,
+    "topics": [
+      "bot",
+      "deepseek-harness",
+      "dsh-plugin",
+      "multi-agent"
+    ],
+    "defaultBranch": "main",
+    "commit": "9f5c1ee38f2e6da145afeed8e3559384089d22b6",
+    "pushedAt": "2026-12-16T04:35:28Z",
+    "analyzedAt": "2026-12-16T11:08:00.000Z"
+  },
+  "summary": {
+    "headline": "Команда довгоживучих AI-ботів поверх DeepSeek Harness (плагін DSH і десктопний Electron-застосунок) із головним ботом Chief, груповими чатами, локальними агентами, ізольованим браузером, computer use, E2E-мобільним/веб-доступом, IM-мостами та локальним API/MCP",
+    "overview": "DS Bot перетворює DeepSeek Harness (DSH) на мультиагентну команду довгоживучих ботів із безперервними діалогами, довгостроковою пам'яттю, груповими чатами та режимом цілей (`/goal`), де кожен бот зберігає власний профіль, робочу теку й права доступу. Проєкт доступний як автономний Electron-застосунок (Windows, macOS, Linux із вбудованим DSH і входом через ChatGPT або API-ключі), як плагін для DSH Desktop/Web і як Docker-сервіс, доповнений E2E-шифрованим мобільним/веб-клієнтом (Noise IK) та суворою моделлю безпеки плагінів і секретів.",
+    "category": "AI агенти",
+    "subcategory": "Мультиагентна команда ботів для DeepSeek Harness",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Користувачі й команди, які хочуть зібрати постійну команду спеціалізованих AI-ботів (Chief, Coder, Writer тощо) зі спільними груповими чатами, задачами й пам'яттю",
+      "Розробники, що поєднують API-моделі, підписку ChatGPT і локальні CLI-агенти (Claude Code, Codex, Cursor, Gemini CLI, Antigravity) в єдиному робочому просторі",
+      "Користувачі, яким потрібен віддалений контроль ботів через месенджери (Telegram, Discord, Slack, WeChat, Feishu, DingTalk, QQ, WeCom), мобільний застосунок або браузер без відкритих портів"
+    ],
+    "tags": [
+      "multi-agent",
+      "deepseek-harness",
+      "electron",
+      "group-chat",
+      "mcp",
+      "computer-use",
+      "browser-automation",
+      "e2ee",
+      "mobile",
+      "docker",
+      "javascript"
+    ]
+  },
+  "features": [
+    {
+      "name": "Довгоживучі боти, головний бот Chief, групові чати й цілі (`/goal`)",
+      "summary": "Кожен бот має постійну ідентичність, окремий профіль, довгострокову пам'ять, заплановані задачі й може працювати як індивідуально, так і в групових чатах під керуванням Chief.",
+      "howItWorks": "Замість перемикання сесій розмова бота автоматично стискається при заповненні контексту (або починає нову частину через `/new-part`). Головний бот (Main Bot / Chief) створює нових ботів і групи, а в групах боти делегують роботу паралельно через `delegate_work` / `post_to_group`, ведуть спільну дошку (`group_task`, `group_todo`) і виконують багатокрокові цілі `/goal`. Приватні боти ізолюються (`privacy.js`) від решти команди.",
+      "files": [
+        "ds-bot/src/host/tools.js",
+        "ds-bot/src/host/groups.js",
+        "ds-bot/src/host/privacy.js",
+        "ds-bot/src/host/memory-review.js",
+        "ds-bot/src/host/permissions.js"
+      ],
+      "highlights": [
+        "Безперервна історія без ручних сесій, паралельне виконання та фонові shell-задачі",
+        "Спільні групові чати з дошкою задач, туду-листом і перевіркою доказів у `/goal`",
+        "Приватні боти з ізольованою текою, пам'яттю та підтвердженням вихідних дій"
+      ]
+    },
+    {
+      "name": "Локальний API-шлюз, MCP-сервер і підключення локальних CLI-агентів",
+      "summary": "Зовнішні скрипти й агенти (Claude Desktop, Cursor, Codex, Antigravity) можуть керувати ботами через локальний API та MCP, а локальні CLI-агенти підключаються прямо як учасники команди.",
+      "howItWorks": "Локальний шлюз на `127.0.0.1:17830` обслуговує версіоновані `/v1/*` REST + SSE ендпоїнти, Streamable HTTP MCP (`/mcp`), OpenAI-сумісний адаптер (`/compat/openai/v1/*`) та CLI (`ds-bot mcp`, `ds-bot send`, `ds-bot event`) зі скоупованими хешованими Bearer-токенами й захистом від `Origin`/приватних ботів. Навпаки, локальні CLI-агенти (Claude Code, Codex, Cursor, Copilot, Devin, OpenCode, Gemini CLI, Antigravity, Kimi, Kilo) підключаються як боти, зберігаючи власні підписки й інструменти.",
+      "files": [
+        "ds-bot/src/host/api/index.js",
+        "ds-bot/src/host/api/routes.js",
+        "ds-bot/src/host/api/mcp.js",
+        "ds-bot/src/host/api/openai.js",
+        "ds-bot/bin/ds-bot-cli.mjs",
+        "ds-bot/bin/ds-bot-mcp.mjs"
+      ],
+      "highlights": [
+        "Єдиний локальний шлюз: REST/SSE `/v1/*`, Streamable HTTP MCP і OpenAI-сумісний API",
+        "Скоуповані відкличні Bearer-токени з ізоляцією приватних ботів",
+        "Інтеграція 10+ сторонніх coding-CLI як повноцінних учасників групових чатів"
+      ]
+    },
+    {
+      "name": "Ізольований браузер, Computer Use, офісні файли та конектори",
+      "summary": "Кожен бот отримує окремий браузерний профіль, контрольований доступ до десктопа (Computer Use), роботу з `.docx`/`.pptx`/`.xlsx` та підключення до пошти й MCP.",
+      "howItWorks": "Вбудований браузер у десктопному застосунку (`bot-browser.mjs`, `bot-views.mjs`) працює в окремій партиції з `contextIsolation` та вміє імпортувати cookies з Chrome/Edge/Safari/Brave/Arc/Firefox/Zen. Computer Use (`ds-bot/src/host/computer/`) має рівні доступу (view only / background / foreground) з індикатором перехоплення, `office.js` створює й рендерить Word/PowerPoint/Excel, а модулі `connectors` і `secrets` захищають ключі (`scrypt` + `AES-256-GCM`) і редагують витік секретів.",
+      "files": [
+        "app/src/bot-browser.mjs",
+        "app/src/bot-views.mjs",
+        "app/src/cookie-import.mjs",
+        "ds-bot/src/host/browser.js",
+        "ds-bot/src/host/computer/index.js",
+        "ds-bot/office.js",
+        "ds-bot/src/host/secrets.js",
+        "ds-bot/src/host/secrets-crypto.js"
+      ],
+      "highlights": [
+        "Окремі браузерні сесії для кожного бота з імпортом cookies і підтвердженням небезпечних дій",
+        "Computer Use із білим списком програм та екранною кнопкою паузи/перехоплення",
+        "Створення, редагування та візуальний рендер `.docx`, `.pptx` і `.xlsx` + шифрування секретів"
+      ]
+    },
+    {
+      "name": "E2E-шифрований мобільний застосунок, Browser Remote і IM-мости",
+      "summary": "Керування командою ботів зі смартфона (iOS/Android), веб-браузера або 8 месенджерів без відкриття портів і публічної IP-адреси.",
+      "howItWorks": "Протокол `link/` з'єднує хост із релеєм (`wss://relay.dsbot.app/v1/link` або self-hosted `link/server/`) лише вихідним підключенням із наскрізним шифруванням Noise IK (X25519 + QR-пейринг). Веб-клієнт (`mobile/` у збірці `export:web`) зберігає ключі в IndexedDB через WebCrypto (AES-GCM), а `ds-bot/src/host/im/` зв'язує ботів і групи з WeChat, Feishu, DingTalk, WeCom, QQ, Telegram, Discord та Slack.",
+      "files": [
+        "link/package.json",
+        "link/server/main.ts",
+        "link/server/gateway.ts",
+        "mobile/App.tsx",
+        "ds-bot/src/host/phone.js",
+        "ds-bot/src/host/mobile.js",
+        "ds-bot/src/host/im/index.js"
+      ],
+      "highlights": [
+        "Наскрізне шифрування Noise IK через вихідне з'єднання без прокидання портів",
+        "Повноцінний мобільний застосунок (Expo/React Native) і Browser Remote preview",
+        "Двосторонні мости до 8 месенджерів (Telegram, Discord, Slack, WeChat, Feishu, DingTalk, WeCom, QQ)"
+      ]
+    },
+    {
+      "name": "Модель безпеки плагінів, згоди та ізоляції середовища",
+      "summary": "Багаторівнева перевірка плагінів із криптографічним відбитком контенту (SHA-256), офлайн-kill-list, очищенням середовища MCP і захистом пам'яті від prompt injection.",
+      "howItWorks": "Підсистема `ds-bot/src/host/plugins/` декларує рівні виконання (`tiers.js`), при активації обчислює SHA-256 відбиток дерева файлів та маніфесту (`consent.js`), блокуючи будь-яку зміну байтів або symlink-втечі до повторного схвалення користувачем, і миттєво вимикає скомпрометовані пакети через `kill-list.js`. При запуску stdio MCP (`env.js`) очищає небезпечні змінні середовища, а `memory-review.js` не пускає зовнішні IM/API-повідомлення у транскрипт самонавчання пам'яті.",
+      "files": [
+        "SECURITY_MODEL.md",
+        "ds-bot/src/host/plugins/tiers.js",
+        "ds-bot/src/host/plugins/consent.js",
+        "ds-bot/src/host/plugins/kill-list.js",
+        "ds-bot/src/host/plugins/env.js"
+      ],
+      "highlights": [
+        "Контроль цілісності плагінів за SHA-256 деревом файлів і захистом від symlink-виходу",
+        "Анти-відкатний `kill-list` для автоматичного розмонтування небезпечних плагінів",
+        "Ізоляція пам'яті ботів від потенційних prompt-ін'єкцій через IM та зовнішні API"
+      ]
+    },
+    {
+      "name": "Три формати постачання: Electron Desktop, плагін DSH і Docker + Code Mode",
+      "summary": "Гнучке розгортання: автономний десктопний застосунок із входом через ChatGPT, плагін для DSH Desktop/Web, Docker-контейнер для NAS/серверів та експериментальний `code-mode`.",
+      "howItWorks": "Застосунок `app/` на Electron 44 + Vite 8 + React 19 запускає зафіксовану версію `@deepseek-ai/dsh` (`0.2.2-rc.5`) у власному `DSH_HOME` і вміє імпортувати команду з `~/.dsh`. Підтримується вхід через підписку ChatGPT (`chatgpt-signin.mjs`), сервіси DeepSeek (Search, OCR, TTS, диктування), опційна анонімна телеметрія з жорсткими вимикачами (`telemetry/`), `code-mode.js` та контейнеризація у `docker/`.",
+      "files": [
+        "app/package.json",
+        "app/src/main.mjs",
+        "app/src/chatgpt-signin.mjs",
+        "app/engine/index.js",
+        "ds-bot/code-mode.js",
+        "ds-bot/src/host/telemetry.js",
+        "docker/Dockerfile",
+        "docker/compose.yml"
+      ],
+      "highlights": [
+        "Standalone Electron-застосунок із вбудованим DSH, імпортом команди й ChatGPT-логіном",
+        "Експериментальний виконавець `ds-bot/code-mode` та офісні скіли DSH",
+        "Повністю прозора опційна телеметрія з переглядом останніх 20 JSON-пейлоадів"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Модульна багатокомпонентна архітектура на базі DeepSeek Harness (DSH): серцевиною виступає плагін `ds-bot/` (хост-сервер на Cordis/DSH у `ds-bot/src/host/*`, клієнтський UI у `ds-bot/src/client/*`, бандл `ds-bot/client.js`, CLI у `ds-bot/bin/*`). Оболонка `app/` на Electron 44 запускає ізольований екземпляр DSH з UI, окремими партиціями браузера, cookie-імпортом і Computer Use. Додатково репозиторій містить мобільний/веб-клієнт (`mobile/`), E2E-шифрований релей (`link/`), плагіни браузера (`browser-plugins/`), сервіси хмарного логіну й телеметрії (`cloud-auth/`, `telemetry/`) та Docker-інфраструктуру (`docker/`).",
+    "entryPoints": [
+      {
+        "path": "ds-bot/plugin.js",
+        "role": "Головна точка входу плагіна `ds-bot` для підключення в екосистему DeepSeek Harness"
+      },
+      {
+        "path": "ds-bot/index.js",
+        "role": "Серверний хост-модуль плагіна, що ініціалізує реєстр ботів, інструменти, канали й підсистеми"
+      },
+      {
+        "path": "app/src/main.mjs",
+        "role": "Головний процес Electron-застосунку DS Bot (вікна, IPC, керування DSH-процесом, браузери ботів)"
+      },
+      {
+        "path": "ds-bot/bin/ds-bot-cli.mjs",
+        "role": "CLI `ds-bot` для керування ботами, надсилання повідомлень і подій через локальний API"
+      },
+      {
+        "path": "ds-bot/bin/ds-bot-mcp.mjs",
+        "role": "Stdio MCP-міст для підключення зовнішніх AI-агентів до локального шлюзу DS Bot"
+      },
+      {
+        "path": "link/server/main.ts",
+        "role": "Точка запуску Relay Server для E2E-шифрованого зв'язку з телефоном і Browser Remote"
+      }
+    ],
+    "components": [
+      {
+        "name": "Плагін-хост і мультиагентне ядро (`ds-bot/src/host`)",
+        "role": "Керує реєстром ботів, групами, цілями, пам'яттю, дозволами, приватністю, секретами, провайдерами, IM-мостами та локальним API/MCP.",
+        "files": [
+          "ds-bot/plugin.js",
+          "ds-bot/index.js",
+          "ds-bot/src/host/tools.js",
+          "ds-bot/src/host/groups.js",
+          "ds-bot/src/host/secrets.js",
+          "ds-bot/src/host/privacy.js",
+          "ds-bot/src/host/api/index.js",
+          "ds-bot/src/host/api/mcp.js"
+        ]
+      },
+      {
+        "name": "Підсистема безпеки плагінів та клієнтський UI (`ds-bot/src/host/plugins`, `client`)",
+        "role": "Забезпечує рівні виконання, SHA-256 згоду на плагіни, kill-list, фільтрацію env та sandboxed віджети в інтерфейсі.",
+        "files": [
+          "ds-bot/src/host/plugins/tiers.js",
+          "ds-bot/src/host/plugins/consent.js",
+          "ds-bot/src/host/plugins/kill-list.js",
+          "ds-bot/src/host/plugins/env.js",
+          "ds-bot/src/client/widget-cell.js",
+          "ds-bot/client.js"
+        ]
+      },
+      {
+        "name": "Десктопний Electron-застосунок і вбудований DSH (`app/`)",
+        "role": "Ізолює середовище DSH, керує вікнами, браузерами ботів, імпортом cookies, ChatGPT-авторизацією та автооновленнями.",
+        "files": [
+          "app/package.json",
+          "app/src/main.mjs",
+          "app/src/preload.cjs",
+          "app/src/host-process.mjs",
+          "app/src/bot-browser.mjs",
+          "app/src/cookie-import.mjs",
+          "app/src/chatgpt-signin.mjs",
+          "app/engine/index.js"
+        ]
+      },
+      {
+        "name": "Мобільний клієнт і E2E-шифрований релей (`mobile/`, `link/`)",
+        "role": "Реалізують наскрізно зашифрований Noise IK тунель через релей без відкриття портів та UI для iOS/Android/Web.",
+        "files": [
+          "link/package.json",
+          "link/server/main.ts",
+          "link/server/gateway.ts",
+          "mobile/App.tsx",
+          "mobile/package.json",
+          "ds-bot/src/host/phone.js",
+          "ds-bot/src/host/mobile.js"
+        ]
+      },
+      {
+        "name": "Браузер, Computer Use, Office, IM та Docker",
+        "role": "Надають прикладні інструменти ботів і готову серверну контейнеризацію.",
+        "files": [
+          "ds-bot/src/host/browser.js",
+          "ds-bot/src/host/computer/index.js",
+          "ds-bot/office.js",
+          "ds-bot/src/host/im/index.js",
+          "docker/Dockerfile",
+          "docker/compose.yml",
+          "docker/entrypoint.sh"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Вхідне повідомлення від користувача, з групового чату, за розкладом, через IM-міст, локальний API/MCP або E2E-шифрований тунель (`link/`) надходить у хост-плагін `ds-bot` (`ds-bot/index.js`) із міткою походження та перевіркою прав.",
+      "Хост формує контекст конкретного бота (окремий профіль, модель, пам'ять, робоча тека, пресет дозволів, схвалені паки Capabilities і відфільтровані секрети) та запускає агентний цикл DSH або підключений локальний CLI-агент.",
+      "Виклики інструментів (`tools.js`, `groups.js`, браузер, Computer Use, `.docx`/`.pptx`/`.xlsx`, MCP-плагіни) проходять крізь перевірки прав Main Bot, ізоляцію приватних ботів, consent/kill-list плагінів та редагування секретів.",
+      "Відповіді, інтерактивні віджети (`sandbox=\"allow-scripts\"`), оновлення стану й використання токенів транслюються в десктопний/веб UI (`/api/bot` / IPC) та в підключені месенджери й мобільні клієнти."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Детальний огляд усіх можливостей: боти, Chief, групові чати, приватні боти, локальні агенти, Browser/Computer Use, MCP, Mobile і IM"
+    },
+    {
+      "path": "SECURITY_MODEL.md",
+      "role": "Вичерпна модель загроз, межі довіри, механіка секретів, приватних ботів та безпеки плагінів (SHA-256 consent + kill-list)"
+    },
+    {
+      "path": "ds-bot/package.json",
+      "role": "Маніфест DSH-плагіна `ds-bot`, експорти (`office`, `code-mode`, `plugin-sdk`, `web-search`) та peer-залежності DSH"
+    },
+    {
+      "path": "ds-bot/index.js",
+      "role": "Серверна точка ініціалізації хоста DS Bot у середовищі DeepSeek Harness"
+    },
+    {
+      "path": "ds-bot/src/host/tools.js",
+      "role": "Реєстрація та авторизація інструментів ботів (включно з правами Main Bot і делегуванням)"
+    },
+    {
+      "path": "ds-bot/src/host/api/index.js",
+      "role": "Локальний HTTP API, SSE та Streamable HTTP MCP шлюз (`127.0.0.1:17830`) із Bearer-токенами"
+    },
+    {
+      "path": "app/package.json",
+      "role": "Маніфест десктопного застосунку на Electron 44, Vite 8, React 19 і зафіксованих пакетах `@deepseek-ai/dsh*`"
+    },
+    {
+      "path": "app/src/main.mjs",
+      "role": "Головний процес Electron-оболонки з керуванням DSH, вікнами й ізольованими браузерами ботів"
+    },
+    {
+      "path": "link/server/main.ts",
+      "role": "Релей-сервер для наскрізно зашифрованого мобільного та браузерного віддаленого керування"
+    },
+    {
+      "path": "docker/compose.yml",
+      "role": "Конфігурація Docker Compose для запуску DS Bot у режимі DSH Web"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "JavaScript (ESM)",
+      "TypeScript",
+      "Node.js (>=22.19)",
+      "Electron 44",
+      "React 19",
+      "Vite 8 & esbuild",
+      "DeepSeek Harness (DSH) & Cordis",
+      "MCP (Model Context Protocol)",
+      "Expo / React Native (Mobile & Web Remote)",
+      "Noise IK / X25519 / AES-256-GCM (E2EE)",
+      "SQLite FTS",
+      "Docker"
+    ],
+    "runtimes": [
+      "Node.js >=22.19",
+      "Electron 44.7.0",
+      "Docker"
+    ],
+    "packageManagers": [
+      "npm",
+      "pnpm"
+    ],
+    "services": [
+      "DeepSeek Harness (DSH) & DeepSeek API (Search, OCR, TTS, Dictation)",
+      "ChatGPT / OpenAI / Anthropic / Google / локальні CLI-агенти",
+      "Relay Server (wss://relay.dsbot.app/v1/link або self-hosted link/server)",
+      "IM-платформи (WeChat, Feishu, DingTalk, WeCom, QQ, Telegram, Discord, Slack)",
+      "Віддалені MCP-сервери, GitHub, Gmail / поштові скриньки"
+    ],
+    "envVars": [
+      {
+        "name": "DEEPSEEK_API_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "DS_BOT_SECRETS_PASSPHRASE",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "DS_BOT_SECRETS_PASSPHRASE_FILE",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DSBOT_LINK_WEB_DIR",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DS_BOT_TELEMETRY_DISABLED",
+        "secret": false,
+        "optional": true
+      },
+      {
+        "name": "DSH_TRUSTED_HOST",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

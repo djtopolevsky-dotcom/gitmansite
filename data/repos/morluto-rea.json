@@ -1,0 +1,282 @@
+{
+  "slug": "morluto-rea",
+  "repo": {
+    "fullName": "morluto/rea",
+    "owner": "morluto",
+    "name": "rea",
+    "url": "https://github.com/morluto/rea",
+    "homepage": "https://rea.tools",
+    "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
+    "language": "TypeScript",
+    "license": "MIT",
+    "stars": 501186,
+    "topics": [
+      "agent-skills",
+      "ai",
+      "android",
+      "claude-code",
+      "cli",
+      "cpp",
+      "dsh-plugin",
+      "html",
+      "java",
+      "javascript",
+      "linux",
+      "mcp",
+      "nodejs",
+      "python",
+      "rea",
+      "react",
+      "rust",
+      "security",
+      "touhou",
+      "typescript"
+    ],
+    "defaultBranch": "main",
+    "commit": "cd2362a78f47c2233da267beb3cbf2af36e72076",
+    "pushedAt": "2026-12-16T11:19:51Z",
+    "analyzedAt": "2026-12-16T13:23:00Z"
+  },
+  "summary": {
+    "headline": "MCP-сервер, CLI та набір скілів для AI-агентів із реверс-інжинірингу програм, бінарників, сайтів і мобільних застосунків",
+    "overview": "REA (Reverse Engineer Anything, пакет rea-agents) підключає AI-агентів кодування (Claude Code, Codex, Cursor та інші MCP-хости) до інструментів статичного й динамічного аналізу програм без вихідного коду. Платформа об'єднує декомпілятори нативних бінарників (Hopper, Ghidra, IDA, Rizin, Cutter), інструменти для JavaScript/Electron/V8, Android/JADX, .NET, прошивок, браузерної й мережевої телеметрії (mitmproxy, tshark/PCAP, Frida), а також формує доказові звіти й відтворювані RL-середовища на основі записаних сесій.",
+    "category": "AI агенти",
+    "subcategory": "AI-агентний реверс-інжиніринг та аналіз програм",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Розробники, які досліджують роботу застосунків, ігор або сайтів за допомогою AI-агентів",
+      "Інженери з безпеки, аналітики бінарного коду та дослідники сумісності/архівування ПЗ",
+      "Автори AI-агентів і RL-середовищ, що потребують верифікованих доказів із реальних бінарників і мережевих трас"
+    ],
+    "tags": [
+      "typescript",
+      "mcp",
+      "reverse-engineering",
+      "agent-skills",
+      "ghidra",
+      "hopper",
+      "ida",
+      "frida",
+      "electron",
+      "cli"
+    ]
+  },
+  "features": [
+    {
+      "name": "MCP-сервер доказів, CLI-інструментарій та інтеграція з AI-агентами",
+      "summary": "Надає єдиний локальний MCP-сервер і CLI `rea-agents`, що повертають структуровані докази та обмеження висновків.",
+      "howItWorks": "Команда `npx rea-agents setup` автоматично налаштовує підключення для підтримуваних агентів (Claude Code, Codex, Cursor) через маніфести .claude-plugin/plugin.json, .codex-plugin/plugin.json і .cursor-plugin/plugin.json та скіл .agents/skills/reverse-engineer-anything/SKILL.md. Сервер src/server/EvidenceMcpServer.ts та CLI src/cli.ts оркеструють сесії аналізу й експортують знімки доказів.",
+      "files": [
+        "src/main.ts",
+        "src/cli.ts",
+        "src/server/EvidenceMcpServer.ts",
+        "src/mcpDoctor.ts",
+        ".agents/skills/reverse-engineer-anything/SKILL.md",
+        ".claude-plugin/plugin.json",
+        ".codex-plugin/plugin.json",
+        ".cursor-plugin/plugin.json"
+      ],
+      "highlights": [
+        "Локальне виконання на машині користувача без завантаження програм у хмару",
+        "Діагностика готовності провайдерів і агентів через doctorRuntime.ts та mcpDoctor.ts",
+        "Контракти інструментів, сесій і промптів зафіксовані в docs/reference/mcp-contracts.md"
+      ]
+    },
+    {
+      "name": "Декомпіляція нативних бінарників (Hopper, Ghidra, IDA, Cutter, Rizin)",
+      "summary": "Підключає професійні дизасемблери й декомпілятори через мости, повертаючи адреси, графи викликів і псевдокод.",
+      "howItWorks": "Для кожного рушія існують спеціалізовані модулі координації та мости: src/hopper/ (bridge/hopper_bridge.py), src/ghidra/ (bridge/ghidra/ReaGhidraBridge.java), src/ida/ (bridge/ida/hexrays_queries.py) та bridge/cutter/rea_bridge.py. Життєвий цикл процесів і таймаути контролює src/providers/BridgeStartupCoordinator.ts, а результати приводяться до єдиних контрактів.",
+      "files": [
+        "src/providers/BridgeStartupCoordinator.ts",
+        "src/hopper/BridgeLauncher.ts",
+        "src/ghidra/GhidraAdmission.ts",
+        "src/ida/IdaCallGraph.ts",
+        "bridge/hopper_bridge.py",
+        "bridge/ghidra/ReaGhidraBridge.java",
+        "bridge/ida/hexrays_queries.py",
+        "bridge/cutter/rea_bridge.py"
+      ],
+      "highlights": [
+        "Підтримка Windows, macOS і Linux (x64/ARM, включно з нативним аддоном для Windows)",
+        "Підтримка спеціалізованих форматів: Go, Rust, IL2CPP, Erlang, LabVIEW, UEFI та прошивок",
+        "Чітке розмежування ліцензій: REA працює лише з легально отриманими інструментами користувача"
+      ]
+    },
+    {
+      "name": "Аналіз JavaScript, Electron, веб-бандлів, .NET та Android APK",
+      "summary": "Інспектує десктопні Electron-застосунки, обфускований JS, збірки .NET, веб-сторінки та Android-пакети.",
+      "howItWorks": "Воркери JavaScriptAnalysisWorker.ts у src/javascript/ розбирають скрипти, source maps та V8-артефакти; src/electron/ElectronFuseReader.ts читає конфігурацію Electron Fuses; src/dotnet/ManagedArtifactInspector.ts аналізує .NET-збірки; а src/android/ разом із bridge/android/ReaJadxBridge.java і src/composition/apktool.ts декомпілюють APK, маніфести й JNI-бібліотеки.",
+      "files": [
+        "src/javascript/analysis/JavaScriptAnalysisWorker.ts",
+        "src/electron/ElectronFuseReader.ts",
+        "src/dotnet/ManagedArtifactInspector.ts",
+        "src/android/AndroidManifestXml.ts",
+        "src/composition/apktool.ts",
+        "bridge/android/ReaJadxBridge.java"
+      ],
+      "highlights": [
+        "Відстеження IPC-каналів Electron (від сторінки через preload до main-процесу)",
+        "Аналіз маніфестів Android, підписів APK і прогард-мапінгів",
+        "Підтримка смарт-контрактів EVM (third_party/evmole) та WebAssembly (WABT)"
+      ]
+    },
+    {
+      "name": "Динамічне спостереження, перехоплення трафіку та RL-середовища",
+      "summary": "Записує поведінку програм у реальному часі (Frida, LLDB, браузер, mitmproxy, PCAP) та будує практичні RL-середовища.",
+      "howItWorks": "Модулі src/frida/FridaInstrumentationManager.ts, bridge/native/rea_lldb_tracer.py, src/captures/TsharkCaptureProvider.ts, src/pcap/ і bridge/mitmproxy/capture.py фіксують виклики, HTTP/DNS-трафік і падіння. Окремі скрипти bridge/agentenv/ (capture.py, computer.py, solve.py) перетворюють записані веб-сесії або Linux-десктопи на локальні RL-тренажери для агентів.",
+      "files": [
+        "src/frida/FridaInstrumentationManager.ts",
+        "src/captures/TsharkCaptureProvider.ts",
+        "src/browser/BrowserScenarioSessionPort.ts",
+        "bridge/native/rea_lldb_tracer.py",
+        "bridge/mitmproxy/capture.py",
+        "bridge/agentenv/capture.py",
+        "bridge/agentenv/solve.py"
+      ],
+      "highlights": [
+        "Відтворення веб-сценаріїв і мережевих записів без доступу до продакшену",
+        "Аналіз дампів падінь через pwntools і pwndbg (bridge/pwntools/, bridge/pwndbg/)",
+        "Інтеграція з інструментами інспекції нативного UI на macOS і Windows"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Ядро побудоване на TypeScript (ESM-пакет rea-agents для Node.js 22/24/26) із модульним поділом на провайдери аналізу в src/, мости до зовнішніх рушіїв на Python/Java/Swift у bridge/, платформені скіли/плагіни (.agents/, .claude-plugin/, .codex-plugin/, .cursor-plugin/) та документаційний портал website/.",
+    "entryPoints": [
+      {
+        "path": "scripts/rea.mjs",
+        "role": "Виконуваний CLI-запускач бінарників rea та rea-agents"
+      },
+      {
+        "path": "src/main.ts",
+        "role": "Головна точка входу сервера та командного раннера"
+      },
+      {
+        "path": "src/cli.ts",
+        "role": "CLI-інтерфейс для автономного аналізу, налаштування агентів і роботи зі знімками"
+      },
+      {
+        "path": "src/server/EvidenceMcpServer.ts",
+        "role": "Реалізація MCP-сервера, що надає інструменти дослідження й доказові відповіді AI-агентам"
+      },
+      {
+        "path": "mcp.json",
+        "role": "Декларативний маніфест конфігурації MCP-сервера"
+      }
+    ],
+    "components": [
+      {
+        "name": "MCP-сервер, CLI та діагностика",
+        "role": "Реєстрація інструментів, маршрутизація команд, перевірка готовності середовища та управління сесіями",
+        "files": [
+          "src/main.ts",
+          "src/cli.ts",
+          "src/server/EvidenceMcpServer.ts",
+          "src/server/EvidenceMcpServerCore.ts",
+          "src/mcpDoctor.ts",
+          "src/doctorRuntime.ts"
+        ]
+      },
+      {
+        "name": "Провайдери статичного й бінарного аналізу",
+        "role": "Адаптери для Hopper, Ghidra, IDA, Rizin, Cutter, .NET, JavaScript, Electron, Android і прошивок",
+        "files": [
+          "src/providers/BridgeStartupCoordinator.ts",
+          "src/hopper/HopperAnalysisProfile.ts",
+          "src/ghidra/GhidraAnalysisProfile.ts",
+          "src/javascript/analysis/JavaScriptAnalysisWorker.ts",
+          "src/dotnet/ManagedArtifactInspector.ts",
+          "src/firmware/FirmwareProvider.ts"
+        ]
+      },
+      {
+        "name": "Мости (Bridges) та RL-середовища",
+        "role": "Зовнішні скрипти й розширення на Python, Java і Swift для взаємодії з декомпіляторами, трасерами та ізольованими середовищами",
+        "files": [
+          "bridge/hopper_bridge.py",
+          "bridge/ghidra/ReaGhidraBridge.java",
+          "bridge/ida/hexrays_queries.py",
+          "bridge/android/ReaJadxBridge.java",
+          "bridge/native/ReaNativeUI.swift",
+          "bridge/agentenv/computer.py"
+        ]
+      },
+      {
+        "name": "Скіли, плагіни та документація",
+        "role": "Готові скіли й маніфести для Claude Code, Codex, Cursor, а також довідники та кейс-стаді",
+        "files": [
+          ".agents/skills/reverse-engineer-anything/SKILL.md",
+          ".claude-plugin/marketplace.json",
+          "docs/getting-started/installation.md",
+          "docs/getting-started/cli.md",
+          "docs/reference/mcp-contracts.md",
+          "docs/reference/supported-targets.md"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач ставить питання AI-агенту (або запускає CLI scripts/rea.mjs / src/cli.ts) щодо бінарника, Electron-застосунку, APK чи веб-сайту.",
+      "2. EvidenceMcpServer (src/server/EvidenceMcpServer.ts) обирає відповідний провайдер і через BridgeStartupCoordinator запускає локальний міст (Hopper, Ghidra, IDA, JADX, Frida, JS-воркер або Tshark).",
+      "3. Провайдер витягує фактичні артефакти — адреси, інструкції, IPC-канали, AST/source maps, мережеві пакети — і фіксує межі достовірності.",
+      "4. Результати повертаються агенту в структурованому вигляді з доказами, які агент може перевірити повторними запитами або використати для реконструкції функції / RL-середовища."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "package.json",
+      "role": "Маніфест пакета rea-agents (v7.1.0), бінарники rea/rea-agents та перелік файлів дистрибуції"
+    },
+    {
+      "path": "README.md",
+      "role": "Головна документація, приклади кейсів (Dino, Notion, Aegis, DX-Ball, TH04), ліцензійні застереження та швидкий старт"
+    },
+    {
+      "path": "src/server/EvidenceMcpServer.ts",
+      "role": "Ядро MCP-сервера з контрактами доказів для AI-агентів"
+    },
+    {
+      "path": "src/cli.ts",
+      "role": "Командний інтерфейс запуску аналізу й керування знімками"
+    },
+    {
+      "path": ".agents/skills/reverse-engineer-anything/SKILL.md",
+      "role": "Основний скіл для AI-агентів із посиланнями на методики аналізу різних платформ"
+    },
+    {
+      "path": "docs/reference/supported-targets.md",
+      "role": "Повний перелік підтримуваних цілей аналізу та вимог до провайдерів"
+    },
+    {
+      "path": "docs/reference/mcp-contracts.md",
+      "role": "Специфікація контрактів MCP-інструментів, сесій і згенерований каталог"
+    },
+    {
+      "path": "DISCLAIMER.md",
+      "role": "Правила відповідального та законного використання інструментів реверс-інжинірингу"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "Node.js",
+      "Python",
+      "Java",
+      "Swift"
+    ],
+    "runtimes": [
+      "Node.js 24.22.1"
+    ],
+    "packageManagers": [
+      "npm"
+    ],
+    "services": [
+      "Model Context Protocol (MCP)",
+      "Ghidra",
+      "Hopper Disassembler",
+      "IDA Pro",
+      "Frida",
+      "mitmproxy"
+    ],
+    "envVars": []
+  }
+}

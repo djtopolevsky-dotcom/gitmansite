@@ -1,0 +1,243 @@
+{
+  "slug": "offgridpete-fieldwatch",
+  "repo": {
+    "fullName": "OffGridPete/Fieldwatch",
+    "owner": "OffGridPete",
+    "name": "Fieldwatch",
+    "url": "https://github.com/OffGridPete/Fieldwatch",
+    "homepage": null,
+    "description": "Receive-only Wi-Fi and Bluetooth LE observer for Android. MIT.",
+    "language": "Kotlin",
+    "license": "MIT",
+    "stars": 5207,
+    "topics": [],
+    "defaultBranch": "main",
+    "commit": "a819485cd8183848a015c4c92efb50a9c1ed0b2a",
+    "pushedAt": "2026-12-10T13:33:10Z",
+    "analyzedAt": "2026-12-16T13:30:00Z"
+  },
+  "summary": {
+    "headline": "Пасивний офлайн-спостерігач Wi-Fi та Bluetooth LE для Android із бібліотекою 250+ радіосигнатур, картою й виявленням аномалій",
+    "overview": "Fieldwatch — це повністю пасивний (receive-only) Android-застосунок на Kotlin без зовнішнього бекенду, акаунтів, реклами та додаткових USB-донглів. Він фіксує Wi-Fi точки доступу, Bluetooth LE-пристрої, сигнали дронів Remote ID, супутникові GNSS-відхилення та зміни стільникових веж у межах ОС Android, розпізнає понад 250 радіосигнатур (стандарту RSI-1), будує офлайн-маршрути на карті, дозволяє вистежувати BLE-джерело за гучністю сигналу (Hunt) та формує звіти й PDF-дебрифи прямо на телефоні.",
+    "category": "Інші",
+    "subcategory": "Пасивний радіомоніторинг Wi-Fi та BLE для Android",
+    "categoryKey": "other",
+    "audience": [
+      "Дослідники радіоефіру та фахівці з приватності, яким потрібен офлайн-моніторинг без додаткового заліза",
+      "Користувачі Android, що перевіряють оточення на трекери, невідомі камери чи аномалії зв'язку",
+      "Розробники на Kotlin/Android, які вивчають декодування BLE-реклами, Remote ID та роботу з офлайн-картами"
+    ],
+    "tags": [
+      "kotlin",
+      "android",
+      "wifi",
+      "bluetooth-le",
+      "rf-monitoring",
+      "offline-maps",
+      "remote-id",
+      "privacy"
+    ]
+  },
+  "features": [
+    {
+      "name": "Бібліотека 250+ радіосигнатур (RSI-1) та декодування BLE/Wi-Fi",
+      "summary": "Розпізнає виробників, класи пристроїв, BLE-трекери, розумний дім (Matter, HomeKit, BTHome, Fast Pair) та дозволяє додавати власні сигнатури.",
+      "howItWorks": "Декодери domain/AdvPayloadDecoder.kt, OuiLookup.kt та RadioDb.kt зіставляють MAC/OUI та рекламні пакети BLE з вбудованою базою app/src/main/assets/lookups/radiodb.bin і каталогом сигнатур стандарту Radio Signature Interchange (dist/fieldwatch-signatures.rsi). Підтримується розпізнавання Matter, HomeKit, FastPair, BTHome та користувацькі закладки з алертами.",
+      "files": [
+        "app/src/main/java/app/fieldwatch/domain/AdvPayloadDecoder.kt",
+        "app/src/main/java/app/fieldwatch/domain/DefaultCatalog.kt",
+        "app/src/main/java/app/fieldwatch/domain/RadioDb.kt",
+        "app/src/main/java/app/fieldwatch/domain/OuiLookup.kt",
+        "app/src/main/java/app/fieldwatch/domain/Matter.kt",
+        "app/src/main/java/app/fieldwatch/domain/FastPair.kt",
+        "dist/fieldwatch-signatures.rsi",
+        "app/src/main/assets/lookups/radiodb.bin"
+      ],
+      "highlights": [
+        "Експорт та імпорт власних сигнатур і налаштувань",
+        "Фільтрація за типом радіо, рівнем сигналу, новизною або супроводом у русі (FilterEngine.kt)",
+        "Технічна специфікація підходу описана в docs/papers/Fieldwatch_Scanning_and_Signatures.pdf"
+      ]
+    },
+    {
+      "name": "Детектори аномалій: трекери, BLE-флуди, дрони, GNSS та стільникові вежі",
+      "summary": "Попереджає про можливе стеження тегів, сплески нових BLE-адрес, дрони з Remote ID, перешкоди GPS, підміну довіреного Wi-Fi та незвичні стільникові вежі.",
+      "howItWorks": "Доменні модулі аналізують локальні спостереження без передачі на сервер: PairingFlood.kt виявляє сплески нових BLE-адрес однакової гучності; OpenDroneId.kt, RemoteIdSwarm.kt та FrenchRid.kt відстежують дрони в заданому периметрі (100 м – 1 км); GnssInterference.kt фіксує аномалії GPS; CellWatch.kt — нові стільникові вежі в локації; TrustedNetworkStore.kt — зміни BSSID або рівня сигналу довірених Wi-Fi мереж; TrackerPassFile.kt — тривалу присутність відокремлених тегів.",
+      "files": [
+        "app/src/main/java/app/fieldwatch/domain/PairingFlood.kt",
+        "app/src/main/java/app/fieldwatch/domain/OpenDroneId.kt",
+        "app/src/main/java/app/fieldwatch/domain/RemoteIdSwarm.kt",
+        "app/src/main/java/app/fieldwatch/domain/GnssInterference.kt",
+        "app/src/main/java/app/fieldwatch/domain/CellWatch.kt",
+        "app/src/main/java/app/fieldwatch/data/TrustedNetworkStore.kt",
+        "app/src/main/java/app/fieldwatch/data/TrackerPassFile.kt",
+        "app/src/main/java/app/fieldwatch/alert/Alerter.kt"
+      ],
+      "highlights": [
+        "П'ять окремих технічних статей у docs/papers/ чесно пояснюють межі інтерпретації кожного сигналу",
+        "Алертер Alerter.kt може працювати автономно без обов'язкових сповіщень",
+        "Суворе розмежування гіпотез спостереження та юридичних фактів"
+      ]
+    },
+    {
+      "name": "Жива карта, офлайн-карти, режим Hunt і відомі камери",
+      "summary": "Відображає пройдені маршрути, почуті радіопристрої, списки камер/сенсорів на карті та теплову хмару сигналу для пошуку BLE-джерела.",
+      "howItWorks": "Підсистема карти (data/OfflineMaps.kt, data/PathTiles.kt, domain/Geo.kt) накладає трек руху, виявлені пристрої й збережені списки камер/сенсорів (data/FlockFiles.kt, domain/FlockCameras.kt, dist/fieldwatch-sensors.geojson.gz). Режим Hunt (domain/Hunt.kt, ui/component/HuntHeatMap.kt) будує теплову хмару гучності RSSI для наближення до BLE-пристрою.",
+      "files": [
+        "app/src/main/java/app/fieldwatch/data/OfflineMaps.kt",
+        "app/src/main/java/app/fieldwatch/data/PathTiles.kt",
+        "app/src/main/java/app/fieldwatch/data/FlockFiles.kt",
+        "app/src/main/java/app/fieldwatch/domain/Hunt.kt",
+        "app/src/main/java/app/fieldwatch/ui/component/HuntHeatMap.kt",
+        "dist/fieldwatch-sensors.geojson.gz"
+      ],
+      "highlights": [
+        "Повна робота в польових умовах без інтернету",
+        "Режим приватності маскує екран і звіти, залишаючи координати лише в локальних логах",
+        "Підтримка MGRS-координат (domain/Mgrs.kt) та ліній покриття"
+      ]
+    },
+    {
+      "name": "Звіти (Sit), порівняння, PDF-дебрифи та автоматизація",
+      "summary": "Зберігає сесії спостереження (sit), порівнює їх між собою, експортує у PDF/CSV/GeoJSON і підтримує фоновий сервіс.",
+      "howItWorks": "Сховище data/SitStore.kt та LogStore.kt веде журнал сесій, domain/DebriefReport.kt і data/DebriefPdf.kt генерують підсумкові дебрифи й файли експорту (GeoExport.kt, CandidateExport.kt), а AutomationService.kt та ScanBootReceiver.kt забезпечують фонове сканування й автозапуск. Оновлення перевіряються напряму через GitHub (AppUpdateClient.kt).",
+      "files": [
+        "app/src/main/java/app/fieldwatch/data/SitStore.kt",
+        "app/src/main/java/app/fieldwatch/data/DebriefPdf.kt",
+        "app/src/main/java/app/fieldwatch/domain/DebriefReport.kt",
+        "app/src/main/java/app/fieldwatch/domain/GeoExport.kt",
+        "app/src/main/java/app/fieldwatch/AutomationService.kt",
+        "app/src/main/java/app/fieldwatch/data/AppUpdateClient.kt"
+      ],
+      "highlights": [
+        "Понад 25 мовних локалізацій в app/src/main/assets/lang/",
+        "Готові APK, інструкція та детальний User Manual прямо у dist/",
+        "Підписані релізи та підтримка оновлень через Obtainium"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Нативний Android-застосунок на Kotlin (app/build.gradle.kts) із чітким поділом на шар даних (data/), доменну логіку декодування й виявлення аномалій (domain/), систему сповіщень (alert/), фонові сервіси (AutomationService) та декларативний UI (ui/).",
+    "entryPoints": [
+      {
+        "path": "app/src/main/java/app/fieldwatch/FieldwatchApp.kt",
+        "role": "Клас Application для ініціалізації локальних сховищ, мов і конфігурації"
+      },
+      {
+        "path": "app/src/main/java/app/fieldwatch/MainActivity.kt",
+        "role": "Головна Activity, точка входу UI та керування дозволами Android"
+      },
+      {
+        "path": "app/src/main/java/app/fieldwatch/AutomationService.kt",
+        "role": "Фоновий Foreground Service для безперервного пасивного сканування з вимкненим екраном"
+      },
+      {
+        "path": "app/src/main/AndroidManifest.xml",
+        "role": "Оголошення дозволів Wi-Fi, BLE, локації, сервісів і ресиверів автозапуску"
+      }
+    ],
+    "components": [
+      {
+        "name": "Доменний аналіз і декодери",
+        "role": "Декодування BLE-реклами, OUI, Remote ID, Matter/HomeKit, фільтрація, Hunt-теплокарта та виявлення загроз",
+        "files": [
+          "app/src/main/java/app/fieldwatch/domain/AdvPayloadDecoder.kt",
+          "app/src/main/java/app/fieldwatch/domain/FilterEngine.kt",
+          "app/src/main/java/app/fieldwatch/domain/OpenDroneId.kt",
+          "app/src/main/java/app/fieldwatch/domain/PairingFlood.kt",
+          "app/src/main/java/app/fieldwatch/domain/GnssInterference.kt"
+        ]
+      },
+      {
+        "name": "Локальні сховища та експорт",
+        "role": "Збереження пристроїв, сесій (sit), логів, офлайн-карт, довірених мереж та генерація PDF/GeoJSON",
+        "files": [
+          "app/src/main/java/app/fieldwatch/data/DeviceStore.kt",
+          "app/src/main/java/app/fieldwatch/data/SitStore.kt",
+          "app/src/main/java/app/fieldwatch/data/OfflineMaps.kt",
+          "app/src/main/java/app/fieldwatch/data/DebriefPdf.kt",
+          "app/src/main/java/app/fieldwatch/data/ConfigStore.kt"
+        ]
+      },
+      {
+        "name": "Інтерфейс користувача та алерти",
+        "role": "ViewModel, екрани карти, Hunt-радара, фільтрів, сигнатур і підсистема сповіщень",
+        "files": [
+          "app/src/main/java/app/fieldwatch/ui/FieldwatchAppUi.kt",
+          "app/src/main/java/app/fieldwatch/ui/FieldwatchViewModel.kt",
+          "app/src/main/java/app/fieldwatch/ui/component/HuntHeatMap.kt",
+          "app/src/main/java/app/fieldwatch/alert/Alerter.kt"
+        ]
+      },
+      {
+        "name": "Дистрибуція, каталоги й документація",
+        "role": "Готовий APK, бази сигнатур RSI, GeoJSON-сенсори, посібник користувача та технічні статті",
+        "files": [
+          "dist/Fieldwatch.apk",
+          "dist/Fieldwatch_User_Manual.pdf",
+          "dist/fieldwatch-signatures.rsi",
+          "docs/papers/Fieldwatch_Scanning_and_Signatures.pdf",
+          "docs/papers/Fieldwatch_GNSS_Monitoring.pdf"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Android-сканери та сенсори передають пасивні події Wi-Fi, Bluetooth LE, GNSS та стільникових веж у сервіс збору.",
+      "2. Декодери domain/ зіставляють пакети з локальною базою radiodb.bin та сигнатурами fieldwatch-signatures.rsi, визначаючи тип і виробника.",
+      "3. Рушій правил аналізує флуди, периметр Remote ID, зсуви GNSS, невідомі вежі та тривалість супроводу тегів, формуючи події для Alerter.kt.",
+      "4. Спостереження зберігаються локально в DeviceStore / SitStore, візуалізуються на карті в FieldwatchAppUi.kt та за потреби експортуються в PDF/GeoJSON."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "app/build.gradle.kts",
+      "role": "Gradle-конфігурація Android-застосунку та залежностей"
+    },
+    {
+      "path": "README.md",
+      "role": "Огляд функціоналу, скріншоти, технічні статті, правила безпеки та інструкція встановлення"
+    },
+    {
+      "path": "app/src/main/java/app/fieldwatch/MainActivity.kt",
+      "role": "Головна точка входу UI Android-застосунку"
+    },
+    {
+      "path": "app/src/main/java/app/fieldwatch/ui/FieldwatchViewModel.kt",
+      "role": "Стан інтерфейсу, фільтри та взаємодія з доменом і сховищами"
+    },
+    {
+      "path": "app/src/main/java/app/fieldwatch/domain/FilterEngine.kt",
+      "role": "Рушій фільтрації радіопристроїв за сигналом, типом, рухом і новизною"
+    },
+    {
+      "path": "dist/Fieldwatch.apk",
+      "role": "Офіційна зібрана версія APK для прямого встановлення на Android 10+"
+    },
+    {
+      "path": "dist/Fieldwatch_User_Manual.pdf",
+      "role": "Повний посібник користувача Fieldwatch"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "role": "Історія змін і випусків застосунку"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Kotlin",
+      "Android",
+      "Gradle"
+    ],
+    "runtimes": [
+      "Android 10+",
+      "JDK"
+    ],
+    "packageManagers": [
+      "Gradle"
+    ],
+    "services": [
+      "GitHub Releases"
+    ],
+    "envVars": []
+  }
+}

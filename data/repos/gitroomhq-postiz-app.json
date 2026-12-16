@@ -1,0 +1,333 @@
+{
+  "slug": "gitroomhq-postiz-app",
+  "repo": {
+    "fullName": "gitroomhq/postiz-app",
+    "owner": "gitroomhq",
+    "name": "postiz-app",
+    "url": "https://github.com/gitroomhq/postiz-app",
+    "homepage": "https://postiz.com",
+    "description": "📨 The ultimate agentic social media scheduling tool 🤖",
+    "language": "TypeScript",
+    "license": "AGPL-3.0",
+    "stars": 43868,
+    "topics": [
+      "agents",
+      "ai-agents",
+      "cli",
+      "mcp",
+      "nextjs",
+      "open-source",
+      "open-source-social-media-scheduling-tool",
+      "oss",
+      "postiz-cloud",
+      "postiz-hosted",
+      "redis",
+      "scheduling-tool",
+      "social-media-scheduling-tool",
+      "typescript"
+    ],
+    "defaultBranch": "main",
+    "commit": "1a298a3f002df142afe0cf9cbc739c5e471dd88a",
+    "pushedAt": "2026-12-16T03:40:47Z",
+    "analyzedAt": "2026-12-16T11:49:00Z"
+  },
+  "summary": {
+    "headline": "Агентна open-source платформа планування, автоматизації та аналітики контенту для соціальних мереж",
+    "overview": "Postiz — це self-hosted та хмарна (Postiz Cloud) платформа керування соціальними мережами на базі Next.js, NestJS, Prisma (PostgreSQL), Redis і Temporal. Вона поєднує крос-постинг і календар публікацій для 14+ платформ (Instagram, YouTube, TikTok, LinkedIn, X, Reddit, Threads, Bluesky, Mastodon, Discord, Slack тощо), AI Copilot та Smart Agent на базі Mastra й LangGraph, вбудований MCP-інтерфейс, AI-кліпінг і генерацію відео/зображень, командну співпрацю, аналітику, Public API з Node.js SDK та інтеграції з n8n і Make.com.",
+    "category": "AI агенти",
+    "subcategory": "Агентна автоматизація контенту та соціальних мереж",
+    "categoryKey": "ai-agents",
+    "audience": [
+      "Маркетингові команди, SMM-агенції та контент-кріейтори",
+      "Розробники AI-агентів, які підключають публікацію контенту через MCP, CLI або SDK",
+      "Команди, що шукають self-hosted альтернативу Buffer / Hootsuite на власній інфраструктурі"
+    ],
+    "tags": [
+      "typescript",
+      "nextjs",
+      "nestjs",
+      "prisma",
+      "temporal",
+      "mcp",
+      "mastra",
+      "langgraph",
+      "social-media",
+      "automation"
+    ]
+  },
+  "features": [
+    {
+      "name": "Крос-постинг, календар та інтеграції з 14+ соцмережами",
+      "summary": "Планує та публікує пости, треди, коментарі й затримки в Instagram, YouTube, TikTok, X, LinkedIn, Reddit, Threads, Bluesky, Mastodon, Discord, Slack та інші мережі.",
+      "howItWorks": "Менеджер інтеграцій libraries/nestjs-libraries/src/integrations/integration.manager.ts об'єднує провайдерів за єдиним інтерфейсом social.integrations.interface.ts. Контролери apps/backend/src/api/routes/posts.controller.ts, integrations.controller.ts і sets.controller.ts приймають розклад публікацій, а оркестратор apps/orchestrator/ виконує відкладені та повторювані публікації через Temporal.",
+      "files": [
+        "libraries/nestjs-libraries/src/integrations/integration.manager.ts",
+        "libraries/nestjs-libraries/src/integrations/social/social.integrations.interface.ts",
+        "apps/backend/src/api/routes/posts.controller.ts",
+        "apps/backend/src/api/routes/integrations.controller.ts",
+        "apps/backend/src/api/routes/sets.controller.ts",
+        "apps/orchestrator/src/activities/post.activity.ts"
+      ],
+      "highlights": [
+        "Календарний перегляд, повторні пости, набори (sets), підписи та RSS автопостинг",
+        "Вбудовані й глобальні plugs, клієнтські групи та командне коментування",
+        "Розширення для браузера apps/extension/ для додаткових cookie-провайдерів"
+      ]
+    },
+    {
+      "name": "AI Copilot, Smart Agent та агентний граф на Mastra й LangGraph",
+      "summary": "Дозволяє керувати плануванням і створенням контенту через вбудованого Smart Agent та зовнішніх AI-агентів (Claude, ChatGPT, Codex, Cursor, Hermes).",
+      "howItWorks": "Модулі libraries/nestjs-libraries/src/chat/mastra.service.ts, load.tools.service.ts та mcp.relay.service.ts підключають агентні інструменти через Mastra та Model Context Protocol, а libraries/nestjs-libraries/src/agent/agent.graph.service.ts реалізує граф агентних задач на LangGraph. На бекенді запити обслуговує apps/backend/src/api/routes/copilot.controller.ts, а на фронтенді — CopilotKit і сторінки apps/frontend/src/app/(app)/(site)/agents/.",
+      "files": [
+        "libraries/nestjs-libraries/src/chat/mastra.service.ts",
+        "libraries/nestjs-libraries/src/chat/mcp.relay.service.ts",
+        "libraries/nestjs-libraries/src/chat/load.tools.service.ts",
+        "libraries/nestjs-libraries/src/agent/agent.graph.service.ts",
+        "apps/backend/src/api/routes/copilot.controller.ts",
+        "apps/frontend/src/app/(app)/(site)/agents/page.tsx"
+      ],
+      "highlights": [
+        "Підтримка MCP-сервера, AI Agents CLI та конекторів для провідних агентних клієнтів",
+        "Генерація текстів, ідей, зображень і підбір тегів із власним OpenAI/LLM-ключем або в хмарі",
+        "Наявний CLI-таск apps/commands/src/tasks/agent.run.ts для запуску агентних сценаріїв"
+      ]
+    },
+    {
+      "name": "Надійні Temporal-воркфлоу, автопостинг та автоматизації",
+      "summary": "Оркеструє складні фонові процеси — від автопостингу та вебхуків до відео-кліпінгу й email-дайджестів — на базі Temporal.",
+      "howItWorks": "Окремий сервіс apps/orchestrator/src/main.ts запускає Temporal-воркери з воркфлоу automation.workflow.ts, autopost.workflow.ts, clipping.workflow.ts та digest.email.workflow.v2.ts. Активності в apps/orchestrator/src/activities/ виконують ідемпотентні кроки публікації, обробки медіа та викликів зовнішніх API, що гарантує відновлення після збоїв.",
+      "files": [
+        "apps/orchestrator/src/main.ts",
+        "apps/orchestrator/src/workflows/automation.workflow.ts",
+        "apps/orchestrator/src/workflows/autopost.workflow.ts",
+        "apps/orchestrator/src/workflows/clipping.workflow.ts",
+        "apps/orchestrator/src/workflows/digest.email.workflow.v2.ts",
+        "apps/backend/src/api/routes/automations.controller.ts",
+        "apps/backend/src/api/routes/autopost.controller.ts"
+      ],
+      "highlights": [
+        "Стійке до перезапусків виконання довготривалих сценаріїв публікації",
+        "Регулярне оновлення OAuth-токенів і шифрування секретів через воркфлоу",
+        "Інтеграція з n8n, Make.com і Zapier через вебхуки та тригери"
+      ]
+    },
+    {
+      "name": "AI-кліпінг, генерація відео й медіа-менеджмент",
+      "summary": "Нарізає короткі кліпи з довгих відео, генерує медіаконтент і підключає сторонні відео-сервіси на кшталт HeyGen та ReelFarm.",
+      "howItWorks": "Менеджер медіа та відео libraries/nestjs-libraries/src/videos/video.manager.ts працює разом із провайдерами сторонніх сервісів у libraries/nestjs-libraries/src/3rdparties/ (heygen.provider.ts, reelfarm.provider.ts, hubspot.provider.ts). Ендпоїнти apps/backend/src/api/routes/clipping.controller.ts і media.controller.ts керують завантаженням файлів (зокрема в Cloudflare R2 / S3) та нарізкою відео.",
+      "files": [
+        "libraries/nestjs-libraries/src/videos/video.manager.ts",
+        "libraries/nestjs-libraries/src/3rdparties/heygen/heygen.provider.ts",
+        "libraries/nestjs-libraries/src/3rdparties/reelfarm/reelfarm.provider.ts",
+        "apps/backend/src/api/routes/clipping.controller.ts",
+        "apps/backend/src/api/routes/media.controller.ts",
+        "apps/orchestrator/src/activities/video.activity.ts"
+      ],
+      "highlights": [
+        "Підтримка Cloudflare R2 / S3-сумісного сховища для медіафайлів",
+        "Вбудовані віджети та сторінка керування медіабібліотекою",
+        "Можливість підключати власні AI-провайдери для генерації зображень і відео"
+      ]
+    },
+    {
+      "name": "Public API, Node.js SDK, аналітика та командна робота",
+      "summary": "Надає публічний REST API, офіційний TypeScript/Node.js SDK, детальну аналітику каналів і систему білінгу та ролей.",
+      "howItWorks": "Публічні маршрути зібрані в apps/backend/src/public-api/public.api.module.ts (зокрема v1/public.integrations.controller.ts), а пакет apps/sdk/ публікується в npm як @postiz/node. Аналітика, вебхуки та моніторинг працюють через відповідні NestJS-контролери, зберігаючи всі сутності в PostgreSQL через Prisma-схему.",
+      "files": [
+        "apps/backend/src/public-api/public.api.module.ts",
+        "apps/backend/src/public-api/routes/v1/public.integrations.controller.ts",
+        "apps/sdk/src/index.ts",
+        "apps/backend/src/api/routes/analytics.controller.ts",
+        "apps/backend/src/api/routes/webhooks.controller.ts",
+        "libraries/nestjs-libraries/src/database/prisma/schema.prisma"
+      ],
+      "highlights": [
+        "Повнофункціональна open-source версія без штучного обмеження фіч (ліцензія AGPL-3.0)",
+        "Готові конфіги для розгортання через Docker Compose, Railway або Coolify",
+        "Підтримка мультиорганізацій, модерації, білінгу (Stripe) та сповіщень (Resend)"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Репозиторій побудований як pnpm-монорепозиторій із застосунками в apps/ (frontend на Next.js, backend на NestJS, orchestrator на Temporal, CLI commands, розширення extension та Node.js SDK) і спільними бібліотеками в libraries/ (бізнес-логіка NestJS, Prisma ORM, Mastra/LangGraph-агенти, інтеграції соцмереж та React-компоненти).",
+    "entryPoints": [
+      {
+        "path": "apps/backend/src/main.ts",
+        "role": "Точка входу основного API-сервера NestJS (REST, Public API, авторизація, Copilot)"
+      },
+      {
+        "path": "apps/orchestrator/src/main.ts",
+        "role": "Точка входу Temporal-воркера для виконання воркфлоу публікацій, автопостингу та кліпінгу"
+      },
+      {
+        "path": "apps/frontend/src/app/(app)/(site)/launches/page.tsx",
+        "role": "Головний інтерфейс календаря й планування запусків у Next.js"
+      },
+      {
+        "path": "apps/commands/src/main.ts",
+        "role": "CLI-сервіс для фонових команд, оновлення токенів і запуску агентів"
+      },
+      {
+        "path": "apps/sdk/src/index.ts",
+        "role": "Точка входу офіційного Node.js SDK (@postiz/node) для Public API"
+      }
+    ],
+    "components": [
+      {
+        "name": "Backend API (apps/backend)",
+        "role": "Обробка HTTP-запитів, OAuth-авторизація соцмереж, публікації, аналітика, білінг та Public API v1",
+        "files": [
+          "apps/backend/src/main.ts",
+          "apps/backend/src/app.module.ts",
+          "apps/backend/src/api/api.module.ts",
+          "apps/backend/src/public-api/public.api.module.ts"
+        ]
+      },
+      {
+        "name": "Temporal Orchestrator (apps/orchestrator)",
+        "role": "Надійне виконання відкладених постів, автоматизацій, відеообробки та email-дайджестів",
+        "files": [
+          "apps/orchestrator/src/main.ts",
+          "apps/orchestrator/src/app.module.ts",
+          "apps/orchestrator/src/workflows/autopost.workflow.ts",
+          "apps/orchestrator/src/activities/integrations.activity.ts"
+        ]
+      },
+      {
+        "name": "Frontend & Browser Extension (apps/frontend, apps/extension)",
+        "role": "Веб-інтерфейс на Next.js/React із Tiptap-редактором і CopilotKit, а також Chrome-розширення",
+        "files": [
+          "apps/frontend/src/app/(app)/(site)/layout.tsx",
+          "apps/frontend/src/app/(app)/(site)/agents/page.tsx",
+          "apps/frontend/src/app/(app)/(site)/automations/page.tsx",
+          "apps/extension/src/background.ts"
+        ]
+      },
+      {
+        "name": "Спільні бібліотеки та БД (libraries/nestjs-libraries)",
+        "role": "Prisma-моделі PostgreSQL, інтеграції соцмереж, Mastra/LangGraph-агенти, OpenAI та відео-менеджер",
+        "files": [
+          "libraries/nestjs-libraries/src/database/prisma/schema.prisma",
+          "libraries/nestjs-libraries/src/integrations/integration.manager.ts",
+          "libraries/nestjs-libraries/src/chat/mastra.service.ts",
+          "libraries/nestjs-libraries/src/agent/agent.graph.service.ts",
+          "libraries/nestjs-libraries/src/openai/openai.service.ts"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач у Next.js-інтерфейсі (або зовнішній агент через MCP / Public API / @postiz/node SDK) створює пост, медіа або автоматизацію.",
+      "2. apps/backend зберігає дані в PostgreSQL через Prisma, кешує стани в Redis та завантажує медіа в S3 / Cloudflare R2.",
+      "3. Для відкладених публікацій, автопостингу чи AI-кліпінгу бекенд запускає відповідний Temporal-воркфлоу в apps/orchestrator.",
+      "4. У призначений час воркер виконує активність через integration.manager.ts і надсилає контент в офіційні OAuth API соцмереж.",
+      "5. Статуси доставки, аналітика та сповіщення зберігаються в БД, транслюються через вебхуки й відображаються в дашборді."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "package.json",
+      "role": "Кореневий маніфест монорепозиторію зі скриптами збірки, запуску, Prisma та тестування"
+    },
+    {
+      "path": "README.md",
+      "role": "Документація продукту, порівняння Postiz Cloud і self-hosted версії та список інтеграцій"
+    },
+    {
+      "path": "docker-compose.yaml",
+      "role": "Конфігурація розгортання Postiz разом із PostgreSQL, Redis та Temporal"
+    },
+    {
+      "path": "libraries/nestjs-libraries/src/database/prisma/schema.prisma",
+      "role": "Повна схема бази даних PostgreSQL для користувачів, постів, каналів, аналітики й агентів"
+    },
+    {
+      "path": "libraries/nestjs-libraries/src/integrations/integration.manager.ts",
+      "role": "Реєстр і диспетчер усіх підключених соціальних платформ"
+    },
+    {
+      "path": "libraries/nestjs-libraries/src/chat/mastra.service.ts",
+      "role": "Сервіс AI-агента та інтеграції з інструментами й MCP на базі Mastra"
+    },
+    {
+      "path": "apps/backend/src/main.ts",
+      "role": "Запуск NestJS-сервера з API та інтеграційними ендпоїнтами"
+    },
+    {
+      "path": "apps/orchestrator/src/main.ts",
+      "role": "Запуск Temporal-воркерів для фонового планування й автоматизацій"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "Node.js",
+      "Next.js",
+      "NestJS",
+      "React",
+      "Prisma"
+    ],
+    "runtimes": [
+      "Node.js 22.23.4"
+    ],
+    "packageManagers": [
+      "pnpm"
+    ],
+    "services": [
+      "PostgreSQL",
+      "Redis",
+      "Temporal",
+      "Cloudflare R2",
+      "Elasticsearch / OpenSearch",
+      "Stripe",
+      "Resend",
+      "Model Context Protocol (MCP)"
+    ],
+    "envVars": [
+      {
+        "name": "DATABASE_URL",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "REDIS_URL",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "JWT_SECRET",
+        "secret": true,
+        "optional": false
+      },
+      {
+        "name": "FRONTEND_URL",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "NEXT_PUBLIC_BACKEND_URL",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "BACKEND_INTERNAL_URL",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "STORAGE_PROVIDER",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "CLOUDFLARE_ACCESS_KEY",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "CLOUDFLARE_SECRET_ACCESS_KEY",
+        "secret": true,
+        "optional": true
+      }
+    ]
+  }
+}

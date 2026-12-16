@@ -1,0 +1,337 @@
+{
+  "slug": "doorlessai-explainer-video",
+  "repo": {
+    "fullName": "doorlessai/explainer-video",
+    "owner": "doorlessai",
+    "name": "explainer-video",
+    "url": "https://github.com/doorlessai/explainer-video",
+    "homepage": "https://doorlessai.github.io/explainer-video/",
+    "description": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI video cost. Skill for Claude Code, Codex, Antigravity & Cursor.",
+    "language": "HTML",
+    "license": "MIT",
+    "stars": 2194,
+    "topics": [
+      "agent-skills",
+      "claude-code",
+      "claude-skills",
+      "code-animation",
+      "codex",
+      "codex-skill",
+      "cursor",
+      "data-visualization",
+      "explainer-video",
+      "faceless-youtube",
+      "google-antigravity",
+      "manim",
+      "mcp-server",
+      "motion-graphics",
+      "product-launch",
+      "remotion",
+      "threejs",
+      "video-generation",
+      "webgl",
+      "youtube-automation"
+    ],
+    "defaultBranch": "main",
+    "commit": "ed9397ac0e5b65c9c1f586845cf77d11e664e83c",
+    "pushedAt": "2026-12-16T04:54:24Z",
+    "analyzedAt": "2026-12-16T11:42:00.000Z"
+  },
+  "summary": {
+    "headline": "Детермінований Three.js / WebGL / Canvas рушій і Agent Skill для створення 1080p explainer-відео та 3D-презентацій у 132 стилях топових YouTube-каналів (Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO) із нульовими витратами на відео-API",
+    "overview": "Explainer Video поєднує 132 арт-режисовані шаблони у 8 колекціях (`16:9` і `9:16`), локальний браузерний рендеринг через Playwright/Chromium, автоматичну перевірку верстки `readcheck`, синтез озвучення (`edge-tts`) із процедурним Foley-звуком та зведенням у FFmpeg. Проєкт постачається як Agent Skill, MCP-сервер і студія для Claude Code, OpenAI Codex, Google Antigravity та Cursor.",
+    "category": "Відео",
+    "subcategory": "Програмна генерація 3D/Canvas explainer-відео та Agent Skill",
+    "categoryKey": "video",
+    "audience": [
+      "Автори YouTube/Shorts та faceless-каналів, яким потрібна стабільна 1080p 3D- і motion-графіка з чітким текстом і точними цифрами без галюцинацій та витрат на Sora/Runway/Kling",
+      "Розробники й SaaS-засновники, що генерують 3D-тизери продуктів, інтерактивні тури та CLI-демо прямо з коду або опису репозиторію",
+      "Користувачі Claude Code, Codex, Cursor і Google Antigravity, які хочуть режисувати, рендерити та перевіряти відео через скіл і локальний MCP-сервер"
+    ],
+    "tags": [
+      "explainer-video",
+      "threejs",
+      "webgl",
+      "canvas",
+      "playwright",
+      "ffmpeg",
+      "edge-tts",
+      "agent-skills",
+      "mcp",
+      "motion-graphics",
+      "youtube-automation"
+    ]
+  },
+  "features": [
+    {
+      "name": "132 детерміновані 3D та Canvas-стилі у 8 колекціях (`16:9` і `9:16`)",
+      "summary": "Бібліотека із 100+ стилів за мотивами вірусних YouTube-каналів і 32 шаблонів для SaaS-запусків, CLI-демо та вертикальних Shorts із нативним перекадруванням.",
+      "howItWorks": "Кожен стиль (`styles/<id>/STYLE.md`) описує палітру, типографіку, камеру, світло й сцену поверх спільного runtime (`cinema.js`, `motion.js`, `shaders.js`, `physical-world.js`, `three-helpers.js`). Стилі охоплюють 8 колекцій — від `Product & Launches` та `Viral Shorts` до інфографіки, 3D-інженерії, картографії, науки (`@kurzgesagt`, `@3blue1brown`, `@Vox`) і нуар-досьє (`@LEMMiNO`, `@fern-tv`), підтримуючи `1920×1080` і `1080×1920`.",
+      "files": [
+        "styles/INDEX.md",
+        "styles/kurzgesagt-cosmos/STYLE.md",
+        "styles/vox-halftone/STYLE.md",
+        "styles/llm-transformer-3d/STYLE.md",
+        "styles/macbook-3d-showcase/STYLE.md",
+        "styles/wealth-scale-skyscraper/STYLE.md",
+        "core/runtime/cinema.js",
+        "core/runtime/shaders.js"
+      ],
+      "highlights": [
+        "Чіткий векторний/3D-текст і точні графіки без типових помилок генеративних відео-моделей",
+        "Миттєва зміна тексту або даних шляхом повторного детермінованого рендеру",
+        "Нативна підтримка горизонтального (`16:9`) та вертикального (`9:16`) форматів"
+      ]
+    },
+    {
+      "name": "Локальний рендер у Chromium + автоматичний QA-контроль `readcheck`",
+      "summary": "Покадровий рендер через `playwright-core` і Three.js з автоматичною перевіркою меж тексту, перекриттів і читабельності в обох співвідношеннях сторін.",
+      "howItWorks": "`core/render/browser.mjs` і `core/render/render-video.mjs` запускають сцену (`stage.js`, `player.js`) у локальному headless Chromium, а `core/render/readcheck.mjs` інспектує кадри в `16:9` і `9:16` на вихід тексту за межі екрана й накладання елементів ще до фінального експорту MP4. Локальний сервер `server.mjs` надає живу галерею стилів і прев'ю.",
+      "files": [
+        "core/render/render-video.mjs",
+        "core/render/readcheck.mjs",
+        "core/render/browser.mjs",
+        "core/render/server.mjs",
+        "core/runtime/stage.js",
+        "core/runtime/player.js"
+      ],
+      "highlights": [
+        "Автоматичний аудит верстки `readcheck` у `16:9` та `9:16`",
+        "Відсутність витрат на зовнішні GPU-кластери чи хмарний рендеринг",
+        "Вбудована галерея прев'ю на базі локального сервера"
+      ]
+    },
+    {
+      "name": "Аудіоконвеєр: безкоштовний `edge-tts`, процедурний Foley та майстеринг `-14 LUFS`",
+      "summary": "Автоматичне озвучення сценарію нейромережевим голосом, вирівнювання таймінгів сцен, синтез звукових ефектів і зведення в FFmpeg.",
+      "howItWorks": "Python-модулі в `core/audio/` генерують голос через `edge-tts` (`tts_align.py`), синтезують процедурні Foley-ефекти (`synth_audio.py`) під рухи камери та акценти, а `mix_master.py` виконує мікшування й нормалізацію гучності (до `-14 LUFS`) разом із фінальною збіркою 1080p MP4 у `core/build-film.mjs`.",
+      "files": [
+        "core/audio/tts_align.py",
+        "core/audio/synth_audio.py",
+        "core/audio/mix_master.py",
+        "core/build-film.mjs"
+      ],
+      "highlights": [
+        "Нульова вартість озвучення завдяки `edge-tts` і локальному синтезу Foley",
+        "Синхронізація тривалості сцен і титрів із таймінгами дикторського тексту",
+        "Фінальний майстеринг гучності `-14 LUFS` під стандарти YouTube і Shorts"
+      ]
+    },
+    {
+      "name": "Режим запуску продуктів та автоінгест GitHub-репозиторіїв",
+      "summary": "Побудова 3D-презентацій для open-source і SaaS-продуктів із автоматичним витягуванням ключових фактів проєкту.",
+      "howItWorks": "`core/repo-ingest.mjs` і `core/runtime/repo-payload.js` аналізують цільовий репозиторій і передають структуровані дані в 3D-шаблони запуску (наприклад `macbook-3d-showcase`, `saas-spatial-tour`, `github-3d-skyline`, `cli-terminal-launch`), формуючи персоналізований лаунч-трейлер.",
+      "files": [
+        "core/repo-ingest.mjs",
+        "core/runtime/repo-payload.js",
+        "core/scripts/build-launch-trailer.mjs",
+        "styles/saas-spatial-tour/STYLE.md"
+      ],
+      "highlights": [
+        "Один промпт для перетворення highlight'ів репозиторію на 3D-відео",
+        "32 спеціалізовані шаблони для SaaS-продуктів, CLI-демо та оглядів коду",
+        "Підтримка інтерактивних 3D-мокапів пристроїв та просторових інтерфейсів"
+      ]
+    },
+    {
+      "name": "Agent Skill, MCP-сервер і студія `Explainer Studio`",
+      "summary": "Повноцінна інтеграція з Claude Code, OpenAI Codex, Google Antigravity та Cursor через скіли, MCP-сервер і вбудовану панель студії.",
+      "howItWorks": "Скіл `skills/explainer-video/SKILL.md` з довідниками (`director-playbook.md`, `retention-hooks.md`, `dual-aspect-qa.md`, `audio-tts-guide.md`, `style-catalog.md`) навчає агента режисурі й вибору стилю. `core/mcp/server.mjs` і `studio-app.html` запускають MCP-сервер та інтерактивну панель перегляду, а встановлення працює через `npx skills add doorlessai/explainer-video`, `agy plugin install .` або маніфести `.claude-plugin` / `.cursor-plugin`.",
+      "files": [
+        "skills/explainer-video/SKILL.md",
+        "skills/explainer-video/references/director-playbook.md",
+        "skills/explainer-video/references/dual-aspect-qa.md",
+        "skills/explainer-video/scripts/quick-render.sh",
+        "core/mcp/server.mjs",
+        "core/mcp/studio-app.html",
+        ".claude-plugin/plugin.json",
+        ".cursor-plugin/plugin.json"
+      ],
+      "highlights": [
+        "Готовий режисерський плейбук і каталог стилів для AI-агентів",
+        "Локальний MCP-сервер та веб-інтерфейс `studio-app.html`",
+        "Встановлення однією командою через `skills.sh`, Claude Code, Codex, Cursor і Antigravity"
+      ]
+    },
+    {
+      "name": "Розширюваний CLI, runtime-примітиви та генерація каталогу",
+      "summary": "Утиліти збірки каталогу, інтернаціоналізації README, візуальних карток і набір повторно використовуваних 3D/2D-примітивів.",
+      "howItWorks": "`core/cli.mjs` об'єднує команди керування проєктом, `core/runtime/` надає готові компоненти (`primitives.js`, `cinema-fx.js`, `sketch-fx.js`, `motion.js`), а скрипти у `core/scripts/` автоматизують збірку каталогу (`build-catalog.mjs`), галереї, мультимовних README (9 мов у `docs/i18n/`) та тестування (`core/tests/run-all-tests.mjs`).",
+      "files": [
+        "core/cli.mjs",
+        "core/runtime/primitives.js",
+        "core/runtime/cinema-fx.js",
+        "core/runtime/sketch-fx.js",
+        "core/scripts/build-catalog.mjs",
+        "core/scripts/build-gallery.mjs",
+        "core/tests/run-all-tests.mjs"
+      ],
+      "highlights": [
+        "Багата бібліотека Three.js, шейдерних, фізичних та скетч-примітивів",
+        "Повна автоматизація збірки карток, галереї та перекладів документації",
+        "Всі результати належать користувачу під ліцензією MIT без роялті"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Модульна Node.js ESM-архітектура з поділом на три шари: бібліотека шаблонів `styles/` (132 арт-дирекції в Markdown), агентний інтерфейс (`skills/explainer-video/`, `core/mcp/`, маніфести `.claude-plugin`/`.cursor-plugin`) та рушій збірки й рендерингу `core/` (Three.js + WebGL + Canvas runtime у `core/runtime/`, рендер і QA у `core/render/` поверх `playwright-core`, Python/FFmpeg аудіоконвеєр у `core/audio/` та оркестратор `core/build-film.mjs`).",
+    "entryPoints": [
+      {
+        "path": "core/cli.mjs",
+        "role": "Основний бінарний CLI `explainer-video` для запуску сценаріїв і рендеру"
+      },
+      {
+        "path": "core/build-film.mjs",
+        "role": "Оркестратор повного циклу збірки фільму: кадри, аудіо, озвучення та фінальний MP4"
+      },
+      {
+        "path": "core/mcp/server.mjs",
+        "role": "Локальний MCP-сервер і бекенд студії для підключення coding-агентів"
+      },
+      {
+        "path": "core/render/render-video.mjs",
+        "role": "Скрипт покадрового рендерингу сцен у локальному Chromium через Playwright"
+      },
+      {
+        "path": "skills/explainer-video/SKILL.md",
+        "role": "Точка входу Agent Skill для Claude Code, Codex, Antigravity та Cursor"
+      }
+    ],
+    "components": [
+      {
+        "name": "3D / WebGL / Canvas Runtime (`core/runtime`)",
+        "role": "Надає базові модулі камери, руху, шейдерів, фізичного світу, примітивів та плеєра сцен.",
+        "files": [
+          "core/runtime/cinema.js",
+          "core/runtime/cinema-fx.js",
+          "core/runtime/motion.js",
+          "core/runtime/physical-world.js",
+          "core/runtime/primitives.js",
+          "core/runtime/shaders.js",
+          "core/runtime/stage.js",
+          "core/runtime/three-helpers.js"
+        ]
+      },
+      {
+        "name": "Рендеринг, QA-перевірка та галерея (`core/render`)",
+        "role": "Запускають сцени в headless Chromium, перевіряють перекриття тексту (`readcheck`) та обслуговують локальну галерею.",
+        "files": [
+          "core/render/browser.mjs",
+          "core/render/render-video.mjs",
+          "core/render/readcheck.mjs",
+          "core/render/server.mjs"
+        ]
+      },
+      {
+        "name": "Аудіо-синтез, озвучення та мікшування (`core/audio`)",
+        "role": "Забезпечують генерацію мовлення (`edge-tts`), таймінг-синхронізацію, процедурний Foley і майстеринг FFmpeg.",
+        "files": [
+          "core/audio/tts_align.py",
+          "core/audio/synth_audio.py",
+          "core/audio/mix_master.py"
+        ]
+      },
+      {
+        "name": "Агентні скіли, MCP та плагіни",
+        "role": "Дають AI-агентам інструменти вибору стилю, інгесту репозиторіїв, режисури та візуального прев'ю.",
+        "files": [
+          "skills/explainer-video/SKILL.md",
+          "skills/explainer-video/references/director-playbook.md",
+          "skills/explainer-video/references/style-catalog.md",
+          "core/mcp/server.mjs",
+          "core/mcp/studio-app.html",
+          "core/repo-ingest.mjs",
+          ".claude-plugin/plugin.json",
+          ".cursor-plugin/plugin.json"
+        ]
+      },
+      {
+        "name": "Каталог 132 стилів і скрипти збірки (`styles/`, `core/scripts`)",
+        "role": "Зберігають описи 132 візуальних стилів та автоматизують генерацію каталогу, прев'ю і документації.",
+        "files": [
+          "styles/INDEX.md",
+          "styles/kurzgesagt-cosmos/STYLE.md",
+          "styles/vox-halftone/STYLE.md",
+          "styles/llm-transformer-3d/STYLE.md",
+          "core/scripts/build-catalog.mjs",
+          "core/scripts/build-gallery.mjs",
+          "docs/ARCHITECTURE.md"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "Користувач описує тему відео або передає репозиторій; coding-агент за інструкціями `SKILL.md` обирає стиль із 132 шаблонів та за потреби викликає `core/repo-ingest.mjs`.",
+      "Генерується сценарій і озвучення (`tts_align.py` через `edge-tts`) із процедурними звуковими ефектами (`synth_audio.py`), щоб зафіксувати точні таймінги сцен.",
+      "Сцена на Three.js / WebGL / Canvas рендериться локально в Chromium (`render-video.mjs` + `playwright-core`), а `readcheck.mjs` перевіряє відсутність накладень і виходу тексту за межі `16:9` та `9:16`.",
+      "`build-film.mjs` та `mix_master.py` зводять відеопотік, озвучення й Foley у FFmpeg (`-14 LUFS`), формуючи фінальний 1080p MP4 без зовнішніх відео-API."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Головний довідник проєкту, порівняння з AI-відеомоделями, каталог 132 стилів у 8 колекціях та швидкий старт"
+    },
+    {
+      "path": "package.json",
+      "role": "Маніфест npm-пакета `explainer-video` (`three`, `playwright-core`), CLI-бінарника та скриптів рендеру/MCP/тестів"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "role": "Документація внутрішньої будови рушія, runtime-шару й конвеєра збірки відео"
+    },
+    {
+      "path": "skills/explainer-video/SKILL.md",
+      "role": "Основний Agent Skill для керування режисурою, стилями й рендерингом з AI-асистента"
+    },
+    {
+      "path": "core/build-film.mjs",
+      "role": "Головний скрипт складання фінального відео з візуальних кадрів та аудіодоріжок"
+    },
+    {
+      "path": "core/render/render-video.mjs",
+      "role": "Модуль покадрового захоплення Three.js/Canvas анімації в Chromium"
+    },
+    {
+      "path": "core/render/readcheck.mjs",
+      "role": "Автоматична QA-перевірка читабельності тексту й колізій у `16:9` та `9:16`"
+    },
+    {
+      "path": "core/mcp/server.mjs",
+      "role": "MCP-сервер і міст до інтерактивної студії `studio-app.html`"
+    },
+    {
+      "path": "core/audio/mix_master.py",
+      "role": "Фінальне зведення голосу, Foley-ефектів і нормалізація гучності через FFmpeg"
+    },
+    {
+      "path": "styles/INDEX.md",
+      "role": "Повний індекс 132 візуальних стилів для швидкого вибору шаблону"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "JavaScript (ESM)",
+      "Three.js & WebGL / GLSL Shaders",
+      "HTML5 Canvas & CSS3",
+      "Playwright Core (Headless Chromium)",
+      "Python (edge-tts, аудіосинтез)",
+      "FFmpeg",
+      "MCP (Model Context Protocol)",
+      "Agent Skills (SKILL.md)"
+    ],
+    "runtimes": [
+      "Node.js LTS",
+      "Python 3 (для core/audio/)",
+      "Chromium (via playwright-core)",
+      "FFmpeg"
+    ],
+    "packageManagers": [
+      "npm"
+    ],
+    "services": [
+      "Microsoft Edge TTS (безкоштовний нейромережевий синтез мовлення)",
+      "Агентні середовища (Claude Code, OpenAI Codex, Google Antigravity, Cursor)"
+    ],
+    "envVars": []
+  }
+}

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AlexsJones/llmfit — опис функцій і архітектури</title>
+  <meta name="description" content="Rust-інструмент для підбору, оцінки сумісності та планування запуску локальних LLM під конкретне залізо" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="AlexsJones/llmfit — опис функцій і архітектури" />
+  <meta property="og:description" content="Rust-інструмент для підбору, оцінки сумісності та планування запуску локальних LLM під конкретне залізо" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/alexsjones-llmfit/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/alexsjones-llmfit/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AlexsJones/llmfit — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Rust-інструмент для підбору, оцінки сумісності та планування запуску локальних LLM під конкретне залізо" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Інструменти підбору та запуску локальних LLM</span></div>
+      <h1>AlexsJones/llmfit</h1>
+      <p class="lead">Rust-інструмент для підбору, оцінки сумісності та планування запуску локальних LLM під конкретне залізо</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Hundreds of models &amp; providers. One command to find what runs on your hardware.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Rust</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 41 215</span>
+        <span class="badge">Гілка: main @ 9c15fac</span>
+        <span class="badge">Проаналізовано: 16 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>llmfit автоматично визначає параметри CPU, системної пам&#39;яті та GPU (через nvidia-smi, rocm-smi, Apple Silicon Unified Memory, Intel Arc і sysfs), після чого розраховує сумісність, оптимальну квантизацію (GGUF/MLX), очікувану швидкість генерації (tok/s) та оцінку якості для сотень моделей. Проєкт поєднує інтерактивний TUI, класичний CLI з JSON-виводом, REST API і веб-інтерфейс, настільний застосунок на Tauri, режим планування кластера (включно з Kubernetes і Ray), реальний бенчмаркінг через Ollama/llama.cpp, MCP-сервер і скіл для AI-агентів.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники локальних AI-агентів і LLM-інфраструктури</li>
+            <li>ML-інженери та адміністратори GPU-кластерів</li>
+            <li>Користувачі Ollama, llama.cpp, MLX та Docker Model Runner</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#rust</span><span class="tag">#llm</span><span class="tag">#gguf</span><span class="tag">#mlx</span><span class="tag">#hardware-detection</span><span class="tag">#quantization</span><span class="tag">#tui</span><span class="tag">#tauri</span><span class="tag">#mcp</span><span class="tag">#kubernetes</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Автовизначення заліза та оцінка сумісності моделей</h3>
+              </div>
+              <p>Визначає CPU, RAM, VRAM (зокрема мульти-GPU і unified memory) та підбирає оптимальну квантизацію й оцінює швидкість запуску.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль hardware.rs збирає специфікації процесора, оперативної пам&#39;яті та відеокарт (NVIDIA, AMD ROCm, Apple Silicon, Intel Arc) і формує апаратний профіль (hwprofile.rs). Далі fit.rs зіставляє ці обмеження з базою моделей (models.rs) і розраховує придатність (Perfect, Good, Marginal, Too Tight), необхідну пам&#39;ять, розбивку балів (якість, швидкість, посадка, контекст), а gguf_header.rs і concurrency.rs враховують структуру GGUF-заголовків і паралельні запити.</div>
+              <ul class="clean-list">
+                <li>Підтримка динамічного вибору квантизації та профілів сценаріїв використання (Coding, Reasoning, Multimodal, Chat тощо)</li>
+                <li>Врахування пропускної здатності пам&#39;яті, CPU offload і MoE-архітектур</li>
+                <li>Окремий модуль doctor.rs для діагностики середовища та виявлених пристроїв</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/hardware.rs" target="_blank" rel="noreferrer">llmfit-core/src/hardware.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/hwprofile.rs" target="_blank" rel="noreferrer">llmfit-core/src/hwprofile.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/fit.rs" target="_blank" rel="noreferrer">llmfit-core/src/fit.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/models.rs" target="_blank" rel="noreferrer">llmfit-core/src/models.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/gguf_header.rs" target="_blank" rel="noreferrer">llmfit-core/src/gguf_header.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/concurrency.rs" target="_blank" rel="noreferrer">llmfit-core/src/concurrency.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Інтерактивний TUI, класичний CLI, JSON-вивід та оцінка сховища</h3>
+              </div>
+              <p>Надає термінальний інтерфейс з фільтрацією та порівнянням моделей, а також скриптопридатний CLI і розрахунок місця на диску.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Головний бінарник llmfit-tui/src/main.rs керує режимами запуску: за замовчуванням відкривається інтерактивний інтерфейс на базі tui_app.rs і tui_ui.rs з пошуком, фільтрами за провайдерами, темами оформлення і завантаженням моделей (download_history.rs). Для автоматизації передбачено прапорці CLI та структурований JSON-вивід, а storage.rs оцінює витрати дискового простору для локальних кешів.</div>
+              <ul class="clean-list">
+                <li>Миттєвий пошук і фільтрація сотень моделей у терміналі без зовнішніх залежностей</li>
+                <li>Порівняння моделей поруч і відстеження історії завантажень</li>
+                <li>Детальні оцінки дискового простору та діагностика конфігурації</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-tui/src/main.rs" target="_blank" rel="noreferrer">llmfit-tui/src/main.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-tui/src/tui_app.rs" target="_blank" rel="noreferrer">llmfit-tui/src/tui_app.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-tui/src/tui_ui.rs" target="_blank" rel="noreferrer">llmfit-tui/src/tui_ui.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-tui/src/download_history.rs" target="_blank" rel="noreferrer">llmfit-tui/src/download_history.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/storage.rs" target="_blank" rel="noreferrer">llmfit-core/src/storage.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/docs/tui.md" target="_blank" rel="noreferrer">docs/tui.md</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/docs/cli.md" target="_blank" rel="noreferrer">docs/cli.md</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/docs/json-output.md" target="_blank" rel="noreferrer">docs/json-output.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Веб-інтерфейс, настільний застосунок Tauri та REST API</h3>
+              </div>
+              <p>Запускає локальний HTTP-сервер із REST API та надає сучасний веб-дашборд і десктоп-клієнт на Tauri.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Команда serve піднімає API-сервер із llmfit-tui/src/serve_api.rs з ендпоїнтами /health, /api/v1/system і /api/v1/models (фільтрація, порівняння та рекомендації). Фронтенд у llmfit-web/ (React-компоненти App.jsx, SystemPanel.jsx, ModelTable.jsx, ComparePanel.jsx, StoragePanel.jsx) візуалізує апаратний профіль і таблицю сумісності, а обгортка llmfit-desktop/ пакує інтерфейс у настільний застосунок через Tauri.</div>
+              <ul class="clean-list">
+                <li>Єдина кодова база фронтенду для браузерного режиму та Tauri-десктопу</li>
+                <li>REST API готовий для інтеграції у зовнішні оркестратори та панелі моніторингу</li>
+                <li>Інтерактивні панелі порівняння моделей і контролю дискового сховища</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-tui/src/serve_api.rs" target="_blank" rel="noreferrer">llmfit-tui/src/serve_api.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-web/package.json" target="_blank" rel="noreferrer">llmfit-web/package.json</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-web/src/App.jsx" target="_blank" rel="noreferrer">llmfit-web/src/App.jsx</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-web/src/components/ModelTable.jsx" target="_blank" rel="noreferrer">llmfit-web/src/components/ModelTable.jsx</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-web/src/components/SystemPanel.jsx" target="_blank" rel="noreferrer">llmfit-web/src/components/SystemPanel.jsx</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-web/src/components/ComparePanel.jsx" target="_blank" rel="noreferrer">llmfit-web/src/components/ComparePanel.jsx</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-web/src/components/StoragePanel.jsx" target="_blank" rel="noreferrer">llmfit-web/src/components/StoragePanel.jsx</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-desktop/src/main.rs" target="_blank" rel="noreferrer">llmfit-desktop/src/main.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-desktop/tauri.conf.json" target="_blank" rel="noreferrer">llmfit-desktop/tauri.conf.json</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/API.md" target="_blank" rel="noreferrer">API.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Планування розгортання на кластері (Kubernetes, Ray, cluster.toml)</h3>
+              </div>
+              <p>Автоматично збирає топологію вузлів кластера та розраховує оптимальне розміщення моделей із тензорним/пайплайн-паралелізмом.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модулі cluster.rs, placement.rs і plan.rs описують вузли, зв&#39;язки та стратегії шардування, а kube.rs безпосередньо опитує Kubernetes API або маніфести для виявлення GPU/CPU ресурсів. CLI-обробник cluster_cli.rs будує план розміщення моделі на кількох машинах із урахуванням VRAM, міжвузловоï пропускної здатності та резервів пам&#39;яті.</div>
+              <ul class="clean-list">
+                <li>Підтримка інспекції Kubernetes-кластерів, Ray і статичних файлів cluster.toml</li>
+                <li>Розрахунок оптимального розбиття шарів моделі між вузлами</li>
+                <li>Окремий режим планування для оцінки вартості та ресурсної ємності</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/cluster.rs" target="_blank" rel="noreferrer">llmfit-core/src/cluster.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/placement.rs" target="_blank" rel="noreferrer">llmfit-core/src/placement.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/plan.rs" target="_blank" rel="noreferrer">llmfit-core/src/plan.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/kube.rs" target="_blank" rel="noreferrer">llmfit-core/src/kube.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-tui/src/cluster_cli.rs" target="_blank" rel="noreferrer">llmfit-tui/src/cluster_cli.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/docs/cluster.md" target="_blank" rel="noreferrer">docs/cluster.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Реальний бенчмаркінг і публікація результатів через PR без акаунта</h3>
+              </div>
+              <p>Проганяє реальні заміри швидкості на локальному рушії та дозволяє анонімно або публічно поділитися телеметрією в спільнотну базу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> bench.rs виконує тестові промпти проти локальних бекендів (зокрема Ollama та llama.cpp), фіксує фактичні tok/s, час до першого токена і споживання пам&#39;яті. Модуль benchmarks.rs зіставляє теоретичні прогнози з емпіричною базою, а share.rs формує звіт і може автоматично відправити Pull Request із результатами без створення окремого сервісного акаунта.</div>
+              <ul class="clean-list">
+                <li>Перевірка теоретичної моделі швидкості на реальному залізі користувача</li>
+                <li>Автоматизоване формування PR для поповнення відкритої таблиці бенчмарків</li>
+                <li>Прозорість даних і відсутність прихованої телеметрії</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/bench.rs" target="_blank" rel="noreferrer">llmfit-core/src/bench.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/benchmarks.rs" target="_blank" rel="noreferrer">llmfit-core/src/benchmarks.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/share.rs" target="_blank" rel="noreferrer">llmfit-core/src/share.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/docs/benchmarking.md" target="_blank" rel="noreferrer">docs/benchmarking.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Інтеграція з AI-агентами (MCP, OpenClaw, Skill), провайдери та пакування</h3>
+              </div>
+              <p>Працює як MCP-сервер і скіл для агентів, інтегрується з локальними рантаймами та постачається як Python-пакет і Docker-образ.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> llmfit-tui/src/mcp_server.rs експонує інструменти підбору моделей за протоколом MCP, а agent_workload.rs моделює навантаження агентних воркфлоу (довгий контекст, виклик інструментів). Провайдери в providers.rs з&#39;єднуються з Ollama, llama.cpp, MLX та Docker Model Runner, скіл skills/llmfit-advisor/SKILL.md і інтеграція docs/openclaw.md дозволяють агентам самостійно підбирати моделі, а llmfit-python і Dockerfile спрощують встановлення через uv/pip або контейнери.</div>
+              <ul class="clean-list">
+                <li>Вбудований MCP-сервер і готовий SKILL.md для агентних середовищ</li>
+                <li>Підтримка Ollama, llama.cpp, MLX, Docker Model Runner та кастомних провайдерів</li>
+                <li>Дистрибуція через Cargo, Homebrew, Nix (flake.nix), Docker і uv/pip</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-tui/src/mcp_server.rs" target="_blank" rel="noreferrer">llmfit-tui/src/mcp_server.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/agent_workload.rs" target="_blank" rel="noreferrer">llmfit-core/src/agent_workload.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/providers.rs" target="_blank" rel="noreferrer">llmfit-core/src/providers.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/skills/llmfit-advisor/SKILL.md" target="_blank" rel="noreferrer">skills/llmfit-advisor/SKILL.md</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/docs/openclaw.md" target="_blank" rel="noreferrer">docs/openclaw.md</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/docs/providers.md" target="_blank" rel="noreferrer">docs/providers.md</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-python/pyproject.toml" target="_blank" rel="noreferrer">llmfit-python/pyproject.toml</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-python/src/llmfit/__main__.py" target="_blank" rel="noreferrer">llmfit-python/src/llmfit/__main__.py</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Проєкт організовано як Cargo-воркспейс із трьох Rust-крейтів (llmfit-core, llmfit-tui, llmfit-desktop), доповнений веб-інтерфейсом на React (llmfit-web), Python-обгорткою для встановлення через PyPI/uv (llmfit-python) і скілом для AI-агентів (skills/llmfit-advisor).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-tui/src/main.rs" target="_blank" rel="noreferrer">llmfit-tui/src/main.rs</a></td><td>Головна точка входу CLI, TUI, веб-API сервера, бенчмарків, кластерних команд і MCP-сервера</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/lib.rs" target="_blank" rel="noreferrer">llmfit-core/src/lib.rs</a></td><td>Публічний API ядра бібліотеки для визначення заліза, скорингу моделей, кластерів і бенчмарків</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-desktop/src/main.rs" target="_blank" rel="noreferrer">llmfit-desktop/src/main.rs</a></td><td>Точка входу настільного застосунку на базі Tauri</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-web/src/App.jsx" target="_blank" rel="noreferrer">llmfit-web/src/App.jsx</a></td><td>Кореневий React-компонент веб-інтерфейсу та десктоп-UI</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-python/src/llmfit/__main__.py" target="_blank" rel="noreferrer">llmfit-python/src/llmfit/__main__.py</a></td><td>Python CLI-обгортка для запуску llmfit через uv/pip</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>llmfit-core</strong>
+              <p style="margin-top:6px">Обчислювальне ядро: виявлення заліза, база моделей, формули сумісності й швидкості, кластерне планування, інтеграція з провайдерами та бенчмарки</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/Cargo.toml" target="_blank" rel="noreferrer">llmfit-core/Cargo.toml</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/lib.rs" target="_blank" rel="noreferrer">llmfit-core/src/lib.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/hardware.rs" target="_blank" rel="noreferrer">llmfit-core/src/hardware.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/fit.rs" target="_blank" rel="noreferrer">llmfit-core/src/fit.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/models.rs" target="_blank" rel="noreferrer">llmfit-core/src/models.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/providers.rs" target="_blank" rel="noreferrer">llmfit-core/src/providers.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/cluster.rs" target="_blank" rel="noreferrer">llmfit-core/src/cluster.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/placement.rs" target="_blank" rel="noreferrer">llmfit-core/src/placement.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/bench.rs" target="_blank" rel="noreferrer">llmfit-core/src/bench.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>llmfit-tui</strong>
+              <p style="margin-top:6px">Бінарний застосунок з інтерактивним TUI (Ratatui), CLI-парсером, локальним REST API (serve_api.rs), кластерним CLI та MCP-сервером</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-tui/Cargo.toml" target="_blank" rel="noreferrer">llmfit-tui/Cargo.toml</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-tui/src/main.rs" target="_blank" rel="noreferrer">llmfit-tui/src/main.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-tui/src/tui_app.rs" target="_blank" rel="noreferrer">llmfit-tui/src/tui_app.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-tui/src/tui_ui.rs" target="_blank" rel="noreferrer">llmfit-tui/src/tui_ui.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-tui/src/cluster_cli.rs" target="_blank" rel="noreferrer">llmfit-tui/src/cluster_cli.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-tui/src/serve_api.rs" target="_blank" rel="noreferrer">llmfit-tui/src/serve_api.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-tui/src/mcp_server.rs" target="_blank" rel="noreferrer">llmfit-tui/src/mcp_server.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>llmfit-web &amp; llmfit-desktop</strong>
+              <p style="margin-top:6px">Браузерний дашборд і Tauri-обгортка з таблицями моделей, апаратним моніторингом, порівнянням і оцінкою сховища</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-web/package.json" target="_blank" rel="noreferrer">llmfit-web/package.json</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-web/src/App.jsx" target="_blank" rel="noreferrer">llmfit-web/src/App.jsx</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-web/src/components/ModelTable.jsx" target="_blank" rel="noreferrer">llmfit-web/src/components/ModelTable.jsx</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-web/src/components/SystemPanel.jsx" target="_blank" rel="noreferrer">llmfit-web/src/components/SystemPanel.jsx</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-desktop/Cargo.toml" target="_blank" rel="noreferrer">llmfit-desktop/Cargo.toml</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-desktop/src/main.rs" target="_blank" rel="noreferrer">llmfit-desktop/src/main.rs</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-desktop/tauri.conf.json" target="_blank" rel="noreferrer">llmfit-desktop/tauri.conf.json</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Екосистема пакування та агентні інтеграції</strong>
+              <p style="margin-top:6px">Python-пакет, Docker-образ, Nix flake, скрипт інсталяції та агентний скіл llmfit-advisor</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-python/pyproject.toml" target="_blank" rel="noreferrer">llmfit-python/pyproject.toml</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-python/src/llmfit/__init__.py" target="_blank" rel="noreferrer">llmfit-python/src/llmfit/__init__.py</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/skills/llmfit-advisor/SKILL.md" target="_blank" rel="noreferrer">skills/llmfit-advisor/SKILL.md</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/flake.nix" target="_blank" rel="noreferrer">flake.nix</a><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/install.sh" target="_blank" rel="noreferrer">install.sh</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. hardware.rs та hwprofile.rs опитують ОС і GPU-драйвери (RAM, CPU-ядра, VRAM, unified memory), формуючи поточний профіль машини (або kube.rs / cluster.rs збирають топологію кластера).</li>
+            <li>2. fit.rs завантажує каталог моделей із models.rs та перевіряє наявні локальні рантайми через providers.rs (Ollama, llama.cpp, MLX, Docker Model Runner).</li>
+            <li>3. Для кожної моделі обчислюються оптимальна квантизація, вимоги до пам&#39;яті/сховища (storage.rs), очікувана швидкість tok/s і комплексний рейтинг придатності.</li>
+            <li>4. Результати віддаються в інтерактивний TUI (tui_app.rs), JSON/CLI-вивід, REST API (serve_api.rs -&gt; llmfit-web / Tauri) або MCP-інструменти для AI-агентів (mcp_server.rs).</li>
+            <li>5. За потреби bench.rs виконує реальний замір продуктивності на локальному провайдері та через share.rs формує PR зі знеособленим звітом.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/Cargo.toml" target="_blank" rel="noreferrer">Cargo.toml</a></td><td>Коренева конфігурація Cargo-воркспейсу (llmfit-core, llmfit-tui, llmfit-desktop)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Головна документація проєкту, приклади CLI/TUI/API, кластерного режиму та бенчмаркінгу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/fit.rs" target="_blank" rel="noreferrer">llmfit-core/src/fit.rs</a></td><td>Алгоритм підбору квантизації, розрахунку пам&#39;яті, швидкості й підсумкового балу сумісності</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/hardware.rs" target="_blank" rel="noreferrer">llmfit-core/src/hardware.rs</a></td><td>Детектор параметрів CPU, RAM і GPU для Linux, macOS та Windows</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-core/src/models.rs" target="_blank" rel="noreferrer">llmfit-core/src/models.rs</a></td><td>Вбудований реєстр сотень LLM-моделей із параметрами архітектури та контексту</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-tui/src/tui_app.rs" target="_blank" rel="noreferrer">llmfit-tui/src/tui_app.rs</a></td><td>Логіка інтерактивного термінального інтерфейсу, фільтрів і навігації</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-tui/src/serve_api.rs" target="_blank" rel="noreferrer">llmfit-tui/src/serve_api.rs</a></td><td>Локальний HTTP/REST сервер для веб-дашборда та зовнішніх інструментів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/llmfit-tui/src/mcp_server.rs" target="_blank" rel="noreferrer">llmfit-tui/src/mcp_server.rs</a></td><td>Реалізація MCP-сервера для інтеграції llmfit з AI-агентами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/docs/how-it-works.md" target="_blank" rel="noreferrer">docs/how-it-works.md</a></td><td>Технічне пояснення формул скорингу, підбору квантизації та оцінки швидкості</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/AlexsJones/llmfit/blob/9c15fac7996baafdc6471a5024e7a6ffb6209d15/MODELS.md" target="_blank" rel="noreferrer">MODELS.md</a></td><td>Довідник підтримуваних моделей, сімейств і провайдерів</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Rust</span> <span class="badge badge-accent" style="margin:2px">React</span> <span class="badge badge-accent" style="margin:2px">Tauri</span> <span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">Docker</span> <span class="badge badge-accent" style="margin:2px">Nix</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Rust stable</code> <code>Node.js</code> <code>Ollama</code> <code>llama.cpp</code> <code>Apple MLX</code> <code>Docker Model Runner</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>Cargo</code> <code>npm</code> <code>uv</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Kubernetes API</span> <span class="badge badge-sky" style="margin:2px">Ray</span> <span class="badge badge-sky" style="margin:2px">Hugging Face Hub</span> <span class="badge badge-sky" style="margin:2px">Ollama API</span> <span class="badge badge-sky" style="margin:2px">Model Context Protocol (MCP)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: AlexsJones/llmfit (main @ 9c15fac)</span>
+      <span>Останній коміт: 16 груд. 2026 р. · Зібрано: 16 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

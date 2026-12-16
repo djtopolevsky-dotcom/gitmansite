@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>magnitudedev/magnitude — опис функцій і архітектури</title>
+  <meta name="description" content="Open-source Rust-рушій локального інференсу великих MoE-моделей із розподілом ваг між GPU VRAM, RAM і NVMe SSD, автокомпільованими ядрами, спекулятивним декодуванням та підключенням в один клік до coding-агентів" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="magnitudedev/magnitude — опис функцій і архітектури" />
+  <meta property="og:description" content="Open-source Rust-рушій локального інференсу великих MoE-моделей із розподілом ваг між GPU VRAM, RAM і NVMe SSD, автокомпільованими ядрами, спекулятивним декодуванням та підключенням в один клік до coding-агентів" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/magnitudedev-magnitude/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/magnitudedev-magnitude/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="magnitudedev/magnitude — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Open-source Rust-рушій локального інференсу великих MoE-моделей із розподілом ваг між GPU VRAM, RAM і NVMe SSD, автокомпільованими ядрами, спекулятивним декодуванням та підключенням в один клік до coding-агентів" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Локальний інференс-рушій LLM/MoE (GPU/RAM/SSD) та конектори AI-агентів</span></div>
+      <h1>magnitudedev/magnitude</h1>
+      <p class="lead">Open-source Rust-рушій локального інференсу великих MoE-моделей із розподілом ваг між GPU VRAM, RAM і NVMe SSD, автокомпільованими ядрами, спекулятивним декодуванням та підключенням в один клік до coding-агентів</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Rust</span>
+        <span class="badge">Ліцензія: Apache-2.0</span>
+        <span class="badge">★ 20 790</span>
+        <span class="badge">Гілка: main @ 56b0ae2</span>
+        <span class="badge">Проаналізовано: 16 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://magnitude.dev" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Magnitude дозволяє запускати великі розріджені MoE-моделі GGUF із Hugging Face на звичайних Mac і ПК (Apple Silicon, NVIDIA, AMD, Intel або лише CPU), тримаючи спільні шари й гарячі експерти у VRAM, наступний рівень у RAM та решту на NVMe SSD із передбаченням і передзавантаженням без зношування флеш-пам&#39;яті. Рушій автоматично профілює залізо, компілює кастомні ядра Seismic під конкретну модель і чип, підтримує спільний prefix-кеш для паралельних агентів і в один клік підключає Pi, OpenCode, Hermes, OpenClaw, Codex, Claude Code, Oh My Pi та Cline.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники, які хочуть запускати великі open-weight MoE-моделі (Qwen, DeepSeek тощо) локально на Mac чи ПК без дорогого серверного GPU-кластера</li>
+            <li>Користувачі AI coding-агентів (Claude Code, Codex, OpenCode, Pi, Hermes, OpenClaw, Cline), яким потрібен швидкий приватний бекенд із гнучким KV-кешем і нульовою вартістю токенів</li>
+            <li>Інженери ML-інфраструктури, що досліджують багаторівневе стрімінг-розміщення MoE, спекулятивне декодування, CP-SAT планування і власні GPU/CPU-ядра на Rust</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#inference-engine</span><span class="tag">#rust</span><span class="tag">#moe</span><span class="tag">#gguf</span><span class="tag">#local-llm</span><span class="tag">#speculative-decoding</span><span class="tag">#apple-silicon</span><span class="tag">#cuda</span><span class="tag">#vulkan</span><span class="tag">#ai-agents</span><span class="tag">#electron</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Багаторівневий MoE-інференс через GPU VRAM, RAM і NVMe SSD</h3>
+              </div>
+              <p>Розподіл розріджених MoE-моделей (де активується ~5% експертів на токен) між відеопам&#39;яттю, оперативною пам&#39;яттю та прямим читанням із SSD без OS-свопу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Рушій аналізує архітектуру GGUF (`artifacts/src/gguf.rs`) і профілює доступні ресурси (`assessment.rs`, `cost-model`). Спільні шари й найчастіші експерти розміщуються у VRAM, другий ешелон — у системній RAM, а решта — на NVMe SSD через пряме некешоване read-only читання (нульовий знос флешу). На кожному токені рушій передбачає й заздалегідь підтягує потрібних експертів з SSD в RAM і VRAM.</div>
+              <ul class="clean-list">
+                <li>Запуск моделей, що перевищують обсяг VRAM і навіть RAM, на звичайних ноутбуках і ПК</li>
+                <li>Пряме некешоване читання SSD (read-only, без зносу накопичувача й без системного свопу)</li>
+                <li>Автоматичне профілювання машини та рекомендації найкращих моделей перед завантаженням</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/src/assessment.rs" target="_blank" rel="noreferrer">inference/engine/src/assessment.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/artifacts/src/gguf.rs" target="_blank" rel="noreferrer">inference/engine/artifacts/src/gguf.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/cost-model/src/bank.rs" target="_blank" rel="noreferrer">inference/engine/cost-model/src/bank.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/cost-model/src/expert_lines.rs" target="_blank" rel="noreferrer">inference/engine/cost-model/src/expert_lines.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/executor/src/assessment/assess.rs" target="_blank" rel="noreferrer">inference/engine/executor/src/assessment/assess.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Автокомпільовані ядра Seismic, спекулятивне декодування та власні бекенди</h3>
+              </div>
+              <p>Замість універсальних повільних ядер Magnitude автоматично формує та компілює ядра під конкретну модель і ваш чип, поєднуючи їх зі спекулятивним декодуванням.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Підсистема `inference/seismic` і `inference/service/kernel-formation` генерують і оптимізують ядра (Metal на Apple Silicon, CUDA/NVRTC, Vulkan, CPU) під час встановлення моделі. Підсистема `generation/` (`acceptance.rs`, `decode_pass_plan.rs`, `dflash.rs`, `draft_budget.rs`) підбирає оптимальний drafter для спекулятивного декодування, а `inference/solver/` вирішує задачі планування розміщення.</div>
+              <ul class="clean-list">
+                <li>Апаратно-адаптивні ядра для Apple Silicon, NVIDIA CUDA, AMD/Intel (Vulkan) та CPU</li>
+                <li>Вбудоване спекулятивне декодування з автоматичним підбором drafter-моделі</li>
+                <li>Підтримка довільних GGUF-квантувань і fine-tunes з Hugging Face для підтримуваних сімейств</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/kernels/kernels/attention.seismic" target="_blank" rel="noreferrer">inference/engine/kernels/kernels/attention.seismic</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/seismic/api/src/contract.rs" target="_blank" rel="noreferrer">inference/seismic/api/src/contract.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/service/kernel-formation/src/forming.rs" target="_blank" rel="noreferrer">inference/service/kernel-formation/src/forming.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/generation/src/dflash.rs" target="_blank" rel="noreferrer">inference/engine/generation/src/dflash.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/generation/src/decode_pass_plan.rs" target="_blank" rel="noreferrer">inference/engine/generation/src/decode_pass_plan.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/solver/Cargo.toml" target="_blank" rel="noreferrer">inference/solver/Cargo.toml</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Спільний Prefix Cache та гнучка KV-пам&#39;ять для паралельних агентів</h3>
+              </div>
+              <p>Архітектура планувальника оптимізована під одночасну роботу кількох AI-агентів зі спільними системними промптами та динамічним стисненням неактивної KV-пам&#39;яті.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `inference/engine/scheduler/` реалізує політики планування, облік префіксного кешу (`prefix_cache.rs`) і перерозподіл KV-бюджетів між активними сесіями. Коли сесія простоює, обсяг KV-пам&#39;яті динамічно зменшується, щоб комп&#39;ютер залишався чутливим.</div>
+              <ul class="clean-list">
+                <li>Перевикористання KV-префіксів між паралельними запитами coding-агентів</li>
+                <li>Динамічне вивільнення KV-пам&#39;яті при простої сесій</li>
+                <li>Асинхронний сервер інференсу з OpenAPI-контрактами й Anthropic/OpenAI-сумісними адаптерами</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/scheduler/src/policy.rs" target="_blank" rel="noreferrer">inference/engine/scheduler/src/policy.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/scheduler/src/prefix_cache.rs" target="_blank" rel="noreferrer">inference/engine/scheduler/src/prefix_cache.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/scheduler/src/domain.rs" target="_blank" rel="noreferrer">inference/engine/scheduler/src/domain.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/serving/src/engine.rs" target="_blank" rel="noreferrer">inference/engine/serving/src/engine.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Підключення 8+ AI-агентів в один клік та OpenAI-сумісний API</h3>
+              </div>
+              <p>Готові конектори автоматично прописують локальні моделі у Pi, OpenCode, Hermes, OpenClaw, Codex, Claude Code, Oh My Pi та Cline.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `packages/harness-connections/src/connectors/` містить інтегратори для кожного агента, а `integrations/pi/` надає нативне розширення для Pi (команди, прогрес, онбординг, налаштування). Інші клієнти працюють через локальний OpenAI/Anthropic-сумісний API сервера інференсу (`inference/engine/serving/`).</div>
+              <ul class="clean-list">
+                <li>Zero-config інтеграція з найпопулярнішими термінальними та IDE coding-агентами</li>
+                <li>Повна приватність: промпти, файли й моделі не залишають машину користувача</li>
+                <li>Нульова вартість токенів і робота без інтернету після завантаження моделі</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packages/harness-connections/src/connectors/claude-code.ts" target="_blank" rel="noreferrer">packages/harness-connections/src/connectors/claude-code.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packages/harness-connections/src/connectors/codex.ts" target="_blank" rel="noreferrer">packages/harness-connections/src/connectors/codex.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packages/harness-connections/src/connectors/hermes.ts" target="_blank" rel="noreferrer">packages/harness-connections/src/connectors/hermes.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packages/harness-connections/src/connectors/openclaw.ts" target="_blank" rel="noreferrer">packages/harness-connections/src/connectors/openclaw.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packages/harness-connections/src/connectors/cline.ts" target="_blank" rel="noreferrer">packages/harness-connections/src/connectors/cline.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packages/harness-connections/src/connectors/oh-my-pi.ts" target="_blank" rel="noreferrer">packages/harness-connections/src/connectors/oh-my-pi.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/integrations/pi/extensions/magnitude.ts" target="_blank" rel="noreferrer">integrations/pi/extensions/magnitude.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Десктопний застосунок (Electron), веб-UI, CLI та Docker</h3>
+              </div>
+              <p>Кросплатформні інсталятори для macOS, Windows і Linux, headless CLI-сервер, веб-інтерфейс чату та контейнерна збірка.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `desktop/` на Electron + Vite обгортає клієнтський веб-інтерфейс (`web/src/app.tsx`) та керує фоновим Rust-сервісом інференсу через типізований RPC (`desktop-rpc.ts`). Headless CLI (`cli/src/index.ts`) і `packaging/docker/Dockerfile` дозволяють розгортати Magnitude на серверах і в контейнерах, а `packages/icn-protocol/` генерує клієнтські TypeScript-схеми з OpenAPI специфікації Rust-сервісу.</div>
+              <ul class="clean-list">
+                <li>Готові пакети `.dmg`, `.exe` (x64/ARM64), `.deb`, `.rpm`, `.pkg.tar.zst` та Docker</li>
+                <li>Єдиний типізований протокол `icn-protocol`, згенерований з OpenAPI Rust-сервера</li>
+                <li>Вбудований агентний стек `packages/agent` та `packages/providers` поверх Effect</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/desktop/src/main.ts" target="_blank" rel="noreferrer">desktop/src/main.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/desktop/src/desktop-rpc.ts" target="_blank" rel="noreferrer">desktop/src/desktop-rpc.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/web/src/app.tsx" target="_blank" rel="noreferrer">web/src/app.tsx</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/web/src/components/chat.tsx" target="_blank" rel="noreferrer">web/src/components/chat.tsx</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/cli/src/index.ts" target="_blank" rel="noreferrer">cli/src/index.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packages/icn/src/client.ts" target="_blank" rel="noreferrer">packages/icn/src/client.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packages/icn-protocol/src/generated/client.ts" target="_blank" rel="noreferrer">packages/icn-protocol/src/generated/client.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packaging/docker/Dockerfile" target="_blank" rel="noreferrer">packaging/docker/Dockerfile</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Каталог моделей, апаратна матриця й типізована телеметрія/трасування</h3>
+              </div>
+              <p>Кураторський каталог протестованих сімейств моделей, інструменти аудиту заліза та локальна панель трасування.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `inference/catalog/models.json` і `models.lock.json` містять перевірені моделі та параметри планувальника (`planner_bundle.rs`), `assets/hardware/` фіксує факти й оптимізації на десятках реальних Mac/GPU-конфігурацій, а скрипти у `package.json` надають дашборд трасування (`packages/tracing`) і `evals` (`tbench`).</div>
+              <ul class="clean-list">
+                <li>Оцінка сумісності та очікуваної швидкості під конкретний CPU/GPU/RAM/SSD</li>
+                <li>Пряме завантаження GGUF-артефактів із Hugging Face</li>
+                <li>Вбудовані бенчмарки, оцінювання `tbench` і локальний tracing-дашборд</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/catalog/models.json" target="_blank" rel="noreferrer">inference/catalog/models.json</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/catalog/planner_bundle.rs" target="_blank" rel="noreferrer">inference/catalog/planner_bundle.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/service/catalog-tool/src/main.rs" target="_blank" rel="noreferrer">inference/service/catalog-tool/src/main.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packages/icn/src/hardware/index.ts" target="_blank" rel="noreferrer">packages/icn/src/hardware/index.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packages/icn/src/hugging-face/index.ts" target="_blank" rel="noreferrer">packages/icn/src/hugging-face/index.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/package.json" target="_blank" rel="noreferrer">package.json</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Дворівневий монорепозиторій (Bun + Turborepo + Rust Cargo workspace): нижній рівень (`inference/`) — високопродуктивний рушій інференсу на Rust із підсистемами GGUF-артефактів, апаратної оцінки, cost-моделі, автоформації ядер (`seismic`, `kernel-formation`), планувальника KV/префіксів, спекулятивного декодування та HTTP/OpenAPI-сервера (`magnitude-service-server`); верхній рівень — TypeScript-екосистема на Effect (`packages/icn`, `packages/icn-protocol`, `packages/agent`, `packages/harness-connections`, `cli/`, `web/`, `desktop/`), що надає клієнти, конектори до 8+ агентів, CLI та Electron-застосунок.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/service/server/src/main.rs" target="_blank" rel="noreferrer">inference/service/server/src/main.rs</a></td><td>Головний Rust-бінарник локального сервісу інференсу (`magnitude-service-server`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/src/bin/magnitude-assess.rs" target="_blank" rel="noreferrer">inference/engine/src/bin/magnitude-assess.rs</a></td><td>Утиліта оцінки апаратних можливостей машини та підбору параметрів моделі</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/cli/src/index.ts" target="_blank" rel="noreferrer">cli/src/index.ts</a></td><td>Точка входу CLI Magnitude (headless-режим, запуск моделей, конектори)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/desktop/src/main.ts" target="_blank" rel="noreferrer">desktop/src/main.ts</a></td><td>Головний процес Electron-застосунку для macOS, Windows і Linux</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/web/src/app.tsx" target="_blank" rel="noreferrer">web/src/app.tsx</a></td><td>Кореневий React-інтерфейс керування моделями, чатами й підключеннями</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Рушій інференсу та стрімінгу MoE (`inference/engine`)</strong>
+              <p style="margin-top:6px">Реалізує парсинг GGUF, апаратний асесмент, cost-модель банків пам&#39;яті, планування KV/prefix-кешу, спекулятивне декодування і виконання.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/Cargo.toml" target="_blank" rel="noreferrer">inference/Cargo.toml</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/Cargo.toml" target="_blank" rel="noreferrer">inference/engine/Cargo.toml</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/src/assessment.rs" target="_blank" rel="noreferrer">inference/engine/src/assessment.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/artifacts/src/gguf.rs" target="_blank" rel="noreferrer">inference/engine/artifacts/src/gguf.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/cost-model/src/bank.rs" target="_blank" rel="noreferrer">inference/engine/cost-model/src/bank.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/scheduler/src/prefix_cache.rs" target="_blank" rel="noreferrer">inference/engine/scheduler/src/prefix_cache.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/generation/src/dflash.rs" target="_blank" rel="noreferrer">inference/engine/generation/src/dflash.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/serving/src/engine.rs" target="_blank" rel="noreferrer">inference/engine/serving/src/engine.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Ядра Seismic, формування ядер і солвер (`inference/seismic`, `kernel-formation`, `solver`)</strong>
+              <p style="margin-top:6px">Компілюють спеціалізовані обчислювальні ядра під конкретний чип/модель та розв&#39;язують задачі оптимального розміщення тензорів.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/kernels/kernels/attention.seismic" target="_blank" rel="noreferrer">inference/engine/kernels/kernels/attention.seismic</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/seismic/api/src/contract.rs" target="_blank" rel="noreferrer">inference/seismic/api/src/contract.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/service/kernel-formation/src/forming.rs" target="_blank" rel="noreferrer">inference/service/kernel-formation/src/forming.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/solver/Cargo.toml" target="_blank" rel="noreferrer">inference/solver/Cargo.toml</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/ggml/src/lib.rs" target="_blank" rel="noreferrer">inference/ggml/src/lib.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Сервер інференсу, OpenAPI-контракти й каталог моделей (`inference/service`, `catalog`)</strong>
+              <p style="margin-top:6px">Підіймають HTTP API, експортують OpenAPI-схеми та керують lock-файлом моделей і пресетами планувальника.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/service/server/src/main.rs" target="_blank" rel="noreferrer">inference/service/server/src/main.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/service/api/src/bin/export-openapi.rs" target="_blank" rel="noreferrer">inference/service/api/src/bin/export-openapi.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/service/catalog-tool/src/main.rs" target="_blank" rel="noreferrer">inference/service/catalog-tool/src/main.rs</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/catalog/models.json" target="_blank" rel="noreferrer">inference/catalog/models.json</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/catalog/planner_bundle.rs" target="_blank" rel="noreferrer">inference/catalog/planner_bundle.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>TypeScript SDK, протокол ICN і конектори агентів (`packages/`)</strong>
+              <p style="margin-top:6px">Зв&#39;язують клієнти з Rust-сервісом через автогенерований протокол і підключають Pi, OpenCode, Hermes, OpenClaw, Codex, Claude Code й Cline.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packages/icn/src/client.ts" target="_blank" rel="noreferrer">packages/icn/src/client.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packages/icn/src/hardware/index.ts" target="_blank" rel="noreferrer">packages/icn/src/hardware/index.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packages/icn-protocol/src/generated/client.ts" target="_blank" rel="noreferrer">packages/icn-protocol/src/generated/client.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packages/harness-connections/src/connectors/claude-code.ts" target="_blank" rel="noreferrer">packages/harness-connections/src/connectors/claude-code.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packages/harness-connections/src/connectors/codex.ts" target="_blank" rel="noreferrer">packages/harness-connections/src/connectors/codex.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packages/harness-connections/src/connectors/hermes.ts" target="_blank" rel="noreferrer">packages/harness-connections/src/connectors/hermes.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/integrations/pi/extensions/magnitude.ts" target="_blank" rel="noreferrer">integrations/pi/extensions/magnitude.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Клієнтські інтерфейси, CLI та контейнери (`desktop/`, `web/`, `cli/`, `packaging/`)</strong>
+              <p style="margin-top:6px">Забезпечують десктопний застосунок Electron, веб-UI, термінальний CLI і Docker-образ.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/desktop/src/main.ts" target="_blank" rel="noreferrer">desktop/src/main.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/desktop/src/desktop-rpc.ts" target="_blank" rel="noreferrer">desktop/src/desktop-rpc.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/web/src/app.tsx" target="_blank" rel="noreferrer">web/src/app.tsx</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/web/src/components/chat.tsx" target="_blank" rel="noreferrer">web/src/components/chat.tsx</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/cli/src/index.ts" target="_blank" rel="noreferrer">cli/src/index.ts</a><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packaging/docker/Dockerfile" target="_blank" rel="noreferrer">packaging/docker/Dockerfile</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Апаратний профайлер (`assessment.rs`) вимірює доступні GPU VRAM, системну RAM та швидкість NVMe SSD і будує cost-модель розміщення шарів і експертів обраної GGUF-моделі.</li>
+            <li>Під час завантаження моделі підсистема `kernel-formation` / `seismic` компілює оптимізовані обчислювальні ядра під конкретну комбінацію моделі й чипа.</li>
+            <li>При генерації кожного токена планувальник (`scheduler`) використовує спільний prefix-кеш, визначає потрібних ~5% експертів MoE, заздалегідь підтягує їх з SSD/RAM у VRAM через пряме некешоване читання та прискорює видачу спекулятивним декодуванням.</li>
+            <li>Готові токени віддаються через локальний HTTP API (`inference/service/server`) у десктопний/веб-UI або напряму в підключені coding-агенти (Claude Code, Codex, OpenCode, Pi, Hermes, Cline) без виходу даних за межі комп&#39;ютера.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд архітектури GPU+RAM+SSD, інсталяції для macOS/Windows/Linux/Docker, сумісних агентів і FAQ</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Кореневий маніфест Bun/Turborepo монорепозиторію з командами збірки, генерації `icn-protocol` і Rust-інференсу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/rust-toolchain.toml" target="_blank" rel="noreferrer">rust-toolchain.toml</a></td><td>Фіксація версії Rust-тулчейну (`1.91.1`) для збірки рушія інференсу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/Cargo.toml" target="_blank" rel="noreferrer">inference/Cargo.toml</a></td><td>Маніфест Rust workspace (рушій, ядра, сервер, солвер, каталог-інструменти)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/service/server/src/main.rs" target="_blank" rel="noreferrer">inference/service/server/src/main.rs</a></td><td>Локальний сервер інференсу, що обслуговує моделі й надає OpenAI/Anthropic-сумісний API</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/src/assessment.rs" target="_blank" rel="noreferrer">inference/engine/src/assessment.rs</a></td><td>Оцінювач апаратного забезпечення та планування розміщення MoE-експертів по рівнях пам&#39;яті</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/inference/engine/scheduler/src/prefix_cache.rs" target="_blank" rel="noreferrer">inference/engine/scheduler/src/prefix_cache.rs</a></td><td>Керування спільним prefix-кешем для одночасних сесій AI-агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/packages/icn/src/client.ts" target="_blank" rel="noreferrer">packages/icn/src/client.ts</a></td><td>TypeScript-клієнт для взаємодії CLI та Desktop-застосунку з локальним рушієм інференсу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/desktop/src/main.ts" target="_blank" rel="noreferrer">desktop/src/main.ts</a></td><td>Головний процес Electron-оболонки з інтеграцією нативного сервісу й автооновлень</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/magnitudedev/magnitude/blob/56b0ae285b10c710cef72d773b55c0ee74932c3e/cli/src/index.ts" target="_blank" rel="noreferrer">cli/src/index.ts</a></td><td>Точка входу термінального CLI Magnitude</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Rust (1.91.1)</span> <span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Bun &amp; Node.js 24</span> <span class="badge badge-accent" style="margin:2px">Electron</span> <span class="badge badge-accent" style="margin:2px">React &amp; Vite</span> <span class="badge badge-accent" style="margin:2px">Effect</span> <span class="badge badge-accent" style="margin:2px">GGUF / GGML</span> <span class="badge badge-accent" style="margin:2px">Seismic Kernels (Metal / CUDA / Vulkan / CPU)</span> <span class="badge badge-accent" style="margin:2px">Speculative Decoding</span> <span class="badge badge-accent" style="margin:2px">OpenAPI / Turborepo</span> <span class="badge badge-accent" style="margin:2px">Docker</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Rust 1.91.1</code> <code>Bun 1.4.2</code> <code>Node.js 24</code> <code>Electron</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>Cargo</code> <code>Bun</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">Hugging Face Hub (завантаження GGUF-моделей)</span> <span class="badge badge-sky" style="margin:2px">Локальні AI-агенти (Pi, OpenCode, Hermes, OpenClaw, Codex, Claude Code, Oh My Pi, Cline)</span> <span class="badge badge-sky" style="margin:2px">OpenTelemetry (опційне локальне трасування)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>MAGNITUDE_USE_LOCAL</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: magnitudedev/magnitude (main @ 56b0ae2)</span>
+      <span>Останній коміт: 16 груд. 2026 р. · Зібрано: 16 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

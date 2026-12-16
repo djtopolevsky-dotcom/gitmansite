@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ripienaar/free-for-dev — опис функцій і архітектури</title>
+  <meta name="description" content="Курований каталог хмарних SaaS, PaaS та IaaS сервісів із постійними безкоштовними тарифами для розробників і DevOps" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="ripienaar/free-for-dev — опис функцій і архітектури" />
+  <meta property="og:description" content="Курований каталог хмарних SaaS, PaaS та IaaS сервісів із постійними безкоштовними тарифами для розробників і DevOps" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/ripienaar-free-for-dev/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/ripienaar-free-for-dev/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ripienaar/free-for-dev — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Курований каталог хмарних SaaS, PaaS та IaaS сервісів із постійними безкоштовними тарифами для розробників і DevOps" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="other">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Інші</span><span class="eyebrow" style="margin:0">Каталоги безкоштовних хмарних сервісів для розробників</span></div>
+      <h1>ripienaar/free-for-dev</h1>
+      <p class="lead">Курований каталог хмарних SaaS, PaaS та IaaS сервісів із постійними безкоштовними тарифами для розробників і DevOps</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">HTML</span>
+        
+        <span class="badge">★ 145 648</span>
+        <span class="badge">Гілка: master @ 01badaa</span>
+        <span class="badge">Проаналізовано: 16 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/ripienaar/free-for-dev" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://free-for.dev/" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (3)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (5)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>free-for-dev — це створений зусиллями понад 1600 контриб&#39;юторів довідник сервісів (SaaS, PaaS, IaaS, керованих БД, CI/CD, CDN, моніторингу, GenAI, DNS, email, безпеки та хостингу), що надають повноцінні безкоштовні плани для розробників та інфраструктурних інженерів. Проєкт принципово фокусується лише на *as-a-Service* рішеннях із тривалим безкоштовним тарифом (не менше року для обмежених у часі планів) і без платного обмеження TLS, а також має веб-версію на Docsify за адресою free-for.dev.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники, open-source автори та стартапи на ранній стадії</li>
+            <li>DevOps-інженери та системні адміністратори, що підбирають інфраструктурні сервіси</li>
+            <li>Команди, які тестують хмарні архітектури без початкових витрат</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#awesome-list</span><span class="tag">#free-tier</span><span class="tag">#saas</span><span class="tag">#paas</span><span class="tag">#iaas</span><span class="tag">#devops</span><span class="tag">#cloud</span><span class="tag">#docsify</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Каталог Always-Free лімітів найбільших хмар і 55+ категорій сервісів</h3>
+              </div>
+              <p>Збирає точні квоти безкоштовних тарифів провідних хмарних провайдерів (GCP, AWS, Azure, Oracle Cloud, IBM, Cloudflare, Zoho) та десятків вузькоспеціалізованих категорій.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Файл README.md структуровано за 55+ тематичними розділами — від Major Cloud Providers, BaaS, CDN, CI/CD, Managed Data Services і Generative AI до моніторингу, логування, пошти, безпеки/PKI та тунелювання. Для кожного сервісу наведено конкретні ліміти запитів, пам&#39;яті, сховища та трафіку.</div>
+              <ul class="clean-list">
+                <li>Включає лише *as-a-Service* пропозиції (без self-hosted ПЗ)</li>
+                <li>Обов&#39;язкова вимога: реальний free tier (не тріал) щонайменше на 1 рік і наявність безкоштовного TLS</li>
+                <li>Оперативно оновлюється спільнотою при зміні або закритті тарифів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/README.md" target="_blank" rel="noreferrer">README.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Веб-сайт на базі Docsify із темною темою та пошуком</h3>
+              </div>
+              <p>Перетворює README.md на швидкий інтерактивний сайт free-for.dev без серверного рендерингу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> index.html підключає Docsify і плагін docsify-darklight-theme з CDN, підвантажує README.md у браузері, додає миттєвий клієнтський пошук по всьому списку та прив&#39;язується до кастомного домену через CNAME.</div>
+              <ul class="clean-list">
+                <li>Нульовий крок збірки: сайт рендериться напряму з README.md</li>
+                <li>Перемикання світлої та темної теми оформлення</li>
+                <li>Вбудований повнотекстовий пошук по всіх сервісах і квотах</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/index.html" target="_blank" rel="noreferrer">index.html</a><a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/CNAME" target="_blank" rel="noreferrer">CNAME</a><a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/logo.webp" target="_blank" rel="noreferrer">logo.webp</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Сувора модерація якості та правила подання змін</h3>
+              </div>
+              <p>Фільтрує спам, дублікати й AI-згенеровані правки через чіткі критерії відбору та шаблон Pull Request.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> CONTRIBUTING.md і .github/PULL_REQUEST_TEMPLATE.md задають перелік категорій, які не приймаються (звичайний cPanel PHP+MySQL хостинг, клони сервісів, тимчасова пошта, суто клієнтські утиліти, базові HTTP-пінгери), та вимагають ручного заповнення чекліста PR без використання AI-генерації.</div>
+              <ul class="clean-list">
+                <li>Окремі інструкції AGENTS.md і CLAUDE.md для AI-інструментів у репозиторії</li>
+                <li>Автоматичне закриття PR, що порушують шаблон або містять AI-генеровані описи</li>
+                <li>Прозора політика підтримки якості списку понад 1600 контриб&#39;юторами</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/CONTRIBUTING.md" target="_blank" rel="noreferrer">CONTRIBUTING.md</a><a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/.github/PULL_REQUEST_TEMPLATE.md" target="_blank" rel="noreferrer">.github/PULL_REQUEST_TEMPLATE.md</a><a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/CODE_OF_CONDUCT.md" target="_blank" rel="noreferrer">CODE_OF_CONDUCT.md</a><a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/AGENTS.md" target="_blank" rel="noreferrer">AGENTS.md</a><a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/CLAUDE.md" target="_blank" rel="noreferrer">CLAUDE.md</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Мінімалістичний статичний веб-проєкт, де єдиним джерелом даних виступає структурований Markdown-файл README.md, а клієнтський рендеринг і пошук забезпечує index.html на базі Docsify.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Основний каталог SaaS, PaaS і IaaS сервісів із безкоштовними тарифами та змістом категорій</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/index.html" target="_blank" rel="noreferrer">index.html</a></td><td>SPA-оболонка на Docsify, яка рендерить README.md у браузері для сайту free-for.dev</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>База знань сервісів</strong>
+              <p style="margin-top:6px">Зберігання категоризованого списку сервісів, лімітів безкоштовних тарифів і умов участі</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/README.md" target="_blank" rel="noreferrer">README.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Веб-вітрина Docsify</strong>
+              <p style="margin-top:6px">Клієнтський рендеринг, пошук, світла/темна тема та налаштування домену</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/index.html" target="_blank" rel="noreferrer">index.html</a><a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/CNAME" target="_blank" rel="noreferrer">CNAME</a><a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/logo.webp" target="_blank" rel="noreferrer">logo.webp</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Регламент контрибуцій</strong>
+              <p style="margin-top:6px">Критерії прийняття сервісів, правила оформлення PR та кодекс поведінки</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/CONTRIBUTING.md" target="_blank" rel="noreferrer">CONTRIBUTING.md</a><a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/.github/PULL_REQUEST_TEMPLATE.md" target="_blank" rel="noreferrer">.github/PULL_REQUEST_TEMPLATE.md</a><a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/CODE_OF_CONDUCT.md" target="_blank" rel="noreferrer">CODE_OF_CONDUCT.md</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Контриб&#39;ютори додають або оновлюють записи про сервіси в README.md через Pull Request згідно з критеріями CONTRIBUTING.md.</li>
+            <li>2. Користувач відкриває free-for.dev (index.html), де Docsify завантажує актуальний README.md та індексує його для клієнтського пошуку.</li>
+            <li>3. Розробник швидко знаходить потрібний хмарний сервіс або порівнює безкоштовні ліміти за категоріями.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Повний перелік безкоштовних SaaS/PaaS/IaaS сервісів і квот найбільших хмарних провайдерів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/index.html" target="_blank" rel="noreferrer">index.html</a></td><td>Конфігурація Docsify-сайту з пошуком, темою оформлення та аналітикою</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/CONTRIBUTING.md" target="_blank" rel="noreferrer">CONTRIBUTING.md</a></td><td>Правила відбору сервісів і вимоги до Pull Request</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/.github/PULL_REQUEST_TEMPLATE.md" target="_blank" rel="noreferrer">.github/PULL_REQUEST_TEMPLATE.md</a></td><td>Обов&#39;язковий чекліст для додавання нових сервісів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/ripienaar/free-for-dev/blob/01badaa2e09f0429911aeb241a9714544f5b2873/CNAME" target="_blank" rel="noreferrer">CNAME</a></td><td>Прив&#39;язка кастомного домену free-for.dev для GitHub Pages</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">HTML</span> <span class="badge badge-accent" style="margin:2px">Markdown</span> <span class="badge badge-accent" style="margin:2px">Docsify</span></td></tr>
+                <tr><th>Рантайми</th><td>—</td></tr>
+                <tr><th>Пакетні менеджери</th><td>—</td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">GitHub Pages</span> <span class="badge badge-sky" style="margin:2px">jsDelivr CDN</span> <span class="badge badge-sky" style="margin:2px">Google Analytics</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: ripienaar/free-for-dev (master @ 01badaa)</span>
+      <span>Останній коміт: 16 груд. 2026 р. · Зібрано: 16 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

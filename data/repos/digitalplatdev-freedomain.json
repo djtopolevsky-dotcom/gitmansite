@@ -1,0 +1,247 @@
+{
+  "slug": "digitalplatdev-freedomain",
+  "repo": {
+    "fullName": "DigitalPlatDev/FreeDomain",
+    "owner": "DigitalPlatDev",
+    "name": "FreeDomain",
+    "url": "https://github.com/DigitalPlatDev/FreeDomain",
+    "homepage": "https://dashboard.digitalplat.org",
+    "description": "Free domain registration and practical DNS learning resources for everyone.",
+    "language": "Markdown",
+    "license": "AGPL-3.0",
+    "stars": 211332,
+    "topics": [
+      "digitalplat",
+      "dns",
+      "dns-tutorial",
+      "documentation",
+      "domain",
+      "domain-platform",
+      "domain-registration",
+      "domainname",
+      "domains",
+      "education",
+      "free",
+      "free-domain",
+      "freedomain",
+      "internet-infrastructure",
+      "nameserver"
+    ],
+    "defaultBranch": "main",
+    "commit": "9c7c54110705760267b07b6e6a6d406d1172a1bf",
+    "pushedAt": "2026-08-12T10:36:46Z",
+    "analyzedAt": "2026-12-16T12:00:00Z"
+  },
+  "summary": {
+    "headline": "Безкоштовна реєстрація доменів та практичний підручник із DNS, веб-деплою й експлуатації інфраструктури",
+    "overview": "DigitalPlat FreeDomain — це публічна інформаційна платформа та повноцінний книжковий навчальний курс для реєстрації безкоштовних доменів (.dpdns.org, .us.kg, .qzz.io, .xx.kg, .qd.je) і їх делегування на зовнішні авторитетні DNS-сервери (зокрема Cloudflare). Репозиторій чітко розділяє інструкції самої платформи DigitalPlat (реєстрація, продовження, підключення NS, API) та загальний підручник з інтернет-інфраструктури: від основ терміналу, DNS-записів і поштових MX/SPF/DKIM/DMARC до HTTPS, серверного гарденінгу, моніторингу та фінального практичного проєкту.",
+    "category": "Інші",
+    "subcategory": "Освітні ресурси з DNS, доменів та веб-інфраструктури",
+    "categoryKey": "other",
+    "audience": [
+      "Початківці, студенти та розробники, яким потрібен безкоштовний домен для пет-проєктів",
+      "Самоучки, які вивчають DNS, делегування, HTTPS, email-записи та адміністрування Linux-серверів",
+      "Учасники open-source спільнот, що розгортають статичні чи динамічні сайти з нуля"
+    ],
+    "tags": [
+      "dns",
+      "free-domain",
+      "documentation",
+      "tutorial",
+      "nameserver",
+      "https",
+      "devops",
+      "education"
+    ]
+  },
+  "features": [
+    {
+      "name": "Реєстрація безкоштовних доменів та делегування NS (Категорія A)",
+      "summary": "Описує роботу панелі DigitalPlat FreeDomain, доступні доменні зони, підключення зовнішніх nameserver-ів і роботу з API.",
+      "howItWorks": "Розділи documents/tutorial/platform/ покроково пояснюють межі продукту (1.0-product-boundaries.md): DigitalPlat реєструє домен і делегує його на зовнішні NS, не підміняючи собою редактор DNS-зон. Інструкції охоплюють реєстрацію акаунта, вибір домену (.dpdns.org, .us.kg, .qzz.io, .xx.kg, .qd.je), налаштування NS (зокрема Cloudflare зі скріншотами), продовження терміну дії та безпечне використання API.",
+      "files": [
+        "README.md",
+        "documents/domains/faq.md",
+        "documents/domains/announcement.md",
+        "documents/tutorial/platform/index.md",
+        "documents/tutorial/platform/1.0-product-boundaries.md",
+        "documents/tutorial/platform/1.2-domain-registration.md",
+        "documents/tutorial/platform/1.3-connect-nameservers.md",
+        "documents/tutorial/platform/1.6-api-overview.md"
+      ],
+      "highlights": [
+        "Понад 500 000 зареєстрованих доменів на платформі з відкритим бекендом DigitalPlatDev/Domain-OSS",
+        "Чітке попередження про компрометацію старого Telegram-каналу та офіційні канали Discord / GitHub Discussions",
+        "Повний огляд панелі керування (dashboard-tour.md) і правил прийнятного використання"
+      ]
+    },
+    {
+      "name": "Базовий курс із мереж, DNS та веб-деплою (Категорія B, частини 0–3)",
+      "summary": "Проводить читача від принципів передачі даних і терміналу до налаштування DNS-записів, верстки сайту та увімкнення HTTPS.",
+      "howItWorks": "Навчальний шлях у LEARN.md та documents/tutorial/ структурований як підручник: Part 0 (foundations/) закладає базу про мережу, командний рядок і локальну лабораторію; Part 2 (dns/) розбирає A/AAAA/CNAME/TXT-записи, піддомени, TTL і діагностику; Part 3 (website/) навчає створювати статичні й динамічні сайти, налаштовувати Linux-сервер, зворотний проксі, сертифікати HTTPS та кешування.",
+      "files": [
+        "LEARN.md",
+        "documents/tutorial/BOOK_PLAN.md",
+        "documents/tutorial/index.md",
+        "documents/tutorial/foundations/index.md",
+        "documents/tutorial/dns/index.md",
+        "documents/tutorial/dns/2.1-record-types.md",
+        "documents/tutorial/website/index.md",
+        "documents/tutorial/website/3.6-https.md"
+      ],
+      "highlights": [
+        "Не вимагає попереднього досвіду роботи з DNS, терміналом чи серверами",
+        "Пояснює спершу ментальну модель («чому»), а потім конкретну процедуру («як»)",
+        "Використовує безпечні тестові імена та документаційні IP-діапазони"
+      ]
+    },
+    {
+      "name": "Поштовий DNS, експлуатація, безпека та розширена архітектура (частини 4–6)",
+      "summary": "Навчає налаштуванню поштових записів, безпеці акаунтів, бекапам, моніторингу, self-hosted DNS та автоматизації.",
+      "howItWorks": "Модулі email/ (4.1-email-dns.md, 4.2-service-records.md) охоплюють MX, SPF, DKIM, DMARC і сервісні TXT-записи. Частина operations/ описує міграцію NS без простоїв, захист даних реєстрації, бекапи, реагування на інциденти та гарденінг сервера, а advanced/ висвітлює API-автоматизацію, self-hosted DNS, архітектурні патерни та планування ємності.",
+      "files": [
+        "documents/tutorial/email/4.1-email-dns.md",
+        "documents/tutorial/operations/index.md",
+        "documents/tutorial/operations/5.3-migrate-nameservers.md",
+        "documents/tutorial/operations/5.9-server-hardening.md",
+        "documents/tutorial/advanced/index.md",
+        "documents/tutorial/advanced/6.1-api-automation.md",
+        "documents/tutorial/advanced/6.2-self-hosted-dns.md"
+      ],
+      "highlights": [
+        "Практичні процедури перевірки змін та планування відкату (rollback)",
+        "Окремі глосарій, довідник команд і перелік першоджерел",
+        "Детальні інструкції з безпеки акаунтів та реагування на зловживання"
+      ]
+    },
+    {
+      "name": "Інтегрований Capstone-проєкт та практичні додатки (частина 7 + Appendices)",
+      "summary": "Об'єднує весь цикл у фінальному проєкті від ідеї до робочого HTTPS-сайту з робочим зошитом і деревами усунення несправностей.",
+      "howItWorks": "У documents/tutorial/capstone/ читач виконує наскрізний проєкт: складає бриф, збирає й тестує сайт, реєструє та делегує домен у DigitalPlat, налаштовує зовнішній DNS, деплоїть сервіс з HTTPS та перевіряє його за критеріями приймання. Додатки в appendices/ містять робочий зошит (workbook.md), відповіді, чеклісти, шаблони та дерева діагностики збоїв.",
+      "files": [
+        "documents/tutorial/capstone/index.md",
+        "documents/tutorial/capstone/7.1-project-brief.md",
+        "documents/tutorial/capstone/7.3-register-and-deploy.md",
+        "documents/tutorial/capstone/7.5-final-acceptance.md",
+        "documents/tutorial/appendices/index.md",
+        "documents/tutorial/appendices/workbook.md",
+        "documents/tutorial/appendices/troubleshooting-trees.md",
+        "documents/tutorial/appendices/checklists-and-templates.md"
+      ],
+      "highlights": [
+        "Готові чеклісти та шаблони для повторного використання в реальних проєктах",
+        "Дерева рішень для швидкої діагностики помилок DNS, TLS і веб-сервера",
+        "Самоперевірка за допомогою вправ і зразків відповідей у answers.md"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Репозиторій організовано як багаторівневу Markdown-бібліотеку знань: кореневі оглядові документи (README.md, LEARN.md) ведуть до довідки платформи (documents/domains/) та структурованого 8-модульного підручника (documents/tutorial/) з графічними ілюстраціями й додатками.",
+    "entryPoints": [
+      {
+        "path": "README.md",
+        "role": "Головна сторінка проєкту з описом місії, доступних доменних зон, посиланнями на панель реєстрації та правилами безпеки"
+      },
+      {
+        "path": "LEARN.md",
+        "role": "Наскрізний путівник навчальним курсом із чітким розмежуванням Категорії A (платформа) та Категорії B (підручник)"
+      },
+      {
+        "path": "documents/tutorial/index.md",
+        "role": "Головний індекс усіх частин та розділів практичного курсу"
+      },
+      {
+        "path": "documents/domains/faq.md",
+        "role": "Часті запитання щодо реєстрації, продовження, обмежень та усунення типових проблем"
+      }
+    ],
+    "components": [
+      {
+        "name": "Документація платформи та FAQ",
+        "role": "Офіційні оголошення, відповіді на запитання, правила спільноти та посібники по кабінету DigitalPlat",
+        "files": [
+          "documents/domains/announcement.md",
+          "documents/domains/faq.md",
+          "documents/tutorial/platform/dashboard-tour.md",
+          "documents/tutorial/platform/project-overview.md",
+          "documents/tutorial/platform/1.4-status-and-renewal.md",
+          "documents/tutorial/platform/1.5-account-and-policies.md"
+        ]
+      },
+      {
+        "name": "Технічний підручник (Foundations, DNS, Website, Email)",
+        "role": "Теоретична й практична база роботи інтернету, DNS, HTML/CSS, Linux-серверів, HTTPS і електронної пошти",
+        "files": [
+          "documents/tutorial/foundations/0.6-domain-and-dns.md",
+          "documents/tutorial/dns/2.0-delegation.md",
+          "documents/tutorial/dns/2.3-ttl-and-propagation.md",
+          "documents/tutorial/website/3.5-deploy-and-connect.md",
+          "documents/tutorial/email/4.2-service-records.md"
+        ]
+      },
+      {
+        "name": "Операції, архітектура, Capstone та додатки",
+        "role": "Експлуатаційні практики, автоматизація, інтегрований фінальний проєкт і шаблони перевірок",
+        "files": [
+          "documents/tutorial/operations/5.7-backups-and-restoration.md",
+          "documents/tutorial/operations/5.8-monitoring-and-incidents.md",
+          "documents/tutorial/advanced/6.4-architecture-patterns.md",
+          "documents/tutorial/capstone/7.2-build-and-test.md",
+          "documents/tutorial/appendices/answers.md"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач знайомиться з межами продукту в README.md та LEARN.md і реєструє безкоштовний домен на dash.domain.digitalplat.org.",
+      "2. За інструкціями розділу platform/ (1.1–1.3) домен делегується на зовнішні авторитетні DNS-сервери (наприклад, Cloudflare).",
+      "3. У модулях dns/ і website/ налаштовуються ресурсні записи, розгортається веб-сервер і підключається HTTPS.",
+      "4. Розділи email/, operations/, advanced/ та capstone/ допомагають додати поштові записи, налаштувати моніторинг, резервні копії й довести проєкт до фінального приймання."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Огляд проєкту DigitalPlat FreeDomain, доступні зони та посилання на зовнішній код DigitalPlatDev/Domain-OSS"
+    },
+    {
+      "path": "LEARN.md",
+      "role": "Карта навчання від реєстрації домену до розгортання та експлуатації веб-сервісу"
+    },
+    {
+      "path": "documents/tutorial/BOOK_PLAN.md",
+      "role": "Архітектурний план підручника, редакційні принципи та стандарти завершеності"
+    },
+    {
+      "path": "documents/tutorial/index.md",
+      "role": "Індекс усіх розділів навчального курсу"
+    },
+    {
+      "path": "documents/domains/faq.md",
+      "role": "Офіційний FAQ щодо доменів і політик платформи"
+    },
+    {
+      "path": "documents/tutorial/platform/1.0-product-boundaries.md",
+      "role": "Пояснення розподілу відповідальності між реєстратором DigitalPlat та зовнішнім DNS"
+    },
+    {
+      "path": "documents/tutorial/appendices/troubleshooting-trees.md",
+      "role": "Дерева діагностики помилок DNS, сайту та пошти"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "role": "Правила внесення змін і покращень до документації репозиторію"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Markdown"
+    ],
+    "runtimes": [],
+    "packageManagers": [],
+    "services": [
+      "DigitalPlat FreeDomain Dashboard",
+      "Cloudflare DNS"
+    ],
+    "envVars": []
+  }
+}

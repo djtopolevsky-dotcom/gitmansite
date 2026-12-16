@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NousResearch/hermes-agent — опис функцій і архітектури</title>
+  <meta name="description" content="Самооновлений AI-агент від Nous Research із замкненим циклом навчання, навичками, пам&#39;яттю та шлюзом месенджерів" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="NousResearch/hermes-agent — опис функцій і архітектури" />
+  <meta property="og:description" content="Самооновлений AI-агент від Nous Research із замкненим циклом навчання, навичками, пам&#39;яттю та шлюзом месенджерів" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/nousresearch-hermes-agent/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/nousresearch-hermes-agent/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NousResearch/hermes-agent — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Самооновлений AI-агент від Nous Research із замкненим циклом навчання, навичками, пам&#39;яттю та шлюзом месенджерів" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Автономні самонавчальні AI-агенти та платформи</span></div>
+      <h1>NousResearch/hermes-agent</h1>
+      <p class="lead">Самооновлений AI-агент від Nous Research із замкненим циклом навчання, навичками, пам&#39;яттю та шлюзом месенджерів</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: The agent that grows with you</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Python</span>
+        <span class="badge">Ліцензія: NOASSERTION</span>
+        <span class="badge">★ 273 299</span>
+        <span class="badge">Гілка: main @ b692dd1</span>
+        <span class="badge">Проаналізовано: 16 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://hermesagent.com" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (5)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>Hermes Agent — це універсальний автономний AI-агент на Python і TypeScript, який створює та вдосконалює скіли з власного досвіду, веде довготривалу пам&#39;ять із пошуком FTS5 по минулих сесіях і підтримує діалектичне моделювання користувача (Honcho). Агент працює з будь-якими LLM-провайдерами (Nous Portal, OpenRouter, OpenAI, Anthropic тощо), доступний через термінальний TUI, веб-інтерфейс, десктопний застосунок та єдиний шлюз месенджерів (Telegram, Discord, Slack, WhatsApp, Signal), а також підтримує cron-автоматизації, делегування сабагентам і виконання коду в локальному, Docker, SSH, Modal, Daytona або Vercel Sandbox середовищі.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники автономних AI-агентів та персональних асистентів</li>
+            <li>Дослідники LLM, генерації траєкторій та навчання з досвіду</li>
+            <li>Інженери автоматизації, що розгортають агентів на VPS, GPU-кластерах або serverless</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#python</span><span class="tag">#ai-agent</span><span class="tag">#skills</span><span class="tag">#memory</span><span class="tag">#fts5</span><span class="tag">#mcp</span><span class="tag">#cron</span><span class="tag">#tui</span><span class="tag">#messaging-gateway</span><span class="tag">#sandbox</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Замкнений цикл навчання, скіли та крос-сесійна пам&#39;ять</h3>
+              </div>
+              <p>Автономно створює скіли після складних завдань, оновлює їх у процесі роботи та зберігає знання й історію діалогів між сесіями.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модулі agent/memory_manager.py та tools/memory_tool.py керують кураторською пам&#39;яттю агента й періодичними нагадуваннями про збереження фактів, а persistence/conversation/search.py реалізує FTS5-пошук із LLM-сумаризацією минулих розмов. Скіли, сумісні зі стандартом agentskills.io, керуються через tools/skills_tool.py та agent/skill_commands.py.</div>
+              <ul class="clean-list">
+                <li>Сумісність із відкритим стандартом навичок agentskills.io та Skills Hub</li>
+                <li>Підтримка Honcho для побудови моделі користувача між сесіями</li>
+                <li>Міграція налаштувань, пам&#39;яті та скілів із OpenClaw, Claude Code, Codex CLI та Cursor</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/agent/memory_manager.py" target="_blank" rel="noreferrer">agent/memory_manager.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/agent/skill_commands.py" target="_blank" rel="noreferrer">agent/skill_commands.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/tools/memory_tool.py" target="_blank" rel="noreferrer">tools/memory_tool.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/tools/skills_tool.py" target="_blank" rel="noreferrer">tools/skills_tool.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/persistence/conversation/search.py" target="_blank" rel="noreferrer">persistence/conversation/search.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/persistence/conversation/sessions.py" target="_blank" rel="noreferrer">persistence/conversation/sessions.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Багатоканальний шлюз месенджерів, TUI, Web та Desktop</h3>
+              </div>
+              <p>Поєднує повноцінний термінальний інтерфейс, веб-дашборд, десктоп-додаток і єдиний gateway-процес для месенджерів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Запуск `hermes` відкриває термінальний UI (cli.py, ui-tui/, tui_gateway/), тоді як `hermes gateway` піднімає gateway/run.py і gateway/platforms/api_server.py для одночасної роботи в Telegram, Discord, Slack, WhatsApp і Signal із транскрибацією голосових повідомлень (speech/) та спільними slash-командами. Окремо в репозиторії реалізовані веб-інтерфейс (web/) і десктоп-версія (apps/desktop/).</div>
+              <ul class="clean-list">
+                <li>Безперервність діалогу між CLI та мобільними месенджерами</li>
+                <li>Автодоповнення slash-команд, потоковий вивід інструментів, переривання та /undo</li>
+                <li>Підтримка OpenAI-сумісних API-маршрутів у gateway/platforms/api_server_openai_routes.py</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/cli.py" target="_blank" rel="noreferrer">cli.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/gateway/run.py" target="_blank" rel="noreferrer">gateway/run.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/gateway/platforms/__init__.py" target="_blank" rel="noreferrer">gateway/platforms/__init__.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/gateway/platforms/api_server.py" target="_blank" rel="noreferrer">gateway/platforms/api_server.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/ui-tui/package.json" target="_blank" rel="noreferrer">ui-tui/package.json</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/web/src/App.tsx" target="_blank" rel="noreferrer">web/src/App.tsx</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/apps/desktop/package.json" target="_blank" rel="noreferrer">apps/desktop/package.json</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/speech/synthesis/providers.py" target="_blank" rel="noreferrer">speech/synthesis/providers.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Шість бекендів виконання та безпечна ізоляція</h3>
+              </div>
+              <p>Запускає команди локально, у Docker, через SSH або на serverless-платформах Modal, Daytona та Vercel Sandbox.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Шар terminal_backends/ уніфікує роботу термінальних інструментів (tools/terminal_tool.py) поверх різних середовищ виконання: local.py, docker.py, ssh.py, modal.py та daytona.py. Serverless-бекенди дозволяють середовищу агента засинати під час простою та прокидатися за запитом без витрат на постійний сервер.</div>
+              <ul class="clean-list">
+                <li>Контроль схвалення команд, ізоляція контейнерів і перевірка монтування в Docker</li>
+                <li>Підтримка локального запуску на Windows (нативно), Linux, macOS, WSL2 та Android/Termux</li>
+                <li>Окремі плагінні бекенди включно з Singularity/Apptainer</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/terminal_backends/backends.py" target="_blank" rel="noreferrer">terminal_backends/backends.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/terminal_backends/local.py" target="_blank" rel="noreferrer">terminal_backends/local.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/terminal_backends/docker.py" target="_blank" rel="noreferrer">terminal_backends/docker.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/terminal_backends/ssh.py" target="_blank" rel="noreferrer">terminal_backends/ssh.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/terminal_backends/modal.py" target="_blank" rel="noreferrer">terminal_backends/modal.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/terminal_backends/daytona.py" target="_blank" rel="noreferrer">terminal_backends/daytona.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/tools/terminal_tool.py" target="_blank" rel="noreferrer">tools/terminal_tool.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Делегування сабагентам, MCP та RPC-скрипти</h3>
+              </div>
+              <p>Паралелізує складні задачі через ізольованих сабагентів, підключає будь-які MCP-сервери та виконує Python-скрипти через RPC.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Інструмент tools/delegate_task_tool.py породжує ізольованих сабагентів із власними лімітами й моделями, а tools/code_execution_tool.py дозволяє згортати багатокрокові конвеєри в Python-скрипти з викликами інструментів через RPC із мінімальною витратою контексту. Інтеграція з Model Context Protocol реалізована в tools/mcp/manager.py та tools/mcp/connection.py, а acp_adapter/ забезпечує сумісність з ACP.</div>
+              <ul class="clean-list">
+                <li>Понад 40 вбудованих інструментів включно з браузерною автоматизацією (tools/browser_tool.py)</li>
+                <li>Підтримка OAuth-авторизації та політик доступу для MCP-серверів</li>
+                <li>Гнучка маршрутизація моделей для сабагентів без прив&#39;язки до одного вендора</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/tools/delegate_task_tool.py" target="_blank" rel="noreferrer">tools/delegate_task_tool.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/tools/code_execution_tool.py" target="_blank" rel="noreferrer">tools/code_execution_tool.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/tools/mcp/manager.py" target="_blank" rel="noreferrer">tools/mcp/manager.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/tools/mcp/connection.py" target="_blank" rel="noreferrer">tools/mcp/connection.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/acp_adapter/server.py" target="_blank" rel="noreferrer">acp_adapter/server.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/agent/acp_client.py" target="_blank" rel="noreferrer">agent/acp_client.py</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Cron-автоматизації та пакетна генерація траєкторій</h3>
+              </div>
+              <p>Виконує регулярні задачі за розкладом із доставкою в обраний канал та генерує батч-траєкторії для досліджень і тренування моделей.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Планувальник cron/scheduler.py та менеджер задач cron/jobs.py разом із tools/cronjob_tools.py запускають регулярні звіти, бекапи та аудити за описом природною мовою й доставляють результати в CLI або месенджери. Для ML-досліджень передбачено batch_runner.py, який формує й стискає траєкторії викликів інструментів.</div>
+              <ul class="clean-list">
+                <li>Автономні щоденні звіти, нічні резервні копії та щотижневі перевірки</li>
+                <li>Черга доставки та контроль виконання запланованих завдань</li>
+                <li>Інструменти для збору й стиснення навчальних траєкторій tool-calling моделей</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/cron/scheduler.py" target="_blank" rel="noreferrer">cron/scheduler.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/cron/jobs.py" target="_blank" rel="noreferrer">cron/jobs.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/hermes_cli/cron.py" target="_blank" rel="noreferrer">hermes_cli/cron.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/tools/cronjob_tools.py" target="_blank" rel="noreferrer">tools/cronjob_tools.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/batch_runner.py" target="_blank" rel="noreferrer">batch_runner.py</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Ядро агента написане на Python (run_agent.py, agent/, tools/, gateway/, cron/, terminal_backends/, persistence/) і керується через уніфікований CLI (hermes_cli/), тоді як сучасний термінальний UI (ui-tui/), веб-консоль (web/) і настільний застосунок (apps/desktop/) побудовані в pnpm-воркспейсі на TypeScript/React.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/run_agent.py" target="_blank" rel="noreferrer">run_agent.py</a></td><td>Основний цикл виконання AI-агента, виклик інструментів та оркестрація діалогу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/cli.py" target="_blank" rel="noreferrer">cli.py</a></td><td>Інтерактивний термінальний клієнт і обробник команд інтерфейсу користувача</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/hermes_cli/main.py" target="_blank" rel="noreferrer">hermes_cli/main.py</a></td><td>Головний CLI-роутер підкоманд (model, tools, config, gateway, setup, update, doctor)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/gateway/run.py" target="_blank" rel="noreferrer">gateway/run.py</a></td><td>Точка входу фонового шлюзу месенджерів та HTTP API-сервера</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/web/src/App.tsx" target="_blank" rel="noreferrer">web/src/App.tsx</a></td><td>Кореневий компонент веб-інтерфейсу керування агентом</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Ядро агента та інструменти</strong>
+              <p style="margin-top:6px">Побудова промптів, цикл міркування, керування пам&#39;яттю, скілами, браузером, кодом та делегуванням</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/run_agent.py" target="_blank" rel="noreferrer">run_agent.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/model_tools.py" target="_blank" rel="noreferrer">model_tools.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/agent/prompt_builder.py" target="_blank" rel="noreferrer">agent/prompt_builder.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/agent/memory_manager.py" target="_blank" rel="noreferrer">agent/memory_manager.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/tools/skills_tool.py" target="_blank" rel="noreferrer">tools/skills_tool.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/tools/browser_tool.py" target="_blank" rel="noreferrer">tools/browser_tool.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Шлюз, планувальник і персистентність</strong>
+              <p style="margin-top:6px">Прийом повідомлень із платформ, API-сервер, cron-розклад та SQLite/FTS5-сховище сесій</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/gateway/run.py" target="_blank" rel="noreferrer">gateway/run.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/gateway/platforms/api_server.py" target="_blank" rel="noreferrer">gateway/platforms/api_server.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/cron/scheduler.py" target="_blank" rel="noreferrer">cron/scheduler.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/hermes_state.py" target="_blank" rel="noreferrer">hermes_state.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/persistence/conversation/search.py" target="_blank" rel="noreferrer">persistence/conversation/search.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/persistence/conversation/sessions.py" target="_blank" rel="noreferrer">persistence/conversation/sessions.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Термінальні бекенди та провайдери</strong>
+              <p style="margin-top:6px">Абстракція виконання команд (local, Docker, SSH, Modal, Daytona) та підключення LLM-провайдерів і MCP</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/terminal_backends/backends.py" target="_blank" rel="noreferrer">terminal_backends/backends.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/terminal_backends/docker.py" target="_blank" rel="noreferrer">terminal_backends/docker.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/terminal_backends/modal.py" target="_blank" rel="noreferrer">terminal_backends/modal.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/providers/base.py" target="_blank" rel="noreferrer">providers/base.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/tools/mcp/manager.py" target="_blank" rel="noreferrer">tools/mcp/manager.py</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Інтерфейси (TUI, Web, Desktop)</strong>
+              <p style="margin-top:6px">Монорепозиторій TypeScript-інтерфейсів для терміналу, браузера та десктопу</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/package.json" target="_blank" rel="noreferrer">package.json</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/ui-tui/package.json" target="_blank" rel="noreferrer">ui-tui/package.json</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/tui_gateway/agent_factory.py" target="_blank" rel="noreferrer">tui_gateway/agent_factory.py</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/web/package.json" target="_blank" rel="noreferrer">web/package.json</a><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/apps/desktop/package.json" target="_blank" rel="noreferrer">apps/desktop/package.json</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач взаємодіє з агентом через CLI/TUI (cli.py, ui-tui/) або надсилає повідомлення через Telegram, Discord, Slack, WhatsApp чи Signal до gateway/run.py.</li>
+            <li>2. agent/prompt_builder.py збирає системний контекст, підтягує релевантні записи з пам&#39;яті (agent/memory_manager.py), минулих сесій (persistence/conversation/search.py) та активних скілів.</li>
+            <li>3. run_agent.py звертається до обраного LLM-провайдера (Nous Portal, OpenRouter, OpenAI, Anthropic тощо) і виконує tool-calls через model_tools.py.</li>
+            <li>4. Системні команди маршрутизуються в обраний бекенд із terminal_backends/ (локально, Docker, SSH, Modal або Daytona), а зовнішні можливості підключаються через tools/mcp/manager.py.</li>
+            <li>5. Після завершення задачі агент зберігає стан у persistence/, за потреби оновлює пам&#39;ять або скіли та повертає відповідь у вихідний канал чи доставляє результат cron-завдання.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Головний опис можливостей, швидке встановлення та довідник команд Hermes Agent</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/pyproject.toml" target="_blank" rel="noreferrer">pyproject.toml</a></td><td>Конфігурація Python-проєкту та жорстко зафіксовані залежності ядра</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Кореневий маніфест Node.js/pnpm-воркспейсу для інтерфейсів web, ui-tui та desktop</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/run_agent.py" target="_blank" rel="noreferrer">run_agent.py</a></td><td>Ключовий модуль запуску та оркестрації циклу AI-агента</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/hermes_cli/main.py" target="_blank" rel="noreferrer">hermes_cli/main.py</a></td><td>Точка входу CLI-інструментарію керування моделями, шлюзом, конфігом та діагностикою</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/gateway/platforms/api_server.py" target="_blank" rel="noreferrer">gateway/platforms/api_server.py</a></td><td>HTTP API та OpenAI-сумісний сервер для інтеграції месенджерів і клієнтів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/agent/memory_manager.py" target="_blank" rel="noreferrer">agent/memory_manager.py</a></td><td>Підсистема довготривалої пам&#39;яті та збереження знань між сесіями</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/terminal_backends/backends.py" target="_blank" rel="noreferrer">terminal_backends/backends.py</a></td><td>Диспетчер локальних, контейнерних і хмарних sandbox-середовищ</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/Dockerfile" target="_blank" rel="noreferrer">Dockerfile</a></td><td>Контейнерний образ для розгортання агента на серверах і в кластерах</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/NousResearch/hermes-agent/blob/b692dd169daf51821ea42d57d12e4f5aa5402f41/SOUL.md" target="_blank" rel="noreferrer">SOUL.md</a></td><td>Опис персони й базових принципів поведінки агента</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Python</span> <span class="badge badge-accent" style="margin:2px">Node.js</span> <span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">React</span> <span class="badge badge-accent" style="margin:2px">Docker</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Python 3.14</code> <code>Node.js 26</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>uv</code> <code>pnpm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">PostgreSQL</span> <span class="badge badge-sky" style="margin:2px">Nous Portal</span> <span class="badge badge-sky" style="margin:2px">OpenRouter</span> <span class="badge badge-sky" style="margin:2px">Modal</span> <span class="badge badge-sky" style="margin:2px">Daytona</span> <span class="badge badge-sky" style="margin:2px">Vercel Sandbox</span> <span class="badge badge-sky" style="margin:2px">Honcho</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>BROWSERBASE_PROXIES</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>BROWSERBASE_ADVANCED_STEALTH</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>BROWSER_SESSION_TIMEOUT</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>BROWSER_INACTIVITY_TIMEOUT</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>WEB_TOOLS_DEBUG</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>VISION_TOOLS_DEBUG</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>MOA_TOOLS_DEBUG</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>IMAGE_TOOLS_DEBUG</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: NousResearch/hermes-agent (main @ b692dd1)</span>
+      <span>Останній коміт: 16 груд. 2026 р. · Зібрано: 16 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

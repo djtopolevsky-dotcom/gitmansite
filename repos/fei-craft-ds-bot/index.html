@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fei-Craft/DS-Bot — опис функцій і архітектури</title>
+  <meta name="description" content="Команда довгоживучих AI-ботів поверх DeepSeek Harness (плагін DSH і десктопний Electron-застосунок) із головним ботом Chief, груповими чатами, локальними агентами, ізольованим браузером, computer use, E2E-мобільним/веб-доступом, IM-мостами та локальним API/MCP" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="Fei-Craft/DS-Bot — опис функцій і архітектури" />
+  <meta property="og:description" content="Команда довгоживучих AI-ботів поверх DeepSeek Harness (плагін DSH і десктопний Electron-застосунок) із головним ботом Chief, груповими чатами, локальними агентами, ізольованим браузером, computer use, E2E-мобільним/веб-доступом, IM-мостами та локальним API/MCP" />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/fei-craft-ds-bot/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/fei-craft-ds-bot/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fei-Craft/DS-Bot — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Команда довгоживучих AI-ботів поверх DeepSeek Harness (плагін DSH і десктопний Electron-застосунок) із головним ботом Chief, груповими чатами, локальними агентами, ізольованим браузером, computer use, E2E-мобільним/веб-доступом, IM-мостами та локальним API/MCP" />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="ai-agents">
+      <div class="passport-eyebrow"><span class="badge badge-cat">AI агенти</span><span class="eyebrow" style="margin:0">Мультиагентна команда ботів для DeepSeek Harness</span></div>
+      <h1>Fei-Craft/DS-Bot</h1>
+      <p class="lead">Команда довгоживучих AI-ботів поверх DeepSeek Harness (плагін DSH і десктопний Electron-застосунок) із головним ботом Chief, груповими чатами, локальними агентами, ізольованим браузером, computer use, E2E-мобільним/веб-доступом, IM-мостами та локальним API/MCP</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: A team of long-lived bots for DeepSeek Harness, with main bots, bot-to-bot messages and group chats.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">JavaScript</span>
+        <span class="badge">Ліцензія: Apache-2.0</span>
+        <span class="badge">★ 10 535</span>
+        <span class="badge">Гілка: main @ 9f5c1ee</span>
+        <span class="badge">Проаналізовано: 16 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/Fei-Craft/DS-Bot" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://dsbot.app" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (6)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>DS Bot перетворює DeepSeek Harness (DSH) на мультиагентну команду довгоживучих ботів із безперервними діалогами, довгостроковою пам&#39;яттю, груповими чатами та режимом цілей (`/goal`), де кожен бот зберігає власний профіль, робочу теку й права доступу. Проєкт доступний як автономний Electron-застосунок (Windows, macOS, Linux із вбудованим DSH і входом через ChatGPT або API-ключі), як плагін для DSH Desktop/Web і як Docker-сервіс, доповнений E2E-шифрованим мобільним/веб-клієнтом (Noise IK) та суворою моделлю безпеки плагінів і секретів.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Користувачі й команди, які хочуть зібрати постійну команду спеціалізованих AI-ботів (Chief, Coder, Writer тощо) зі спільними груповими чатами, задачами й пам&#39;яттю</li>
+            <li>Розробники, що поєднують API-моделі, підписку ChatGPT і локальні CLI-агенти (Claude Code, Codex, Cursor, Gemini CLI, Antigravity) в єдиному робочому просторі</li>
+            <li>Користувачі, яким потрібен віддалений контроль ботів через месенджери (Telegram, Discord, Slack, WeChat, Feishu, DingTalk, QQ, WeCom), мобільний застосунок або браузер без відкритих портів</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#multi-agent</span><span class="tag">#deepseek-harness</span><span class="tag">#electron</span><span class="tag">#group-chat</span><span class="tag">#mcp</span><span class="tag">#computer-use</span><span class="tag">#browser-automation</span><span class="tag">#e2ee</span><span class="tag">#mobile</span><span class="tag">#docker</span><span class="tag">#javascript</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Довгоживучі боти, головний бот Chief, групові чати й цілі (`/goal`)</h3>
+              </div>
+              <p>Кожен бот має постійну ідентичність, окремий профіль, довгострокову пам&#39;ять, заплановані задачі й може працювати як індивідуально, так і в групових чатах під керуванням Chief.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Замість перемикання сесій розмова бота автоматично стискається при заповненні контексту (або починає нову частину через `/new-part`). Головний бот (Main Bot / Chief) створює нових ботів і групи, а в групах боти делегують роботу паралельно через `delegate_work` / `post_to_group`, ведуть спільну дошку (`group_task`, `group_todo`) і виконують багатокрокові цілі `/goal`. Приватні боти ізолюються (`privacy.js`) від решти команди.</div>
+              <ul class="clean-list">
+                <li>Безперервна історія без ручних сесій, паралельне виконання та фонові shell-задачі</li>
+                <li>Спільні групові чати з дошкою задач, туду-листом і перевіркою доказів у `/goal`</li>
+                <li>Приватні боти з ізольованою текою, пам&#39;яттю та підтвердженням вихідних дій</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/tools.js" target="_blank" rel="noreferrer">ds-bot/src/host/tools.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/groups.js" target="_blank" rel="noreferrer">ds-bot/src/host/groups.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/privacy.js" target="_blank" rel="noreferrer">ds-bot/src/host/privacy.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/memory-review.js" target="_blank" rel="noreferrer">ds-bot/src/host/memory-review.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/permissions.js" target="_blank" rel="noreferrer">ds-bot/src/host/permissions.js</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Локальний API-шлюз, MCP-сервер і підключення локальних CLI-агентів</h3>
+              </div>
+              <p>Зовнішні скрипти й агенти (Claude Desktop, Cursor, Codex, Antigravity) можуть керувати ботами через локальний API та MCP, а локальні CLI-агенти підключаються прямо як учасники команди.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Локальний шлюз на `127.0.0.1:17830` обслуговує версіоновані `/v1/*` REST + SSE ендпоїнти, Streamable HTTP MCP (`/mcp`), OpenAI-сумісний адаптер (`/compat/openai/v1/*`) та CLI (`ds-bot mcp`, `ds-bot send`, `ds-bot event`) зі скоупованими хешованими Bearer-токенами й захистом від `Origin`/приватних ботів. Навпаки, локальні CLI-агенти (Claude Code, Codex, Cursor, Copilot, Devin, OpenCode, Gemini CLI, Antigravity, Kimi, Kilo) підключаються як боти, зберігаючи власні підписки й інструменти.</div>
+              <ul class="clean-list">
+                <li>Єдиний локальний шлюз: REST/SSE `/v1/*`, Streamable HTTP MCP і OpenAI-сумісний API</li>
+                <li>Скоуповані відкличні Bearer-токени з ізоляцією приватних ботів</li>
+                <li>Інтеграція 10+ сторонніх coding-CLI як повноцінних учасників групових чатів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/api/index.js" target="_blank" rel="noreferrer">ds-bot/src/host/api/index.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/api/routes.js" target="_blank" rel="noreferrer">ds-bot/src/host/api/routes.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/api/mcp.js" target="_blank" rel="noreferrer">ds-bot/src/host/api/mcp.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/api/openai.js" target="_blank" rel="noreferrer">ds-bot/src/host/api/openai.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/bin/ds-bot-cli.mjs" target="_blank" rel="noreferrer">ds-bot/bin/ds-bot-cli.mjs</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/bin/ds-bot-mcp.mjs" target="_blank" rel="noreferrer">ds-bot/bin/ds-bot-mcp.mjs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Ізольований браузер, Computer Use, офісні файли та конектори</h3>
+              </div>
+              <p>Кожен бот отримує окремий браузерний профіль, контрольований доступ до десктопа (Computer Use), роботу з `.docx`/`.pptx`/`.xlsx` та підключення до пошти й MCP.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Вбудований браузер у десктопному застосунку (`bot-browser.mjs`, `bot-views.mjs`) працює в окремій партиції з `contextIsolation` та вміє імпортувати cookies з Chrome/Edge/Safari/Brave/Arc/Firefox/Zen. Computer Use (`ds-bot/src/host/computer/`) має рівні доступу (view only / background / foreground) з індикатором перехоплення, `office.js` створює й рендерить Word/PowerPoint/Excel, а модулі `connectors` і `secrets` захищають ключі (`scrypt` + `AES-256-GCM`) і редагують витік секретів.</div>
+              <ul class="clean-list">
+                <li>Окремі браузерні сесії для кожного бота з імпортом cookies і підтвердженням небезпечних дій</li>
+                <li>Computer Use із білим списком програм та екранною кнопкою паузи/перехоплення</li>
+                <li>Створення, редагування та візуальний рендер `.docx`, `.pptx` і `.xlsx` + шифрування секретів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/app/src/bot-browser.mjs" target="_blank" rel="noreferrer">app/src/bot-browser.mjs</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/app/src/bot-views.mjs" target="_blank" rel="noreferrer">app/src/bot-views.mjs</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/app/src/cookie-import.mjs" target="_blank" rel="noreferrer">app/src/cookie-import.mjs</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/browser.js" target="_blank" rel="noreferrer">ds-bot/src/host/browser.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/computer/index.js" target="_blank" rel="noreferrer">ds-bot/src/host/computer/index.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/office.js" target="_blank" rel="noreferrer">ds-bot/office.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/secrets.js" target="_blank" rel="noreferrer">ds-bot/src/host/secrets.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/secrets-crypto.js" target="_blank" rel="noreferrer">ds-bot/src/host/secrets-crypto.js</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">E2E-шифрований мобільний застосунок, Browser Remote і IM-мости</h3>
+              </div>
+              <p>Керування командою ботів зі смартфона (iOS/Android), веб-браузера або 8 месенджерів без відкриття портів і публічної IP-адреси.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Протокол `link/` з&#39;єднує хост із релеєм (`wss://relay.dsbot.app/v1/link` або self-hosted `link/server/`) лише вихідним підключенням із наскрізним шифруванням Noise IK (X25519 + QR-пейринг). Веб-клієнт (`mobile/` у збірці `export:web`) зберігає ключі в IndexedDB через WebCrypto (AES-GCM), а `ds-bot/src/host/im/` зв&#39;язує ботів і групи з WeChat, Feishu, DingTalk, WeCom, QQ, Telegram, Discord та Slack.</div>
+              <ul class="clean-list">
+                <li>Наскрізне шифрування Noise IK через вихідне з&#39;єднання без прокидання портів</li>
+                <li>Повноцінний мобільний застосунок (Expo/React Native) і Browser Remote preview</li>
+                <li>Двосторонні мости до 8 месенджерів (Telegram, Discord, Slack, WeChat, Feishu, DingTalk, WeCom, QQ)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/link/package.json" target="_blank" rel="noreferrer">link/package.json</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/link/server/main.ts" target="_blank" rel="noreferrer">link/server/main.ts</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/link/server/gateway.ts" target="_blank" rel="noreferrer">link/server/gateway.ts</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/mobile/App.tsx" target="_blank" rel="noreferrer">mobile/App.tsx</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/phone.js" target="_blank" rel="noreferrer">ds-bot/src/host/phone.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/mobile.js" target="_blank" rel="noreferrer">ds-bot/src/host/mobile.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/im/index.js" target="_blank" rel="noreferrer">ds-bot/src/host/im/index.js</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Модель безпеки плагінів, згоди та ізоляції середовища</h3>
+              </div>
+              <p>Багаторівнева перевірка плагінів із криптографічним відбитком контенту (SHA-256), офлайн-kill-list, очищенням середовища MCP і захистом пам&#39;яті від prompt injection.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Підсистема `ds-bot/src/host/plugins/` декларує рівні виконання (`tiers.js`), при активації обчислює SHA-256 відбиток дерева файлів та маніфесту (`consent.js`), блокуючи будь-яку зміну байтів або symlink-втечі до повторного схвалення користувачем, і миттєво вимикає скомпрометовані пакети через `kill-list.js`. При запуску stdio MCP (`env.js`) очищає небезпечні змінні середовища, а `memory-review.js` не пускає зовнішні IM/API-повідомлення у транскрипт самонавчання пам&#39;яті.</div>
+              <ul class="clean-list">
+                <li>Контроль цілісності плагінів за SHA-256 деревом файлів і захистом від symlink-виходу</li>
+                <li>Анти-відкатний `kill-list` для автоматичного розмонтування небезпечних плагінів</li>
+                <li>Ізоляція пам&#39;яті ботів від потенційних prompt-ін&#39;єкцій через IM та зовнішні API</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/SECURITY_MODEL.md" target="_blank" rel="noreferrer">SECURITY_MODEL.md</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/plugins/tiers.js" target="_blank" rel="noreferrer">ds-bot/src/host/plugins/tiers.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/plugins/consent.js" target="_blank" rel="noreferrer">ds-bot/src/host/plugins/consent.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/plugins/kill-list.js" target="_blank" rel="noreferrer">ds-bot/src/host/plugins/kill-list.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/plugins/env.js" target="_blank" rel="noreferrer">ds-bot/src/host/plugins/env.js</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">6</span>
+                <h3 class="feature-name">Три формати постачання: Electron Desktop, плагін DSH і Docker + Code Mode</h3>
+              </div>
+              <p>Гнучке розгортання: автономний десктопний застосунок із входом через ChatGPT, плагін для DSH Desktop/Web, Docker-контейнер для NAS/серверів та експериментальний `code-mode`.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Застосунок `app/` на Electron 44 + Vite 8 + React 19 запускає зафіксовану версію `@deepseek-ai/dsh` (`0.2.2-rc.5`) у власному `DSH_HOME` і вміє імпортувати команду з `~/.dsh`. Підтримується вхід через підписку ChatGPT (`chatgpt-signin.mjs`), сервіси DeepSeek (Search, OCR, TTS, диктування), опційна анонімна телеметрія з жорсткими вимикачами (`telemetry/`), `code-mode.js` та контейнеризація у `docker/`.</div>
+              <ul class="clean-list">
+                <li>Standalone Electron-застосунок із вбудованим DSH, імпортом команди й ChatGPT-логіном</li>
+                <li>Експериментальний виконавець `ds-bot/code-mode` та офісні скіли DSH</li>
+                <li>Повністю прозора опційна телеметрія з переглядом останніх 20 JSON-пейлоадів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/app/package.json" target="_blank" rel="noreferrer">app/package.json</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/app/src/main.mjs" target="_blank" rel="noreferrer">app/src/main.mjs</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/app/src/chatgpt-signin.mjs" target="_blank" rel="noreferrer">app/src/chatgpt-signin.mjs</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/app/engine/index.js" target="_blank" rel="noreferrer">app/engine/index.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/code-mode.js" target="_blank" rel="noreferrer">ds-bot/code-mode.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/telemetry.js" target="_blank" rel="noreferrer">ds-bot/src/host/telemetry.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/docker/Dockerfile" target="_blank" rel="noreferrer">docker/Dockerfile</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/docker/compose.yml" target="_blank" rel="noreferrer">docker/compose.yml</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Модульна багатокомпонентна архітектура на базі DeepSeek Harness (DSH): серцевиною виступає плагін `ds-bot/` (хост-сервер на Cordis/DSH у `ds-bot/src/host/*`, клієнтський UI у `ds-bot/src/client/*`, бандл `ds-bot/client.js`, CLI у `ds-bot/bin/*`). Оболонка `app/` на Electron 44 запускає ізольований екземпляр DSH з UI, окремими партиціями браузера, cookie-імпортом і Computer Use. Додатково репозиторій містить мобільний/веб-клієнт (`mobile/`), E2E-шифрований релей (`link/`), плагіни браузера (`browser-plugins/`), сервіси хмарного логіну й телеметрії (`cloud-auth/`, `telemetry/`) та Docker-інфраструктуру (`docker/`).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/plugin.js" target="_blank" rel="noreferrer">ds-bot/plugin.js</a></td><td>Головна точка входу плагіна `ds-bot` для підключення в екосистему DeepSeek Harness</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/index.js" target="_blank" rel="noreferrer">ds-bot/index.js</a></td><td>Серверний хост-модуль плагіна, що ініціалізує реєстр ботів, інструменти, канали й підсистеми</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/app/src/main.mjs" target="_blank" rel="noreferrer">app/src/main.mjs</a></td><td>Головний процес Electron-застосунку DS Bot (вікна, IPC, керування DSH-процесом, браузери ботів)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/bin/ds-bot-cli.mjs" target="_blank" rel="noreferrer">ds-bot/bin/ds-bot-cli.mjs</a></td><td>CLI `ds-bot` для керування ботами, надсилання повідомлень і подій через локальний API</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/bin/ds-bot-mcp.mjs" target="_blank" rel="noreferrer">ds-bot/bin/ds-bot-mcp.mjs</a></td><td>Stdio MCP-міст для підключення зовнішніх AI-агентів до локального шлюзу DS Bot</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/link/server/main.ts" target="_blank" rel="noreferrer">link/server/main.ts</a></td><td>Точка запуску Relay Server для E2E-шифрованого зв&#39;язку з телефоном і Browser Remote</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Плагін-хост і мультиагентне ядро (`ds-bot/src/host`)</strong>
+              <p style="margin-top:6px">Керує реєстром ботів, групами, цілями, пам&#39;яттю, дозволами, приватністю, секретами, провайдерами, IM-мостами та локальним API/MCP.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/plugin.js" target="_blank" rel="noreferrer">ds-bot/plugin.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/index.js" target="_blank" rel="noreferrer">ds-bot/index.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/tools.js" target="_blank" rel="noreferrer">ds-bot/src/host/tools.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/groups.js" target="_blank" rel="noreferrer">ds-bot/src/host/groups.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/secrets.js" target="_blank" rel="noreferrer">ds-bot/src/host/secrets.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/privacy.js" target="_blank" rel="noreferrer">ds-bot/src/host/privacy.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/api/index.js" target="_blank" rel="noreferrer">ds-bot/src/host/api/index.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/api/mcp.js" target="_blank" rel="noreferrer">ds-bot/src/host/api/mcp.js</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Підсистема безпеки плагінів та клієнтський UI (`ds-bot/src/host/plugins`, `client`)</strong>
+              <p style="margin-top:6px">Забезпечує рівні виконання, SHA-256 згоду на плагіни, kill-list, фільтрацію env та sandboxed віджети в інтерфейсі.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/plugins/tiers.js" target="_blank" rel="noreferrer">ds-bot/src/host/plugins/tiers.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/plugins/consent.js" target="_blank" rel="noreferrer">ds-bot/src/host/plugins/consent.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/plugins/kill-list.js" target="_blank" rel="noreferrer">ds-bot/src/host/plugins/kill-list.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/plugins/env.js" target="_blank" rel="noreferrer">ds-bot/src/host/plugins/env.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/client/widget-cell.js" target="_blank" rel="noreferrer">ds-bot/src/client/widget-cell.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/client.js" target="_blank" rel="noreferrer">ds-bot/client.js</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Десктопний Electron-застосунок і вбудований DSH (`app/`)</strong>
+              <p style="margin-top:6px">Ізолює середовище DSH, керує вікнами, браузерами ботів, імпортом cookies, ChatGPT-авторизацією та автооновленнями.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/app/package.json" target="_blank" rel="noreferrer">app/package.json</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/app/src/main.mjs" target="_blank" rel="noreferrer">app/src/main.mjs</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/app/src/preload.cjs" target="_blank" rel="noreferrer">app/src/preload.cjs</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/app/src/host-process.mjs" target="_blank" rel="noreferrer">app/src/host-process.mjs</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/app/src/bot-browser.mjs" target="_blank" rel="noreferrer">app/src/bot-browser.mjs</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/app/src/cookie-import.mjs" target="_blank" rel="noreferrer">app/src/cookie-import.mjs</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/app/src/chatgpt-signin.mjs" target="_blank" rel="noreferrer">app/src/chatgpt-signin.mjs</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/app/engine/index.js" target="_blank" rel="noreferrer">app/engine/index.js</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Мобільний клієнт і E2E-шифрований релей (`mobile/`, `link/`)</strong>
+              <p style="margin-top:6px">Реалізують наскрізно зашифрований Noise IK тунель через релей без відкриття портів та UI для iOS/Android/Web.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/link/package.json" target="_blank" rel="noreferrer">link/package.json</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/link/server/main.ts" target="_blank" rel="noreferrer">link/server/main.ts</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/link/server/gateway.ts" target="_blank" rel="noreferrer">link/server/gateway.ts</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/mobile/App.tsx" target="_blank" rel="noreferrer">mobile/App.tsx</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/mobile/package.json" target="_blank" rel="noreferrer">mobile/package.json</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/phone.js" target="_blank" rel="noreferrer">ds-bot/src/host/phone.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/mobile.js" target="_blank" rel="noreferrer">ds-bot/src/host/mobile.js</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Браузер, Computer Use, Office, IM та Docker</strong>
+              <p style="margin-top:6px">Надають прикладні інструменти ботів і готову серверну контейнеризацію.</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/browser.js" target="_blank" rel="noreferrer">ds-bot/src/host/browser.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/computer/index.js" target="_blank" rel="noreferrer">ds-bot/src/host/computer/index.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/office.js" target="_blank" rel="noreferrer">ds-bot/office.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/im/index.js" target="_blank" rel="noreferrer">ds-bot/src/host/im/index.js</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/docker/Dockerfile" target="_blank" rel="noreferrer">docker/Dockerfile</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/docker/compose.yml" target="_blank" rel="noreferrer">docker/compose.yml</a><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/docker/entrypoint.sh" target="_blank" rel="noreferrer">docker/entrypoint.sh</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>Вхідне повідомлення від користувача, з групового чату, за розкладом, через IM-міст, локальний API/MCP або E2E-шифрований тунель (`link/`) надходить у хост-плагін `ds-bot` (`ds-bot/index.js`) із міткою походження та перевіркою прав.</li>
+            <li>Хост формує контекст конкретного бота (окремий профіль, модель, пам&#39;ять, робоча тека, пресет дозволів, схвалені паки Capabilities і відфільтровані секрети) та запускає агентний цикл DSH або підключений локальний CLI-агент.</li>
+            <li>Виклики інструментів (`tools.js`, `groups.js`, браузер, Computer Use, `.docx`/`.pptx`/`.xlsx`, MCP-плагіни) проходять крізь перевірки прав Main Bot, ізоляцію приватних ботів, consent/kill-list плагінів та редагування секретів.</li>
+            <li>Відповіді, інтерактивні віджети (`sandbox=&quot;allow-scripts&quot;`), оновлення стану й використання токенів транслюються в десктопний/веб UI (`/api/bot` / IPC) та в підключені месенджери й мобільні клієнти.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Детальний огляд усіх можливостей: боти, Chief, групові чати, приватні боти, локальні агенти, Browser/Computer Use, MCP, Mobile і IM</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/SECURITY_MODEL.md" target="_blank" rel="noreferrer">SECURITY_MODEL.md</a></td><td>Вичерпна модель загроз, межі довіри, механіка секретів, приватних ботів та безпеки плагінів (SHA-256 consent + kill-list)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/package.json" target="_blank" rel="noreferrer">ds-bot/package.json</a></td><td>Маніфест DSH-плагіна `ds-bot`, експорти (`office`, `code-mode`, `plugin-sdk`, `web-search`) та peer-залежності DSH</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/index.js" target="_blank" rel="noreferrer">ds-bot/index.js</a></td><td>Серверна точка ініціалізації хоста DS Bot у середовищі DeepSeek Harness</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/tools.js" target="_blank" rel="noreferrer">ds-bot/src/host/tools.js</a></td><td>Реєстрація та авторизація інструментів ботів (включно з правами Main Bot і делегуванням)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/ds-bot/src/host/api/index.js" target="_blank" rel="noreferrer">ds-bot/src/host/api/index.js</a></td><td>Локальний HTTP API, SSE та Streamable HTTP MCP шлюз (`127.0.0.1:17830`) із Bearer-токенами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/app/package.json" target="_blank" rel="noreferrer">app/package.json</a></td><td>Маніфест десктопного застосунку на Electron 44, Vite 8, React 19 і зафіксованих пакетах `@deepseek-ai/dsh*`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/app/src/main.mjs" target="_blank" rel="noreferrer">app/src/main.mjs</a></td><td>Головний процес Electron-оболонки з керуванням DSH, вікнами й ізольованими браузерами ботів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/link/server/main.ts" target="_blank" rel="noreferrer">link/server/main.ts</a></td><td>Релей-сервер для наскрізно зашифрованого мобільного та браузерного віддаленого керування</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/Fei-Craft/DS-Bot/blob/9f5c1ee38f2e6da145afeed8e3559384089d22b6/docker/compose.yml" target="_blank" rel="noreferrer">docker/compose.yml</a></td><td>Конфігурація Docker Compose для запуску DS Bot у режимі DSH Web</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">JavaScript (ESM)</span> <span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Node.js (&gt;=22.19)</span> <span class="badge badge-accent" style="margin:2px">Electron 44</span> <span class="badge badge-accent" style="margin:2px">React 19</span> <span class="badge badge-accent" style="margin:2px">Vite 8 &amp; esbuild</span> <span class="badge badge-accent" style="margin:2px">DeepSeek Harness (DSH) &amp; Cordis</span> <span class="badge badge-accent" style="margin:2px">MCP (Model Context Protocol)</span> <span class="badge badge-accent" style="margin:2px">Expo / React Native (Mobile &amp; Web Remote)</span> <span class="badge badge-accent" style="margin:2px">Noise IK / X25519 / AES-256-GCM (E2EE)</span> <span class="badge badge-accent" style="margin:2px">SQLite FTS</span> <span class="badge badge-accent" style="margin:2px">Docker</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js &gt;=22.19</code> <code>Electron 44.7.0</code> <code>Docker</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>npm</code> <code>pnpm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">DeepSeek Harness (DSH) &amp; DeepSeek API (Search, OCR, TTS, Dictation)</span> <span class="badge badge-sky" style="margin:2px">ChatGPT / OpenAI / Anthropic / Google / локальні CLI-агенти</span> <span class="badge badge-sky" style="margin:2px">Relay Server (wss://relay.dsbot.app/v1/link або self-hosted link/server)</span> <span class="badge badge-sky" style="margin:2px">IM-платформи (WeChat, Feishu, DingTalk, WeCom, QQ, Telegram, Discord, Slack)</span> <span class="badge badge-sky" style="margin:2px">Віддалені MCP-сервери, GitHub, Gmail / поштові скриньки</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>DEEPSEEK_API_KEY</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DS_BOT_SECRETS_PASSPHRASE</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DS_BOT_SECRETS_PASSPHRASE_FILE</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DSBOT_LINK_WEB_DIR</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DS_BOT_TELEMETRY_DISABLED</code></td><td><span class="badge">опціональна</span></td></tr>
+                <tr><td><code>DSH_TRUSTED_HOST</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: Fei-Craft/DS-Bot (main @ 9f5c1ee)</span>
+      <span>Останній коміт: 16 груд. 2026 р. · Зібрано: 16 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>
