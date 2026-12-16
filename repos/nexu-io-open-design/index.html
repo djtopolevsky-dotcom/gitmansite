@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>nexu-io/open-design — опис функцій і архітектури</title>
+  <meta name="description" content="OpenDesign (`nexu-io/open-design`) — перший колаборативний local-first AI-воркспейс для дизайну, який об&#39;єднує 27 рантаймів coding-агентів (через 26 локальних CLI), 151 дизайн-систему на базі `DESIGN.md`, 277 офіційних плагінів, 100+ навичок і студію прототипів, презентацій, зображень та відео HyperFrames." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="nexu-io/open-design — опис функцій і архітектури" />
+  <meta property="og:description" content="OpenDesign (`nexu-io/open-design`) — перший колаборативний local-first AI-воркспейс для дизайну, який об&#39;єднує 27 рантаймів coding-агентів (через 26 локальних CLI), 151 дизайн-систему на базі `DESIGN.md`, 277 офіційних плагінів, 100+ навичок і студію прототипів, презентацій, зображень та відео HyperFrames." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/nexu-io-open-design/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/nexu-io-open-design/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="nexu-io/open-design — опис функцій і архітектури" />
+  <meta name="twitter:description" content="OpenDesign (`nexu-io/open-design`) — перший колаборативний local-first AI-воркспейс для дизайну, який об&#39;єднує 27 рантаймів coding-агентів (через 26 локальних CLI), 151 дизайн-систему на базі `DESIGN.md`, 277 офіційних плагінів, 100+ навичок і студію прототипів, презентацій, зображень та відео HyperFrames." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="design">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Дизайн і графіка</span><span class="eyebrow" style="margin:0">Колаборативний local-first AI-воркспейс для дизайну, прототипів і моушн-графіки</span></div>
+      <h1>nexu-io/open-design</h1>
+      <p class="lead">OpenDesign (`nexu-io/open-design`) — перший колаборативний local-first AI-воркспейс для дизайну, який об&#39;єднує 27 рантаймів coding-агентів (через 26 локальних CLI), 151 дизайн-систему на базі `DESIGN.md`, 277 офіційних плагінів, 100+ навичок і студію прототипів, презентацій, зображень та відео HyperFrames.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work, exchange feedback, and iterate together in one workspace.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">TypeScript</span>
+        <span class="badge">Ліцензія: Apache-2.0</span>
+        <span class="badge">★ 112 426</span>
+        <span class="badge">Гілка: main @ a23b2a3</span>
+        <span class="badge">Проаналізовано: 16 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/nexu-io/open-design" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://open-design.ai" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (5)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>`nexu-io/open-design` (Apache-2.0, `TypeScript`, версія `0.27.4`) — відкритий робочий простір для командної та агентної роботи над дизайном: від брифу до інтерактивного прототипу, дашборду, презентації, зображення чи моушн-відео. На відміну від закритих генераторів UI, OpenDesign не прив&#39;язаний до єдиної моделі: він автоматично виявляє встановлені на машині CLI coding-агентів (Claude Code, Codex, Cursor, DeepSeek Harness `dsh`, Copilot, OpenCode, Antigravity, Hermes, Kimi тощо) або працює через вбудований BYOK-проксі з SSRF-захистом, підключає локальні `DESIGN.md` дизайн-системи та рендерить результати у пісочниці `iframe` і десктопному застосунку Electron. Репозиторій також постачає stdio MCP-сервер і команду `od mcp install &lt;agent&gt;`, щоб зовнішні агенти могли напряму читати живі файли дизайн-проєктів.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Продуктові дизайнери й PM, які хочуть перетворювати бриф на брендований прототип, дашборд чи презентацію без ручної верстки з нуля</li>
+            <li>Розробники, що використовують Claude Code, Codex, Cursor або DeepSeek Harness і хочуть підключити до них дизайн-системи та живий прев&#39;ю через MCP або CLI</li>
+            <li>Команди, яким потрібен local-first і BYOK-контроль над моделями, власним Docker-деплоєм та експортом готового HTML/CSS/React/Next.js/Vue у кодову базу</li>
+            <li>Автори AI-навичок, плагінів і моушн-шаблонів (HyperFrames), які створюють та публікують перевикористовувані дизайн-воркфлоу</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#ai-design</span><span class="tag">#local-first</span><span class="tag">#design-systems</span><span class="tag">#prototyping</span><span class="tag">#mcp</span><span class="tag">#byok</span><span class="tag">#hyperframes</span><span class="tag">#electron</span><span class="tag">#nextjs</span><span class="tag">#agent-skills</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Мультиагентний рантайм (27 адаптерів під 26 CLI) та BYOK-проксі</h3>
+              </div>
+              <p>Автоматично підхоплює локальні CLI coding-агентів із `PATH` або працює без CLI через SSE-проксі для Anthropic, OpenAI, Azure, Google Gemini, Ollama та OpenAI-сумісних шлюзів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> У `apps/daemon/src/runtimes/registry.ts` та `apps/daemon/src/runtimes/defs/` описано 27 визначень рантаймів (включно з нативним адаптером `deepseek-harness` через `dsh`, `claude`, `codex`, `cursor-agent`, `copilot`, `antigravity`, `hermes`, `kimi` тощо). Демон запускає обраний CLI у каталозі проєкту або проксіює SSE-потік через `/api/proxy/{provider}/stream` із блокуванням приватних/внутрішніх IP (RFC1918, link-local, CGNAT) на рівні edge-захисту SSRF (`OD_ALLOWED_INTERNAL_HOSTS` для явного allowlist).</div>
+              <ul class="clean-list">
+                <li>Підтримка 26 окремих CLI coding-агентів включно з нативним `dsh` (DeepSeek Harness)</li>
+                <li>BYOK-проксі без спавну локального процесу з поверненням єдиного `&lt;artifact&gt;` блоку</li>
+                <li>Вбудований захист від SSRF із точним opt-in списком `OD_ALLOWED_INTERNAL_HOSTS`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/runtimes/registry.ts" target="_blank" rel="noreferrer">apps/daemon/src/runtimes/registry.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/runtimes/defs/claude.ts" target="_blank" rel="noreferrer">apps/daemon/src/runtimes/defs/claude.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/runtimes/defs/codex.ts" target="_blank" rel="noreferrer">apps/daemon/src/runtimes/defs/codex.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/runtimes/defs/deepseek-harness.ts" target="_blank" rel="noreferrer">apps/daemon/src/runtimes/defs/deepseek-harness.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/runtimes/byok-cli.ts" target="_blank" rel="noreferrer">apps/daemon/src/runtimes/byok-cli.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/docs/agent-adapters.md" target="_blank" rel="noreferrer">docs/agent-adapters.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Студія артефактів: прототипи, живі дашборди, презентації, зображення та HyperFrames-відео</h3>
+              </div>
+              <p>Єдиний проєктний простір для генерації та ітерації веб/мобільних прототипів, редагованих KPI-дашбордів, слайдів, зображень і детермінованих MP4-роликів.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Фронтенд на Next.js 16 (`apps/web/`) відображає чат, файловий воркспейс і пісочницю `iframe` (`srcdoc` або живі файли проєкту). Рендеринг спирається на каталог шаблонів у `design-templates/` (режими `prototype`, `deck`, `video`, `utility`), включно з `guizang-ppt`, 15×36 темами `html-ppt-*` та інтеграцією `hyperframes` (HTML + CSS + GSAP → MP4 через headless Chrome + FFmpeg). Перед видачею артефакти проходять синтаксичну фіналізацію та перевірку в `apps/daemon/src/artifacts/`, а експорт підтримує HTML, PDF, PPTX, ZIP, Markdown і MP4.</div>
+              <ul class="clean-list">
+                <li>Чотири основні поверхні результату: прототипи, живі дашборди, колоди слайдів і медіа (зображення + HyperFrames MP4)</li>
+                <li>93 готові промпт-шаблони для зображень і 50 відеошаблонів (39 Seedance + 11 HyperFrames) у `prompt-templates/`</li>
+                <li>Анти-slop і 5-вимірна самокритика перед збереженням артефактів</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/web/app/layout.tsx" target="_blank" rel="noreferrer">apps/web/app/layout.tsx</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/web/app/%5B%5B...slug%5D%5D/page.tsx" target="_blank" rel="noreferrer">apps/web/app/[[...slug]]/page.tsx</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/artifacts/deliverable-syntax.ts" target="_blank" rel="noreferrer">apps/daemon/src/artifacts/deliverable-syntax.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/deck-export.ts" target="_blank" rel="noreferrer">apps/daemon/src/deck-export.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/artifacts/motion-delivery.ts" target="_blank" rel="noreferrer">apps/daemon/src/artifacts/motion-delivery.ts</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">151 бренд-пакет дизайн-систем на базі `DESIGN.md` та імпорт бренду</h3>
+              </div>
+              <p>Кожен рендер зчитує активний контракт `DESIGN.md` (або повний пакет із `tokens.css`, `manifest.json` і компонентами), забезпечуючи консистентність стилю.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> У `design-systems/` зібрано 151 дизайн-систему (від `apple`, `stripe`, `linear-app`, `vercel`, `notion` до стартових `default` і `warm-editorial`). Модулі в `apps/daemon/src/design-systems/` керують парсингом frontmatter, перебудовою токен-контрактів (`token-contract.ts`), імпортом із GitHub (`github-import.ts`) і `shadcn` (`shadcn-import.ts`), а також генерацією власної дизайн-системи за скриншотом або URL.</div>
+              <ul class="clean-list">
+                <li>Миттєве перемикання активної дизайн-системи без переписування промпту</li>
+                <li>Імпорт токенів із наявних GitHub-репозиторіїв або `shadcn`-конфігів</li>
+                <li>Синхронізація та валідація дизайн-систем через скрипти репозиторію</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/design-systems/index.ts" target="_blank" rel="noreferrer">apps/daemon/src/design-systems/index.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/design-systems/token-contract.ts" target="_blank" rel="noreferrer">apps/daemon/src/design-systems/token-contract.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/design-systems/github-import.ts" target="_blank" rel="noreferrer">apps/daemon/src/design-systems/github-import.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/design-systems/shadcn-import.ts" target="_blank" rel="noreferrer">apps/daemon/src/design-systems/shadcn-import.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/docs/design-systems.md" target="_blank" rel="noreferrer">docs/design-systems.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Екосистема плагінів (277 офіційних + 183 приклади) та 100+ функціональних навичок</h3>
+              </div>
+              <p>Компонована система плагінів (`open-design.json`), навичок (`SKILL.md`) і атомарних кроків для міграції з Figma, рефакторингу коду й генерації медіа.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Специфікація `plugins/spec/SPEC.md` і рантайм у `packages/plugin-runtime/` та `apps/daemon/src/plugins/` визначають декларативні плагіни з мінімальними `od.capabilities[]`, вхідними параметрами `od.inputs[]` і ланцюжками атомів (`figma-extract.ts`, `code-import.ts`, `patch-edit.ts`, `diff-review.ts`, `handoff.ts`). Плагіни доступні однаково через Web UI (`/api/plugins`) і CLI `od plugin {list,search,info,install,apply,scaffold,validate}`.</div>
+              <ul class="clean-list">
+                <li>Сценарії міграції Figma/Pencil → React/Next.js/Vue та оновлення наявного git-репозиторію під `DESIGN.md`</li>
+                <li>Повний паритет між інтерфейсом маркетплейсу та CLI `od plugin` із `--json` виводом</li>
+                <li>Розділення функціональних навичок (`skills/`) і шаблонів рендерингу (`design-templates/`)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/plugins/spec/SPEC.md" target="_blank" rel="noreferrer">plugins/spec/SPEC.md</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/plugins/apply.ts" target="_blank" rel="noreferrer">apps/daemon/src/plugins/apply.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/plugins/atoms/registry.ts" target="_blank" rel="noreferrer">apps/daemon/src/plugins/atoms/registry.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/skills.ts" target="_blank" rel="noreferrer">apps/daemon/src/skills.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/docs/skills-protocol.md" target="_blank" rel="noreferrer">docs/skills-protocol.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Stdio MCP-сервер, CLI `od` та нативний десктоп/Docker-деплой</h3>
+              </div>
+              <p>Експонує живі файли, токени й проєкти OpenDesign зовнішнім coding-агентам через MCP і працює локально як Electron-застосунок або Docker-контейнер.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Точка входу `apps/daemon/bin/od.mjs` та модулі `apps/daemon/src/mcp.ts`, `mcp-agent-install.ts` забезпечують stdio MCP-сервер і однорядкову інсталяцію `od mcp install &lt;agent&gt;` для 16+ клієнтів. Десктопна оболонка `apps/desktop/src/main/index.ts` (Electron) піднімає локальний демон, забезпечує IPC-автоматизацію, захоплення кадрів та PDF-експорт, а `deploy/` надає Docker-конфігурації (`docker-compose.yml`, `Dockerfile`, AWS/Azure шаблони) з автентифікацією через `OD_API_TOKEN`.</div>
+              <ul class="clean-list">
+                <li>Агенти читають живі файли проєктів (`od files read`) без ручного експорту ZIP</li>
+                <li>Офіційні десктоп-збірки для macOS (Apple Silicon + Intel) і Windows (x64)</li>
+                <li>Готовий self-hosted Docker Compose із базовою автентифікацією та контролем CORS (`OPEN_DESIGN_ALLOWED_ORIGINS`)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/bin/od.mjs" target="_blank" rel="noreferrer">apps/daemon/bin/od.mjs</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/mcp.ts" target="_blank" rel="noreferrer">apps/daemon/src/mcp.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/mcp-agent-install.ts" target="_blank" rel="noreferrer">apps/daemon/src/mcp-agent-install.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/desktop/src/main/index.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/index.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/deploy/docker-compose.yml" target="_blank" rel="noreferrer">deploy/docker-compose.yml</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/deploy/.env.example" target="_blank" rel="noreferrer">deploy/.env.example</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Монорепозиторій на `pnpm` workspaces (`apps/*`, `packages/*`, `tools/*`, `shells/*`). Клієнтський рівень (Next.js 16 веб-інтерфейс `apps/web` або Electron-оболонка `apps/desktop`) спілкується через `/api/*` та SSE з єдиним привілейованим локальним процесом — Node.js-демоном `apps/daemon` (Express + `better-sqlite3`), який керує SQLite-сховищем, реєстрами навичок/шаблонів/плагінів/дизайн-систем, BYOK-проксі, stdio MCP-сервером і спавном локальних CLI coding-агентів.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/bin/od.mjs" target="_blank" rel="noreferrer">apps/daemon/bin/od.mjs</a></td><td>Глобальний CLI `od` для запуску демона, MCP-сервера, роботи з проєктами та керування плагінами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/cli.ts" target="_blank" rel="noreferrer">apps/daemon/src/cli.ts</a></td><td>Основна реалізація команд CLI `od` і маршрутизація підкоманд</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/daemon-startup.ts" target="_blank" rel="noreferrer">apps/daemon/src/daemon-startup.ts</a></td><td>Ініціалізація HTTP/SSE-сервера демона, SQLite та конфігурації середовища</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/web/app/%5B%5B...slug%5D%5D/page.tsx" target="_blank" rel="noreferrer">apps/web/app/[[...slug]]/page.tsx</a></td><td>Головний маршрут Next.js 16 App Router для веб-воркспейсу та студії артефактів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/desktop/src/main/index.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/index.ts</a></td><td>Головний процес Electron-застосунку для macOS і Windows</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/mcp.ts" target="_blank" rel="noreferrer">apps/daemon/src/mcp.ts</a></td><td>Stdio MCP-сервер для інтеграції із зовнішніми coding-агентами</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Local Daemon (`apps/daemon`)</strong>
+              <p style="margin-top:6px">Привілейований локальний бекенд на Express + SQLite: API маршрути, SSE-чат, BYOK-проксі, MCP, запуск CLI-агентів і перевірка артефактів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/db.ts" target="_blank" rel="noreferrer">apps/daemon/src/db.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/routes/chat.ts" target="_blank" rel="noreferrer">apps/daemon/src/routes/chat.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/routes/plugins/index.ts" target="_blank" rel="noreferrer">apps/daemon/src/routes/plugins/index.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/routes/design-systems.ts" target="_blank" rel="noreferrer">apps/daemon/src/routes/design-systems.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/runtimes/registry.ts" target="_blank" rel="noreferrer">apps/daemon/src/runtimes/registry.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Web Studio (`apps/web`)</strong>
+              <p style="margin-top:6px">Веб-інтерфейс на Next.js 16 + React + TypeScript: вибір брифів і напрямків, чат з агентом, файловий переглядач та пісочниця `iframe`</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/web/next.config.ts" target="_blank" rel="noreferrer">apps/web/next.config.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/web/app/layout.tsx" target="_blank" rel="noreferrer">apps/web/app/layout.tsx</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/web/app/%5B%5B...slug%5D%5D/page.tsx" target="_blank" rel="noreferrer">apps/web/app/[[...slug]]/page.tsx</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Desktop Shell (`apps/desktop`)</strong>
+              <p style="margin-top:6px">Десктопна оболонка Electron із preload-скриптом, сайдкар-IPC, експортом PDF і захопленням кадрів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/desktop/src/main/index.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/index.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/desktop/src/main/preload.cts" target="_blank" rel="noreferrer">apps/desktop/src/main/preload.cts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/desktop/src/main/pdf-export.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/pdf-export.ts</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/desktop/src/main/deck-capture.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/deck-capture.ts</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Shared Packages (`packages/*`)</strong>
+              <p style="margin-top:6px">Спільні бібліотеки: рантайм плагінів (`plugin-runtime`), контракти (`contracts`), компоненти, `dsh-runtime`, `agui-adapter` і `sidecar`</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/packages/plugin-runtime/package.json" target="_blank" rel="noreferrer">packages/plugin-runtime/package.json</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/packages/contracts/package.json" target="_blank" rel="noreferrer">packages/contracts/package.json</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/packages/dsh-runtime/package.json" target="_blank" rel="noreferrer">packages/dsh-runtime/package.json</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/packages/agui-adapter/package.json" target="_blank" rel="noreferrer">packages/agui-adapter/package.json</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/packages/sidecar/package.json" target="_blank" rel="noreferrer">packages/sidecar/package.json</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Content &amp; Extensibility Catalogs</strong>
+              <p style="margin-top:6px">Декларативні каталоги навичок, шаблонів рендерингу, дизайн-систем `DESIGN.md`, плагінів і промптів</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/plugins/spec/SPEC.md" target="_blank" rel="noreferrer">plugins/spec/SPEC.md</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/design-systems/README.md" target="_blank" rel="noreferrer">design-systems/README.md</a><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/docs/skills-protocol.md" target="_blank" rel="noreferrer">docs/skills-protocol.md</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач задає бриф у Web/Desktop UI (або викликає `od plugin apply` / MCP-інструмент із зовнішнього агента), обираючи плагін, функціональну навичку чи шаблон рендерингу та активну дизайн-систему `DESIGN.md`.</li>
+            <li>2. Запит надходить до локального демона `apps/daemon` (`/api/chat` або `/api/plugins`), який збирає контекст проєкту, правила `DESIGN.md` і інструкції `SKILL.md`.</li>
+            <li>3. Демон або спавнить обраний локальний CLI coding-агента (`apps/daemon/src/runtimes/`) у робочій директорії проєкту, або транслює запит через SSRF-захищений BYOK SSE-проксі.</li>
+            <li>4. Згенеровані файли чи `&lt;artifact&gt;`-блок проходять синтаксичну валідацію та збереження в `apps/daemon/src/artifacts/`, після чого миттєво рендеряться у пісочниці `iframe` (або рендеряться у MP4 через HyperFrames).</li>
+            <li>5. Результат можна уточнювати в тій самій розмові, передати в кодову базу через MCP (`od files read`) або експортувати у HTML, PDF, PPTX, ZIP, Markdown чи MP4.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Повний огляд продукту, підтримуваних агентів, архітектури, каталогів навичок/шаблонів/дизайн-систем/плагінів і способів запуску</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>Кореневий маніфест монорепозиторію (`pnpm@10.33.2`, Node `~24`), бінарник `od` та скрипти `tools-dev`, `guard`, `typecheck`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/pnpm-workspace.yaml" target="_blank" rel="noreferrer">pnpm-workspace.yaml</a></td><td>Конфігурація робочих просторів (`packages/*`, `apps/*`, `tools/*`, `shells/*`, `e2e`) та нативних залежностей</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/bin/od.mjs" target="_blank" rel="noreferrer">apps/daemon/bin/od.mjs</a></td><td>Точка входу CLI `od` для керування демоном, MCP, проєктами та плагінами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/runtimes/registry.ts" target="_blank" rel="noreferrer">apps/daemon/src/runtimes/registry.ts</a></td><td>Реєстр 27 визначень рантаймів локальних coding-агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/daemon/src/mcp.ts" target="_blank" rel="noreferrer">apps/daemon/src/mcp.ts</a></td><td>Реалізація stdio MCP-сервера для доступу зовнішніх агентів до живих файлів проєктів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/web/app/%5B%5B...slug%5D%5D/page.tsx" target="_blank" rel="noreferrer">apps/web/app/[[...slug]]/page.tsx</a></td><td>Точка входу веб-інтерфейсу OpenDesign Studio на Next.js 16</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/apps/desktop/src/main/index.ts" target="_blank" rel="noreferrer">apps/desktop/src/main/index.ts</a></td><td>Точка входу десктопного застосунку Electron</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/plugins/spec/SPEC.md" target="_blank" rel="noreferrer">plugins/spec/SPEC.md</a></td><td>Повна специфікація формату плагінів `open-design.json` і контракту рантайму</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/nexu-io/open-design/blob/a23b2a34d55db8ffc1159d877993c630c1f55f5f/deploy/.env.example" target="_blank" rel="noreferrer">deploy/.env.example</a></td><td>Приклад змінних середовища для Docker-розгортання (`OD_API_TOKEN`, `OPEN_DESIGN_PORT`, `OPEN_DESIGN_ALLOWED_ORIGINS`)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">TypeScript</span> <span class="badge badge-accent" style="margin:2px">Node.js</span> <span class="badge badge-accent" style="margin:2px">Next.js 16</span> <span class="badge badge-accent" style="margin:2px">React</span> <span class="badge badge-accent" style="margin:2px">Express</span> <span class="badge badge-accent" style="margin:2px">SQLite (better-sqlite3)</span> <span class="badge badge-accent" style="margin:2px">Electron</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js 24</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>pnpm</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">MCP (stdio)</span> <span class="badge badge-sky" style="margin:2px">Docker Compose</span> <span class="badge badge-sky" style="margin:2px">BYOK LLM APIs (Anthropic, OpenAI, Google Gemini, Azure, Ollama)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Змінні середовища (.env)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Змінна</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td><code>OPEN_DESIGN_IMAGE</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>OPEN_DESIGN_PORT</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>OPEN_DESIGN_ALLOWED_ORIGINS</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>OD_API_TOKEN</code></td><td><span class="badge badge-warn">секрет</span> <span class="badge">опціональна</span></td></tr>
+                <tr><td><code>OPEN_DESIGN_DISABLE_API_AUTH</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>OPEN_DESIGN_MEM_LIMIT</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>NODE_OPTIONS</code></td><td><span class="badge badge-yes">обов’язкова</span></td></tr>
+                <tr><td><code>OD_CODEX_SANDBOX</code></td><td><span class="badge">опціональна</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: nexu-io/open-design (main @ a23b2a3)</span>
+      <span>Останній коміт: 16 груд. 2026 р. · Зібрано: 16 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

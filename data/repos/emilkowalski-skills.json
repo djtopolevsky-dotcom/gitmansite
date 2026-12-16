@@ -1,0 +1,266 @@
+{
+  "slug": "emilkowalski-skills",
+  "repo": {
+    "fullName": "emilkowalski/skills",
+    "owner": "emilkowalski",
+    "name": "skills",
+    "url": "https://github.com/emilkowalski/skills",
+    "homepage": "https://aiforui.dev/skills",
+    "description": "Skills for Designers and Engineers.",
+    "language": "Markdown",
+    "license": "MIT",
+    "stars": 65912,
+    "topics": [
+      "agent-skills",
+      "animation",
+      "claude-code",
+      "codex",
+      "cursor",
+      "design-engineering"
+    ],
+    "defaultBranch": "main",
+    "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+    "pushedAt": "2026-12-13T12:40:03Z",
+    "analyzedAt": "2026-12-16T13:56:10.000Z"
+  },
+  "summary": {
+    "headline": "Колекція з 22 агентних навичок і 2 шпаргалок (`emilkowalski/skills`) від автора Sonner (досвід Vercel і Linear): перетворює філософію design engineering на точні правила для анімацій, жестів, продуктивності, усунення layout shift і полірування UI у Claude Code, Codex, Cursor та інших агентах.",
+    "overview": "`emilkowalski/skills` (MIT, 65 912 ★) — це структурована бібліотека навичок (`SKILL.md`) та довідкових каталогів для AI coding-агентів, створена Емілем Ковальскі на основі практичного досвіду у Vercel і Linear. Замість загальних порад «зроби гарний UI» набір формалізує конкретні інженерні рішення, де агенти зазвичай помиляються: вибір кривої (`ease-out` замість `ease-in`), тривалість до 300 мс, `transform-origin` від тригера, перериваність анімацій (`interrupt-ui`), відмова від анімацій на гарячих клавішах (`remove-animations`), тестування на граничних даних (`break-ui`), пошук причин CLS (`fix-layout-shift`), нативний мобільний веб (`mobile-native`), Expo/React Native (`animate-expo`) і Swift (`write-swift`). Встановлюється однією командою `npx skills@latest add emilkowalski/skills` або як плагін Claude Code (`/plugin install emil@emilkowalski`).",
+    "category": "Дизайн і графіка",
+    "subcategory": "Набір агентних навичок із design engineering, моушну та UI-полірування",
+    "categoryKey": "design",
+    "audience": [
+      "Фронтенд-інженери й дизайн-інженери, які працюють у Claude Code, Cursor, Codex чи інших агентах і хочуть отримувати інтерфейси рівня Vercel/Linear",
+      "Мобільні розробники (React Native / Expo, Swift / iOS), яким потрібні правила 60/120fps жестів, гаптики та сучасної мобільної архітектури",
+      "Команди, що хочуть систематично знаходити та виправляти CLS, гальмування анімацій, розриви верстки на довгих текстах і накопичувати власний дизайн-смак у `DESIGN.md`"
+    ],
+    "tags": [
+      "design-engineering",
+      "agent-skills",
+      "animation",
+      "motion",
+      "ui-polish",
+      "performance",
+      "layout-shift",
+      "gestures",
+      "claude-code",
+      "swift"
+    ]
+  },
+  "features": [
+    {
+      "name": "Побудова, хореографія та аудит анімацій (`animate`, `choreograph`, `review-animations`, `improve-animations`)",
+      "summary": "Охоплює повний цикл роботи з моушном — від рішення «чи варто взагалі анімувати» до суворого рев'ю дифу та створення self-contained планів рефакторингу.",
+      "howItWorks": "Навичка `skills/animate/SKILL.md` задає жорстку послідовність: перевірка частоти (дії 100+ разів на день і клавіатурні шорткати не анімуються), визначення мети (Feedback, Spatial consistency, State indication тощо), вибір точних токенів і `prefers-reduced-motion`. `skills/review-animations/SKILL.md` перевіряє код за 10 непорушними стандартами (зокрема `ease-out`, <300мс, `scale(0.9–0.97)` замість `scale(0)`, перериваність). `skills/improve-animations/SKILL.md` працює в read-only режимі та генерує самодостатні плани у `plans/` за шаблонами `AUDIT.md` і `PLAN-TEMPLATE.md`, а `skills/choreograph/SKILL.md` координує послідовність кількох елементів.",
+      "files": [
+        "skills/animate/SKILL.md",
+        "skills/animate/RECIPES.md",
+        "skills/choreograph/SKILL.md",
+        "skills/review-animations/SKILL.md",
+        "skills/review-animations/STANDARDS.md",
+        "skills/improve-animations/SKILL.md",
+        "skills/improve-animations/AUDIT.md",
+        "skills/improve-animations/PLAN-TEMPLATE.md"
+      ],
+      "highlights": [
+        "Заборона анімувати часті клавіатурні дії (100+ разів/день) і використання `ease-in` для входів",
+        "Спеціалізовані `RECIPES.md` і `STANDARDS.md` із конкретними кривими та бюджетами тривалості",
+        "Аудит `improve-animations` створює самодостатні плани, які може виконати навіть легша модель"
+      ]
+    },
+    {
+      "name": "Дисципліна продуктивності, жестів і перериваності (`animation-performance`, `gestures`, `interrupt-ui`)",
+      "summary": "Усуває падіння FPS, вчить будувати 1:1 перетягування й свайпи та перевіряє, чи не ламаються анімації при перериванні на півдорозі.",
+      "howItWorks": "`skills/animation-performance/SKILL.md` та `performance-cheatsheet.md` фокусуються на композитних властивостях (`transform`/`opacity`), обмеженні `blur()` до 20px, відмові від `transition: all` і записі стилів через `ref.current.style` замість React state. `skills/gestures/SKILL.md` описує жести зі збереженням швидкості відпускання та перехопленням у польоті, а `skills/interrupt-ui/SKILL.md` перевіряє кожну анімацію на миттєвий ретаргетинг без стрибків і перезапусків.",
+      "files": [
+        "skills/animation-performance/SKILL.md",
+        "skills/gestures/SKILL.md",
+        "skills/interrupt-ui/SKILL.md",
+        "performance-cheatsheet.md"
+      ],
+      "highlights": [
+        "Практична шпаргалка `performance-cheatsheet.md` для швидкої діагностики лагів",
+        "Окремі навички для виявлення доречного моушну (`find-animation-opportunities`) та видалення зайвого (`remove-animations`)"
+      ]
+    },
+    {
+      "name": "Стрес-тестування UI, усунення CLS і мобільний веб (`break-ui`, `fix-layout-shift`, `mobile-native`)",
+      "summary": "Перевіряє інтерфейс на граничних даних, фіксує причини стрибків верстки на повільному з'єднанні та прибирає типові болячки мобільного браузера.",
+      "howItWorks": "`skills/fix-layout-shift/SKILL.md` і `CATALOG.md` вимагають завантажувати кожну сторінку з вимкненим кешем на тротлінгу «Slow 4G» при ширині 390px та 1440px, знаходити першопричини CLS (не маскуючи їх фейдами) і записувати відео до/після. `skills/break-ui/SKILL.md` тестує верстку екстремальними даними (довгі імена, нульові списки, великі числа), а `skills/mobile-native/SKILL.md` вирішує проблеми sticky hover, tap-highlight, `100vh`, автозуму інпутів і safe areas.",
+      "files": [
+        "skills/fix-layout-shift/SKILL.md",
+        "skills/fix-layout-shift/CATALOG.md",
+        "skills/break-ui/SKILL.md",
+        "skills/break-ui/CATALOG.md",
+        "skills/mobile-native/SKILL.md"
+      ],
+      "highlights": [
+        "Перевірка CLS не лише при завантаженні, а й після інтеракцій (валідація, зміна лічильників, банери)",
+        "Систематизовані каталоги типових поломок у `CATALOG.md`"
+      ]
+    },
+    {
+      "name": "Дизайн-інженерія, прототипування, вибір бібліотек і навчання смаку (`emil-design-eng`, `prototype`, `learn-taste`)",
+      "summary": "Закладає цілісну філософію мікродеталей UI, генерує кілька варіантів компонента з перемикачем і фіксує виправлення користувача як правила у `DESIGN.md`.",
+      "howItWorks": "`skills/emil-design-eng/SKILL.md` і `ui-cheatsheet.md` кодують дрібні деталі (`tabular-nums`, `flex-shrink: 0` для аватарів, `scale(0.97)` на `:active`, `Intl.PluralRules`, `max-width: 65ch`). `skills/prototype/SKILL.md` створює кілька версій інтерфейсу з перемикачем (`PICKER.md`), `skills/pick-ui-library/SKILL.md` і `skills/ask-sonner/` допомагають обрати перевірені бібліотеки, `skills/ask-emil/SKILL.md` підбирає потрібну навичку під задачу, а `skills/learn-taste/SKILL.md` аналізує виправлення користувача за сесію і записує їх із обґрунтуванням у `DESIGN.md` або лінт-правила.",
+      "files": [
+        "skills/emil-design-eng/SKILL.md",
+        "skills/prototype/SKILL.md",
+        "skills/prototype/PICKER.md",
+        "skills/pick-ui-library/SKILL.md",
+        "skills/ask-sonner/SKILL.md",
+        "skills/ask-emil/SKILL.md",
+        "skills/learn-taste/SKILL.md",
+        "ui-cheatsheet.md"
+      ],
+      "highlights": [
+        "`learn-taste` перетворює явні та мовчазні правки користувача в довготривалі правила проєкту",
+        "Маршрутизатор `ask-emil` підказує оптимальну послідовність навичок від ідеї до релізу"
+      ]
+    },
+    {
+      "name": "Нативні платформи: Apple Design, React Native / Expo та сучасний Swift (`apple-design`, `animate-expo`, `write-swift`)",
+      "summary": "Переносить стандарти плавного моушну й інженерії на React Native/Expo (поза JS-потоком) та сучасний Swift 6.2/6.3.",
+      "howItWorks": "`skills/apple-design/SKILL.md` адаптує принципи WWDC для вебу; `skills/animate-expo/SKILL.md` та `RECIPES.md` описують жести, шити, гаптику й переходи екранів у React Native/Expo без навантаження на JS-потік; `skills/write-swift/SKILL.md` формулює правила ідіоматичного Swift (value types, `enum` для станів, Swift 6 data-race safety, `@concurrent`, copy-on-write та `some` vs `any`).",
+      "files": [
+        "skills/apple-design/SKILL.md",
+        "skills/animate-expo/SKILL.md",
+        "skills/animate-expo/RECIPES.md",
+        "skills/write-swift/SKILL.md"
+      ],
+      "highlights": [
+        "Повне покриття моушну для React Native / Expo із рецептами у `RECIPES.md`",
+        "Детальний гайд із сучасного Swift 6.3+ та моделі конкурентності"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Легковаговий декларативний репозиторій на чистому Markdown без кроків збірки чи runtime-залежностей: корінь містить плагін-маніфести `.claude-plugin/` (плагін `emil` у маркетплейсі `emilkowalski`), дві загальні шпаргалки (`ui-cheatsheet.md`, `performance-cheatsheet.md`) і директорію `skills/`, де кожна з 22 навичок є самодостатнім пакетом із `SKILL.md` та опціональними довідниками (`RECIPES.md`, `STANDARDS.md`, `CATALOG.md`, `AUDIT.md`, `PICKER.md`, `API.md`).",
+    "entryPoints": [
+      {
+        "path": ".claude-plugin/marketplace.json",
+        "role": "Маніфест маркетплейсу плагінів Claude Code (`emilkowalski`)"
+      },
+      {
+        "path": ".claude-plugin/plugin.json",
+        "role": "Опис плагіна `emil` із метаданими автора, версією та ліцензією"
+      },
+      {
+        "path": "skills/ask-emil/SKILL.md",
+        "role": "Вхідна навичка-маршрутизатор для підбору правильної навички чи послідовності під задачу"
+      },
+      {
+        "path": "skills/emil-design-eng/SKILL.md",
+        "role": "Базова навичка філософії design engineering та полірування UI"
+      }
+    ],
+    "components": [
+      {
+        "name": "Animation & Motion Suite",
+        "role": "Створення, хореографія, оптимізація, перериваність, пошук можливостей, видалення зайвого, рев'ю та аудит анімацій",
+        "files": [
+          "skills/animate/SKILL.md",
+          "skills/animate-expo/SKILL.md",
+          "skills/choreograph/SKILL.md",
+          "skills/animation-performance/SKILL.md",
+          "skills/animation-vocabulary/SKILL.md",
+          "skills/find-animation-opportunities/SKILL.md",
+          "skills/remove-animations/SKILL.md",
+          "skills/review-animations/SKILL.md",
+          "skills/improve-animations/SKILL.md",
+          "skills/interrupt-ui/SKILL.md"
+        ]
+      },
+      {
+        "name": "UI Craft, Testing & Mobile Web",
+        "role": "Полірування деталей, прототипування, вибір UI-бібліотек, стрес-тестування граничних даних, усунення CLS і нативний мобільний веб",
+        "files": [
+          "skills/emil-design-eng/SKILL.md",
+          "skills/prototype/SKILL.md",
+          "skills/pick-ui-library/SKILL.md",
+          "skills/break-ui/SKILL.md",
+          "skills/fix-layout-shift/SKILL.md",
+          "skills/mobile-native/SKILL.md",
+          "skills/gestures/SKILL.md"
+        ]
+      },
+      {
+        "name": "Platform, Ecosystem & Meta Skills",
+        "role": "Принципи Apple Design, сучасний Swift, Sonner, маршрутизатор `ask-emil` і збереження правил у `DESIGN.md` (`learn-taste`)",
+        "files": [
+          "skills/apple-design/SKILL.md",
+          "skills/write-swift/SKILL.md",
+          "skills/ask-sonner/SKILL.md",
+          "skills/ask-sonner/API.md",
+          "skills/ask-emil/SKILL.md",
+          "skills/learn-taste/SKILL.md"
+        ]
+      },
+      {
+        "name": "Cheatsheets & Plugin Packaging",
+        "role": "Короткі шпаргалки проблем/рішень і маніфести розповсюдження через `skills.sh` та Claude Code",
+        "files": [
+          "ui-cheatsheet.md",
+          "performance-cheatsheet.md",
+          ".claude-plugin/plugin.json",
+          ".claude-plugin/marketplace.json"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач встановлює колекцію через `npx skills@latest add emilkowalski/skills` або `/plugin install emil@emilkowalski` у Claude Code.",
+      "2. Агент автоматично підхоплює релевантну навичку за описом або користувач викликає її напряму (наприклад, `/emil:animate`, `/emil:review-animations` чи `/emil:ask-emil`).",
+      "3. Навичка завантажує інструкції з `SKILL.md` і супутніх файлів (`RECIPES.md`, `STANDARDS.md`, `CATALOG.md`, `AUDIT.md`), застосовує жорсткі обмеження (криві, тривалість, частота, перевірка у браузері) та формує код або аудит-план.",
+      "4. Наприкінці сесії навичка `learn-taste` збирає всі виправлення користувача й за його підтвердженням записує їх як постійні правила в `DESIGN.md` або лінт-перевірки."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Головний опис колекції, команд встановлення (`skills.sh` і Claude Code) та перелік навичок"
+    },
+    {
+      "path": "ui-cheatsheet.md",
+      "role": "Таблиця 11 типових UI-проблем і точних CSS/JS-рішень"
+    },
+    {
+      "path": "performance-cheatsheet.md",
+      "role": "Таблиця 7 типових проблем продуктивності анімацій та способів їх усунення"
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "role": "Маніфест плагіна `emil` для Claude Code"
+    },
+    {
+      "path": "skills/emil-design-eng/SKILL.md",
+      "role": "Філософія design engineering і таблиця рев'ю Before / After / Why"
+    },
+    {
+      "path": "skills/animate/SKILL.md",
+      "role": "Покроковий фреймворк побудови анімацій із нуля"
+    },
+    {
+      "path": "skills/review-animations/STANDARDS.md",
+      "role": "Повний каталог стандартів, кривих, пружин і бюджетів тривалості"
+    },
+    {
+      "path": "skills/fix-layout-shift/SKILL.md",
+      "role": "Методика виявлення та усунення CLS на повільному з'єднанні з відеодоказами"
+    },
+    {
+      "path": "skills/learn-taste/SKILL.md",
+      "role": "Процес перетворення виправлень користувача на правила в `DESIGN.md`"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Markdown",
+      "Agent Skills (SKILL.md)",
+      "Claude Code Plugin"
+    ],
+    "runtimes": [],
+    "packageManagers": [],
+    "services": [],
+    "envVars": []
+  }
+}

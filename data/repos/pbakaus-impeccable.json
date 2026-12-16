@@ -1,0 +1,261 @@
+{
+  "slug": "pbakaus-impeccable",
+  "repo": {
+    "fullName": "pbakaus/impeccable",
+    "owner": "pbakaus",
+    "name": "impeccable",
+    "url": "https://github.com/pbakaus/impeccable",
+    "homepage": "https://impeccable.style",
+    "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "stars": 127169,
+    "topics": [
+      "agent-skills",
+      "ai",
+      "anti-slop",
+      "design",
+      "slop"
+    ],
+    "defaultBranch": "main",
+    "commit": "637e3adaa1adc72a38bbb80c82e1f200f239ceec",
+    "pushedAt": "2026-12-16T06:15:49Z",
+    "analyzedAt": "2026-12-16T13:55:18.000Z"
+  },
+  "summary": {
+    "headline": "Impeccable (`pbakaus/impeccable`) — кроспровайдерний дизайн-словник і Rust-рушій для coding-агентів: 24 команди керування інтерфейсом (`/impeccable`), детектор AI-slop на 63 детерміновані правила, edit-хуки, live-режим у браузері та розширення для Chrome і VS Code.",
+    "overview": "`pbakaus/impeccable` (Apache-2.0, Rust + Node.js/Bun) вирішує проблему типового «AI-slop» у згенерованих інтерфейсах (шаблонні градієнти, `Inter` всюди, вкладені картки, низький контраст) шляхом поєднання структурованих навичок для 18+ coding-агентів та нативного Rust-бінарника `impeccable`. Замість розмитих прохань «зроби краще» розробник або дизайнер викликає конкретні плейбуки (`/impeccable bolder`, `quieter`, `critique`, `audit`, `polish`, `harden`, `live`), зафіксовані відносно проєктних файлів `PRODUCT.md` і `DESIGN.md`. Вбудований детектор (`crates/detect`, `crates/html`, `crates/browser`) перевіряє вихідний код, статичний HTML та відрендерені сторінки без жодних LLM-викликів і підтримує вивід у SARIF 2.1.0 та анотації GitHub Actions.",
+    "category": "Дизайн і графіка",
+    "subcategory": "Дизайн-словник, anti-slop детектор і live-ітерація інтерфейсів для AI-агентів",
+    "categoryKey": "design",
+    "audience": [
+      "Розробники, які будують UI за допомогою Claude Code, Codex CLI, Cursor, Antigravity, Gemini CLI чи Copilot і хочуть позбутися шаблонного AI-дизайну",
+      "Команди, яким потрібен детермінований CI-гейт (SARIF / GitHub Actions) проти антипатернів верстки, доступності й типографіки без LLM API-ключів",
+      "Продуктові дизайнери та фронтенд-інженери, що ітерують варіанти інтерфейсу прямо на живому dev-сервері через `/impeccable live` або Chrome-розширення"
+    ],
+    "tags": [
+      "anti-slop",
+      "design-skills",
+      "rust",
+      "cli",
+      "sarif",
+      "accessibility",
+      "live-editing",
+      "chrome-extension",
+      "mcp",
+      "agent-skills"
+    ]
+  },
+  "features": [
+    {
+      "name": "24 дизайн-команди та 4 режими поверхонь для coding-агентів",
+      "summary": "Надає агенту точний дизайн-словник (`/impeccable <command> [target]`) із окремими плейбуками для покращення, рев'ю, фіналізації, планування та контексту проєкту.",
+      "howItWorks": "Головна навичка `SKILL.md` (зкомпільована у `.claude/skills/impeccable/SKILL.md` та каталоги інших провайдерів) класифікує задачу за чотирма режимами поверхні (`Persuade`, `Operate`, `Read`, `Experience`) і маршрутизує 24 команди: керування стилем (`bolder`, `quieter`, `distill`, `colorize`, `typeset`, `layout`, `animate`, `delight`, `overdrive`), оцінка (`critique`, `audit`), доведення до релізу (`polish`, `harden`, `clarify`, `adapt`, `optimize`, `onboard`), live-ітерація (`live`, `generate`) та налаштування (`shape`, `init` для `PRODUCT.md`, `document` для `DESIGN.md`, `extract`). Підтримуються також нативні мобільні платформи (`ios`, `android`, `adaptive`).",
+      "files": [
+        ".claude/skills/impeccable/SKILL.md",
+        "scripts/build.js"
+      ],
+      "highlights": [
+        "Чітке розмежування режимів (`Persuade` vs `Operate` vs `Read` vs `Experience`) і правил рефайнменту vs редизайну",
+        "Автоматична збірка форматів навичок під 18+ агентів (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, Hermes, DSH, OpenCode тощо)",
+        "Окремі нативні плейбуки для Apple HIG (SwiftUI) та Material 3 (Compose / Flutter / React Native)"
+      ]
+    },
+    {
+      "name": "Детермінований детектор AI-slop на 63 правила (CLI + CI/SARIF)",
+      "summary": "Сканує JSX/TSX, статичний HTML і живі URL на антипатерни дизайну, низький контраст, дрібний текст і типографічні помилки без використання LLM.",
+      "howItWorks": "Модуль `crates/detect/src/lib.rs` оркеструє три рівні аналізу: regex-правила для коду (JSX/TSX), статичний DOM-аналіз HTML через `crates/html/src/lib.rs` (включно з перевіркою пікселів локальних фонових зображень під текстом) і браузерне сканування відрендерених URL через встановлений Chrome або Edge (`crates/browser/src/lib.rs`). Команда `impeccable detect` підтримує `--json`, `--github` (анотації Actions), `--sarif` (SARIF 2.1.0 для CodeQL/PR), керування винятками `impeccable ignores` та перевірку застарілих винятків (`--report-unused-ignores`).",
+      "files": [
+        "crates/detect/src/lib.rs",
+        "crates/html/src/lib.rs",
+        "crates/browser/src/lib.rs"
+      ],
+      "highlights": [
+        "63 детерміновані правила без зовнішніх API-ключів і витрат токенів",
+        "Різні коди виходу для CI: `0` (чисто), `2` (знайдено проблеми), `1` (помилка сканування цілі)",
+        "Контроль stale-винятків (`--report-unused-ignores`), щоб коментарі `impeccable-disable` не маскували нові помилки"
+      ]
+    },
+    {
+      "name": "Автоматичні дизайн-хуки під час редагування в агенті",
+      "summary": "Перевіряє кожен UI-файл одразу після редагування агентом і повертає знайдені проблеми до завершення задачі.",
+      "howItWorks": "Крейт `crates/hook/src/lib.rs` реалізує команди `hook`, `hook-before-edit` і `hooks`/`hook-admin`. Він підключається до життєвого циклу інструментів (Claude Code, Grok Build, Codex, GitHub Copilot, Hermes Agent, Pi), використовує regex-рушій `impeccable-detect` та статичний `HtmlEngine` (`crates/html`), а також зчитує платформу з `PRODUCT.md` через `impeccable-context`, щоб застосовувати web-правила лише там, де це доречно.",
+      "files": [
+        "crates/hook/src/lib.rs",
+        "crates/cli/src/main.rs"
+      ],
+      "highlights": [
+        "Перехоплення AI-slop у момент генерації коду, а не постфактум",
+        "Автоматичне налаштування хуків інсталятором `npx impeccable install`"
+      ]
+    },
+    {
+      "name": "Live-режим у браузері та розширення для Chrome і VS Code",
+      "summary": "Дозволяє обрати елемент прямо на локальному dev-сервері, перемикати згенеровані варіанти в реальному часі й записувати прийнятий варіант у вихідний код.",
+      "howItWorks": "Крейт `crates/live/src/lib.rs` керує сесіями live-редагування (`live`, `live-target`, `live-status`, `live-inject`, `live-server`, `live-poll`, `live-accept`), підтримуючи Vite, Next.js, SvelteKit, Astro, Nuxt і звичайний HTML. Окремо в `extension/manifest.json` реалізовано Chrome-розширення (Manifest V3, із side panel та WASM-ціллю `crates/wasm`), а в `vscode/` та `scripts/build-extension.js` — розширення для VS Code / GitHub Copilot.",
+      "files": [
+        "crates/live/src/lib.rs",
+        "extension/manifest.json",
+        "crates/wasm/Cargo.toml",
+        "scripts/build-extension.js"
+      ],
+      "highlights": [
+        "Гаряча заміна варіантів елемента в браузері із записом прийнятого результату в код",
+        "Chrome-розширення для візуального оверлею перевірок на будь-якій сторінці"
+      ]
+    },
+    {
+      "name": "Дистрибуція Rust-рушія через npm-шим із SHA-256 верифікацією та MCP-сервер",
+      "summary": "Постачає нативний Rust-бінарник без вимоги мати Rust на машині користувача через `npx impeccable` і надає stdio MCP-сервер для хмарних функцій.",
+      "howItWorks": "Скрипт `cli/bin/cli.js` шукає бінарник у `$IMPECCABLE_BIN`, платформених `optionalDependencies` (`@impeccable/cli-<os>-<arch>`) або кеші `~/.impeccable/bin/<version>/`, а за відсутності завантажує реліз із GitHub із жорсткою перевіркою SHA-256 за `skill/scripts/engine-checksums.txt`. Модуль `crates/mcp/src/lib.rs` реалізує stdio MCP-сервер (`impeccable mcp`) з автоматичним браузерним OAuth-входом при потребі.",
+      "files": [
+        "cli/bin/cli.js",
+        "crates/cli/src/lib.rs",
+        "crates/mcp/src/lib.rs",
+        "skill/scripts/engine-checksums.txt"
+      ],
+      "highlights": [
+        "Fail-closed перевірка SHA-256 контрольних сум перед запуском або завантаженням бінарника",
+        "Готові збірки для macOS (arm64/x64), Linux (x64/arm64) та Windows (x64)"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Гібридна архітектура з двох основних шарів: мультикрейтовий Rust-воркспейс (`crates/*`, версія `0.1.51`), який компілюється в єдиний швидкий бінарник `impeccable` (і WASM-модуль для браузера), та кроспровайдерна система збірки на Node.js/Bun (`scripts/build.js`, `cli/bin/cli.js`, пакет `impeccable` v4.13.16), що генерує навички, хуки й плагіни під 18+ coding-агентів і розширення для Chrome/VS Code.",
+    "entryPoints": [
+      {
+        "path": "crates/cli/src/main.rs",
+        "role": "Точка входу нативного Rust-бінарника `impeccable` (маршрутизація дієслів та exit-кодів)"
+      },
+      {
+        "path": "cli/bin/cli.js",
+        "role": "npm CLI-шим (`npx impeccable`), що знаходить, кешує та SHA-256-верифікує платформений бінарник"
+      },
+      {
+        "path": "scripts/build.js",
+        "role": "Кроспровайдерний збірник навичок, хуків, ZIP-архівів та маніфестів плагінів"
+      },
+      {
+        "path": ".claude/skills/impeccable/SKILL.md",
+        "role": "Головний роутер 24 команд і 4 режимів поверхонь для AI-агентів"
+      },
+      {
+        "path": "extension/manifest.json",
+        "role": "Маніфест Chrome-розширення (Manifest V3) для візуального аудиту в браузері"
+      }
+    ],
+    "components": [
+      {
+        "name": "CLI & Verb Router (`crates/cli`)",
+        "role": "Єдина точка диспетчеризації всіх CLI-команд і скриптів навичок (`detect`, `hook`, `live`, `mcp`, `shot`, `context`)",
+        "files": [
+          "crates/cli/src/main.rs",
+          "crates/cli/src/lib.rs"
+        ]
+      },
+      {
+        "name": "Slop Detector (`crates/detect`, `crates/html`, `crates/browser`)",
+        "role": "Статичний, DOM/піксельний та браузерний аналізатор антипатернів UI з виводом у SARIF 2.1.0 і GitHub Actions",
+        "files": [
+          "crates/detect/src/lib.rs",
+          "crates/html/src/lib.rs",
+          "crates/browser/src/lib.rs"
+        ]
+      },
+      {
+        "name": "Design Hooks (`crates/hook`)",
+        "role": "Перевірка змінених UI-файлів у реальному часі під час роботи coding-агента",
+        "files": [
+          "crates/hook/src/lib.rs"
+        ]
+      },
+      {
+        "name": "Live Mode (`crates/live`)",
+        "role": "Інжекція оверлею у локальний dev-сервер, генерація та застосування вибраних варіантів у код",
+        "files": [
+          "crates/live/src/lib.rs"
+        ]
+      },
+      {
+        "name": "Cross-Provider Packaging & Extensions (`scripts/`, `extension/`)",
+        "role": "Трансформація навичок під 18+ агентів, збірка Chrome/WASM та VS Code розширень",
+        "files": [
+          "scripts/build.js",
+          "scripts/build-extension.js",
+          "extension/manifest.json",
+          "crates/wasm/Cargo.toml"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач встановлює навички через `npx impeccable install` — CLI-шим `cli/bin/cli.js` перевіряє SHA-256 і запускає нативний Rust-бінарник `impeccable`.",
+      "2. Під час роботи в coding-агенті команда `/impeccable <verb>` завантажує `SKILL.md` і відповідний reference-плейбук, а також контекст із `PRODUCT.md` і `DESIGN.md`.",
+      "3. Після редагування UI-файлу спрацьовує дизайн-хук (`crates/hook`), який проганяє файл через `crates/detect` та `crates/html` і повертає зауваження агенту до завершення задачі.",
+      "4. У CI або терміналі `impeccable detect` сканує файли чи URL (`crates/browser`) і формує звіт у форматі тексту, JSON, GitHub Actions або SARIF 2.1.0.",
+      "5. У режимі `/impeccable live` (`crates/live`) користувач обирає елемент на локальному dev-сервері, переглядає варіанти в браузері й фіксує обраний варіант у вихідному коді."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Огляд продукту, 24 команд, 3 режимів роботи детектора, встановлення під 18+ агентів і правил `.gitignore`"
+    },
+    {
+      "path": "Cargo.toml",
+      "role": "Конфігурація Rust-воркспейсу з 20+ крейтів у `crates/*`"
+    },
+    {
+      "path": "package.json",
+      "role": "npm-маніфест (`impeccable` v4.13.16), скрипти збірки/тестування та платформені `optionalDependencies`"
+    },
+    {
+      "path": "cli/bin/cli.js",
+      "role": "Шим `npx impeccable` із завантаженням та SHA-256 верифікацією рушія"
+    },
+    {
+      "path": "crates/cli/src/main.rs",
+      "role": "Головний виконуваний файл Rust-рушія `impeccable`"
+    },
+    {
+      "path": "crates/detect/src/lib.rs",
+      "role": "Ядро CLI-детектора `impeccable detect`, правил ігнорування та SARIF-експорту"
+    },
+    {
+      "path": "crates/hook/src/lib.rs",
+      "role": "Реалізація агентних дизайн-хуків (`hook`, `hook-before-edit`)"
+    },
+    {
+      "path": "crates/live/src/lib.rs",
+      "role": "Оркестратор інтерактивного браузерного live-режиму"
+    },
+    {
+      "path": "scripts/build.js",
+      "role": "Збірник кроспровайдерних пакетів навичок для всіх підтримуваних AI-агентів"
+    },
+    {
+      "path": "extension/manifest.json",
+      "role": "Конфігурація Chrome-розширення Impeccable (Manifest V3)"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "Rust",
+      "Node.js",
+      "WebAssembly",
+      "Chrome Extension (MV3)"
+    ],
+    "runtimes": [
+      "Node.js >=18.19.0",
+      "Bun",
+      "Rust stable"
+    ],
+    "packageManagers": [
+      "bun"
+    ],
+    "services": [
+      "GitHub Actions (SARIF 2.1.0)",
+      "MCP (stdio)"
+    ],
+    "envVars": []
+  }
+}

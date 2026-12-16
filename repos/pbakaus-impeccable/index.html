@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>pbakaus/impeccable — опис функцій і архітектури</title>
+  <meta name="description" content="Impeccable (`pbakaus/impeccable`) — кроспровайдерний дизайн-словник і Rust-рушій для coding-агентів: 24 команди керування інтерфейсом (`/impeccable`), детектор AI-slop на 63 детерміновані правила, edit-хуки, live-режим у браузері та розширення для Chrome і VS Code." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="pbakaus/impeccable — опис функцій і архітектури" />
+  <meta property="og:description" content="Impeccable (`pbakaus/impeccable`) — кроспровайдерний дизайн-словник і Rust-рушій для coding-агентів: 24 команди керування інтерфейсом (`/impeccable`), детектор AI-slop на 63 детерміновані правила, edit-хуки, live-режим у браузері та розширення для Chrome і VS Code." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/pbakaus-impeccable/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/pbakaus-impeccable/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="pbakaus/impeccable — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Impeccable (`pbakaus/impeccable`) — кроспровайдерний дизайн-словник і Rust-рушій для coding-агентів: 24 команди керування інтерфейсом (`/impeccable`), детектор AI-slop на 63 детерміновані правила, edit-хуки, live-режим у браузері та розширення для Chrome і VS Code." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="design">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Дизайн і графіка</span><span class="eyebrow" style="margin:0">Дизайн-словник, anti-slop детектор і live-ітерація інтерфейсів для AI-агентів</span></div>
+      <h1>pbakaus/impeccable</h1>
+      <p class="lead">Impeccable (`pbakaus/impeccable`) — кроспровайдерний дизайн-словник і Rust-рушій для coding-агентів: 24 команди керування інтерфейсом (`/impeccable`), детектор AI-slop на 63 детерміновані правила, edit-хуки, live-режим у браузері та розширення для Chrome і VS Code.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Rust</span>
+        <span class="badge">Ліцензія: Apache-2.0</span>
+        <span class="badge">★ 127 169</span>
+        <span class="badge">Гілка: main @ 637e3ad</span>
+        <span class="badge">Проаналізовано: 16 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/pbakaus/impeccable" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://impeccable.style" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (5)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (10)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>`pbakaus/impeccable` (Apache-2.0, Rust + Node.js/Bun) вирішує проблему типового «AI-slop» у згенерованих інтерфейсах (шаблонні градієнти, `Inter` всюди, вкладені картки, низький контраст) шляхом поєднання структурованих навичок для 18+ coding-агентів та нативного Rust-бінарника `impeccable`. Замість розмитих прохань «зроби краще» розробник або дизайнер викликає конкретні плейбуки (`/impeccable bolder`, `quieter`, `critique`, `audit`, `polish`, `harden`, `live`), зафіксовані відносно проєктних файлів `PRODUCT.md` і `DESIGN.md`. Вбудований детектор (`crates/detect`, `crates/html`, `crates/browser`) перевіряє вихідний код, статичний HTML та відрендерені сторінки без жодних LLM-викликів і підтримує вивід у SARIF 2.1.0 та анотації GitHub Actions.</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Розробники, які будують UI за допомогою Claude Code, Codex CLI, Cursor, Antigravity, Gemini CLI чи Copilot і хочуть позбутися шаблонного AI-дизайну</li>
+            <li>Команди, яким потрібен детермінований CI-гейт (SARIF / GitHub Actions) проти антипатернів верстки, доступності й типографіки без LLM API-ключів</li>
+            <li>Продуктові дизайнери та фронтенд-інженери, що ітерують варіанти інтерфейсу прямо на живому dev-сервері через `/impeccable live` або Chrome-розширення</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#anti-slop</span><span class="tag">#design-skills</span><span class="tag">#rust</span><span class="tag">#cli</span><span class="tag">#sarif</span><span class="tag">#accessibility</span><span class="tag">#live-editing</span><span class="tag">#chrome-extension</span><span class="tag">#mcp</span><span class="tag">#agent-skills</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">24 дизайн-команди та 4 режими поверхонь для coding-агентів</h3>
+              </div>
+              <p>Надає агенту точний дизайн-словник (`/impeccable &lt;command&gt; [target]`) із окремими плейбуками для покращення, рев&#39;ю, фіналізації, планування та контексту проєкту.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Головна навичка `SKILL.md` (зкомпільована у `.claude/skills/impeccable/SKILL.md` та каталоги інших провайдерів) класифікує задачу за чотирма режимами поверхні (`Persuade`, `Operate`, `Read`, `Experience`) і маршрутизує 24 команди: керування стилем (`bolder`, `quieter`, `distill`, `colorize`, `typeset`, `layout`, `animate`, `delight`, `overdrive`), оцінка (`critique`, `audit`), доведення до релізу (`polish`, `harden`, `clarify`, `adapt`, `optimize`, `onboard`), live-ітерація (`live`, `generate`) та налаштування (`shape`, `init` для `PRODUCT.md`, `document` для `DESIGN.md`, `extract`). Підтримуються також нативні мобільні платформи (`ios`, `android`, `adaptive`).</div>
+              <ul class="clean-list">
+                <li>Чітке розмежування режимів (`Persuade` vs `Operate` vs `Read` vs `Experience`) і правил рефайнменту vs редизайну</li>
+                <li>Автоматична збірка форматів навичок під 18+ агентів (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, Hermes, DSH, OpenCode тощо)</li>
+                <li>Окремі нативні плейбуки для Apple HIG (SwiftUI) та Material 3 (Compose / Flutter / React Native)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/.claude/skills/impeccable/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/impeccable/SKILL.md</a><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/scripts/build.js" target="_blank" rel="noreferrer">scripts/build.js</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Детермінований детектор AI-slop на 63 правила (CLI + CI/SARIF)</h3>
+              </div>
+              <p>Сканує JSX/TSX, статичний HTML і живі URL на антипатерни дизайну, низький контраст, дрібний текст і типографічні помилки без використання LLM.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Модуль `crates/detect/src/lib.rs` оркеструє три рівні аналізу: regex-правила для коду (JSX/TSX), статичний DOM-аналіз HTML через `crates/html/src/lib.rs` (включно з перевіркою пікселів локальних фонових зображень під текстом) і браузерне сканування відрендерених URL через встановлений Chrome або Edge (`crates/browser/src/lib.rs`). Команда `impeccable detect` підтримує `--json`, `--github` (анотації Actions), `--sarif` (SARIF 2.1.0 для CodeQL/PR), керування винятками `impeccable ignores` та перевірку застарілих винятків (`--report-unused-ignores`).</div>
+              <ul class="clean-list">
+                <li>63 детерміновані правила без зовнішніх API-ключів і витрат токенів</li>
+                <li>Різні коди виходу для CI: `0` (чисто), `2` (знайдено проблеми), `1` (помилка сканування цілі)</li>
+                <li>Контроль stale-винятків (`--report-unused-ignores`), щоб коментарі `impeccable-disable` не маскували нові помилки</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/detect/src/lib.rs" target="_blank" rel="noreferrer">crates/detect/src/lib.rs</a><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/html/src/lib.rs" target="_blank" rel="noreferrer">crates/html/src/lib.rs</a><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/browser/src/lib.rs" target="_blank" rel="noreferrer">crates/browser/src/lib.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Автоматичні дизайн-хуки під час редагування в агенті</h3>
+              </div>
+              <p>Перевіряє кожен UI-файл одразу після редагування агентом і повертає знайдені проблеми до завершення задачі.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Крейт `crates/hook/src/lib.rs` реалізує команди `hook`, `hook-before-edit` і `hooks`/`hook-admin`. Він підключається до життєвого циклу інструментів (Claude Code, Grok Build, Codex, GitHub Copilot, Hermes Agent, Pi), використовує regex-рушій `impeccable-detect` та статичний `HtmlEngine` (`crates/html`), а також зчитує платформу з `PRODUCT.md` через `impeccable-context`, щоб застосовувати web-правила лише там, де це доречно.</div>
+              <ul class="clean-list">
+                <li>Перехоплення AI-slop у момент генерації коду, а не постфактум</li>
+                <li>Автоматичне налаштування хуків інсталятором `npx impeccable install`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/hook/src/lib.rs" target="_blank" rel="noreferrer">crates/hook/src/lib.rs</a><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/cli/src/main.rs" target="_blank" rel="noreferrer">crates/cli/src/main.rs</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Live-режим у браузері та розширення для Chrome і VS Code</h3>
+              </div>
+              <p>Дозволяє обрати елемент прямо на локальному dev-сервері, перемикати згенеровані варіанти в реальному часі й записувати прийнятий варіант у вихідний код.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Крейт `crates/live/src/lib.rs` керує сесіями live-редагування (`live`, `live-target`, `live-status`, `live-inject`, `live-server`, `live-poll`, `live-accept`), підтримуючи Vite, Next.js, SvelteKit, Astro, Nuxt і звичайний HTML. Окремо в `extension/manifest.json` реалізовано Chrome-розширення (Manifest V3, із side panel та WASM-ціллю `crates/wasm`), а в `vscode/` та `scripts/build-extension.js` — розширення для VS Code / GitHub Copilot.</div>
+              <ul class="clean-list">
+                <li>Гаряча заміна варіантів елемента в браузері із записом прийнятого результату в код</li>
+                <li>Chrome-розширення для візуального оверлею перевірок на будь-якій сторінці</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/live/src/lib.rs" target="_blank" rel="noreferrer">crates/live/src/lib.rs</a><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/extension/manifest.json" target="_blank" rel="noreferrer">extension/manifest.json</a><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/wasm/Cargo.toml" target="_blank" rel="noreferrer">crates/wasm/Cargo.toml</a><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/scripts/build-extension.js" target="_blank" rel="noreferrer">scripts/build-extension.js</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Дистрибуція Rust-рушія через npm-шим із SHA-256 верифікацією та MCP-сервер</h3>
+              </div>
+              <p>Постачає нативний Rust-бінарник без вимоги мати Rust на машині користувача через `npx impeccable` і надає stdio MCP-сервер для хмарних функцій.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Скрипт `cli/bin/cli.js` шукає бінарник у `$IMPECCABLE_BIN`, платформених `optionalDependencies` (`@impeccable/cli-&lt;os&gt;-&lt;arch&gt;`) або кеші `~/.impeccable/bin/&lt;version&gt;/`, а за відсутності завантажує реліз із GitHub із жорсткою перевіркою SHA-256 за `skill/scripts/engine-checksums.txt`. Модуль `crates/mcp/src/lib.rs` реалізує stdio MCP-сервер (`impeccable mcp`) з автоматичним браузерним OAuth-входом при потребі.</div>
+              <ul class="clean-list">
+                <li>Fail-closed перевірка SHA-256 контрольних сум перед запуском або завантаженням бінарника</li>
+                <li>Готові збірки для macOS (arm64/x64), Linux (x64/arm64) та Windows (x64)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/cli/bin/cli.js" target="_blank" rel="noreferrer">cli/bin/cli.js</a><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/cli/src/lib.rs" target="_blank" rel="noreferrer">crates/cli/src/lib.rs</a><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/mcp/src/lib.rs" target="_blank" rel="noreferrer">crates/mcp/src/lib.rs</a><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/skill/scripts/engine-checksums.txt" target="_blank" rel="noreferrer">skill/scripts/engine-checksums.txt</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Гібридна архітектура з двох основних шарів: мультикрейтовий Rust-воркспейс (`crates/*`, версія `0.1.51`), який компілюється в єдиний швидкий бінарник `impeccable` (і WASM-модуль для браузера), та кроспровайдерна система збірки на Node.js/Bun (`scripts/build.js`, `cli/bin/cli.js`, пакет `impeccable` v4.13.16), що генерує навички, хуки й плагіни під 18+ coding-агентів і розширення для Chrome/VS Code.</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/cli/src/main.rs" target="_blank" rel="noreferrer">crates/cli/src/main.rs</a></td><td>Точка входу нативного Rust-бінарника `impeccable` (маршрутизація дієслів та exit-кодів)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/cli/bin/cli.js" target="_blank" rel="noreferrer">cli/bin/cli.js</a></td><td>npm CLI-шим (`npx impeccable`), що знаходить, кешує та SHA-256-верифікує платформений бінарник</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/scripts/build.js" target="_blank" rel="noreferrer">scripts/build.js</a></td><td>Кроспровайдерний збірник навичок, хуків, ZIP-архівів та маніфестів плагінів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/.claude/skills/impeccable/SKILL.md" target="_blank" rel="noreferrer">.claude/skills/impeccable/SKILL.md</a></td><td>Головний роутер 24 команд і 4 режимів поверхонь для AI-агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/extension/manifest.json" target="_blank" rel="noreferrer">extension/manifest.json</a></td><td>Маніфест Chrome-розширення (Manifest V3) для візуального аудиту в браузері</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>CLI &amp; Verb Router (`crates/cli`)</strong>
+              <p style="margin-top:6px">Єдина точка диспетчеризації всіх CLI-команд і скриптів навичок (`detect`, `hook`, `live`, `mcp`, `shot`, `context`)</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/cli/src/main.rs" target="_blank" rel="noreferrer">crates/cli/src/main.rs</a><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/cli/src/lib.rs" target="_blank" rel="noreferrer">crates/cli/src/lib.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Slop Detector (`crates/detect`, `crates/html`, `crates/browser`)</strong>
+              <p style="margin-top:6px">Статичний, DOM/піксельний та браузерний аналізатор антипатернів UI з виводом у SARIF 2.1.0 і GitHub Actions</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/detect/src/lib.rs" target="_blank" rel="noreferrer">crates/detect/src/lib.rs</a><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/html/src/lib.rs" target="_blank" rel="noreferrer">crates/html/src/lib.rs</a><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/browser/src/lib.rs" target="_blank" rel="noreferrer">crates/browser/src/lib.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Design Hooks (`crates/hook`)</strong>
+              <p style="margin-top:6px">Перевірка змінених UI-файлів у реальному часі під час роботи coding-агента</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/hook/src/lib.rs" target="_blank" rel="noreferrer">crates/hook/src/lib.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Live Mode (`crates/live`)</strong>
+              <p style="margin-top:6px">Інжекція оверлею у локальний dev-сервер, генерація та застосування вибраних варіантів у код</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/live/src/lib.rs" target="_blank" rel="noreferrer">crates/live/src/lib.rs</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Cross-Provider Packaging &amp; Extensions (`scripts/`, `extension/`)</strong>
+              <p style="margin-top:6px">Трансформація навичок під 18+ агентів, збірка Chrome/WASM та VS Code розширень</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/scripts/build.js" target="_blank" rel="noreferrer">scripts/build.js</a><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/scripts/build-extension.js" target="_blank" rel="noreferrer">scripts/build-extension.js</a><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/extension/manifest.json" target="_blank" rel="noreferrer">extension/manifest.json</a><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/wasm/Cargo.toml" target="_blank" rel="noreferrer">crates/wasm/Cargo.toml</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач встановлює навички через `npx impeccable install` — CLI-шим `cli/bin/cli.js` перевіряє SHA-256 і запускає нативний Rust-бінарник `impeccable`.</li>
+            <li>2. Під час роботи в coding-агенті команда `/impeccable &lt;verb&gt;` завантажує `SKILL.md` і відповідний reference-плейбук, а також контекст із `PRODUCT.md` і `DESIGN.md`.</li>
+            <li>3. Після редагування UI-файлу спрацьовує дизайн-хук (`crates/hook`), який проганяє файл через `crates/detect` та `crates/html` і повертає зауваження агенту до завершення задачі.</li>
+            <li>4. У CI або терміналі `impeccable detect` сканує файли чи URL (`crates/browser`) і формує звіт у форматі тексту, JSON, GitHub Actions або SARIF 2.1.0.</li>
+            <li>5. У режимі `/impeccable live` (`crates/live`) користувач обирає елемент на локальному dev-сервері, переглядає варіанти в браузері й фіксує обраний варіант у вихідному коді.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Огляд продукту, 24 команд, 3 режимів роботи детектора, встановлення під 18+ агентів і правил `.gitignore`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/Cargo.toml" target="_blank" rel="noreferrer">Cargo.toml</a></td><td>Конфігурація Rust-воркспейсу з 20+ крейтів у `crates/*`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/package.json" target="_blank" rel="noreferrer">package.json</a></td><td>npm-маніфест (`impeccable` v4.13.16), скрипти збірки/тестування та платформені `optionalDependencies`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/cli/bin/cli.js" target="_blank" rel="noreferrer">cli/bin/cli.js</a></td><td>Шим `npx impeccable` із завантаженням та SHA-256 верифікацією рушія</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/cli/src/main.rs" target="_blank" rel="noreferrer">crates/cli/src/main.rs</a></td><td>Головний виконуваний файл Rust-рушія `impeccable`</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/detect/src/lib.rs" target="_blank" rel="noreferrer">crates/detect/src/lib.rs</a></td><td>Ядро CLI-детектора `impeccable detect`, правил ігнорування та SARIF-експорту</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/hook/src/lib.rs" target="_blank" rel="noreferrer">crates/hook/src/lib.rs</a></td><td>Реалізація агентних дизайн-хуків (`hook`, `hook-before-edit`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/crates/live/src/lib.rs" target="_blank" rel="noreferrer">crates/live/src/lib.rs</a></td><td>Оркестратор інтерактивного браузерного live-режиму</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/scripts/build.js" target="_blank" rel="noreferrer">scripts/build.js</a></td><td>Збірник кроспровайдерних пакетів навичок для всіх підтримуваних AI-агентів</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/pbakaus/impeccable/blob/637e3adaa1adc72a38bbb80c82e1f200f239ceec/extension/manifest.json" target="_blank" rel="noreferrer">extension/manifest.json</a></td><td>Конфігурація Chrome-розширення Impeccable (Manifest V3)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Rust</span> <span class="badge badge-accent" style="margin:2px">Node.js</span> <span class="badge badge-accent" style="margin:2px">WebAssembly</span> <span class="badge badge-accent" style="margin:2px">Chrome Extension (MV3)</span></td></tr>
+                <tr><th>Рантайми</th><td><code>Node.js &gt;=18.19.0</code> <code>Bun</code> <code>Rust stable</code></td></tr>
+                <tr><th>Пакетні менеджери</th><td><code>bun</code></td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td><span class="badge badge-sky" style="margin:2px">GitHub Actions (SARIF 2.1.0)</span> <span class="badge badge-sky" style="margin:2px">MCP (stdio)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: pbakaus/impeccable (main @ 637e3ad)</span>
+      <span>Останній коміт: 16 груд. 2026 р. · Зібрано: 16 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>emilkowalski/skills — опис функцій і архітектури</title>
+  <meta name="description" content="Колекція з 22 агентних навичок і 2 шпаргалок (`emilkowalski/skills`) від автора Sonner (досвід Vercel і Linear): перетворює філософію design engineering на точні правила для анімацій, жестів, продуктивності, усунення layout shift і полірування UI у Claude Code, Codex, Cursor та інших агентах." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Довідник репозиторіїв" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="emilkowalski/skills — опис функцій і архітектури" />
+  <meta property="og:description" content="Колекція з 22 агентних навичок і 2 шпаргалок (`emilkowalski/skills`) від автора Sonner (досвід Vercel і Linear): перетворює філософію design engineering на точні правила для анімацій, жестів, продуктивності, усунення layout shift і полірування UI у Claude Code, Codex, Cursor та інших агентах." />
+  <meta property="og:url" content="https://gitman.topolevsky.cloud/repos/emilkowalski-skills/" />
+  <link rel="canonical" href="https://gitman.topolevsky.cloud/repos/emilkowalski-skills/" />
+  <meta property="og:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Довідник репозиторіїв — огляд функцій та архітектури GitHub-репозиторіїв" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="emilkowalski/skills — опис функцій і архітектури" />
+  <meta name="twitter:description" content="Колекція з 22 агентних навичок і 2 шпаргалок (`emilkowalski/skills`) від автора Sonner (досвід Vercel і Linear): перетворює філософію design engineering на точні правила для анімацій, жестів, продуктивності, усунення layout shift і полірування UI у Claude Code, Codex, Cursor та інших агентах." />
+  <meta name="twitter:image" content="https://gitman.topolevsky.cloud/assets/og-image.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta name="theme-color" content="#ff6b2c" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Довідник репозиторіїв</span>
+      </a>
+      <a class="top-link" href="../../index.html">← Усі репозиторії</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="passport" data-cat-key="design">
+      <div class="passport-eyebrow"><span class="badge badge-cat">Дизайн і графіка</span><span class="eyebrow" style="margin:0">Набір агентних навичок із design engineering, моушну та UI-полірування</span></div>
+      <h1>emilkowalski/skills</h1>
+      <p class="lead">Колекція з 22 агентних навичок і 2 шпаргалок (`emilkowalski/skills`) від автора Sonner (досвід Vercel і Linear): перетворює філософію design engineering на точні правила для анімацій, жестів, продуктивності, усунення layout shift і полірування UI у Claude Code, Codex, Cursor та інших агентах.</p>
+      <p style="margin:10px 0 0;color:var(--pencil)">Опис на GitHub: Skills for Designers and Engineers.</p>
+      <div class="meta-pills">
+        <span class="badge badge-sky">Markdown</span>
+        <span class="badge">Ліцензія: MIT</span>
+        <span class="badge">★ 65 912</span>
+        <span class="badge">Гілка: main @ 8660ace</span>
+        <span class="badge">Проаналізовано: 16 груд. 2026 р.</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/emilkowalski/skills" target="_blank" rel="noreferrer">Відкрити на GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://aiforui.dev/skills" target="_blank" rel="noreferrer">Сайт проєкту ↗</a>
+      </div>
+    </section>
+
+    <div class="repo-layout">
+      <aside class="toc" aria-label="Зміст сторінки">
+        <p class="toc-title">Зміст</p>
+        <a href="#overview">1. Огляд і призначення</a>
+        <a href="#features">2. Основні функції (5)</a>
+        <a href="#architecture">3. Як це працює</a>
+        <a href="#files">4. Карта файлів (9)</a>
+        <a href="#stack">5. Технічний стек</a>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="section">
+          <h2>1. Огляд і призначення</h2>
+          <p>`emilkowalski/skills` (MIT, 65 912 ★) — це структурована бібліотека навичок (`SKILL.md`) та довідкових каталогів для AI coding-агентів, створена Емілем Ковальскі на основі практичного досвіду у Vercel і Linear. Замість загальних порад «зроби гарний UI» набір формалізує конкретні інженерні рішення, де агенти зазвичай помиляються: вибір кривої (`ease-out` замість `ease-in`), тривалість до 300 мс, `transform-origin` від тригера, перериваність анімацій (`interrupt-ui`), відмова від анімацій на гарячих клавішах (`remove-animations`), тестування на граничних даних (`break-ui`), пошук причин CLS (`fix-layout-shift`), нативний мобільний веб (`mobile-native`), Expo/React Native (`animate-expo`) і Swift (`write-swift`). Встановлюється однією командою `npx skills@latest add emilkowalski/skills` або як плагін Claude Code (`/plugin install emil@emilkowalski`).</p>
+          <h3>Для кого підходить</h3>
+          <ul class="clean-list">
+            <li>Фронтенд-інженери й дизайн-інженери, які працюють у Claude Code, Cursor, Codex чи інших агентах і хочуть отримувати інтерфейси рівня Vercel/Linear</li>
+            <li>Мобільні розробники (React Native / Expo, Swift / iOS), яким потрібні правила 60/120fps жестів, гаптики та сучасної мобільної архітектури</li>
+            <li>Команди, що хочуть систематично знаходити та виправляти CLS, гальмування анімацій, розриви верстки на довгих текстах і накопичувати власний дизайн-смак у `DESIGN.md`</li>
+          </ul>
+          <div class="tag-list" style="margin-top:14px">
+            <span class="tag">#design-engineering</span><span class="tag">#agent-skills</span><span class="tag">#animation</span><span class="tag">#motion</span><span class="tag">#ui-polish</span><span class="tag">#performance</span><span class="tag">#layout-shift</span><span class="tag">#gestures</span><span class="tag">#claude-code</span><span class="tag">#swift</span>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <h2>2. Основні функції</h2>
+          <div class="feature-list">
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">1</span>
+                <h3 class="feature-name">Побудова, хореографія та аудит анімацій (`animate`, `choreograph`, `review-animations`, `improve-animations`)</h3>
+              </div>
+              <p>Охоплює повний цикл роботи з моушном — від рішення «чи варто взагалі анімувати» до суворого рев&#39;ю дифу та створення self-contained планів рефакторингу.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> Навичка `skills/animate/SKILL.md` задає жорстку послідовність: перевірка частоти (дії 100+ разів на день і клавіатурні шорткати не анімуються), визначення мети (Feedback, Spatial consistency, State indication тощо), вибір точних токенів і `prefers-reduced-motion`. `skills/review-animations/SKILL.md` перевіряє код за 10 непорушними стандартами (зокрема `ease-out`, &lt;300мс, `scale(0.9–0.97)` замість `scale(0)`, перериваність). `skills/improve-animations/SKILL.md` працює в read-only режимі та генерує самодостатні плани у `plans/` за шаблонами `AUDIT.md` і `PLAN-TEMPLATE.md`, а `skills/choreograph/SKILL.md` координує послідовність кількох елементів.</div>
+              <ul class="clean-list">
+                <li>Заборона анімувати часті клавіатурні дії (100+ разів/день) і використання `ease-in` для входів</li>
+                <li>Спеціалізовані `RECIPES.md` і `STANDARDS.md` із конкретними кривими та бюджетами тривалості</li>
+                <li>Аудит `improve-animations` створює самодостатні плани, які може виконати навіть легша модель</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/animate/SKILL.md" target="_blank" rel="noreferrer">skills/animate/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/animate/RECIPES.md" target="_blank" rel="noreferrer">skills/animate/RECIPES.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/choreograph/SKILL.md" target="_blank" rel="noreferrer">skills/choreograph/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/review-animations/SKILL.md" target="_blank" rel="noreferrer">skills/review-animations/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/review-animations/STANDARDS.md" target="_blank" rel="noreferrer">skills/review-animations/STANDARDS.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/improve-animations/SKILL.md" target="_blank" rel="noreferrer">skills/improve-animations/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/improve-animations/AUDIT.md" target="_blank" rel="noreferrer">skills/improve-animations/AUDIT.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/improve-animations/PLAN-TEMPLATE.md" target="_blank" rel="noreferrer">skills/improve-animations/PLAN-TEMPLATE.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">2</span>
+                <h3 class="feature-name">Дисципліна продуктивності, жестів і перериваності (`animation-performance`, `gestures`, `interrupt-ui`)</h3>
+              </div>
+              <p>Усуває падіння FPS, вчить будувати 1:1 перетягування й свайпи та перевіряє, чи не ламаються анімації при перериванні на півдорозі.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `skills/animation-performance/SKILL.md` та `performance-cheatsheet.md` фокусуються на композитних властивостях (`transform`/`opacity`), обмеженні `blur()` до 20px, відмові від `transition: all` і записі стилів через `ref.current.style` замість React state. `skills/gestures/SKILL.md` описує жести зі збереженням швидкості відпускання та перехопленням у польоті, а `skills/interrupt-ui/SKILL.md` перевіряє кожну анімацію на миттєвий ретаргетинг без стрибків і перезапусків.</div>
+              <ul class="clean-list">
+                <li>Практична шпаргалка `performance-cheatsheet.md` для швидкої діагностики лагів</li>
+                <li>Окремі навички для виявлення доречного моушну (`find-animation-opportunities`) та видалення зайвого (`remove-animations`)</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/animation-performance/SKILL.md" target="_blank" rel="noreferrer">skills/animation-performance/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/gestures/SKILL.md" target="_blank" rel="noreferrer">skills/gestures/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/interrupt-ui/SKILL.md" target="_blank" rel="noreferrer">skills/interrupt-ui/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/performance-cheatsheet.md" target="_blank" rel="noreferrer">performance-cheatsheet.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">3</span>
+                <h3 class="feature-name">Стрес-тестування UI, усунення CLS і мобільний веб (`break-ui`, `fix-layout-shift`, `mobile-native`)</h3>
+              </div>
+              <p>Перевіряє інтерфейс на граничних даних, фіксує причини стрибків верстки на повільному з&#39;єднанні та прибирає типові болячки мобільного браузера.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `skills/fix-layout-shift/SKILL.md` і `CATALOG.md` вимагають завантажувати кожну сторінку з вимкненим кешем на тротлінгу «Slow 4G» при ширині 390px та 1440px, знаходити першопричини CLS (не маскуючи їх фейдами) і записувати відео до/після. `skills/break-ui/SKILL.md` тестує верстку екстремальними даними (довгі імена, нульові списки, великі числа), а `skills/mobile-native/SKILL.md` вирішує проблеми sticky hover, tap-highlight, `100vh`, автозуму інпутів і safe areas.</div>
+              <ul class="clean-list">
+                <li>Перевірка CLS не лише при завантаженні, а й після інтеракцій (валідація, зміна лічильників, банери)</li>
+                <li>Систематизовані каталоги типових поломок у `CATALOG.md`</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/fix-layout-shift/SKILL.md" target="_blank" rel="noreferrer">skills/fix-layout-shift/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/fix-layout-shift/CATALOG.md" target="_blank" rel="noreferrer">skills/fix-layout-shift/CATALOG.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/break-ui/SKILL.md" target="_blank" rel="noreferrer">skills/break-ui/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/break-ui/CATALOG.md" target="_blank" rel="noreferrer">skills/break-ui/CATALOG.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/mobile-native/SKILL.md" target="_blank" rel="noreferrer">skills/mobile-native/SKILL.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">4</span>
+                <h3 class="feature-name">Дизайн-інженерія, прототипування, вибір бібліотек і навчання смаку (`emil-design-eng`, `prototype`, `learn-taste`)</h3>
+              </div>
+              <p>Закладає цілісну філософію мікродеталей UI, генерує кілька варіантів компонента з перемикачем і фіксує виправлення користувача як правила у `DESIGN.md`.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `skills/emil-design-eng/SKILL.md` і `ui-cheatsheet.md` кодують дрібні деталі (`tabular-nums`, `flex-shrink: 0` для аватарів, `scale(0.97)` на `:active`, `Intl.PluralRules`, `max-width: 65ch`). `skills/prototype/SKILL.md` створює кілька версій інтерфейсу з перемикачем (`PICKER.md`), `skills/pick-ui-library/SKILL.md` і `skills/ask-sonner/` допомагають обрати перевірені бібліотеки, `skills/ask-emil/SKILL.md` підбирає потрібну навичку під задачу, а `skills/learn-taste/SKILL.md` аналізує виправлення користувача за сесію і записує їх із обґрунтуванням у `DESIGN.md` або лінт-правила.</div>
+              <ul class="clean-list">
+                <li>`learn-taste` перетворює явні та мовчазні правки користувача в довготривалі правила проєкту</li>
+                <li>Маршрутизатор `ask-emil` підказує оптимальну послідовність навичок від ідеї до релізу</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/emil-design-eng/SKILL.md" target="_blank" rel="noreferrer">skills/emil-design-eng/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/prototype/SKILL.md" target="_blank" rel="noreferrer">skills/prototype/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/prototype/PICKER.md" target="_blank" rel="noreferrer">skills/prototype/PICKER.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/pick-ui-library/SKILL.md" target="_blank" rel="noreferrer">skills/pick-ui-library/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/ask-sonner/SKILL.md" target="_blank" rel="noreferrer">skills/ask-sonner/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/ask-emil/SKILL.md" target="_blank" rel="noreferrer">skills/ask-emil/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/learn-taste/SKILL.md" target="_blank" rel="noreferrer">skills/learn-taste/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/ui-cheatsheet.md" target="_blank" rel="noreferrer">ui-cheatsheet.md</a>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-head">
+                <span class="feature-num">5</span>
+                <h3 class="feature-name">Нативні платформи: Apple Design, React Native / Expo та сучасний Swift (`apple-design`, `animate-expo`, `write-swift`)</h3>
+              </div>
+              <p>Переносить стандарти плавного моушну й інженерії на React Native/Expo (поза JS-потоком) та сучасний Swift 6.2/6.3.</p>
+              <div class="feature-how"><strong>Як реалізовано:</strong> `skills/apple-design/SKILL.md` адаптує принципи WWDC для вебу; `skills/animate-expo/SKILL.md` та `RECIPES.md` описують жести, шити, гаптику й переходи екранів у React Native/Expo без навантаження на JS-потік; `skills/write-swift/SKILL.md` формулює правила ідіоматичного Swift (value types, `enum` для станів, Swift 6 data-race safety, `@concurrent`, copy-on-write та `some` vs `any`).</div>
+              <ul class="clean-list">
+                <li>Повне покриття моушну для React Native / Expo із рецептами у `RECIPES.md`</li>
+                <li>Детальний гайд із сучасного Swift 6.3+ та моделі конкурентності</li>
+              </ul>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/apple-design/SKILL.md" target="_blank" rel="noreferrer">skills/apple-design/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/animate-expo/SKILL.md" target="_blank" rel="noreferrer">skills/animate-expo/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/animate-expo/RECIPES.md" target="_blank" rel="noreferrer">skills/animate-expo/RECIPES.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/write-swift/SKILL.md" target="_blank" rel="noreferrer">skills/write-swift/SKILL.md</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <h2>3. Архітектура та принцип роботи</h2>
+          <p>Легковаговий декларативний репозиторій на чистому Markdown без кроків збірки чи runtime-залежностей: корінь містить плагін-маніфести `.claude-plugin/` (плагін `emil` у маркетплейсі `emilkowalski`), дві загальні шпаргалки (`ui-cheatsheet.md`, `performance-cheatsheet.md`) і директорію `skills/`, де кожна з 22 навичок є самодостатнім пакетом із `SKILL.md` та опціональними довідниками (`RECIPES.md`, `STANDARDS.md`, `CATALOG.md`, `AUDIT.md`, `PICKER.md`, `API.md`).</p>
+
+          <h3>Точки входу</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Файл</th><th>Роль</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/.claude-plugin/marketplace.json" target="_blank" rel="noreferrer">.claude-plugin/marketplace.json</a></td><td>Маніфест маркетплейсу плагінів Claude Code (`emilkowalski`)</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a></td><td>Опис плагіна `emil` із метаданими автора, версією та ліцензією</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/ask-emil/SKILL.md" target="_blank" rel="noreferrer">skills/ask-emil/SKILL.md</a></td><td>Вхідна навичка-маршрутизатор для підбору правильної навички чи послідовності під задачу</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/emil-design-eng/SKILL.md" target="_blank" rel="noreferrer">skills/emil-design-eng/SKILL.md</a></td><td>Базова навичка філософії design engineering та полірування UI</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Основні модулі та компоненти</h3>
+          <div class="feature-list">
+            <div class="feature-card">
+              <strong>Animation &amp; Motion Suite</strong>
+              <p style="margin-top:6px">Створення, хореографія, оптимізація, перериваність, пошук можливостей, видалення зайвого, рев&#39;ю та аудит анімацій</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/animate/SKILL.md" target="_blank" rel="noreferrer">skills/animate/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/animate-expo/SKILL.md" target="_blank" rel="noreferrer">skills/animate-expo/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/choreograph/SKILL.md" target="_blank" rel="noreferrer">skills/choreograph/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/animation-performance/SKILL.md" target="_blank" rel="noreferrer">skills/animation-performance/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/animation-vocabulary/SKILL.md" target="_blank" rel="noreferrer">skills/animation-vocabulary/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/find-animation-opportunities/SKILL.md" target="_blank" rel="noreferrer">skills/find-animation-opportunities/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/remove-animations/SKILL.md" target="_blank" rel="noreferrer">skills/remove-animations/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/review-animations/SKILL.md" target="_blank" rel="noreferrer">skills/review-animations/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/improve-animations/SKILL.md" target="_blank" rel="noreferrer">skills/improve-animations/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/interrupt-ui/SKILL.md" target="_blank" rel="noreferrer">skills/interrupt-ui/SKILL.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>UI Craft, Testing &amp; Mobile Web</strong>
+              <p style="margin-top:6px">Полірування деталей, прототипування, вибір UI-бібліотек, стрес-тестування граничних даних, усунення CLS і нативний мобільний веб</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/emil-design-eng/SKILL.md" target="_blank" rel="noreferrer">skills/emil-design-eng/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/prototype/SKILL.md" target="_blank" rel="noreferrer">skills/prototype/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/pick-ui-library/SKILL.md" target="_blank" rel="noreferrer">skills/pick-ui-library/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/break-ui/SKILL.md" target="_blank" rel="noreferrer">skills/break-ui/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/fix-layout-shift/SKILL.md" target="_blank" rel="noreferrer">skills/fix-layout-shift/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/mobile-native/SKILL.md" target="_blank" rel="noreferrer">skills/mobile-native/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/gestures/SKILL.md" target="_blank" rel="noreferrer">skills/gestures/SKILL.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Platform, Ecosystem &amp; Meta Skills</strong>
+              <p style="margin-top:6px">Принципи Apple Design, сучасний Swift, Sonner, маршрутизатор `ask-emil` і збереження правил у `DESIGN.md` (`learn-taste`)</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/apple-design/SKILL.md" target="_blank" rel="noreferrer">skills/apple-design/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/write-swift/SKILL.md" target="_blank" rel="noreferrer">skills/write-swift/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/ask-sonner/SKILL.md" target="_blank" rel="noreferrer">skills/ask-sonner/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/ask-sonner/API.md" target="_blank" rel="noreferrer">skills/ask-sonner/API.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/ask-emil/SKILL.md" target="_blank" rel="noreferrer">skills/ask-emil/SKILL.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/learn-taste/SKILL.md" target="_blank" rel="noreferrer">skills/learn-taste/SKILL.md</a>
+              </div>
+            </div>
+            <div class="feature-card">
+              <strong>Cheatsheets &amp; Plugin Packaging</strong>
+              <p style="margin-top:6px">Короткі шпаргалки проблем/рішень і маніфести розповсюдження через `skills.sh` та Claude Code</p>
+              <div class="file-links">
+                <a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/ui-cheatsheet.md" target="_blank" rel="noreferrer">ui-cheatsheet.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/performance-cheatsheet.md" target="_blank" rel="noreferrer">performance-cheatsheet.md</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/.claude-plugin/marketplace.json" target="_blank" rel="noreferrer">.claude-plugin/marketplace.json</a>
+              </div>
+            </div>
+          </div>
+
+          <h3>Потік виконання</h3>
+          <ol class="clean-list">
+            <li>1. Користувач встановлює колекцію через `npx skills@latest add emilkowalski/skills` або `/plugin install emil@emilkowalski` у Claude Code.</li>
+            <li>2. Агент автоматично підхоплює релевантну навичку за описом або користувач викликає її напряму (наприклад, `/emil:animate`, `/emil:review-animations` чи `/emil:ask-emil`).</li>
+            <li>3. Навичка завантажує інструкції з `SKILL.md` і супутніх файлів (`RECIPES.md`, `STANDARDS.md`, `CATALOG.md`, `AUDIT.md`), застосовує жорсткі обмеження (криві, тривалість, частота, перевірка у браузері) та формує код або аудит-план.</li>
+            <li>4. Наприкінці сесії навичка `learn-taste` збирає всі виправлення користувача й за його підтвердженням записує їх як постійні правила в `DESIGN.md` або лінт-перевірки.</li>
+          </ol>
+        </section>
+
+        <section id="files" class="section">
+          <h2>4. Карта ключових файлів</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Шлях у репозиторії</th><th>Призначення</th></tr></thead>
+              <tbody>
+                <tr><td><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/README.md" target="_blank" rel="noreferrer">README.md</a></td><td>Головний опис колекції, команд встановлення (`skills.sh` і Claude Code) та перелік навичок</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/ui-cheatsheet.md" target="_blank" rel="noreferrer">ui-cheatsheet.md</a></td><td>Таблиця 11 типових UI-проблем і точних CSS/JS-рішень</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/performance-cheatsheet.md" target="_blank" rel="noreferrer">performance-cheatsheet.md</a></td><td>Таблиця 7 типових проблем продуктивності анімацій та способів їх усунення</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/.claude-plugin/plugin.json" target="_blank" rel="noreferrer">.claude-plugin/plugin.json</a></td><td>Маніфест плагіна `emil` для Claude Code</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/emil-design-eng/SKILL.md" target="_blank" rel="noreferrer">skills/emil-design-eng/SKILL.md</a></td><td>Філософія design engineering і таблиця рев&#39;ю Before / After / Why</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/animate/SKILL.md" target="_blank" rel="noreferrer">skills/animate/SKILL.md</a></td><td>Покроковий фреймворк побудови анімацій із нуля</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/review-animations/STANDARDS.md" target="_blank" rel="noreferrer">skills/review-animations/STANDARDS.md</a></td><td>Повний каталог стандартів, кривих, пружин і бюджетів тривалості</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/fix-layout-shift/SKILL.md" target="_blank" rel="noreferrer">skills/fix-layout-shift/SKILL.md</a></td><td>Методика виявлення та усунення CLS на повільному з&#39;єднанні з відеодоказами</td></tr>
+                <tr><td><a class="file-link" href="https://github.com/emilkowalski/skills/blob/8660acef2380863cd8a6f40febd208e4f396d0d2/skills/learn-taste/SKILL.md" target="_blank" rel="noreferrer">skills/learn-taste/SKILL.md</a></td><td>Процес перетворення виправлень користувача на правила в `DESIGN.md`</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="stack" class="section">
+          <h2>5. Технічний стек і конфігурація</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>Стеки / фреймворки</th><td><span class="badge badge-accent" style="margin:2px">Markdown</span> <span class="badge badge-accent" style="margin:2px">Agent Skills (SKILL.md)</span> <span class="badge badge-accent" style="margin:2px">Claude Code Plugin</span></td></tr>
+                <tr><th>Рантайми</th><td>—</td></tr>
+                <tr><th>Пакетні менеджери</th><td>—</td></tr>
+                <tr><th>Зовнішні сервіси / БД</th><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Джерело: emilkowalski/skills (main @ 8660ace)</span>
+      <span>Останній коміт: 13 груд. 2026 р. · Зібрано: 16 груд. 2026 р.</span>
+    </div>
+  </footer>
+</body>
+</html>

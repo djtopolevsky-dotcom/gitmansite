@@ -1,0 +1,348 @@
+{
+  "slug": "nexu-io-open-design",
+  "repo": {
+    "fullName": "nexu-io/open-design",
+    "owner": "nexu-io",
+    "name": "open-design",
+    "url": "https://github.com/nexu-io/open-design",
+    "homepage": "https://open-design.ai",
+    "description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work, exchange feedback, and iterate together in one workspace.",
+    "language": "TypeScript",
+    "license": "Apache-2.0",
+    "stars": 112426,
+    "topics": [
+      "agent-skills",
+      "ai-design",
+      "byok",
+      "claude-code-for-design",
+      "claude-design",
+      "codex-design",
+      "cursor-design",
+      "deepseek",
+      "deepseek-harness",
+      "design-systems",
+      "desktop-app",
+      "desktop-apps",
+      "dsh",
+      "dsh-plugin",
+      "figma-alternative",
+      "hermes-agent",
+      "local-first",
+      "prototyping",
+      "ui-generator",
+      "vibe-coding"
+    ],
+    "defaultBranch": "main",
+    "commit": "a23b2a34d55db8ffc1159d877993c630c1f55f5f",
+    "pushedAt": "2026-12-16T13:49:09Z",
+    "analyzedAt": "2026-12-16T13:51:46.000Z"
+  },
+  "summary": {
+    "headline": "OpenDesign (`nexu-io/open-design`) — перший колаборативний local-first AI-воркспейс для дизайну, який об'єднує 27 рантаймів coding-агентів (через 26 локальних CLI), 151 дизайн-систему на базі `DESIGN.md`, 277 офіційних плагінів, 100+ навичок і студію прототипів, презентацій, зображень та відео HyperFrames.",
+    "overview": "`nexu-io/open-design` (Apache-2.0, `TypeScript`, версія `0.27.4`) — відкритий робочий простір для командної та агентної роботи над дизайном: від брифу до інтерактивного прототипу, дашборду, презентації, зображення чи моушн-відео. На відміну від закритих генераторів UI, OpenDesign не прив'язаний до єдиної моделі: він автоматично виявляє встановлені на машині CLI coding-агентів (Claude Code, Codex, Cursor, DeepSeek Harness `dsh`, Copilot, OpenCode, Antigravity, Hermes, Kimi тощо) або працює через вбудований BYOK-проксі з SSRF-захистом, підключає локальні `DESIGN.md` дизайн-системи та рендерить результати у пісочниці `iframe` і десктопному застосунку Electron. Репозиторій також постачає stdio MCP-сервер і команду `od mcp install <agent>`, щоб зовнішні агенти могли напряму читати живі файли дизайн-проєктів.",
+    "category": "Дизайн і графіка",
+    "subcategory": "Колаборативний local-first AI-воркспейс для дизайну, прототипів і моушн-графіки",
+    "categoryKey": "design",
+    "audience": [
+      "Продуктові дизайнери й PM, які хочуть перетворювати бриф на брендований прототип, дашборд чи презентацію без ручної верстки з нуля",
+      "Розробники, що використовують Claude Code, Codex, Cursor або DeepSeek Harness і хочуть підключити до них дизайн-системи та живий прев'ю через MCP або CLI",
+      "Команди, яким потрібен local-first і BYOK-контроль над моделями, власним Docker-деплоєм та експортом готового HTML/CSS/React/Next.js/Vue у кодову базу",
+      "Автори AI-навичок, плагінів і моушн-шаблонів (HyperFrames), які створюють та публікують перевикористовувані дизайн-воркфлоу"
+    ],
+    "tags": [
+      "ai-design",
+      "local-first",
+      "design-systems",
+      "prototyping",
+      "mcp",
+      "byok",
+      "hyperframes",
+      "electron",
+      "nextjs",
+      "agent-skills"
+    ]
+  },
+  "features": [
+    {
+      "name": "Мультиагентний рантайм (27 адаптерів під 26 CLI) та BYOK-проксі",
+      "summary": "Автоматично підхоплює локальні CLI coding-агентів із `PATH` або працює без CLI через SSE-проксі для Anthropic, OpenAI, Azure, Google Gemini, Ollama та OpenAI-сумісних шлюзів.",
+      "howItWorks": "У `apps/daemon/src/runtimes/registry.ts` та `apps/daemon/src/runtimes/defs/` описано 27 визначень рантаймів (включно з нативним адаптером `deepseek-harness` через `dsh`, `claude`, `codex`, `cursor-agent`, `copilot`, `antigravity`, `hermes`, `kimi` тощо). Демон запускає обраний CLI у каталозі проєкту або проксіює SSE-потік через `/api/proxy/{provider}/stream` із блокуванням приватних/внутрішніх IP (RFC1918, link-local, CGNAT) на рівні edge-захисту SSRF (`OD_ALLOWED_INTERNAL_HOSTS` для явного allowlist).",
+      "files": [
+        "apps/daemon/src/runtimes/registry.ts",
+        "apps/daemon/src/runtimes/defs/claude.ts",
+        "apps/daemon/src/runtimes/defs/codex.ts",
+        "apps/daemon/src/runtimes/defs/deepseek-harness.ts",
+        "apps/daemon/src/runtimes/byok-cli.ts",
+        "docs/agent-adapters.md"
+      ],
+      "highlights": [
+        "Підтримка 26 окремих CLI coding-агентів включно з нативним `dsh` (DeepSeek Harness)",
+        "BYOK-проксі без спавну локального процесу з поверненням єдиного `<artifact>` блоку",
+        "Вбудований захист від SSRF із точним opt-in списком `OD_ALLOWED_INTERNAL_HOSTS`"
+      ]
+    },
+    {
+      "name": "Студія артефактів: прототипи, живі дашборди, презентації, зображення та HyperFrames-відео",
+      "summary": "Єдиний проєктний простір для генерації та ітерації веб/мобільних прототипів, редагованих KPI-дашбордів, слайдів, зображень і детермінованих MP4-роликів.",
+      "howItWorks": "Фронтенд на Next.js 16 (`apps/web/`) відображає чат, файловий воркспейс і пісочницю `iframe` (`srcdoc` або живі файли проєкту). Рендеринг спирається на каталог шаблонів у `design-templates/` (режими `prototype`, `deck`, `video`, `utility`), включно з `guizang-ppt`, 15×36 темами `html-ppt-*` та інтеграцією `hyperframes` (HTML + CSS + GSAP → MP4 через headless Chrome + FFmpeg). Перед видачею артефакти проходять синтаксичну фіналізацію та перевірку в `apps/daemon/src/artifacts/`, а експорт підтримує HTML, PDF, PPTX, ZIP, Markdown і MP4.",
+      "files": [
+        "apps/web/app/layout.tsx",
+        "apps/web/app/[[...slug]]/page.tsx",
+        "apps/daemon/src/artifacts/deliverable-syntax.ts",
+        "apps/daemon/src/deck-export.ts",
+        "apps/daemon/src/artifacts/motion-delivery.ts"
+      ],
+      "highlights": [
+        "Чотири основні поверхні результату: прототипи, живі дашборди, колоди слайдів і медіа (зображення + HyperFrames MP4)",
+        "93 готові промпт-шаблони для зображень і 50 відеошаблонів (39 Seedance + 11 HyperFrames) у `prompt-templates/`",
+        "Анти-slop і 5-вимірна самокритика перед збереженням артефактів"
+      ]
+    },
+    {
+      "name": "151 бренд-пакет дизайн-систем на базі `DESIGN.md` та імпорт бренду",
+      "summary": "Кожен рендер зчитує активний контракт `DESIGN.md` (або повний пакет із `tokens.css`, `manifest.json` і компонентами), забезпечуючи консистентність стилю.",
+      "howItWorks": "У `design-systems/` зібрано 151 дизайн-систему (від `apple`, `stripe`, `linear-app`, `vercel`, `notion` до стартових `default` і `warm-editorial`). Модулі в `apps/daemon/src/design-systems/` керують парсингом frontmatter, перебудовою токен-контрактів (`token-contract.ts`), імпортом із GitHub (`github-import.ts`) і `shadcn` (`shadcn-import.ts`), а також генерацією власної дизайн-системи за скриншотом або URL.",
+      "files": [
+        "apps/daemon/src/design-systems/index.ts",
+        "apps/daemon/src/design-systems/token-contract.ts",
+        "apps/daemon/src/design-systems/github-import.ts",
+        "apps/daemon/src/design-systems/shadcn-import.ts",
+        "docs/design-systems.md"
+      ],
+      "highlights": [
+        "Миттєве перемикання активної дизайн-системи без переписування промпту",
+        "Імпорт токенів із наявних GitHub-репозиторіїв або `shadcn`-конфігів",
+        "Синхронізація та валідація дизайн-систем через скрипти репозиторію"
+      ]
+    },
+    {
+      "name": "Екосистема плагінів (277 офіційних + 183 приклади) та 100+ функціональних навичок",
+      "summary": "Компонована система плагінів (`open-design.json`), навичок (`SKILL.md`) і атомарних кроків для міграції з Figma, рефакторингу коду й генерації медіа.",
+      "howItWorks": "Специфікація `plugins/spec/SPEC.md` і рантайм у `packages/plugin-runtime/` та `apps/daemon/src/plugins/` визначають декларативні плагіни з мінімальними `od.capabilities[]`, вхідними параметрами `od.inputs[]` і ланцюжками атомів (`figma-extract.ts`, `code-import.ts`, `patch-edit.ts`, `diff-review.ts`, `handoff.ts`). Плагіни доступні однаково через Web UI (`/api/plugins`) і CLI `od plugin {list,search,info,install,apply,scaffold,validate}`.",
+      "files": [
+        "plugins/spec/SPEC.md",
+        "apps/daemon/src/plugins/apply.ts",
+        "apps/daemon/src/plugins/atoms/registry.ts",
+        "apps/daemon/src/skills.ts",
+        "docs/skills-protocol.md"
+      ],
+      "highlights": [
+        "Сценарії міграції Figma/Pencil → React/Next.js/Vue та оновлення наявного git-репозиторію під `DESIGN.md`",
+        "Повний паритет між інтерфейсом маркетплейсу та CLI `od plugin` із `--json` виводом",
+        "Розділення функціональних навичок (`skills/`) і шаблонів рендерингу (`design-templates/`)"
+      ]
+    },
+    {
+      "name": "Stdio MCP-сервер, CLI `od` та нативний десктоп/Docker-деплой",
+      "summary": "Експонує живі файли, токени й проєкти OpenDesign зовнішнім coding-агентам через MCP і працює локально як Electron-застосунок або Docker-контейнер.",
+      "howItWorks": "Точка входу `apps/daemon/bin/od.mjs` та модулі `apps/daemon/src/mcp.ts`, `mcp-agent-install.ts` забезпечують stdio MCP-сервер і однорядкову інсталяцію `od mcp install <agent>` для 16+ клієнтів. Десктопна оболонка `apps/desktop/src/main/index.ts` (Electron) піднімає локальний демон, забезпечує IPC-автоматизацію, захоплення кадрів та PDF-експорт, а `deploy/` надає Docker-конфігурації (`docker-compose.yml`, `Dockerfile`, AWS/Azure шаблони) з автентифікацією через `OD_API_TOKEN`.",
+      "files": [
+        "apps/daemon/bin/od.mjs",
+        "apps/daemon/src/mcp.ts",
+        "apps/daemon/src/mcp-agent-install.ts",
+        "apps/desktop/src/main/index.ts",
+        "deploy/docker-compose.yml",
+        "deploy/.env.example"
+      ],
+      "highlights": [
+        "Агенти читають живі файли проєктів (`od files read`) без ручного експорту ZIP",
+        "Офіційні десктоп-збірки для macOS (Apple Silicon + Intel) і Windows (x64)",
+        "Готовий self-hosted Docker Compose із базовою автентифікацією та контролем CORS (`OPEN_DESIGN_ALLOWED_ORIGINS`)"
+      ]
+    }
+  ],
+  "architecture": {
+    "overview": "Монорепозиторій на `pnpm` workspaces (`apps/*`, `packages/*`, `tools/*`, `shells/*`). Клієнтський рівень (Next.js 16 веб-інтерфейс `apps/web` або Electron-оболонка `apps/desktop`) спілкується через `/api/*` та SSE з єдиним привілейованим локальним процесом — Node.js-демоном `apps/daemon` (Express + `better-sqlite3`), який керує SQLite-сховищем, реєстрами навичок/шаблонів/плагінів/дизайн-систем, BYOK-проксі, stdio MCP-сервером і спавном локальних CLI coding-агентів.",
+    "entryPoints": [
+      {
+        "path": "apps/daemon/bin/od.mjs",
+        "role": "Глобальний CLI `od` для запуску демона, MCP-сервера, роботи з проєктами та керування плагінами"
+      },
+      {
+        "path": "apps/daemon/src/cli.ts",
+        "role": "Основна реалізація команд CLI `od` і маршрутизація підкоманд"
+      },
+      {
+        "path": "apps/daemon/src/daemon-startup.ts",
+        "role": "Ініціалізація HTTP/SSE-сервера демона, SQLite та конфігурації середовища"
+      },
+      {
+        "path": "apps/web/app/[[...slug]]/page.tsx",
+        "role": "Головний маршрут Next.js 16 App Router для веб-воркспейсу та студії артефактів"
+      },
+      {
+        "path": "apps/desktop/src/main/index.ts",
+        "role": "Головний процес Electron-застосунку для macOS і Windows"
+      },
+      {
+        "path": "apps/daemon/src/mcp.ts",
+        "role": "Stdio MCP-сервер для інтеграції із зовнішніми coding-агентами"
+      }
+    ],
+    "components": [
+      {
+        "name": "Local Daemon (`apps/daemon`)",
+        "role": "Привілейований локальний бекенд на Express + SQLite: API маршрути, SSE-чат, BYOK-проксі, MCP, запуск CLI-агентів і перевірка артефактів",
+        "files": [
+          "apps/daemon/src/db.ts",
+          "apps/daemon/src/routes/chat.ts",
+          "apps/daemon/src/routes/plugins/index.ts",
+          "apps/daemon/src/routes/design-systems.ts",
+          "apps/daemon/src/runtimes/registry.ts"
+        ]
+      },
+      {
+        "name": "Web Studio (`apps/web`)",
+        "role": "Веб-інтерфейс на Next.js 16 + React + TypeScript: вибір брифів і напрямків, чат з агентом, файловий переглядач та пісочниця `iframe`",
+        "files": [
+          "apps/web/next.config.ts",
+          "apps/web/app/layout.tsx",
+          "apps/web/app/[[...slug]]/page.tsx"
+        ]
+      },
+      {
+        "name": "Desktop Shell (`apps/desktop`)",
+        "role": "Десктопна оболонка Electron із preload-скриптом, сайдкар-IPC, експортом PDF і захопленням кадрів",
+        "files": [
+          "apps/desktop/src/main/index.ts",
+          "apps/desktop/src/main/preload.cts",
+          "apps/desktop/src/main/pdf-export.ts",
+          "apps/desktop/src/main/deck-capture.ts"
+        ]
+      },
+      {
+        "name": "Shared Packages (`packages/*`)",
+        "role": "Спільні бібліотеки: рантайм плагінів (`plugin-runtime`), контракти (`contracts`), компоненти, `dsh-runtime`, `agui-adapter` і `sidecar`",
+        "files": [
+          "packages/plugin-runtime/package.json",
+          "packages/contracts/package.json",
+          "packages/dsh-runtime/package.json",
+          "packages/agui-adapter/package.json",
+          "packages/sidecar/package.json"
+        ]
+      },
+      {
+        "name": "Content & Extensibility Catalogs",
+        "role": "Декларативні каталоги навичок, шаблонів рендерингу, дизайн-систем `DESIGN.md`, плагінів і промптів",
+        "files": [
+          "plugins/spec/SPEC.md",
+          "design-systems/README.md",
+          "docs/skills-protocol.md"
+        ]
+      }
+    ],
+    "dataFlow": [
+      "1. Користувач задає бриф у Web/Desktop UI (або викликає `od plugin apply` / MCP-інструмент із зовнішнього агента), обираючи плагін, функціональну навичку чи шаблон рендерингу та активну дизайн-систему `DESIGN.md`.",
+      "2. Запит надходить до локального демона `apps/daemon` (`/api/chat` або `/api/plugins`), який збирає контекст проєкту, правила `DESIGN.md` і інструкції `SKILL.md`.",
+      "3. Демон або спавнить обраний локальний CLI coding-агента (`apps/daemon/src/runtimes/`) у робочій директорії проєкту, або транслює запит через SSRF-захищений BYOK SSE-проксі.",
+      "4. Згенеровані файли чи `<artifact>`-блок проходять синтаксичну валідацію та збереження в `apps/daemon/src/artifacts/`, після чого миттєво рендеряться у пісочниці `iframe` (або рендеряться у MP4 через HyperFrames).",
+      "5. Результат можна уточнювати в тій самій розмові, передати в кодову базу через MCP (`od files read`) або експортувати у HTML, PDF, PPTX, ZIP, Markdown чи MP4."
+    ]
+  },
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "Повний огляд продукту, підтримуваних агентів, архітектури, каталогів навичок/шаблонів/дизайн-систем/плагінів і способів запуску"
+    },
+    {
+      "path": "package.json",
+      "role": "Кореневий маніфест монорепозиторію (`pnpm@10.33.2`, Node `~24`), бінарник `od` та скрипти `tools-dev`, `guard`, `typecheck`"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "role": "Конфігурація робочих просторів (`packages/*`, `apps/*`, `tools/*`, `shells/*`, `e2e`) та нативних залежностей"
+    },
+    {
+      "path": "apps/daemon/bin/od.mjs",
+      "role": "Точка входу CLI `od` для керування демоном, MCP, проєктами та плагінами"
+    },
+    {
+      "path": "apps/daemon/src/runtimes/registry.ts",
+      "role": "Реєстр 27 визначень рантаймів локальних coding-агентів"
+    },
+    {
+      "path": "apps/daemon/src/mcp.ts",
+      "role": "Реалізація stdio MCP-сервера для доступу зовнішніх агентів до живих файлів проєктів"
+    },
+    {
+      "path": "apps/web/app/[[...slug]]/page.tsx",
+      "role": "Точка входу веб-інтерфейсу OpenDesign Studio на Next.js 16"
+    },
+    {
+      "path": "apps/desktop/src/main/index.ts",
+      "role": "Точка входу десктопного застосунку Electron"
+    },
+    {
+      "path": "plugins/spec/SPEC.md",
+      "role": "Повна специфікація формату плагінів `open-design.json` і контракту рантайму"
+    },
+    {
+      "path": "deploy/.env.example",
+      "role": "Приклад змінних середовища для Docker-розгортання (`OD_API_TOKEN`, `OPEN_DESIGN_PORT`, `OPEN_DESIGN_ALLOWED_ORIGINS`)"
+    }
+  ],
+  "techStack": {
+    "stacks": [
+      "TypeScript",
+      "Node.js",
+      "Next.js 16",
+      "React",
+      "Express",
+      "SQLite (better-sqlite3)",
+      "Electron"
+    ],
+    "runtimes": [
+      "Node.js 24"
+    ],
+    "packageManagers": [
+      "pnpm"
+    ],
+    "services": [
+      "MCP (stdio)",
+      "Docker Compose",
+      "BYOK LLM APIs (Anthropic, OpenAI, Google Gemini, Azure, Ollama)"
+    ],
+    "envVars": [
+      {
+        "name": "OPEN_DESIGN_IMAGE",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "OPEN_DESIGN_PORT",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "OPEN_DESIGN_ALLOWED_ORIGINS",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "OD_API_TOKEN",
+        "secret": true,
+        "optional": true
+      },
+      {
+        "name": "OPEN_DESIGN_DISABLE_API_AUTH",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "OPEN_DESIGN_MEM_LIMIT",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "NODE_OPTIONS",
+        "secret": false,
+        "optional": false
+      },
+      {
+        "name": "OD_CODEX_SANDBOX",
+        "secret": false,
+        "optional": true
+      }
+    ]
+  }
+}

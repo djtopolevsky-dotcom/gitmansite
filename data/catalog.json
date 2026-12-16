@@ -1,6 +1,104 @@
 {
-  "updatedAt": "2026-12-16T11:31:28.779Z",
+  "updatedAt": "2026-12-16T13:57:28.037Z",
   "items": [
+    {
+      "slug": "emilkowalski-skills",
+      "fullName": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills",
+      "headline": "Колекція з 22 агентних навичок і 2 шпаргалок (`emilkowalski/skills`) від автора Sonner (досвід Vercel і Linear): перетворює філософію design engineering на точні правила для анімацій, жестів, продуктивності, усунення layout shift і полірування UI у Claude Code, Codex, Cursor та інших агентах.",
+      "overview": "`emilkowalski/skills` (MIT, 65 912 ★) — це структурована бібліотека навичок (`SKILL.md`) та довідкових каталогів для AI coding-агентів, створена Емілем Ковальскі на основі практичного досвіду у Vercel і Linear. Замість загальних порад «зроби гарний UI» набір формалізує конкретні інженерні рішення, де агенти зазвичай помиляються: вибір кривої (`ease-out` замість `ease-in`), тривалість до 300 мс, `transform-origin` від тригера, перериваність анімацій (`interrupt-ui`), відмова від анімацій на гарячих клавішах (`remove-animations`), тестування на граничних даних (`break-ui`), пошук причин CLS (`fix-layout-shift`), нативний мобільний веб (`mobile-native`), Expo/React Native (`animate-expo`) і Swift (`write-swift`). Встановлюється однією командою `npx skills@latest add emilkowalski/skills` або як плагін Claude Code (`/plugin install emil@emilkowalski`).",
+      "category": "Дизайн і графіка",
+      "subcategory": "Набір агентних навичок із design engineering, моушну та UI-полірування",
+      "categoryKey": "design",
+      "language": "Markdown",
+      "stars": 65912,
+      "stacks": [
+        "Markdown",
+        "Agent Skills (SKILL.md)",
+        "Claude Code Plugin"
+      ],
+      "tags": [
+        "design-engineering",
+        "agent-skills",
+        "animation",
+        "motion",
+        "ui-polish",
+        "performance",
+        "layout-shift",
+        "gestures",
+        "claude-code",
+        "swift"
+      ],
+      "featureCount": 5,
+      "analyzedAt": "2026-12-16T13:56:10.000Z"
+    },
+    {
+      "slug": "pbakaus-impeccable",
+      "fullName": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "headline": "Impeccable (`pbakaus/impeccable`) — кроспровайдерний дизайн-словник і Rust-рушій для coding-агентів: 24 команди керування інтерфейсом (`/impeccable`), детектор AI-slop на 63 детерміновані правила, edit-хуки, live-режим у браузері та розширення для Chrome і VS Code.",
+      "overview": "`pbakaus/impeccable` (Apache-2.0, Rust + Node.js/Bun) вирішує проблему типового «AI-slop» у згенерованих інтерфейсах (шаблонні градієнти, `Inter` всюди, вкладені картки, низький контраст) шляхом поєднання структурованих навичок для 18+ coding-агентів та нативного Rust-бінарника `impeccable`. Замість розмитих прохань «зроби краще» розробник або дизайнер викликає конкретні плейбуки (`/impeccable bolder`, `quieter`, `critique`, `audit`, `polish`, `harden`, `live`), зафіксовані відносно проєктних файлів `PRODUCT.md` і `DESIGN.md`. Вбудований детектор (`crates/detect`, `crates/html`, `crates/browser`) перевіряє вихідний код, статичний HTML та відрендерені сторінки без жодних LLM-викликів і підтримує вивід у SARIF 2.1.0 та анотації GitHub Actions.",
+      "category": "Дизайн і графіка",
+      "subcategory": "Дизайн-словник, anti-slop детектор і live-ітерація інтерфейсів для AI-агентів",
+      "categoryKey": "design",
+      "language": "Rust",
+      "stars": 127169,
+      "stacks": [
+        "Rust",
+        "Node.js",
+        "WebAssembly",
+        "Chrome Extension (MV3)"
+      ],
+      "tags": [
+        "anti-slop",
+        "design-skills",
+        "rust",
+        "cli",
+        "sarif",
+        "accessibility",
+        "live-editing",
+        "chrome-extension",
+        "mcp",
+        "agent-skills"
+      ],
+      "featureCount": 5,
+      "analyzedAt": "2026-12-16T13:55:18.000Z"
+    },
+    {
+      "slug": "nexu-io-open-design",
+      "fullName": "nexu-io/open-design",
+      "url": "https://github.com/nexu-io/open-design",
+      "headline": "OpenDesign (`nexu-io/open-design`) — перший колаборативний local-first AI-воркспейс для дизайну, який об'єднує 27 рантаймів coding-агентів (через 26 локальних CLI), 151 дизайн-систему на базі `DESIGN.md`, 277 офіційних плагінів, 100+ навичок і студію прототипів, презентацій, зображень та відео HyperFrames.",
+      "overview": "`nexu-io/open-design` (Apache-2.0, `TypeScript`, версія `0.27.4`) — відкритий робочий простір для командної та агентної роботи над дизайном: від брифу до інтерактивного прототипу, дашборду, презентації, зображення чи моушн-відео. На відміну від закритих генераторів UI, OpenDesign не прив'язаний до єдиної моделі: він автоматично виявляє встановлені на машині CLI coding-агентів (Claude Code, Codex, Cursor, DeepSeek Harness `dsh`, Copilot, OpenCode, Antigravity, Hermes, Kimi тощо) або працює через вбудований BYOK-проксі з SSRF-захистом, підключає локальні `DESIGN.md` дизайн-системи та рендерить результати у пісочниці `iframe` і десктопному застосунку Electron. Репозиторій також постачає stdio MCP-сервер і команду `od mcp install <agent>`, щоб зовнішні агенти могли напряму читати живі файли дизайн-проєктів.",
+      "category": "Дизайн і графіка",
+      "subcategory": "Колаборативний local-first AI-воркспейс для дизайну, прототипів і моушн-графіки",
+      "categoryKey": "design",
+      "language": "TypeScript",
+      "stars": 112426,
+      "stacks": [
+        "TypeScript",
+        "Node.js",
+        "Next.js 16",
+        "React",
+        "Express",
+        "SQLite (better-sqlite3)",
+        "Electron"
+      ],
+      "tags": [
+        "ai-design",
+        "local-first",
+        "design-systems",
+        "prototyping",
+        "mcp",
+        "byok",
+        "hyperframes",
+        "electron",
+        "nextjs",
+        "agent-skills"
+      ],
+      "featureCount": 5,
+      "analyzedAt": "2026-12-16T13:51:46.000Z"
+    },
     {
       "slug": "drumih-turbo-fieldfare",
       "fullName": "drumih/turbo-fieldfare",
